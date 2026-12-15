@@ -1570,8 +1570,6 @@ public abstract class Player {
     }
 
     protected void discardRemainingCardsFromHand(MoveContext context, Card[] cardsToKeep, Card responsibleCard, int keepCardCount) {
-        ArrayList<Card> keepCards = new ArrayList<Card>(Arrays.asList(cardsToKeep));
-
         if (keepCardCount > 0) {
             boolean bad = false;
             if (cardsToKeep == null || cardsToKeep.length != keepCardCount) {
@@ -1593,9 +1591,8 @@ public abstract class Player {
                     cardsToKeep[i] = hand.get(i);
                 }
             }
-
-
         }
+        ArrayList<Card> keepCards = new ArrayList<Card>(Arrays.asList(cardsToKeep));
 
         // Discard remaining cards
         for (int i = hand.size(); i > 0; ) {

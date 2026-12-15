@@ -1092,6 +1092,8 @@ public class Game {
                         buy = getPile(buy).topCard(); //Swap in the actual top card of the pile
                     }
             	}
+            } catch (ExitException e) {
+                throw e; // the player has left, so end this game
             } catch (Throwable t) {
                 Util.playerError(player, t);
             }

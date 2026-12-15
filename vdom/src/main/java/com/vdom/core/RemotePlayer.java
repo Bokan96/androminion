@@ -58,11 +58,22 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     private Thread gameThread = null; // vdom-engine-thread
     private int dieTries = 0; // How often we tried to kill the vdom-thread
+    private volatile boolean killed = false; // The player has left, so the thread of this game has to end
+
+    /** Ends the thread of this game if the player has left. Only call this from the game thread. */
+    private void stopIfKilled() {
+        if (killed) {
+            if (comm != null)
+                comm.stop(); // it may have been created after kill_game()
+            gameThread = null;
+            throw new ExitException();
+        }
+    }
 
     public void waitForJoin() {
         synchronized(hasJoinedMonitor) {
             long startTime = System.currentTimeMillis();
-            while (!hasJoined ) {
+            while (!hasJoined && !killed) {
                 debug("Waiting for " + maxPause + " ms...");
                 try {
                     hasJoinedMonitor.wait(maxPause);
@@ -714,13 +725,18 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             if (reply != null)
                 return reply;
 
+            stopIfKilled();
             reconnect("Could not complete query.");
             waitForJoin();
-            if (!hasJoined)
+            stopIfKilled();
+            if (!hasJoined) {
                 quit("Response timed out");
+                throw new ExitException();
+            }
         }
+        // Never continue the game without an answer, the cards don't expect that
         quit("Could not complete query.");
-        return null;
+        throw new ExitException();
     }
 
     Player curPlayer = null;
@@ -787,6 +803,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         } else if (event.getType() == EventType.GameStarting) {
             if (event.getPlayer() == this) {
                 waitForJoin();
+                stopIfKilled();
                 if (!hasJoined)
                     quit("Join timed out");
             }
@@ -1214,6 +1231,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     private void quit(String s) {
         debug("!!! Quitting: " + s + " !!!");
+        stopIfKilled(); // otherwise this would end the next game, which may have started already
         if (vdomServer != null)
             vdomServer.endGame();
         else
@@ -1242,7 +1260,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     public void kill_game() {
         // Make main-thread throw an ExitException.
-        vdomServer = null;
+        killed = true;
         playerJoined(); // Hack: Need thread to wake up
         if (comm != null) {
             comm.stop();

@@ -47,10 +47,22 @@ public class VDomServer implements EventHandler {
                 debug("Game exception!");
                 e.printStackTrace();
                 //clean = "ExitException in Game.java\n" + e.toString();
+            } catch (RuntimeException e) {
+                if (isCurrentGame())
+                    throw e;
+                // The player has left this game, so an error in its last moments doesn't matter
+                e.printStackTrace();
             }
             debug("Game ended!");
-            isRunning = false;
-            endGame();
+            if (isCurrentGame()) {
+                isRunning = false;
+                endGame();
+            }
+        }
+
+        /** @return false if the player has left this game and maybe started another one */
+        private boolean isCurrentGame() {
+            return gt == Thread.currentThread();
         }
     }
 
@@ -73,7 +85,7 @@ public class VDomServer implements EventHandler {
     ArrayList<String> gamePlayers = new ArrayList<String>();
     ArrayList<RemotePlayer> remotePlayers = new ArrayList<RemotePlayer>();
 
-    Thread gt;
+    volatile Thread gt;
     boolean isStarted = false;
     boolean isRunning = false;
     Comms comm;
@@ -250,6 +262,10 @@ public class VDomServer implements EventHandler {
     }
 
     public void registerRemotePlayer(RemotePlayer rp) {
+        if (!isStarted) { // the player left while the game was still being set up
+            rp.kill_game();
+            return;
+        }
         remotePlayers.add(rp);
         waitingPlayers.countDown();
     }
@@ -304,7 +320,7 @@ public class VDomServer implements EventHandler {
                 }
             }
 
-            if (isRunning) {
+            if (isRunning && !remotePlayers.isEmpty()) {
                 remotePlayers.get(0).kill_game(); // What we actually /want/ to do here: kill the vdom-thread.
             }
             gamePlayers.clear();
