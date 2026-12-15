@@ -17,6 +17,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -24,12 +25,12 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.util.AttributeSet;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.View.OnLongClickListener;
 import android.view.ViewGroup;
-import android.view.animation.AlphaAnimation;
+import android.view.View.OnLongClickListener;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -70,7 +71,18 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private TextView cardDesc;
     private PlayerAdapter players;
 
-    private String viewstyle;
+    /** Heights of tiles, see getTileHeight() */
+    static final float HEIGHT_NORMAL = 4.8f;
+    private static final float HEIGHT_SQUARE = 7.2f;
+    private static final float HEIGHT_WITH_RULES = 11;
+
+    private boolean compact;
+    private boolean square;
+    private boolean showSymbols;
+    private boolean showRules;
+    private boolean shaded;
+    private TileDrawable tile;
+    private int specialBorderColor;
     private boolean autodownload;
     private Context top;
     private boolean hideCountLeft;
@@ -86,6 +98,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
     private BroadcastReceiver receiver;
 
+    /** Whether the player can pick this card right now. NONE means there is nothing to pick. */
+    public enum Choice { NONE, ALLOWED, NOT_ALLOWED }
+
     /**
      * Information about a card type opened, onTable, indicator, order
      */
@@ -96,6 +111,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         public String indicator;
         public int order;
         public boolean shade;
+        public Choice choice = Choice.NONE;
 
         public CardState(MyCard c) {
             this(c, false, "", -1, false);
@@ -138,25 +154,16 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         this.top = context;
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        viewstyle = prefs.getString("viewstyle", context.getString(R.string.pref_viewstyle_default));
+        compact = parent != null && parent.isCompact();
+        square = parent != null && parent.isSquare();
+        showSymbols = parent != null && parent.isShowingSymbols();
+        showRules = !compact && !square && "viewstyle-descriptive".equals(getStyle(context));
         autodownload = prefs.getBoolean("autodownload", false);
         showimages = prefs.getString("showimages", context.getString(R.string.showimages_pref_default));
         wikilink = prefs.getBoolean("wikilink", false);
 
-        switch (viewstyle) {
-            case "viewstyle-classic":
-                LayoutInflater.from(context).inflate(R.layout.view_card_classic, this, true);
-                break;
-            case "viewstyle-descriptive":
-                LayoutInflater.from(context).inflate(R.layout.view_card_descriptive, this, true);
-                break;
-            case "viewstyle-condensed":
-                LayoutInflater.from(context).inflate(R.layout.view_card_condensed, this, true);
-                break;
-            default:
-                LayoutInflater.from(context).inflate(R.layout.view_card, this, true);
-                break;
-        }
+        LayoutInflater.from(context).inflate(
+                compact ? R.layout.view_card_compact : square ? R.layout.view_card_square : R.layout.view_card, this, true);
 
         name = (TextView) findViewById(R.id.name);
         cardBox = findViewById(R.id.cardBox);
@@ -170,6 +177,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         tokens = (LinearLayout) findViewById(R.id.tokens);
         checked = (TextView) findViewById(R.id.checked);
         cardDesc = (TextView) findViewById(R.id.cardDesc);
+
+        cardBox.getLayoutParams().height = getTileHeight(getResources(), square ? HEIGHT_SQUARE : HEIGHT_NORMAL);
+        tile = new TileDrawable(getResources().getDisplayMetrics().density);
+        cardBox.setBackground(tile);
 
         state = new CardState(null);
 
@@ -212,86 +223,100 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             countLeft.setVisibility(GONE);
         }
 
-        // TODO: Merge this border with the color setting below, then get rid of cardBox.
-        if (viewstyle.equals("viewstyle-simple")) {
-            if (c.isBane) {
-                setBackgroundResource(R.drawable.thinbaneborder);
-            } else if (c.isObeliskCard) {
-                setBackgroundResource(R.drawable.thinobeliskborder);
-            } else if (c.isStash) {
-                setBackgroundResource(R.drawable.thinstashborder);
-            } else {
-                setBackgroundResource(R.drawable.thinborder);
-            }
+        if (c.isBane) {
+            specialBorderColor = getResources().getColor(R.color.baneBorder);
+        } else if (c.isObeliskCard) {
+            specialBorderColor = getResources().getColor(R.color.cardLandmark);
+        } else if (c.isStash) {
+            specialBorderColor = getResources().getColor(R.color.stashBorder);
         } else {
-            if (c.isBane) {
-                setBackgroundResource(R.drawable.baneborder);
-            } else if (c.isObeliskCard) {
-                setBackgroundResource(R.drawable.obeliskborder);
-            } else if (c.isStash) {
-                setBackgroundResource(R.drawable.stashborder);
-            } else if (c.isShelter) {
-                setBackgroundResource(R.drawable.shelterborder);
-            } else {
-                setBackgroundResource(R.drawable.cardborder);
-            }
+            specialBorderColor = 0;
         }
 
         name.setText(c.name, TextView.BufferType.SPANNABLE);
         if (cost != null) {
             setCost(GameTable.getCardCost(c), c.isOverpay, c.debtCost);
-            int costTextColor = (c.debtCost > 0) ? R.color.cardDebtCostTextColor : R.color.cardCostTextColor;
-            cost.setTextColor(getResources().getColor(costTextColor));
+        }
+        if (showSymbols) {
+            cost.setVisibility(GONE);
+            debtCost.setVisibility(GONE);
+            showSymbols(Cards.cardNameToCard.get(c.originalSafeName));
         }
 
-        int cardStyleId = getStyleForCard(c);
-        TypedArray cardStyle = getContext().obtainStyledAttributes(cardStyleId,
-                new int[]{
-                        R.attr.card_background_color,
-                        R.attr.card_count_color,
-                        R.attr.card_name_background_color,
-                        R.attr.card_text_color});
-        int bgColor = cardStyle.getColor(0, getResources().getColor(R.color.cardDefaultBackgroundColor));
-        int textColor = cardStyle.getColor(3, getResources().getColor(R.color.cardDefaultTextColor));
-        int nameBgColor = cardStyle.getColor(2, getResources().getColor(R.color.cardDefaultTextBackgroundColor));
-        int countColor = cardStyle.getColor(1, getResources().getColor(R.color.cardDefaultTextColor));
-        cardStyle.recycle();
+        setTileColors(getContext(), tile, c);
+        updateTile();
+    }
 
-        cardBox.setBackgroundColor(bgColor);
-        name.setTextColor(textColor);
-        name.setBackgroundColor(nameBgColor);
-        countLeft.setTextColor(countColor);
+    static void setTileColors(Context context, TileDrawable tile, MyCard c) {
+        TypedArray colors = context.obtainStyledAttributes(getStyleForCard(c), R.styleable.CardTile);
+        int typeColor = colors.getColor(R.styleable.CardTile_cardColor, 0);
+        int secondTypeColor = colors.getColor(R.styleable.CardTile_cardSecondColor, typeColor);
+        colors.recycle();
+        tile.setCard(getThemeColor(context, R.attr.tileColor), typeColor, secondTypeColor);
+        tile.setBorder(getThemeColor(context, R.attr.tileBorderColor), 1);
+    }
 
-        if (cardDesc != null) {
-            cardDesc.setTextColor(countColor);
-            if (c.pile == MyCard.MONEYPILE || c.pile == MyCard.VPPILE) {
-                ViewGroup.LayoutParams params = cardDesc.getLayoutParams();
-                int pixels = (int) (0.5f + (viewstyle.equals("viewstyle-condensed") ? 15 : 20) * getContext().getResources().getDisplayMetrics().density);
-                params.height = pixels;
-                cardDesc.setLayoutParams(params);
-            }
+    /** Shows what the card gives when it is played */
+    private void showSymbols(Card card) {
+        findViewById(R.id.symbols).setVisibility(VISIBLE);
+        int count = 0;
+        count += showSymbol(R.id.plusCards, card == null ? 0 : card.getAddCards());
+        count += showSymbol(R.id.plusActions, card == null ? 0 : card.getAddActions());
+        count += showSymbol(R.id.plusBuys, card == null ? 0 : card.getAddBuys());
+        count += showSymbol(R.id.plusCoins, card == null ? 0 : card.getAddGold());
+        count += showSymbol(R.id.plusPotion, card != null && card.providePotion() ? 1 : 0);
+
+        // Four symbols fill the row, then the tick has to go next to the name
+        ViewGroup row = (ViewGroup) findViewById(count > 3 ? R.id.nameRow : R.id.detailRow);
+        if (checked.getParent() != row) {
+            ((ViewGroup) checked.getParent()).removeView(checked);
+            row.addView(checked);
         }
     }
 
-    //TODO: Use this to update the VirtualKnights pile
-	/*public void updateCardStyle(MyCard c) {
-		int cardStyleId = getStyleForCard(c);
-		TypedArray cardStyle = getContext().obtainStyledAttributes(cardStyleId,
-				new int[] {
-					R.attr.card_background_color,
-					R.attr.card_name_background_color,
-					R.attr.card_text_color,
-					R.attr.card_count_color });
-		int bgColor = cardStyle.getColor(0, R.color.cardDefaultBackgroundColor);
-		int textColor = cardStyle.getColor(2, R.color.cardDefaultTextColor);
-        int nameBgColor = cardStyle.getColor(1, R.color.cardDefaultTextBackgroundColor);
-		int countColor = cardStyle.getColor(3, R.color.cardDefaultTextColor);
+    private int showSymbol(int id, int amount) {
+        TextView symbol = (TextView) findViewById(id);
+        symbol.setVisibility(amount > 0 ? VISIBLE : GONE);
+        symbol.setText(amount > 1 ? String.valueOf(amount) : "");
+        return amount > 0 ? 1 : 0;
+    }
 
-		cardBox.setBackgroundColor(bgColor);
-		name.setTextColor(textColor);
-        name.setBackgroundColor(nameBgColor);
-		countLeft.setTextColor(countColor);
-	}*/
+    private static String getStyle(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getString("viewstyle", context.getString(R.string.pref_viewstyle_default));
+    }
+
+    public static boolean isCondensedStyle(Context context) {
+        return "viewstyle-condensed".equals(getStyle(context));
+    }
+
+    /** Height of a tile. All tiles in a grid need the same height. */
+    static int getTileHeight(Resources resources, float units) {
+        return Math.round(resources.getDimension(R.dimen.tile_unit) * units);
+    }
+
+    private int getThemeColor(int attribute) {
+        return getThemeColor(getContext(), attribute);
+    }
+
+    private static int getThemeColor(Context context, int attribute) {
+        TypedValue value = new TypedValue();
+        context.getTheme().resolveAttribute(attribute, value, true);
+        return value.data;
+    }
+
+    /** Shows whether the card is selected, can be selected, or is empty or not in play. */
+    private void updateTile() {
+        if (state.opened) {
+            tile.setBorder(getThemeColor(R.attr.accentColor), 2.5f);
+        } else if (specialBorderColor != 0) {
+            tile.setBorder(specialBorderColor, 2);
+        } else if (state.choice == Choice.ALLOWED) {
+            tile.setBorder(getThemeColor(R.attr.tableMutedTextColor), 1.5f);
+        } else {
+            tile.setBorder(getThemeColor(R.attr.tileBorderColor), 1);
+        }
+        cardBox.setAlpha(shaded ? 0.4f : state.choice == Choice.NOT_ALLOWED && !state.opened ? 0.65f : 1);
+    }
 
     private static int getStyleForCard(MyCard c) {
         if (c.isReaction && c.isVictory) {
@@ -382,7 +407,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         } else if (c.isWay) {
             return R.style.CardView_Way;
         } else {
-            return R.style.CardView;
+            return R.style.CardView_Action;
         }
     }
 
@@ -411,21 +436,16 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         state.opened = arg0;
         state.indicator = indicator;
         state.order = order;
-        if (order > 0) {
-            checked.setText(" " + (order + 1));
-        } else {
-            checked.setText(indicator);
-        }
-
-        if (state.opened)
-            checked.setVisibility(VISIBLE);
-        else
-            checked.setVisibility(INVISIBLE);
+        // A number if the order matters, otherwise a tick
+        checked.setText(order >= 0 ? String.valueOf(order + 1) : "\u2713");
+        checked.setVisibility(state.opened ? VISIBLE : GONE);
+        updateCount();
+        updateTile();
     }
 
     public void setCountLeft(int s) {
-        countLeft.setText(" " + s + " ");
-        countLeft.setVisibility(hideCountLeft ? GONE : VISIBLE);
+        countLeft.setText(String.valueOf(s));
+        updateCount();
 
         if (s == 0)
             shade(true);
@@ -433,13 +453,15 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             shade(false);
     }
 
+    private void updateCount() {
+        // A square tile has no room for both the pile count and the tick
+        boolean hidden = hideCountLeft || !state.onTable || square && state.opened;
+        countLeft.setVisibility(hidden ? GONE : VISIBLE);
+    }
+
     public void shade(boolean on) {
-        float alpha = (on ? 0.3f : 1.0f);
-        // setAlpha() is API level 11+ only, so we use an instant animation instead.
-        AlphaAnimation alphaAnimation = new AlphaAnimation(alpha, alpha);
-        alphaAnimation.setDuration(0L);
-        alphaAnimation.setFillAfter(true);
-        cardBox.startAnimation(alphaAnimation);
+        shaded = on;
+        updateTile();
     }
 
     public void setEmbargos(int s) {
@@ -596,8 +618,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     }
 
     public void setCost(int newCost, boolean overpay, int newDebtCost) {
-        debtCost.setText(" " + newDebtCost + " ");
-        cost.setText(" " + newCost + (overpay ? "+" : "") + " ");
+        debtCost.setText(String.valueOf(newDebtCost));
+        cost.setText(newCost + (overpay ? "+" : ""));
     }
 
     public void setState(CardState s) {
@@ -612,21 +634,15 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     }
 
     void setOnTable(boolean onTable) {
-        countLeft.setVisibility(onTable && !hideCountLeft ? VISIBLE : GONE);
-        if (cardDesc != null)
-            cardDesc.setVisibility((onTable && ("viewstyle-descriptive".equals(viewstyle) || "viewstyle-condensed".equals(viewstyle))) ? VISIBLE : GONE);
-        if (onTable && "viewstyle-classic".equals(viewstyle)) {
-            FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.WRAP_CONTENT,
-                    FrameLayout.LayoutParams.WRAP_CONTENT,
-                    Gravity.TOP + Gravity.CENTER_HORIZONTAL);
-            name.setLayoutParams(p);
-        } else if ("viewstyle-classic".equals(viewstyle)) {
-            FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.WRAP_CONTENT,
-                    FrameLayout.LayoutParams.WRAP_CONTENT,
-                    Gravity.CENTER);
-            name.setLayoutParams(p);
+        updateCount();
+        if (cardDesc != null) {
+            boolean rules = onTable && showRules;
+            cardDesc.setVisibility(rules ? VISIBLE : GONE);
+            int height = getTileHeight(getResources(), rules ? HEIGHT_WITH_RULES : HEIGHT_NORMAL);
+            if (cardBox.getLayoutParams().height != height) {
+                cardBox.getLayoutParams().height = height;
+                cardBox.requestLayout();
+            }
         }
     }
 

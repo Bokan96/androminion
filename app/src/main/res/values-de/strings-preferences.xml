@@ -94,10 +94,9 @@
 	<string name="card_display_pref_title">Spielkarten</string>
 	<string name="pref_viewstyle_title">Darstellung der Karten</string>
 	<string-array name="viewstyle_names">
-		<item>Klassisch</item>
-		<item>Einfach</item>
-		<item>Ausführlich</item>
-		<item>Gekürzt</item>
+		<item>Kacheln</item>
+		<item>Kompakt</item>
+		<item>Kacheln mit Regeltext</item>
 	</string-array>
 	<string name="autodownload_pref_title">Bilder Download</string>
 	<string name="autodownload_pref_summary">Im Hintergrund das (englische) Bild herunterladen, wenn die Kartendetails angezeigt werden.</string>

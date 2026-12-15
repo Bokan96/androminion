@@ -721,27 +721,25 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		private void setStatus(Event e) {
 			GameStatus gs = e.o.gs;
 			gt.setStatus(gs, e.o.os, e);
-			String name = gt.getPlayerAdapter().getItem(gs.whoseTurn).name;
-			String subtitle = buildHintString(gs, e.s, e.b);
+			String title = gt.getPlayerAdapter().getItem(gs.whoseTurn).name;
+			if (gs.isFinal)
+				title = top.getString(R.string.GameOver);
+			else
+				title += top.getString(R.string.turn_header) + gs.turnCounts[gs.whoseTurn];
+			showTurnInfo(gs);
 			ActionBar bar = getSupportActionBar();
 			if (bar == null) {
-				miniactionbar.setText(name + ": " + subtitle);
+				miniactionbar.setText(title);
 			} else {
-				bar.setSubtitle(subtitle);
-				bar.setTitle(getResources().getString(R.string.currentplayer) + ": " + name);
+				bar.setTitle(title);
 			}
 		}
 
 		/**
-		 * This is just a quick try, duplicate to code in TurnView. Should be
-		 * fixed sooner or later...
-		 * 
-		 * @param gs
-		 * @param s
-		 * @param newTurn
-		 * @return
+		 * Shows the actions, buys and coins the current player has left, and
+		 * any effects that are active this turn.
 		 */
-		private String buildHintString(GameStatus gs, String s, boolean newTurn) {
+		private void showTurnInfo(GameStatus gs) {
 
 			String actions;
 			if (gs.turnStatus[0] == 1)
@@ -765,21 +763,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				coinStr += top.getString(R.string.potion_cost_initial) + gs.potions;
 			}
 
-			String coinsStr;
-			if (gs.turnStatus[2] == 0)
-				coinsStr = top.getString(R.string.coin_zero, "" + coinStr);
-			else if (gs.turnStatus[2] == 1)
-				coinsStr = top.getString(R.string.coin_single, "" + coinStr);
-			else
-				coinsStr = top.getString(R.string.coin_multiple, "" + coinStr);
-
-			coinsStr = Strings.replaceCoinsString(coinsStr);
-
-			String baseStr = top.getString(R.string.actions_buys_coins, actions, buys, coinsStr);
 			List<String> durationAttacks = new ArrayList<String>();
 			List<String> attackStates = new ArrayList<String>();
 			List<String> hintStringParts = new ArrayList<String>();
-			hintStringParts.add(baseStr);
 
 			if (gs.swampHagAttacks == 1) {
 				durationAttacks.add(top.getString(R.string.SwampHagAttacks_single, gs.swampHagAttacks));
@@ -805,7 +791,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				hintStringParts.add(TextUtils.join(", ", durationAttacks));
 			if (!attackStates.isEmpty())
 				hintStringParts.add(TextUtils.join(", ", attackStates));
-			return TextUtils.join("\n", hintStringParts);
+			gt.setTurnInfo(actions, buys, coinStr, TextUtils.join("\n", hintStringParts));
 		}
 	};
 

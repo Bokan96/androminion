@@ -78,6 +78,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	private boolean isCurrentTurn;
 	
 	private int textColor;
+	private int accentColor;
 	private int stashColor;
 
 	private boolean showCardCounts = true;
@@ -132,7 +133,10 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		context.getTheme().resolveAttribute(R.attr.stashTextColor, typedValue, true);
 		stashColor = typedValue.data;
 		
-		textColor = new TextView(context).getTextColors().getDefaultColor();
+		context.getTheme().resolveAttribute(R.attr.tableTextColor, typedValue, true);
+		textColor = typedValue.data;
+		context.getTheme().resolveAttribute(R.attr.accentColor, typedValue, true);
+		accentColor = typedValue.data;
 		
 		setOnLongClickListener(this);
 	}
@@ -172,15 +176,8 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		this.isCurrentTurn = highlight;
 		String txt = nameStr + getContext().getString(R.string.turn_header) + turns;
 		name.setText(txt);
-		if (highlight) {
-//			name.setTextColor(Color.BLACK);
-//			name.setBackgroundColor(Color.GRAY);
-			name.setTypeface(Typeface.DEFAULT_BOLD);
-		} else {
-//			name.setTextColor(Color.WHITE);
-//			name.setBackgroundColor(Color.TRANSPARENT);
-			name.setTypeface(Typeface.DEFAULT);
-		}
+		name.setTypeface(highlight ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+		name.setTextColor(highlight && !showColor ? accentColor : textColor);
 		if (showColor) {
 			name.setBackgroundColor(color);
 		} else {
@@ -316,13 +313,13 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         }
         
         if(showCardCounts) {
-        	countsPrefix.setText("{ ");
+        	countsPrefix.setText("");
         	countsDeck.setText("\u2261 ");
         	countsDeck.setTextColor(stashOnDeck ? stashColor : textColor);
         	countsMiddle.setText(deckSize + "    \u261e " + handSize);
         	countsStashesInHand.setText(stashesInHand == 0 ? "" : " (" + stashesInHand + ")");
         	countsSuffix.setText("    \u03a3 " + numCards +
-        		(showVp ? "    \u26c9 " + vp :"") + " }");
+        		(showVp ? "    \u26c9 " + vp :""));
         }
 	}
 	

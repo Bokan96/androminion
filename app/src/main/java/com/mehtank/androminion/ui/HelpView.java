@@ -1,7 +1,7 @@
 package com.mehtank.androminion.ui;
 
 import android.content.Context;
-import android.graphics.Color;
+import android.graphics.Rect;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +11,7 @@ import android.view.animation.AnimationSet;
 import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
@@ -21,7 +22,7 @@ public class HelpView extends FrameLayout {
 	private final Context ctx;
 
 	TextView helpText;
-	FrameLayout callout;
+	LinearLayout callout;
 	Button helpNext;
 	View[] showViews;
 	View[] parentViews;
@@ -32,37 +33,38 @@ public class HelpView extends FrameLayout {
 		this.showViews = showViews;
 		this.parentViews = parentViews;
 
-		callout = new FrameLayout(this.ctx);
+		callout = new LinearLayout(this.ctx);
+		callout.setOrientation(LinearLayout.VERTICAL);
+		callout.setBackgroundResource(R.drawable.help_bubble);
 		helpText = new TextView(this.ctx);
-		// helpText.setTextSize(helpText.getTextSize()*1.2f);
-		helpText.setTextColor(Color.BLACK);
+		helpText.setTextAppearance(this.ctx, R.style.style_actiontext);
 		callout.addView(helpText);
 
 		helpNext = new Button(this.ctx);
 		helpNext.setText(R.string.help_next);
-		helpNext.setTextColor(getResources().getColor(android.R.color.black));
 
 		Button helpQuit = new Button(this.ctx);
 		helpQuit.setText(R.string.help_quit);
-		helpQuit.setTextColor(getResources().getColor(android.R.color.black));
 		helpQuit.setOnClickListener(new OnClickListener(){
 			@Override public void onClick(View v) { showHelp(0); }
 		});
 
-		FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-				ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-				Gravity.BOTTOM + Gravity.LEFT);
-		callout.addView(helpNext, lp);
+		int gap = (int) (12 * getResources().getDisplayMetrics().density);
+		LinearLayout buttons = new LinearLayout(this.ctx);
+		LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+		buttons.addView(helpQuit, lp);
+		lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+		lp.leftMargin = gap;
+		buttons.addView(helpNext, lp);
+		lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+		lp.topMargin = gap;
+		callout.addView(buttons, lp);
 
-		lp = new FrameLayout.LayoutParams(
-				ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-				Gravity.BOTTOM + Gravity.RIGHT);
-		callout.addView(helpQuit, lp);
 		addView(callout);
 		setVisibility(INVISIBLE);
 	}
 
-	int helpText(int stringID, View parent, final int page, int bgID) {
+	int helpText(int stringID, View parent, final int page, boolean atBottom) {
 		helpNext.setOnClickListener(new OnClickListener() {
 			@Override public void onClick(View v) { showHelp(page+1); }
 		});
@@ -74,18 +76,6 @@ public class HelpView extends FrameLayout {
 		
 
 		
-	//	int left = parent.getLeft();
-	//	int top = parent.getTop();
-	//	ViewParent vp = parent.getParent();
-	//	while (vp != getRootView()) {
-	//		left += ((View)vp).getLeft();
-	//		top += ((View)vp).getTop();
-	//		vp = vp.getParent();
-	//	}
-
-		if (bgID != 0) {
-			callout.setBackgroundResource(bgID);
-		}
 		/*
 		 * This has to be subtracted since getLocationOnScreen gives the 
 		 */
@@ -99,6 +89,8 @@ public class HelpView extends FrameLayout {
 		setLayoutParams(lp);
 
 		setPadding(left, top, 0, 0);
+		callout.setLayoutParams(new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+				FrameLayout.LayoutParams.WRAP_CONTENT, atBottom ? Gravity.BOTTOM : Gravity.TOP));
 		return 0;
 	}
 
@@ -106,7 +98,6 @@ public class HelpView extends FrameLayout {
 		int curpage = 1;
 		int chapter = -1;
 		int stringID = 0;
-		int bgID = 0;
 		boolean fadein = false;
 		boolean fadeout = false;
 
@@ -115,7 +106,6 @@ public class HelpView extends FrameLayout {
 		if (page == curpage++) {
 			stringID = R.string.help_supply1;
 			chapter = 0;
-			bgID = R.drawable.help_below;
 			fadeout = true;
 		} else if (page == curpage++) {
 			stringID = R.string.help_supply2;
@@ -130,7 +120,6 @@ public class HelpView extends FrameLayout {
 		} else if (page == curpage++) {
 			stringID = R.string.help_turn1;
 			chapter = 1;
-			bgID = R.drawable.help_above_right;
 			fadein = true;
 			fadeout = true;
 		} else if (page == curpage++) {
@@ -149,7 +138,6 @@ public class HelpView extends FrameLayout {
 		} else if (page == curpage++) {
 			stringID = R.string.help_hand1;
 			chapter = 2;
-			bgID = R.drawable.help_above_left;
 			fadein = true;
 			fadeout = true;
 		} else if (page == curpage++) {
@@ -168,7 +156,6 @@ public class HelpView extends FrameLayout {
 		} else if (page == curpage++) {
 			stringID = R.string.help_log1;
 			chapter = 3;
-			bgID = R.drawable.help_above_right;
 			fadein = true;
 			fadeout = true;
 		} else if (page == curpage++) {
@@ -219,7 +206,10 @@ public class HelpView extends FrameLayout {
 		if (stringID != 0) {
 			if (!fadeout)
 				setVisibility(VISIBLE);
-			helpText(stringID, parentViews[chapter], page, bgID);
+			// Scroll to the part that is explained, and show the text next to it
+			View explained = showViews[chapter];
+			explained.requestRectangleOnScreen(new Rect(0, 0, 1, Math.min(explained.getHeight(), parentViews[1].getHeight())));
+			helpText(stringID, parentViews[chapter], page, chapter == 1 || chapter == 2);
 		}
 
 		return 0;

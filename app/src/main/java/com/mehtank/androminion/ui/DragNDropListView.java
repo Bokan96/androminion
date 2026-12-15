@@ -141,7 +141,7 @@ public class DragNDropListView extends ListView {
         Bitmap bitmap = Bitmap.createBitmap(item.getDrawingCache());
 
         WindowManager.LayoutParams mWindowParams = new WindowManager.LayoutParams();
-        mWindowParams.gravity = Gravity.TOP;
+        mWindowParams.gravity = Gravity.TOP | Gravity.LEFT;
         mWindowParams.x = 0 - mDragPointXOffset;
         mWindowParams.y = y - mDragPointYOffset;
 

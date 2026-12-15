@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- How many cards fit next to each other -->
+    <integer name="columns_kingdom">2</integer>
+    <integer name="columns_squares">5</integer>
+    <integer name="columns_cards">3</integer>
+</resources>

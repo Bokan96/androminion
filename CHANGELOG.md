@@ -8,6 +8,18 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **Card images can be built into the app.** Set `cardImages.dir=<folder>` in `local.properties` and the build packs the `.jpg` files from that folder into the APK. Long-press a card to see its image. No images are included in this repository.
 - `dev.ps1`: Windows helper to build, run, take screenshots, read logs and simulate AI games from the command line.
 
+### New look
+- **Dark tabletop theme** with gold accents. The light themes have matching colours.
+- **Game board:** cards are tiles with a coloured stripe for their type. Your hand, the request and the buttons always stay at the bottom, and the rest scrolls.
+- **Cards you can pick** have a bright edge, and all others are dimmed.
+- **Symbols for cards, actions and buys**, next to the existing coin. Cards in your hand and in play show what they give instead of what they cost. A symbol without a number means 1.
+- **Three card styles:** Tiles, Condensed (small square tiles, 5 per row) and Tiles with rules text. These replace the four old styles.
+- **Gained, trashed and revealed cards** appear next to the player's name and no longer cover the other players.
+- **Main menu, new game and score screens** are redesigned. The score screen lists the best player first.
+- **Putting cards in order:** larger cards and clearer instructions.
+- **Tablets** show more cards per row, also after rotating.
+- **In-game help** matches the new layout in all 8 languages.
+
 ### Changed
 - Card details show image and text by default. Cards without an image show text only.
 - Card details scroll when they don't fit on the screen.
@@ -18,8 +30,12 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - Game was lost when a tablet was rotated ([#694]).
 - "Connection failed!" when a game started before its server was ready ([#250]).
 - Crash at game start when external storage is unavailable ([#695]).
+- Tapping the app's icon could open a second menu on top of a running game.
+- After changing the language, empty player slots turned into AI players.
 
 ### Fixed: crashes and freezes
+- **Leaving a game** in the buy phase: the game kept playing in the background and could crash the app.
+- **Militia and similar attacks:** after an invalid choice, cards that should have been kept were discarded.
 - **Mine:** declining to trash a Treasure ([#619], [#638]).
 - **Loan / Venture:** discarding a card with a reaction, such as Faithful Hound ([#581]).
 - **Possession:** an AI controlling another player could play the same card forever and duplicate it.

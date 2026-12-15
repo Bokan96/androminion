@@ -11,19 +11,19 @@
 
 	<string name="help_turn1">C\'est la vue du tour. Vous pouvez voir ici des statistiques concernant chaque joueur pour le tour en cours.</string>
 	<string name="help_turn2">Le joueur à qui c\'est le tour de jouer est en gras, et les joueurs sont listés selon leur ordre dans le tour de jeu.</string>
-	<string name="help_turn3">Les nombres sous le nom des joueurs indiquent respectivement le nombre de cartes dans leur pioche, dans leur main et dans leur deck (incluant les cartes mises de coté - Île par exemple).</string>
+	<string name="help_turn3">Les nombres à côté du nom des joueurs indiquent respectivement le nombre de cartes dans leur pioche, dans leur main et dans leur deck (incluant les cartes mises de coté - Île par exemple).</string>
 	<string name="help_turn4">Si le Bateau Pirate est en jeu, le nombre de jetons obtenus avec cette carte est affiché dans un cercle rouge. Les cercles verts et jaunes indiquent respectivement le nombre de jetons Victoire et de jetons Pièces.\n
         Lorsque celui-ci est en jeu, le symbole V cerclé de marron indique que le jeton Voyage est face visible. Le V disparaît lorsque le jeton est face cachée.\n
         Immédiatement à droite du nom, le -1 dans un carré bleu et le -1 dans un rond jaune représentent respectivement les jetons -1 Carte et -1 Pièce posés sur le deck du joueur concerné</string>
-	<string name="help_turn5">Les nombres actuels d\'actions, d\'achats et de pièces sont listés en dessous d\'un message indiquant l\'action à réaliser par le joueur.</string>
+	<string name="help_turn5">L\'action à réaliser est indiquée sous les joueurs. Les nombres d\'actions, d\'achats et de pièces sont affichés en haut de l\'écran. \n\nLes cartes que vous pouvez choisir ont un bord clair, les autres sont assombries.</string>
 
-	<string name="help_hand1">La première colonne (Main) affiche les cartes qui sont dans votre main.  Vous êtes le seul à pouvoir les voir.</string>
-	<string name="help_hand2">La seconde colonne (Joué) affiche les cartes qui ont été jouées dans le tour, dites Cartes en jeu. Tout le monde peut les voir.</string>
-	<string name="help_hand3">Si vous avez des cartes sur le plateau Village Indigène, Île, Prince ou Taverne, faites glisser la vue sur la gauche pour voir le contenu de ces plateaux. Faites de même pour visualiser le Rebut ou le contenu du Marché Noir.</string>
-	<string name="help_hand4">Si une des colonnes devient trop grande, vous pouvez faire glisser la vue vers le haut ou le bas pour voir toutes les cartes.</string>
+	<string name="help_hand1">Voici les cartes de votre main. Vous êtes le seul à pouvoir les voir.&lt;p&gt;Les symboles montrent ce que donne une carte jouée : cartes, actions, achats ou pièces. Un symbole sans nombre signifie 1.&lt;/p&gt;</string>
+	<string name="help_hand2">Les cartes en jeu sont affichées sur la table, sous les piles. Tout le monde peut les voir.</string>
+	<string name="help_hand3">Les cartes posées sur un plateau ou mises de côté sont affichées sous les cartes en jeu, suivies du Rebut. Faites défiler la table pour les voir.</string>
+	<string name="help_hand4">Si vous avez beaucoup de cartes, faites défiler votre main vers le haut ou le bas pour toutes les voir.</string>
 	<string name="help_hand5">De nouveau, vous pouvez appuyer longuement sur une carte pour en voir les détails.</string>
 	
-	<string name="help_log1">Pour terminer, un historique de la partie est affiché dans la log défilable en bas de l\'écran.
+	<string name="help_log1">Pour terminer, un historique de la partie est affiché dans la log défilable en bas de la table.
 	\n\nVous pouvez toujours afficher l\'aide en passant par le menu pendant une partie.</string>
 
 	<string name="help_end">Bonne chance, et amusez vous bien ! \n\n\n\t\t\t-:ankur</string>

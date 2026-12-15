@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Here the menu is a narrow column next to the new game screen -->
+    <dimen name="menu_side_padding">12dp</dimen>
+    <dimen name="menu_title">26sp</dimen>
+</resources>

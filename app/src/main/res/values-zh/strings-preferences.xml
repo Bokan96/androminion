@@ -94,10 +94,9 @@
 	<string name="card_display_pref_title">卡片显示</string>
 	<string name="pref_viewstyle_title">卡片样式</string>
 	<string-array name="viewstyle_names">
-		<item>经典</item>
-		<item>最简（推荐！其它可能导致屏幕放不下）</item>
-		<item>详细描述</item>
-		<item>压缩信息</item>
+		<item>简洁卡片</item>
+		<item>紧凑卡片</item>
+		<item>带规则文字的卡片</item>
 	</string-array>
 	<string name="autodownload_pref_title">下载图片</string>
 	<string name="autodownload_pref_summary">打开卡的详细信息时后台下载</string>

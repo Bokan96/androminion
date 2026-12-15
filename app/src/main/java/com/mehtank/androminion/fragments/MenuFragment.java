@@ -19,27 +19,6 @@ public class MenuFragment extends Fragment {
         ScrollView scrollView = (ScrollView) inflater.inflate(
                 R.layout.fragment_menu, container);
 
-        // No longer needen since moohtank changed the menu layout back to the old style
-        //        // White text on Menu buttons on Light theme and Android 3.0+
-        //        if (Build.VERSION.SDK_INT >= 11
-        //                && !(PreferenceManager.getDefaultSharedPreferences(
-        //                        this.getActivity()).getString("theme",
-        //                        "androminion-dark").equals("androminion-dark"))) {
-        //            Button butStart = (Button) linLayout.findViewById(R.id.but_start);
-        //            Button butStats = (Button) linLayout.findViewById(R.id.but_stats);
-        //            Button butSettings = (Button) linLayout
-        //                    .findViewById(R.id.but_settings);
-        //            Button butAbout = (Button) linLayout.findViewById(R.id.but_about);
-        //
-        //            butStart.setTextColor(getResources().getColor(
-        //                    android.R.color.primary_text_dark));
-        //            butStats.setTextColor(getResources().getColor(
-        //                    android.R.color.primary_text_dark));
-        //            butSettings.setTextColor(getResources().getColor(
-        //                    android.R.color.primary_text_dark));
-        //            butAbout.setTextColor(getResources().getColor(
-        //                    android.R.color.primary_text_dark));
-        //        }
         return scrollView;
     }
 }

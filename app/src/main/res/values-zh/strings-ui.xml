@@ -50,7 +50,7 @@
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">开始游戏</string>
-    <string name="select_gametype">选择游戏类型：</string>
+    <string name="select_gametype">选择游戏类型</string>
     <string name="game_type_random">随机</string>
     <string name="game_type_preset">预设</string>
     <string name="game_type_last">重复上一次游玩</string>
@@ -66,7 +66,7 @@
     <string name="random_events_none">不使用</string>
     <string name="random_include_landmarks">地标数量：</string>
     <string name="random_landmarks_none">不使用</string>
-    <string name="select_players">选择玩家：</string>
+    <string name="select_players">选择玩家</string>
 	<string name="random_players">随机</string>
 	<string name="probability_2_players">两人游戏概率</string>
 	<string name="probability_3_4_players">三或四人游戏概率</string>
@@ -138,7 +138,7 @@
     <string name="final_game_time">游戏时间： %1$s</string>
     <string name="potion_cost_initial">p</string>
     <string name="accept">接受</string>
-    <string name="order_cards_summary">移动\n卡片\n重新\n排序</string>
+    <string name="order_cards_summary">拖动卡片以重新排序。</string>
     <string name="trash_header">废弃：</string>
     <string name="blackMarket_header"> 黑市牌堆：</string>
     <string name="inheritance_header">继承：</string>

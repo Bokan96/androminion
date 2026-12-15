@@ -25,6 +25,9 @@ public class CardGroup extends BaseAdapter {
 
     private Context top;
     private boolean onTable = false;
+    private boolean compact = false;
+    private boolean square = false;
+    private boolean showingSymbols = false;
     private ArrayList<CardState> cards = new ArrayList<CardState>();
     private Comparator<MyCard> cmp = new MyCard.CardCostNameComparator();
     private boolean sorted = false;
@@ -58,6 +61,36 @@ public class CardGroup extends BaseAdapter {
         this.top = top;
         this.onTable = onTable;
         this.cmp = comparator;
+    }
+
+    /** Use narrow tiles, for grids with many columns */
+    public CardGroup compact() {
+        compact = true;
+        return this;
+    }
+
+    public boolean isCompact() {
+        return compact;
+    }
+
+    /** Use small square tiles */
+    public CardGroup square() {
+        square = true;
+        return this;
+    }
+
+    public boolean isSquare() {
+        return square;
+    }
+
+    /** Show what the cards give (cards, actions, buys, coins) instead of what they cost. Needs compact tiles. */
+    public CardGroup showSymbols() {
+        showingSymbols = true;
+        return this;
+    }
+
+    public boolean isShowingSymbols() {
+        return showingSymbols;
     }
 
     public void addCard(MyCard c) {

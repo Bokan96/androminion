@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The cards in play, followed by the areas that are in use in this game -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" >
+
+    <TextView
+        android:id="@+id/playedHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/played_header"
+        android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+    <com.mehtank.androminion.ui.BoardGridView
+        android:id="@+id/playedGV"
+        style="@style/CardGrid"
+        android:layout_marginTop="2dp" />
+
+    <!-- Prince -->
+
+    <LinearLayout
+        android:id="@+id/princeColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/prince_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/princeGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Island -->
+
+    <LinearLayout
+        android:id="@+id/islandColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/island_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/islandGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Tavern mat -->
+
+    <LinearLayout
+        android:id="@+id/tavernColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tavern_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/tavernGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Exile mat -->
+
+    <LinearLayout
+        android:id="@+id/exileColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/exile_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/exileGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Archive -->
+
+    <LinearLayout
+        android:id="@+id/archiveColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/archive_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/archiveGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Crypt -->
+
+    <LinearLayout
+        android:id="@+id/cryptColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/crypt_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/cryptGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Native Village mat -->
+
+    <LinearLayout
+        android:id="@+id/villageColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/village_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/villageGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Inheritance -->
+
+    <LinearLayout
+        android:id="@+id/inheritanceColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/inheritance_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/inheritanceGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Black Market -->
+
+    <LinearLayout
+        android:id="@+id/blackMarketColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/blackMarket_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/blackMarketGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <!-- Trash -->
+
+    <LinearLayout
+        android:id="@+id/trashColumn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical"
+        android:visibility="gone" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/trash_header"
+            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/trashGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+</LinearLayout>

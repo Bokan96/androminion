@@ -14,6 +14,7 @@ public class ThisApplication extends Application
 		super.onCreate();
 		ThemeSetter.setTheme(this, true);
 		ThemeSetter.setLanguage(this);
+		registerActivityLifecycleCallbacks(new SystemBarPadding());
 		Thread.setDefaultUncaughtExceptionHandler((thread, e) -> {
 			try {
 				DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");

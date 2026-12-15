@@ -111,12 +111,12 @@
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">ゲーム開始</string>
-    <string name="select_gametype">ゲームタイプの選択:</string>
+    <string name="select_gametype">ゲームタイプの選択</string>
     <string name="game_type_random">ランダム</string>
     <string name="game_type_preset">プリセット</string>
     <string name="game_type_last">最後のゲーム</string>
     <string name="game_type_specified">カードの指定</string>
-    <string name="select_players">プレイヤーの選択:</string>
+    <string name="select_players">プレイヤーの選択</string>
     <string name="player">プレイヤー </string>
     <string name="currentplayer">現在のプレイヤー</string>
     <string name="you">あなた</string>
@@ -167,7 +167,7 @@
     <string name="final_view_text">%1$s: %2$s 勝利点.\n%3$s ターン, %4$s カード</string>
     <string name="potion_cost_initial">p</string>
     <string name="accept">了承</string>
-    <string name="order_cards_summary">ドラッグアンドドロップで\nカードを並び替え</string>
+    <string name="order_cards_summary">カードをドラッグして並び替えてください。</string>
     <string name="trash_header">廃棄:</string>
 
 </resources>

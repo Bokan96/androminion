@@ -2,23 +2,55 @@
 <resources>
 
     <style name="style_cardview_name">
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/tableTextColor</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:ellipsize">end</item>
     </style>
 
     <style name="style_cardview_cost">
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="style_cardview_symbol" parent="style_cardview_cost">
+        <item name="android:layout_width">22sp</item>
+        <item name="android:layout_height">22sp</item>
+        <item name="android:layout_marginRight">2dp</item>
+        <item name="android:textColor">@color/coinText</item>
+        <item name="android:visibility">gone</item>
     </style>
 
     <style name="style_cardview_count">
-        <item name="android:textSize">8sp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/tableTextColor</item>
+        <item name="android:includeFontPadding">false</item>
     </style>
 
-    <style name="style_actionbutton">
+    <style name="style_cardview_rules">
         <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/tableTextColor</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">4</item>
     </style>
 
     <style name="style_actiontext">
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/tableTextColor</item>
+    </style>
+
+    <!-- A grid of cards -->
+    <style name="CardGrid">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:horizontalSpacing">@dimen/margin_cards</item>
+        <item name="android:verticalSpacing">@dimen/margin_cards</item>
+        <item name="android:listSelector">@android:color/transparent</item>
+        <item name="android:stretchMode">columnWidth</item>
+        <item name="android:numColumns">@integer/columns_cards</item>
     </style>
 
 </resources>

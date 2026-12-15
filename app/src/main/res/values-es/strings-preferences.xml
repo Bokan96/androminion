@@ -94,10 +94,9 @@
 	<string name="card_display_pref_title">Presentación de cartas</string>
 	<string name="pref_viewstyle_title">Estilo de cartas</string>
 	<string-array name="viewstyle_names">
-		<item>Clasico</item>
-		<item>Simple</item>
-		<item>Descriptivo</item>
-		<item>Condensado</item>
+		<item>Fichas</item>
+		<item>Compacto</item>
+		<item>Fichas con texto de reglas</item>
 	</string-array>
 	<string name="autodownload_pref_title">Descargar imágenes</string>
 	<string name="autodownload_pref_summary">En el fondo mientras detalles de cartas se ven</string>

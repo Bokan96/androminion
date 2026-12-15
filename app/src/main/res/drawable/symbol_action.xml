@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plus actions: an arrow, play another card -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24" >
+
+    <path
+        android:fillColor="@color/symbolAction"
+        android:pathData="M3.5,3h10.2a2,2 0 0 1 1.5,0.7l7,7.3a1.5,1.5 0 0 1 0,2l-7,7.3a2,2 0 0 1 -1.5,0.7h-10.2a2,2 0 0 1 -2,-2v-14a2,2 0 0 1 2,-2z"
+        android:strokeColor="@color/symbolActionEdge"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+
+</vector>

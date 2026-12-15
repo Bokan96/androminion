@@ -105,12 +105,11 @@ try {
             $dir = Join-Path $PSScriptRoot 'build\screenshots'
             New-Item -ItemType Directory -Force $dir | Out-Null
             $file = Join-Path $dir "$name.png"
-            $remote = '/data/local/tmp/androminion-shot.png'
-            & $adb @adbArgs shell screencap -p $remote
+            # The connection can drop for a moment right after an install
+            & $adb @adbArgs wait-for-device
+            # Through cmd, because PowerShell 5.1 would corrupt the binary output
+            cmd /c "`"$adb`" $adbArgs exec-out screencap -p > `"$file`""
             Assert-Success 'Screenshot'
-            & $adb @adbArgs pull $remote $file | Out-Null
-            Assert-Success 'Copying the screenshot'
-            & $adb @adbArgs shell rm $remote
             $file
         }
         'sim' {

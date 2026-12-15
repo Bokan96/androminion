@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <dimen name="cardWidth">72dp</dimen>
     <dimen name="margin_gamelog">2dp</dimen>
-    <dimen name="margin_cards">2dp</dimen>
-    <dimen name="margin_supply">4dp</dimen>
-    <dimen name="margin_hands">4dp</dimen>
+    <dimen name="margin_cards">4dp</dimen>
+    <dimen name="margin_supply">8dp</dimen>
     <dimen name="margin_menus">6dp</dimen>
+
+    <!-- Space left and right of the buttons in the main menu, and of the sections in the new game screen -->
+    <dimen name="menu_side_padding">32dp</dimen>
+    <dimen name="menu_title">40sp</dimen>
+    <dimen name="page_side_padding">12dp</dimen>
+
+    <!-- Tile heights are a multiple of this, see CardView.getTileHeight(). Android enlarges small sizes more than
+         big ones when the player wants bigger text, so a height of 48sp would not grow along with the text. -->
+    <dimen name="tile_unit">10sp</dimen>
 
 </resources>

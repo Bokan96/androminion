@@ -125,12 +125,12 @@
     
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Iniciar Juego</string>
-    <string name="select_gametype">Tipo de juego:</string>
+    <string name="select_gametype">Tipo de juego</string>
     <string name="game_type_random">Al azar</string>
     <string name="game_type_preset">Por defecto</string>
     <string name="game_type_last">Último jugado</string>
     <string name="game_type_specified">Cartas Seleccionadas</string>
-    <string name="select_non_kingdom_cards">Cartas no de reino:</string>
+    <string name="select_non_kingdom_cards">Cartas no de reino</string>
     <string name="random_non_kingdom_default">Por defecto</string>
     <string name="random_all_cards">Todas las cartas</string>
     <string name="include_platinum_colony">Platino/Colonia: </string>
@@ -153,7 +153,7 @@
     <string name="random_include_projects">Proyectos: </string>
     <string name="random_include_landmarks">Marcas: </string>
     <string name="random_include_ways">Caminos: </string>
-    <string name="select_kingdom_cards">Cartas de reino de: </string>
+    <string name="select_kingdom_cards">Cartas de reino de</string>
     <string name="random_expansions">Expansiones</string>
     <string name="random_expansions_select_all">Todas las seleccionadas</string>
     <string name="random_expansions_select_x">%1$s</string>
@@ -161,7 +161,7 @@
     <string name="random_expansion_allocation_random">Al azar</string>
     <string name="random_expansion_allocation_even">Uniformemente</string>
     <string name="random_expansion_allocation_proportional">Proporcionalmente</string>
-    <string name="select_players">Jugadores:</string>
+    <string name="select_players">Jugadores</string>
     <string name="random_players">Al azar</string>
 	<string name="probability_2_players">Probabilidad de 2 jugadores</string>
 	<string name="probability_3_4_players">Probabilidad de 3–4 jugadores</string>
@@ -238,7 +238,7 @@
     <string name="final_game_time">Duración de la partida: %1$s</string>
     <string name="potion_cost_initial">p</string>
     <string name="accept">Aceptar</string>
-    <string name="order_cards_summary">Arrastra y suelta \nlas cartas para \nrecolocarlas.</string>
+    <string name="order_cards_summary">Arrastra las cartas para cambiar su orden.</string>
     <string name="trash_header">Eliminadas:</string>
     <string name="blackMarket_header">M. Negro:</string>
     <string name="inheritance_header">Herencia:</string>

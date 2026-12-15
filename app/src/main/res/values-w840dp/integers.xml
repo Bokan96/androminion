@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="columns_kingdom">5</integer>
+    <integer name="columns_squares">10</integer>
+    <integer name="columns_cards">7</integer>
+</resources>

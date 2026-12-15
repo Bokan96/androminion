@@ -123,12 +123,12 @@
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Start Game</string>
-    <string name="select_gametype">Game type:</string>
+    <string name="select_gametype">Game type</string>
     <string name="game_type_random">Random</string>
     <string name="game_type_preset">Preset</string>
     <string name="game_type_last">Last played</string>
     <string name="game_type_specified">Specified cards</string>
-    <string name="select_non_kingdom_cards">Non-Kingdom cards:</string>
+    <string name="select_non_kingdom_cards">Non-Kingdom cards</string>
     <string name="random_non_kingdom_default">Default</string>
     <string name="random_all_cards">All cards</string>
     <string name="include_platinum_colony">Platinum/Colony: </string>
@@ -151,7 +151,7 @@
     <string name="random_include_projects">Projects: </string>
     <string name="random_include_landmarks">Landmarks: </string>
     <string name="random_include_ways">Ways: </string>
-    <string name="select_kingdom_cards">Kingdom cards from: </string>
+    <string name="select_kingdom_cards">Kingdom cards from</string>
     <string name="random_expansions">Expansions</string>
     <string name="random_expansions_select_all">All selected</string>
     <string name="random_expansions_select_x">%1$s</string>
@@ -159,7 +159,7 @@
     <string name="random_expansion_allocation_random" tools:ignore="UnusedResources">Randomly</string>
     <string name="random_expansion_allocation_even" tools:ignore="UnusedResources">Evenly</string>
     <string name="random_expansion_allocation_proportional" tools:ignore="UnusedResources">Proportionally</string>
-    <string name="select_players">Players:</string>
+    <string name="select_players">Players</string>
 	<string name="random_players">Random</string>
 	<string name="probability_2_players">Chance of 2 players</string>
 	<string name="probability_3_4_players">Chance of 3–4 players</string>
@@ -236,7 +236,7 @@
     <string name="final_game_time">Game time: %1$s</string>
     <string name="potion_cost_initial">p</string>
     <string name="accept">Accept</string>
-    <string name="order_cards_summary">Drag/drop\nthe cards to\nrearrange\ntheir order.</string>
+    <string name="order_cards_summary">Drag the cards to change their order.</string>
     <string name="trash_header">Trash:</string>
     <string name="blackMarket_header">Bl. Market:</string>
     <string name="inheritance_header">Inherit:</string>

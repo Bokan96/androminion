@@ -50,10 +50,9 @@
     <string name="exitonback_pref_title">戻るボタンで終了</string>
     <string name="pref_viewstyle_title">ユーザーインタフェーススタイル</string>
     <string-array name="viewstyle_names">
-        <item>Classic</item>
-        <item>Simple</item>
-        <item>Descriptive</item>
-        <item>Condensed</item>
+		<item>タイル</item>
+		<item>コンパクト</item>
+		<item>タイル（ルール文つき）</item>
     </string-array>
     <string name="showenglishnames_pref_title">英語名の表示</string>
     <string name="showenglishnames_pref_summary">カッコ内に英語名を表示する</string>

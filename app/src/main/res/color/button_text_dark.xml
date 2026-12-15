@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Toggle buttons that are on -->
+    <item android:color="@color/dark_accent" android:state_checked="true" />
+    <item android:color="#80F4EADB" android:state_enabled="false" />
+    <item android:color="#F4EADB" />
+</selector>

@@ -541,41 +541,48 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		String player = getString(R.string.player);
 		ArrayAdapter<String> adapter = createArrayAdapter(players);
 
-		((TextView) mView.findViewById(R.id.txtPlayer1)).setText(player + "1:  ");
+		((TextView) mView.findViewById(R.id.txtPlayer1)).setText(player + " 1");
 
 		players = new ArrayList<String>(players);
 		players.add(getString(R.string.none_game_start));
 		adapter = createArrayAdapter(players);
 
-		((TextView) mView.findViewById(R.id.txtPlayer2)).setText(player + "2:  ");
-		mPlayer2.setPrompt(player + "2");
+		((TextView) mView.findViewById(R.id.txtPlayer2)).setText(player + " 2");
+		mPlayer2.setPrompt(player + " 2");
 		mPlayer2.setAdapter(adapter);
-		mPlayer2.setSelection(adapter.getPosition(mPrefs.getString("gamePref2", getString(R.string.none_game_start))));
+		selectPlayer(mPlayer2, adapter, "gamePref2");
 
-		((TextView) mView.findViewById(R.id.txtPlayer3)).setText(player + "3:  ");
-		mPlayer3.setPrompt(player + "3");
+		((TextView) mView.findViewById(R.id.txtPlayer3)).setText(player + " 3");
+		mPlayer3.setPrompt(player + " 3");
 		mPlayer3.setAdapter(adapter);
-		mPlayer3.setSelection(adapter.getPosition(mPrefs.getString("gamePref3", getString(R.string.none_game_start))));
+		selectPlayer(mPlayer3, adapter, "gamePref3");
 
-		((TextView) mView.findViewById(R.id.txtPlayer4)).setText(player + "4:  ");
-		mPlayer4.setPrompt(player + "4");
+		((TextView) mView.findViewById(R.id.txtPlayer4)).setText(player + " 4");
+		mPlayer4.setPrompt(player + " 4");
 		mPlayer4.setAdapter(adapter);
-		mPlayer4.setSelection(adapter.getPosition(mPrefs.getString("gamePref4", getString(R.string.none_game_start))));
+		selectPlayer(mPlayer4, adapter, "gamePref4");
 
-		((TextView) mView.findViewById(R.id.txtPlayer5)).setText(player + "5:  ");
-		mPlayer5.setPrompt(player + "5");
+		((TextView) mView.findViewById(R.id.txtPlayer5)).setText(player + " 5");
+		mPlayer5.setPrompt(player + " 5");
 		mPlayer5.setAdapter(adapter);
-		mPlayer5.setSelection(adapter.getPosition(mPrefs.getString("gamePref5", getString(R.string.none_game_start))));
+		selectPlayer(mPlayer5, adapter, "gamePref5");
 
-		((TextView) mView.findViewById(R.id.txtPlayer6)).setText(player + "6:  ");
-		mPlayer6.setPrompt(player + "6");
+		((TextView) mView.findViewById(R.id.txtPlayer6)).setText(player + " 6");
+		mPlayer6.setPrompt(player + " 6");
 		mPlayer6.setAdapter(adapter);
-		mPlayer6.setSelection(adapter.getPosition(mPrefs.getString("gamePref6", getString(R.string.none_game_start))));
+		selectPlayer(mPlayer6, adapter, "gamePref6");
 
 		updateVisibility();
 		updatePlayersVisibility();
 
 		return mView;
+	}
+
+	/** Selects the player that was used last time, or nobody */
+	private void selectPlayer(Spinner spinner, ArrayAdapter<String> adapter, String pref) {
+		int position = adapter.getPosition(mPrefs.getString(pref, getString(R.string.none_game_start)));
+		// "None" is saved in the language of that time, so it isn't found after changing the language. It is the last item.
+		spinner.setSelection(position >= 0 ? position : adapter.getCount() - 1);
 	}
 
 	private Expansion getBaseEdition() {

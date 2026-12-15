@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plus buys: a shopping bag -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24" >
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M8,8v-2.5a4,4 0 0 1 8,0v2.5"
+        android:strokeColor="@color/symbolBuy"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+
+    <path
+        android:fillColor="@color/symbolBuy"
+        android:pathData="M4,7.5h16l1.6,13.2a1.8,1.8 0 0 1 -1.8,2h-15.6a1.8,1.8 0 0 1 -1.8,-2z"
+        android:strokeColor="@color/symbolBuyEdge"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+
+</vector>

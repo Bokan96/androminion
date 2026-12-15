@@ -95,10 +95,9 @@
 	<string name="card_display_pref_title">Affichage des cartes</string>
 	<string name="pref_viewstyle_title">Style de carte</string>
 	<string-array name="viewstyle_names">
-		<item>Classique</item>
-		<item>Simple</item>
-		<item>Détaillée</item>
-		<item>Condensée</item>
+		<item>Tuiles</item>
+		<item>Compact</item>
+		<item>Tuiles avec le texte des règles</item>
 	</string-array>
 	<string name="autodownload_pref_title">Télécharger les images</string>
 	<string name="autodownload_pref_summary">En arrière-plan, télécharge sur la carte SD l\'image de la carte en anglais lorsque son descriptif est affiché</string>

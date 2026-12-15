@@ -1,36 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <color name="cardDefaultTextColor">#FFF</color>
-    <color name="cardDefaultBackgroundColor">#000</color>
-    <color name="cardDefaultTextBackgroundColor">#0000</color>
-    <color name="cardInverseTextColor">#000</color>
-    <color name="cardCostTextColor">#000</color>
-    <color name="cardDebtCostTextColor">#FFF</color>
-    <color name="cardAttack">#FF8060</color>
-    <color name="cardAttackInverse">#6F1F0D</color>
-    <color name="cardReaction">#0070CC</color>
-    <color name="cardDuration">#FF8C00</color>
-    <color name="cardVictory">#32CD32</color>
-    <color name="cardShelter">#ED4C3B</color>
-    <color name="cardTreasure">#DBDB70</color>
-    <color name="cardCopper">#CFB53B</color>
-    <color name="cardSilver">#C0C0C0</color>
-    <color name="cardGold">#FFFF00</color>
-    <color name="cardPlatinum">#FFFFFF</color>
-    <color name="cardPotion">#33CCFF</color>
-    <color name="cardCurse">#9400D3</color>
-    <color name="cardRuins">#806F49</color>
-    <color name="cardEvent">#B0AFA7</color>
-    <color name="cardLandmark">#64B789</color>
-    <color name="cardReserve">#DDC492</color>
-    <color name="cardNight">#444444</color>
-    <color name="cardProject">#ECB6B1</color>
-    <color name="cardWay">#97DAF6</color>
+    <!-- Dark tabletop -->
+    <color name="dark_tableTop">#241A13</color>
+    <color name="dark_tableBottom">#15100C</color>
+    <color name="dark_panel">#2B2018</color>
+    <color name="dark_tile">#33271D</color>
+    <color name="dark_tileBorder">#5E4732</color>
+    <color name="dark_text">#F4EADB</color>
+    <color name="dark_textMuted">#C2B196</color>
+    <color name="dark_accent">#E0AE4A</color>
+    <color name="dark_disabled">#3D2F24</color>
+
+    <!-- Light tabletop -->
+    <color name="light_tableTop">#EFE6D6</color>
+    <color name="light_tableBottom">#E2D5BF</color>
+    <color name="light_panel">#F7F0E3</color>
+    <color name="light_tile">#FFFBF2</color>
+    <color name="light_tileBorder">#BBA782</color>
+    <color name="light_text">#2A2017</color>
+    <color name="light_textMuted">#66553F</color>
+    <color name="light_accent">#80520E</color>
+    <color name="light_disabled">#DDD0B8</color>
+
+    <!-- Card types: the stripe on the left of a tile, also used to tint it -->
+    <color name="cardAction">#CDBFAA</color>
+    <color name="cardAttack">#E2694F</color>
+    <color name="cardReaction">#5AA6E6</color>
+    <color name="cardDuration">#F0913A</color>
+    <color name="cardVictory">#63BC63</color>
+    <color name="cardShelter">#D9695A</color>
+    <color name="cardTreasure">#E3C357</color>
+    <color name="cardCopper">#C98146</color>
+    <color name="cardSilver">#C4CCD4</color>
+    <color name="cardGold">#F0C63C</color>
+    <color name="cardPlatinum">#E9EEF2</color>
+    <color name="cardPotion">#5CC4E8</color>
+    <color name="cardCurse">#A97BDB</color>
+    <color name="cardRuins">#A08C5F</color>
+    <color name="cardEvent">#8FA9BA</color>
+    <color name="cardLandmark">#6FBF94</color>
+    <color name="cardReserve">#D8BC87</color>
+    <color name="cardNight">#7F8FC0</color>
+    <color name="cardProject">#E39E98</color>
+    <color name="cardWay">#8FD0EC</color>
+
+    <!-- Cost coins and tokens -->
+    <color name="coin">#E8BE45</color>
+    <color name="coinEdge">#9C7519</color>
+    <color name="coinText">#201607</color>
+    <color name="symbolCard">#F1E6D0</color>
+    <color name="symbolCardEdge">#8C7654</color>
+    <color name="symbolAction">#8CC6EA</color>
+    <color name="symbolActionEdge">#2C6488</color>
+    <color name="symbolBuy">#97D089</color>
+    <color name="symbolBuyEdge">#3A7434</color>
+    <color name="debtCoin">#B4402F</color>
+    <color name="debtCoinText">#FFFFFF</color>
+    <color name="potionCoin">#5CC4E8</color>
+
+    <!-- Borders of special piles -->
+    <color name="baneBorder">#9999FF</color>
     <color name="stashBorder">#E84C4C</color>
-    <color name="stashTextLight">#E84C4C</color>
-    <color name="stashTextDark">#E84C4C</color>
-    <color name="castleBorder">#4C4CE8</color>
+    <color name="stashTextLight">#FF8A80</color>
+    <color name="stashTextDark">#B3261E</color>
 
     <color name="player1Color">#d9562b</color>
     <color name="player2Color">#508db9</color>
@@ -38,13 +71,11 @@
     <color name="player4Color">#24ad4c</color>
     <color name="player5Color">#f2982a</color>
     <color name="player6Color">#dadbdc</color>
-    
     <color name="player1LineColor">#a44121</color>
     <color name="player2LineColor">#3b6888</color>
     <color name="player3LineColor">#b5a92e</color>
     <color name="player4LineColor">#1c883c</color>
     <color name="player5LineColor">#c47b22</color>
     <color name="player6LineColor">#abacad</color>
-    
 
 </resources>

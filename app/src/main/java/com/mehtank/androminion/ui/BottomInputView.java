@@ -1,5 +1,6 @@
 package com.mehtank.androminion.ui;
 
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -33,8 +34,16 @@ public abstract class BottomInputView extends RelativeLayout implements OnClickL
 		this.top = top;
 
 		LayoutInflater.from(top).inflate(R.layout.view_bottominput, this, true); // title
-		setBackgroundResource(R.drawable.solidround); // frame
-		setLayoutParams(new FrameLayout.LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+		TypedValue background = new TypedValue();
+		top.getTheme().resolveAttribute(R.attr.panelBackground, background, true);
+		setBackgroundResource(background.resourceId);
+		setClickable(true); // don't let taps through to the cards below
+		FrameLayout.LayoutParams position = new FrameLayout.LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+		// Keep the hand visible, it often matters for the choice
+		View hand = top.findViewById(R.id.myCardView);
+		if (hand != null && hand.isShown())
+			position.bottomMargin = ((View) hand.getParent()).getHeight() - hand.getTop();
+		setLayoutParams(position);
 		title = (TextView) findViewById(R.id.title);
 		title.setText(header);
 		title.setOnClickListener(this);

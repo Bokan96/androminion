@@ -123,12 +123,12 @@
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Paramètres de la partie</string>
-    <string name="select_gametype">Sélectionner un type de partie:</string>
+    <string name="select_gametype">Sélectionner un type de partie</string>
     <string name="game_type_random">Aléatoire</string>
     <string name="game_type_preset">Présélection</string>
     <string name="game_type_last">Dernière jouée</string>
     <string name="game_type_specified">Cartes spécifiées</string>
-    <string name="select_non_kingdom_cards">Cartes autre que Royaume:</string>
+    <string name="select_non_kingdom_cards">Cartes autre que Royaume</string>
     <string name="random_non_kingdom_default">Défaut</string>
     <string name="random_all_cards">Toutes les cartes</string>
     <string name="include_platinum_colony">Platine/Colonie: </string>
@@ -151,7 +151,7 @@
     <string name="random_include_projects">Projets: </string>
     <string name="random_include_landmarks">Jalons: </string>
     <string name="random_include_ways">Voies: </string>
-    <string name="select_kingdom_cards">Cartes Royaume de: </string>
+    <string name="select_kingdom_cards">Cartes Royaume de</string>
     <string name="random_expansions">Extensions</string>
     <string name="random_expansions_select_all">Tout sélectionner</string>
     <string name="random_expansions_select_x">%1$s</string>
@@ -159,7 +159,7 @@
     <string name="random_expansion_allocation_random" tools:ignore="UnusedResources">Au hasard</string>
     <string name="random_expansion_allocation_even" tools:ignore="UnusedResources">Uniformément</string>
     <string name="random_expansion_allocation_proportional" tools:ignore="UnusedResources">Proportionnellement</string>
-    <string name="select_players">Sélectionner les joueurs:</string>
+    <string name="select_players">Sélectionner les joueurs</string>
 	<string name="random_players">Aléatoires</string>
 	<string name="probability_2_players">Probabilité 2 joueurs</string>
 	<string name="probability_3_4_players">Probabilité 3-4 joueurs</string>
@@ -236,7 +236,7 @@
     <string name="final_game_time">Durée de la partie: %1$s</string>
     <string name="potion_cost_initial">p</string>
     <string name="accept">Accepter</string>
-    <string name="order_cards_summary">Glisser/déposer\nles cartes pour\nréarranger\nleur ordre.</string>
+    <string name="order_cards_summary">Faites glisser les cartes pour changer leur ordre.</string>
     <string name="trash_header">Rebut:</string>
     <string name="blackMarket_header">Marché noir:</string>
     <string name="inheritance_header">Héritage:</string>

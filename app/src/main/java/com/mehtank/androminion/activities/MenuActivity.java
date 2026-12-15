@@ -73,7 +73,21 @@ OnStartGameListener {
             editor.commit();
         }
 
+        // A card style that doesn't exist any more
+        if ("viewstyle-classic".equals(pref.getString("viewstyle", null))) {
+            pref.edit().putString("viewstyle", "viewstyle-simple").apply();
+        }
+
         super.onCreate(savedInstanceState);
+
+        // Depending on how the app was first opened, Android may put a second menu on top of a running game
+        // when the player taps the app's icon. Close that menu, so that the player returns to the game.
+        if (!isTaskRoot() && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER)
+                && Intent.ACTION_MAIN.equals(getIntent().getAction())) {
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_menu);
 
         if (findViewById(R.id.fragment_content) != null) {
@@ -89,6 +103,8 @@ OnStartGameListener {
             if (savedInstanceState != null) {
                 mState = savedInstanceState.getInt("mState");
             }
+        } else if (getSupportActionBar() != null) {
+            getSupportActionBar().hide(); // the menu already shows the name of the app
         }
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         if (!prefs.getString("LastVersion", "None").equals(getString(R.string.version))) {
@@ -166,6 +182,8 @@ OnStartGameListener {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         LinearLayout vg = new LinearLayout(this);
         vg.setOrientation(LinearLayout.VERTICAL);
+        int padding = (int) (22 * getResources().getDisplayMetrics().density);
+        vg.setPadding(padding, 0, padding, 0);
         final EditText name = new EditText(this);
         name.setSingleLine();
         name.setText(prefs.getString("name", GameActivity.DEFAULT_NAME));

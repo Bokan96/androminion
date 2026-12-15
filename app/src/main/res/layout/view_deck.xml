@@ -9,14 +9,15 @@
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_alignParentTop="true"
-        android:textSize="12sp" />
+        android:singleLine="true"
+        android:textSize="13sp" />
 
     <LinearLayout 
         android:id="@+id/counts"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:layout_below="@+id/name">
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true">
     
         <TextView
 	        android:id="@+id/countsPrefix"
@@ -52,8 +53,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:layout_alignParentRight="true"
-        android:gravity="right">
+        android:layout_marginLeft="6dp"
+        android:layout_toLeftOf="@id/counts"
+        android:layout_toRightOf="@id/name">
     
     <TextView
         android:id="@+id/minusOneCoinToken"

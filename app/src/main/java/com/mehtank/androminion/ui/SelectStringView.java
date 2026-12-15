@@ -51,7 +51,6 @@ public class SelectStringView extends BottomInputView implements AdapterView.OnI
     protected View makeContentView(GameActivity activity) {
         lv = new ListView(top);
         lv.setOnItemClickListener(this);
-        lv.setBackgroundDrawable(getResources().getDrawable(R.drawable.bottominputviewborder));
 
         return lv;
     }
