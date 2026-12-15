@@ -107,9 +107,8 @@ public class CardImplGuilds extends CardImpl {
             toDiscard = cards.get(0);
         }
 
+        toDiscard = Util.takeCard(cards, toDiscard);
         currentPlayer.discard(toDiscard, this, context);
-
-        cards.remove(toDiscard);
 
         if (cards.size() > 0) {
             for(Card c : cards) {
@@ -246,7 +245,7 @@ public class CardImplGuilds extends CardImpl {
                     Card cardToTopDeck = context.player.herald_cardTopDeck(context, options.toArray(new Card[options.size()]));
 
                     if (cardToTopDeck != null) {
-                        currentPlayer.discard.remove(cardToTopDeck);
+                        cardToTopDeck = currentPlayer.discard.take(cardToTopDeck);
                         currentPlayer.putOnTopOfDeck(cardToTopDeck);
                     }
                 }
@@ -314,7 +313,7 @@ public class CardImplGuilds extends CardImpl {
             Card toDiscard = currentPlayer.controlPlayer.plaza_treasureToDiscard(context);
 
             if (toDiscard != null && currentPlayer.hand.contains(toDiscard) && toDiscard.is(Type.Treasure, currentPlayer, context)) {
-                currentPlayer.hand.remove(toDiscard);
+                toDiscard = currentPlayer.hand.take(toDiscard);
                 currentPlayer.reveal(toDiscard, this, context);
                 currentPlayer.discard(toDiscard, this, context);
                 currentPlayer.gainGuildsCoinTokens(1, context, Cards.plaza);
@@ -355,7 +354,10 @@ public class CardImplGuilds extends CardImpl {
                 if (value >= 0 || debt >= 0 || potion) {
                     for (int i = 0; i < 2; ++i) {
                     	card = currentPlayer.controlPlayer.stonemason_cardToGain(context, value, debt, potion);
-                    	if (card == null || !(card.getCost(context) < value || card.getDebtCost(context) < debt || (!card.costPotion() && potion) &&
+                    	if (card == null) {
+                    		break; // nothing cheaper is available
+                    	}
+                    	if (!(card.getCost(context) < value || card.getDebtCost(context) < debt || (!card.costPotion() && potion) &&
                         		card.getCost(context) <= value && card.getDebtCost(context) <= value && (!card.costPotion() || potion))) {
                         	Util.playerError(currentPlayer, "Stone Mason card gain #" + i + " error, card does not cost less.");
                         } else if (card != null) {
@@ -374,10 +376,12 @@ public class CardImplGuilds extends CardImpl {
             // Gain two action cards each costing the amount overpaid
         	for (int i = 1; i <= 2; ++i) {
 	            Card c = context.player.stonemason_cardToGainOverpay(context, context.overpayAmount, (context.overpayPotions > 0 ? true : false));
-	            if (c == null || c.getCost(context) != context.overpayAmount || c.getDebtCost(context) != 0 || (c.costPotion() || !(context.overpayPotions > 0))) {
-	            	Util.playerError(context.player, "Stone Mason overpay gain #" + i + " error, card is wrong cost.");
+	            if (c == null) {
+	            	break; // no Action card has exactly this cost
 	            }
-	            if (c != null) {
+	            if (c.getCost(context) != context.overpayAmount || c.getDebtCost(context) != 0 || c.costPotion() != (context.overpayPotions > 0)) {
+	            	Util.playerError(context.player, "Stone Mason overpay gain #" + i + " error, card is wrong cost.");
+	            } else {
 		            if (context.player.gainNewCard(c, this, context) == null) {
 		                Util.playerError(context.player, "Stone Mason overpay gain #" + i + " error, pile is empty or card is not in the game.");
 		            }
@@ -402,7 +406,7 @@ public class CardImplGuilds extends CardImpl {
                         if (player.hand.size() >= 5) {
                             if (player.hand.contains(card)) {
                                 Card c2 = player.hand.get(card);
-                                player.hand.remove(c2);
+                                c2 = player.hand.take(c2);
                                 player.discard(c2, this, playerContext);
                             } else {
                                 for (Card c : player.getHand()) {

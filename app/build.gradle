@@ -2,6 +2,30 @@ plugins {
     id 'com.android.application'
 }
 
+// Optional: bundle card images from a folder on this computer. Set cardImages.dir in local.properties.
+// The images are copyrighted, so they are only copied into the build output and never into the repository.
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { localProperties.load(it) }
+}
+def cardImagesDir = localProperties.getProperty('cardImages.dir')
+def cardImageAssets = layout.buildDirectory.dir('generated/cardImages')
+
+def bundleCardImages = tasks.register('bundleCardImages', Sync) {
+    into cardImageAssets
+    if (cardImagesDir && file(cardImagesDir).isDirectory()) {
+        from(cardImagesDir) {
+            include '*.jpg'
+            into 'cards'
+            // "Abandoned_Mine.jpg" -> "abandonedmine.jpg", the name the app looks for
+            rename { it.substring(0, it.length() - 4).toLowerCase(Locale.ROOT).replaceAll('[^a-z0-9]', '') + '.jpg' }
+        }
+    } else if (cardImagesDir) {
+        logger.warn("cardImages.dir does not exist, building without card images: ${cardImagesDir}")
+    }
+}
+
 android {
     namespace 'com.mehtank.androminion'
     compileSdkVersion 36
@@ -43,11 +67,16 @@ android {
             }
         }
     }
+    sourceSets {
+        main.assets.srcDir cardImageAssets
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
+preBuild.dependsOn bundleCardImages
 
 dependencies {
     implementation project(path: ':vdom')

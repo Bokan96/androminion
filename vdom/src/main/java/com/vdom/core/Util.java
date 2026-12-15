@@ -352,8 +352,8 @@ public class Util {
                 }
 
                 for (int i = cards.length - 1; i >= 0; i--) {
+                    cards[i] = player.hand.take(cards[i]);
                     player.putOnTopOfDeck(cards[i]);
-                    player.hand.remove(cards[i]);
                 }
             }
         }
@@ -371,7 +371,7 @@ public class Util {
         }
 
         if (horseTraders != null) {
-            player.hand.remove(horseTraders);
+            horseTraders = player.hand.take(horseTraders);
             player.horseTraders.add(horseTraders);
             return true;
         }
@@ -390,7 +390,7 @@ public class Util {
         
         if (beggar != null) {
             if (player.controlPlayer.beggar_shouldDiscard(context, responsible)) {
-                player.hand.remove(player.hand.indexOf(beggar), false);
+                beggar = player.hand.take(beggar);
                 player.discard(beggar, responsible, context);
                 player.gainNewCard(Cards.silver, beggar, context);
                 player.gainNewCard(Cards.silver, beggar, context);
@@ -459,8 +459,8 @@ public class Util {
                 }
 
                 for (int i = cards.length - 1; i >= 0; i--) {
+                    cards[i] = player.hand.take(cards[i]);
                     player.discard(cards[i], reactionCard, context);
-                    player.hand.remove(cards[i]);
                 }
             }
         }
@@ -565,6 +565,26 @@ public class Util {
         return cards[cards.length - 1];
     }
     
+    /**
+     * Removes this exact card from the list if it is there, otherwise the first card with the same name.
+     * Returns the card that was removed, or null if there was no match.
+     */
+    static Card removeCard(List<Card> cards, Card card) {
+        for (int i = 0; i < cards.size(); i++) {
+            if (cards.get(i) == card) {
+                return cards.remove(i);
+            }
+        }
+        int index = cards.indexOf(card);
+        return index == -1 ? null : cards.remove(index);
+    }
+
+    /** Like {@link CardList#take(Card)}, for cards that are held in a plain list. */
+    static Card takeCard(List<Card> cards, Card choice) {
+        Card taken = removeCard(cards, choice);
+        return taken != null ? taken : choice;
+    }
+
     public static Card randomCard(ArrayList<Card> list) {
         if(list == null || list.size() == 0) {
             return null;

@@ -162,6 +162,10 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
 
         // Hack to notify that "All" was selected
         if(tempCards.length == 0) {
+            // "Play" was pressed without selecting the only card that can be played
+            if (sco.pickType == PickType.PLAY && handList.size() == 1) {
+                return new Card[] { handList.get(0) };
+            }
             return tempCards;
         }
 
@@ -3282,7 +3286,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return super.teacher_actionCardPileToHaveToken(context, token);
         }
     	SelectCardOptions sco = new SelectCardOptions().applyOptionsToPile().allowEmpty().token(token)
-                .isAction().noTokens().setCardResponsible(Cards.teacher);
+                .isAction().isSupplyCard().noTokens().setCardResponsible(Cards.teacher);
         return getFromTable(context, sco, true);
     }
     
@@ -3365,7 +3369,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return super.ferry_actionCardPileToHaveToken(context);
         }
     	SelectCardOptions sco = new SelectCardOptions().applyOptionsToPile().allowEmpty()
-                .isAction().setCardResponsible(Cards.ferry);
+                .isAction().isSupplyCard().setCardResponsible(Cards.ferry);
         return getFromTable(context, sco, true);
     }
     
@@ -3386,7 +3390,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return super.lostArts_actionCardPileToHaveToken(context);
         }
     	SelectCardOptions sco = new SelectCardOptions().applyOptionsToPile().allowEmpty()
-                .isAction().setCardResponsible(Cards.lostArts);
+                .isAction().isSupplyCard().setCardResponsible(Cards.lostArts);
         return getFromTable(context, sco, true);
     }
     
@@ -3396,7 +3400,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return super.pathfinding_actionCardPileToHaveToken(context);
         }
     	SelectCardOptions sco = new SelectCardOptions().applyOptionsToPile().allowEmpty()
-                .isAction().setCardResponsible(Cards.pathfinding);
+                .isAction().isSupplyCard().setCardResponsible(Cards.pathfinding);
         return getFromTable(context, sco, true);
     }
     
@@ -3417,7 +3421,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return super.plan_actionCardPileToHaveToken(context);
         }
     	SelectCardOptions sco = new SelectCardOptions().applyOptionsToPile().allowEmpty()
-                .isAction().setCardResponsible(Cards.plan);
+                .isAction().isSupplyCard().setCardResponsible(Cards.plan);
         return getFromTable(context, sco, true);
     }
     
@@ -3508,7 +3512,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return super.training_actionCardPileToHaveToken(context);
         }
     	SelectCardOptions sco = new SelectCardOptions().applyOptionsToPile().allowEmpty()
-                .isAction().setCardResponsible(Cards.training);
+                .isAction().isSupplyCard().setCardResponsible(Cards.training);
         return getFromTable(context, sco, true);
     }
     

@@ -281,7 +281,8 @@ public class CardImplProsperity extends CardImpl {
         }
 
         while (!toDiscard.isEmpty()) {
-            player.discard(toDiscard.remove(0), this, null);
+            // Needs the context: discarding can trigger reactions such as Faithful Hound
+            player.discard(toDiscard.remove(0), this, context);
         }
     }
     
@@ -314,7 +315,7 @@ public class CardImplProsperity extends CardImpl {
                 }
 
                 if (curseCard != null && (player).controlPlayer.mountebank_attack_shouldDiscardCurse(playerContext)) {
-                    player.hand.remove(curseCard);
+                    curseCard = player.hand.take(curseCard);
                     player.discard(curseCard, this, playerContext);
                 } else {
                     player.gainNewCard(Cards.curse, this, playerContext);

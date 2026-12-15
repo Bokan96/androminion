@@ -1024,7 +1024,11 @@ public class Game {
                         action.play(this, (MoveContext) context, true);
                     } else {
                         Util.debug("Error:Invalid action selected");
-                        // action = null;
+                        // An AI would give the same answer forever, so end its action phase.
+                        if (player.controlPlayer.isAi()) {
+                            action = null;
+                            actionCards.clear();
+                        }
                     }
                 }
             }
@@ -1751,8 +1755,9 @@ public class Game {
 		}
 		if (!hasAction) return;
 		Card toDiscard = player.controlPlayer.arena_cardToDiscard(context);
-		if (toDiscard != null && (!player.getHand().contains(toDiscard) || toDiscard.is(Type.Action, player))) {
+		if (toDiscard != null && (!player.getHand().contains(toDiscard) || !toDiscard.is(Type.Action, player))) {
 			Util.playerError(player, "Arena - invalid card specified, ignoring.");
+			return;
 		}
 		if (toDiscard == null) return;
 		player.discard(player.getHand().remove(player.getHand().indexOf(toDiscard)), Cards.arena, context);
@@ -2548,8 +2553,12 @@ public class Game {
             card = takeFromPileCheckGetTop(buy, context);
         }
 
+        // An on-buy effect such as Talisman may have taken the last copy, so there is nothing left to gain.
+        // Black Market cards are not on a normal pile, so for them null is expected.
+        boolean nothingLeftToGain = card == null && !Cards.isBlackMarketCard(buy);
+
         // Gain card after buying - event handler will deposit in appropriate location
-        if (buy != null && !(buy.is(Type.Event) || buy.is(Type.Project))) {
+        if (buy != null && !nothingLeftToGain && !(buy.is(Type.Event) || buy.is(Type.Project))) {
         	GameEvent gainEvent = new GameEvent(GameEvent.EventType.CardObtained, (MoveContext) context);
             gainEvent.card = (card == null) ? buy : card;
             gainEvent.responsible = (card != null && card != buy) ? Cards.trader : null;
@@ -2883,12 +2892,12 @@ public class Game {
     	} else {
     		boonDiscardPile.add(boon);
     	}
-    	boon.followInstructions(this, context, responsible, context.game.getCurrentPlayer(), false);
+    	boon.followInstructions(this, context, responsible, context.getPlayer(), false);
     	return boon;
     }
     
     public void recieveBoonAndDiscard(MoveContext context, Card boon, Card responsible) {
-        boon.followInstructions(this, context, responsible, context.game.getCurrentPlayer(), false);
+        boon.followInstructions(this, context, responsible, context.getPlayer(), false);
     	if (isKeepUntilCleanupBoon(boon)) {
     		if (!context.getPlayer().boonsForCleanup.contains(boon))
     			context.getPlayer().boonsForCleanup.add(boon);
@@ -2898,14 +2907,14 @@ public class Game {
     }
     
     public void recieveBoon(MoveContext context, Card boon, Card responsible) {
-        boon.followInstructions(this, context, responsible, context.game.getCurrentPlayer(), false);
+        boon.followInstructions(this, context, responsible, context.getPlayer(), false);
     }
     
     public Card receiveNextHex(MoveContext context, Card responsible) {
     	shuffleHexesIfNeeded();
     	Card hex = hexDrawPile.remove(0);
     	hexDiscardPile.add(hex);
-        hex.followInstructions(this, context, responsible, context.game.getCurrentPlayer(), false);
+        hex.followInstructions(this, context, responsible, context.getPlayer(), false);
     	return hex;
     }
     
@@ -3279,6 +3288,7 @@ public class Game {
 
     protected void initCards() {
         piles.clear();
+        placeholderPiles.clear();
         embargos.clear();
         pileVpTokens.clear();
         playerSupplyTokens.clear();
@@ -4213,7 +4223,8 @@ public class Game {
                     	}
                     }
 
-                    if (!handled && context.getPlayer().hand.contains(Cards.trader) && !event.card.equals(Cards.silver)) {
+                    // Exchanging needs a Silver to give in return
+                    if (!handled && context.getPlayer().hand.contains(Cards.trader) && !event.card.equals(Cards.silver) && !isPileEmpty(Cards.silver)) {
                         CardPile pile = getPile(event.card);
                         if (pile.isRealPile() && context.player.controlPlayer.trader_shouldGainSilverInstead(context, event.card)) {
                             context.player.reveal(Cards.trader, Cards.trader, context);
@@ -4622,7 +4633,7 @@ public class Game {
                                 playerContext.attackedPlayer = targetPlayer;
                                 Card[] cards = targetPlayer.controlPlayer.hauntedCastle_gain_cardsToPutBackOnDeck(playerContext);
                                 boolean bad = false;
-                                if (cards == null || cards.length == 2) {
+                                if (cards == null || cards.length != 2) {
                                     bad = true;
                                 } else {
                                     ArrayList<Card> copy = Util.copy(targetPlayer.hand);
@@ -4642,7 +4653,7 @@ public class Game {
                                 GameEvent topDeckEvent = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, playerContext);
                                 topDeckEvent.setPlayer(targetPlayer);
                                 for (int i = cards.length - 1; i >= 0; i--) {
-                                	targetPlayer.hand.remove(cards[i]);
+                                	cards[i] = targetPlayer.hand.take(cards[i]);
                                 	targetPlayer.putOnTopOfDeck(cards[i]);
                                 	playerContext.game.broadcastEvent(topDeckEvent);
                                 }
@@ -5077,7 +5088,11 @@ public class Game {
 
         //If the pile was specified instead of a card, take the top card from that pile.
         if (cardToGain.isPlaceholderCard() || cardToGain.isTemplateCard()) {
-            cardToGain = getPile(cardToGain).topCard();
+            CardPile pile = getPile(cardToGain);
+            if (pile == null || pile.isEmpty()) {
+                return null;
+            }
+            cardToGain = pile.topCard();
 
 
         //If the desired card is not on top of the pile, don't take a card

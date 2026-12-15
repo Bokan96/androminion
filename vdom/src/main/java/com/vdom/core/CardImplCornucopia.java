@@ -156,14 +156,14 @@ public class CardImplCornucopia extends CardImpl {
     private void hamlet(MoveContext context, Player currentPlayer) {
         Card forAction = currentPlayer.controlPlayer.hamlet_cardToDiscardForAction(context);
         if (forAction != null) {
-            currentPlayer.hand.remove(forAction);
+            forAction = currentPlayer.hand.take(forAction);
             currentPlayer.discard(forAction, this, context);
             context.addActions(1, this);
         }
 
         Card forBuy = currentPlayer.controlPlayer.hamlet_cardToDiscardForBuy(context);
         if (forBuy != null) {
-            currentPlayer.hand.remove(forBuy);
+            forBuy = currentPlayer.hand.take(forBuy);
             currentPlayer.discard(forBuy, this, context);
             context.buys++;
         }
@@ -335,7 +335,7 @@ public class CardImplCornucopia extends CardImpl {
                     currentPlayerRevealed = currentPlayer.controlPlayer.tournament_shouldRevealProvince(playerContext);
                     if (currentPlayerRevealed) {
                         currentPlayer.reveal(province, this, playerContext);
-                        player.hand.remove(province);
+                        province = player.hand.take(province);
                         currentPlayer.discard(province, this, playerContext);
                     }
                 } else {
@@ -432,8 +432,8 @@ public class CardImplCornucopia extends CardImpl {
         }
 
         for (Card card : cardsToDiscard) {
+            card = currentPlayer.hand.take(card);
             currentPlayer.discard(card, this, context);
-            currentPlayer.hand.remove(card);
         }
 
         for (Player targetPlayer : game.getPlayersInTurnOrder()) {
@@ -441,7 +441,8 @@ public class CardImplCornucopia extends CardImpl {
 				
 				Card baneCard = game.baneCard;
 				CardPile banePile = game.getPile(baneCard);
-				ArrayList<Card> baneCards = banePile.getTemplateCards();
+				// There is no Bane pile when Young Witch did not come from the normal supply
+				ArrayList<Card> baneCards = banePile == null ? null : banePile.getTemplateCards();
 
 				if (baneCards != null) {
 					for (Card card : targetPlayer.hand) {
@@ -452,7 +453,7 @@ public class CardImplCornucopia extends CardImpl {
 					}
 				}
 				
-                if (targetPlayer.hand.contains(baneCard) && game.pileSize(Cards.curse) > 0 && targetPlayer.revealBane(context)) {
+                if (baneCard != null && targetPlayer.hand.contains(baneCard) && game.pileSize(Cards.curse) > 0 && targetPlayer.revealBane(context)) {
                     targetPlayer.reveal(baneCard, this, new MoveContext(game, targetPlayer));
                 } else {
                     targetPlayer.attacked(this, context);

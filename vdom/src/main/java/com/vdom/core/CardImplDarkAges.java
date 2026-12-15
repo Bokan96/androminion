@@ -230,7 +230,7 @@ public class CardImplDarkAges extends CardImpl {
             break;
         case Fortress:
         	//TODO: if Possessed, give choice of whether to put in hand or set aside card
-            context.game.trashPile.remove(this);
+            Util.removeCard(context.game.trashPile, this);
             context.player.hand.add(this);
             break;
         case Cultist:
@@ -382,7 +382,7 @@ public class CardImplDarkAges extends CardImpl {
                     }
 
                     for (int i = 0; i < cards.length; i++) {
-                        currentPlayer.hand.remove(cards[i]);
+                        cards[i] = currentPlayer.hand.take(cards[i]);
                         currentPlayer.reveal(cards[i], this, context);
                         currentPlayer.discard(cards[i], this, context);
                     }
@@ -396,7 +396,7 @@ public class CardImplDarkAges extends CardImpl {
                             card = Util.randomCard(currentPlayer.hand);
                         }
 
-                        currentPlayer.hand.remove(card);
+                        card = currentPlayer.hand.take(card);
                         currentPlayer.putOnTopOfDeck(card);
                     }
                     break;
@@ -600,7 +600,7 @@ public class CardImplDarkAges extends CardImpl {
 
             if (toTrash != null) {
                 if (currentPlayer.discard.contains(toTrash) && (context.hermitTrashCardPile == PileSelection.ANY || context.hermitTrashCardPile == PileSelection.DISCARD)) {
-                    currentPlayer.discard.remove(toTrash);
+                    toTrash = currentPlayer.discard.take(toTrash);
                     currentPlayer.trash(toTrash, this, context);
                 } else if (currentPlayer.hand.contains(toTrash) && (context.hermitTrashCardPile == PileSelection.ANY || context.hermitTrashCardPile == PileSelection.HAND)) {
                     currentPlayer.trashFromHand(toTrash, this, context);
@@ -792,7 +792,7 @@ public class CardImplDarkAges extends CardImpl {
 
                 if (cardToDiscard != null)
                 {
-                    targetPlayer.hand.remove(cardToDiscard);
+                    cardToDiscard = targetPlayer.hand.take(cardToDiscard);
                     targetPlayer.discard(cardToDiscard, this, targetContext);
                 }
             }
@@ -899,7 +899,7 @@ public class CardImplDarkAges extends CardImpl {
                 toGain = Util.randomCard(options);
             }
 
-            game.trashPile.remove(toGain);
+            toGain = Util.takeCard(game.trashPile, toGain);
             currentPlayer.gainCardAlreadyInPlay(toGain, this, context);
         } else { // Other players trash a card
             for (Player targetPlayer : game.getPlayersInTurnOrder()) {
@@ -999,7 +999,7 @@ public class CardImplDarkAges extends CardImpl {
 
             if (card != null)
             {
-                currentPlayer.discard.remove(card);
+                card = currentPlayer.discard.take(card);
                 currentPlayer.putOnTopOfDeck(card);
                 
                 GameEvent event = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);

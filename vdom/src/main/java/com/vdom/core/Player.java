@@ -1687,7 +1687,8 @@ public abstract class Player {
                 discard.add(card);
             }
 
-            if (!commandedDiscard && context != null && context.frogCards.contains(card)) {
+            // An exchanged Traveller has already gone back to its pile
+            if (exchange == null && !commandedDiscard && context != null && context.frogCards.contains(card)) {
                 //TODO: Find way to refactor discarding such that multiple can be discarded at once
                 //      so that the cards can be reordered on the deck
                 willDiscard = false;
@@ -1809,9 +1810,7 @@ public abstract class Player {
     
     public boolean trashFromPlay(Card card, Card responsible, MoveContext context) {
     	if (!isInPlay(card)) return false;
-    	int idx = playedCards.indexOf(card);
-    	playedCards.remove(idx);
-    	trash(card, responsible, context);
+    	trash(playedCards.take(card), responsible, context);
     	return true;
     }
     
@@ -1917,9 +1916,7 @@ public abstract class Player {
     
     public boolean exileFromPlay(Card card, Card responsible, MoveContext context) {
     	if (!isInPlay(card)) return false;
-    	int idx = playedCards.indexOf(card);
-    	playedCards.remove(idx);
-    	exile(card, responsible, context);
+    	exile(playedCards.take(card), responsible, context);
     	return true;
     }
     

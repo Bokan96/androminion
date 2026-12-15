@@ -1,12 +1,28 @@
 package com.mehtank.androminion.util;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 
 import androidx.documentfile.provider.DocumentFile;
 import androidx.preference.PreferenceManager;
 
+import java.io.IOException;
+
 public class FileManager {
+
+    /**
+     * Returns a card image that was bundled with the app (see cardImages.dir in app/build.gradle),
+     * or null if there is none.
+     */
+    public static Bitmap getBundledCardImage(Context context, String fileName) {
+        try (var in = context.getAssets().open("cards/" + fileName)) {
+            return BitmapFactory.decodeStream(in);
+        } catch (IOException e) {
+            return null;
+        }
+    }
 
     public static DocumentFile getImageFile(Context context, String fileName) {
         var sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);

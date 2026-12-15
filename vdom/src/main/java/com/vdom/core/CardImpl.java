@@ -804,6 +804,18 @@ public class CardImpl implements Card, Comparable<Card>{
     public void play(Game game, MoveContext context, boolean fromHand, boolean leaveThere, boolean isThronedPlay) {
         Player currentPlayer = context.getPlayer();
 
+        // The choice may only share its name with the card in hand (an AI can answer with the template card, or
+        // with a card of its own while it possesses another player). Play the one in hand. Otherwise it would
+        // stay there, and could be played again and again.
+        // A card that is played again (e.g. by Counterfeit) has already left the hand.
+        if (fromHand && !isThronedPlay && currentPlayer.hand.indexOf(this.getId()) == -1) {
+            Card cardInHand = currentPlayer.hand.get(this);
+            if (cardInHand != null && cardInHand != this) {
+                cardInHand.play(game, context, fromHand, leaveThere, isThronedPlay);
+                return;
+            }
+        }
+
         boolean isAction = this.is(Type.Action, currentPlayer);
         boolean enchantressEffect = isAction && !context.enchantressAlreadyAffected && game.enchantressAttacks(currentPlayer);
         if (enchantressEffect) context.enchantressAlreadyAffected = true;
@@ -915,7 +927,7 @@ public class CardImpl implements Card, Comparable<Card>{
 		        	//ask player which card to call
 		        	toCall = currentPlayer.controlPlayer.call_whenActionResolveCardToCall(context, this, cardsAsArray);
 		        	if (toCall != null && callableCards.contains(toCall)) {
-		        		callableCards.remove(toCall);
+		        		Util.removeCard(callableCards, toCall);
 		        		toCall.callWhenActionResolved(context, this);
 		        	}
 			        // loop while we still have cards to call
@@ -1363,7 +1375,7 @@ public class CardImpl implements Card, Comparable<Card>{
     	}
         
         for (Card card : cardsToDiscard) {
-            currentPlayer.hand.remove(card);
+            card = currentPlayer.hand.take(card);
             currentPlayer.discard(card, this, context);
         }
     }

@@ -192,7 +192,9 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     }
     
     protected Card bestCardInPlay(MoveContext context, int maxCost, boolean exactCost, boolean potion, boolean actionOnly, boolean victoryCardAllowed, boolean mustPick) {
-        return bestCardInPlay(context, maxCost, exactCost, Integer.MAX_VALUE, potion, actionOnly, victoryCardAllowed, false, mustPick, null);
+        // Cards that cost debt are only allowed when there is no limit on the cost.
+        int maxDebtCost = maxCost >= COST_MAX ? Integer.MAX_VALUE : 0;
+        return bestCardInPlay(context, maxCost, exactCost, maxDebtCost, potion, actionOnly, victoryCardAllowed, false, mustPick, null);
     }
     
     protected Card bestCardInPlay(MoveContext context, int maxCost, boolean exactCost, int maxDebtCost, boolean potion, boolean actionOnly, boolean victoryCardAllowed, boolean mustPick) {
@@ -356,15 +358,13 @@ public abstract class BasePlayer extends Player implements GameEventListener {
         if(discard) {
             //Tunnel first
             while (cardArray.contains(Cards.tunnel)) {
-                ret.add(Cards.tunnel);
-                cardArray.remove(Cards.tunnel);
+                ret.add(cardArray.take(Cards.tunnel));
                 if (ret.size() == num) {
                     return ret.toArray(new Card[ret.size()]);
                 }
             }
             while (cardArray.contains(Cards.faithfulHound)) {
-                ret.add(Cards.faithfulHound);
-                cardArray.remove(Cards.faithfulHound);
+                ret.add(cardArray.take(Cards.faithfulHound));
                 if (ret.size() == num) {
                     return ret.toArray(new Card[ret.size()]);
                 }
@@ -598,9 +598,12 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     	ArrayList<Card> keepers = new ArrayList<Card>();
         ArrayList<Card> discards = new ArrayList<Card>();
         
+        // Nobody is being attacked when a player receives a Hex from their own Leprechaun.
+        Player discardingPlayer = context.attackedPlayer != null ? context.attackedPlayer : context.getPlayer();
+
         // Just add in the non-victory cards...
-        for (Card card : context.attackedPlayer.getHand()) {
-            if (!shouldDiscard(card, new MoveContext(context.game, context.attackedPlayer))) {
+        for (Card card : discardingPlayer.getHand()) {
+            if (!shouldDiscard(card, new MoveContext(context.game, discardingPlayer))) {
                 keepers.add(card);
             } else {
                 discards.add(card);
@@ -1365,6 +1368,10 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
     @Override
     public Card[] prince_cardCandidates(MoveContext context, ArrayList<Card> cardList, boolean onlyBest) {
+        if (context == null) {
+            // Patrick asks without a context
+            context = new MoveContext(game, this);
+        }
         ArrayList<Card> actionCards = new ArrayList<Card>();
         ArrayList<Card> randList = new ArrayList<Card>();
         int maxCost = -1;
@@ -1515,7 +1522,15 @@ public abstract class BasePlayer extends Player implements GameEventListener {
         Card card = pickOutCard(context.getPlayer().getHand(), ambassadorCards.toArray(new Card[0]));
         
         if (card == null) {
-            card = lowestCard(context, context.getPlayer().getHand(), false);
+            // Only supply cards can be returned
+            ArrayList<Card> supplyCards = new ArrayList<Card>();
+            for (Card c : context.getPlayer().getHand()) {
+                if (context.game.getPile(c) != null && context.game.getPile(c).isSupply()) {
+                    supplyCards.add(c);
+                }
+            }
+            Card[] lowest = lowestCards(context, supplyCards, 1, false);
+            card = lowest != null && lowest.length > 0 ? lowest[0] : lowestCard(context, context.getPlayer().getHand(), false);
         }
 
         return card;
@@ -1709,7 +1724,10 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     @Override
     public Card[] vault_cardsToDiscardForCard(MoveContext context) {
         // TODO:: Finish prosperity
-        return pickOutCards(context.getPlayer().getHand(), 2, getTrashCards());
+        CardList hand = context.getPlayer().getHand();
+        Card[] cards = pickOutCards(hand, 2, getTrashCards());
+        // It takes two discarded cards to draw one, unless there is only one card in hand.
+        return cards != null && cards.length < 2 && hand.size() > 1 ? null : cards;
     }
 
     @Override
@@ -2767,7 +2785,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
         if (context.getActionsLeft() == 0) {
             for (Card c : context.getPlayer().getHand()) {
-                if ((c.is(Type.Action, context.getPlayer()))) {
+                // Cellar and Storeroom are already in the list
+                if (c.is(Type.Action, context.getPlayer()) && !c.equals(Cards.cellar) && !c.equals(Cards.storeroom)) {
                     cards.add(c);
                 }
             }
@@ -2787,7 +2806,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
         if (context.getActionsLeft() == 0) {
             for (Card c : context.getPlayer().getHand()) {
-                if ((c.is(Type.Action, context.getPlayer()))) {
+                // Cellar and Storeroom are already in the list
+                if (c.is(Type.Action, context.getPlayer()) && !c.equals(Cards.cellar) && !c.equals(Cards.storeroom)) {
                     cards.add(c);
                 }
             }
@@ -4554,6 +4574,10 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 		}
     	ArrayList<Card> sorted = new ArrayList<Card>();
     	sorted.addAll(cardsToMatch);
+    	if (sorted.isEmpty()) {
+    		// Gaining is mandatory, even if only junk is available
+    		sorted.addAll(Arrays.asList(cards));
+    	}
     	Collections.sort(sorted, new Util.CardCostComparatorDesc());
     	return sorted.get(0);
     }
@@ -4631,11 +4655,15 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     	ArrayList<Card> inPlay = new ArrayList<Card>();
         for(Card c : player.playedCards) if (c.is(Type.Treasure, player, context)) inPlay.add(c);
         
-        toCrypt.add(highestCard(context, inPlay));
+        Card highest = highestCard(context, inPlay);
+        if (highest == null) {
+        	return new Card[0];
+        }
+        toCrypt.add(highest);
         //TODO: may want to add multiple high cost cards if we're not going to shuffle for a while
         
         for (Card c : inPlay) {
-        	if (c.getAddGold() == 1 && c.getCost(context) < 4 && !c.equals(Cards.coinOfTheRealm)) {
+        	if (c != highest && c.getAddGold() == 1 && c.getCost(context) < 4 && !c.equals(Cards.coinOfTheRealm)) {
         		toCrypt.add(c);
         	}
         }
@@ -5097,8 +5125,9 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     public Card cropRotation_cardToDiscard(MoveContext context) {
     	Player p = context.getPlayer();
     	for (Card c : p.getHand()) {
-    		isOnlyVictory(c, p);
-    		return c;
+    		if (isOnlyVictory(c, p)) {
+    			return c;
+    		}
     	}
     	return null;
     }
@@ -5178,7 +5207,9 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card priest_cardToTrash(MoveContext context) {
-    	return pickOutCard(context.getPlayer().getHand(), getTrashCards());
+    	// Trashing is mandatory, so fall back to the least valuable card.
+    	Card card = pickOutCard(context.getPlayer().getHand(), getTrashCards());
+    	return card != null ? card : lowestCard(context, context.getPlayer().getHand(), false);
     }
     
     @Override
@@ -5346,7 +5377,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     public Card treasurer_treasureToGainFromTrash(MoveContext context) {
     	Card highestCostTreasure = null;
     	int highestCost = Integer.MIN_VALUE;
-    	for (Card c : context.player.getHand()) {
+    	for (Card c : context.game.GetTrashPile()) {
     		int curCost = c.getCost(context);
     		if (c.is(Type.Treasure, null, context) && curCost > highestCost) {
     			highestCost = curCost;
@@ -5428,9 +5459,9 @@ public abstract class BasePlayer extends Player implements GameEventListener {
             for(Card trash : getTrashCards()) {
                 if(c.equals(trash)) {
                     if (trashCounts.containsKey(c)) {
-                        trashCounts.put(c, 1);
-                    } else {
                         trashCounts.put(c, trashCounts.get(c) + 1);
+                    } else {
+                        trashCounts.put(c, 1);
                     }
                     if (mostTrash == null || trashCounts.get(c) > trashCounts.get(mostTrash))
                         mostTrash = c;
@@ -5497,7 +5528,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     @Override
     public Card camelTrain_cardToExile(MoveContext context) {
     	//TODO: what would be a better card here?
-    	return Cards.gold;
+    	return context.game.isPileEmpty(Cards.gold) ? bestCardInPlay(context, COST_MAX, false, false, false, false, true) : Cards.gold;
     }
     
     @Override
@@ -5541,7 +5572,14 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card enhance_cardToTrash(MoveContext context) {
-    	return controlPlayer.remodel_cardToTrash(context);
+    	CardList nonVictoryCards = new CardList(this, "temp");
+    	for (Card c : context.getPlayer().getHand()) {
+    		if (!c.is(Type.Victory)) {
+    			nonVictoryCards.add(c);
+    		}
+    	}
+    	Card card = pickOutCard(nonVictoryCards, getTrashCards());
+    	return card != null ? card : lowestCard(context, nonVictoryCards, false);
     }
     
     @Override

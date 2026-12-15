@@ -984,6 +984,15 @@ public class VDomPlayerEarl extends BasePlayer
        }
      }
  
+     // Exactly three cards must stay in hand, which is not always two cards to put back.
+     int needed = getHand().size() - 3;
+     while (cards.size() < needed) {
+       cards.add(h.remove(0));
+     }
+     while (cards.size() > needed) {
+       cards.remove(cards.size() - 1);
+     }
+ 
      return cards.toArray(new Card[0]);
    }
  

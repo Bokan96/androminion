@@ -75,7 +75,18 @@ public class CardList implements Iterable<Card> {
     }
 
     public boolean remove(Card card) {
-        return a.remove(card);
+        // Cards are equal when their names match. If this exact card is in the list, remove it rather than
+        // another copy: callers go on to move it elsewhere, and it must not end up in two places at once.
+        return Util.removeCard(a, card) != null;
+    }
+
+    /**
+     * Removes a card a player chose and returns the one that was actually removed. The choice may only share
+     * its name with a card in this list (AI players often answer with the template card), so move the returned
+     * card around, not the choice. Returns the choice itself if there is no matching card.
+     */
+    public Card take(Card card) {
+        return Util.takeCard(a, card);
     }
 
     public Card remove(int i) {

@@ -214,7 +214,7 @@ public class CardImplEmpires extends CardImpl {
 			}
 		}
 
-		cards.remove(toHand);
+		toHand = Util.takeCard(cards, toHand);
 		currentPlayer.hand.add(toHand);
 	}
 
@@ -735,7 +735,7 @@ public class CardImplEmpires extends CardImpl {
 			if (!player.discard.contains(card))
 				card = null;
 			if (card != null) {
-				player.discard.remove(card);
+				card = player.discard.take(card);
 				toKeepInDiscard.add(card);
 			}
 

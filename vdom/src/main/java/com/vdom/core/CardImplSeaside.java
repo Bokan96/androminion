@@ -236,7 +236,7 @@ public class CardImplSeaside extends CardImpl {
                     event.setPlayer(player);
                     
                     for (int i = cards.length - 1; i >= 0; i--) {
-                        player.hand.remove(cards[i]);
+                        cards[i] = player.hand.take(cards[i]);
                         player.putOnTopOfDeck(cards[i]);
                         context.game.broadcastEvent(event);
                     }
@@ -253,7 +253,7 @@ public class CardImplSeaside extends CardImpl {
         }
 
         if (card != null) {
-            currentPlayer.getHand().remove(card);
+            card = currentPlayer.getHand().take(card);
             currentPlayer.haven.add(card);
             currentPlayer.addStartTurnDurationEffect(this, 1, isThronedEffect);	
             GameEvent event = new GameEvent(GameEvent.EventType.CardSetAsidePrivate, (MoveContext) context);
@@ -282,7 +282,7 @@ public class CardImplSeaside extends CardImpl {
         }
 
         if (card != null) {
-            currentPlayer.hand.remove(card);
+            card = currentPlayer.hand.take(card);
             currentPlayer.island.add(card);
 
             GameEvent event = new GameEvent(GameEvent.EventType.CardSetAsideOnIslandMat, (MoveContext) context);
@@ -317,9 +317,9 @@ public class CardImplSeaside extends CardImpl {
             toTrash = cards.get(0);
         }
 
+        toTrash = Util.takeCard(cards, toTrash);
         currentPlayer.trash(toTrash, this, context);
 
-        cards.remove(toTrash);
         if (cards.size() == 0) {
             return;
         }
@@ -336,9 +336,8 @@ public class CardImplSeaside extends CardImpl {
             toDiscard = cards.get(0);
         }
 
+        toDiscard = Util.takeCard(cards, toDiscard);
         currentPlayer.discard(toDiscard, this, context);
-
-        cards.remove(toDiscard);
 
         if (cards.size() > 0) {
             currentPlayer.putOnTopOfDeck(cards.get(0));
@@ -613,7 +612,7 @@ public class CardImplSeaside extends CardImpl {
         }
 
         for (int i = 0; i < cards.length; i++) {
-            currentPlayer.hand.remove(cards[i]);
+            cards[i] = currentPlayer.hand.take(cards[i]);
             currentPlayer.discard(cards[i], this, context);
         }
     }

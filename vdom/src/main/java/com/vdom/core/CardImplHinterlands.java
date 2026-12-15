@@ -162,7 +162,8 @@ public class CardImplHinterlands extends CardImpl {
             Card[] cardsToDiscard = currentPlayer.controlPlayer.cartographer_cardsFromTopOfDeckToDiscard(context, topOfTheDeck.toArray(new Card[topOfTheDeck.size()]));
             if(cardsToDiscard != null) {
                 for(Card toDiscard : cardsToDiscard) {
-                    if(topOfTheDeck.remove(toDiscard)) {
+                    if(topOfTheDeck.contains(toDiscard)) {
+                        toDiscard = Util.takeCard(topOfTheDeck, toDiscard);
                         currentPlayer.discard(toDiscard, this, context);
                     }
                     else {
@@ -397,7 +398,7 @@ public class CardImplHinterlands extends CardImpl {
         }
 
         for (int i = 0; i < cards.length; i++) {
-            currentPlayer.hand.remove(cards[i]);
+            cards[i] = currentPlayer.hand.take(cards[i]);
             currentPlayer.reveal(cards[i], this, context);
             currentPlayer.discard(cards[i], this, context);
         }
@@ -450,7 +451,7 @@ public class CardImplHinterlands extends CardImpl {
         }
 
         for (int i = 0; i < cards.length; i++) {
-            currentPlayer.hand.remove(cards[i]);
+            cards[i] = currentPlayer.hand.take(cards[i]);
             currentPlayer.reveal(cards[i], this, context);
             currentPlayer.discard(cards[i], this, context);
         }
@@ -500,7 +501,7 @@ public class CardImplHinterlands extends CardImpl {
             }
 
             currentPlayer.reveal(toTopOfDeck, this, context);
-            currentPlayer.hand.remove(toTopOfDeck);
+            toTopOfDeck = currentPlayer.hand.take(toTopOfDeck);
             currentPlayer.putOnTopOfDeck(toTopOfDeck);
         }
     }
@@ -576,6 +577,7 @@ public class CardImplHinterlands extends CardImpl {
                         targetPlayer.discard(silverOrGold.get(1), this, targetContext);
                     } else {
                         cardToTrash = (player).controlPlayer.nobleBrigand_silverOrGoldToTrash(moveContext, silverOrGold.toArray(new Card[] {}));
+                        cardToTrash = silverOrGold.get(silverOrGold.get(1).equals(cardToTrash) ? 1 : 0);
                         for (Card c : silverOrGold) {
                             if (!c.equals(cardToTrash)) {
                                 targetPlayer.discard(c, this, targetContext);
@@ -603,8 +605,7 @@ public class CardImplHinterlands extends CardImpl {
 
         if (trashed.size() > 0) {
             for (Card c : trashed) {
-                player.controlPlayer.gainCardAlreadyInPlay(c, this, moveContext);
-                context.game.trashPile.remove(c);
+                player.controlPlayer.gainCardAlreadyInPlay(Util.takeCard(context.game.trashPile, c), this, moveContext);
             }
         }
     }
@@ -617,7 +618,7 @@ public class CardImplHinterlands extends CardImpl {
                 cardToDiscard = currentPlayer.hand.get(0);
             }
 
-            currentPlayer.hand.remove(cardToDiscard);
+            cardToDiscard = currentPlayer.hand.take(cardToDiscard);
             currentPlayer.reveal(cardToDiscard, this, context);
             currentPlayer.discard(cardToDiscard, this, context);
         }
@@ -730,7 +731,7 @@ public class CardImplHinterlands extends CardImpl {
 
             // this is optional, so ignore it if it's null or invalid
             if (toDiscard != null && currentPlayer.hand.contains(toDiscard) && toDiscard.is(Type.Treasure, currentPlayer, context)) {
-                currentPlayer.hand.remove(toDiscard);
+                toDiscard = currentPlayer.hand.take(toDiscard);
                 currentPlayer.reveal(toDiscard, this, context);
                 currentPlayer.discard(toDiscard, this, context);
                 context.addActions(1, this);

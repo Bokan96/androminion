@@ -253,7 +253,7 @@ public class CardImplNocturne extends CardImpl {
         	}
         }
         for (Card c : coppers) {
-        	player.discard.remove(c);
+        	c = player.discard.take(c);
         	player.putOnTopOfDeck(c);
             
             GameEvent event = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
@@ -388,7 +388,7 @@ public class CardImplNocturne extends CardImpl {
         	}
         }
         
-        cards.remove(toHand);
+        toHand = Util.takeCard(cards, toHand);
         currentPlayer.hand.add(toHand);
 	}
 	
@@ -509,7 +509,7 @@ public class CardImplNocturne extends CardImpl {
         	}
         }
         for (Card c : toDiscard) {
-        	cards.remove(c);
+        	Util.removeCard(cards, c);
         	player.discard(c, this, context);
         }
         for (Card c : cards) {
@@ -685,6 +685,9 @@ public class CardImplNocturne extends CardImpl {
 	
 	private void locusts(Game game, MoveContext context, Player player) {
 		Card trashCard = game.draw(context, this, 1);
+		if (trashCard == null) {
+			return; // no cards left to trash
+		}
 		player.trash(trashCard, this, context);
 		if (trashCard.equals(Cards.copper) || trashCard.equals(Cards.estate)) {
 			player.gainNewCard(Cards.curse, this, context);
@@ -875,7 +878,8 @@ public class CardImplNocturne extends CardImpl {
             Card[] cardsToDiscard = player.controlPlayer.nightWatchman_cardsFromTopOfDeckToDiscard(context, topOfTheDeck.toArray(new Card[topOfTheDeck.size()]));
             if(cardsToDiscard != null) {
                 for(Card toDiscard : cardsToDiscard) {
-                    if(topOfTheDeck.remove(toDiscard)) {
+                    if(topOfTheDeck.contains(toDiscard)) {
+                        toDiscard = Util.takeCard(topOfTheDeck, toDiscard);
                     	player.discard(toDiscard, this, context);
                     }
                     else {
@@ -1006,8 +1010,8 @@ public class CardImplNocturne extends CardImpl {
         }
 
         for (Card card : cardsToDiscard) {
+        	card = player.hand.take(card);
         	player.discard(card, this, context);
-        	player.hand.remove(card);
         }
         if (cardsToDiscard.length == 3) {
             player.addStartTurnDurationEffect(this, 1, isThronedEffect);
@@ -1124,7 +1128,7 @@ public class CardImplNocturne extends CardImpl {
         if (toDiscard == null || !currentPlayer.hand.contains(toDiscard) || !toDiscard.is(Type.Treasure, currentPlayer, context))
         	return;
         
-        currentPlayer.hand.remove(toDiscard);
+        toDiscard = currentPlayer.hand.take(toDiscard);
         currentPlayer.discard(toDiscard, this, context);
         
         Card card = currentPlayer.controlPlayer.theEarthsGift_cardToObtain(context);
@@ -1195,8 +1199,8 @@ public class CardImplNocturne extends CardImpl {
         }
 
         for (Card card : cardsToDiscard) {
+        	card = player.hand.take(card);
         	player.discard(card, this, context);
-        	player.hand.remove(card);
         }
         if (cardsToDiscard.length == 3) {
             player.gainNewCard(Cards.gold, this, context);
@@ -1217,7 +1221,8 @@ public class CardImplNocturne extends CardImpl {
             Card[] cardsToDiscard = player.controlPlayer.theSunsGift_cardsFromTopOfDeckToDiscard(context, topOfTheDeck.toArray(new Card[topOfTheDeck.size()]));
             if(cardsToDiscard != null) {
                 for(Card toDiscard : cardsToDiscard) {
-                    if(topOfTheDeck.remove(toDiscard)) {
+                    if(topOfTheDeck.contains(toDiscard)) {
+                        toDiscard = Util.takeCard(topOfTheDeck, toDiscard);
                     	player.discard(toDiscard, this, context);
                     }
                     else {

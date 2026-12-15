@@ -150,7 +150,7 @@ public class CardImplRenaissance extends CardImpl {
 			Util.playerError(player, "Border Guard keep error. Keeping random card.");
 			cardToKeep = Util.randomCard(toReveal);
 		}
-		toReveal.remove(cardToKeep);
+		cardToKeep = Util.takeCard(toReveal, cardToKeep);
 		player.getHand().add(cardToKeep);
 		for (Card c : toReveal) {
             player.discard(c, this, context);
@@ -481,7 +481,7 @@ public class CardImplRenaissance extends CardImpl {
 	        	player.hand.add(c);
 	        	GameEvent event = new GameEvent(GameEvent.EventType.CardAddedToHand, context);
                 game.broadcastEvent(event);
-	        	topOfTheDeck.remove(c);
+	        	Util.removeCard(topOfTheDeck, c);
 	        }
         }
         
@@ -621,7 +621,6 @@ public class CardImplRenaissance extends CardImpl {
             if (card == null || !card.is(Type.Treasure, player, context) || !player.hand.contains(card)) {
                 Util.playerError(player, "Treasurer card to trash invalid, choosing one.");
                 card = firstTreasure;
-                return;
             }
 
             player.trashFromHand(card, this, context);
@@ -640,7 +639,6 @@ public class CardImplRenaissance extends CardImpl {
             if (card == null || !card.is(Type.Treasure, null, context) || !game.GetTrashPile().contains(card)) {
                 Util.playerError(player, "Treasurer card to gain invalid, choosing one.");
                 card = firstTreasure;
-                return;
             }
             card = game.trashPile.remove(game.trashPile.indexOf(card));
             player.gainCardAlreadyInPlay(card, this, context);

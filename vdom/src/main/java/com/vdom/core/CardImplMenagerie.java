@@ -1025,7 +1025,7 @@ public class CardImplMenagerie extends CardImpl {
 		if (toDiscard == null || !player.hand.contains(toDiscard) || !toDiscard.is(Type.Treasure, player, context))
 			return;
 
-		player.hand.remove(toDiscard);
+		toDiscard = player.hand.take(toDiscard);
 		player.discard(toDiscard, this, context);
 
 		player.gainNewCard(responsible, this, context);

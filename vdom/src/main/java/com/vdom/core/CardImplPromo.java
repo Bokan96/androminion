@@ -202,7 +202,7 @@ public class CardImplPromo extends CardImpl {
     	ArrayList<Card> churchCards = new ArrayList<Card>();
         for (Card card : cards) {
             if (card != null) {
-                player.getHand().remove(card);
+                card = player.getHand().take(card);
                 churchCards.add(card);
                 GameEvent event = new GameEvent(GameEvent.EventType.CardSetAsidePrivate, (MoveContext) context);
                 event.card = card;
@@ -283,9 +283,8 @@ public class CardImplPromo extends CardImpl {
             toDiscard = cards.get(0);
         }
 
+        toDiscard = Util.takeCard(cards, toDiscard);
         currentPlayer.discard(toDiscard, this, context);
-
-        cards.remove(toDiscard);
 
         if (cards.size() > 0) {
             for(Card c : cards) {
@@ -389,7 +388,7 @@ public class CardImplPromo extends CardImpl {
                 card = possibleCards.get(0);
             }
 
-        	currentPlayer.hand.remove(card);
+        	card = currentPlayer.hand.take(card);
             currentPlayer.prince.add(card);
 
             currentPlayer.addStartTurnDurationEffect(this, -1, isThronedEffect);

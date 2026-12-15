@@ -17,6 +17,7 @@ import com.vdom.players.VDomPlayerSarah;
 
 import android.app.Service;
 import android.content.Intent;
+import android.os.Binder;
 import android.os.IBinder;
 import android.util.Log;
 
@@ -28,7 +29,8 @@ public class DominionServer extends Service {
 
     @Override
     public IBinder onBind(Intent intent) {
-        return null;
+        // The activity talks to the server over a socket. It only binds to keep the server running.
+        return new Binder();
     }
 
     @Override

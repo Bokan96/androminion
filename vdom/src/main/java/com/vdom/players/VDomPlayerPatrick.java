@@ -3,6 +3,7 @@ package com.vdom.players;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Random;
 
 import com.vdom.api.Card;
@@ -432,32 +433,34 @@ public class VDomPlayerPatrick extends BasePlayer {
 	
 	@Override
 	public Card doAction(MoveContext context) {
-		return this.advisorPlayAction(this.hand.toArrayListClone(), context.player);
+		return this.advisorPlayAction(context.player.getHand().toArrayListClone(), context.player);
 	}
 	
 	private int getCardsToEndGame() {
-		int prov_col = 1000;
-		int min1 = 1000;
-		int min2 = 1000;
-		int min3 = 1000;
+		// The game ends when the Provinces or Colonies run out, or when any three supply piles do.
+		int provincesOrColonies = 1000;
+		ArrayList<Integer> otherPiles = new ArrayList<Integer>();
 		
-		for (CardPile pile : game.piles.values()) {
-			if ((pile.topCard().equals(Cards.province)) || (pile.topCard().equals(Cards.colony))) {
-				if (pile.getCount() < prov_col) {
-					prov_col = pile.getCount();
-				}
+		// A pile with several different cards is listed once for each of them, so skip duplicates.
+		// An empty pile has no top card, so identify piles by their placeholder instead.
+		for (CardPile pile : new HashSet<CardPile>(game.piles.values())) {
+			if (!pile.isSupply()) {
+				continue;
+			}
+			if (pile.placeholderCard().equals(Cards.province) || pile.placeholderCard().equals(Cards.colony)) {
+				provincesOrColonies = Math.min(provincesOrColonies, pile.getCount());
 			} else {
-				if (pile.getCount() < min1) {
-					min1 = pile.getCount();
-				} else if (pile.getCount() < min2) {
-					min2 = pile.getCount();
-				} else if (pile.getCount() < min3) {
-					min3 = pile.getCount();
-				} 
+				otherPiles.add(pile.getCount());
 			}
 		}
 		
-		return Math.min(prov_col, (min1 + min2 + min3));
+		Collections.sort(otherPiles);
+		int threeLowestPiles = 0;
+		for (int i = 0; i < Math.min(3, otherPiles.size()); i++) {
+			threeLowestPiles += otherPiles.get(i);
+		}
+		
+		return Math.min(provincesOrColonies, threeLowestPiles);
 	}
 	
 	@Override
@@ -531,7 +534,7 @@ public class VDomPlayerPatrick extends BasePlayer {
 	 */
 	private int guessReshufflesToEnd(MoveContext context) {
 		int t = guessTurnsToEnd() - guessTurnsToReshuffle();
-		return (t / (getDeckSize(context) / 5)) + 1;
+		return (t / Math.max(1, getDeckSize(context) / 5)) + 1;
 	}
 	
 	/**
@@ -558,9 +561,6 @@ public class VDomPlayerPatrick extends BasePlayer {
 		int bankcount = 0;
 		
 		for (Card card : list) {
-			if (card.is(Type.Treasure, this)) {
-				money += card.getAddGold();
-			}
 			if (card.equals(Cards.venture)) {
 				money += 1;
 			}
@@ -596,9 +596,6 @@ public class VDomPlayerPatrick extends BasePlayer {
 		int money = 0;
 		
 		for (Card card : list) {
-			if (card.is(Type.Treasure, this)) {
-				money += card.getAddGold();
-			}
 			money += card.getAddGold();
 			
 			if (card.equals(Cards.venture)) {
@@ -1046,6 +1043,8 @@ public class VDomPlayerPatrick extends BasePlayer {
 					}
 				}
 			}
+			// A card that is both an Action and a Victory card must not be picked twice
+			temphand.removeAll(ret);
 		}
 		
 		if (ret.size() < 2) {
@@ -1121,7 +1120,7 @@ public class VDomPlayerPatrick extends BasePlayer {
 		Card extra = advisorGeneral(context, getCurrencyTotal(hand.toArrayListClone()) + 2, false, true);
 		
 		//TODO should compare resulting decks
-		if (normal.equals(extra)) {
+		if (normal == null || normal.equals(extra)) {
 			// card to be obtained with +2 coin is the same
 			return false;
 		}
@@ -2246,6 +2245,8 @@ public class VDomPlayerPatrick extends BasePlayer {
 
 	@Override
 	public int ambassador_returnToSupplyFromHand(MoveContext context, Card card) {
+	    // Never promise to return more copies than there are in hand.
+	    int copiesInHand = Util.getCardCount(context.getPlayer().getHand().toArrayList(), card);
 	    ArrayList<Card> temphand = this.hand.toArrayListClone();
 	    
 	    this.log("ambassador_returnToSupplyFromHand: current hand");
@@ -2260,11 +2261,11 @@ public class VDomPlayerPatrick extends BasePlayer {
 	    Card two = this.advisorGeneral(context, this.getCurrencyTotal(temphand), false, false);
 	    
 	    if (zero != null && two != null && zero.equals(two)) {
-	    	return 2;
+	    	return Math.min(2, copiesInHand);
 	    } else if (zero != null && one != null && zero.equals(one)) {
-    		return 1;
+    		return Math.min(1, copiesInHand);
     	} else if (one != null && two != null && one.equals(two)) {
-    		return 2;
+    		return Math.min(2, copiesInHand);
     	} else {
     		return 0;
     	}
@@ -2373,8 +2374,13 @@ public class VDomPlayerPatrick extends BasePlayer {
 		this.log("haggler_cardToObtain");
 	    if (maxCost < 0)
 	        return null;
-	    else
-	    	return this.advisorGeneral(context, maxCost, false, true);
+	    
+	    // Haggler only allows cheaper cards that are not Victory cards. If the advice is something else, take the best legal card.
+	    Card card = this.advisorGeneral(context, maxCost, false, true);
+	    if (card == null || card.is(Type.Victory) || card.getCost(context) >= maxCost) {
+	    	return super.haggler_cardToObtain(context, maxCost, maxDebt, potion);
+	    }
+	    return card;
 	}
 	
 	private Card advisorPlayAction(ArrayList<Card> hand, Player player) {

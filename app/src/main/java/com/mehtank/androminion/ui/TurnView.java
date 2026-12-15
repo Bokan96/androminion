@@ -30,7 +30,9 @@ public class TurnView extends LinearLayout {
 
 		this.top = context;
 
-		final String BASEDIR = context.getApplicationContext().getExternalCacheDir().getAbsolutePath();
+		// External storage can be unavailable. The icons are optional, so carry on without them.
+		final File cacheDir = context.getApplicationContext().getExternalCacheDir();
+		final String BASEDIR = cacheDir == null ? "" : cacheDir.getAbsolutePath();
 		String str = BASEDIR + "/Dominion/images/icons/throneroom.png";
 		File f = new File(str);
 		if (f.exists())

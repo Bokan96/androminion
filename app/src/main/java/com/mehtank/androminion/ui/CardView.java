@@ -18,9 +18,9 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.os.Build;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -33,6 +33,7 @@ import android.view.animation.AlphaAnimation;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.text.method.LinkMovementMethod;
 
@@ -651,15 +652,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         View v;
 
         var imgName = filename + ".jpg";
-        var df = FileManager.getImageFile(getContext(), imgName);
+        final ImageView cardImage = loadCardImage(cardView.getCard(), imgName);
 
         final String finalImgName = imgName;
 
         final LinearLayout ll = new LinearLayout(view.getContext());
-        final float wp = getResources().getDisplayMetrics().widthPixels;
-        final float hp = getResources().getDisplayMetrics().heightPixels;
-
-        if ((df == null || !df.exists()) && autodownload) {
+        if (cardImage == null && autodownload) {
             MyCard c = cardView.getCard();
             int cardNameStringId = getId(c.originalSafeName + "_name", R.string.class);
             String englishCardName = getLocaleStringResource(new Locale("en"), cardNameStringId, this.getContext());
@@ -689,19 +687,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
                     ImageView im = new ImageView(getContext());
                     im.setImageURI(df.getUri());
 
-                    // Calculate how to best fit the card graphics
                     if (im.getDrawable() != null) {
                         if(showimages.equals("Image")) {
                             ll.removeViewAt(0);
                         }
-                        float zoom = wp / im.getDrawable().getIntrinsicWidth() / 1.3f;
-                        if (im.getDrawable().getIntrinsicHeight() * zoom > hp / 2)
-                            zoom = hp / im.getDrawable().getIntrinsicHeight() / 2;
-
-                        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                                (int) (im.getDrawable().getIntrinsicWidth() * zoom), (int) (im.getDrawable().getIntrinsicHeight() * zoom));
-                        im.setLayoutParams(params);
-                        im.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        fitCardImage(im);
                         ll.addView(im, 0);
                     }
                 }
@@ -747,28 +737,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         text += cardView.getCard().desc;
         textView.setText(text);
 
-        boolean addText = df == null || !df.exists() || !showimages.equals("Image");
-        if (df!= null && df.exists() && (showimages.equals("Image") || showimages.equals("Both"))) {
-            Uri u = df.getUri();
-            ImageView im = new ImageView(view.getContext());
-            im.setImageURI(u);
-
-            if (im.getDrawable() != null) {
-                // Calculate how to best fit the card graphics
-                float zoom = wp / im.getDrawable().getIntrinsicWidth() / 1.3f;
-                if (im.getDrawable().getIntrinsicHeight() * zoom > hp / 2)
-                    zoom = hp / im.getDrawable().getIntrinsicHeight() / 2;
-
-                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                        (int) (im.getDrawable().getIntrinsicWidth() * zoom), (int) (im.getDrawable().getIntrinsicHeight() * zoom));
-                //LinearLayout.LayoutParams params = new LinearLayout.LayoutParams((int)(296 * 3.0), (int)(473 * 3.0));
-                im.setLayoutParams(params);
-                im.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                ll.addView(im);
-            } else {
-                addText = true;
-            }
-        }
+        boolean showImage = cardImage != null && (showimages.equals("Image") || showimages.equals("Both"));
+        if (showImage)
+            ll.addView(cardImage);
+        boolean addText = !showImage || showimages.equals("Both");
         if (addText)
             ll.addView(textView);
 
@@ -801,7 +773,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             linkView.setGravity(Gravity.CENTER);
             ll.addView(linkView);
         }
-        v = ll;
+        // An image with a long description can be taller than the screen
+        ScrollView scroll = new ScrollView(view.getContext());
+        scroll.addView(ll);
+        v = scroll;
 
         String title = cardView.getCard().name;
         Log.d(TAG, "card title = " + title);
@@ -832,6 +807,46 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         ad.getButton(AlertDialog.BUTTON_POSITIVE).setGravity(Gravity.CENTER);
 
         return true;
+    }
+
+    /**
+     * Finds the image for a card: first the images bundled with the app, then the ones in the game directory.
+     * Returns null if there is no image.
+     */
+    private ImageView loadCardImage(MyCard card, String fileName) {
+        ImageView im = new ImageView(getContext());
+        Bitmap bitmap = FileManager.getBundledCardImage(getContext(), fileName);
+        if (bitmap == null) {
+            // Some piles are named differently inside the game, e.g. "VirtualKnight" for Knights
+            int nameId = getResources().getIdentifier(card.originalSafeName + "_name", "string", getContext().getPackageName());
+            if (nameId != 0) {
+                String name = getLocaleStringResource(new Locale("en"), nameId, getContext());
+                bitmap = FileManager.getBundledCardImage(getContext(), name.toLowerCase(Locale.US).replaceAll("[^a-z0-9]", "") + ".jpg");
+            }
+        }
+        if (bitmap != null) {
+            im.setImageBitmap(bitmap);
+        } else {
+            var df = FileManager.getImageFile(getContext(), fileName);
+            if (df == null || !df.exists())
+                return null;
+            im.setImageURI(df.getUri());
+        }
+        if (im.getDrawable() == null)
+            return null;
+        fitCardImage(im);
+        return im;
+    }
+
+    /** Scales a card image to fill most of the dialog's width, but at most half of the screen's height. */
+    private void fitCardImage(ImageView im) {
+        float wp = getResources().getDisplayMetrics().widthPixels;
+        float hp = getResources().getDisplayMetrics().heightPixels;
+        int width = im.getDrawable().getIntrinsicWidth();
+        int height = im.getDrawable().getIntrinsicHeight();
+        float zoom = Math.min(wp / width / 1.3f, hp / height / 2);
+        im.setLayoutParams(new LinearLayout.LayoutParams((int) (width * zoom), (int) (height * zoom)));
+        im.setScaleType(ImageView.ScaleType.FIT_CENTER);
     }
 
     private static String md5(String s) {

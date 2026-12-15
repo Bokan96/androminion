@@ -237,7 +237,7 @@ public class CardImplBase extends CardImpl {
                     }
 
                     player.reveal(toTopOfDeck, this, playerContext);
-                    player.hand.remove(toTopOfDeck);
+                    toTopOfDeck = player.hand.take(toTopOfDeck);
                     player.putOnTopOfDeck(toTopOfDeck);
                 }
             }
@@ -391,7 +391,8 @@ public class CardImplBase extends CardImpl {
     
     private void mine(MoveContext context, Player currentPlayer) {
         Card cardToUpgrade = currentPlayer.controlPlayer.mine_treasureFromHandToUpgrade(context);
-        if ((Game.errataMineForced && cardToUpgrade == null) || !cardToUpgrade.is(Type.Treasure, currentPlayer, context)) {
+        // Trashing is optional unless the old rules are selected, so null means the player declined.
+        if (cardToUpgrade == null ? Game.errataMineForced : !cardToUpgrade.is(Type.Treasure, currentPlayer, context)) {
             Card[] cards = currentPlayer.getTreasuresInHand(context).toArray(new Card[] {});
             if (cards.length != 0) {
                 Util.playerError(currentPlayer, "Mine card to upgrade was invalid, picking treasure from hand.");
@@ -418,7 +419,7 @@ public class CardImplBase extends CardImpl {
                         for (Card treasureCard : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true, Type.Treasure)) {
                             if (Cards.isSupplyCard(treasureCard) && context.isCardOnTop(treasureCard) &&
                             		treasureCard.getCost(context) <= card.getCost(context) + 3 &&
-                            		treasureCard.getDebtCost(context) <= card.getCost(context) &&
+                            		treasureCard.getDebtCost(context) <= card.getDebtCost(context) &&
                             		(!treasureCard.costPotion() || card.costPotion()))
                                 newCard = treasureCard;
                         }
@@ -649,8 +650,7 @@ public class CardImplBase extends CardImpl {
 
             if (treasuresToGain != null) {
                 for (Card treasure : treasuresToGain) {
-                    currentPlayer.gainCardAlreadyInPlay(treasure, this, context);
-                    game.trashPile.remove(treasure);
+                    currentPlayer.gainCardAlreadyInPlay(Util.takeCard(game.trashPile, treasure), this, context);
                 }
             }
         }

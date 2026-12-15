@@ -41,21 +41,21 @@ public class VDomPlayerChuck extends BasePlayer  {
     public Card doAction(MoveContext context) {
         int treasureMapCount = 0;
 
-        for (final Card card : getHand()) {
+        for (final Card card : context.getPlayer().getHand()) {
             if (card.equals(Cards.treasureMap)) {
                 treasureMapCount++;
             }
         }
 
         if (treasureMapCount >= 2) {
-            return fromHand(Cards.treasureMap);
+            return context.getPlayer().fromHand(Cards.treasureMap);
         }
         
         // play prince if action card candidate available
         Card[] princeCards;
-        if (getHand().contains(Cards.prince)) {
+        if (context.getPlayer().getHand().contains(Cards.prince)) {
             ArrayList<Card> cardList = new ArrayList<Card>();
-            for (Card c : getHand()) {
+            for (Card c : context.getPlayer().getHand()) {
                 cardList.add(c);
             }
             princeCards = prince_cardCandidates(context, cardList, false);
@@ -65,7 +65,7 @@ public class VDomPlayerChuck extends BasePlayer  {
         }
                 
         Card action;
-        for (final Card card : getHand()) {
+        for (final Card card : context.getPlayer().getHand()) {
             if (context.canPlay(card)) {
                 action = card;
                 if (action.getAddActions() > 0 && !isInCardArray(card, princeCards)) {
@@ -76,21 +76,21 @@ public class VDomPlayerChuck extends BasePlayer  {
 
 
         if (princeCards.length != 0) {
-            return fromHand(Cards.prince);
+            return context.getPlayer().fromHand(Cards.prince);
         }
             
-        if(inHand(Cards.throneRoom) && context.canPlay(Cards.throneRoom)) {
-            return fromHand(Cards.throneRoom);
+        if(context.getPlayer().inHand(Cards.throneRoom) && context.canPlay(Cards.throneRoom)) {
+            return context.getPlayer().fromHand(Cards.throneRoom);
         }
         
-        if(inHand(Cards.disciple) && context.canPlay(Cards.disciple)) {
-            return fromHand(Cards.disciple);
+        if(context.getPlayer().inHand(Cards.disciple) && context.canPlay(Cards.disciple)) {
+            return context.getPlayer().fromHand(Cards.disciple);
         }
         
         //TODO: ...
         //if(context.getKingsCourtsInEffect() == 0) {
-            if(inHand(Cards.kingsCourt) && context.canPlay(Cards.kingsCourt)) {
-                return fromHand(Cards.kingsCourt);
+            if(context.getPlayer().inHand(Cards.kingsCourt) && context.canPlay(Cards.kingsCourt)) {
+                return context.getPlayer().fromHand(Cards.kingsCourt);
             }
         //}
         
@@ -98,7 +98,7 @@ public class VDomPlayerChuck extends BasePlayer  {
         while (cost >= 0) {
             final ArrayList<Card> randList = new ArrayList<Card>();
             Card[] arrayOfCard2;
-            final int actions = (arrayOfCard2 = getHand().toArray()).length;
+            final int actions = (arrayOfCard2 = context.getPlayer().getHand().toArray()).length;
             for (int localActionCard1 = 0; localActionCard1 < actions; localActionCard1++) {
                 final Card card = arrayOfCard2[localActionCard1];
                 if (   !context.canPlay(card)

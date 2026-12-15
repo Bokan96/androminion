@@ -280,7 +280,7 @@ public class CardImplIntrigue extends CardImpl {
 	                Util.playerError(player, "Masquerade pass card error, picking random card to pass.");
 	                card = Util.randomCard(player.getHand());
 	            }
-                player.hand.remove(card);
+                card = player.hand.take(card);
                 passedCards[i] = card;
 	        }
 	
@@ -337,8 +337,8 @@ public class CardImplIntrigue extends CardImpl {
 
         for (Card card : cardsToDiscard) {
 
+            card = currentPlayer.hand.take(card);
             currentPlayer.discard(card, this, context);
-            currentPlayer.hand.remove(card);
         }
         if (cardsToDiscard.length == 2) {
             context.addCoins(2, this, playContext);
@@ -637,7 +637,7 @@ public class CardImplIntrigue extends CardImpl {
             position = 0;
         }
 
-        currentPlayer.getHand().remove(card);
+        card = currentPlayer.getHand().take(card);
         currentPlayer.deck.add(position, card);
 
     }
@@ -816,7 +816,7 @@ public class CardImplIntrigue extends CardImpl {
                     }
 
                     for (Card card : cardsToDiscard) {
-                        targetPlayer.hand.remove(card);
+                        card = targetPlayer.hand.take(card);
                         targetPlayer.discard(card, this, playerContext);
                     }
                 }

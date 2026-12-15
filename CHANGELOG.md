@@ -1,0 +1,54 @@
+# Changelog
+
+## Unreleased
+
+Changes since upstream `bf7cf3c4` (v10.00-prealpha).
+
+### Added
+- **Card images can be built into the app.** Set `cardImages.dir=<folder>` in `local.properties` and the build packs the `.jpg` files from that folder into the APK. Long-press a card to see its image. No images are included in this repository.
+- `dev.ps1`: Windows helper to build, run, take screenshots, read logs and simulate AI games from the command line.
+
+### Changed
+- Card details show image and text by default. Cards without an image show text only.
+- Card details scroll when they don't fit on the screen.
+- **The Patrick AI is much stronger.** He counted every treasure twice and bought Victory cards far too early.
+
+### Fixed: app
+- Game was lost about a minute after switching to another app ([#651]).
+- Game was lost when a tablet was rotated ([#694]).
+- "Connection failed!" when a game started before its server was ready ([#250]).
+- Crash at game start when external storage is unavailable ([#695]).
+
+### Fixed: crashes and freezes
+- **Mine:** declining to trash a Treasure ([#619], [#638]).
+- **Loan / Venture:** discarding a card with a reaction, such as Faithful Hound ([#581]).
+- **Possession:** an AI controlling another player could play the same card forever and duplicate it.
+- **Patrick AI:** crash or endless game once a supply pile was empty ([#642]), and a crash with Prince in hand.
+- **Discard attacks:** AI crash when choosing which cards to keep ([#618], [#639]).
+- **Banish, Changeling, Locusts, Young Witch:** crashes in rare situations.
+- AI players could repeat an invalid action forever.
+
+### Fixed: rules
+- **Boons and Hexes** (e.g. Sacred Grove) affected the player whose turn it was instead of the player who received them ([#679]).
+- **Haunted Castle:** your choice of cards to put back was ignored.
+- **Trader:** the gained card vanished if the Silver pile was empty.
+- **Talisman:** a buyer could gain a card from an empty pile.
+- **Way of the Frog:** an exchanged Traveller was duplicated.
+- **Plan, Ferry, Training, Lost Arts, Pathfinding, Teacher:** tokens can only be placed on Supply piles.
+- Cards could end up in two places at once or disappear when an AI chose them.
+- AI players made illegal choices for about a dozen cards, including Ambassador, Vault, Ghost Ship, Treasurer and Haggler.
+
+### Testing
+1,890 AI-only games and 960 games with a simulated human, across all expansions, ran without a crash. Before these changes, about 1 in 20 AI-only games crashed or froze.
+
+[#250]: https://github.com/mehtank/androminion/issues/250
+[#581]: https://github.com/mehtank/androminion/issues/581
+[#618]: https://github.com/mehtank/androminion/issues/618
+[#619]: https://github.com/mehtank/androminion/issues/619
+[#638]: https://github.com/mehtank/androminion/issues/638
+[#639]: https://github.com/mehtank/androminion/issues/639
+[#642]: https://github.com/mehtank/androminion/issues/642
+[#651]: https://github.com/mehtank/androminion/issues/651
+[#679]: https://github.com/mehtank/androminion/issues/679
+[#694]: https://github.com/mehtank/androminion/issues/694
+[#695]: https://github.com/mehtank/androminion/issues/695

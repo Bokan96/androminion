@@ -209,10 +209,10 @@ public class CardImplAdventures extends CardImpl {
 
 	private boolean call(MoveContext context) {
 		Player currentPlayer = context.getPlayer();
-		if (!currentPlayer.tavern.remove(this)) {
+		if (!currentPlayer.tavern.contains(this)) {
 			return false;
 		}
-		currentPlayer.playedCards.add(this);
+		currentPlayer.playedCards.add(currentPlayer.tavern.take(this));
 		GameEvent event = new GameEvent(GameEvent.EventType.CallingCard, (MoveContext) context);
 		event.card = this;
 		event.newCard = true;
@@ -377,7 +377,7 @@ public class CardImplAdventures extends CardImpl {
 				cardToDiscard = currentPlayer.hand.get(0);
 			}
 
-			currentPlayer.hand.remove(cardToDiscard);
+			cardToDiscard = currentPlayer.hand.take(cardToDiscard);
 			currentPlayer.discard(cardToDiscard, this, context);
 		}
 	}
@@ -398,7 +398,7 @@ public class CardImplAdventures extends CardImpl {
 			for (Card card : cards) {
 				if (card != null) {
 					cardSetAside = true;
-					currentPlayer.getHand().remove(card);
+					card = currentPlayer.getHand().take(card);
 					gearCards.add(card);
 					GameEvent event = new GameEvent(GameEvent.EventType.CardSetAsidePrivate, (MoveContext) context);
 					event.card = card;
@@ -586,7 +586,7 @@ public class CardImplAdventures extends CardImpl {
 					Util.playerError(currentPlayer, "Raze keep error. Keeping random card.");
 					cardToKeep = Util.randomCard(lookAtCards);
 				}
-				lookAtCards.remove(cardToKeep);
+				cardToKeep = Util.takeCard(lookAtCards, cardToKeep);
 				currentPlayer.getHand().add(cardToKeep);
 				for (Card c : lookAtCards) {
 					currentPlayer.discard(c, this, context);
@@ -635,7 +635,7 @@ public class CardImplAdventures extends CardImpl {
 						cardToDiscard = player.hand.get(0);
 					}
 
-					player.hand.remove(cardToDiscard);
+					cardToDiscard = player.hand.take(cardToDiscard);
 					player.discard(cardToDiscard, this, playerContext);
 				}
 			}
@@ -926,7 +926,7 @@ public class CardImplAdventures extends CardImpl {
 				return;
 			} else if (attackSet.size() == 1) {
 				Card toDiscard = attackSet.toArray(new Card[0])[0];
-				hand.remove(toDiscard);
+				toDiscard = hand.take(toDiscard);
 				context.getPlayer().discard(toDiscard, this, context);
 			} else {
 				Card[] attacks = attackSet.toArray(new Card[0]);
@@ -935,7 +935,7 @@ public class CardImplAdventures extends CardImpl {
 					Util.playerError(player, "Quest error, picked attack didn't have. Choosing first attack.");
 					toDiscard = attacks[0];
 				}
-				hand.remove(toDiscard);
+				toDiscard = hand.take(toDiscard);
 				context.getPlayer().discard(toDiscard, this, context);
 			}
 		} else if (option == QuestOption.DiscardTwoCurses) {
@@ -968,7 +968,7 @@ public class CardImplAdventures extends CardImpl {
 					}
 				} else {
 					for (Card card : toDiscard) {
-						hand.remove(card);
+						card = hand.take(card);
 						player.discard(card, this, context);
 					}
 				}
@@ -1003,7 +1003,7 @@ public class CardImplAdventures extends CardImpl {
 			card = context.player.hand.get(0);
 		}
 
-		context.player.hand.remove(card);
+		card = context.player.hand.take(card);
 		context.player.save = card;
 		GameEvent event = new GameEvent(GameEvent.EventType.CardSetAsidePrivate, context);
 		event.card = card;
@@ -1039,9 +1039,8 @@ public class CardImplAdventures extends CardImpl {
 					toDiscard = cards.get(0);
 				}
 
+				toDiscard = Util.takeCard(cards, toDiscard);
 				context.player.discard(toDiscard, this, context);
-
-				cards.remove(toDiscard);
 			}
 		}
 

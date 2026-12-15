@@ -12,10 +12,13 @@ import java.util.List;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ComponentName;
 import android.content.Intent;
+import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.IBinder;
 import android.os.Looper;
 import android.os.Message;
 import android.text.TextUtils;
@@ -142,7 +145,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 					Intent data = result.getData();
 					if (data!= null && data.hasExtra("command")) {
 						ArrayList<String> strs = data.getStringArrayListExtra("command");
-						handle(new Event(EType.STARTGAME).setObject(new EventObject(strs.toArray(new String[0]))));
+						startGameWhenServerReady(strs);
 						Toast.makeText(top, top.getString(R.string.toast_starting), Toast.LENGTH_SHORT).show();
 					}
 				}
@@ -217,8 +220,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 		if (savedInstanceState == null) {
 			if (getIntent().hasExtra("command")) {
-				ArrayList<String> strs = getIntent().getStringArrayListExtra("command");
-				handle(new Event(Event.EType.STARTGAME).setObject(new EventObject(strs.toArray(new String[0]))));
+				startGameWhenServerReady(getIntent().getStringArrayListExtra("command"));
 			} else if (getIntent().hasExtra("cards")) {
 				Intent i = new Intent(this, StartGameActivity.class);
 				i.putExtras(getIntent());
@@ -344,12 +346,44 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		return strs;
 	}
 
+	private boolean serverReady = false;
+	private Runnable whenServerReady = null;
+
+	private final ServiceConnection serverConnection = new ServiceConnection() {
+		@Override
+		public void onServiceConnected(ComponentName name, IBinder service) {
+			serverReady = true;
+			if (whenServerReady != null) {
+				whenServerReady.run();
+				whenServerReady = null;
+			}
+		}
+
+		@Override
+		public void onServiceDisconnected(ComponentName name) {
+		}
+	};
+
+	/**
+	 * Binds to the server instead of starting it. Android stops started services about a minute after the
+	 * app goes to the background, which ended the game. A bound service lives as long as this activity.
+	 */
 	void startServer() {
-		startService(new Intent(this, DominionServer.class));
+		bindService(new Intent(this, DominionServer.class), serverConnection, BIND_AUTO_CREATE);
 	}
 
 	void stopServer() {
-		stopService(new Intent(this, DominionServer.class));
+		unbindService(serverConnection);
+	}
+
+	/** Connecting before the server is listening fails, so wait for it if necessary. */
+	private void startGameWhenServerReady(ArrayList<String> command) {
+		Runnable start = () -> handle(new Event(EType.STARTGAME).setObject(new EventObject(command.toArray(new String[0]))));
+		if (serverReady) {
+			start.run();
+		} else {
+			whenServerReady = start;
+		}
 	}
 
 	public void quickstart() {
