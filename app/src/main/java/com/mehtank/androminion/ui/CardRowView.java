@@ -1,0 +1,191 @@
+package com.mehtank.androminion.ui;
+
+import android.content.Context;
+import android.content.res.Configuration;
+import android.database.DataSetObserver;
+import android.util.AttributeSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.HorizontalScrollView;
+
+import com.mehtank.androminion.util.CardGroup;
+
+/**
+ * Shows cards side by side in a single row, like a hand of cards. When there are too many cards for the width,
+ * identical cards overlap first. If that isn't enough the tiles get narrower, and in the end the row scrolls.
+ */
+public class CardRowView extends HorizontalScrollView {
+
+    public interface OnCardClickListener {
+        void onCardClick(CardView card, CardGroup group, int position);
+    }
+
+    /** With this number of cards or fewer, the cards don't get wider any more */
+    private static final int FULL_WIDTH_CARDS = 5;
+    private static final int MAX_TILE_DP = 84;
+    private static final int MIN_TILE_DP = 54;
+    /** How much of an overlapped card has to stay visible, so that it can be tapped */
+    private static final int MIN_EDGE_DP = 18;
+    private static final int GAP_DP = 4;
+
+    private final Row row;
+    private CardGroup cards;
+    private OnCardClickListener listener;
+    private boolean changed;
+
+    public CardRowView(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        setHorizontalScrollBarEnabled(false);
+        setHorizontalFadingEdgeEnabled(true); // shows that there are more cards
+        // A selected card sticks out at the top
+        setClipToPadding(false);
+        setClipChildren(false);
+        row = new Row(context);
+        addView(row);
+    }
+
+    /** @param listener may be null if the cards can't be selected */
+    public void setCards(CardGroup cards, OnCardClickListener listener) {
+        this.cards = cards;
+        this.listener = listener;
+        cards.registerDataSetObserver(new DataSetObserver() {
+            @Override
+            public void onChanged() {
+                changed = true; // wait for the next layout, because the cards usually change one by one
+                requestLayout();
+            }
+        });
+    }
+
+    /** Keeps the height of a card even if there are none, so that nothing jumps. */
+    public void keepHeight() {
+        row.setMinimumHeight(CardView.getTileHeight(getResources(), cards.getLayout().height));
+    }
+
+    @Override
+    protected void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        row.removeAllViews(); // the size of text and dp may have changed
+        changed = true;
+        requestLayout();
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        if (changed) {
+            changed = false;
+            showCards();
+        }
+        row.available = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight();
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
+    private void showCards() {
+        while (row.getChildCount() > cards.getCount())
+            row.removeViewAt(row.getChildCount() - 1);
+        for (int i = 0; i < cards.getCount(); i++) {
+            View old = row.getChildAt(i);
+            final CardView card = (CardView) cards.getView(i, old, row);
+            if (old == null) {
+                row.addView(card);
+                card.setOnLongClickListener(card);
+                if (listener != null) {
+                    card.setOnClickListener(new OnClickListener() {
+                        @Override public void onClick(View v) { listener.onCardClick(card, cards, row.indexOfChild(card)); }
+                    });
+                }
+            }
+        }
+        row.requestLayout();
+    }
+
+    private static class Row extends ViewGroup {
+        private final int gap, minEdge, minTile, maxTile;
+        private int available;
+
+        /** The cards from left to right, with identical cards next to each other */
+        private int[] order = {};
+        /** Whether the next card lies on top of this one */
+        private boolean[] covered = {};
+        private int tile, edge;
+
+        Row(Context context) {
+            super(context);
+            float density = getResources().getDisplayMetrics().density;
+            gap = Math.round(GAP_DP * density);
+            minEdge = Math.round(MIN_EDGE_DP * density);
+            minTile = Math.round(MIN_TILE_DP * density);
+            maxTile = Math.round(MAX_TILE_DP * density);
+            setClipChildren(false);
+            setChildrenDrawingOrderEnabled(true); // also decides which card gets a tap where cards overlap
+        }
+
+        @Override
+        protected int getChildDrawingOrder(int childCount, int drawingPosition) {
+            return drawingPosition < order.length ? order[drawingPosition] : drawingPosition;
+        }
+
+        @Override
+        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+            int count = getChildCount();
+            int stacks = sortIntoStacks();
+            int duplicates = count - stacks;
+
+            tile = Math.min(maxTile, (available - (FULL_WIDTH_CARDS - 1) * gap) / FULL_WIDTH_CARDS);
+            edge = tile + gap;
+            if (count * (tile + gap) - gap > available) {
+                int room = available - (stacks - 1) * gap;
+                if (duplicates > 0)
+                    edge = Math.min(edge, (room - stacks * tile) / duplicates);
+                if (duplicates == 0 || edge < minEdge) {
+                    edge = minEdge;
+                    tile = Math.max(Math.min(minTile, tile), Math.min(tile, (room - duplicates * edge) / stacks));
+                }
+            }
+
+            int height = getSuggestedMinimumHeight();
+            for (int i = 0; i < count; i++) {
+                getChildAt(i).measure(MeasureSpec.makeMeasureSpec(tile, MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                height = Math.max(height, getChildAt(i).getMeasuredHeight());
+            }
+            setMeasuredDimension(stacks * (tile + gap) - gap + duplicates * edge, height);
+        }
+
+        /** @return the number of different cards */
+        private int sortIntoStacks() {
+            int count = getChildCount();
+            order = new int[count];
+            covered = new boolean[count];
+            boolean[] done = new boolean[count];
+            int stacks = 0;
+            int next = 0;
+            for (int i = 0; i < count; i++) {
+                if (done[i])
+                    continue;
+                stacks++;
+                int previous = -1;
+                for (int j = i; j < count; j++) {
+                    if (!done[j] && ((CardView) getChildAt(i)).looksLike((CardView) getChildAt(j))) {
+                        done[j] = true;
+                        order[next++] = j;
+                        if (previous >= 0)
+                            covered[previous] = true;
+                        previous = j;
+                    }
+                }
+            }
+            return stacks;
+        }
+
+        @Override
+        protected void onLayout(boolean changed, int l, int t, int r, int b) {
+            int x = 0;
+            for (int i : order) {
+                View card = getChildAt(i);
+                card.layout(x, 0, x + card.getMeasuredWidth(), card.getMeasuredHeight());
+                x += covered[i] ? edge : tile + gap;
+            }
+        }
+    }
+}

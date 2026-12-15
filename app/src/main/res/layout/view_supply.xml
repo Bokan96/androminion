@@ -23,20 +23,30 @@
         android:layout_marginTop="@dimen/margin_cards"
         android:numColumns="@integer/columns_kingdom" />
 
-    <com.mehtank.androminion.ui.BoardGridView
-        android:id="@+id/eventPileGV"
-        style="@style/CardGrid"
-        android:layout_marginTop="10dp"
-        android:numColumns="@integer/columns_kingdom" />
+    <!-- Next to each other if there is enough room, see GameTable.arrangeExtraPiles() -->
 
-    <com.mehtank.androminion.ui.BoardGridView
-        android:id="@+id/nonSupplyPileGV"
-        style="@style/CardGrid"
-        android:layout_marginTop="10dp" />
+    <LinearLayout
+        android:id="@+id/extraPiles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="vertical" >
 
-    <com.mehtank.androminion.ui.BoardGridView
-        android:id="@+id/prizePileGV"
-        style="@style/CardGrid"
-        android:layout_marginTop="@dimen/margin_cards" />
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/eventPileGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="10dp"
+            android:numColumns="@integer/columns_kingdom" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/nonSupplyPileGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="10dp" />
+
+        <com.mehtank.androminion.ui.BoardGridView
+            android:id="@+id/prizePileGV"
+            style="@style/CardGrid"
+            android:layout_marginTop="10dp" />
+    </LinearLayout>
 
 </LinearLayout>

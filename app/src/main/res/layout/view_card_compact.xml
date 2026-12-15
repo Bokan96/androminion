@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A narrow tile: the name on top, and below it the cost and pile count, or what the card gives -->
+<!-- A narrow tile: the name on top, cost and pile count below -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardBox"
@@ -11,7 +11,6 @@
     android:paddingRight="6dp" >
 
     <LinearLayout
-        android:id="@+id/nameRow"
         android:layout_width="match_parent"
         android:layout_height="20sp"
         android:gravity="center_vertical"
@@ -34,13 +33,10 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/detailRow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal" >
-
-        <include layout="@layout/view_card_symbols" />
 
         <TextView
             android:id="@+id/cost"

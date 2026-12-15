@@ -76,6 +76,17 @@ public class GameScrollerView extends HorizontalScrollView {
         }
     }
 
+    /** Scrolls to the newest entry. Only works while the log is visible. */
+    public void showLatest() {
+        post(new Runnable() {
+            @Override public void run() {
+                fullScroll(FOCUS_RIGHT);
+                if (latestTurnSV != null)
+                    latestTurnSV.fullScroll(FOCUS_DOWN);
+            }
+        });
+    }
+
     public void setNumPlayers(int numPlayers) {
         this.numPlayers = numPlayers;
         if (PreferenceManager.getDefaultSharedPreferences(top).getBoolean("one_turn_logs", false)) {

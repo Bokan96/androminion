@@ -3,106 +3,86 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:context=".activities.GameActivity" >
 
+    <include layout="@layout/view_turnbar" />
+
+    <!-- Attacks and states that matter this turn -->
+
     <TextView
-        android:id="@+id/miniactionbar"
+        android:id="@+id/turnEffects"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="12dp"
-        android:paddingRight="12dp"
-        android:paddingTop="6dp"
-        android:textColor="?attr/tableTextColor"
-        android:textSize="17sp"
-        android:visibility="gone" />
-
-    <!-- Actions, buys and coins of the current turn -->
-
-    <LinearLayout
-        android:id="@+id/turnInfo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingBottom="4dp"
+        android:maxLines="3"
         android:paddingLeft="@dimen/margin_supply"
         android:paddingRight="@dimen/margin_supply"
-        android:paddingTop="8dp" >
+        android:paddingTop="4dp"
+        android:textColor="?attr/accentColor"
+        android:textSize="13sp"
+        android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/turnActions"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/chip"
-            android:drawableLeft="@drawable/symbol_action"
-            android:drawablePadding="6dp"
-            android:gravity="center_vertical"
-            android:textColor="?attr/tableTextColor"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/turnBuys"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="6dp"
-            android:background="@drawable/chip"
-            android:drawableLeft="@drawable/symbol_buy"
-            android:drawablePadding="6dp"
-            android:gravity="center_vertical"
-            android:textColor="?attr/tableTextColor"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/turnCoins"
-            android:layout_width="wrap_content"
-            android:layout_height="28sp"
-            android:layout_marginLeft="6dp"
-            android:background="@drawable/coin"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:minWidth="28sp"
-            android:paddingLeft="6dp"
-            android:paddingRight="6dp"
-            android:textColor="@color/coinText"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/turnEffects"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="8dp"
-            android:layout_weight="1"
-            android:maxLines="3"
-            android:textColor="?attr/tableMutedTextColor"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <!-- Everything on the table. Scrolls, because some games have many piles. -->
-
-    <ScrollView
-        android:id="@+id/boardScroll"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" >
 
-        <LinearLayout
+        <!-- Everything on the table. Scrolls, because some games have many piles. -->
+
+        <ScrollView
+            android:id="@+id/boardScroll"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="8dp"
-            android:paddingLeft="@dimen/margin_supply"
-            android:paddingRight="@dimen/margin_supply" >
+            android:layout_height="match_parent"
+            android:fillViewport="true" >
 
-            <include layout="@layout/view_supply" />
-
-            <include layout="@layout/view_played" />
-
-            <com.mehtank.androminion.ui.GameScrollerView
-                android:id="@+id/gameScroller"
+            <LinearLayout
+                android:id="@+id/board"
                 android:layout_width="match_parent"
-                android:layout_height="130dp"
-                android:layout_marginTop="10dp" />
-        </LinearLayout>
-    </ScrollView>
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="8dp"
+                android:paddingLeft="@dimen/margin_supply"
+                android:paddingRight="@dimen/margin_supply"
+                android:paddingTop="4dp" >
+
+                <include layout="@layout/view_supply" />
+
+                <include layout="@layout/view_mats" />
+
+                <!-- Pushes the cards in play to the bottom, next to the hand, where they don't move anything else -->
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/playedHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/played_header"
+                    android:textAppearance="@style/TextAppearance.Tabletop.Header"
+                    android:visibility="gone" />
+
+                <com.mehtank.androminion.ui.CardRowView
+                    android:id="@+id/playedGV"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Opened with the button in the top bar -->
+
+        <com.mehtank.androminion.ui.GameScrollerView
+            android:id="@+id/gameScroller"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/panelBackground"
+            android:clickable="true"
+            android:fillViewport="true"
+            android:padding="6dp"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <ScrollView
         android:id="@+id/gameOverScroll"

@@ -18,11 +18,11 @@
 
 	<string name="help_hand1">These are the cards in your hand. Only you can see them.&lt;p&gt;The symbols show what a card gives you when you play it: cards, actions, buys or coins. A symbol without a number means 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Cards in play are shown on the board, below the piles. Everyone can see them. Grayed-out cards were played for this turn but are no longer in play.</string>
-	<string name="help_hand3">Cards on mats or in other set-aside areas are shown below the cards in play, followed by the trash. Scroll the board down to see them.</string>
-	<string name="help_hand4">If you have many cards, scroll your hand up or down to see all of them.</string>
+	<string name="help_hand3">Cards on mats or in other set-aside areas and the trash are shown between the piles and the cards in play. Scroll the board if you can\'t see them.</string>
+	<string name="help_hand4">If you have many cards, identical ones lie on top of each other. Swipe your hand sideways if there are still more.</string>
 	<string name="help_hand5">Again, long-press any card to show details.</string>
 	
-	<string name="help_log1">Finally, a history of the game is displayed in the scrollable game log at the bottom of the board.
+	<string name="help_log1">Finally, the game log shows everything that happened. Open and close it with the button at the top right. The last cards that a player gained are next to their name.
 		&lt;p&gt;You can always bring up this help again through the menu while a game is running.&lt;/p&gt;</string>
 
 	<string name="help_end">Good luck, and enjoy the game!</string>

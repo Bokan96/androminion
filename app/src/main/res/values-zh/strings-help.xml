@@ -13,11 +13,12 @@
 
 	<string name="help_hand1">这是您当前的手牌。它们只对您可见。&lt;p&gt;图标表示打出该卡后获得的内容：卡片、行动、购买或金钱。没有数字的图标表示1。&lt;/p&gt;</string>
 	<string name="help_hand2">场上（被打出的）卡显示在牌堆下方，对所有玩家可见。</string>
-	<string name="help_hand3">板块上或被暂时置于其它地方的卡片显示在场上卡片的下方，随后是废弃区。向下滚动即可看到。</string>
-	<string name="help_hand4">如果手牌很多，可以上下滚动手牌以查看全部。</string>
+	<string name="help_hand3">板块上或被暂时置于其它地方的卡片以及废弃区显示在牌堆与场上卡片之间。如果看不到，请滚动桌面。</string>
+	<string name="help_hand4">如果手牌很多，相同的卡会叠放在一起。如果仍然放不下，可以左右滑动手牌。</string>
 	<string name="help_hand5">同样地，您可以长按此处的任意一张卡片来看到每张卡的细节。</string>
 	
-	<string name="help_log1">最后，桌面最下方是全部游戏的滚动历史日志。最左边的一列是有关游戏的信息。依次向右每一列则是每位玩家按照时间先后顺序进行的每一轮的信息。\n\n想要再看依次帮助？没问题，只需要在右上角的目录中查看帮助即可在游戏的任何时刻调出我。</string>
+	<string name="help_log1">最后，游戏日志会显示发生过的一切。点击右上角的按钮即可打开或关闭日志。每位玩家最近获得的卡显示在其名字旁边。
+		\n\n想要再看依次帮助？没问题，只需要在右上角的目录中查看帮助即可在游戏的任何时刻调出我。</string>
 
 	<string name="help_end">那么，祝您好运！尽情享受~Androminion~的乐趣吧。\n\n\n\t\t\t-:ankur \n\t\t\t译者：鳳仙紫</string>
 

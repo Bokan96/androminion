@@ -18,11 +18,11 @@
 
 	<string name="help_hand1">Estas son las cartas de tu mano. Solo tú puedes verlas.&lt;p&gt;Los símbolos muestran lo que te da una carta al jugarla: cartas, acciones, compras o monedas. Un símbolo sin número significa 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Las cartas en juego se muestran en la mesa, debajo de los montones. Todos pueden verlas. Las cartas en gris se jugaron en este turno, pero ya no están en juego.</string>
-	<string name="help_hand3">Las cartas en tableros u otras zonas apartadas aparecen debajo de las cartas en juego, seguidas de las cartas eliminadas. Desplaza la mesa para verlas.</string>
-	<string name="help_hand4">Si tienes muchas cartas, desplaza tu mano arriba o abajo para verlas todas.</string>
+	<string name="help_hand3">Las cartas en tableros u otras zonas apartadas y las cartas eliminadas aparecen entre los montones y las cartas en juego. Desplaza la mesa si no las ves.</string>
+	<string name="help_hand4">Si tienes muchas cartas, las iguales se superponen. Desliza tu mano hacia los lados si hay todavía más.</string>
 	<string name="help_hand5">De nuevo, puedes pulsar unos momentos sobre una carta para ver más detalles sobre la misma.</string>
 	
-	<string name="help_log1">Por último, un seguimiento del juego se muestra en la parte inferior de la mesa. Puedes desplazarlo para verlo al completo.
+	<string name="help_log1">Por último, el registro muestra todo lo que ha pasado. Ábrelo y ciérralo con el botón de arriba a la derecha. Las últimas cartas que ganó un jugador están junto a su nombre.
 		&lt;p&gt;Siempre puedes volver a ver esta ayuda en cualquier momento a través del menú.&lt;/p&gt;</string>
 
 	<string name="help_end">Buena suerte y ¡Disfruta del juego!</string>

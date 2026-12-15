@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A card that isn't a pile, e.g. in the hand: the name on top, and what it gives or what it costs at the bottom -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" >
+
+    <LinearLayout
+        android:id="@+id/cardBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="5dp"
+        android:paddingLeft="9dp"
+        android:paddingRight="4dp"
+        android:paddingTop="5dp" >
+
+        <com.mehtank.androminion.ui.FittingTextView
+            android:id="@+id/name"
+            style="@style/style_cardview_name"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:textSize="13sp" />
+
+        <com.mehtank.androminion.ui.SymbolsView
+            android:id="@+id/symbols"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:maxSymbolRows="2"
+            app:symbolSize="20sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" >
+
+            <TextView
+                android:id="@+id/cost"
+                style="@style/style_cardview_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="22sp"
+                android:background="@drawable/coin"
+                android:minWidth="22sp"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp"
+                android:textColor="@color/coinText" />
+
+            <TextView
+                android:id="@+id/debtCost"
+                style="@style/style_cardview_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="22sp"
+                android:background="@drawable/coindebt"
+                android:minWidth="22sp"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp"
+                android:textColor="@color/debtCoinText"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/checked"
+        style="@style/style_cardview_cost"
+        android:layout_width="20sp"
+        android:layout_height="20sp"
+        android:layout_gravity="top|right"
+        android:background="@drawable/tick"
+        android:textColor="?attr/panelColor"
+        android:visibility="gone" />
+
+</merge>

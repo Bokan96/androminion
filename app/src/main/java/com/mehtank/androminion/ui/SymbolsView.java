@@ -1,0 +1,114 @@
+package com.mehtank.androminion.ui;
+
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.AttributeSet;
+import android.util.TypedValue;
+import android.view.View;
+
+import java.util.ArrayList;
+
+import com.mehtank.androminion.R;
+import com.vdom.api.Card;
+
+/**
+ * Shows what a card gives when it is played: cards, actions, buys and coins. A symbol without a number means 1.
+ * The symbols get smaller when there isn't enough room for all of them.
+ */
+public class SymbolsView extends View {
+    private static final int[] SYMBOLS = { R.drawable.symbol_card, R.drawable.symbol_action, R.drawable.symbol_buy,
+            R.drawable.coin, R.drawable.coinpotion };
+    private static final int[] DESCRIPTIONS = { R.string.card_cards_multiple, R.string.card_actions_multiple,
+            R.string.card_buys_multiple, R.string.card_coin_multiple };
+    /** Where the middle of the number is, because it looks off-centre in an arrow or a bag otherwise */
+    private static final float[] TEXT_X = { 0.5f, 0.42f, 0.5f, 0.5f, 0.5f };
+    private static final float[] TEXT_Y = { 0.5f, 0.5f, 0.63f, 0.5f, 0.5f };
+
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final int gap;
+    private final int fullSize;
+    private final int maxRows;
+
+    private final int[] amounts = new int[SYMBOLS.length];
+    private int count;
+    private int columns;
+    private int size;
+
+    public SymbolsView(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        gap = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2, getResources().getDisplayMetrics()));
+        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.SymbolsView);
+        fullSize = a.getDimensionPixelSize(R.styleable.SymbolsView_symbolSize, 0);
+        maxRows = a.getInt(R.styleable.SymbolsView_maxSymbolRows, 1);
+        a.recycle();
+        paint.setTypeface(Typeface.DEFAULT_BOLD);
+        paint.setTextAlign(Paint.Align.CENTER);
+        paint.setColor(getResources().getColor(R.color.coinText));
+    }
+
+    /** @param card may be null, e.g. for a placeholder that isn't a real card */
+    public void setCard(Card card) {
+        amounts[0] = card == null ? 0 : card.getAddCards();
+        amounts[1] = card == null ? 0 : card.getAddActions();
+        amounts[2] = card == null ? 0 : card.getAddBuys();
+        amounts[3] = card == null ? 0 : card.getAddGold();
+        amounts[4] = card != null && card.providePotion() ? 1 : 0;
+
+        count = 0;
+        ArrayList<String> description = new ArrayList<String>();
+        for (int i = 0; i < amounts.length; i++) {
+            if (amounts[i] > 0) {
+                count++;
+                if (i < DESCRIPTIONS.length)
+                    description.add(getContext().getString(DESCRIPTIONS[i], "" + amounts[i]));
+            }
+        }
+        setContentDescription(TextUtils.join(", ", description));
+        requestLayout();
+        invalidate();
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        int width = MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED
+                ? Integer.MAX_VALUE / 2 : MeasureSpec.getSize(widthMeasureSpec);
+        columns = Math.max(1, count);
+        size = getSizeFor(columns, width);
+        // Two rows of big symbols are easier to read than one row of tiny ones
+        if (maxRows > 1 && count > 3 && size < fullSize * 0.8f) {
+            columns = (count + 1) / 2;
+            size = getSizeFor(columns, width);
+        }
+        int rows = (count + columns - 1) / columns;
+        setMeasuredDimension(resolveSize(columns * (size + gap) - gap, widthMeasureSpec),
+                count == 0 ? 0 : rows * (size + gap) - gap);
+    }
+
+    private int getSizeFor(int columns, int width) {
+        return Math.max(0, Math.min(fullSize, (width + gap) / columns - gap));
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+        paint.setTextSize(size * 0.62f);
+        float baseline = -(paint.ascent() + paint.descent()) / 2;
+        int position = 0;
+        for (int i = 0; i < amounts.length; i++) {
+            if (amounts[i] <= 0)
+                continue;
+            int x = position % columns * (size + gap);
+            int y = position / columns * (size + gap);
+            Drawable symbol = getResources().getDrawable(SYMBOLS[i]);
+            symbol.setBounds(x, y, x + size, y + size);
+            symbol.draw(canvas);
+            if (amounts[i] > 1)
+                canvas.drawText(String.valueOf(amounts[i]), x + size * TEXT_X[i], y + size * TEXT_Y[i] + baseline, paint);
+            position++;
+        }
+    }
+}

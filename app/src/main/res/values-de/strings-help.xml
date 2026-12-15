@@ -15,11 +15,11 @@
 
 	<string name="help_hand1">Das sind die Karten auf deiner Hand. Nur du kannst sie sehen.&lt;p&gt;Die Symbole zeigen, was eine Karte beim Ausspielen gibt: Karten, Aktionen, Käufe oder Geld. Ein Symbol ohne Zahl bedeutet 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Die ausgespielten Karten liegen auf dem Tisch unter den Stapeln. Alle können sie sehen.</string>
-	<string name="help_hand3">Karten auf Tableaus oder anderen Ablagen stehen unter den ausgespielten Karten, danach folgt der Müll. Wische den Tisch nach oben, um sie zu sehen.</string>
-	<string name="help_hand4">Wenn du viele Karten hast, wische deine Hand nach oben oder unten, um alle zu sehen.</string>
+	<string name="help_hand3">Karten auf Tableaus oder anderen Ablagen und der Müll liegen zwischen den Stapeln und den ausgespielten Karten. Verschiebe den Tisch, wenn du sie nicht siehst.</string>
+	<string name="help_hand4">Wenn du viele Karten hast, liegen gleiche Karten übereinander. Wische deine Hand zur Seite, wenn es noch mehr sind.</string>
 	<string name="help_hand5">Zur Wiederholung: langes Drücken zeigt Infos zu der Karte</string>
 
-	<string name="help_log1">Zu guter Letzt: ganz unten auf dem Tisch wird die komplette Spielhistorie dises Spiels gezeigt.
+	<string name="help_log1">Zu guter Letzt: Das Logbuch zeigt alles, was passiert ist. Du öffnest und schließt es mit dem Knopf oben rechts. Die zuletzt genommenen Karten stehen neben dem Namen des Spielers.
 		\n\nDiese Hilfe kannst du auch während eines Spiels über das Menü aufrufen.</string>
 
 	<string name="help_end">Viel Glück und viel Spaß beim Spielen!</string>

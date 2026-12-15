@@ -16,6 +16,8 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
+import android.content.res.TypedArray;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -30,13 +32,14 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -111,7 +114,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private FrameLayout topView;
 	private GameTable gt;
 	private View splash;
-	private TextView miniactionbar;
 
 	private boolean gameRunning = false;
 	private long lastBackClick = 0;
@@ -161,17 +163,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		topView = (FrameLayout) getLayoutInflater().inflate(R.layout.activity_game, null);
 		setContentView(topView);
 
-		ActionBar bar = getSupportActionBar();
-		if (bar == null) {
-			miniactionbar = (TextView) topView.findViewById(R.id.miniactionbar);
-			miniactionbar.setVisibility(TextView.VISIBLE);
-		} else {
-			bar.setDisplayOptions(0, ActionBar.DISPLAY_SHOW_TITLE);
-			bar.setDisplayHomeAsUpEnabled(true);
-			bar.setDisplayShowTitleEnabled(true);
-			bar.setTitle(R.string.app_name);
-		}
-
 		/*
 		 * Disable Strict mode (quick fix to make it run with targetSDKversion
 		 * 16). Should be properly fixed by putting all network dependent
@@ -185,6 +176,15 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 		gt = (GameTable) findViewById(R.id.gameTable);
 		splash = findViewById(R.id.splash);
+		setUpActionBar();
+
+		getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+			@Override
+			public void handleOnBackPressed() {
+				if (!gt.closeLog())
+					leaveGame();
+			}
+		});
 
 		name = prefs.getString("name", DEFAULT_NAME);
 
@@ -232,6 +232,36 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 	}
 
+	/** Puts the top bar of the table into the app bar, so that they don't take up two rows. */
+	private void setUpActionBar() {
+		ActionBar bar = getSupportActionBar();
+		if (bar == null)
+			return;
+		TypedArray colors = bar.getThemedContext().obtainStyledAttributes(
+				new int[] { android.R.attr.textColorPrimary, android.R.attr.textColorSecondary });
+		View turnBar = gt.takeTurnBar(new int[] { colors.getColor(0, Color.WHITE), colors.getColor(1, Color.LTGRAY) });
+		colors.recycle();
+		bar.setDisplayShowTitleEnabled(false);
+		bar.setDisplayHomeAsUpEnabled(true);
+		bar.setDisplayShowCustomEnabled(true);
+		bar.setCustomView(turnBar, new ActionBar.LayoutParams(ActionBar.LayoutParams.MATCH_PARENT, ActionBar.LayoutParams.MATCH_PARENT));
+		if (turnBar.getParent() instanceof Toolbar)
+			((Toolbar) turnBar.getParent()).setContentInsetStartWithNavigation(0);
+	}
+
+	/** The player wants to go back. Only leaves the game if that is allowed in the settings. */
+	private void leaveGame() {
+		if (getPref("exitonback") || !getPref("show_action_bar")) {
+			long now = System.currentTimeMillis();
+			if (now - lastBackClick < 3000) // 3 seconds
+				finish();
+			else {
+				lastBackClick = now;
+				Toast.makeText(top, getString(R.string.toast_quitconfirm), Toast.LENGTH_SHORT).show();
+			}
+		}
+	}
+
 	@Override
 	protected void onPause() {
 		super.onPause();
@@ -257,7 +287,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 		if (gameRunning) {
 			Game.processUserPrefArgs(getUserPrefs().toArray(new String[0]));
-			gt.setGameScrollerVisibilityFromPrefs();
+			gt.setLogButtonVisibilityFromPrefs();
 			gt.resumeGameTimer();
 		}
 	}
@@ -416,19 +446,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		super.onOptionsItemSelected(item);
 		int id = item.getItemId();
 		if (id == android.R.id.home) {
-			// Code from somewhere above, redundant
-			if (getPref("exitonback") || !getPref("show_action_bar")) {
-				long now = System.currentTimeMillis();
-				if (now - lastBackClick < 3000) // 3 seconds
-					finish();
-				else {
-					lastBackClick = now;
-					Toast.makeText(top, getString(R.string.toast_quitconfirm), Toast.LENGTH_SHORT).show();
-				}
-				return true;
-			} else {
-				return false;
-			}
+			leaveGame();
+			return true;
 		} else if (id == R.id.startgame_menu) {
 			quickstart();
 			return true;
@@ -457,20 +476,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	@Override
 	public boolean onKeyDown(int keyCode, KeyEvent event) {
-		if (keyCode == KeyEvent.KEYCODE_BACK) {
-			if (getPref("exitonback") || !getPref("show_action_bar")) {
-				long now = System.currentTimeMillis();
-				if (now - lastBackClick < 3000) // 3 seconds
-					finish();
-				else {
-					lastBackClick = now;
-					Toast.makeText(top, getString(R.string.toast_quitconfirm), Toast.LENGTH_SHORT).show();
-				}
-				return true;
-			} else {
-				return false;
-			}
-		} else if (keyCode == KeyEvent.KEYCODE_SEARCH) {
+		if (keyCode == KeyEvent.KEYCODE_SEARCH) {
 			gt.logToggle();
 		}
 		return super.onKeyDown(keyCode, event);
@@ -712,26 +718,16 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				put(new Event(EType.Success));
 		}
 
-		/**
-		 * Could eventually skip setting the bar titles over and over again for
-		 * better performance, but works
-		 * 
-		 * @param e
-		 */
 		private void setStatus(Event e) {
 			GameStatus gs = e.o.gs;
 			gt.setStatus(gs, e.o.os, e);
-			String title = gt.getPlayerAdapter().getItem(gs.whoseTurn).name;
-			if (gs.isFinal)
-				title = top.getString(R.string.GameOver);
-			else
-				title += top.getString(R.string.turn_header) + gs.turnCounts[gs.whoseTurn];
-			showTurnInfo(gs);
-			ActionBar bar = getSupportActionBar();
-			if (bar == null) {
-				miniactionbar.setText(title);
+			if (gs.isFinal) {
+				gt.setTurn(top.getString(R.string.GameOver), "");
 			} else {
-				bar.setTitle(title);
+				showTurnInfo(gs);
+				// The text starts with a colon, because the log shows it after the name
+				String turn = top.getString(R.string.turn_header).replaceFirst("^[:\uFF1A\\s]+", "") + gs.turnCounts[gs.whoseTurn];
+				gt.setTurn(gt.getPlayerAdapter().getItem(gs.whoseTurn).name, turn);
 			}
 		}
 
@@ -791,7 +787,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				hintStringParts.add(TextUtils.join(", ", durationAttacks));
 			if (!attackStates.isEmpty())
 				hintStringParts.add(TextUtils.join(", ", attackStates));
-			gt.setTurnInfo(actions, buys, coinStr, TextUtils.join("\n", hintStringParts));
+			gt.setTurnInfo(gs.turnStatus[0], actions, gs.turnStatus[1], buys, coinStr, TextUtils.join("\n", hintStringParts));
 		}
 	};
 

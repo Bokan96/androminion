@@ -11,37 +11,46 @@
         android:layout_height="wrap_content"
         android:orientation="vertical" />
 
-    <TextView
-        android:id="@+id/actionText"
-        style="@style/style_actiontext"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:gravity="center"
-        android:maxLines="4"
-        android:minLines="2" />
+    <!-- Next to the players on a wide screen, see GameTable.arrangeForWidth() -->
 
     <LinearLayout
+        android:id="@+id/choice"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:orientation="horizontal" >
+        android:orientation="vertical" >
 
-        <Button
-            android:id="@+id/select"
-            style="@style/Widget.Tabletop.Button.Primary"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/actionText"
+            style="@style/style_actiontext"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginRight="8dp"
-            android:layout_weight="1.4"
-            android:visibility="invisible" />
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:maxLines="4"
+            android:minLines="2" />
 
-        <Button
-            android:id="@+id/pass"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:visibility="invisible" />
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal" >
+
+            <Button
+                android:id="@+id/select"
+                style="@style/Widget.Tabletop.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:layout_weight="1.4"
+                android:visibility="invisible" />
+
+            <Button
+                android:id="@+id/pass"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:visibility="invisible" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>

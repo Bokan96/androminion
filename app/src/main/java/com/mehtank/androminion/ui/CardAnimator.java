@@ -5,91 +5,102 @@ import android.graphics.Paint;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.View.MeasureSpec;
 import android.view.ViewGroup;
 import android.view.animation.AlphaAnimation;
 import android.view.animation.Animation;
-import android.view.animation.Animation.AnimationListener;
 import android.view.animation.AnimationSet;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.TranslateAnimation;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
 import com.vdom.comms.MyCard;
 
 /**
- * Shows for a moment which card a player gained, trashed or revealed, as a small label next to the player's name.
+ * Shows which cards a player gained, trashed or revealed, as small labels next to the player's name.
+ * Gained cards stay there until the next turn of that player, so that nobody has to look them up in the log.
  */
 public class CardAnimator {
 	private static final String TAG = "CardAnimator";
 
 	public static enum ShowCardType {OBTAINED, TRASHED, REVEALED};
 
-	private static final int MOVE_MILLIS = 1000;
-	private static final int TOTAL_MILLIS = 2000;
+	private static final int FADE_MILLIS = 1000;
+	private static final int SHOW_MILLIS = 2000;
+
+	/** A gained card, and how many of them in a row */
+	private static class Gained {
+		final String name;
+		int count = 1;
+
+		Gained(String name) {
+			this.name = name;
+		}
+	}
 
 	/** @param player the row of the player, see view_deck.xml */
 	public void showCard(View player, MyCard card, ShowCardType type) {
-		final ViewGroup rootView = (ViewGroup) player.getRootView();
-		final TextView label = makeLabel(player.getContext(), card, type);
-		int height = player.getHeight();
-
-		// Start after the name, the status icons and the labels that are still showing
-		int gap = dp(player.getContext(), 6);
-		View name = player.findViewById(R.id.name);
-		int[] row = new int[2];
-		player.getLocationInWindow(row);
-		int left = row[0] + name.getRight() + gap;
-		ViewGroup icons = (ViewGroup) player.findViewById(R.id.statusIcons);
-		for (int i = 0; i < icons.getChildCount(); i++) {
-			if (icons.getChildAt(i).getVisibility() == View.VISIBLE)
-				left = Math.max(left, row[0] + icons.getLeft() + icons.getChildAt(i).getRight() + gap);
+		final LinearLayout labels = (LinearLayout) player.findViewById(R.id.labels);
+		TextView last = (TextView) labels.getChildAt(labels.getChildCount() - 1);
+		final TextView label;
+		if (type == ShowCardType.OBTAINED && last != null && last.getTag() != null
+				&& ((Gained) last.getTag()).name.equals(card.name)) {
+			Gained gained = (Gained) last.getTag();
+			gained.count++;
+			label = last;
+			label.setText(card.name + " \u00d7" + gained.count);
+		} else {
+			label = makeLabel(player.getContext(), card, type);
+			LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+			lp.rightMargin = dp(player.getContext(), 4);
+			labels.addView(label, lp);
 		}
-		int start = left;
-		for (int i = 0; i < rootView.getChildCount(); i++) {
-			View v = rootView.getChildAt(i);
-			if (v.getTag() == this && ((FrameLayout.LayoutParams) v.getLayoutParams()).topMargin == row[1])
-				left = Math.max(left, v.getRight() + gap);
-		}
-		label.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
-		if (left + label.getMeasuredWidth() > row[0] + player.getWidth())
-			left = start;
-
-		FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, height, Gravity.TOP | Gravity.LEFT);
-		lp.leftMargin = left;
-		lp.topMargin = row[1];
-		label.setTag(this);
-		rootView.addView(label, lp);
+		removeOldLabels(player, labels);
 
 		AnimationSet anims = new AnimationSet(true);
 		anims.setInterpolator(new DecelerateInterpolator());
-		if (type == ShowCardType.OBTAINED) {
-			anims.addAnimation(new AlphaAnimation(0, 1));
-			anims.addAnimation(new TranslateAnimation(0, 0, -height, 0));
-		} else if (type == ShowCardType.TRASHED) {
+		if (type == ShowCardType.TRASHED) {
 			anims.addAnimation(new AlphaAnimation(1, 0.5f));
 		} else {
-			anims.addAnimation(new TranslateAnimation(-gap, 0, 0, 0));
+			anims.addAnimation(new AlphaAnimation(0, 1));
+			anims.addAnimation(new TranslateAnimation(0, 0, -player.getHeight(), 0));
 		}
 		for (Animation a : anims.getAnimations())
-			a.setDuration(MOVE_MILLIS);
-		Animation hold = new AlphaAnimation(1, 1);
-		hold.setDuration(TOTAL_MILLIS);
-		anims.addAnimation(hold);
-		anims.setAnimationListener(new AnimationListener() {
-			@Override
-			public void onAnimationEnd(Animation animation) {
-				label.setVisibility(View.GONE);
-				// Views can't be removed while their animation is being drawn
-				rootView.post(new Runnable() {
-					@Override public void run() { rootView.removeView(label); }
-				});
-			}
-			@Override public void onAnimationRepeat(Animation animation) {}
-			@Override public void onAnimationStart(Animation animation) {}
-		});
+			a.setDuration(FADE_MILLIS);
+		anims.setFillAfter(type == ShowCardType.TRASHED);
 		label.startAnimation(anims);
+
+		if (type != ShowCardType.OBTAINED) {
+			label.postDelayed(new Runnable() {
+				@Override public void run() {
+					label.clearAnimation();
+					labels.removeView(label);
+				}
+			}, SHOW_MILLIS);
+		}
+	}
+
+	/** Removes the labels of a player, because a new turn starts. */
+	public void clear(View player) {
+		ViewGroup labels = player == null ? null : (ViewGroup) player.findViewById(R.id.labels);
+		if (labels != null)
+			labels.removeAllViews();
+	}
+
+	/** Removes the oldest labels until the others fit between the name and the numbers of the player. */
+	private static void removeOldLabels(View player, LinearLayout labels) {
+		int room = player.findViewById(R.id.counts).getLeft() - player.findViewById(R.id.statusIcons).getLeft() - labels.getLeft();
+		if (room <= 0)
+			return; // not laid out yet
+		while (labels.getChildCount() > 1) {
+			labels.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+			if (labels.getMeasuredWidth() <= room)
+				break;
+			labels.removeViewAt(0);
+		}
+		labels.requestLayout();
 	}
 
 	private static TextView makeLabel(Context context, MyCard card, ShowCardType type) {
@@ -99,8 +110,10 @@ public class CardAnimator {
 		label.setIncludeFontPadding(false);
 		label.setSingleLine();
 		label.setGravity(Gravity.CENTER_VERTICAL);
-		label.setPadding(dp(context, 11), 0, dp(context, 8), 0);
+		label.setPadding(dp(context, 10), dp(context, 1), dp(context, 7), dp(context, 1));
 		label.setText(card.name);
+		if (type == ShowCardType.OBTAINED)
+			label.setTag(new Gained(card.name));
 		if (type == ShowCardType.TRASHED)
 			label.setPaintFlags(label.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
 		TileDrawable tile = new TileDrawable(context.getResources().getDisplayMetrics().density);

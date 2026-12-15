@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Whose turn it is, what is left of it, and the button for the log. It is in the app bar if there is one. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/turnBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/margin_supply" >
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical" >
+
+        <TextView
+            android:id="@+id/turnPlayer"
+            style="@style/style_cardview_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="@string/app_name"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/turnNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="?attr/tableMutedTextColor"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/turnActions"
+        style="@style/TurnNumber"
+        android:background="@drawable/symbol_action"
+        android:paddingRight="9dp" />
+
+    <TextView
+        android:id="@+id/turnBuys"
+        style="@style/TurnNumber"
+        android:background="@drawable/symbol_buy"
+        android:paddingTop="8dp" />
+
+    <TextView
+        android:id="@+id/turnCoins"
+        style="@style/TurnNumber"
+        android:background="@drawable/coin" />
+
+    <ImageButton
+        android:id="@+id/logButton"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginLeft="6dp"
+        android:background="@drawable/button_icon"
+        android:contentDescription="@string/pref_show_game_log_title"
+        android:src="@drawable/ic_log"
+        android:tint="?attr/tableTextColor" />
+
+</LinearLayout>

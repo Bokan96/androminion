@@ -11,13 +11,16 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 ### New look
 - **Dark tabletop theme** with gold accents. The light themes have matching colours.
 - **Game board:** cards are tiles with a coloured stripe for their type. Your hand, the request and the buttons always stay at the bottom, and the rest scrolls.
+- **Your hand and the cards in play** are single rows of square tiles. Identical cards overlap when there are too many.
 - **Cards you can pick** have a bright edge, and all others are dimmed.
 - **Symbols for cards, actions and buys**, next to the existing coin. Cards in your hand and in play show what they give instead of what they cost. A symbol without a number means 1.
-- **Three card styles:** Tiles, Condensed (small square tiles, 5 per row) and Tiles with rules text. These replace the four old styles.
-- **Gained, trashed and revealed cards** appear next to the player's name and no longer cover the other players.
+- **Three card styles:** Tiles, Condensed (small square tiles, 5 per row, with symbols) and Tiles with rules text. These replace the four old styles.
+- **One top bar** shows whose turn it is and the actions, buys and coins that are left.
+- **The game log** opens with a button in the top bar and no longer takes up space on the board.
+- **Gained cards** stay next to each player's name until their next turn.
 - **Main menu, new game and score screens** are redesigned. The score screen lists the best player first.
 - **Putting cards in order:** larger cards and clearer instructions.
-- **Tablets** show more cards per row, also after rotating.
+- **Tablets** show more cards per row, also after rotating, and have the request and buttons next to the players.
 - **In-game help** matches the new layout in all 8 languages.
 
 ### Changed

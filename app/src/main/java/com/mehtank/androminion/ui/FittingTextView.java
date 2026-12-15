@@ -51,7 +51,7 @@ public class FittingTextView extends AppCompatTextView {
         TextPaint paint = new TextPaint(getPaint());
         paint.setTextSize(textSize);
         String text = getText().toString();
-        for (String word : text.split("[ -]")) {
+        for (String word : text.split(" ")) {
             // Languages without spaces between words can be broken anywhere
             if (paint.measureText(word) > width && !Character.isIdeographic(word.codePointAt(0)) && word.charAt(0) < '\u3040') {
                 return false;

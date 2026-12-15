@@ -27,10 +27,8 @@
         <attr name="cardSecondColor" format="color" />
     </declare-styleable>
 
-    <declare-styleable name="BoardGridView">
-        <!-- Scroll when there are more rows than this. Without it, the grid shows all cards. -->
-        <attr name="maxRows" format="integer" />
-        <!-- Keep room for this many rows, so that the screen doesn't jump when there are fewer cards. -->
-        <attr name="minRows" format="integer" />
+    <declare-styleable name="SymbolsView">
+        <attr name="symbolSize" format="dimension" />
+        <attr name="maxSymbolRows" format="integer" />
     </declare-styleable>
 </resources>

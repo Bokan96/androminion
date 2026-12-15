@@ -15,11 +15,11 @@
 
 	<string name="help_hand1">Dit zijn de kaarten in je hand. Alleen jij kunt ze zien.&lt;p&gt;De symbolen laten zien wat een kaart oplevert als je hem speelt: kaarten, acties, aanschaffen of geld. Een symbool zonder getal betekent 1.&lt;/p&gt;</string>
 	<string name="help_hand2">De gespeelde kaarten liggen op tafel, onder de stapels. Iedereen kan ze zien.</string>
-	<string name="help_hand3">Kaarten op matten of in andere gebieden staan onder de gespeelde kaarten, gevolgd door het afval. Scrol de tafel omlaag om ze te zien.</string>
-	<string name="help_hand4">Als je veel kaarten hebt, scrol dan door je hand om ze allemaal te zien.</string>
+	<string name="help_hand3">Kaarten op matten of in andere gebieden en het afval staan tussen de stapels en de gespeelde kaarten. Scrol de tafel als je ze niet ziet.</string>
+	<string name="help_hand4">Als je veel kaarten hebt, liggen gelijke kaarten over elkaar. Veeg je hand opzij als er nog meer zijn.</string>
 	<string name="help_hand5">Nogmaals, druk lang op een kaart om hier meer details van te zien. </string>
 	
-	<string name="help_log1">Ten slotte, de spelhistorie wordt in de scrolbare spellog onderaan de tafel getoond.
+	<string name="help_log1">Ten slotte: de spellog toont alles wat er gebeurd is. Open en sluit de log met de knop rechtsboven. De laatst gepakte kaarten staan naast de naam van de speler.
 		\n\nJe kan dit helpmenu tijdens een spel altijd opvragen via het menu.</string>
 
 	<string name="help_end">Veel geluk en veel plezier met het spel! \n\n\n\t\t\t-:ankur</string>

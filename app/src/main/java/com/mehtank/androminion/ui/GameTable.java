@@ -22,6 +22,8 @@ import android.widget.AdapterView.OnItemLongClickListener;
 import android.widget.Button;
 import android.widget.GridView;
 import android.widget.LinearLayout;
+import android.widget.ImageView;
+import android.content.res.Configuration;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -59,7 +61,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         return players;
     }
 
-    GridView handGV, playedGV, tavernGV, exileGV, archiveGV, cryptGV, princeGV, islandGV, villageGV, inheritanceGV, blackMarketGV, trashGV;
+    private CardRowView playedGV;
     CardGroup hand, played, tavern, exile, archive, crypt, prince, island, village, inheritance, blackMarket, trash;
     View tavernColumn, exileColumn, archiveColumn, cryptColumn, princeColumn, islandColumn, villageColumn, inheritanceColumn, blackMarketColumn, trashColumn;
     TextView playedHeader;
@@ -70,6 +72,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     LinearLayout tr;
     private ScrollView boardScroll;
+    private ViewGroup board;
+    private View turnBar;
+    private View logButton;
     private int cardsInPlay;
     LinearLayout gameOver;
     ScrollView gameOverScroll;
@@ -145,13 +150,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Initialize the card groups at the top of the screen, where the card piles go
      */
     private void initTable() {
-        moneyPile = new CardGroup(top, true).compact();
+        moneyPile = new CardGroup(top, true).setLayout(CardGroup.Layout.COMPACT);
         moneyPileGV = (GridView) findViewById(R.id.moneyPileGV);
         moneyPileGV.setAdapter(moneyPile);
         moneyPileGV.setOnItemClickListener(this);
         moneyPileGV.setOnItemLongClickListener(this);
 
-        vpPile = new CardGroup(top, true).compact();
+        vpPile = new CardGroup(top, true).setLayout(CardGroup.Layout.COMPACT);
         vpPileGV = (GridView) findViewById(R.id.vpPileGV);
         vpPileGV.setAdapter(vpPile);
         vpPileGV.setOnItemClickListener(this);
@@ -163,13 +168,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         supplyPileGV.setOnItemClickListener(this);
         supplyPileGV.setOnItemLongClickListener(this);
 
-        nonSupplyPile = new CardGroup(top, true, new MyCard.CardNonSupplyComparator()).compact();
+        nonSupplyPile = new CardGroup(top, true, new MyCard.CardNonSupplyComparator()).setLayout(CardGroup.Layout.COMPACT);
         nonSupplyPileGV = (GridView) findViewById(R.id.nonSupplyPileGV);
         nonSupplyPileGV.setAdapter(nonSupplyPile);
         nonSupplyPileGV.setOnItemClickListener(this);
         nonSupplyPileGV.setOnItemLongClickListener(this);
 
-        prizePile = new CardGroup(top, true).compact();
+        prizePile = new CardGroup(top, true).setLayout(CardGroup.Layout.COMPACT);
         prizePileGV = (GridView) findViewById(R.id.prizePileGV);
         prizePileGV.setAdapter(prizePile);
         prizePileGV.setOnItemClickListener(this);
@@ -182,10 +187,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         eventPileGV.setOnItemLongClickListener(this);
 
         if (CardView.isCondensedStyle(top)) {
-            supplyPile.square();
-            ((BoardGridView) supplyPileGV).setColumns(R.integer.columns_squares);
-            eventPile.square();
-            ((BoardGridView) eventPileGV).setColumns(R.integer.columns_squares);
+            supplyPile.setLayout(CardGroup.Layout.SQUARE);
+            nonSupplyPile.setLayout(CardGroup.Layout.SQUARE);
+            prizePile.setLayout(CardGroup.Layout.SQUARE);
+            eventPile.setLayout(CardGroup.Layout.SQUARE_LOW);
+            for (GridView grid : new GridView[] { supplyPileGV, nonSupplyPileGV, prizePileGV, eventPileGV })
+                ((BoardGridView) grid).setColumns(R.integer.columns_squares);
         }
     }
 
@@ -193,82 +200,42 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Initialize card groups that belong to the user (hand, played, tavern, prince, island, village)
      */
     private void initHand() {
-        hand = new CardGroup(top, false).compact().showSymbols();
-        handGV = (GridView) findViewById(R.id.handGV);
-        handGV.setAdapter(hand);
-        handGV.setOnItemClickListener(this);
-        handGV.setOnItemLongClickListener(this);
+        hand = newCardRow(R.id.handGV, CardGroup.Layout.HAND, true);
+        ((CardRowView) findViewById(R.id.handGV)).keepHeight();
+        played = newCardRow(R.id.playedGV, CardGroup.Layout.HAND, true);
+        playedGV = (CardRowView) findViewById(R.id.playedGV);
 
-        played = new CardGroup(top, false).compact().showSymbols();
-        playedGV = (GridView) findViewById(R.id.playedGV);
-        playedGV.setAdapter(played);
-        playedGV.setOnItemClickListener(this);
-        playedGV.setOnItemLongClickListener(this);
-
-        tavern = new CardGroup(top, false).compact();
-        tavernGV = (GridView) findViewById(R.id.tavernGV);
-        tavernGV.setAdapter(tavern);
-        tavernGV.setOnItemLongClickListener(this);
+        tavern = newCardRow(R.id.tavernGV, CardGroup.Layout.MAT, false);
         tavernColumn = findViewById(R.id.tavernColumn);
-        
-        exile = new CardGroup(top, false).compact();
-        exileGV = (GridView) findViewById(R.id.exileGV);
-        exileGV.setAdapter(exile);
-        exileGV.setOnItemLongClickListener(this);
+        exile = newCardRow(R.id.exileGV, CardGroup.Layout.MAT, false);
         exileColumn = findViewById(R.id.exileColumn);
-        
-        archive = new CardGroup(top, false).compact();
-        archiveGV = (GridView) findViewById(R.id.archiveGV);
-        archiveGV.setAdapter(archive);
-        archiveGV.setOnItemLongClickListener(this);
+        archive = newCardRow(R.id.archiveGV, CardGroup.Layout.MAT, false);
         archiveColumn = findViewById(R.id.archiveColumn);
-        
-        crypt = new CardGroup(top, false).compact();
-        cryptGV = (GridView) findViewById(R.id.cryptGV);
-        cryptGV.setAdapter(crypt);
-        cryptGV.setOnItemLongClickListener(this);
+        crypt = newCardRow(R.id.cryptGV, CardGroup.Layout.MAT, false);
         cryptColumn = findViewById(R.id.cryptColumn);
-
-        prince = new CardGroup(top, false).compact();
-        princeGV = (GridView) findViewById(R.id.princeGV);
-        princeGV.setAdapter(prince);
-        princeGV.setOnItemLongClickListener(this);
+        prince = newCardRow(R.id.princeGV, CardGroup.Layout.MAT, false);
         princeColumn = findViewById(R.id.princeColumn);
-
-        island = new CardGroup(top, false).compact();
-        islandGV = (GridView) findViewById(R.id.islandGV);
-        islandGV.setAdapter(island);
-        islandGV.setOnItemLongClickListener(this);
+        island = newCardRow(R.id.islandGV, CardGroup.Layout.MAT, false);
         islandColumn = findViewById(R.id.islandColumn);
-
-        village = new CardGroup(top, false).compact();
-        villageGV = (GridView) findViewById(R.id.villageGV);
-        villageGV.setAdapter(village);
-        villageGV.setOnItemLongClickListener(this);
+        village = newCardRow(R.id.villageGV, CardGroup.Layout.MAT, false);
         villageColumn = findViewById(R.id.villageColumn);
-        
-        inheritance = new CardGroup(top, false).compact();
-        inheritanceGV = (GridView) findViewById(R.id.inheritanceGV);
-        inheritanceGV.setAdapter(inheritance);
-        inheritanceGV.setOnItemLongClickListener(this);
+        inheritance = newCardRow(R.id.inheritanceGV, CardGroup.Layout.MAT, false);
         inheritanceColumn = findViewById(R.id.inheritanceColumn);
-        
-        blackMarket = new CardGroup(top, false).compact();
-        blackMarketGV = (GridView) findViewById(R.id.blackMarketGV);
-        blackMarketGV.setAdapter(blackMarket);
-        blackMarketGV.setOnItemLongClickListener(this);
+        blackMarket = newCardRow(R.id.blackMarketGV, CardGroup.Layout.MAT, false);
         blackMarketColumn = findViewById(R.id.blackMarketColumn);
-
-        trash = new CardGroup(top, false).compact();
-        trashGV = (GridView) findViewById(R.id.trashGV);
-        trashGV.setAdapter(trash);
-        trashGV.setOnItemLongClickListener(this);
+        trash = newCardRow(R.id.trashGV, CardGroup.Layout.MAT, false);
         trashColumn = findViewById(R.id.trashColumn);
 
         playedHeader = (TextView) findViewById(R.id.playedHeader);
 
         //only for help
         myCardView = findViewById(R.id.myCardView);
+    }
+
+    private CardGroup newCardRow(int id, CardGroup.Layout layout, boolean selectable) {
+        CardGroup cards = new CardGroup(top, false).setLayout(layout);
+        ((CardRowView) findViewById(id)).setCards(cards, selectable ? this::onCardClick : null);
+        return cards;
     }
 
     /**
@@ -332,6 +299,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         initTable();
         tr = (LinearLayout) findViewById(R.id.tr);
         boardScroll = (ScrollView) findViewById(R.id.boardScroll);
+        board = (ViewGroup) findViewById(R.id.board);
+        board.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (right - left != oldRight - oldLeft)
+                board.post(this::arrangeExtraPiles);
+        });
+        turnBar = findViewById(R.id.turnBar);
+        logButton = findViewById(R.id.logButton);
+        logButton.setOnClickListener(v -> logToggle());
         initHand();
         initTurnPanel();
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
@@ -342,7 +317,40 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         /**
          * findViewById(R.id.actionText) must be in here so that it gets fadet out whenever everything else fades out.
          */
-        helpView = new HelpView(this.top, new View[] {supply, turnView, myCardView, gameScroller, findViewById(R.id.actionText)}, new View[] {tr, boardScroll, boardScroll, tr});
+        helpView = new HelpView(this.top, new View[] {supply, turnView, myCardView, logButton, findViewById(R.id.actionText)}, new View[] {tr, boardScroll, boardScroll, tr});
+        arrangeForWidth();
+    }
+
+    @Override
+    protected void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        arrangeForWidth();
+    }
+
+    /** On a wide screen, the request and the buttons are next to the players. That leaves more room for the board. */
+    private void arrangeForWidth() {
+        boolean wide = getResources().getConfiguration().screenWidthDp >= 600;
+        turnView.setOrientation(wide ? HORIZONTAL : VERTICAL);
+        for (View part : new View[] { deckStatus, findViewById(R.id.choice) }) {
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) part.getLayoutParams();
+            lp.width = wide ? 0 : LayoutParams.MATCH_PARENT;
+            lp.weight = wide ? 1 : 0;
+            lp.leftMargin = wide && part != deckStatus ? (int) (24 * getResources().getDisplayMetrics().density) : 0;
+            part.setLayoutParams(lp);
+        }
+    }
+
+    /**
+     * Removes the top bar from the table, so that it can be put into the app bar.
+     * @param textColors main and muted colour of the text in the app bar
+     */
+    public View takeTurnBar(int[] textColors) {
+        ((ViewGroup) turnBar.getParent()).removeView(turnBar);
+        turnBar.setPadding(0, 0, 0, 0);
+        ((TextView) turnBar.findViewById(R.id.turnPlayer)).setTextColor(textColors[0]);
+        ((TextView) turnBar.findViewById(R.id.turnNumber)).setTextColor(textColors[1]);
+        ((ImageView) logButton).setColorFilter(textColors[0]);
+        return turnBar;
     }
 
     public void showHelp(int page) {
@@ -405,10 +413,19 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Turn log view on or off
      */
     public void logToggle() {
+        boolean open = gameScroller.getVisibility() != VISIBLE;
+        gameScroller.setVisibility(open ? VISIBLE : GONE);
+        logButton.setActivated(open);
+        if (open)
+            gameScroller.showLatest();
+    }
+
+    /** @return false if the log wasn't open */
+    public boolean closeLog() {
         if (gameScroller.getVisibility() != VISIBLE)
-            gameScroller.setVisibility(VISIBLE);
-        else
-            gameScroller.setVisibility(GONE);
+            return false;
+        logToggle();
+        return true;
     }
 
     /**
@@ -442,11 +459,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         actionText.setText("");
         gameScroller.clear();
         gameScroller.setNumPlayers(players.length);
-        setGameScrollerVisibilityFromPrefs();        
+        setLogButtonVisibilityFromPrefs();
+        closeLog();
+        for (int i = 0; i < deckStatus.getChildCount(); i++)
+            animator.clear(deckStatus.getChildAt(i));
         gameOver.setVisibility(GONE);
         gameOver.removeAllViews(); // FIX: After playing two games in a row, winners of both games are displayed without this fix.
         gameOverScroll.setVisibility(GONE);
-        findViewById(R.id.turnInfo).setVisibility(VISIBLE);
         tr.setVisibility(VISIBLE);
         finalStatsReported = false;
 
@@ -466,6 +485,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setVisibleIfUsed(eventPileGV, eventPile);
         setVisibleIfUsed(nonSupplyPileGV, nonSupplyPile);
         setVisibleIfUsed(prizePileGV, prizePile);
+        arrangeExtraPiles();
 
         // done setting up, remove splash screen
         top.nosplash();
@@ -476,16 +496,59 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameTimePaused = false;
     }
 
+    /**
+     * Events, piles outside the supply and prizes are often only one or two tiles each. In the Condensed style,
+     * they share a row if they fit.
+     */
+    private void arrangeExtraPiles() {
+        if (!CardView.isCondensedStyle(top))
+            return;
+        int columns = getResources().getInteger(R.integer.columns_squares);
+        boolean oneRow = board.getWidth() > 0
+                && eventPile.getCount() + nonSupplyPile.getCount() + prizePile.getCount() <= columns;
+        int gap = getResources().getDimensionPixelSize(R.dimen.margin_cards);
+        int tile = (board.getWidth() - board.getPaddingLeft() - board.getPaddingRight() - (columns - 1) * gap) / columns;
+
+        ((LinearLayout) findViewById(R.id.extraPiles)).setOrientation(oneRow ? HORIZONTAL : VERTICAL);
+        for (GridView grid : new GridView[] { eventPileGV, nonSupplyPileGV, prizePileGV }) {
+            int count = ((CardGroup) grid.getAdapter()).getCount();
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) grid.getLayoutParams();
+            lp.width = oneRow ? Math.max(1, count) * (tile + gap) - gap : LayoutParams.MATCH_PARENT;
+            lp.rightMargin = oneRow ? gap : 0;
+            grid.setLayoutParams(lp);
+            grid.setNumColumns(oneRow ? Math.max(1, count) : columns);
+        }
+    }
+
     private static void setVisibleIfUsed(View view, CardGroup cards) {
         view.setVisibility(cards.getCount() > 0 ? VISIBLE : GONE);
     }
 
-    /** Shows what the current player has left this turn. */
-    public void setTurnInfo(String actions, String buys, String coins, String effects) {
-        ((TextView) findViewById(R.id.turnActions)).setText(actions);
-        ((TextView) findViewById(R.id.turnBuys)).setText(buys);
-        ((TextView) findViewById(R.id.turnCoins)).setText(coins);
-        ((TextView) findViewById(R.id.turnEffects)).setText(effects);
+    /** Shows whose turn it is. Without a turn number, only the first text is shown. */
+    public void setTurn(String player, String turn) {
+        ((TextView) turnBar.findViewById(R.id.turnPlayer)).setText(player);
+        setTextOrHide((TextView) turnBar.findViewById(R.id.turnNumber), turn);
+    }
+
+    /**
+     * Shows what the current player has left this turn.
+     * @param actions the number of actions
+     * @param actionsText the same in words, for the screen reader
+     */
+    public void setTurnInfo(int actions, String actionsText, int buys, String buysText, String coins, String effects) {
+        TextView actionsView = (TextView) turnBar.findViewById(R.id.turnActions);
+        setTextOrHide(actionsView, "" + actions);
+        actionsView.setContentDescription(actionsText);
+        TextView buysView = (TextView) turnBar.findViewById(R.id.turnBuys);
+        setTextOrHide(buysView, "" + buys);
+        buysView.setContentDescription(buysText);
+        setTextOrHide((TextView) turnBar.findViewById(R.id.turnCoins), coins);
+        setTextOrHide((TextView) findViewById(R.id.turnEffects), effects);
+    }
+
+    private static void setTextOrHide(TextView view, String text) {
+        view.setText(text);
+        view.setVisibility(text.isEmpty() ? GONE : VISIBLE);
     }
 
     /** Scrolls the board to the cards in play when one was added out of sight, and back when a new turn starts. */
@@ -497,7 +560,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         } else if (added) {
             // Wait until the new card has been laid out
             boardScroll.post(() -> {
-                int hidden = playedGV.getBottom() + ((View) playedGV.getParent()).getTop() - boardScroll.getHeight() - boardScroll.getScrollY();
+                int hidden = playedGV.getBottom() + board.getPaddingBottom() - boardScroll.getHeight() - boardScroll.getScrollY();
                 if (hidden > 0)
                     boardScroll.smoothScrollBy(0, hidden);
             });
@@ -518,15 +581,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
     }
 
-    public void setGameScrollerVisibilityFromPrefs() {
-    	SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(top);
-    	if (prefs.getBoolean("show_game_log", true)) {
-    		gameScroller.setVisibility(VISIBLE);
-    	} else {
-    		gameScroller.setVisibility(GONE);
-    	}
-				
-	}
+    public void setLogButtonVisibilityFromPrefs() {
+        boolean show = PreferenceManager.getDefaultSharedPreferences(top).getBoolean("show_game_log", true);
+        logButton.setVisibility(show ? VISIBLE : GONE);
+        if (!show)
+            closeLog();
+    }
 
 	/**
      * initialize a card pile for the table
@@ -1067,7 +1127,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 won = true;
 
         tr.setVisibility(GONE);
-        findViewById(R.id.turnInfo).setVisibility(GONE);
+        for (int id : new int[] { R.id.turnNumber, R.id.turnActions, R.id.turnBuys, R.id.turnCoins })
+            turnBar.findViewById(id).setVisibility(GONE);
+        findViewById(R.id.turnEffects).setVisibility(GONE);
         gameOver.setVisibility(VISIBLE);
         gameOverScroll.setVisibility(VISIBLE);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -1168,6 +1230,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             myTurn = gs.whoseTurn == 0;
             if (myTurn)
                 HapticFeedback.vibrate(getContext(),AlertType.TURNBEGIN);
+            animator.clear(deckStatus.getChildAt(gs.whoseTurn));
         }
 
         turnStatus.setStatus(gs.turnStatus, gs.potions, myTurn);
@@ -1194,6 +1257,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         
         GameTableViews.newCardGroup(hand, gs.myHand);
         GameTableViews.newCardGroup(played, gs.playedCards);
+        setVisibleIfUsed(playedHeader, played);
+        setVisibleIfUsed(playedGV, played);
         showPlayedCards();
         GameTableViews.newCardGroup(tavern, gs.myTavern);
         if (gs.myTavern.length > 0) {
@@ -1374,9 +1439,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        CardView clickedCard = (CardView) view;
-        if (clickedCard == null)
-            return;
+        if (view != null)
+            onCardClick((CardView) view, (CardGroup) parent.getAdapter(), position);
+    }
+
+    private void onCardClick(CardView clickedCard, CardGroup group, int position) {
 
         if (sco == null)
             return;
@@ -1419,7 +1486,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 }
                 
                 clickedCard.setChecked(true, sco.getPickType().indicator());
-                CardInfo ci = new CardInfo(clickedCard.getState(), (CardGroup) parent.getAdapter(), position);
+                CardInfo ci = new CardInfo(clickedCard.getState(), group, position);
                 openedCards.add(ci);
                 selectButtonState();
             }

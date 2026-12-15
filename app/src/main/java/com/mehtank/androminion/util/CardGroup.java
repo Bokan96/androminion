@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 
+import com.mehtank.androminion.R;
 import com.mehtank.androminion.ui.CardView;
 import com.mehtank.androminion.ui.CardView.CardState;
 import com.mehtank.androminion.ui.Strings;
@@ -23,11 +24,35 @@ import com.vdom.core.Type;
 public class CardGroup extends BaseAdapter {
     private static final String TAG = "CardGroup";
 
+    public enum Layout {
+        /** Cost, name and pile count next to each other */
+        WIDE(R.layout.view_card, 4.8f, false),
+        /** Cost and pile count below the name, for the basic cards */
+        COMPACT(R.layout.view_card_compact, 4.8f, false),
+        /** Small squares for the piles in the Condensed style */
+        SQUARE(R.layout.view_card_square, 8.6f, true),
+        /** The same for events and other cards that aren't piles */
+        SQUARE_LOW(R.layout.view_card_square, 6, false),
+        /** Squares that show what the card gives, not what it costs */
+        HAND(R.layout.view_card_hand, 7.6f, true),
+        /** Set-aside cards and the trash, where the cost matters more */
+        MAT(R.layout.view_card_hand, 5.8f, false);
+
+        public final int id;
+        /** See CardView.getTileHeight() */
+        public final float height;
+        public final boolean showsSymbols;
+
+        Layout(int id, float height, boolean showsSymbols) {
+            this.id = id;
+            this.height = height;
+            this.showsSymbols = showsSymbols;
+        }
+    }
+
     private Context top;
     private boolean onTable = false;
-    private boolean compact = false;
-    private boolean square = false;
-    private boolean showingSymbols = false;
+    private Layout layout = Layout.WIDE;
     private ArrayList<CardState> cards = new ArrayList<CardState>();
     private Comparator<MyCard> cmp = new MyCard.CardCostNameComparator();
     private boolean sorted = false;
@@ -63,34 +88,14 @@ public class CardGroup extends BaseAdapter {
         this.cmp = comparator;
     }
 
-    /** Use narrow tiles, for grids with many columns */
-    public CardGroup compact() {
-        compact = true;
+    /** How the cards look. WIDE is the default. */
+    public CardGroup setLayout(Layout layout) {
+        this.layout = layout;
         return this;
     }
 
-    public boolean isCompact() {
-        return compact;
-    }
-
-    /** Use small square tiles */
-    public CardGroup square() {
-        square = true;
-        return this;
-    }
-
-    public boolean isSquare() {
-        return square;
-    }
-
-    /** Show what the cards give (cards, actions, buys, coins) instead of what they cost. Needs compact tiles. */
-    public CardGroup showSymbols() {
-        showingSymbols = true;
-        return this;
-    }
-
-    public boolean isShowingSymbols() {
-        return showingSymbols;
+    public Layout getLayout() {
+        return layout;
     }
 
     public void addCard(MyCard c) {

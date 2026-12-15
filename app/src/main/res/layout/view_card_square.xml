@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A small square tile: the name on top, cost and pile count at the bottom, tokens in between -->
+<!-- A pile as a small square tile: the name on top, then what the card gives and any tokens, cost and pile count at the bottom -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardBox"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -23,8 +24,17 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="right"
+        android:layout_marginBottom="3dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal" >
+
+        <com.mehtank.androminion.ui.SymbolsView
+            android:id="@+id/symbols"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:maxSymbolRows="2"
+            app:symbolSize="17sp" />
 
         <LinearLayout
             android:id="@+id/tokens"
