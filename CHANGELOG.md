@@ -16,7 +16,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **Your hand and the cards in play** are single rows of square tiles. Identical cards overlap when there are too many.
 - **Cards you can pick** have a bright edge, and all others are dimmed.
 - **Symbols for cards, actions and buys**, next to the existing coin. Cards in your hand and in play show what they give instead of what they cost. A symbol without a number means 1.
-- **Three card styles:** Tiles, Condensed (small square tiles, 5 per row, with symbols) and Tiles with rules text. These replace the four old styles.
+- **Four card styles:** Tiles, Condensed (small square tiles, 5 per row, with symbols), Images (the same size, with the card's picture instead of symbols) and Tiles with rules text. These replace the four old styles. Images is only available if the app was built with card images, and cards without an image look like in Condensed.
 - **One top bar** shows the actions, buys and coins that are left.
 - **The buttons say what they do** ("Play Treasures", "Skip"), so the usual steps of a turn don't need an instruction. Special choices are still explained.
 - **The game log** opens with a button in the top bar and no longer takes up space on the board.

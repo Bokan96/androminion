@@ -96,6 +96,7 @@
 	<string-array name="viewstyle_names">
 		<item>Fichas</item>
 		<item>Compacto</item>
+		<item>Imágenes</item>
 		<item>Fichas con texto de reglas</item>
 	</string-array>
 	<string name="autodownload_pref_title">Descargar imágenes</string>

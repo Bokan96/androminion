@@ -33,6 +33,8 @@ public class CardGroup extends BaseAdapter {
         SQUARE(R.layout.view_card_square, 8.6f, true),
         /** The same for events and other cards that aren't piles */
         SQUARE_LOW(R.layout.view_card_square, 6, false),
+        /** Small squares with the picture of the card in the Images style, or with symbols if there is no picture */
+        PICTURE(R.layout.view_card_picture, 8.6f, true),
         /** Squares that show what the card gives, not what it costs */
         HAND(R.layout.view_card_hand, 7.6f, true),
         /** Set-aside cards and the trash, where the cost matters more */

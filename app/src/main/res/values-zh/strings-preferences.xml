@@ -96,6 +96,7 @@
 	<string-array name="viewstyle_names">
 		<item>简洁卡片</item>
 		<item>紧凑卡片</item>
+		<item>图片卡片</item>
 		<item>带规则文字的卡片</item>
 	</string-array>
 	<string name="autodownload_pref_title">下载图片</string>

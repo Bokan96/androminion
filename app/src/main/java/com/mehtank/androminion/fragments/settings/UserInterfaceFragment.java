@@ -11,10 +11,16 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.preference.CheckBoxPreference;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.CardImages;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class UserInterfaceFragment extends PreferenceFragmentCompat {
     private SharedPreferences sharedPreferences;
@@ -26,6 +32,8 @@ public class UserInterfaceFragment extends PreferenceFragmentCompat {
     @Override
     public void onCreatePreferences(Bundle bundle, String rootKey) {
         setPreferencesFromResource(R.xml.pref_user_interface, rootKey);
+
+        removeStyleWithoutImages();
 
         sharedPreferences = getPreferenceManager().getSharedPreferences();
         if (sharedPreferences == null)
@@ -87,6 +95,22 @@ public class UserInterfaceFragment extends PreferenceFragmentCompat {
                 return true;
             });
         }
+    }
+
+    /** The card images aren't part of the source code, so the app can be built without them. */
+    private void removeStyleWithoutImages() {
+        ListPreference styles = findPreference("viewstyle");
+        if (styles == null || CardImages.isAvailable(requireContext()))
+            return;
+        List<CharSequence> names = new ArrayList<>(Arrays.asList(styles.getEntries()));
+        List<CharSequence> keys = new ArrayList<>(Arrays.asList(styles.getEntryValues()));
+        int images = keys.indexOf("viewstyle-images");
+        names.remove(images);
+        keys.remove(images);
+        styles.setEntries(names.toArray(new CharSequence[0]));
+        styles.setEntryValues(keys.toArray(new CharSequence[0]));
+        if ("viewstyle-images".equals(styles.getValue()))
+            styles.setValue("viewstyle-condensed"); // that's how the cards look without images
     }
 
     private void createNoMediaFile(Uri treeUri) {

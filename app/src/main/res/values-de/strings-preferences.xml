@@ -96,6 +96,7 @@
 	<string-array name="viewstyle_names">
 		<item>Kacheln</item>
 		<item>Kompakt</item>
+		<item>Bilder</item>
 		<item>Kacheln mit Regeltext</item>
 	</string-array>
 	<string name="autodownload_pref_title">Bilder Download</string>

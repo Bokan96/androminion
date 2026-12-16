@@ -13,7 +13,6 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.LruCache;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,7 +30,6 @@ import com.mehtank.androminion.ui.CardView;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
-import com.mehtank.androminion.util.FileManager;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
@@ -51,13 +49,6 @@ public class GlossaryFragment extends Fragment {
 
     private static final ExecutorService loader = Executors.newFixedThreadPool(2);
     private static final Handler mainThread = new Handler(Looper.getMainLooper());
-    private static final LruCache<String, Bitmap> images = new LruCache<String, Bitmap>(
-            (int) Math.min(48 << 20, Runtime.getRuntime().maxMemory() / 8)) {
-        @Override
-        protected int sizeOf(String name, Bitmap image) {
-            return image.getByteCount();
-        }
-    };
 
     private static class Item {
         int kind;
@@ -264,16 +255,15 @@ public class GlossaryFragment extends Fragment {
             final ImageView view = holder.itemView.findViewById(R.id.cardImage);
             final Item item = holder.item;
             view.setContentDescription(item.card.name);
-            Bitmap image = images.get(item.image);
+            Bitmap image = CardImages.getLoaded(item.image);
             view.setImageBitmap(image);
             if (image != null)
                 return;
             final Context context = view.getContext().getApplicationContext();
             loader.execute(() -> {
-                final Bitmap loaded = FileManager.getBundledCardImage(context, item.image);
+                final Bitmap loaded = CardImages.load(context, item.image);
                 if (loaded == null)
                     return;
-                images.put(item.image, loaded);
                 mainThread.post(() -> { // not view.post(), that can get lost while the view is added to the screen
                     if (holder.item == item) // it may show another card by now
                         view.setImageBitmap(loaded);

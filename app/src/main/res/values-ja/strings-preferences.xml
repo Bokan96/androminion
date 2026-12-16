@@ -52,6 +52,7 @@
     <string-array name="viewstyle_names">
 		<item>タイル</item>
 		<item>コンパクト</item>
+		<item>画像</item>
 		<item>タイル（ルール文つき）</item>
     </string-array>
     <string name="showenglishnames_pref_title">英語名の表示</string>

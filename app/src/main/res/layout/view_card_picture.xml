@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A pile as a small square tile with the picture of the card: the name on top, everything else lies on the picture.
+     Like view_card_square.xml, but the space for the name is always the same. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardBox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="5dp"
+    android:paddingLeft="9dp"
+    android:paddingRight="4dp" >
+
+    <com.mehtank.androminion.ui.FittingTextView
+        android:id="@+id/name"
+        style="@style/style_cardview_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:paddingTop="2dp"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="3dp"
+        android:layout_weight="1"
+        android:gravity="bottom"
+        android:orientation="horizontal" >
+
+        <com.mehtank.androminion.ui.SymbolsView
+            android:id="@+id/symbols"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:maxSymbolRows="2"
+            app:symbolSize="17sp" />
+
+        <LinearLayout
+            android:id="@+id/tokens"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="3dp"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/pileTradeRouteTokens"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="18sp"
+            android:layout_marginLeft="3dp"
+            android:background="@drawable/coin"
+            android:minWidth="18sp"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@color/coinText"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/embargos"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="18sp"
+            android:layout_marginLeft="3dp"
+            android:background="@drawable/embargos"
+            android:minWidth="18sp"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@android:color/white"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pileDebtTokens"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="18sp"
+            android:layout_marginLeft="3dp"
+            android:background="@drawable/debttokens"
+            android:minWidth="18sp"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@android:color/white"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pileVpTokens"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="18sp"
+            android:layout_marginLeft="3dp"
+            android:background="@drawable/victorytokens"
+            android:minWidth="18sp"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@android:color/black"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal" >
+
+        <TextView
+            android:id="@+id/cost"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="22sp"
+            android:background="@drawable/coin"
+            android:minWidth="22sp"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@color/coinText" />
+
+        <TextView
+            android:id="@+id/debtCost"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="22sp"
+            android:background="@drawable/coindebt"
+            android:minWidth="22sp"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:textColor="@color/debtCoinText"
+            android:visibility="gone" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/countLeft"
+            style="@style/style_cardview_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:background="@drawable/count_badge"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/checked"
+            style="@style/style_cardview_cost"
+            android:layout_width="20sp"
+            android:layout_height="20sp"
+            android:layout_marginLeft="2dp"
+            android:background="@drawable/tick"
+            android:textColor="?attr/panelColor"
+            android:visibility="gone" />
+    </LinearLayout>
+
+</LinearLayout>

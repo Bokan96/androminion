@@ -97,6 +97,7 @@
 	<string-array name="viewstyle_names">
 		<item>Tiles</item>
 		<item>Condensed</item>
+		<item>Images</item>
 		<item>Tiles with rules text</item>
 	</string-array>
 	<string name="autodownload_pref_title">Download images</string>

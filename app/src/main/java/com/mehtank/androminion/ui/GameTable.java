@@ -244,11 +244,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         eventPileGV.setOnItemClickListener(this);
         eventPileGV.setOnItemLongClickListener(this);
 
-        if (CardView.isCondensedStyle(top)) {
-            supplyPile.setLayout(CardGroup.Layout.SQUARE);
-            nonSupplyPile.setLayout(CardGroup.Layout.SQUARE);
-            prizePile.setLayout(CardGroup.Layout.SQUARE);
-            eventPile.setLayout(CardGroup.Layout.SQUARE_LOW);
+        if (CardView.hasSmallTiles(top)) {
+            boolean pictures = CardView.hasPictures(top);
+            for (CardGroup piles : new CardGroup[] { supplyPile, nonSupplyPile, prizePile })
+                piles.setLayout(pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
+            eventPile.setLayout(pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE_LOW);
             for (GridView grid : new GridView[] { supplyPileGV, nonSupplyPileGV, prizePileGV, eventPileGV })
                 ((BoardGridView) grid).setColumns(R.integer.columns_squares);
         }
@@ -556,11 +556,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /**
-     * Events, piles outside the supply and prizes are often only one or two tiles each. In the Condensed style,
+     * Events, piles outside the supply and prizes are often only one or two tiles each. If the tiles are small,
      * they share a row if they fit.
      */
     private void arrangeExtraPiles() {
-        if (!CardView.isCondensedStyle(top))
+        if (!CardView.hasSmallTiles(top))
             return;
         int columns = getResources().getInteger(R.integer.columns_squares);
         boolean oneRow = board.getWidth() > 0

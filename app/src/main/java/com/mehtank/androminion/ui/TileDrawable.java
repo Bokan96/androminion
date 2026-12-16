@@ -5,23 +5,31 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
+import com.mehtank.androminion.util.CardImages;
+
 /**
  * Background of a card: a rounded tile, slightly tinted in the colour of the card type, with a stripe in that
- * colour on the left. Cards with two types get a stripe in two colours.
+ * colour on the left. Cards with two types get a stripe in two colours. The tile can also show the picture of the card.
  */
 class TileDrawable extends Drawable {
     private static final float TINT = 0.14f;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint artPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final Path clip = new Path();
     private final RectF rect = new RectF();
+    private final RectF artRect = new RectF();
+    private final Rect artPart = new Rect();
     private final float density;
 
     private int fillColor, borderColor, typeColor, secondTypeColor;
     private float borderWidth;
+    private CardImages.Art art;
+    private int artTop;
 
     TileDrawable(float density) {
         this.density = density;
@@ -32,6 +40,16 @@ class TileDrawable extends Drawable {
         this.fillColor = mix(tileColor, typeColor, TINT);
         this.typeColor = typeColor;
         this.secondTypeColor = secondTypeColor;
+        invalidateSelf();
+    }
+
+    /**
+     * @param art null for a tile without a picture
+     * @param top where the picture starts, so that there is space for the name
+     */
+    void setArt(CardImages.Art art, int top) {
+        this.art = art;
+        this.artTop = top;
         invalidateSelf();
     }
 
@@ -60,6 +78,10 @@ class TileDrawable extends Drawable {
             paint.setColor(secondTypeColor);
             canvas.drawRect(rect.left, rect.centerY(), rect.left + stripe, rect.bottom, paint);
         }
+        if (art != null) {
+            artRect.set(rect.left + stripe, rect.top + artTop, rect.right, rect.bottom);
+            drawArt(canvas);
+        }
         canvas.restore();
 
         paint.setStyle(Paint.Style.STROKE);
@@ -67,6 +89,17 @@ class TileDrawable extends Drawable {
         paint.setColor(borderColor);
         rect.inset(borderWidth / 2, borderWidth / 2);
         canvas.drawRoundRect(rect, radius, radius, paint);
+    }
+
+    /** Fills the whole space with the middle of the picture, without stretching it. */
+    private void drawArt(Canvas canvas) {
+        if (artRect.isEmpty())
+            return;
+        float scale = Math.max(artRect.width() / art.part.width(), artRect.height() / art.part.height());
+        artPart.set(art.part);
+        artPart.inset(Math.round((art.part.width() - artRect.width() / scale) / 2),
+                Math.round((art.part.height() - artRect.height() / scale) / 2));
+        canvas.drawBitmap(art.image, artPart, artRect, artPaint);
     }
 
     private static int mix(int a, int b, float amount) {

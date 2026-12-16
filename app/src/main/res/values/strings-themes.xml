@@ -20,6 +20,7 @@
     <string-array name="viewstyle_keys" tools:ignore="MissingTranslation">
         <item>viewstyle-simple</item>
         <item>viewstyle-condensed</item>
+        <item>viewstyle-images</item>
         <item>viewstyle-descriptive</item>
     </string-array>
 

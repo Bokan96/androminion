@@ -72,6 +72,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private PlayerAdapter players;
 
     private static final float HEIGHT_WITH_RULES = 11;
+    /** Space for the name above a picture */
+    private static final float NAME_HEIGHT = 3.2f;
     /** How far a selected card in a row sticks out */
     private static final int SELECTED_OFFSET_DP = 7;
 
@@ -177,6 +179,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         cardBox.getLayoutParams().height = getTileHeight(getResources(), layout.height);
         tile = new TileDrawable(getResources().getDisplayMetrics().density);
         cardBox.setBackground(tile);
+        if (layout == CardGroup.Layout.PICTURE) {
+            name.getLayoutParams().height = getTileHeight(getResources(), NAME_HEIGHT);
+        }
         if (layout.id == R.layout.view_card_hand) {
             setBackgroundResource(R.drawable.card_back); // a dimmed card must not show the card below it
         }
@@ -239,8 +244,16 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             cost.setVisibility(GONE);
             debtCost.setVisibility(GONE);
         }
+        boolean hasPicture = false;
+        if (layout == CardGroup.Layout.PICTURE) {
+            CardImages.Art art = CardImages.getArt(getContext(), c);
+            hasPicture = art != null;
+            tile.setArt(art, name.getLayoutParams().height);
+            countLeft.setBackgroundResource(hasPicture ? R.drawable.count_badge_picture : R.drawable.count_badge);
+            countLeft.setTextColor(hasPicture ? Color.WHITE : getThemeColor(R.attr.tableTextColor));
+        }
         if (symbols != null) {
-            symbols.setCard(layout.showsSymbols ? Cards.cardNameToCard.get(c.originalSafeName) : null);
+            symbols.setCard(layout.showsSymbols && !hasPicture ? Cards.cardNameToCard.get(c.originalSafeName) : null);
         }
 
         setTileColors(getContext(), tile, c);
@@ -265,8 +278,13 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return PreferenceManager.getDefaultSharedPreferences(context).getString("viewstyle", context.getString(R.string.pref_viewstyle_default));
     }
 
-    public static boolean isCondensedStyle(Context context) {
-        return "viewstyle-condensed".equals(getStyle(context));
+    /** @return whether the piles are small squares, with symbols or with pictures */
+    public static boolean hasSmallTiles(Context context) {
+        return "viewstyle-condensed".equals(getStyle(context)) || "viewstyle-images".equals(getStyle(context));
+    }
+
+    public static boolean hasPictures(Context context) {
+        return "viewstyle-images".equals(getStyle(context)) && CardImages.isAvailable(context);
     }
 
     /** Height of a tile. All tiles in a grid need the same height. */
@@ -440,7 +458,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         if (countLeft == null)
             return; // not a pile
         // A square tile has no room for both the pile count and the tick
-        boolean hidden = hideCountLeft || !state.onTable || layout.id == R.layout.view_card_square && state.opened;
+        boolean isSmallSquare = layout.id == R.layout.view_card_square || layout == CardGroup.Layout.PICTURE;
+        boolean hidden = hideCountLeft || !state.onTable || isSmallSquare && state.opened;
         countLeft.setVisibility(hidden ? GONE : VISIBLE);
     }
 

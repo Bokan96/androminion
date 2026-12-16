@@ -97,6 +97,7 @@
 	<string-array name="viewstyle_names">
 		<item>Tuiles</item>
 		<item>Compact</item>
+		<item>Images</item>
 		<item>Tuiles avec le texte des règles</item>
 	</string-array>
 	<string name="autodownload_pref_title">Télécharger les images</string>
