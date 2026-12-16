@@ -1,39 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Whose turn it is, what is left of it, and the button for the log. It is in the app bar if there is one. -->
+<!-- The actions, buys and coins that are left, and the button for the log. It is in the app bar if there is one. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/turnBar"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="?attr/panelColor"
     android:baselineAligned="false"
     android:gravity="center_vertical"
     android:minHeight="48dp"
     android:orientation="horizontal"
     android:paddingLeft="@dimen/margin_supply" >
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical" >
-
-        <TextView
-            android:id="@+id/turnPlayer"
-            style="@style/style_cardview_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:text="@string/app_name"
-            android:textSize="17sp" />
-
-        <TextView
-            android:id="@+id/turnNumber"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:textColor="?attr/tableMutedTextColor"
-            android:textSize="13sp"
-            android:visibility="gone" />
-    </LinearLayout>
 
     <TextView
         android:id="@+id/turnActions"
@@ -51,6 +27,19 @@
         android:id="@+id/turnCoins"
         style="@style/TurnNumber"
         android:background="@drawable/coin" />
+
+    <!-- The name of the app before a game, "Game over" after it. Fills the space in between. -->
+
+    <TextView
+        android:id="@+id/turnTitle"
+        style="@style/style_cardview_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="4dp"
+        android:layout_weight="1"
+        android:maxLines="1"
+        android:text="@string/app_name"
+        android:textSize="19sp" />
 
     <ImageButton
         android:id="@+id/logButton"

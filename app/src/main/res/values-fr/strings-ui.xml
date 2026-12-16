@@ -168,12 +168,7 @@
     <string name="currentplayer">Joueur actuel</string>
     <string name="you">Vous</string>
     <string name="start_game">Jouer!</string>
-    <string name="card_set_cards">Cartes: %1$s</string>
     <string name="card_set_bane">Fléau: %1$s</string>
-    <string name="card_set_events">Événements: %1$s</string>
-    <string name="card_set_projects">Projets: %1$s</string>
-    <string name="card_set_landmarks">Jalons: %1$s</string>
-    <string name="card_set_ways">Voies: %1$s</string>
     <string name="card_set_plat_colony">Platine/Colonie</string>
     <string name="card_set_no_plat_colony">Pas de Platine/Colonie</string>
     <string name="card_set_shelters">Refuges</string>
@@ -208,7 +203,10 @@
     <string name="upgrade_button">Améliorer</string>
     <string name="mint_button">Copier</string>
     <string name="swindle_button">Escroquer</string>
-    <string name="all_button">Tout</string>
+    <string name="play_treasures_button">Jouer les Trésors</string>
+    <string name="skip_button">Passer</string>
+    <string name="next_button">Suivant</string>
+    <string name="back_button">Retour</string>
     <string name="hand_header">Main:</string>
     <string name="played_header">Joué:</string>
     <string name="tavern_header">Taverne:</string>

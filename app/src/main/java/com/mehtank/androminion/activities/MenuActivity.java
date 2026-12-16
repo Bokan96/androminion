@@ -233,6 +233,11 @@ OnStartGameListener {
     }
 
     @Override
+    public boolean showPageTitle(int titleId) {
+        return false; // the app bar is above the menu, too
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         ThemeSetter.setTheme(this, true);

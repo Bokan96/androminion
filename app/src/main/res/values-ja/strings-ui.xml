@@ -146,7 +146,10 @@
     <string name="upgrade_button">アップグレード</string>
     <string name="mint_button">造幣所</string>
     <string name="swindle_button">詐欺師</string>
-    <string name="all_button">すべて</string>
+    <string name="play_treasures_button">財宝をプレイ</string>
+    <string name="skip_button">スキップ</string>
+    <string name="next_button">次へ</string>
+    <string name="back_button">戻る</string>
     <string name="hand_header">手札:</string>
     <string name="played_header">プレイ:</string>
     <string name="island_header">島:</string>

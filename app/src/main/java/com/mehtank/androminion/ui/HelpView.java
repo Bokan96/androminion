@@ -209,7 +209,7 @@ public class HelpView extends FrameLayout {
 			// Scroll to the part that is explained, and show the text next to it
 			View explained = showViews[chapter];
 			explained.requestRectangleOnScreen(new Rect(0, 0, 1, Math.min(explained.getHeight(), parentViews[1].getHeight())));
-			helpText(stringID, parentViews[chapter], page, chapter == 1 || chapter == 2);
+			helpText(stringID, parentViews[chapter], page, chapter != 1);
 		}
 
 		return 0;

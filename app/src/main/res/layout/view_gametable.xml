@@ -5,6 +5,19 @@
 
     <include layout="@layout/view_turnbar" />
 
+    <!-- One row per player, see view_deck.xml -->
+
+    <LinearLayout
+        android:id="@+id/deckStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/panelColor"
+        android:orientation="vertical"
+        android:paddingBottom="6dp"
+        android:paddingLeft="@dimen/margin_supply"
+        android:paddingRight="@dimen/margin_supply"
+        android:paddingTop="2dp" />
+
     <!-- Attacks and states that matter this turn -->
 
     <TextView
@@ -100,7 +113,7 @@
             android:visibility="gone" />
     </ScrollView>
 
-    <!-- Always visible: the players, what to do now, and the hand -->
+    <!-- Always visible: what to do now, and the hand. Next to each other on a wide screen, see GameTable.arrangeForWidth() -->
 
     <LinearLayout
         android:id="@+id/tr"
@@ -111,7 +124,7 @@
         android:paddingBottom="8dp"
         android:paddingLeft="@dimen/margin_supply"
         android:paddingRight="@dimen/margin_supply"
-        android:paddingTop="6dp" >
+        android:paddingTop="8dp" >
 
         <include layout="@layout/view_turnpanel" />
 

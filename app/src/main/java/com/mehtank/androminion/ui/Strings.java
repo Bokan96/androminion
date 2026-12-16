@@ -2575,88 +2575,43 @@ public class Strings {
         return time;
     }
 
-	public static String getCardSetDescription(CardSet cardSet) {
-		ArrayList<String> events = new ArrayList<String>();
-		ArrayList<String> projects = new ArrayList<String>();
-		ArrayList<String> landmarks = new ArrayList<String>();
-		ArrayList<String> ways = new ArrayList<String>();
-		ArrayList<String> kingdomCards = new ArrayList<String>();
+	/** The parts of a card set that aren't cards, or that say something special about a card. May be empty. */
+	public static String getCardSetNotes(CardSet cardSet) {
+		ArrayList<String> notes = new ArrayList<String>();
 		boolean hasDarkAges = false;
 		boolean hasProsperity = false;
 		for (Card c : cardSet.getCards()) {
-			if (c.is(Type.Event)) {
-				events.add(getCardName(c));
-			} else if (c.is(Type.Project)) {
-				projects.add(getCardName(c));
-			} else if (c.is(Type.Landmark)) {
-				if (c.equals(Cards.obelisk) && cardSet.getObeliskCard() != null) {
-					landmarks.add(format(R.string.card_set_card_options, getCardName(c), getCardName(cardSet.getObeliskCard())));
-				} else {
-					landmarks.add(getCardName(c));
+			hasDarkAges |= c.getExpansion() == Expansion.DarkAges;
+			hasProsperity |= c.getExpansion() == Expansion.Prosperity;
+			if (c.equals(Cards.obelisk) && cardSet.getObeliskCard() != null) {
+				notes.add(format(R.string.card_set_card_options, getCardName(c), getCardName(cardSet.getObeliskCard())));
+			} else if (c.equals(Cards.wayOfTheMouse) && cardSet.getWayOfTheMouseCard() != null) {
+				notes.add(format(R.string.card_set_card_options, getCardName(c), getCardName(cardSet.getWayOfTheMouseCard())));
+			} else if (c.equals(Cards.druid) && cardSet.getDruidBoons() != null) {
+				ArrayList<String> druidBoons = new ArrayList<String>();
+				for (Card b : cardSet.getDruidBoons()) {
+					druidBoons.add(getCardName(b));
 				}
-			} else if (c.is(Type.Way)) {
-				if (c.equals(Cards.wayOfTheMouse) && cardSet.getWayOfTheMouseCard() != null) {
-					ways.add(format(R.string.card_set_card_options, getCardName(c), getCardName(cardSet.getWayOfTheMouseCard())));
-				} else {
-					ways.add(getCardName(c));
-				}
-			} else {
-				if (c.equals(Cards.druid) && cardSet.getDruidBoons() != null) {
-					//kingdomCards.add(getCardName(c));
-					ArrayList<String> druidBoons = new ArrayList<String>();
-					for (Card b : cardSet.getDruidBoons()) {
-						druidBoons.add(getCardName(b));
-					}
-					Collections.sort(druidBoons);
-					kingdomCards.add(format(R.string.card_set_card_options, getCardName(c), joinList(druidBoons, ", ")));
-				} else {
-					kingdomCards.add(getCardName(c));
-				}
-				if (c.getExpansion() == Expansion.DarkAges) {
-					hasDarkAges = true;
-				}
-				if (c.getExpansion() == Expansion.Prosperity) {
-					hasProsperity = true;
-				}
-				
+				Collections.sort(druidBoons);
+				notes.add(format(R.string.card_set_card_options, getCardName(c), joinList(druidBoons, ", ")));
 			}
 		}
-		Collections.sort(events);
-		Collections.sort(projects);
-		Collections.sort(landmarks);
-		Collections.sort(ways);
-		Collections.sort(kingdomCards);
-		
-		ArrayList<String> cardSetParts = new ArrayList<String>();
-		cardSetParts.add(joinList(kingdomCards, ", "));
 		if (cardSet.getBaneCard() != null) {
-			cardSetParts.add(format(R.string.card_set_bane, getCardName(cardSet.getBaneCard())));
-		}
-		if (events.size() > 0) {
-			cardSetParts.add(format(R.string.card_set_events, joinList(events, ", ")));
-		}
-		if (projects.size() > 0) {
-			cardSetParts.add(format(R.string.card_set_projects, joinList(projects, ", ")));
-		}
-		if (landmarks.size() > 0) {
-			cardSetParts.add(format(R.string.card_set_landmarks, joinList(landmarks, ", ")));
-		}
-		if (ways.size() > 0) {
-			cardSetParts.add(format(R.string.card_set_ways, joinList(ways, ", ")));
+			notes.add(0, format(R.string.card_set_bane, getCardName(cardSet.getBaneCard())));
 		}
 		if (cardSet.getUsePlatColony() == UseOptionalCards.Use) {
-			cardSetParts.add(getString(R.string.card_set_plat_colony));
+			notes.add(getString(R.string.card_set_plat_colony));
 		} else if (hasProsperity && cardSet.getUsePlatColony() == UseOptionalCards.DontUse) {
-			cardSetParts.add(getString(R.string.card_set_no_plat_colony));
+			notes.add(getString(R.string.card_set_no_plat_colony));
 		}
 		if (cardSet.getUseShelters() == UseOptionalCards.Use) {
-			cardSetParts.add(getString(R.string.card_set_shelters));
+			notes.add(getString(R.string.card_set_shelters));
 		} else if (hasDarkAges && cardSet.getUseShelters() == UseOptionalCards.DontUse) {
-			cardSetParts.add(getString(R.string.card_set_no_shelters));
+			notes.add(getString(R.string.card_set_no_shelters));
 		}
-		return joinList(cardSetParts, ". ");
+		return joinList(notes, ". ");
 	}
-	
+
 	private static String joinList(ArrayList<String> strings, String separator) {
 		String sep = "";
 		StringBuilder result = new StringBuilder();

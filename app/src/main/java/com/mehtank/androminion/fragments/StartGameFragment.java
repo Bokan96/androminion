@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
+import java.util.Collections;
 
 import android.content.SharedPreferences;
 import android.content.res.Resources;
@@ -28,18 +29,27 @@ import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.ToggleButton;
+import android.widget.AdapterView.OnItemClickListener;
+import android.widget.GridView;
 
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
+import androidx.activity.OnBackPressedCallback;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.ui.Strings;
+import com.mehtank.androminion.ui.CardView;
+import com.mehtank.androminion.util.CardGroup;
 import com.vdom.api.GameType;
 import com.vdom.core.CardSet;
 import com.vdom.core.Cards;
 import com.vdom.core.Expansion;
 import com.vdom.core.CardSet.ExpansionAllocation;
 import com.vdom.core.Player;
+import com.vdom.api.Card;
+import com.vdom.comms.MyCard;
+import com.vdom.core.RemotePlayer;
+import com.vdom.core.Type;
 
 public class StartGameFragment extends Fragment implements OnClickListener, OnItemSelectedListener {
 	private static final String TAG = "StartGameFragment";
@@ -122,7 +132,17 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	Spinner mPlayer5;
 	Spinner mPlayer6;
 
+	private CardGroup mPresetCards;
+	private CardGroup mPresetExtras;
+	private View mPresetCardsGrid;
+	private View mPresetExtrasGrid;
+
 	Button mStartGame;
+
+	/** The game type comes first, then the players */
+	private static final String PAGE_STATE = "page";
+	private boolean mOnPlayersPage;
+	private OnBackPressedCallback mBackToGameType;
 
 	// Options & Co
 	SharedPreferences mPrefs;
@@ -249,7 +269,33 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		// TODO: Set listeners for top spinner
 
 		mStartGame = (Button) mView.findViewById(R.id.butStart);
-		mStartGame.setOnClickListener(this);
+		mStartGame.setOnClickListener(new OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				if (mOnPlayersPage)
+					StartGameFragment.this.onClick(v);
+				else
+					showPage(true);
+			}
+		});
+		mView.findViewById(R.id.butBack).setOnClickListener(new OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				showPage(false);
+			}
+		});
+		mBackToGameType = new OnBackPressedCallback(false) {
+			@Override
+			public void handleOnBackPressed() {
+				showPage(false);
+			}
+		};
+		requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), mBackToGameType);
+
+		mPresetCards = newCardGrid(R.id.presetCards, CardGroup.Layout.SQUARE);
+		mPresetCardsGrid = mView.findViewById(R.id.presetCards);
+		mPresetExtras = newCardGrid(R.id.presetExtras, CardGroup.Layout.SQUARE_LOW);
+		mPresetExtrasGrid = mView.findViewById(R.id.presetExtras);
 
 		getLastCards();
 		getLastDruidBoons();
@@ -347,7 +393,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
 				GameType g = ((GameTypeItem) mPresetSpinner.getSelectedItem()).gameType;
 				CardSet cardSet = CardSet.getCardSetMap().get(g);
-				mGameCards.setText(Strings.format(R.string.card_set_cards, Strings.getCardSetDescription(cardSet)));
+				showPresetCards(cardSet);
 			}
 
 			@Override
@@ -574,8 +620,81 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 		updateVisibility();
 		updatePlayersVisibility();
+		showPage(savedInstanceState != null && savedInstanceState.getBoolean(PAGE_STATE));
 
 		return mView;
+	}
+
+	@Override
+	public void onSaveInstanceState(Bundle outState) {
+		super.onSaveInstanceState(outState);
+		outState.putBoolean(PAGE_STATE, mOnPlayersPage);
+	}
+
+	private void showPage(boolean players) {
+		mOnPlayersPage = players;
+		mBackToGameType.setEnabled(players);
+		mView.findViewById(R.id.pageGameType).setVisibility(players ? View.GONE : View.VISIBLE);
+		mView.findViewById(R.id.pagePlayers).setVisibility(players ? View.VISIBLE : View.GONE);
+		mView.findViewById(R.id.butBack).setVisibility(players ? View.VISIBLE : View.GONE);
+		mView.findViewById(R.id.startGameScroll).scrollTo(0, 0);
+		mStartGame.setText(players ? R.string.start_game : R.string.next_button);
+
+		// Either the activity shows the title of the page, or the page itself
+		boolean shown = ((OnStartGameListener) getActivity()).showPageTitle(players ? R.string.select_players : R.string.select_gametype);
+		mView.findViewById(R.id.titleGameType).setVisibility(shown ? View.GONE : View.VISIBLE);
+		mView.findViewById(R.id.titlePlayers).setVisibility(shown ? View.GONE : View.VISIBLE);
+	}
+
+	/** @return false if this already is the first page */
+	public boolean goBack() {
+		if (!mOnPlayersPage)
+			return false;
+		showPage(false);
+		return true;
+	}
+
+	private CardGroup newCardGrid(int id, CardGroup.Layout layout) {
+		CardGroup cards = new CardGroup(getActivity(), false).setLayout(layout);
+		GridView grid = (GridView) mView.findViewById(id);
+		grid.setAdapter(cards);
+		grid.setOnItemClickListener(new OnItemClickListener() {
+			@Override
+			public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+				((CardView) view).onLongClick(view); // shows the details
+			}
+		});
+		return cards;
+	}
+
+	private void showPresetCards(CardSet cardSet) {
+		ArrayList<MyCard> cards = new ArrayList<MyCard>();
+		ArrayList<MyCard> extras = new ArrayList<MyCard>();
+		for (Card c : cardSet.getCards()) {
+			if (c.equals(Cards.potion))
+				continue; // some presets list it, but it isn't a Kingdom card
+			boolean isExtra = c.is(Type.Event) || c.is(Type.Project) || c.is(Type.Landmark) || c.is(Type.Way);
+			(isExtra ? extras : cards).add(makePreviewCard(c, false));
+		}
+		if (cardSet.getBaneCard() != null)
+			extras.add(makePreviewCard(cardSet.getBaneCard(), true));
+		Collections.sort(cards, new MyCard.CardCostNameComparator());
+
+		mPresetCards.clear();
+		for (MyCard c : cards)
+			mPresetCards.addCard(c);
+		mPresetExtras.clear();
+		for (MyCard c : extras)
+			mPresetExtras.addCard(c);
+		mGameCards.setText(Strings.getCardSetNotes(cardSet));
+		updateVisibility();
+	}
+
+	private static MyCard makePreviewCard(Card card, boolean isBane) {
+		// The ID is the position in a running game. This one is never in use, so that the cost isn't taken from the last game.
+		MyCard c = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, isBane, false, false, false, true);
+		Strings.localizeMyCard(c);
+		return c;
 	}
 
 	/** Selects the player that was used last time, or nobody */
@@ -722,7 +841,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 		int presetVisibility = mGameType == TypeOptions.PRESET ? View.VISIBLE : View.GONE;
 		mPresetSpinner.setVisibility(presetVisibility);
-		mGameCards.setVisibility(presetVisibility);
+		mPresetCardsGrid.setVisibility(presetVisibility);
+		mPresetExtrasGrid.setVisibility(mPresetExtras.getCount() > 0 ? presetVisibility : View.GONE);
+		mGameCards.setVisibility(mGameCards.length() > 0 ? presetVisibility : View.GONE);
 
 		int includeCardsVisibility = mGameType == TypeOptions.PRESET || mGameType == TypeOptions.RANDOM ? View.VISIBLE : View.GONE;
 		mPlatColonyLayout.setVisibility(includeCardsVisibility);
@@ -1101,6 +1222,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	// Container Activity must implement this interface
 	public interface OnStartGameListener {
 		public void onStartGameClick(ArrayList<String> values);
+
+		/** @return false if there is no place for the title, then the page shows it */
+		public boolean showPageTitle(int titleId);
 	}
 
 }

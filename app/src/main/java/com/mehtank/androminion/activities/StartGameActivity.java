@@ -9,7 +9,6 @@ import android.view.MenuItem;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NavUtils;
-import androidx.fragment.app.Fragment;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
@@ -26,7 +25,7 @@ public class StartGameActivity extends AppCompatActivity implements
 OnStartGameListener {
     private static final String TAG = "StartGameActivity";
 
-    private Fragment mStartGameFragment;
+    private StartGameFragment mStartGameFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,8 +49,8 @@ OnStartGameListener {
             getSupportFragmentManager().beginTransaction()
                     .add(android.R.id.content, mStartGameFragment).commit();
         } else {
-            mStartGameFragment = getSupportFragmentManager().findFragmentById(
-                    android.R.id.content);
+            mStartGameFragment = (StartGameFragment) getSupportFragmentManager()
+                    .findFragmentById(android.R.id.content);
         }
     }
 
@@ -64,10 +63,17 @@ OnStartGameListener {
     }
 
     @Override
+    public boolean showPageTitle(int titleId) {
+        getSupportActionBar().setTitle(titleId);
+        return true;
+    }
+
+    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case android.R.id.home:
-                NavUtils.navigateUpFromSameTask(this);
+                if (!mStartGameFragment.goBack())
+                    NavUtils.navigateUpFromSameTask(this);
                 return true;
             default:
                 return super.onOptionsItemSelected(item);

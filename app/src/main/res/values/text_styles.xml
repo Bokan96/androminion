@@ -19,13 +19,13 @@
     <!-- Actions, buys and coins in the top bar -->
     <style name="TurnNumber" parent="style_cardview_cost">
         <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">32dp</item>
-        <item name="android:layout_marginLeft">4dp</item>
-        <item name="android:minWidth">32dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:layout_marginRight">8dp</item>
+        <item name="android:minWidth">36dp</item>
         <item name="android:paddingLeft">5dp</item>
         <item name="android:paddingRight">5dp</item>
         <item name="android:textColor">@color/coinText</item>
-        <item name="android:textSize">15dp</item>
+        <item name="android:textSize">17dp</item>
         <item name="android:visibility">gone</item>
     </style>
 

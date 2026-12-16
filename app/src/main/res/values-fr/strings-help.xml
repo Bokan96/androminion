@@ -15,7 +15,7 @@
 	<string name="help_turn4">Si le Bateau Pirate est en jeu, le nombre de jetons obtenus avec cette carte est affiché dans un cercle rouge. Les cercles verts et jaunes indiquent respectivement le nombre de jetons Victoire et de jetons Pièces.\n
         Lorsque celui-ci est en jeu, le symbole V cerclé de marron indique que le jeton Voyage est face visible. Le V disparaît lorsque le jeton est face cachée.\n
         Immédiatement à droite du nom, le -1 dans un carré bleu et le -1 dans un rond jaune représentent respectivement les jetons -1 Carte et -1 Pièce posés sur le deck du joueur concerné</string>
-	<string name="help_turn5">L\'action à réaliser est indiquée sous les joueurs. Les nombres d\'actions, d\'achats et de pièces sont affichés en haut de l\'écran. \n\nLes cartes que vous pouvez choisir ont un bord clair, les autres sont assombries.</string>
+	<string name="help_turn5">Les boutons au-dessus de votre main montrent ce que vous pouvez faire. Si une carte demande un choix particulier, il y est expliqué. Les nombres d\'actions, d\'achats et de pièces sont affichés en haut de l\'écran. \n\nLes cartes que vous pouvez choisir ont un bord clair, les autres sont assombries.</string>
 
 	<string name="help_hand1">Voici les cartes de votre main. Vous êtes le seul à pouvoir les voir.&lt;p&gt;Les symboles montrent ce que donne une carte jouée : cartes, actions, achats ou pièces. Un symbole sans nombre signifie 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Les cartes en jeu sont affichées sur la table, sous les piles. Tout le monde peut les voir.</string>

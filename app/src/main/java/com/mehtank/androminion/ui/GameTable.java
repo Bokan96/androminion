@@ -80,7 +80,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     ScrollView gameOverScroll;
 
     View supply;
-    LinearLayout turnView;
+    private View choice;
     View myCardView;
     private static int[] costs = {};
     
@@ -242,7 +242,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Initialize player information list (right of the screen)
      */
     private void initTurnPanel() {
-        turnView = (LinearLayout) findViewById(R.id.turnView);
+        choice = findViewById(R.id.choice);
 
         select = (Button) findViewById(R.id.select);
         setSelectText(SelectCardOptions.PickType.SELECT);
@@ -261,8 +261,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         turnStatus = new TurnView(top);
         turnStatus.setTextSize(12.0f);
-
-        //turnView.addView(turnStatus, 2);
 
         actionText = (TextView) findViewById(R.id.actionText);
         players.setTurnStatus(turnStatus);
@@ -314,10 +312,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameScroller = (GameScrollerView) findViewById(R.id.gameScroller);
         gameScroller.setGameEvent("Dominion app loaded!", true, 0, false);
 
-        /**
-         * findViewById(R.id.actionText) must be in here so that it gets fadet out whenever everything else fades out.
-         */
-        helpView = new HelpView(this.top, new View[] {supply, turnView, myCardView, logButton, findViewById(R.id.actionText)}, new View[] {tr, boardScroll, boardScroll, tr});
+        // The buttons are in the first list so that they fade out on every page
+        helpView = new HelpView(this.top, new View[] {supply, deckStatus, myCardView, logButton, choice}, new View[] {this, boardScroll, boardScroll, this});
         arrangeForWidth();
     }
 
@@ -327,29 +323,33 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         arrangeForWidth();
     }
 
-    /** On a wide screen, the request and the buttons are next to the players. That leaves more room for the board. */
+    /** On a wide screen, the buttons are next to the hand. That leaves more room for the board. */
     private void arrangeForWidth() {
         boolean wide = getResources().getConfiguration().screenWidthDp >= 600;
-        turnView.setOrientation(wide ? HORIZONTAL : VERTICAL);
-        for (View part : new View[] { deckStatus, findViewById(R.id.choice) }) {
-            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) part.getLayoutParams();
-            lp.width = wide ? 0 : LayoutParams.MATCH_PARENT;
-            lp.weight = wide ? 1 : 0;
-            lp.leftMargin = wide && part != deckStatus ? (int) (24 * getResources().getDisplayMetrics().density) : 0;
-            part.setLayoutParams(lp);
-        }
+        float density = getResources().getDisplayMetrics().density;
+        tr.setOrientation(wide ? HORIZONTAL : VERTICAL);
+        tr.removeView(choice);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(wide ? (int) (340 * density) : LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+        lp.gravity = Gravity.BOTTOM;
+        lp.leftMargin = wide ? (int) (16 * density) : 0;
+        tr.addView(choice, wide ? 1 : 0, lp);
+
+        lp = (LinearLayout.LayoutParams) myCardView.getLayoutParams();
+        lp.width = wide ? 0 : LayoutParams.MATCH_PARENT;
+        lp.weight = wide ? 1 : 0;
+        myCardView.setLayoutParams(lp);
     }
 
     /**
      * Removes the top bar from the table, so that it can be put into the app bar.
-     * @param textColors main and muted colour of the text in the app bar
+     * @param textColor colour of the text in the app bar
      */
-    public View takeTurnBar(int[] textColors) {
+    public View takeTurnBar(int textColor) {
         ((ViewGroup) turnBar.getParent()).removeView(turnBar);
         turnBar.setPadding(0, 0, 0, 0);
-        ((TextView) turnBar.findViewById(R.id.turnPlayer)).setTextColor(textColors[0]);
-        ((TextView) turnBar.findViewById(R.id.turnNumber)).setTextColor(textColors[1]);
-        ((ImageView) logButton).setColorFilter(textColors[0]);
+        turnBar.setBackground(null);
+        ((TextView) turnBar.findViewById(R.id.turnTitle)).setTextColor(textColor);
+        ((ImageView) logButton).setColorFilter(textColor);
         return turnBar;
     }
 
@@ -456,7 +456,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         inheritance.clear();
         this.players.clear();
 
-        actionText.setText("");
+        showRequest("");
         gameScroller.clear();
         gameScroller.setNumPlayers(players.length);
         setLogButtonVisibilityFromPrefs();
@@ -467,6 +467,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOver.removeAllViews(); // FIX: After playing two games in a row, winners of both games are displayed without this fix.
         gameOverScroll.setVisibility(GONE);
         tr.setVisibility(VISIBLE);
+        deckStatus.setVisibility(VISIBLE);
         finalStatsReported = false;
 
         for (MyCard c : cards)
@@ -524,10 +525,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         view.setVisibility(cards.getCount() > 0 ? VISIBLE : GONE);
     }
 
-    /** Shows whose turn it is. Without a turn number, only the first text is shown. */
-    public void setTurn(String player, String turn) {
-        ((TextView) turnBar.findViewById(R.id.turnPlayer)).setText(player);
-        setTextOrHide((TextView) turnBar.findViewById(R.id.turnNumber), turn);
+    /** Shows a text in the top bar instead of what is left of the turn. */
+    private void showTitle(String title) {
+        ((TextView) turnBar.findViewById(R.id.turnTitle)).setText(title);
+        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins })
+            turnBar.findViewById(id).setVisibility(GONE);
+        findViewById(R.id.turnEffects).setVisibility(GONE);
     }
 
     /**
@@ -536,6 +539,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param actionsText the same in words, for the screen reader
      */
     public void setTurnInfo(int actions, String actionsText, int buys, String buysText, String coins, String effects) {
+        ((TextView) turnBar.findViewById(R.id.turnTitle)).setText("");
         TextView actionsView = (TextView) turnBar.findViewById(R.id.turnActions);
         setTextOrHide(actionsView, "" + actions);
         actionsView.setContentDescription(actionsText);
@@ -687,11 +691,16 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private int[][][] lastTokens;
     private int[][] lastPerPlayerTokens;
 
+    /** The text above the buttons. It takes up no space when it is empty. */
+    private void showRequest(String text) {
+        setTextOrHide(actionText, text);
+    }
+
     void resetButtons() {
         CharSequence selectText = select.getText();
         pass.setText(selectText.subSequence(0, selectText.length()-1));
         selectButtonState();
-        actionText.setText(prompt);
+        showRequest(prompt);
         canClick = true;
     }
 
@@ -701,7 +710,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     void passButtons() {
         select.setText(pass.getText() + "!");
         pass.setText(R.string.confirm_no);
-        actionText.setText(R.string.confirmation);
+        showRequest(top.getString(R.string.confirmation));
 
         for (CardInfo ci : openedCards) {
             CardState cs = ci.cs;
@@ -779,6 +788,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         pass.setVisibility(INVISIBLE);
         select.setVisibility(INVISIBLE);
         firstPass = false;
+        prompt = "";
         resetButtons();
     }
 
@@ -880,7 +890,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             // TODO(matt): maybe these methods could be named better...
             s = Strings.getActionCardText(sco);
         }
-        prompt = Strings.getSelectCardText(sco, s);
+        // The buttons say enough about the usual steps of a turn. Everything else is the effect of a card.
+        boolean usualStep = (sco.isActionPhase || sco.isTreasurePhase || sco.isBuyPhase || sco.isNightPhase) && sco.cardResponsible == null;
+        prompt = usualStep ? "" : Strings.getSelectCardText(sco, s);
 
         firstPass = false;
         resetButtons();
@@ -900,7 +912,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             if ((sco.isBuyPhase && !hasNightCards) || sco.isNightPhase) {
                 pass.setText(Strings.getString(R.string.end_turn));
             } else {
-                pass.setText(Strings.getString(R.string.none));
+                pass.setText(Strings.getString(usualStep ? R.string.skip_button : R.string.none));
             }
         } else
             pass.setVisibility(INVISIBLE);
@@ -966,7 +978,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         // something picked
         if (sco.pickType == SelectCardOptions.PickType.SELECT_WITH_ALL) {
-            setSelectText(PickType.SELECT);
+            setSelectText(PickType.PLAY);
         } else if (sco.getPickType() == SelectCardOptions.PickType.PLAY_IN_ORDER) {
             setSelectText(SelectCardOptions.PickType.PLAY);
         } else {
@@ -994,7 +1006,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 text = top.getString(R.string.select_button);
                 break;
             case SELECT_WITH_ALL:
-                text = top.getString(R.string.all_button);
+                text = top.getString(R.string.play_treasures_button);
                 break;
             case PLAY:
             case PLAY_IN_ORDER:
@@ -1127,9 +1139,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 won = true;
 
         tr.setVisibility(GONE);
-        for (int id : new int[] { R.id.turnNumber, R.id.turnActions, R.id.turnBuys, R.id.turnCoins })
-            turnBar.findViewById(id).setVisibility(GONE);
-        findViewById(R.id.turnEffects).setVisibility(GONE);
+        deckStatus.setVisibility(GONE); // the scores are a list of the players, too
+        showTitle(top.getString(R.string.GameOver));
         gameOver.setVisibility(VISIBLE);
         gameOverScroll.setVisibility(VISIBLE);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -1245,7 +1256,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         players.notifyDataSetChanged();
 
-        actionText.setText("");
+        showRequest("");
 
         if(newTurn) {
             String header = top.getString(R.string.played_header);

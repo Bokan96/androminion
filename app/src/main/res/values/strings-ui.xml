@@ -168,12 +168,7 @@
     <string name="currentplayer">Current Player</string>
     <string name="you">You</string>
     <string name="start_game">Start game!</string>
-    <string name="card_set_cards">Cards: %1$s</string>
     <string name="card_set_bane">Bane: %1$s</string>
-    <string name="card_set_events">Events: %1$s</string>
-    <string name="card_set_projects">Projects: %1$s</string>
-    <string name="card_set_landmarks">Landmarks: %1$s</string>
-    <string name="card_set_ways">Ways: %1$s</string>
     <string name="card_set_plat_colony">Platinum/Colony</string>
     <string name="card_set_no_plat_colony">No Platinum/Colony</string>
     <string name="card_set_shelters">Shelters</string>
@@ -208,7 +203,10 @@
     <string name="upgrade_button">Upgrade</string>
     <string name="mint_button">Mint</string>
     <string name="swindle_button">Swindle</string>
-    <string name="all_button">All</string>
+    <string name="play_treasures_button">Play Treasures</string>
+    <string name="skip_button">Skip</string>
+    <string name="next_button">Next</string>
+    <string name="back_button">Back</string>
     <string name="hand_header">Hand:</string>
     <string name="played_header">Played:</string>
     <string name="tavern_header">Tavern:</string>

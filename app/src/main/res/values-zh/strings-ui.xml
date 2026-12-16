@@ -75,10 +75,7 @@
     <string name="currentplayer">当前玩家</string>
     <string name="you">你</string>
     <string name="start_game">开始游戏！</string>
-    <string name="card_set_cards">使用的卡： %1$s</string>
     <string name="card_set_bane">祸根： %1$s</string>
-    <string name="card_set_events">事件： %1$s</string>
-    <string name="card_set_landmarks">地标： %1$s</string>
     <string name="card_set_plat_colony">白金&amp;殖民地</string>
     <string name="card_set_no_plat_colony">没有白金&amp;殖民地</string>
     <string name="card_set_shelters">避难所</string>
@@ -112,7 +109,10 @@
     <string name="upgrade_button">升级</string>
     <string name="mint_button">铸币场</string>
     <string name="swindle_button">诈骗</string>
-    <string name="all_button">全部</string>
+    <string name="play_treasures_button">打出宝藏</string>
+    <string name="skip_button">跳过</string>
+    <string name="next_button">下一步</string>
+    <string name="back_button">返回</string>
     <string name="hand_header">手牌：</string>
     <string name="played_header">打出的卡：</string>
     <string name="tavern_header">旅店：</string>

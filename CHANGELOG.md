@@ -10,17 +10,19 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 
 ### New look
 - **Dark tabletop theme** with gold accents. The light themes have matching colours.
-- **Game board:** cards are tiles with a coloured stripe for their type. Your hand, the request and the buttons always stay at the bottom, and the rest scrolls.
+- **Game board:** cards are tiles with a coloured stripe for their type. The players are at the top, your hand and the buttons at the bottom, and the board in between scrolls.
 - **Your hand and the cards in play** are single rows of square tiles. Identical cards overlap when there are too many.
 - **Cards you can pick** have a bright edge, and all others are dimmed.
 - **Symbols for cards, actions and buys**, next to the existing coin. Cards in your hand and in play show what they give instead of what they cost. A symbol without a number means 1.
 - **Three card styles:** Tiles, Condensed (small square tiles, 5 per row, with symbols) and Tiles with rules text. These replace the four old styles.
-- **One top bar** shows whose turn it is and the actions, buys and coins that are left.
+- **One top bar** shows the actions, buys and coins that are left.
+- **The buttons say what they do** ("Play Treasures", "Skip"), so the usual steps of a turn don't need an instruction. Special choices are still explained.
 - **The game log** opens with a button in the top bar and no longer takes up space on the board.
 - **Gained cards** stay next to each player's name until their next turn.
-- **Main menu, new game and score screens** are redesigned. The score screen lists the best player first.
+- **Starting a game** has two steps: first the game type, then the players. A preset shows its cards as tiles, and a click on a card shows its details.
+- **Main menu and score screen** are redesigned. The score screen lists the best player first.
 - **Putting cards in order:** larger cards and clearer instructions.
-- **Tablets** show more cards per row, also after rotating, and have the request and buttons next to the players.
+- **Tablets** show more cards per row, also after rotating, and have the buttons next to the hand.
 - **In-game help** matches the new layout in all 8 languages.
 
 ### Changed

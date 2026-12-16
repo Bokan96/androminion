@@ -237,9 +237,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		ActionBar bar = getSupportActionBar();
 		if (bar == null)
 			return;
-		TypedArray colors = bar.getThemedContext().obtainStyledAttributes(
-				new int[] { android.R.attr.textColorPrimary, android.R.attr.textColorSecondary });
-		View turnBar = gt.takeTurnBar(new int[] { colors.getColor(0, Color.WHITE), colors.getColor(1, Color.LTGRAY) });
+		TypedArray colors = bar.getThemedContext().obtainStyledAttributes(new int[] { android.R.attr.textColorPrimary });
+		View turnBar = gt.takeTurnBar(colors.getColor(0, Color.WHITE));
 		colors.recycle();
 		bar.setDisplayShowTitleEnabled(false);
 		bar.setDisplayHomeAsUpEnabled(true);
@@ -721,14 +720,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		private void setStatus(Event e) {
 			GameStatus gs = e.o.gs;
 			gt.setStatus(gs, e.o.os, e);
-			if (gs.isFinal) {
-				gt.setTurn(top.getString(R.string.GameOver), "");
-			} else {
+			if (!gs.isFinal)
 				showTurnInfo(gs);
-				// The text starts with a colon, because the log shows it after the name
-				String turn = top.getString(R.string.turn_header).replaceFirst("^[:\uFF1A\\s]+", "") + gs.turnCounts[gs.whoseTurn];
-				gt.setTurn(gt.getPlayerAdapter().getItem(gs.whoseTurn).name, turn);
-			}
 		}
 
 		/**

@@ -23,7 +23,10 @@
 	<string name="upgrade_button">Waardeer op</string>
 	<string name="mint_button">Munt</string>
 	<string name="swindle_button">Licht op</string>
-	<string name="all_button">Alles</string>
+	<string name="play_treasures_button">Speel Geldkaarten</string>
+	<string name="skip_button">Overslaan</string>
+	<string name="next_button">Volgende</string>
+	<string name="back_button">Terug</string>
 	<string name="hand_header">Hand:</string>
 	<string name="played_header">Gespeeld:</string>
 	<string name="island_header">Eiland:</string>

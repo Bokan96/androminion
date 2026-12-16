@@ -23,7 +23,10 @@
         <string name="upgrade_button">Улучшить</string>
         <string name="mint_button">Мон. двор</string>
         <string name="swindle_button">Смошенничать</string>
-        <string name="all_button">Все</string>
+        <string name="play_treasures_button">Сыграть Казну</string>
+        <string name="skip_button">Пропустить</string>
+        <string name="next_button">Далее</string>
+        <string name="back_button">Назад</string>
         <string name="hand_header">Рука:</string>
         <string name="played_header">Сыграно:</string>
         <string name="island_header">Остров:</string>
