@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.database.DataSetObserver;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
@@ -32,6 +33,7 @@ public class CardRowView extends HorizontalScrollView {
     private CardGroup cards;
     private OnCardClickListener listener;
     private boolean changed;
+    private final CardHold hold;
 
     public CardRowView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -42,6 +44,12 @@ public class CardRowView extends HorizontalScrollView {
         setClipChildren(false);
         row = new Row(context);
         addView(row);
+        hold = new CardHold(this, (x, y) -> row.getCardAt(x + getScrollX() - row.getLeft(), y + getScrollY() - row.getTop()));
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        return hold.handle(event) || super.dispatchTouchEvent(event);
     }
 
     /** @param listener may be null if the cards can't be selected */
@@ -88,7 +96,7 @@ public class CardRowView extends HorizontalScrollView {
             final CardView card = (CardView) cards.getView(i, old, row);
             if (old == null) {
                 row.addView(card);
-                card.setOnLongClickListener(card);
+                card.setOnLongClickListener(card); // for screen readers, see CardHold
                 if (listener != null) {
                     card.setOnClickListener(new OnClickListener() {
                         @Override public void onClick(View v) { listener.onCardClick(card, cards, row.indexOfChild(card)); }
@@ -118,6 +126,16 @@ public class CardRowView extends HorizontalScrollView {
             maxTile = Math.round(MAX_TILE_DP * density);
             setClipChildren(false);
             setChildrenDrawingOrderEnabled(true); // also decides which card gets a tap where cards overlap
+        }
+
+        /** @return the uppermost card at this position, or null */
+        CardView getCardAt(float x, float y) {
+            for (int i = order.length - 1; i >= 0; i--) {
+                View card = getChildAt(order[i]);
+                if (card != null && x >= card.getX() && x < card.getX() + card.getWidth() && y >= card.getY() && y < card.getY() + card.getHeight())
+                    return (CardView) card;
+            }
+            return null;
         }
 
         @Override

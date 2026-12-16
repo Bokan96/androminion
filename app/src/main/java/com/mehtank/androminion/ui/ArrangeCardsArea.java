@@ -54,7 +54,7 @@ public class ArrangeCardsArea extends ViewGroup {
     private boolean dragging;
     private float downX, downY, startX, startY;
     private final Runnable showDetails = () -> {
-        touched.onLongClick(touched);
+        CardHold.showDetails(touched);
         touched = null;
     };
 
@@ -203,7 +203,7 @@ public class ArrangeCardsArea extends ViewGroup {
                 if (touched != null) {
                     startX = touched.getTranslationX();
                     startY = touched.getTranslationY();
-                    postDelayed(showDetails, ViewConfiguration.getLongPressTimeout());
+                    postDelayed(showDetails, CardHold.MILLIS);
                 }
                 break;
             case MotionEvent.ACTION_MOVE:

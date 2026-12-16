@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.widget.GridView;
 
 /**
@@ -12,6 +13,10 @@ import android.widget.GridView;
 public class BoardGridView extends GridView {
     /** The integer resource with the number of columns for this screen width, or 0 if the number is fixed. */
     private int columnsId;
+    private final CardHold hold = new CardHold(this, (x, y) -> {
+        int position = pointToPosition((int) x, (int) y);
+        return position == INVALID_POSITION ? null : (CardView) getChildAt(position - getFirstVisiblePosition());
+    });
 
     public BoardGridView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -20,6 +25,11 @@ public class BoardGridView extends GridView {
         TypedArray a = context.obtainStyledAttributes(attrs, new int[] { android.R.attr.numColumns });
         columnsId = a.getResourceId(0, 0);
         a.recycle();
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        return hold.handle(event) || super.dispatchTouchEvent(event);
     }
 
     /** @param columnsId the integer resource with the number of columns */
