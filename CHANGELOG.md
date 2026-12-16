@@ -35,6 +35,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 
 ### Changed
 - The theme, the card style, the language and the counters can be changed during a game. They apply right away.
+- The arrow at the top left of the game is gone. Leave a game with Back (twice) or with Quit in the menu.
 - **Removed settings:** App bar (without it, the menu was missing in the game), Exit with back button (always on), Game log (it only hid the button) and Download images (the address of the images doesn't exist any more). Images in your own folder still work.
 - The language list shows every language in its own words.
 - Card details show image and text by default. Cards without an image show text only.

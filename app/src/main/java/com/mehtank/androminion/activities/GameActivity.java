@@ -295,11 +295,12 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		View turnBar = gt.takeTurnBar(colors.getColor(0, Color.WHITE));
 		colors.recycle();
 		bar.setDisplayShowTitleEnabled(false);
-		bar.setDisplayHomeAsUpEnabled(true);
 		bar.setDisplayShowCustomEnabled(true);
 		bar.setCustomView(turnBar, new ActionBar.LayoutParams(ActionBar.LayoutParams.MATCH_PARENT, ActionBar.LayoutParams.MATCH_PARENT));
-		if (turnBar.getParent() instanceof Toolbar)
-			((Toolbar) turnBar.getParent()).setContentInsetStartWithNavigation(0);
+		if (turnBar.getParent() instanceof Toolbar) {
+			Toolbar toolbar = (Toolbar) turnBar.getParent();
+			toolbar.setContentInsetsRelative(getResources().getDimensionPixelSize(R.dimen.margin_supply), toolbar.getContentInsetEnd());
+		}
 	}
 
 	/** The player wants to go back. Only leaves the game when that happens twice. */
@@ -503,10 +504,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	public boolean onOptionsItemSelected(MenuItem item) {
 		super.onOptionsItemSelected(item);
 		int id = item.getItemId();
-		if (id == android.R.id.home) {
-			leaveGame();
-			return true;
-		} else if (id == R.id.startgame_menu) {
+		if (id == R.id.startgame_menu) {
 			quickstart();
 			return true;
 		} else if (id == R.id.rules_menu) {
