@@ -25,6 +25,8 @@ public class SymbolsView extends View {
             R.drawable.coin, R.drawable.coinpotion };
     private static final int[] DESCRIPTIONS = { R.string.card_cards_multiple, R.string.card_actions_multiple,
             R.string.card_buys_multiple, R.string.card_coin_multiple };
+    private static final int[] DESCRIPTIONS_MANY = { R.string.card_cards_many, R.string.card_actions_many,
+            R.string.card_buys_many, R.string.card_coin_multiple };
     /** Where the middle of the number is, because it looks off-centre in an arrow or a bag otherwise */
     private static final float[] TEXT_X = { 0.5f, 0.42f, 0.5f, 0.5f, 0.5f };
     private static final float[] TEXT_Y = { 0.5f, 0.5f, 0.63f, 0.5f, 0.5f };
@@ -65,7 +67,7 @@ public class SymbolsView extends View {
             if (amounts[i] > 0) {
                 count++;
                 if (i < DESCRIPTIONS.length)
-                    description.add(getContext().getString(DESCRIPTIONS[i], "" + amounts[i]));
+                    description.add(getContext().getString(Strings.forNumber(amounts[i], DESCRIPTIONS[i], DESCRIPTIONS_MANY[i]), "" + amounts[i]));
             }
         }
         setContentDescription(TextUtils.join(", ", description));

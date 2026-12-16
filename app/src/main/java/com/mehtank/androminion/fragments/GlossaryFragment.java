@@ -1,5 +1,6 @@
 package com.mehtank.androminion.fragments;
 
+import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -120,6 +121,7 @@ public class GlossaryFragment extends Fragment {
                 wide.add(c);
         }
 
+        final Collator collator = Collator.getInstance();
         List<Item> items = new ArrayList<Item>();
         int used = 0;
         for (List<MyCard> group : groups)
@@ -139,7 +141,7 @@ public class GlossaryFragment extends Fragment {
                         : a.isCurse != b.isCurse ? (b.isCurse ? -1 : 1) : a.cost - b.cost);
             else
                 Collections.sort(group, (a, b) -> wide.contains(a) != wide.contains(b) ? (wide.contains(a) ? 1 : -1)
-                        : a.name.compareToIgnoreCase(b.name));
+                        : collator.compare(a.name, b.name));
             for (MyCard card : group) {
                 Item item = new Item();
                 item.card = card;
@@ -255,6 +257,11 @@ public class GlossaryFragment extends Fragment {
             final ImageView view = holder.itemView.findViewById(R.id.cardImage);
             final Item item = holder.item;
             view.setContentDescription(item.card.name);
+            // The images are in English
+            boolean isEnglish = "en".equals(view.getResources().getConfiguration().locale.getLanguage());
+            TextView name = holder.itemView.findViewById(R.id.cardName);
+            name.setVisibility(isEnglish ? View.GONE : View.VISIBLE);
+            name.setText(item.card.name);
             Bitmap image = CardImages.getLoaded(item.image);
             view.setImageBitmap(image);
             if (image != null)

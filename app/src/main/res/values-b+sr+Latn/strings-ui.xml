@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    
+	<!-- AndroidManifest -->
+	<string name="app_name">Androminion</string>
+
+    <!-- Menu Activity -->
+    <string name="start_game_menu">Nova igra</string>
+    <string name="join_game_menu">Pridruži se igri</string>
+    <string name="stats_menu">Statistika</string>
+    <string name="settings_menu">Podešavanja</string>
+    <string name="about_menu">O aplikaciji</string>
+    <string name="rules_menu">Kako se igra</string>
+    <string name="help_menu">Pomoć za ekran</string>
+    <string name="quit_menu">Izađi</string>
+
+    <!-- Settings Activity -->
+    <string name="settingsactivity_title">Podešavanja</string>
+
+    <!-- Statistics Activity -->
+    <string name="statisticsactivity_title">Statistika</string>
+    <string name="resetstatistics_menu">Obriši statistiku</string>
+    <string name="win_loss_menu">Pobede i porazi</string>
+    <string name="win_loss_playerwins">Pobede u partijama sa %1$s igrača</string>
+    <string name="achievements_menu">Dostignuća</string>
+        <string-array name="reset_choices">
+		<item>Obriši statistiku</item>
+		<item>Obriši dostignuća</item>
+    </string-array>
+    <string name="reset">Obriši</string>
+
+    <!-- About Activity -->
+    <string name="aboutactivity_title">O aplikaciji</string>
+    <string name="version">Verzija %1$s</string>
+    <string name="connections_menu">Mreža </string>
+    <string name="connections_title">Mreža: </string>
+    <string name="connections">
+	<![CDATA[
+        <h3>O mreži i dozvolama</h3>
+		Aplikacija za vezu između igrača i igre koristi isključivo lokalnu mrežu. Osim u igri za više igrača, <b>nikakvi podaci ne izlaze iz telefona niti ulaze u njega</b>. Ipak, i lokalna mreža zahteva dozvolu za mrežu, pa taj unutrašnji prenos podataka može da se pojavi kao potrošnja aplikacije.<br><br>
+    	<h3>Igra za više igrača</h3>
+      	<b><font color="red">Potreban vam je izvorni kod da biste napravili server vdom!</font></b> U folderu vdom pokrenite \'ant run\' (ili com.vdom.core.Game sa argumentima koje želite; build.xml sadrži neke podrazumevane). Morate da znate ime ili IP adresu računara na kome radi server, a njegov zaštitni zid ne sme da blokira portove igrača (podrazumevano 2255 i 2256).<br>
+      	Otvorite aplikaciju na dva uređaja. Izaberite „Pridruži se igri“, unesite svoje ime, ime ili IP adresu računara sa serverom i port koji se pojavi u prozoru servera. Kada se prvi igrač poveže, pojaviće se drugi port; njega unesite na drugom uređaju (trebalo bi da budu 2255 i 2256). Dok se drugi igrač ne poveže, prvom igraču mnogo toga na ekranu nedostaje, a posle toga sve radi kako treba.<br><br>
+		Izvor: <a href="https://code.google.com/p/androminion/issues/detail?id=582">https://code.google.com/p/androminion/issues/detail?id=582</a><br>
+	]]></string>
+    <string name="whatsnew_menu">Šta je novo</string>
+    <string name="whatsnew_title">Šta je novo: </string>
+    <string name="contrib_menu">Zasluge </string>
+    <string name="contrib_title">Saradnici: </string>
+
+    <!-- StartGame Activity -->
+    <string name="startgameactivity_title">Nova igra</string>
+    <string name="select_gametype">Vrsta igre</string>
+    <string name="game_type_random">Nasumično</string>
+    <string name="game_type_preset">Gotov set</string>
+    <string name="game_type_last">Poslednji set</string>
+    <string name="game_type_specified">Zadate karte</string>
+    <string name="select_non_kingdom_cards">Ostale karte</string>
+    <string name="random_non_kingdom_default">Podrazumevano</string>
+    <string name="random_all_cards">Sve karte</string>
+    <string name="include_platinum_colony">Platina/Kolonija: </string>
+    <string name="include_shelters">Skloništa: </string>
+    <string name="include_cards_random">Podrazumevano</string>
+    <string name="include_cards_yes">Koristi</string>
+    <string name="include_cards_no">Ne koristi</string>
+    <string name="include_cards_percent">Verovatnoća %1$s%%</string>
+    <string name="random_events_projects_landmarks">Događaji, Projekti, Znamenitosti i Putevi</string>
+    <string name="combine_sideways_cards">Zajednički broj</string>
+    <string name="random_sideways_cards_amount">Broj: </string>
+    <string name="keep_sideways_cards_with_expansion">Zadrži uz njihovu ekspanziju</string>
+    <string name="random_include_events">Događaji: </string>
+    <string name="random_sideways_none">Bez njih</string>
+    <string name="random_events_none">Bez njih</string>
+    <string name="random_projects_none">Bez njih</string>
+    <string name="random_landmarks_none">Bez njih</string>
+    <string name="random_ways_none">Bez njih</string>
+    <string name="random_sideways_max_x">Najviše %1$s</string>
+    <string name="random_include_projects">Projekti: </string>
+    <string name="random_include_landmarks">Znamenitosti: </string>
+    <string name="random_include_ways">Putevi: </string>
+    <string name="select_kingdom_cards">Karte Kraljevstva iz</string>
+    <string name="random_expansions">Ekspanzije</string>
+    <string name="random_expansions_select_all">Izabrane su sve</string>
+    <string name="random_expansions_select_x">%1$s</string>
+    <string name="random_choose_from_expansions">Izbor:</string>
+    <string name="random_expansion_allocation_random" tools:ignore="UnusedResources">Nasumično</string>
+    <string name="random_expansion_allocation_even" tools:ignore="UnusedResources">Ravnomerno</string>
+    <string name="random_expansion_allocation_proportional" tools:ignore="UnusedResources">Srazmerno</string>
+    <string name="select_players">Igrači</string>
+	<string name="random_players">Nasumično</string>
+	<string name="probability_2_players">Verovatnoća za 2 igrača</string>
+	<string name="probability_3_4_players">Verovatnoća za 3–4 igrača</string>
+	<string name="probability_5_6_players">Verovatnoća za 5–6 igrača</string>
+	<string name="player">Igrač </string>
+    <string name="currentplayer">Igrač na potezu</string>
+    <string name="you">Igrač</string>
+    <string name="start_game">Počni igru!</string>
+    <string name="card_set_bane">Protivotrov: %1$s</string>
+    <string name="card_set_plat_colony">Platina/Kolonija</string>
+    <string name="card_set_no_plat_colony">Bez Platine/Kolonije</string>
+    <string name="card_set_shelters">Skloništa</string>
+    <string name="card_set_no_shelters">Bez Skloništa</string>
+    <string name="card_set_card_options">%1$s (%2$s)</string>
+    <string name="none_game_start">Niko</string>
+
+    <!-- Game Activity: Splash Screen -->
+    <string name="splash">U meniju možete da počnete novu igru ili da tokom igre otvorite pomoć.</string>
+
+    <!-- Game Activity: Ingame -->
+    <string name="toast_starting">Igra počinje…</string> <!-- Unused -->
+    <string name="toast_loading">Učitavanje igre…</string>
+    <string name="toast_quitconfirm">Pritisnite još jednom za izlaz.</string>
+    <string name="toast_mountainPassWinner">Planinski prevoj: najviša ponuda je %1$s (%2$s)</string>
+    <string name="toast_mountainPassNoBid">Planinski prevoj: nema ponuda</string>
+    <string name="obtained">%1$s - uzeta karta</string>
+    <string name="eventBought">%1$s - kupljeno</string>
+    <string name="trashed">%1$s - eliminisana karta</string>
+    <string name="revealed">%1$s - otkrivena karta</string>
+    <string name="revealed_from_hand">%1$s - karta otkrivena iz ruke</string>
+    <string name="confirmation">Da li ste sigurni?</string>
+    <string name="confirm_no">Ne</string>
+    <string name="select_button">Izaberi</string>
+    <string name="buy_button">\ \ Kupi\ \ </string>
+    <string name="play_button">\ Odigraj\ </string>
+    <string name="discard_button">Odbaci</string>
+    <string name="keep_button">Zadrži</string>
+    <string name="give_button">Daj</string>
+    <string name="trash_button">Eliminiši</string>
+    <string name="exile_button">Prognaj</string>
+    <string name="upgrade_button">Zameni</string>
+    <string name="mint_button">Iskuj</string>
+    <string name="swindle_button">Podvali</string>
+    <string name="play_treasures_button">Odigraj Blaga</string>
+    <string name="skip_button">Preskoči</string>
+    <string name="next_button">Dalje</string>
+    <string name="back_button">Nazad</string>
+    <string name="hand_header">Ruka:</string>
+    <string name="played_header">Odigrano:</string>
+    <string name="tavern_header">Krčma:</string>
+    <string name="exile_header">Progonstvo:</string>
+    <string name="archive_header">Arhiva:</string>
+    <string name="crypt_header">Kripta:</string>
+    <string name="island_header">Ostrvo:</string>
+    <string name="village_header">Selo:</string>
+    <string name="prince_header">Princ:</string>
+    <string name="turn_header">: Potez\u0020</string>
+    <string name="turn_header_fleet">\u0020[Flota]</string>
+    <string name="game_loaded" tools:ignore="TypographyOther">Igra je učitana!\nAkcije, kupovine i novčići\nsu u dnevniku prikazani\nkao a/k/(n)</string>
+    <string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
+    <string name="action_zero">%1$s akcija</string>
+    <string name="action_single">%1$s akcija</string>
+    <string name="action_multiple">%1$s akcije</string>
+    <string name="buy_zero">%1$s kupovina</string>
+    <string name="buy_single">%1$s kupovina</string>
+    <string name="buy_multiple">%1$s kupovine</string>
+    <string name="coin_zero">$%1$s</string>
+    <string name="coin_single">$%1$s</string>
+    <string name="coin_multiple">$%1$s</string>
+    <string name="final_view_card_counts">Broj karata</string>
+    <string name="final_view_text">%1$s: %2$s bodova.\nPoteza: %3$s, karata: %4$s.</string>
+    <string name="final_game_time">Trajanje partije: %1$s</string>
+    <string name="potion_cost_initial">n</string>
+    <string name="accept">Prihvati</string>
+    <string name="order_cards_summary">Prevucite karte da biste promenili redosled.</string>
+    <string name="trash_header">Eliminisano:</string>
+    <string name="blackMarket_header">Crna berza:</string>
+    <string name="inheritance_header">Nasledstvo:</string>
+	<string name="journey_token_initial">\u0020\u0020P\u0020\u0020</string>
+	<string name="token_plus_one_action_initial">A</string>
+	<string name="token_plus_one_buy_initial">K</string>
+	<string name="deluded_initial">\u0020\u0020Z\u0020\u0020</string>
+	<string name="envious_initial">\u0020\u0020Zv\u0020\u0020</string>
+	<string name="lostInTheWoods_initial">\u0020\u0020Š\u0020\u0020</string>
+	<string name="druid_boons_header">- Izdvojene Blagodeti -</string>
+	<string name="flag_initial">\u0020\u0020\u2691\u0020\u0020</string>
+	<string name="horn_initial">\u0020\u0020R\u0020\u0020</string>
+	<string name="key_initial">\u0020\u0020K\u0020\u0020</string>
+	<string name="lantern_initial">\u0020\u0020F\u0020\u0020</string>
+	<string name="treasureChest_initial">\u0020\u0020B\u0020\u0020</string>
+	<string name="token_header">- Žetoni -</string>
+	<string name="token_plus_one_card">+1 Karta</string>
+	<string name="token_plus_one_action">+1 Akcija</string>
+	<string name="token_plus_one_buy">+1 Kupovina</string>
+	<string name="token_plus_one_coin">+$1</string>
+	<string name="token_minus_2_cost">cena -2</string>
+	<string name="token_trashing">Eliminisanje</string>
+	<string name="token_projectCube">Kocka projekta</string>
+	<string name="token_colon">:\u0020</string>
+	<string name="token_separator">,\u0020</string>
+	<string name="token_embargo">Embargo</string>
+	<string name="token_victory">Pobedonosni</string>
+	<string name="token_debt">Dug</string>
+	<string name="token_trade_route">Trgovački put</string>
+    <string name="bane_card">Karta Protivotrova</string>
+    <string name="way_of_the_mouse_card">Karta Miševog puta</string>
+	<string name="obelisk_card">Karta Obeliska (vredi 2 boda)</string>
+	<string name="status_turn_number">Potez %1$s%2$s</string>
+	<string name="status_current_turn">\u0020(na potezu)</string>
+	<string name="status_deck_size">Karata u špilu: %1$s%2$s</string>
+	<string name="status_stash_on_deck">\u0020(Tajna zaliha je na vrhu)</string>
+	<string name="status_hand_size">Karata u ruci: %1$s</string>
+	<string name="status_hand_stashes">Karata Tajna zaliha u ruci: %1$s</string>
+	<string name="status_total_cards">Ukupno karata: %1$s</string>
+	<string name="status_vp">Pobedonosnih bodova: %1$s</string>
+	<string name="status_has_minus_coin_token">Ima žeton -$1</string>
+	<string name="status_has_minus_card_token">Ima žeton -1 Karta</string>
+	<string name="status_journey_token_up">Žeton putovanja je licem nagore</string>
+	<string name="status_journey_token_down">Žeton putovanja je licem nadole</string>
+	<string name="status_has_deluded">Stanje U zabludi (na početku svoje faze Kupovine igrač ga vraća i u tom potezu ne može da kupuje Akcije)</string>
+	<string name="status_has_envious">Stanje Zavidan (na početku svoje faze Kupovine igrač ga vraća i u tom potezu mu Srebrnjak i Zlatnik daju $1)</string>
+	<string name="status_has_lostInTheWoods">Stanje Izgubljen u šumi (na početku svog poteza igrač može da odbaci kartu i primi Blagodet)</string>
+	<string name="status_has_miserable">Stanje Bedan (-2 boda)</string>
+	<string name="status_has_twiceMiserable">Stanje Dvaput bedan (-4 boda)</string>
+	<string name="status_has_flag">Ima Zastavu (kada vuče novu ruku, +1 Karta)</string>
+	<string name="status_has_horn">Ima Rog (jednom u potezu, kada odbaci Graničara iz igre, može da ga stavi na svoj špil)</string>
+	<string name="status_has_key">Ima Ključ (na početku svog poteza, +$1)</string>
+	<string name="status_has_lantern">Ima Fenjer (njegovi Graničari otkrivaju 3 karte i odbacuju 2)</string>
+	<string name="status_has_treasureChest">Ima Škrinju s blagom (na početku svoje faze Kupovine uzima Zlatnik)</string>
+	<string name="status_coin_tokens">Žetona u Škrinji: %1$s</string>
+	<string name="status_villager_tokens">Seljana: %1$s</string>
+	<string name="way_of_the_mouse_card_header">- Izdvojena karta -</string>
+	<string name="status_pirate_tokens">Žetona Gusarskog broda: %1$s</string>
+	<string name="status_debt_tokens">Žetona duga: %1$s</string>
+	<string name="status_victory_tokens">Pobedonosnih žetona: %1$s</string>
+	<string name="card_more_info">Više o karti</string>
+	
+	<string name="rules_title">Kako se igra</string>
+	<string name="rules_official">Zvanična pravila (na engleskom)</string>
+	<string name="rules_official_url">https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion-2nd-Edition-Rules.pdf</string>
+	<string name="rules_wiki">Dominion Strategy wiki (na engleskom)</string>
+	<string name="rules">
+	<![CDATA[
+		<h3>Ukratko</h3>
+<p>Dominion je igra gradnje špila. Igrači počinju sa špilom jednostavnih karata i takmiče se ko će na kraju imati najviše pobedonosnih bodova. Do njih se obično stiže kupovinom boljih karata i izbacivanjem nepotrebnih.</p>
+<p>Svaka partija ima <b>ponudu</b>: najmanje po 3 gomile osnovnih karata Blaga i Pobedonosnih karata i Kletve. Tu je i 10 gomila karata Kraljevstva, koje su u svakoj partiji drugačije i imaju posebna dejstva. U svakom potezu možete da kupujete ili na drugi način uzimate karte iz ponude.</p>
+<p>Uzete karte idu na vašu gomilu odbačenih karata. Kada se špil isprazni, a treba vam karta iz njega, odbačene karte se mešaju i postaju novi špil. Tako nove karte stižu u vaš špil.</p>
+<h3>Tok igre</h3>
+<p>Svaki igrač obično počinje sa 7 Bakrenjaka i 3 Imanja, meša ih i vuče 5 karata u ruku. Ko igra prvi, određuje se nasumično.</p>
+<p>Potez ima tri faze: Akcija, Kupovina i Odbacivanje (AKO). Igrač svaki potez počinje sa $0 (novčića), 1 Akcijom i 1 Kupovinom.</p>
+<p><b>Faza Akcije:</b> možete da odigrate 1 kartu Akcije iz ruke i uradite ono što na njoj piše. Na tim kartama se obično zasniva strategija, pa gledajte kako da ih najbolje uklopite. Neke karte daju dodatne +Akcije, pa možete da odigrate još karata Akcije. (Ono što piše ispod linije važi u drugom trenutku, koji je tamo naveden.)</p>
+<p><b>Faza Kupovine:</b> prvo odigrajte karte Blaga koje želite; one vam obično daju $* za taj potez. Zatim možete da kupite kartu iz ponude koja košta najviše onoliko $* koliko imate. Ako imate dodatne +Kupovine i dovoljno $*, možete da kupite još karata. Ako ih ima, možete da kupite i Događaje ili Projekte.</p>
+<p><b>Faza Odbacivanja:</b> odbacite sve preostale karte iz ruke i odigrane karte, pa vucite 5 karata za sledeći potez.</p>
+<p><b>Partija se završava</b> posle poteza u kome se isprazni gomila Provincija ili Kolonija ili bilo koje 3 gomile u ponudi (4 u partiji za 5-6 igrača). Ako je nerešeno, pobeđuje ko je igrao manje poteza (dodatni potezi se ne računaju).</p>
+<h3>Druge vrste karata</h3>
+<p><b>Pobedonosne karte</b> vrede bodove. Obično pobeđuje ko skupi najviše vrednih. One često zagušuju špil, pa dobro planirajte. Bodove donose i pobedonosni žetoni.</p>
+<p><b>Kletve</b> vrede po -1 bod i obično ih dele karte Napada. Ako ih dobijete, gledajte da ih se rešite.</p>
+<i>Napomena:</i> karte sa više vrsta (na primer Blago – Pobedonosna) računaju se kao svaka od njih.
+<p><b>Trajanje:</b> ove karte deluju i u narednim potezima. Dok deluju, ostaju u igri (zajedno sa kartama koje ih igraju više puta).</p>
+<p><b>Odbrana:</b> ove karte mogu da se koriste i u neobičnim trenucima, na primer da ublaže Napad.</p>
+<p><b>Noć:</b> posle faze Kupovine postoji i faza Noći, u kojoj možete da odigrate koliko god želite karata Noći iz ruke.</p>
+<p><b>Rezerva:</b> ove karte idu na vašu podlogu Krčme i obično ih kasnije možete pozvati nazad u igru.<p>
+<p><i>Napomena:</i> ostale vrste su samo oznake i nemaju posebna pravila.</p>
+<h3>Položene karte</h3>
+<p><b>Događaji</b> se kupuju i deluju odmah. Ne uzimaju se i ne idu u špil.</p>
+<p><b>Znamenitosti</b> dodaju pravila bodovanja.</p>
+<p><b>Projekti</b> posle kupovine trajno daju neku sposobnost. Označavaju se jednom od vaše 2 kocke projekta, a svaki igrač može da ih kupi samo jednom.</p>
+<p><b>Putevi</b> nude drugačije dejstvo kada igrate karte Akcije.</p>
+<h3>Ostali pojmovi</h3>
+<p><b>Eliminisane</b> karte idu na zajedničku gomilu i više nisu vaše. Često se isplati da eliminišete bar neke početne karte, da biste bolje viđali češće.</p>
+<p><b>+X Akcija; +X Kupovina; +$X:</b> dobijate toliko više.</p>
+<p><b>+X Karata:</b> vučete X karata iz špila u ruku.</p>
+<p><b>Uzeti kartu:</b> karta ide na vašu gomilu odbačenih karata i sada je vaša. I kupljene karte se uzimaju, posle kupovine.</p>
+<p><b>+X Škrinja:</b> dobijate X žetona koje možete da čuvate ili kasnije u fazi Kupovine (pre kupovine) zamenite za $*.</p>
+<p><b>+X Seljana:</b> dobijate X žetona koje možete da čuvate ili kasnije u fazi Akcije zamenite za +Akcije.</p>
+<p><b>Prognane</b> karte idu na vašu podlogu Progonstva. Kada uzmete kartu, možete da odbacite sve iste takve sa te podloge.</p>
+<p><b>Zamena:</b> umesto jedne karte dobijate drugu, a prva se vraća u ponudu.</p>
+<p>Neke stvari koštaju <b>dug</b>. Plaćaju se uzimanjem žetona duga, a dok ih ne otplatite, ne možete da kupujete.</p>
+<p><b>Blagodeti</b> su mala dobra dejstva iz promešanog špila od 12 karata. <b>Uroci</b> su isto to, samo loši.</li></p>
+<h3>Dodatne karte u ponudi</h3>
+<p><b>Kolonija</b> i <b>Platina</b> se ponekad dodaju u ponudu, češće ako ima više Kraljevstava iz Prosperiteta. To su skuplje osnovne karte. <i>(Prosperitet)</i></p>
+<p><b>Napitak</b> se dodaje kada neka karta u ceni ima napitak. To je Blago koje daje napitke za kupovinu takvih karata (često uz $*). <i>(Alhemija)</i></p>
+<p><b>Ruševine</b> se dodaju kada je u igri karta Pljačke. Postoji 5 vrsta, uglavnom loših, slično Kletvama. <i>(Mračna vremena)</i></p>
+<h3>Drugačije početne karte</h3>
+<p><b>Skloništa</b> po želji zamenjuju početna Imanja, češće ako ima više Kraljevstava iz Mračnih vremena. <i>(Mračna vremena)</i></p>
+<p><b>Nasleđa</b> zamenjuju po jedan početni Bakrenjak kada se koristi karta kojoj pripadaju. <i>(Nokturno)</i></p>
+<h3>Više informacija</h3>
+	]]>
+    </string>
+	
+
+    <string name="continue_menu">Nastavi</string>
+    <string name="continue_turn">Potez %1$s</string>
+    <string name="glossary_menu">Karte</string>
+    <string name="loading_game">Učitavanje vaše igre…</string>
+    <string name="cannot_continue">Ova partija ne može da se nastavi. Aplikacija je verovatno ažurirana otkad ste je igrali.</string>
+    <string name="replace_game">Imate nezavršenu partiju (potez %1$s). Ako počnete novu, ona se briše.</string>
+    <string name="glossary_basic">Osnovne karte</string>
+    <string name="glossary_kingdom">Karte Kraljevstva</string>
+    <string name="glossary_events">Događaji</string>
+    <string name="glossary_projects">Projekti</string>
+    <string name="glossary_landmarks">Znamenitosti</string>
+    <string name="glossary_ways">Putevi</string>
+    <string name="glossary_boons">Blagodeti</string>
+    <string name="glossary_hexes">Uroci</string>
+    <string name="glossary_other">Ostale karte</string>
+</resources>

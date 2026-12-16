@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+  <string name="FirstGame_gametype">Prva igra</string>
+  <string name="BigMoney_gametype">Velike pare</string> 
+  <string name="Interaction_gametype">Interakcija</string> 
+  <string name="SizeDistortion_gametype">Izobličene veličine</string> 
+  <string name="VillageSquare_gametype">Seoski trg</string>
+  
+  <string name="DeckTop_gametype">Izuzetni špilovi</string>
+  <string name="SleightOfHand_gametype">Majstorije</string>
+  <string name="Improvements_gametype">Unapređenja</string>
+  <string name="SilverAndGold_gametype">Srebro i zlato</string>
+  
+  <string name="VictoryDance_gametype">Pobednički ples</string> 
+  <string name="SecretSchemes_gametype">Tajne spletke</string> 
+  <string name="BestWishes_gametype">Najlepše želje</string>
+ 
+  <string name="ThePlotThickens_gametype">Zavera se zahuktava</string> 
+    
+  <string name="Deconstruction_gametype">Dekonstrukcija</string> 
+  <string name="HandMadness_gametype">Ludilo u ruci</string>
+  <string name="Underlings_gametype">Potčinjeni</string>
+  
+  <string name="GrandScheme_gametype">Velika spletka</string>
+  
+  <string name="HighSeas_gametype">Otvoreno more</string> 
+  <string name="BuriedTreasure_gametype">Zakopano blago</string> 
+  <string name="Shipwrecks_gametype">Brodolomi</string>
+  
+  <string name="ReachForTomorrow_gametype">Novo sutra</string> 
+  <string name="Repetition_gametype">Repeticija</string> 
+  <string name="GiveAndTake_gametype">Uzmi ili ostavi</string>
+  
+  <string name="AStarToSteerBy_gametype">Zvezda vodilja</string> 
+  <string name="ShorePatrol_gametype">Obalska patrola</string> 
+  <string name="BridgeCrossing_gametype">Preko mosta</string>
+  
+  <string name="ForbiddenArts_gametype">Prokazani zanati</string> 
+  <string name="PotionMixers_gametype">Mešavine i napici</string> 
+  <string name="ChemistryLesson_gametype">Lekcije iz hemije</string>
+  
+  <string name="Servants_gametype">Sluge</string> 
+  <string name="SecretResearch_gametype">Tajno istraživanje</string> 
+  <string name="PoolsToolsAndFools_gametype">Bazeni, alati i lude</string>
+  
+  <string name="Forewarned_gametype">Na vreme upozoreni</string>
+  <string name="GummedUp_gametype">Zaglavljeni</string>
+    
+  <string name="Beginners_gametype">Početnici</string> 
+  <string name="FriendlyInteractive_gametype">Prijateljska interakcija</string> 
+  <string name="BigActions_gametype">Velike akcije</string> 
+
+  <string name="BiggestMoney_gametype">Najveće pare</string> 
+  <string name="TheKingsArmy_gametype">Kraljeva vojska</string> 
+  <string name="TheGoodLife_gametype">Bezbrižan život</string>
+
+  <string name="PathsToVictory_gametype">Putevi do pobede</string> 
+  <string name="AllAlongTheWatchtower_gametype">Oko kule motrilje</string> 
+  <string name="LuckySeven_gametype">Sedam je srećan broj</string>
+  
+  <string name="ExplodingKingdom_gametype">Kraljevstvo koje raste</string>
+  <string name="PirateBay_gametype">Gusarski zaliv</string>
+  
+  <string name="CountingContest_gametype">Takmičenje u brojanju</string>
+  <string name="LowerLearning_gametype">Niže obrazovanje</string>
+
+  <string name="BountyOfTheHunt_gametype">Blagodeti lova</string> 
+  <string name="BadOmens_gametype">Loša predskazanja</string> 
+  <string name="TheJestersWorkshop_gametype">Radionica dvorske lude</string>
+
+  <string name="LastLaughs_gametype">Ko se poslednji smeje</string> 
+  <string name="TheSpiceOfLife_gametype">Životne radosti</string> 
+  <string name="SmallVictories_gametype">Male pobede</string>
+  
+  <string name="Collector_gametype">Sakupljač</string>
+  <string name="Collider_gametype">Sudarač</string>
+  
+  <string name="ClownCollege_gametype">Škola za klovnove</string>
+  <string name="WineAndDine_gametype">Vino i večera</string>
+  
+  <string name="Detours_gametype">Zaobilaznice</string>
+  
+  <string name="HinterlandsIntro_gametype">Uvod u Zaleđe</string> 
+  <string name="FairTrades_gametype">Poštena trgovina</string> 
+  <string name="Bargains_gametype">Povoljne kupovine</string> 
+  <string name="Gambits_gametype">Gambiti</string> 
+    
+  <string name="HighwayRobbery_gametype">Drumski razbojnici</string> 
+  <string name="AdventuresAbroad_gametype">Avanture u dalekim zemljama</string>
+    
+  <string name="MoneyForNothing_gametype">Lova do krova</string> 
+  <string name="TheDukesBall_gametype">Vojvodin bal</string>
+    
+  <string name="Travelers_gametype">Putnici</string> 
+  <string name="Diplomacy_gametype">Diplomatija</string>
+    
+  <string name="SchemesAndDreams_gametype">Spletke i snovi</string> 
+  <string name="WineCountry_gametype">Vinski kraj</string>
+
+  <string name="InstantGratification_gametype">Trenutno zadovoljstvo</string> 
+  <string name="TreasureTrove_gametype">Riznica blaga</string>
+   
+  <string name="BlueHarvest_gametype">Plava žetva</string> 
+  <string name="TravelingCircus_gametype">Putujući cirkus</string>
+    
+  <string name="GrimParade_gametype">Sumorna povorka</string>
+  <string name="PlayingChessWithDeath_gametype">Šah sa smrću</string>
+   
+  <string name="HighAndLow_gametype">Usponi i padovi</string>
+  <string name="ChivalryAndRevelry_gametype">Čojstvo i veselje</string>
+   
+  <string name="Prophecy_gametype">Proročanstvo</string>
+  <string name="Invasion_gametype">Invazija</string>
+   
+  <string name="WateryGraves_gametype">Vodeni grobovi</string>
+  <string name="Peasants_gametype">Seljaci</string>
+   
+  <string name="Infestations_gametype">Najezde</string>
+  <string name="Lamentations_gametype">Jadikovke</string>
+   
+  <string name="OneMansTrash_gametype">Nekome smeće</string>
+  <string name="HonorAmongThieves_gametype">Čast među lopovima</string>
+  
+  <string name="DarkCarnival_gametype">Mračni karneval</string>
+  <string name="ToTheVictor_gametype">Pobedniku sve</string>
+       
+  <string name="FarFromHome_gametype">Daleko od kuće</string>
+  <string name="Expeditions_gametype">Ekspedicije</string>
+   
+  <string name="ArtsAndCrafts_gametype">Umetnost i veština</string>
+  <string name="CleanLiving_gametype">Moralni put</string>
+  <string name="GildingTheLily_gametype">Bolje od boljeg</string>
+   
+  <string name="NameThatCard_gametype">Pogodi kartu</string>
+  <string name="TricksOfTheTrade_gametype">Trikovi zanata</string>
+  <string name="DecisionsDecisions_gametype">Odluke i još odluka</string>
+  
+  <string name="GhostsAndTaxes_gametype">Duhovi i porezi</string>
+  <string name="IslandBuilder_gametype">Graditelj ostrva</string>
+  
+  <string name="Illuminati_gametype">Iluminati</string>
+  <string name="TonicsAndToxins_gametype">Tonici i otrovi</string>
+  
+  <string name="Quarrymen_gametype">Kamenolomci</string>
+  <string name="MetalAndMeat_gametype">Metal i meso</string>
+  <string name="PennyPinching_gametype">Štednja na sitno</string>
+  
+  <string name="Misfortune_gametype">Nesreća</string>
+  <string name="BakingContest_gametype">Takmičenje u pečenju</string>
+  
+  <string name="Exchanges_gametype">Razmene</string>
+  <string name="RoadToRiches_gametype">Put do bogatstva</string>
+  
+  <string name="Stoneground_gametype">Mleveno na kamenu</string>
+  <string name="ClassStruggle_gametype">Klasna borba</string>
+  
+  <string name="GentleIntro_gametype">Blagi uvod</string>
+  <string name="ExpertIntro_gametype">Uvod za stručnjake</string>
+   
+  <string name="LevelUp_gametype">Viši nivo</string>
+  <string name="SonOfSizeDistortion_gametype">Preteča izobličenih veličina</string>
+   
+  <string name="RoyaltyFactory_gametype">Kraljevska posla</string>
+  <string name="MastersOfFinance_gametype">Finansijski čarobnjaci</string>
+   
+  <string name="PrinceOfOrange_gametype">Princ od Oranža</string>
+  <string name="GiftsAndMathoms_gametype">Pokloni i starudija</string>
+   
+  <string name="HastePotion_gametype">Napitak brzine</string>
+  <string name="Cursecatchers_gametype">Hvatači kletvi</string>
+   
+  <string name="LastWillAndMonument_gametype">Testament i spomenik</string>
+  <string name="ThinkBig_gametype">Razmišljaj krupno</string>
+   
+  <string name="TheHerosReturn_gametype">Povratak heroja</string>
+  <string name="SeacraftAndWitchcraft_gametype">Moreplovstvo i veštičarenje</string>
+   
+  <string name="TradersAndRaiders_gametype">Trgovci i pljačkaši</string>
+  <string name="Journeys_gametype">Putovanja</string>
+   
+  <string name="CemeteryPolka_gametype">Polka na groblju</string>
+  <string name="GroovyDecay_gametype">Veselo propadanje</string>
+   
+  <string name="Spendthrift_gametype">Rasipnik</string>
+  <string name="QueenOfTan_gametype">Kraljica sunčanja</string>
+  
+  <string name="BasicIntro_gametype">Osnovni uvod</string>
+  <string name="AdvancedIntro_gametype">Napredni uvod</string>
+  
+  <string name="EverythingInModeration_gametype">Umerenost u svemu</string>
+  <string name="SilverBullets_gametype">Srebrni meci</string>
+  
+  <string name="DeliciousTorture_gametype">Slatke muke</string>
+  <string name="BuddySystem_gametype">Ja tebi ti meni</string>
+  
+  <string name="BoxedIn_gametype">U kutiji</string>
+  <string name="KingOfTheSea_gametype">Kralj mora</string>
+  
+  <string name="Collectors_gametype">Kolekcionari</string>
+  
+  <string name="BigTime_gametype">Velika liga</string>
+  <string name="GildedGates_gametype">Pozlaćene kapije</string>
+  
+  <string name="Zookeepers_gametype">Čuvari zoo-vrta</string>
+  <string name="CashFlow_gametype">Protok novca</string>
+  
+  <string name="SimplePlans_gametype">Jednostavni planovi</string>
+  <string name="Expansion_gametype">Širenje</string>
+  
+  <string name="TombOfTheRatKing_gametype">Grobnica kralja pacova</string>
+  <string name="TriumphOfTheBanditKing_gametype">Trijumf kralja bandita</string>
+  <string name="TheSquiresRitual_gametype">Ritual štitonoše</string>
+  
+  <string name="AreaControl_gametype">Kontrola teritorije</string>
+  <string name="NoMoneyNoProblems_gametype">Nema para, nema problema</string>
+  
+  <string name="Dusk_gametype">Sumrak</string>
+  <string name="Midnight_gametype">Ponoć</string>
+  
+  <string name="NightShift_gametype">Noćna smena</string>
+  <string name="IdleHands_gametype">Besposlene ruke</string>
+  
+  <string name="ShadowyFigures_gametype">Sumnjive prilike</string>
+  <string name="ImpendingDoom_gametype">Bliži se propast</string>
+  
+  <string name="TheNewBlack_gametype">Nova crna</string>
+  <string name="ForbiddenIsle_gametype">Zabranjeno ostrvo</string>
+  
+  <string name="NightmareFuel_gametype">Materijal za noćne more</string>
+  
+  <string name="TreasuresOfTheNight_gametype">Blaga noći</string>
+  <string name="DayAtTheRaces_gametype">Dan na trkama</string>
+  
+  <string name="TheEndlessFair_gametype">Beskrajni vašar</string>
+  <string name="HappyChaos_gametype">Srećni haos</string>
+  
+  <string name="SearchParty_gametype">Potraga za nestalima</string>
+  <string name="CountingSheep_gametype">Brojanje ovaca</string>
+  
+  <string name="GraveMatters_gametype">Grobna pitanja</string>
+  <string name="RatsAndBats_gametype">Pacovi i slepi miševi</string>
+  
+  <string name="MonsterMash_gametype">Ples čudovišta</string>
+  <string name="LostInTheWoods_gametype">Izgubljeni u šumi</string>
+  
+  <string name="Luftschloss_gametype">Kule u vazduhu</string>
+  <string name="PookaPranks_gametype">Pukine nestašluke</string>
+  
+  
+  <string name="Overture_gametype">Uvertira</string>
+  <string name="Prelude_gametype">Preludijum</string>
+  
+  <string name="ItTakesAVillager_gametype">Potrebno je čitavo selo</string>
+  <string name="CaptureTheFlag_gametype">Pronađi zastavu</string>
+  
+  <string name="MementoMori_gametype">Memento Mori</string>
+  <string name="ClockworkCourt_gametype">Mehanički dvor</string>
+  
+  <string name="FreeShipping_gametype">Besplatna dostava</string>
+  <string name="DiggingForTreasure_gametype">Kopanje blaga</string>
+  
+  <string name="PeekABoo_gametype">Ćorave bake</string>
+  
+  <string name="DreamersOfDreams_gametype">Sanjari snova</string>
+  <string name="MoversAndShakers_gametype">Pokretači</string>
+    
+  <string name="ComboCorner_gametype">Ugao za kombinacije</string>
+  <string name="FillingTheCoffers_gametype">Punjenje škrinja</string>
+  
+  <string name="SweetenedDeals_gametype">Zaslađene ponude</string>
+  <string name="APennySaved_gametype">Sačuvana para</string>
+  
+  <string name="Stargazing_gametype">Posmatranje zvezda</string>
+  <string name="SewerRats_gametype">Pacovi iz kanalizacije</string>
+  
+  <string name="Progress_gametype">Napredak</string>
+  <string name="OnceUponATime_gametype">Bilo jednom</string>
+  
+  <string name="ExploringTheCity_gametype">Istraživanje grada</string>
+  <string name="NavigatingTheSewers_gametype">Kroz kanalizaciju</string>
+  
+  <string name="BecomingAMonster_gametype">Pretvaranje u čudovište</string>
+  <string name="TrueBelievers_gametype">Pravi vernici</string>
+
+
+  <string name="IntroToHorses_gametype">Uvod u Konje</string>
+  <string name="IntroToExile_gametype">Uvod u Progonstvo</string>
+
+  <string name="PonyExpress_gametype">Brzinom konja</string>
+  <string name="GardenOfCats_gametype">Mačji vrt</string>
+
+  <string name="DogAndPonyShow_gametype">Psi i poniji</string>
+  <string name="Explosions_gametype">Eksplozije</string>
+
+  <string name="Innsmouth_gametype">Insmut</string>
+  <string name="Ruritania_gametype">Ruritanija</string>
+
+  <string name="ClassOf20_gametype">Generacija 20</string>
+
+  <string name="LimitedTimeOffer_gametype">Ograničena ponuda</string>
+  <string name="BirthOfANation_gametype">Rađanje nacije</string>
+
+  <string name="LivingInExile_gametype">Život u progonstvu</string>
+  <string name="ThrillOfTheHunt_gametype">Uzbuđenje lova</string>
+
+  <string name="BigBlue_gametype">Veliko plavo</string>
+  <string name="Intersection_gametype">Raskrsnica</string>
+
+  <string name="FriendlyCarnage_gametype">Prijateljski pokolj</string>
+  <string name="GiftHorses_gametype">Poklonjeni konji</string>
+
+  <string name="HorseFeathers_gametype">Konjske priče</string>
+  <string name="SoonerOrLater_gametype">Pre ili kasnije</string>
+
+  <string name="NoMoneyDown_gametype">Bez učešća</string>
+  <string name="DetoursAndShortcuts_gametype">Zaobilaznice i prečice</string>
+
+  <string name="SeizeTheNight_gametype">Iskoristi noć</string>
+  <string name="AnimalCrackers_gametype">Životinjski keksići</string>
+
+  <string name="BidingTime_gametype">Čekanje pravog časa</string>
+  <string name="VillagerMadness_gametype">Ludilo Seljana</string>
+
+
+  <string name="Test_gametype">Test (za isprobavanje)</string>
+
+</resources>

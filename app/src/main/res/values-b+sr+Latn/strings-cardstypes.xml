@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="type_treasure">Blago</string>
+    <string name="type_victory">Pobedonosna</string>
+    <string name="type_action">Akcija</string>
+    <string name="type_attack">Napad</string>
+    <string name="type_reaction">Odbrana</string>
+    <string name="type_duration">Trajanje</string>
+    <string name="type_looter">Pljačka</string>
+    <string name="type_ruins">Ruševina</string>
+    <string name="type_prize">Nagrada</string>
+    <string name="type_knight">Vitez</string>
+    <string name="type_shelter">Sklonište</string>
+    <string name="type_event">Događaj</string>
+    <string name="type_reserve">Rezerva</string>
+    <string name="type_traveller">Putnik</string>
+    <string name="type_castle">Zamak</string>
+    <string name="type_gathering">Okupljanje</string>
+    <string name="type_landmark">Znamenitost</string>
+    <string name="type_boon">Blagodet</string>
+    <string name="type_doom">Propast</string>
+    <string name="type_fate">Sudbina</string>
+    <string name="type_heirloom">Nasleđe</string>
+    <string name="type_hex">Urok</string>
+    <string name="type_night">Noć</string>
+    <string name="type_spirit">Duh</string>
+    <string name="type_state">Stanje</string>
+    <string name="type_zombie">Zombi</string>
+    <string name="type_artifact">Artefakt</string>
+    <string name="type_project">Projekat</string>
+    <string name="type_command">Naredba</string>
+    <string name="type_way">Put</string>
+    <string name="type_curse">Kletva</string>
+</resources>

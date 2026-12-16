@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="achievements_2players8provinces">Imajte svih 8 Provincija na kraju partije za 2 igrača</string>
+    <string name="achievements_3or4players10provinces">Imajte 10 ili više Provincija na kraju partije za 3 ili 4 igrača</string>
+    <string name="achievements_score100">Pobedite sa 100 ili više bodova</string>
+    <string name="achievements_score100withoutProsperity">Pobedite sa 100 ili više bodova bez karata iz Prosperiteta</string>
+    <string name="achievements_score500">Pobedite sa 500 ili više bodova</string>
+    <string name="achievements_score1more">Pobedite za tačno 1 bod</string>
+    <string name="achievements_singlecard">Pobedite tako što kupujete najviše jednu vrstu karte Kraljevstva</string>
+    <string name="achievements_score50more">Pobedite za više od 50 bodova</string>
+    <string name="achievements_skunk">Pobedite tako da bar jedan protivnik ima 0 ili manje bodova</string>
+    <string name="achievements_trash5inaturn">Eliminišite više od 5 karata u jednom potezu</string>
+    <string name="achievements_gainmorethan30inaturn">Osvojite više od 30 bodova u jednom potezu</string>
+    <string name="achievements_win10inarow">Pobedite 10 puta zaredom</string>
+    <string name="achievements_overpayby10ormore">Preplatite kartu za 10 ili više</string>
+    <string name="achievements_stockpile50tokens">Sakupite 50 ili više žetona u Škrinji</string>
+    <string name="achievements_2tacticians">Odigrajte dva Taktičara u istom potezu i svaki put odbacite bar jednu kartu</string>
+    <string name="achievements_13curses">Pobedite sa tačno 13 Kletvi u špilu</string>
+    <string name="achievements_allEmpty">Pobedite tako da u ponudi ne ostane nijedna karta</string>
+    
+    <string name="currentWinStreak">Pobeda zaredom: </string>
+
+</resources>

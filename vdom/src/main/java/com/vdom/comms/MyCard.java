@@ -1,5 +1,6 @@
 package com.vdom.comms;
 
+import java.text.Collator;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -199,9 +200,11 @@ public class MyCard implements Serializable {
 	}
 	
 	static public class CardNameComparator implements Comparator<MyCard> {
+		private final Collator collator = Collator.getInstance(); // knows where letters like \u010C belong
+
 		@Override
 		public int compare(MyCard card0, MyCard card1) {
-			return card0.name.compareTo(card1.name);
+			return collator.compare(card0.name, card1.name);
 		}
 	}
 

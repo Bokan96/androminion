@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="Base">Dominion</string>
+    <string name="Base2E">Dominion 2. izd.</string>
+    <string name="BaseSet">Osnovni set</string>
+    <string name="Intrigue">Intriga</string>
+    <string name="Intrigue2E">Intriga 2. izd.</string>
+    <string name="Seaside">Obala</string>
+    <string name="Alchemy">Alhemija</string>
+    <string name="Prosperity">Prosperitet</string>
+    <string name="Cornucopia">Izobilje</string>
+    <string name="Hinterlands">Zaleđe</string>
+    <string name="DarkAges">Mračna vremena</string>
+    <string name="Guilds">Gildovi</string>
+    <string name="Adventures">Avanture</string>
+    <string name="Empires">Carstva</string>
+    <string name="Nocturne">Nokturno</string>
+    <string name="Renaissance">Renesansa</string>
+    <string name="Menagerie">Menažerija</string>
+    <string name="Promo">Promo</string>
+    
+</resources>

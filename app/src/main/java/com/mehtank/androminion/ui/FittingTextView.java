@@ -11,17 +11,20 @@ import androidx.appcompat.widget.AppCompatTextView;
 
 /**
  * Makes its text smaller until it fits into its space and the maximum number of lines, without breaking a word in two.
- * The automatic text size of Android doesn't care about broken words.
+ * The automatic text size of Android doesn't care about broken words. If a word is too long even for small text,
+ * the end of it is left out.
  */
 public class FittingTextView extends AppCompatTextView {
-    private static final float MIN_SCALE = 0.65f;
+    private static final float MIN_SCALE = 0.55f;
     private static final float STEP = 0.05f;
 
     private final float fullSize;
+    private final int fullLines;
 
     public FittingTextView(Context context, AttributeSet attrs) {
         super(context, attrs);
         fullSize = getTextSize();
+        fullLines = getMaxLines();
     }
 
     @Override
@@ -43,21 +46,34 @@ public class FittingTextView extends AppCompatTextView {
             if (getTextSize() != fullSize * scale) {
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fullSize * scale);
             }
+            // With a single line, Android shortens a word instead of breaking it
+            int lines = hasLongWord(fullSize * scale, width) ? 1 : fullLines;
+            if (getMaxLines() != lines) {
+                setMaxLines(lines);
+            }
         }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
     }
 
-    private boolean fits(float textSize, int width, int height) {
+    private boolean hasLongWord(float textSize, int width) {
         TextPaint paint = new TextPaint(getPaint());
         paint.setTextSize(textSize);
-        String text = getText().toString();
-        for (String word : text.split(" ")) {
+        for (String word : getText().toString().split(" |(?<=/)")) {
             // Languages without spaces between words can be broken anywhere
-            if (paint.measureText(word) > width && !Character.isIdeographic(word.codePointAt(0)) && word.charAt(0) < '\u3040') {
-                return false;
+            if (!word.isEmpty() && paint.measureText(word) > width && !Character.isIdeographic(word.codePointAt(0)) && word.charAt(0) < '\u3040') {
+                return true;
             }
         }
-        StaticLayout layout = new StaticLayout(text, paint, width, Layout.Alignment.ALIGN_NORMAL, 1, 0, false);
-        return layout.getLineCount() <= getMaxLines() && layout.getHeight() <= height;
+        return false;
+    }
+
+    private boolean fits(float textSize, int width, int height) {
+        if (hasLongWord(textSize, width)) {
+            return false;
+        }
+        TextPaint paint = new TextPaint(getPaint());
+        paint.setTextSize(textSize);
+        StaticLayout layout = new StaticLayout(getText(), paint, width, Layout.Alignment.ALIGN_NORMAL, 1, 0, false);
+        return layout.getLineCount() <= fullLines && layout.getHeight() <= height;
     }
 }

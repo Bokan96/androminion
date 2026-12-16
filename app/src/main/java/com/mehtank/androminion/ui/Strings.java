@@ -317,6 +317,17 @@ public class Strings {
         return replaceCoinsString(String.format(context.getString(resId), args));
     }
 
+    /**
+     * Picks the form of a text that fits the number, in languages that have more than singular and plural.
+     * @param few for numbers such as 2, 3, 4 or 22
+     * @param many for all others, such as 5, 11 or 20
+     */
+    public static int forNumber(int number, int few, int many) {
+        int ones = Math.abs(number) % 10;
+        int tens = Math.abs(number) / 10 % 10;
+        return ones >= 2 && ones <= 4 && tens != 1 ? few : many;
+    }
+
     public static String getString(int resId) {
         return replaceCoinsString(context.getString(resId));
     }
@@ -652,62 +663,62 @@ public class Strings {
         }
         if (c.is(Type.Victory)) {
             if (c.getVictoryPoints() > 1)
-                ret = Strings.format(R.string.vp_multiple, "" + c.getVictoryPoints()) + "\n" + ret;
+                ret = Strings.format(forNumber(c.getVictoryPoints(), R.string.vp_multiple, R.string.vp_many), "" + c.getVictoryPoints()) + "\n" + ret;
             else if (c.getVictoryPoints() > 0)
                 ret = Strings.format(R.string.vp_single, "" + c.getVictoryPoints()) + "\n" + ret;
             else if (c.getVictoryPoints() < -1)
-                ret = Strings.format(R.string.vp_multiple, "" + c.getVictoryPoints()) + "\n" + ret;
+                ret = Strings.format(forNumber(c.getVictoryPoints(), R.string.vp_multiple, R.string.vp_many), "" + c.getVictoryPoints()) + "\n" + ret;
             else if (c.getVictoryPoints() < 0)
                 ret = Strings.format(R.string.vp_single, "" + c.getVictoryPoints()) + "\n" + ret;
         }
         if (c.is(Type.Treasure)) {
-        	if (c.getAddBuys() > 1) ret = Strings.format(R.string.card_buys_multiple, "" + c.getAddBuys()) + "\n" + ret;
+        	if (c.getAddBuys() > 1) ret = Strings.format(forNumber(c.getAddBuys(), R.string.card_buys_multiple, R.string.card_buys_many), "" + c.getAddBuys()) + "\n" + ret;
             else if (c.getAddBuys() > 0) ret = Strings.format(R.string.card_buy_single, "" + c.getAddBuys()) + "\n" + ret;
         	int value = c.getAddGold();
         	if (value == 1)
         		ret = Strings.format(R.string.card_coin_single, value) + "\n" + ret;
         	else if (value > 1)
         		ret = Strings.format(R.string.card_coin_multiple, value) + "\n" + ret;
-        	if (c.getAddVictoryTokens() > 1) ret = Strings.format(R.string.card_victory_tokens_multiple, "" + c.getAddVictoryTokens()) + "\n" + ret;
+        	if (c.getAddVictoryTokens() > 1) ret = Strings.format(forNumber(c.getAddVictoryTokens(), R.string.card_victory_tokens_multiple, R.string.card_victory_tokens_many), "" + c.getAddVictoryTokens()) + "\n" + ret;
             else if (c.getAddVictoryTokens() > 0) ret = Strings.format(R.string.card_victory_token_single, "" + c.getAddVictoryTokens()) + "\n" + ret;
-        	if (c.getAddCoffers() > 1) ret = Strings.format(R.string.card_coffers_multiple, "" + c.getAddCoffers()) + "\n" + ret;
+        	if (c.getAddCoffers() > 1) ret = Strings.format(forNumber(c.getAddCoffers(), R.string.card_coffers_multiple, R.string.card_coffers_many), "" + c.getAddCoffers()) + "\n" + ret;
             else if (c.getAddCoffers() > 0) ret = Strings.format(R.string.card_coffers_single, "" + c.getAddCoffers()) + "\n" + ret;
-        	if (c.getAddVillagers() > 1) ret = Strings.format(R.string.card_villagers_multiple, "" + c.getAddVillagers()) + "\n" + ret;
+        	if (c.getAddVillagers() > 1) ret = Strings.format(forNumber(c.getAddVillagers(), R.string.card_villagers_multiple, R.string.card_villagers_many), "" + c.getAddVillagers()) + "\n" + ret;
             else if (c.getAddVillagers() > 0) ret = Strings.format(R.string.card_villager_single, "" + c.getAddVillagers()) + "\n" + ret;
         }
         if (c.is(Type.Action) || c.is(Type.Night) || c.is(Type.Boon) || c.is(Type.Way)) {
             if (c.is(Type.Duration)) {
                 if (c.getAddGoldNextTurn() > 1) ret = Strings.format(R.string.coin_next_turn_multiple, "" + c.getAddGoldNextTurn()) + "\n" + ret;
                 else if (c.getAddGoldNextTurn() > 0) ret = Strings.format(R.string.coin_next_turn_single, "" + c.getAddGoldNextTurn()) + "\n" + ret;
-                if (c.getAddBuysNextTurn() > 1) ret = Strings.format(R.string.buys_next_turn_multiple, "" + c.getAddBuysNextTurn()) + "\n" + ret;
+                if (c.getAddBuysNextTurn() > 1) ret = Strings.format(forNumber(c.getAddBuysNextTurn(), R.string.buys_next_turn_multiple, R.string.buys_next_turn_many), "" + c.getAddBuysNextTurn()) + "\n" + ret;
                 else if (c.getAddBuysNextTurn() > 0) ret = Strings.format(R.string.buy_next_turn_single, "" + c.getAddBuysNextTurn()) + "\n" + ret;
-                if (c.getAddActionsNextTurn() > 1) ret =  Strings.format(R.string.actions_next_turn_multiple, "" + c.getAddActionsNextTurn()) + "\n" + ret;
+                if (c.getAddActionsNextTurn() > 1) ret =  Strings.format(forNumber(c.getAddActionsNextTurn(), R.string.actions_next_turn_multiple, R.string.actions_next_turn_many), "" + c.getAddActionsNextTurn()) + "\n" + ret;
                 else if (c.getAddActionsNextTurn() > 0) ret =  Strings.format(R.string.action_next_turn_single, "" + c.getAddActionsNextTurn()) + "\n" + ret;
-                if (c.getAddCardsNextTurn() > 1) ret = Strings.format(R.string.cards_next_turn_multiple, "" + c.getAddCardsNextTurn()) + "\n" + ret;
+                if (c.getAddCardsNextTurn() > 1) ret = Strings.format(forNumber(c.getAddCardsNextTurn(), R.string.cards_next_turn_multiple, R.string.cards_next_turn_many), "" + c.getAddCardsNextTurn()) + "\n" + ret;
                 else if (c.getAddCardsNextTurn() > 0) ret = Strings.format(R.string.card_next_turn_single, "" + c.getAddCardsNextTurn()) + "\n" + ret;
 
             }
 
-            if (c.getAddCoffers() > 1) ret = Strings.format(R.string.card_coffers_multiple, "" + c.getAddCoffers()) + "\n" + ret;
+            if (c.getAddCoffers() > 1) ret = Strings.format(forNumber(c.getAddCoffers(), R.string.card_coffers_multiple, R.string.card_coffers_many), "" + c.getAddCoffers()) + "\n" + ret;
             else if (c.getAddCoffers() > 0) ret = Strings.format(R.string.card_coffers_single, "" + c.getAddCoffers()) + "\n" + ret;
-        	if (c.getAddVillagers() > 1) ret = Strings.format(R.string.card_villagers_multiple, "" + c.getAddVillagers()) + "\n" + ret;
+        	if (c.getAddVillagers() > 1) ret = Strings.format(forNumber(c.getAddVillagers(), R.string.card_villagers_multiple, R.string.card_villagers_many), "" + c.getAddVillagers()) + "\n" + ret;
             else if (c.getAddVillagers() > 0) ret = Strings.format(R.string.card_villager_single, "" + c.getAddVillagers()) + "\n" + ret;
             if (c.getAddGold() > 1) ret = Strings.format(R.string.card_coin_multiple, "" + c.getAddGold()) + "\n" + ret;
             else if (c.getAddGold() > 0) ret = Strings.format(R.string.card_coin_single, "" + c.getAddGold()) + "\n" + ret;
-            if (c.getAddBuys() > 1) ret = Strings.format(R.string.card_buys_multiple, "" + c.getAddBuys()) + "\n" + ret;
+            if (c.getAddBuys() > 1) ret = Strings.format(forNumber(c.getAddBuys(), R.string.card_buys_multiple, R.string.card_buys_many), "" + c.getAddBuys()) + "\n" + ret;
             else if (c.getAddBuys() > 0) ret = Strings.format(R.string.card_buy_single, "" + c.getAddBuys()) + "\n" + ret;
-            if (c.getAddActions() > 1) ret = Strings.format(R.string.card_actions_multiple, "" + c.getAddActions()) + "\n" + ret;
+            if (c.getAddActions() > 1) ret = Strings.format(forNumber(c.getAddActions(), R.string.card_actions_multiple, R.string.card_actions_many), "" + c.getAddActions()) + "\n" + ret;
             else if (c.getAddActions() > 0) ret = Strings.format(R.string.card_action_single, "" + c.getAddActions()) + "\n" + ret;
-            if (c.getAddCards() > 1) ret = Strings.format(R.string.card_cards_multiple, "" + c.getAddCards()) + "\n" + ret;
+            if (c.getAddCards() > 1) ret = Strings.format(forNumber(c.getAddCards(), R.string.card_cards_multiple, R.string.card_cards_many), "" + c.getAddCards()) + "\n" + ret;
             else if (c.getAddCards() > 0) ret = Strings.format(R.string.card_card_single, "" + c.getAddCards()) + "\n" + ret;
-            if (c.getAddVictoryTokens() > 1) ret = Strings.format(R.string.card_victory_tokens_multiple, "" + c.getAddVictoryTokens()) + "\n" + ret;
+            if (c.getAddVictoryTokens() > 1) ret = Strings.format(forNumber(c.getAddVictoryTokens(), R.string.card_victory_tokens_multiple, R.string.card_victory_tokens_many), "" + c.getAddVictoryTokens()) + "\n" + ret;
             else if (c.getAddVictoryTokens() > 0) ret = Strings.format(R.string.card_victory_token_single, "" + c.getAddVictoryTokens()) + "\n" + ret;
         }
 
         if (c.is(Type.Event)) {
-            if (c.getAddBuys() > 1) ret = Strings.format(R.string.card_buys_multiple, "" + c.getAddBuys()) + "\n" + ret;
+            if (c.getAddBuys() > 1) ret = Strings.format(forNumber(c.getAddBuys(), R.string.card_buys_multiple, R.string.card_buys_many), "" + c.getAddBuys()) + "\n" + ret;
             else if (c.getAddBuys() > 0) ret = Strings.format(R.string.card_buy_single, "" + c.getAddBuys()) + "\n" + ret;
-            if (c.getAddVictoryTokens() > 1) ret = Strings.format(R.string.card_victory_tokens_multiple, "" + c.getAddVictoryTokens()) + "\n" + ret;
+            if (c.getAddVictoryTokens() > 1) ret = Strings.format(forNumber(c.getAddVictoryTokens(), R.string.card_victory_tokens_multiple, R.string.card_victory_tokens_many), "" + c.getAddVictoryTokens()) + "\n" + ret;
             else if (c.getAddVictoryTokens() > 0) ret = Strings.format(R.string.card_victory_token_single, "" + c.getAddVictoryTokens()) + "\n" + ret;
         }
         

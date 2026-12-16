@@ -917,7 +917,7 @@
     <string name="TheWindsGift_shortDesc">+2 Cards, discard 2</string>
     
     <string name="BadOmens_name">Bad Omens</string>
-    <string name="BadOmems_desc">Put your deck into your discard pile. Look through it and put 2 Coppers from it onto your deck (or reveal you can\'t).</string>
+    <string name="BadOmens_desc">Put your deck into your discard pile. Look through it and put 2 Coppers from it onto your deck (or reveal you can\'t).</string>
     <string name="Delusion_name">Delusion</string>
     <string name="Delusion_desc">If you don\'t have Deluded or Envious, take Deluded.</string>
     <string name="Envy_name">Envy</string>

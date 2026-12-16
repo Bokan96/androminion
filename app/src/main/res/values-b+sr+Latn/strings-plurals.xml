@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vp_many">Vredi %1$s bodova</string>
+    <string name="card_buys_many">+%1$s Kupovina</string>
+    <string name="card_actions_many">+%1$s Akcija</string>
+    <string name="card_cards_many">+%1$s Karata</string>
+    <string name="card_victory_tokens_many">+%1$s pobedonosnih žetona</string>
+    <string name="card_coffers_many">+%1$s Škrinja</string>
+    <string name="card_villagers_many">+%1$s Seljana</string>
+    <string name="buys_next_turn_many">+%1$s Kupovina u sledećem potezu</string>
+    <string name="actions_next_turn_many">+%1$s Akcija u sledećem potezu</string>
+    <string name="cards_next_turn_many">+%1$s Karata u sledećem potezu</string>
+    <string name="action_many">%1$s akcija</string>
+    <string name="buy_many">%1$s kupovina</string>
+</resources>

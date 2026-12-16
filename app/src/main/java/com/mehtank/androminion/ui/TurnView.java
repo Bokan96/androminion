@@ -128,12 +128,12 @@ public class TurnView extends LinearLayout {
 		    if(is[0] == 1)
 		        actions = top.getString(R.string.action_single, "" + is[0]);
 		    else
-                actions = top.getString(R.string.action_multiple, "" + is[0]);
+                actions = top.getString(Strings.forNumber(is[0], R.string.action_multiple, R.string.action_many), "" + is[0]);
             String buys;
             if(is[1] == 1)
                 buys = top.getString(R.string.buy_single, "" + is[1]);
             else
-                buys = top.getString(R.string.buy_multiple, "" + is[1]);
+                buys = top.getString(Strings.forNumber(is[1], R.string.buy_multiple, R.string.buy_many), "" + is[1]);
 
 //            String coinStr = "" + is[2] + ((potions > 0)?"p":"");
             String coinStr = "" + is[2];

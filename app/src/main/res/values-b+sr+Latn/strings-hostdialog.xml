@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="enter_host_and_port">Unesite server i port</string>
+    <string name="your_name">Vaše ime:</string>
+    <string name="host">Server:</string>
+    <string name="port">Port:</string>
+
+    <string name="connection_failed">Povezivanje nije uspelo!</string>
+    <string name="stream_corrupted">Podaci su oštećeni.</string>
+    <string name="unknown_host">Nepoznat server. Proverite podešavanja.</string>
+    <string name="network_unreachable">Mreža nije dostupna ili je server odbio vezu.</string>
+    <string name="io_error">Greška u prenosu podataka.</string>
+    
+</resources>

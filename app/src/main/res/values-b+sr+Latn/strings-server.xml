@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- Interaction -->
+	<string name="pass">Dalje</string>
+	<string name="pass_all">Dalje za sve</string>
+	<string name="card_revealed">%1$s otkriva kartu %2$s</string>
+	<string name="select_from_table_max_treasure">Izaberite iz ponude kartu Blaga koja košta do $%1$s %2$s</string>
+	<string name="torturer_option_one">Uzmite Kletvu u ruku</string>
+	<string name="torturer_option_two">Odbacite dve karte</string>
+	<string name="chancellor_query">Stavite špil na gomilu odbačenih karata</string>
+	<string name="inn_option_one">Umešajte u špil</string>
+	<string name="inn_option_two">Ostavite među odbačenim</string>
+	<string name="tunnel_query">Odbacujete Tunel</string>
+	<string name="tunnel_option_one">Otkrijte ga za Zlatnik</string>
+	<string name="settlers_query">Stavite odbačeni Bakrenjak u ruku</string>
+	<string name="bustlingVillage_query">Stavite odbačene Naseljenike u ruku</string>
+	<string name="reveal_copy">Otkrijte istu kartu iz ruke</string>
+	<string name="legionary_reveal_gold">Otkrijte Zlatnik za Napad</string>
+	<string name="sentry_look_at">%1$s gleda: %2$s (karta %3$s)</string>
+	<string name="faithfulHound_query">Odbacujete Vernog psa</string>
+	<string name="faithfulHound_set_aside">Izdvojte ga i na kraju poteza stavite u ruku</string>
+	
+	<string name="vp_single">Vredi %1$s bod</string>
+	<string name="vp_multiple">Vredi %1$s boda</string>
+	<string name="coin_next_turn_single">+$%1$s u sledećem potezu</string>
+	<string name="coin_next_turn_multiple">+$%1$s u sledećem potezu</string>
+	<string name="buy_next_turn_single">+%1$s Kupovina u sledećem potezu</string>
+	<string name="buys_next_turn_multiple">+%1$s Kupovine u sledećem potezu</string>
+	<string name="card_next_turn_single">+%1$s Karta u sledećem potezu</string>
+	<string name="cards_next_turn_multiple">+%1$s Karte u sledećem potezu</string>
+	<string name="action_next_turn_single">+%1$s Akcija u sledećem potezu</string>
+	<string name="actions_next_turn_multiple">+%1$s Akcije u sledećem potezu</string>
+	<string name="card_coin_single">+$%1$s</string>
+	<string name="card_coin_multiple">+$%1$s</string>
+	<string name="card_buy_single">+%1$s Kupovina</string>
+	<string name="card_buys_multiple">+%1$s Kupovine</string>
+	<string name="card_action_single">+%1$s Akcija</string>
+	<string name="card_actions_multiple">+%1$s Akcije</string>
+	<string name="card_card_single">+%1$s Karta</string>
+	<string name="card_cards_multiple">+%1$s Karte</string>
+	<string name="card_victory_token_single">+%1$s pobedonosni žeton</string>
+	<string name="card_victory_tokens_multiple">+%1$s pobedonosna žetona</string>
+	<string name="card_coffers_single">+%1$s Škrinja</string>
+	<string name="card_coffers_multiple">+%1$s Škrinje</string>
+	<string name="card_villager_single">+%1$s Seljanin</string>
+	<string name="card_villagers_multiple">+%1$s Seljanina</string>
+	<string name="card_linked_stateArtifact">%1$s: %2$s</string>
+
+	<string name="part_play">za igranje</string>
+	<string name="part_buy">za kupovinu</string>
+	<string name="part_move_token_minus_2_cost">za vaš žeton cene -2</string>
+	<string name="part_move_token_plus_one_card">za vaš žeton +1 Karta</string>
+	<string name="part_move_token_plus_one_action">za vaš žeton +1 Akcija</string>
+	<string name="part_move_token_plus_one_coin">za vaš žeton +$1</string>
+	<string name="part_move_token_trashing">za vaš žeton eliminisanja</string>
+	
+	<string name="discardPile">gomila odbačenih karata</string>
+	<string name="hand">ruka</string>
+	
+	<string name="list_two_types">%1$s ili %2$s</string>
+	<string name="list_type_separator">,\u0020</string>
+	<string name="list_penultimate_type_separator">\u0020ili\u0020</string>
+  
+	<string name="select_from_table">Izaberite kartu iz ponude %1$s</string>
+	<string name="select_from_table_attack">Izaberite kartu Napada iz ponude %1$s</string>
+	<string name="select_from_table_action">Izaberite kartu Akcije iz ponude %1$s</string>
+	<string name="select_from_table_treasure">Izaberite kartu Blaga iz ponude %1$s</string>
+	<string name="select_from_table_victory">Izaberite Pobedonosnu kartu iz ponude %1$s</string>
+	<string name="select_from_table_non_victory">Izaberite iz ponude kartu koja nije Pobedonosna %1$s</string>
+	<string name="select_from_table_exact">Izaberite iz ponude kartu koja košta tačno $%1$s %2$s</string>
+	<string name="select_from_table_exact_action">Izaberite iz ponude kartu Akcije koja košta tačno $%1$s %2$s</string>
+	<string name="select_from_table_exact_except">Izaberite iz ponude kartu koja košta tačno $%2$s, a nije %1$s, %3$s</string>
+	<string name="select_from_table_max">Izaberite iz ponude kartu koja košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_events">Izaberite iz ponude događaj koji košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_projects">Izaberite iz ponude projekat koji košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_cards_events">Izaberite iz ponude kartu ili događaj do $%1$s %2$s</string>
+	<string name="select_from_table_max_cards_projects">Izaberite iz ponude kartu ili projekat do $%1$s %2$s</string>
+	<string name="select_from_table_max_events_projects">Izaberite iz ponude događaj ili projekat do $%1$s %2$s</string>
+	<string name="select_from_table_max_cards_events_projects">Izaberite iz ponude kartu, događaj ili projekat do $%1$s %2$s</string>
+	<string name="select_from_table_max_non_vp">Izaberite iz ponude kartu koja nije Pobedonosna i košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_non_vp_action">Izaberite iz ponude kartu Akcije koja nije Pobedonosna i košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_vp">Izaberite iz ponude Pobedonosnu kartu koja košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_action">Izaberite iz ponude kartu Akcije koja košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_action_non_duration">Izaberite iz ponude kartu Akcije koja nije Trajanje i košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_action_non_duration_non_command">Izaberite iz ponude kartu Akcije koja nije ni Trajanje ni Naredba i košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_action_non_command">Izaberite iz ponude kartu Akcije koja nije Naredba i košta do $%1$s %2$s</string>
+	<string name="select_from_table_max_except">Izaberite iz ponude kartu koja košta do $%2$s, a nije %1$s, %3$s</string>
+	<string name="select_from_table_between">Izaberite iz ponude kartu koja košta od $%1$s do $%2$s %3$s</string>
+	<string name="select_from_table_min">Izaberite iz ponude kartu koja košta bar $%1$s %2$s</string>
+	<string name="select_from_table_less">Izaberite iz ponude kartu koja košta manje od $%1$s %2$s</string>
+	<string name="select_from_table_less_non_vp">Izaberite iz ponude kartu koja nije Pobedonosna i košta manje od $%1$s %2$s</string>
+	<string name="select_from_table_less_spirit">Izaberite iz ponude Duha koji košta manje od $%1$s %2$s</string>
+	<string name="select_from_table_less_of_types">Izaberite iz ponude kartu vrste %1$s koja košta manje od $%2$s %3$s</string>
+		
+	<string name="select_one_card_from_hand">Izaberite kartu iz ruke %1$s</string>
+	<string name="select_one_non_vp_from_hand">Izaberite iz ruke kartu koja nije Pobedonosna %1$s</string>
+	<string name="select_one_of_types_card_from_hand">Izaberite iz ruke kartu vrste %1$s %2$s</string>
+	<string name="select_up_to_x_cards_from_hand">Izaberite karte iz ruke (najviše %1$s) %2$s</string>
+	<string name="select_exactly_x_cards_from_hand">Izaberite karte iz ruke (tačno %1$s) %2$s</string>
+	<string name="select_from_x_to_y_cards_from_hand">Izaberite karte iz ruke (od %1$s do %2$s) %3$s</string>
+	<string name="select_from_x_to_y_different_cards_from_hand">Izaberite iz ruke karte različitog imena (od %1$s do %2$s) %3$s</string>
+	<string name="select_same_cards_from_hand">Izaberite iz ruke koliko god želite karata istog imena %1$s</string>
+
+	<string name="select_one_action_from_hand">Izaberite kartu Akcije iz ruke %1$s</string>
+	<string name="select_one_action_from_hand_not_in_play">Izaberite iz ruke kartu Akcije kakvu nemate u igri %1$s</string>
+	<string name="select_up_to_x_actions_from_hand">Izaberite karte Akcije iz ruke (najviše %1$s) %2$s</string>
+	<string name="select_exactly_x_actions_from_hand">Izaberite karte Akcije iz ruke (tačno %1$s) %2$s</string>
+	
+	<string name="select_one_night_from_hand">Izaberite kartu Noći iz ruke %1$s</string>
+	<string name="select_up_to_x_nights_from_hand">Izaberite karte Noći iz ruke (najviše %1$s) %2$s</string>
+	<string name="select_exactly_x_nights_from_hand">Izaberite karte Noći iz ruke (tačno %1$s) %2$s</string>
+	
+	<string name="select_one_treasure_from_hand">Izaberite kartu Blaga iz ruke %1$s</string>
+	<string name="select_one_treasure_from_hand_except">Izaberite iz ruke kartu Blaga koja nije %1$s %2$s</string>
+	<string name="select_up_to_x_treasures_from_hand">Izaberite karte Blaga iz ruke (najviše %1$s) %2$s</string>
+	<string name="select_exactly_x_treasures_from_hand">Izaberite karte Blaga iz ruke (tačno %1$s) %2$s</string>
+	
+	<string name="select_one_victory_from_hand">Izaberite Pobedonosnu kartu iz ruke %1$s</string>
+	<string name="select_up_to_x_victorys_from_hand">Izaberite Pobedonosne karte iz ruke (najviše %1$s) %2$s</string>
+	<string name="select_exactly_x_victorys_from_hand">Izaberite Pobedonosne karte iz ruke (tačno %1$s) %2$s</string>
+
+	<string name="select_one_nontreasure_from_hand">Izaberite iz ruke kartu koja nije Blago %1$s</string>
+	<string name="select_up_to_x_nontreasures_from_hand">Izaberite iz ruke karte koje nisu Blago (najviše %1$s) %2$s</string>
+	<string name="select_exactly_x_nontreasures_from_hand">Izaberite iz ruke karte koje nisu Blago (tačno %1$s) %2$s</string>
+	
+	<string name="select_one_card_from_played">Izaberite kartu koju imate u igri %1$s</string>
+	<string name="select_up_to_x_cards_from_played">Izaberite karte koje imate u igri (najviše %1$s) %2$s</string>
+	<string name="select_up_to_x_treasure_cards_from_played">Izaberite karte Blaga koje imate u igri (najviše %1$s) %2$s</string>
+	<string name="select_exactly_x_cards_from_played">Izaberite karte koje imate u igri (tačno %1$s) %2$s</string>
+	<string name="select_up_to_x_different_cards_from_played">Izaberite karte različitog imena koje imate u igri (najviše %1$s) %2$s</string>
+	
+	<string name="reaction_query">Izaberite kartu Odbrane koju otkrivate</string>
+	<string name="bane_option_one">Otkrijte kartu Protivotrova (%1$s)</string>
+	
+	<string name="card_to_reveal">za otkrivanje [%1$s]</string>
+	<string name="card_to_gain">za uzimanje [%1$s]</string>
+	<string name="card_to_trash">za eliminisanje [%1$s]</string>
+	<string name="card_to_exile">za progonstvo [%1$s]</string>
+	<string name="card_to_discard">za odbacivanje [%1$s]</string>
+	<string name="card_to_discard_for_card">za odbacivanje u zamenu za karte [%1$s]</string>
+	<string name="card_to_discard_for_coin">za odbacivanje u zamenu za $* [%1$s]</string>
+	<string name="card_to_name">za imenovanje [%1$s]</string>
+	<string name="card_to_set_aside">za izdvajanje [%1$s]</string>
+	<string name="card_to_play">za igranje [%1$s]</string>
+	<string name="cards_to_keep">za zadržavanje [%1$s]</string>
+	<string name="cards_to_topdeck">za vraćanje na špil [%1$s]</string>
+	<string name="discard">Odbacite</string>
+	<string name="trash">Eliminišite</string>
+	<string name="keep">Zadržite</string>
+	<string name="none">Ništa</string>
+	<string name="card_revealed_from_player">%2$s otkriva kartu %3$s (%1$s)</string>
+	<string name="GameStarting"></string>
+	<string name="GameOver">Kraj partije</string>
+	<string name="Embargo">Embargo</string>
+	<string name="PlusOneCardTokenMoved">premešta žeton +1 Karta na gomilu</string>
+	<string name="PlusOneActionTokenMoved">premešta žeton +1 Akcija na gomilu</string>
+	<string name="PlusOneBuyTokenMoved">premešta žeton +1 Kupovina na gomilu</string>
+	<string name="PlusOneCoinTokenMoved">premešta žeton +$1 na gomilu</string>
+	<string name="MinusTwoCostTokenMoved">premešta žeton cene -$2 na gomilu</string>
+	<string name="TrashingTokenMoved">premešta žeton eliminisanja na gomilu</string>
+	<string name="OnIslandMat">Karata na Ostrvu</string>
+	<string name="OnNativeVillageMat">Karata u Domorodačkom selu</string>
+	<string name="CantBuy">Ne može da se kupi: %1$s</string>
+	<string name="VictoryPoints">Pobedonosni bodovi</string>
+	<string name="NewHand">nova ruka</string>
+	<string name="TurnBegin">početak poteza</string>
+	<string name="TurnEnd">kraj poteza</string>
+	<string name="PlayingCard">igra kartu</string>
+	<string name="PlayedCard">završena karta</string>
+	<string name="PlayingDurationAction">dejstvo Trajanja</string>
+	<string name="BuyingCard">kupuje kartu %1$s</string>
+	<string name="GuildsTokenObtained">Dodato u Škrinju: %1$s</string>
+	<string name="GuildsTokenSpend">Uzeto iz Škrinje: %1$s</string>
+	<string name="VillagersSpend">Iskorišćeno Seljana: %1$s</string>
+	<string name="OverpayForCard">preplaćuje kartu</string>
+	<string name="DebtTokensObtained">Dobijeno žetona duga: %1$s</string>
+	<string name="DebtTokensPaidOff">Otplaćeno žetona duga: %1$s</string>
+	<string name="DebtTokensPutOnPile">Dodato žetona duga: %1$s, na gomilu</string>
+	<string name="DebtTokensTakenFromPile">Skinuto žetona duga: %1$s, sa gomile</string>
+	<string name="NoBuy">(bez kupovine)</string>
+	<string name="VPTokensObtained">Dobijeno pobedonosnih žetona: %1$s</string>
+	<string name="VPTokensPutOnPile">Dodato pobedonosnih žetona: %1$s, na gomilu</string>
+	<string name="VPTokensTakenFromPile">Skinuto pobedonosnih žetona: %1$s, sa gomile</string>
+	<string name="MountainPassBidPass">ne nadmeće se za</string>
+	<string name="MountainPassBid">nudi %1$s za</string>
+	<string name="VillagersObtained">Dobijeno Seljana: %1$s</string>
+	<string name="SinisterPlotAdd">Dodato žetona na Mračnu zaveru: %1$s</string>
+	<string name="SinisterPlotRemove">Skinuto žetona sa Mračne zavere: %1$s</string>
+	<string name="UsedWay">koristi</string>
+	<string name="DeckReplenished">meša špil</string>
+	<string name="PlayerAttacking">napada</string>
+	<string name="PlayerDefended">brani se</string>
+	<string name="CardOnTopOfDeck">na vrh špila ide karta</string>
+	<string name="CardRevealedFromHand">otkriva iz ruke kartu</string>
+	<string name="CardNamed">imenuje kartu</string>
+	<string name="CardDiscarded">odbacuje kartu</string>
+	<string name="CardAddedToHand">u ruku stavlja kartu</string>
+	<string name="CardRemovedFromHand">iz ruke ide karta</string>
+	<string name="CardSetAsideOnTavernMat">na podlogu Krčme stavlja kartu</string>
+	<string name="CallingCard">poziva kartu</string>
+	<string name="CalledCard">pozvana karta</string>
+	<string name="CardExiled">progoni kartu %1$s (%2$s)</string>
+	<string name="CardSetAside">izdvaja kartu %1$s (%2$s)</string>
+	<string name="CardSetAsidePrivate">izdvaja jednu kartu (%1$s)</string>
+	<string name="CardSetAsideOnIslandMat">na podlogu Ostrva stavlja kartu</string>
+	<string name="DeckPutIntoDiscardPile">stavlja špil na gomilu odbačenih karata</string>
+	<string name="TravellerExchanged">menja kartu %1$s za kartu</string>
+	<string name="TurnJourneyTokenFaceUp">žeton putovanja je licem nagore</string>
+	<string name="TurnJourneyTokenFaceDown">žeton putovanja je licem nadole</string>
+	<string name="MinusOneCoinTokenOn">dobija žeton -$1</string>
+	<string name="MinusOneCoinTokenOff">gubi žeton -$1</string>
+	<string name="MinusOneCardTokenOn">dobija žeton -1 Karta na špil</string>
+	<string name="MinusOneCardTokenOff">gubi žeton -1 Karta</string>
+	<string name="ReceivingBoonOrHex">prima</string>
+	<string name="ReceivedBoonOrHex">primljeno</string>
+	<string name="TookState">uzima: %1$s</string>
+	<string name="TookStateFromPlayer">uzima: %1$s (od igrača %2$s)</string>
+	<string name="ReturnedState">vraća: %1$s</string>
+	
+	<string name="plus_one_card_token">Žeton +1 Karta</string>
+	<string name="plus_one_action_token">Žeton +1 Akcija</string>
+	<string name="plus_one_buy_token">Žeton +1 Kupovina</string>
+	<string name="plus_one_coin_token">Žeton +$1</string>
+    		
+	<string name="use_for_money">za igranje</string>
+	
+	<string name="action_buys_coin">%1$s/%2$s/(%3$s)</string>
+	<string name="game_over_status">Kraj partije — </string>
+	<string name="end_turn">Kraj poteza</string>
+	<string name="replace">Zamenite</string>
+	
+	<string name="trash_card_from_hand">Eliminišite kartu iz ruke</string>
+	<string name="gain_silver">Uzmite Srebrnjak</string>
+	<string name="gain_curse">Uzmite Kletvu</string>
+	<string name="trash_this">Eliminišite ovu kartu</string>
+	<string name="trash_this_gain_another">Eliminišite ovu kartu i uzmite drugu</string>
+	<string name="trash_castle_from_hand">Eliminišite Zamak iz ruke</string>
+	
+	<string name="secretchamber_part">za vraćanje na špil [Tajna odaja]</string>
+	<string name="secretchamber_query_discard">[Tajna odaja] Izaberite karte koje odbacujete</string>
+	
+	<string name="ghostship_part">za vraćanje na špil [Brod duhova]</string>
+	
+	<string name="ambassador_query">Koliko karata %1$s vraćate u ponudu [Ambasador]:</string>
+	
+	<string name="goons_part">za zadržavanje [Bitange]</string>
+	
+	<string name="watch_tower_query">Kula motrilja (uzeta karta %1$s):</string>
+	
+	<string name="followers_part">za zadržavanje [Sledbenici]</string>
+	
+	<string name="treasure_to_trash">Izaberite Blago koje se eliminiše</string>
+	
+	<string name="bandit_treasure_to_trash">Izaberite Blago iz svog špila koje eliminišete [Bandit]</string>
+	
+	<string name="vassal_option_play">Odigrajte kartu %1$s</string>
+	
+	<string name="scheme_query">Izaberite kartu Akcije koju vraćate na špil</string>
+	
+	<string name="raze_query">Izaberite kartu koju stavljate u ruku</string>
+	
+	<string name="quest_attack_to_discard">Napad koji odbacujete</string>
+		
+	<string name="herbalist_query">Izaberite Blago koje vraćate na špil</string>
+	
+	<string name="thief_query">Izaberite Blago koje kradete</string>
+	
+	<string name="smuggle_query">Izaberite kartu koju krijumčarite</string>
+	
+	<string name="teacher_query">Izaberite žeton koji premeštate</string>
+	
+	<string name="courtyard_part_top_of_deck">za stavljanje na vrh špila [%1$s]</string>
+	
+	<string name="hamlet_part_discard_for_action">za odbacivanje u zamenu za +1 Akciju</string>
+	<string name="hamlet_part_discard_for_buy">za odbacivanje u zamenu za +1 Kupovinu</string>
+	
+	<string name="vault_part_discard_for_gold">za odbacivanje u zamenu za $*</string>
+	<string name="vault_part_discard_for_card">za odbacivanje u zamenu za +1 Kartu</string>
+	
+	<string name="lookout_query_trash">Izaberite kartu koju eliminišete</string>
+	<string name="lookout_query_discard">Izaberite kartu koju odbacujete</string>
+
+	<string name="moneylender_trash_copper">Eliminišite Bakrenjak iz ruke za +$3</string>
+	
+	<string name="mountebank_query">Odigran je Šarlatan</string>
+	<string name="mountebank_option_one">Odbacite Kletvu</string>
+	<string name="mountebank_option_two">Uzmite Kletvu i Bakrenjak</string>
+	
+	<string name="pearldiver_option_one">Premestite na vrh</string>
+	<string name="pearldiver_option_two">Ostavite na dnu</string>
+	
+	<string name="alchemist_option_one">Vratite na špil</string>
+	<string name="alchemist_option_two">Odbacite</string>
+	
+	<string name="navigator_header">Navigator otkriva: %1$s</string>
+	<string name="navigator_option_two">Vratite na špil</string>
+	
+	<string name="catacombs_header">Katakombe otkrivaju: %1$s</string>
+	<string name="catacombs_option_one">Stavite sve u ruku</string>
+	<string name="catacombs_option_two">Odbacite i +3 Karte</string>
+	
+	<string name="tournament_reveal">Otkrijte Provinciju</string>
+	<string name="tournament_option_one">Ne otkrivajte Provinciju</string>
+	<string name="tournament_option_two">Uzmite Nagradu</string>
+	<string name="tournament_option_three">Uzmite Vojvodstvo</string>
+	<string name="select_prize">Izaberite nagradu</string>
+	
+	<string name="trusty_steed_option_one">+2 Akcije</string>
+	<string name="trusty_steed_option_two">+2 Karte</string>
+	<string name="trusty_steed_option_three">+$2</string>
+	<string name="trusty_steed_option_four">Uzmite 4 Srebrnjaka i odbacite špil</string>
+	
+	<string name="mining_village_option_one">Eliminišite za +$2</string>
+	
+	<string name="golem_first_action">Akcija koju igrate prvu</string>
+	
+	<string name="duchess_query">Uzimate Vojvodstvo</string>
+	<string name="duchess_option_one">Uzmite i Vojvotkinju</string>
+	
+	<string name="jack_of_all_trades_option_one">Vratite na špil</string>
+	
+	<string name="duchess_play_option_one">Vratite na špil</string>
+	
+	<string name="noble_brigand_query">Karta koju uzimate od igrača %1$s [Odmetnik]</string>
+	
+	<string name="steward_option_one">+2 Karte</string>
+	<string name="steward_option_two">+$2</string>
+	<string name="steward_option_three">Eliminišite dve karte iz ruke</string>
+
+	<string name="amulet_option_one">+$1</string>
+	
+	<string name="extra_turns_query">Izaberite redosled dodatnih poteza</string>
+	<string name="extra_turns_outpost_first">Prvo Utvrda na hridi</string>
+	<string name="extra_turns_mission_first">Prvo potez Misije</string>
+	<string name="extra_turns_possession_first">Prvo potez Opsednutosti</string>
+	
+	<string name="quest_discard_attack">Odbacite Napad</string>
+	<string name="quest_discard_two_curses">Odbacite dve Kletve</string>
+	<string name="quest_discard_six_cards">Odbacite šest karata</string>
+	
+	<string name="squire_option_one">+2 Akcije</string>
+	<string name="squire_option_two">+2 Kupovine</string>
+	<string name="squire_option_three">Uzmite Srebrnjak</string>
+
+	<string name="count_firstoption_one">Odbacite 2 karte</string>
+	<string name="count_firstoption_two">Stavite kartu na vrh špila</string>
+	<string name="count_firstoption_three">Uzmite Bakrenjak</string>
+	<string name="count_secondoption_one">+$3</string>
+	<string name="count_secondoption_two">Eliminišite sve iz ruke</string>
+	<string name="count_secondoption_three">Uzmite Vojvodstvo</string>
+	<string name="count_part_top_of_deck">za stavljanje na vrh špila [%1$s]</string>
+	
+	<string name="graverobber_option_one">Uzmite eliminisanu kartu</string>
+	<string name="graverobber_option_two">Eliminišite kartu Akcije</string>
+	
+	<string name="hunting_grounds_option_one">Uzmite Vojvodstvo</string>
+	<string name="hunting_grounds_option_two">Uzmite 3 Imanja</string>
+	
+	<string name="ironmonger_option_one">Vratite na špil</string>
+	
+	<string name="hovel_option">Eliminišite Ćumez</string>
+	
+	<string name="pawn_one">Vucite kartu</string>
+	<string name="pawn_two">+1 Akcija</string>
+	<string name="pawn_three">+1 Kupovina</string>
+	<string name="pawn_four">+$1</string>
+	
+	<string name="nobles_option_one">+3 Karte</string>
+	<string name="nobles_option_two">+2 Akcije</string>
+
+	<string name="minion_option_one">+$2</string>
+	<string name="minion_option_two">Odbacite ruku, +4 Karte</string>
+
+	<string name="spice_merchant_option_one">+2 Karte i +1 Akcija</string>
+	<string name="spice_merchant_option_two">+$2 i +1 Kupovina</string>
+
+	<string name="watch_tower_option_one">Ne otkrivajte</string>
+	<string name="watch_tower_option_three">Na vrh špila</string>
+
+	<string name="jester_option_one">Uzmite istu kartu vi</string>
+	<string name="jester_option_two">Istu kartu uzima %1$s</string>
+	
+	<string name="trader_gain">Uzmite kartu %1$s</string>
+	<string name="trader_gain_instead_of">Uzmite kartu %2$s, zamenite za %1$s</string>
+
+	<string name="fools_gold_option_one">Eliminišite za Zlatnik</string>
+	
+	<string name="baron_option_one">Odbacite Imanje za +$4</string>
+	<string name="baron_option_two">Uzmite Imanje</string>
+	
+	<string name="native_village_option_one">Uzmite karte iz Domorodačkog sela u ruku</string>
+	<string name="native_village_option_two">Stavite gornju kartu špila u Domorodačko selo</string>
+
+	<string name="ill_gotten_gains_option_one">Uzmite Bakrenjak</string>
+	
+	<string name="card_order_on_deck">Redosled karata na špilu:</string>
+	
+	<string name="pirate_ship_option_one">Uzmite +$%1$s</string>
+	<string name="pirate_ship_option_two">Napadnite</string>
+	<string name="miser_option_one">Uzmite +$%1$s</string>
+	<string name="miser_option_two">Stavite Bakrenjak na podlogu Krčme</string>
+        
+	<string name="top_of_deck">Vrh špila</string>
+	
+	<string name="saboteur_part">u zamenu za sabotiranu kartu</string>
+	
+	<string name="mandarin_part">za stavljanje na vrh špila</string>
+	
+	<string name="bureaucrat_part">za stavljanje na vrh špila</string>
+	
+	<string name="haven_part">za izdvajanje [Pristanište]</string>
+	
+	<string name="gear_part">za izdvajanje [Naoružanje]</string>
+  
+	<string name="save_part">za izdvajanje [Štednja]</string>
+	
+	<string name="church_part">za izdvajanje [Crkva]</string>
+	
+	<string name="island_part">za podlogu Ostrva</string>
+
+	<string name="masquerade_part">za igrača levo od vas</string>
+
+	<string name="courtier_ask_reveal">za otkrivanje</string>
+	<string name="secretPassage_cardToPutInDeck">za stavljanje u špil</string>
+	<string name="secretPassage_query">Stavite kartu %1$s u špil [Tajni prolaz]</string>
+
+	<string name="courtier_option_add_action">+1 Akcija</string>
+	<string name="courtier_option_add_buy">+1 Kupovina</string>
+	<string name="courtier_option_add_coins">+$3</string>
+	<string name="courtier_option_gain_gold">Uzmite Zlatnik</string>
+	<string name="lurker_gainFromTrash">Uzmite eliminisanu kartu Akcije</string>
+	<string name="lurker_trashActionFromSupply">Eliminišite kartu Akcije iz ponude</string>
+	<string name="lurker_cardToTrashFromSupply">za eliminisanje</string>
+	
+	<string name="mine_part">za zamenu [Rudnik]</string>
+	<string name="mint_part">od koje uzimate još jednu [Kovnica]</string>	
+	<string name="contraband_part">koja ne može da se kupi u ovom potezu [Kontrabanda]</string>
+	<string name="embargo_part">za embargo</string>
+
+	<string name="throne_room_part">za igranje 2 puta</string>
+	<string name="kings_court_part">za igranje 3 puta</string>
+   
+	<string name="militia_part">za zadržavanje [Vojska]</string>
+	<string name="mercenary_part">za zadržavanje [Plaćenik]</string>
+	<string name="sir_michael_part">za zadržavanje [Ser Majkl]</string>
+	<string name="catapult_part">za zadržavanje [Katapult]</string>
+	<string name="legionary_part">za zadržavanje [Legionar]</string>
+	
+	<string name="bishop_part">za eliminisanje za pobedonosne žetone</string>
+	
+	<string name="swindler_part">u zamenu za kartu koja košta $%1$s [Varalica]</string>
+	
+	<string name="margrave_part">za zadržavanje [Markgrof]</string>
+
+	<string name="explorer_reveal">Otkrijte Provinciju</string>
+	
+	<string name="walledVillage_option_one">Vratite na špil</string>
+	<string name="walledVillage_option_two">Odbacite</string>
+	
+	<string name="governor_option_one">Svi vuku 1 (3) kartu</string>
+	<string name="governor_option_two">Svi uzimaju Srebrnjak (Zlatnik)</string>
+	<string name="governor_option_three">Svi menjaju kartu za $1 ($2) skuplju</string>
+		
+	<string name="prince_part">za izdvajanje [Princ]</string>
+	
+	<string name="university_part">za uzimanje [Univerzitet]</string>
+
+	<string name="putback_query">Izaberite kartu koju vraćate na špil</string>
+	<string name="putback_option_one">Blago (Travar)</string>
+	<string name="putback_option_two">Akcija (Spletka)</string>
+	<string name="putback_option_all">Vratite sve na špil</string>
+	<string name="deck_from_discard_query">Izaberite odbačenu kartu koju stavljate na špil [%1$s]</string>
+	<string name="hand_from_discard_query">Izaberite odbačenu kartu koju stavljate u ruku [%1$s]</string>
+	<string name="play_from_discard_query">Izaberite odbačenu kartu koju igrate [%1$s]</string>
+
+  <string name="game_over_vps">\u0020bodova</string>
+  <string name="victory_tokens">Pobedonosni žetoni</string>
+  
+  <string name="Cartographer_query">Izaberite karte sa vrha špila koje odbacujete [%1$s]</string>
+  <string name="cards">Karte</string>
+  <string name="take_normal">Uzmite kao i obično</string>
+  <string name="opponent_discard">Izaberite kartu koju odbacuje %1$s (%2$s)</string>
+  <string name="survivors_header">Preživeli otkrivaju: %1$s</string>
+  <string name="cultist_play_next">Odigrajte još jednog Kultistu iz ruke</string>
+  <string name="urchin_keep">za zadržavanje [Mangupče]</string>
+  <string name="urchin_trash_for_mercenary">Eliminišite za Plaćenika</string>
+  <string name="madman_option">Vratite Ludaka</string>
+  <string name="rogue_query">Izaberite eliminisanu kartu koju uzimate</string>
+  <string name="taxman_part">za uzimanje</string>
+  <string name="doctor_overpay_option_one">Eliminišite</string>
+  <string name="doctor_overpay_option_two">Odbacite</string>
+  <string name="doctor_overpay_option_three">Vratite</string>
+  <string name="herald_overpay_query">Izaberite kartu koju vraćate na špil</string>
+  <string name="spend_guilds_coin_tokens">Uzmite iz Škrinje za $*</string>
+  <string name="spend_villager_tokens">Iskoristite Seljane za Akcije</string>
+  <string name="buy_overpay">Preplaćujete?</string>
+  <string name="buy_overpay_by_potions">Preplaćujete Napitkom?</string>
+  <string name="pay_off_debt">Otplatite dug</string>
+  <string name="possessed_by">opsednut, igra</string>
+  
+  <string name="countingHouse_query">Izaberite koliko Bakrenjaka stavljate u ruku</string>
+
+  <string name="HauntedWoodsAttacks">Deluje Ukleta šuma</string>
+  <string name="EnchantressAttacks">Deluje Čarobnica</string>
+  <string name="GatekeeperAttacks">Deluje Vratar</string>
+  <string name="SwampHagAttacks_single">Deluje Močvarna veštica (%1$s)</string>
+  <string name="SwampHagAttacks_multiple">Deluju Močvarne veštice (%1$s)</string>
+  <string name="DeludedStateEffect">U zabludi (ne možete da kupujete Akcije)</string>
+  <string name="EnviousStateEffect">Zavidan (Zlatnik i Srebrnjak daju $1)</string>
+  <string name="traveller_exchange">Zamenite za kartu %1$s</string>
+  <string name="teacher_move_token_plus_one_card">za vaš žeton +1 Karta (bez vaših žetona na njoj) [Učitelj]</string>
+  <string name="teacher_move_token_plus_one_action">za vaš žeton +1 Akcija (bez vaših žetona na njoj) [Učitelj]</string>
+  <string name="teacher_move_token_plus_one_buy">za vaš žeton +1 Kupovina (bez vaših žetona na njoj) [Učitelj]</string>
+  <string name="teacher_move_token_plus_one_coin">za vaš žeton +$1 (bez vaših žetona na njoj) [Učitelj]</string>
+  <string name="wineMerchant_option_one">Odbacite iz Krčme</string>
+  <string name="wineMerchant_query">Koliko karata Trgovac vinom odbacujete iz Krčme</string>
+  <string name="wineMerchantEstate_query">Koliko Imanja odbacujete iz Krčme</string>
+  
+  <string name="call_when_gain_query">Uzimate kartu %1$s. Pozovite kartu:</string>
+  <string name="call_resolve_action_query">Završena je karta %1$s. Pozovite kartu:</string>
+  <string name="call_start_turn_query">Početak poteza. Pozovite kartu:</string>
+  <string name="start_turn_query">Početak poteza. Izaberite:</string>
+  <string name="call_optional">%1$s (po želji)</string>
+  
+  <string name="archive_query">Izaberite kartu koju stavljate u ruku [Arhiva]</string>
+  <string name="annex_query">Izaberite karte koje ostaju odbačene (još najviše %1$s) [Pripajanje]</string>
+  <string name="charm_option_one">+1 Kupovina, +$2</string>
+  <string name="charm_option_two">Posle sledeće kupovine još jedna karta iste cene</string>
+  <string name="reveal_gold">Otkrijte Zlatnik</string>
+  <string name="reveal_plunder">Otkrijte Harač</string>
+  <string name="hauntedcastle_part">za vraćanje na špil [Ukleti zamak]</string>
+  <string name="draw_three_add_token">Vucite 3 i dodajte žeton na gomilu</string>
+  <string name="gain_estate_and_tokens">Uzmite Imanje i žetone sa gomile</string>
+  <string name="tax_part">za 2 žetona duga [Porez]</string>
+  <string name="mountainPass_query">Koliko duga nudite za 8 pobedonosnih žetona [Planinski prevoj]</string>
+  <string name="mountainPass_high_bid_query">Koliko duga nudite za 8 pobedonosnih žetona (najviša ponuda: %1$s) [Planinski prevoj]</string>
+  
+  <string name="crypt_query">Izaberite kartu koju stavljate u ruku [%1$s]</string>
+  <string name="fool_query">Izaberite sledeću Blagodet koju primate [%1$s]</string>
+  <string name="lostInTheWoods_part_discard_for_boon">za odbacivanje u zamenu za Blagodet</string>
+  <string name="the_earths_gift_part">za odbacivanje u zamenu za kartu do $4 [%1$s]</string>
+  <string name="the_skys_gift_part">za odbacivanje u zamenu za Zlatnik [%1$s]</string>
+  <string name="necromancer_query">Izaberite eliminisanu Akciju koju igrate [%1$s]</string>
+  <string name="discard_card_query">Izaberite kartu koju odbacujete [%1$s]</string>
+  
+  <string name="villager_query">Iskoristiti Seljanina za +1 Akciju?</string>
+  <string name="villager_option">Iskoristi</string>
+  <string name="ducat_trash_copper">Eliminišite Bakrenjak iz ruke</string>
+  <string name="improve_query">Zamenite kartu iz igre za $1 skuplju [%1$s]</string>
+  <string name="oldWitch_trash_curse">Eliminišite Kletvu iz ruke</string>
+  <string name="pageant_pay_coin_for_coffers">Platite $1 za +1 Škrinju</string>
+  <string name="scepter_add_coins">+$2</string>
+  <string name="scepter_replay_action">Ponovo odigrajte Akciju koja je još u igri</string>
+  <string name="scepter_query">Izaberite kartu koju ponovo igrate</string>
+  <string name="silos_query">Koliko Bakrenjaka menjate za karte [%1$s]</string>
+  <string name="sinisterPlot_add_token">Dodajte žeton</string>
+  <string name="sinisterPlot_remove_token_zero">Sklonite žetone (%1$s)</string>
+  <string name="sinisterPlot_remove_tokens_one">Sklonite žeton za +%1$s Kartu</string>
+  <string name="sinisterPlot_remove_tokens_multiple">Sklonite žetone za karte (+%1$s)</string>
+  <string name="starChart_query">Izaberite kartu koju stavljate na špil [%1$s]</string>
+  <string name="set_aside_for_next_turn">Izdvojte za sledeći potez [%1$s]</string>
+  <string name="take_artifact">Uzmite: %1$s</string>
+  
+  <string name="animalFair_pay_cost">Platite cenu</string>
+  <string name="animalFair_pay_by_trashing">Umesto toga eliminišite kartu Akcije</string>
+  <string name="barge_now">+3 Karte i +1 Kupovina sada</string>
+  <string name="barge_next_turn">Na početku sledećeg poteza</string>
+  <string name="gamble_play_card">Odigrajte kartu %1$s</string>
+  <string name="huntingLodge_discard">Odbacite ruku za +5 Karata</string>
+  <string name="kiln_gain_copy">Uzmite kartu %1$s</string>
+  <string name="scrap_option_add_card">+1 Karta</string>
+  <string name="scrap_option_add_action">+1 Akcija</string>  
+  <string name="scrap_option_add_buy">+1 Kupovina</string>
+  <string name="scrap_option_add_coin">+$1</string>
+  <string name="scrap_option_gain_silver">Uzmite Srebrnjak</string>
+  <string name="scrap_option_gain_horse">Uzmite Konja</string>
+  <string name="sleigh_option_discard_for_gained_to_hand">Odbacite i stavite u ruku kartu %1$s</string>
+  <string name="sleigh_option_discard_for_gained_to_deck">Odbacite i stavite na špil kartu %1$s</string>
+  <string name="transport_exileActionFromSupply">Prognajte kartu Akcije iz ponude</string>
+  <string name="transport_topdeckActionFromExile">Stavite prognanu kartu Akcije na špil</string>
+  <string name="transport_query">Izaberite prognanu kartu koju stavljate na špil</string>
+  <string name="villageGreen_now">+1 Karta i +2 Akcije sada</string>
+  <string name="villageGreen_next_turn">Na početku sledećeg poteza</string>
+  <string name="villageGreen_query">Odbacujete Seosku livadu</string>
+  <string name="discard_from_exile_query">Odbaciti iz progonstva kartu %1$s (x%2$s)?</string>
+  <string name="discard_from_exile_option">Odbacite</string>
+  <string name="way_query">Odigrati kartu %1$s pomoću Puta?</string>
+  <string name="way_play_normally_option">Odigrajte kao i obično</string>
+      
+  <string name="reaction_play">Odigrajte</string>
+  <string name="set_aside">Izdvojte</string>
+  
+  <string name="place_stash_query">Stavite Tajnu zalihu u špil</string>
+  <string name="place_stashes_query">Stavite karte Tajna zaliha (%1$s) u špil</string>
+  <string name="stash_on_top">Na vrh</string>
+  <string name="stash_on_bottom">Na dno</string>
+  <string name="stash_choose_individually">Izaberite za svaku&#8230;</string>
+  <string name="stash_1_card_down">Ispod 1 karte</string>
+  <string name="stash_x_cards_down">Broj karata iznad: %1$s</string>
+  <string name="stash_after_cards_to_draw">Posle karata koje vučete (%1$s)</string>
+  <string name="stash_more_options">Drugo&#8230;</string>
+  
+  <string name="sauna_play_avanto">Odigrajte Avanto iz ruke</string>
+  <string name="avanto_play_sauna">Odigrajte Saunu iz ruke</string>
+
+  <string name="opulent_castle_ask_discard">za odbacivanje, +$2 za svaku</string>
+  <string name="sprawlingcastle_gain_duchy">Uzmite Vojvodstvo</string>
+  <string name="sprawlingcastle_gain_estates">Uzmite 3 Imanja</string>
+  
+  <string name="blessedVillage_receive_boon_now">Primite sada: %1$s (%2$s)</string>
+  <string name="blessedVillage_receive_boon_next_turn">Primite na početku sledećeg poteza</string>
+  <string name="changeling_gain_query">Izaberite kartu koju uzimate [%1$s]</string>
+  <string name="gained_card">Uzeta karta: %1$s</string>
+  <string name="changeling_exchange">Zamenite kartu %1$s za %2$s</string>
+  <string name="monastery_trash_copper_from_play">Eliminišite Bakrenjak iz igre</string>
+  <string name="pixie_trash_for_double_boon">Eliminišite i primite dvaput: %1$s (2x [%2$s])</string>
+  <string name="sacredGrove_receive_boon">Primite: %1$s (%2$s)</string>
+  <string name="boon_name_and_desc">%1$s (%2$s)</string>
+  <string name="way_name_and_desc">%1$s (%2$s)</string>
+  
+  <string name="treasurer_trash_treasure">Eliminišite Blago iz ruke</string>
+  <string name="treasurer_gain_treasure_from_trash">Uzmite eliminisano Blago u ruku</string>
+  <string name="treasurer_take_key">Uzmite Ključ</string>
+  
+  <string name="innovation_set_aside_to_play">Izdvojte kartu %1$s i odigrajte je sada</string>
+
+  <string name="card_played_as_card">%1$s (igra se kao %2$s)</string>
+</resources>

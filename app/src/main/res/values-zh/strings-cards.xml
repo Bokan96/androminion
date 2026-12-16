@@ -918,7 +918,7 @@
     <string name="TheWindsGift_shortDesc">+2 手牌，再丢弃两张</string>
     
     <string name="BadOmens_name">不祥之兆</string>
-    <string name="BadOmems_desc">将你的牌库放到弃牌堆里。将两张&lt;铜币&gt;从弃牌堆里放到你牌库顶（或展示弃牌堆不足两张&lt;铜币&gt;）。</string>
+    <string name="BadOmens_desc">将你的牌库放到弃牌堆里。将两张&lt;铜币&gt;从弃牌堆里放到你牌库顶（或展示弃牌堆不足两张&lt;铜币&gt;）。</string>
     <string name="Delusion_name">轻信</string>
     <string name="Delusion_desc">如果你没有&lt;轻信&gt;或者&lt;嫉妒&gt;，获得&lt;轻信&gt;。</string>
     <string name="Envy_name">嫉妒</string>

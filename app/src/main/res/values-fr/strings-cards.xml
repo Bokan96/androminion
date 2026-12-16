@@ -917,7 +917,7 @@
     <string name="TheWindsGift_shortDesc">+2 Cartes,défausser 2</string>
     
     <string name="BadOmens_name">Mauvais Augure</string>
-    <string name="BadOmems_desc">Placez votre deck dans votre défausse. Consultez cette dernière et récupérez-y 2 Cuivres à placer sur votre deck (ou dévoilez votre défausse pour prouver que c\'est impossible).</string>
+    <string name="BadOmens_desc">Placez votre deck dans votre défausse. Consultez cette dernière et récupérez-y 2 Cuivres à placer sur votre deck (ou dévoilez votre défausse pour prouver que c\'est impossible).</string>
     <string name="Delusion_name">Envoûtement</string>
     <string name="Delusion_desc">Si vous n\'avez pas l\'état Envoûté ou Jaloux, prenez Envoûté.</string>
     <string name="Envy_name">Jalousie</string>
