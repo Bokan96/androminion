@@ -44,30 +44,6 @@ public class FileManager {
         return DocumentFile.fromSingleUri(context, Uri.parse(imgFile.getUri() + "%2F" + fileName));
     }
 
-    public static DocumentFile getLogFile(Context context, String fileName) {
-        var sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        var str = sharedPreferences.getString("pref_game_directory", null);
-        if (str == null)
-            return null;
-
-        var uri = Uri.parse(str);
-        var baseFile = DocumentFile.fromTreeUri(context, uri);
-        if (baseFile == null)
-            return null;
-
-        var logDir = baseFile.findFile("logs");
-        if (logDir == null || !logDir.exists())
-            logDir = baseFile.createDirectory("logs");
-
-        if (logDir == null || !logDir.isDirectory())
-            return null;
-
-        var logFile = logDir.findFile(fileName);
-        if (logFile != null && logFile.exists())
-            logFile.delete();
-        return logDir.createFile("application/octet-stream", fileName);
-    }
-
     public static void appendRootFile(Context context, String fileName, byte[] bytes) {
         var sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
         var str = sharedPreferences.getString("pref_game_directory", null);

@@ -4,7 +4,6 @@
     <string-array name="theme_keys" tools:ignore="MissingTranslation">
         <item>androminion-dark</item>
         <item>androminion-light</item>
-        <item>androminion-light-darkbar</item>
     </string-array>
     <!-- Every language in its own words, so that it can be found in any language -->
     <string-array name="userlang_names" tools:ignore="MissingTranslation">

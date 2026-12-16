@@ -42,6 +42,7 @@ import com.mehtank.androminion.activities.GameActivity;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.ui.CardView;
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.GameOptions;
 import com.vdom.api.GameType;
 import com.vdom.core.CardSet;
 import com.vdom.core.Cards;
@@ -1115,79 +1116,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			edit.putString("gamePref6", str);
 		}
 
-		strs.add("-blackmarketcount" + mPrefs.getString("black_market_count", "25"));
-
-		if (!mPrefs.getString("bm_split_piles", "None").equals("None")) {
-			strs.add("-blackmarketsplitpiles-" + mPrefs.getString("bm_split_piles", "None"));
-		}
-
-		if (mPrefs.getBoolean("bmOnlyCardsFromUsedExpansions", false)) {
-			strs.add("-blackmarketonlycardsfromusedexpansions");
-		}
-
-		if (mPrefs.getBoolean("quick_play", false)) {
-			strs.add("-quickplay");
-		}
-
-		if (mPrefs.getBoolean("mask_names", false)) {
-			strs.add("-masknames");
-		}
-
-		if (mPrefs.getBoolean("sort_cards", false)) {
-			strs.add("-sortcards");
-		}
-
-		if (mPrefs.getBoolean("action_chains", false)) {
-			strs.add("-actionchains");
-		}
-
-		if (mPrefs.getBoolean("suppress_redundant_reactions", true)) {
-			strs.add("-suppressredundantreactions");
-		}
-
-		if (mPrefs.getBoolean("equal_start_hands", false)) {
-			strs.add("-equalstarthands");
-		}
-
-		if (mPrefs.getBoolean("start_guilds_coin_tokens", false)) {
-			strs.add("-startguildscointokens");
-		}
-		if (mPrefs.getBoolean("no_cards", false)) {
-			strs.add("-nocards");
-		}
-		if (mPrefs.getBoolean("less_provinces", false)) {
-			strs.add("-lessprovinces");
-		}
-		if (mPrefs.getBoolean("god_mode", false)) {
-			strs.add("-godmode");
-		}
-		if (mPrefs.getBoolean("disable_ai", false)) {
-			strs.add("-disableai");
-		}
-		if (mPrefs.getBoolean("control_ai", false)) {
-			strs.add("-controlai");
-		}
-		if (mPrefs.getBoolean("vp_counter", false)) {
-			strs.add("-vpcounter");
-		}
-		if (!mPrefs.getBoolean("errata_masquerade", true)) {
-			strs.add("-erratamasqueradealwaysaffects");
-		}
-		if (!mPrefs.getBoolean("errata_mine", true)) {
-			strs.add("-erratamineforced");
-		}
-		if (!mPrefs.getBoolean("errata_moneylender", true)) {
-			strs.add("-erratamoneylenderforced");
-		}
-		if (!mPrefs.getString("errata_possessor_tokens", "Debt").equals("Debt")) {
-			strs.add("-erratapossessortakestokens-" + mPrefs.getString("errata_possessor_tokens", "Debt"));
-		}
-		if (!mPrefs.getBoolean("errata_throneroom", true)) {
-			strs.add("-erratathroneroomforced");
-		}
-		if (!mPrefs.getBoolean("errata_shuffling", true)) {
-			strs.add("-erratashuffledeckemptyonly");
-		}
+		strs.addAll(GameOptions.get(getActivity()));
 
 		if (cardsSpecified != null) {
 			StringBuilder sb = new StringBuilder();

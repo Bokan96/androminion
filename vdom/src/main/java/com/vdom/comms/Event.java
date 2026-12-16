@@ -451,7 +451,7 @@ public class Event implements Serializable{
         /**
          * SLEEP
          *
-         * Make the receiving thread sleep for the amount of time
+         * The app waits for this time before it shows the next event
          *
          * @param i time in ms
          */

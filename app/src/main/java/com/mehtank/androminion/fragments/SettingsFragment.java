@@ -14,7 +14,6 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.net.Uri;
 import android.os.Bundle;
-import android.text.InputType;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -32,11 +31,11 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceScreen;
-import androidx.preference.TwoStatePreference;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardImages;
+import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.SoundEffects;
 
 /**
@@ -45,7 +44,6 @@ import com.mehtank.androminion.util.SoundEffects;
  */
 public class SettingsFragment extends PreferenceFragmentCompat {
     private static final String FOLDER = "pref_game_directory";
-    private static final String[] TEST_OPTIONS = { "god_mode", "less_provinces", "no_cards", "control_ai", "disable_ai", "start_guilds_coin_tokens" };
     private static final int MAX_WIDTH_DP = 640;
 
     private final ActivityResultLauncher<Intent> folderChooser = registerForActivityResult(
@@ -85,10 +83,6 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         if (englishNames != null)
             englishNames.setVisible(!"en".equals(getResources().getConfiguration().locale.getLanguage()));
 
-        EditTextPreference deckSize = findPreference("black_market_count");
-        if (deckSize != null)
-            deckSize.setOnBindEditTextListener(text -> text.setInputType(InputType.TYPE_CLASS_NUMBER));
-
         // So that the player hears how loud it is
         for (String key : new String[] { "sound_effects", "sound_volume" }) {
             Preference preference = findPreference(key);
@@ -105,14 +99,6 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             showFolder();
             folder.setOnPreferenceClickListener(p -> {
                 chooseFolder();
-                return true;
-            });
-        }
-        TwoStatePreference logFiles = findPreference("enable_logging");
-        if (logFiles != null) {
-            logFiles.setOnPreferenceClickListener(p -> {
-                if (logFiles.isChecked() && getPreferences().getString(FOLDER, null) == null)
-                    chooseFolder();
                 return true;
             });
         }
@@ -175,10 +161,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 prefs.getBoolean("sound_effects", true) ? getString(R.string.settings_sound_on, prefs.getInt("sound_volume", 70)) : getString(R.string.settings_sound_off),
                 getString(prefs.getBoolean("allvibeson", false) ? R.string.settings_vibration_is_on : R.string.settings_vibration_is_off)));
 
-        boolean testing = false;
-        for (String option : TEST_OPTIONS)
-            testing |= prefs.getBoolean(option, false);
-        setSummary("section_advanced", getString(testing ? R.string.settings_test_on : R.string.settings_advanced_summary));
+        setSummary("section_advanced", getString(GameOptions.isTesting(requireContext()) ? R.string.settings_test_on : R.string.settings_advanced_summary));
     }
 
     private void setSummary(String section, String text) {
@@ -193,7 +176,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         return a + " \u00b7 " + b;
     }
 
-    // ------------------------------------------------------------------ the folder for log files and images
+    // ------------------------------------------------------------------ the folder for images
 
     private void chooseFolder() {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
@@ -213,10 +196,6 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             DocumentFile directory = DocumentFile.fromTreeUri(requireContext(), folder);
             if (directory != null && directory.canWrite() && directory.findFile(".nomedia") == null)
                 directory.createFile("application/octet-stream", ".nomedia");
-        } else if (getPreferences().getString(FOLDER, null) == null) {
-            TwoStatePreference logFiles = findPreference("enable_logging");
-            if (logFiles != null)
-                logFiles.setChecked(false); // there is no place for them
         }
         showFolder();
     }

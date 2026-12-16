@@ -25,6 +25,5 @@
 		\nDominionator
 		\nKokyett</string>
     <string name="sound_credits" translatable="false">\nKenney (www.kenney.nl), CC0:\nCasino Audio, RPG Audio, Interface Sounds</string>
-    <string name="log_turn_separator" translatable="false">~~~\n</string>
 
 </resources>

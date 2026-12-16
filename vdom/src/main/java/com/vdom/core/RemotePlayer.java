@@ -1011,7 +1011,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                         sendEvent(status);
             }
             if (!restoring)
-                comm.put_ts(new Event(EType.SLEEP).setInteger(100));
+                comm.put_ts(new Event(EType.SLEEP).setInteger(event.getPlayer() == this ? 100 : Game.pace));
         }
     }
 

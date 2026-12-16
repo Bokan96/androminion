@@ -381,11 +381,27 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         return getFromTable(context, sco);
     }
 
+    /** @return false if it can be better not to play a Treasure, or if their order matters */
+    private boolean hasOnlyPlainTreasures(MoveContext context) {
+        if (context.game.pileSize(Cards.mint) > 0)
+            return false; // buying it trashes the Treasures in play
+        for (Card card : context.player.getTreasuresInHand(context)) {
+            boolean isPlain = card.equals(Cards.copper) || card.equals(Cards.silver) || card.equals(Cards.gold)
+                    || card.equals(Cards.platinum) || card.equals(Cards.potion);
+            if (!isPlain || card.equals(Cards.copper) && context.game.pileSize(Cards.grandMarket) > 0)
+                return false;
+        }
+        return true;
+    }
+
     @Override
     public ArrayList<Card> treasureCardsToPlayInOrder(MoveContext context, int maxCards, Card responsible) {
     	// storyteller sets maxCards != -1
         if(context.isQuickPlay()) {
             return super.treasureCardsToPlayInOrder(context, maxCards, responsible);
+        }
+        if (Game.autoTreasures && maxCards == -1 && responsible == null && hasOnlyPlainTreasures(context)) {
+            return context.player.getTreasuresInHand(context);
         }
 
         int treasureCount = 0;

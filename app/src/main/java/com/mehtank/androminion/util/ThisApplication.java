@@ -5,26 +5,46 @@ import android.content.SharedPreferences;
 
 import androidx.preference.PreferenceManager;
 
+import com.mehtank.androminion.R;
+
 import java.io.FileWriter;
 import java.nio.charset.StandardCharsets;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
 
 public class ThisApplication extends Application
 {
-	/** The player may have chosen a card style that doesn't exist any more. */
-	private void replaceOldCardStyle() {
+	/** Settings that don't exist any more */
+	private static final String[] OLD_SETTINGS = { "quick_play", "action_chains", "suppress_redundant_reactions", "mask_names", "clickvibeon",
+			"actionvibeon", "turnvibeon", "gamevibeon", "one_turn_logs", "game_over_castle_details", "game_over_vp_token_details", "enable_logging",
+			"bm_split_piles", "bmOnlyCardsFromUsedExpansions", "errata_masquerade", "errata_mine", "errata_moneylender", "errata_throneroom",
+			"errata_shuffling", "errata_possessor_tokens" };
+
+	/** The player may have chosen something in an older version that doesn't exist any more. */
+	private void replaceOldSettings() {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+		SharedPreferences.Editor edit = prefs.edit();
 		String style = prefs.getString("viewstyle", null);
 		if ("viewstyle-classic".equals(style) || "viewstyle-simple".equals(style))
-			prefs.edit().putString("viewstyle", CardImages.isAvailable(this) ? "viewstyle-images" : "viewstyle-condensed").apply();
+			edit.putString("viewstyle", CardImages.isAvailable(this) ? "viewstyle-images" : "viewstyle-condensed");
+		if ("androminion-light-darkbar".equals(prefs.getString("theme", null)))
+			edit.putString("theme", "androminion-light");
+		if (prefs.getBoolean("quick_play", false))
+			edit.putBoolean("auto_treasures", true);
+		if (prefs.contains("black_market_count") && !Arrays.asList(getResources().getStringArray(R.array.black_market_counts))
+				.contains(prefs.getString("black_market_count", null)))
+			edit.putString("black_market_count", "25");
+		for (String key : OLD_SETTINGS)
+			edit.remove(key);
+		edit.apply();
 	}
 
 	private final Thread.UncaughtExceptionHandler defaultUncaughtHandler = Thread.getDefaultUncaughtExceptionHandler();
 	public void onCreate() {
 		super.onCreate();
-		replaceOldCardStyle();
+		replaceOldSettings();
 		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);
 		registerActivityLifecycleCallbacks(new SystemBarPadding());

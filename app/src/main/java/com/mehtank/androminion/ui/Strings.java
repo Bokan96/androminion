@@ -18,7 +18,6 @@ import android.os.Build;
 import android.text.TextUtils;
 
 import androidx.annotation.RequiresApi;
-import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 import com.vdom.api.Card;
@@ -2520,9 +2519,7 @@ public class Strings {
             castletot.put(Cards.virtualCastle, castleVpCount);
             sb.append(Strings.getCardText(castlecnt, castletot, Cards.virtualCastle));
 
-            if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("game_over_castle_details", true)) {
-                sb.append(castleDetails);
-            }
+            sb.append(castleDetails);
         }
 
         
@@ -2554,20 +2551,18 @@ public class Strings {
                 .append(totals.get(Cards.victoryTokens))
                 .append('\n');
 
-        if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("game_over_vp_token_details", true)) {
-            boolean landmarks = false;
-            for (int i = 0; i < 2; i++) {
-                for (Map.Entry<Card, Integer> entry : victoryTokensTotals.entrySet()) {
-                    if (entry.getKey().is(Type.Landmark) == landmarks) {
-                        sb.append("\t\t")
-                                .append(getCardName(entry.getKey()))
-                                .append(": ")
-                                .append(entry.getValue())
-                                .append("\n");
-                    }
+        boolean landmarks = false;
+        for (int i = 0; i < 2; i++) {
+            for (Map.Entry<Card, Integer> entry : victoryTokensTotals.entrySet()) {
+                if (entry.getKey().is(Type.Landmark) == landmarks) {
+                    sb.append("\t\t")
+                            .append(getCardName(entry.getKey()))
+                            .append(": ")
+                            .append(entry.getValue())
+                            .append("\n");
                 }
-                landmarks = !landmarks;
             }
+            landmarks = !landmarks;
         }
 
         return sb.toString();

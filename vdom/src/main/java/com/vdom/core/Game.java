@@ -111,6 +111,10 @@ public class Game {
     public static boolean equalStartHands = false;
     public static boolean errataMasqueradeAlwaysAffects = false; //Errata introduced Oct 2016 - true enables old behavior
     public static boolean errataMineForced = false; //Errata introduced Oct 2016 - true enables old behavior
+    /** Treasures without anything special are played without asking the player */
+    public static boolean autoTreasures = false;
+    /** How long the app shows every step of the other players, in milliseconds */
+    public static int pace = 100;
     public static boolean errataMoneylenderForced = false; //Errata introduced Oct 2016 - true enables old behavior
     public static PossessionPossessorTokens errataPossession = PossessionPossessorTokens.DEBT; 
     public static boolean errataThroneRoomForced = false; //Errata introduced Oct 2016 - true enables old behavior
@@ -2143,6 +2147,8 @@ public class Game {
 
     public static void processUserPrefArgs(String[] args) throws ExitException {
         quickPlay = false;
+        autoTreasures = false;
+        pace = 100;
         sortCards = false;
         maskPlayerNames = false;
         vpCounter = false;
@@ -2155,6 +2161,7 @@ public class Game {
         blackMarketSplitPileOptions = BlackMarketSplitPileOptions.NONE;
         errataMasqueradeAlwaysAffects = false;
         errataMineForced = false;
+        errataMoneylenderForced = false;
         errataPossession = PossessionPossessorTokens.DEBT;
         errataThroneRoomForced = false;
         errataShuffleDeckEmptyOnly = false;
@@ -2166,6 +2173,8 @@ public class Game {
         disableAi = false;
 
         String quickPlayArg = "-quickplay";
+        String autoTreasuresArg = "-autotreasures";
+        String paceArg = "-pace";
         String maskPlayerNamesArg = "-masknames";
         String vpCounterArg = "-vpcounter";
         String sortCardsArg = "-sortcards";
@@ -2202,6 +2211,10 @@ public class Game {
             if (arg.startsWith("-")) {
                 if (arg.toLowerCase().equals(quickPlayArg)) {
                     quickPlay = true;
+                } else if (arg.toLowerCase().equals(autoTreasuresArg)) {
+                    autoTreasures = true;
+                } else if (arg.toLowerCase().startsWith(paceArg)) {
+                    pace = Integer.parseInt(arg.substring(paceArg.length()));
                 } else if (arg.toLowerCase().equals(sortCardsArg)) {
                     sortCards = true;
                 } else if (arg.toLowerCase().equals(maskPlayerNamesArg)) {

@@ -541,7 +541,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         showRequest("");
         gameScroller.clear();
         discardNotice.clear();
-        gameScroller.setNumPlayers(players.length);
         closeLog();
         for (int i = 0; i < deckStatus.getChildCount(); i++)
             animator.clear(deckStatus.getChildAt(i));

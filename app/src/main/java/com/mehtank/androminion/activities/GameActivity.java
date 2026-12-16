@@ -26,6 +26,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.Message;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.KeyEvent;
@@ -55,6 +56,7 @@ import com.mehtank.androminion.server.DominionServer;
 import com.mehtank.androminion.ui.GameTable;
 import com.mehtank.androminion.ui.JoinGameDialog;
 import com.mehtank.androminion.ui.Strings;
+import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.HapticFeedback.AlertType;
 import com.mehtank.androminion.util.SoundEffects;
@@ -128,6 +130,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private boolean gameRunning = false;
 	private boolean restoring = false; // The unfinished game is being restored
 	private boolean stopped = false;
+	private long nextEvent = 0; // When the app can show the next event of the engine. Only used by its thread.
 	private String appearance; // Settings that need a new screen when they are changed
 	private long lastBackClick = 0;
 
@@ -243,9 +246,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				activityResultLauncher.launch(i);
 			}
 		}
-		if (gameRunning) {
-			Game.processUserPrefArgs(getUserPrefs().toArray(new String[0]));
-		}
 	}
 
 	/** @return the file with the unfinished game. It only exists if there is one. */
@@ -264,7 +264,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private String getAppearance() {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
 		return ThemeSetter.getAppearance(this)
-				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", false) + prefs.getBoolean("one_turn_logs", false);
+				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", false);
 	}
 
 	/** If it is necessary after a change of the settings, builds the screen again and continues the game there. */
@@ -278,7 +278,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	/** Options like quick play can be changed during a game. */
 	private void applyOptions() {
-		String[] options = getUserPrefs().toArray(new String[0]);
+		String[] options = GameOptions.get(this).toArray(new String[0]);
 		GameRecord record = GameRecord.getCurrent();
 		if (record != null)
 			record.setOptions(options);
@@ -351,88 +351,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			applyOptions();
 			gt.resumeGameTimer();
 		}
-	}
-
-	ArrayList<String> getUserPrefs() {
-		ArrayList<String> strs = new ArrayList<String>();
-		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(top);
-
-		strs.add("-blackmarketcount" + prefs.getString("black_market_count", "25"));
-
-		if (!prefs.getString("bm_split_piles", "None").equals("None")) {
-			strs.add("-blackmarketsplitpiles-" + prefs.getString("bm_split_piles", "None"));
-		}
-
-		if (prefs.getBoolean("bmOnlyCardsFromUsedExpansions", false)) {
-			strs.add("-blackmarketonlycardsfromusedexpansions");
-		}
-
-		if (prefs.getBoolean("quick_play", false)) {
-			strs.add("-quickplay");
-		}
-
-		if (prefs.getBoolean("mask_names", false)) {
-			strs.add("-masknames");
-		}
-
-		if (prefs.getBoolean("vp_counter", false)) {
-			strs.add("-vpcounter");
-		}
-
-		if (prefs.getBoolean("sort_cards", false)) {
-			strs.add("-sortcards");
-		}
-
-		if (prefs.getBoolean("action_chains", false)) {
-			strs.add("-actionchains");
-		}
-
-		if (prefs.getBoolean("suppress_redundant_reactions", true)) {
-			strs.add("-suppressredundantreactions");
-		}
-
-		if (prefs.getBoolean("equal_start_hands", false)) {
-			strs.add("-equalstarthands");
-		}
-
-		if (prefs.getBoolean("start_guilds_coin_tokens", false)) {
-			strs.add("-startguildscointokens");
-		}
-		if (prefs.getBoolean("no_cards", false)) {
-			strs.add("-nocards");
-		}
-		if (prefs.getBoolean("less_provinces", false)) {
-			strs.add("-lessprovinces");
-		}
-		if (prefs.getBoolean("god_mode", false)) {
-			strs.add("-godmode");
-		}
-		if (prefs.getBoolean("disable_ai", false)) {
-			strs.add("-disableai");
-		}
-		if (prefs.getBoolean("control_ai", false)) {
-			strs.add("-controlai");
-		}
-		if (!prefs.getBoolean("errata_masquerade", true)) {
-			strs.add("-erratamasqueradealwaysaffects");
-		}
-		if (!prefs.getBoolean("errata_mine", true)) {
-			strs.add("-erratamineforced");
-		}
-		if (!prefs.getBoolean("errata_moneylender", true)) {
-			strs.add("-erratamoneylenderforced");
-		}
-		if (!prefs.getString("errata_possessor_tokens", "Debt").equals("Debt")) {
-			strs.add("-erratapossessortakestokens-" + prefs.getString("errata_possessor_tokens", "Debt"));
-		}
-		if (!prefs.getBoolean("errata_throneroom", true)) {
-			strs.add("-erratathroneroomforced");
-		}
-		if (!prefs.getBoolean("errata_shuffling", true)) {
-			strs.add("-erratashuffledeckemptyonly");
-		}
-
-		return strs;
 	}
 
 	private boolean serverReady = false;
@@ -550,6 +468,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		if (stopped)
 			return;
 		stopped = true;
+		mHandler.removeCallbacksAndMessages(null);
 		disconnect();
 		stopServer();
 	}
@@ -596,8 +515,16 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 									// there.
 			return false;
 		}
-		Message m = Message.obtain(mHandler, MESSAGE_EVENT, e);
-		mHandler.sendMessage(m);
+		if (Looper.myLooper() == Looper.getMainLooper()) {
+			mHandler.sendMessage(Message.obtain(mHandler, MESSAGE_EVENT, e)); // the player has done something
+		} else {
+			// The engine is a lot faster than the player can follow. SLEEP says how long an event stays.
+			nextEvent = Math.max(nextEvent, SystemClock.uptimeMillis());
+			if (e.t == EType.SLEEP)
+				nextEvent += e.i;
+			else
+				mHandler.sendMessageAtTime(Message.obtain(mHandler, MESSAGE_EVENT, e), nextEvent);
+		}
 		return true;
 	}
 
@@ -669,7 +596,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				break;
 
 			case CHAT: // received chat message
-				HapticFeedback.vibrate(top, AlertType.CHAT);
 				Toast.makeText(top, e.s, Toast.LENGTH_LONG).show();
 				break;
 

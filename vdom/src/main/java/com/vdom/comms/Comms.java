@@ -536,12 +536,6 @@ public class Comms {
                 }
 
                 if (done) break;
-                if (p != null && p.t == EType.SLEEP) {
-                    try { Thread.sleep(p.i); }
-                    catch (InterruptedException e) {}
-                    p = null;
-                    continue;
-                }
                 if ((p != null) && (p.t == Event.EType.PING))
                     try {
                         put(new Event(Event.EType.PONG));
