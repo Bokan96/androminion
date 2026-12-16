@@ -61,7 +61,6 @@
     <string name="show_statusbar_pref_summary">ゲーム中にシステムステータスバーを表示する</string>
     <string name="pref_viewstyle_title">ユーザーインタフェーススタイル</string>
     <string-array name="viewstyle_names">
-		<item>タイル</item>
 		<item>コンパクト</item>
 		<item>画像</item>
 		<item>タイル（ルール文つき）</item>

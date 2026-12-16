@@ -104,7 +104,6 @@
 	<string name="show_statusbar_pref_summary">Info de sistema en la parte superior de la pantalla</string>
 	<string name="pref_viewstyle_title">Estilo de cartas</string>
 	<string-array name="viewstyle_names">
-		<item>Fichas</item>
 		<item>Compacto</item>
 		<item>Imágenes</item>
 		<item>Fichas con texto de reglas</item>

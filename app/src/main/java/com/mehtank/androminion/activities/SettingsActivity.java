@@ -12,6 +12,7 @@ import androidx.preference.PreferenceScreen;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.SettingsFragment;
+import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /**
@@ -23,6 +24,8 @@ public class SettingsActivity extends AppCompatActivity implements PreferenceFra
         ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
         super.onCreate(savedInstanceState);
+        // For the cards that show how the card styles look. A running game keeps using it, so it must not be this activity.
+        Strings.initContext(getApplicationContext().createConfigurationContext(getResources().getConfiguration()));
         setContentView(R.layout.activity_settings);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
 

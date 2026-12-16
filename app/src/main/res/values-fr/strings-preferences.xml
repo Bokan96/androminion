@@ -104,7 +104,6 @@
 	<string name="show_statusbar_pref_summary">Affiche le statut en cours en haut de l\'écran</string>
 	<string name="pref_viewstyle_title">Style de carte</string>
 	<string-array name="viewstyle_names">
-		<item>Tuiles</item>
 		<item>Compact</item>
 		<item>Images</item>
 		<item>Tuiles avec le texte des règles</item>

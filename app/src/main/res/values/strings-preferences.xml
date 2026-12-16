@@ -104,7 +104,6 @@
 	<string name="show_statusbar_pref_summary">Clock and battery at the top while you play</string>
 	<string name="pref_viewstyle_title">Card style</string>
 	<string-array name="viewstyle_names">
-		<item>Tiles</item>
 		<item>Condensed</item>
 		<item>Images</item>
 		<item>Tiles with rules text</item>

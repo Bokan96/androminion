@@ -104,7 +104,6 @@
 	<string name="show_statusbar_pref_summary">屏幕顶部的系统信息</string>
 	<string name="pref_viewstyle_title">卡片样式</string>
 	<string-array name="viewstyle_names">
-		<item>简洁卡片</item>
 		<item>紧凑卡片</item>
 		<item>图片卡片</item>
 		<item>带规则文字的卡片</item>

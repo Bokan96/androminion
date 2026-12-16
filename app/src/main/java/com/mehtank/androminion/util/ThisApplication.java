@@ -1,6 +1,10 @@
 package com.mehtank.androminion.util;
 
 import android.app.Application;
+import android.content.SharedPreferences;
+
+import androidx.preference.PreferenceManager;
+
 import java.io.FileWriter;
 import java.nio.charset.StandardCharsets;
 import java.text.DateFormat;
@@ -9,9 +13,18 @@ import java.util.Date;
 
 public class ThisApplication extends Application
 {
+	/** The player may have chosen a card style that doesn't exist any more. */
+	private void replaceOldCardStyle() {
+		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+		String style = prefs.getString("viewstyle", null);
+		if ("viewstyle-classic".equals(style) || "viewstyle-simple".equals(style))
+			prefs.edit().putString("viewstyle", CardImages.isAvailable(this) ? "viewstyle-images" : "viewstyle-condensed").apply();
+	}
+
 	private final Thread.UncaughtExceptionHandler defaultUncaughtHandler = Thread.getDefaultUncaughtExceptionHandler();
 	public void onCreate() {
 		super.onCreate();
+		replaceOldCardStyle();
 		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);
 		registerActivityLifecycleCallbacks(new SystemBarPadding());

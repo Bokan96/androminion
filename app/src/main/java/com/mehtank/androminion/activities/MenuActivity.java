@@ -79,11 +79,6 @@ OnStartGameListener {
             editor.commit();
         }
 
-        // A card style that doesn't exist any more
-        if ("viewstyle-classic".equals(pref.getString("viewstyle", null))) {
-            pref.edit().putString("viewstyle", "viewstyle-simple").apply();
-        }
-
         super.onCreate(savedInstanceState);
 
         // Depending on how the app was first opened, Android may put a second menu on top of a running game

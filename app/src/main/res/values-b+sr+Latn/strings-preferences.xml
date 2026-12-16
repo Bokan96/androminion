@@ -104,7 +104,6 @@
 	<string name="show_statusbar_pref_summary">Sat i baterija na vrhu ekrana dok igrate</string>
 	<string name="pref_viewstyle_title">Prikaz karata</string>
 	<string-array name="viewstyle_names">
-		<item>Pločice</item>
 		<item>Sažeto</item>
 		<item>Slike</item>
 		<item>Pločice sa tekstom pravila</item>

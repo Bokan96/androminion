@@ -104,7 +104,6 @@
 	<string name="show_statusbar_pref_summary">Zeige die obere Android Statusleiste während des Spielens an</string>
 	<string name="pref_viewstyle_title">Darstellung der Karten</string>
 	<string-array name="viewstyle_names">
-		<item>Kacheln</item>
 		<item>Kompakt</item>
 		<item>Bilder</item>
 		<item>Kacheln mit Regeltext</item>

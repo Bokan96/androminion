@@ -42,10 +42,10 @@
             android:entries="@array/theme_names"
             android:entryValues="@array/theme_keys"
             android:defaultValue="@string/pref_theme_default" />
-        <ListPreference
+        <com.mehtank.androminion.ui.CardStylePreference
             android:key="viewstyle"
+            android:layout="@layout/preference_card_style"
             android:title="@string/pref_viewstyle_title"
-            android:summary="%s"
             android:entries="@array/viewstyle_names"
             android:entryValues="@array/viewstyle_keys"
             android:defaultValue="@string/pref_viewstyle_default" />
