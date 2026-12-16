@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-	<string name="general_tab_pref_title">General</string>
+	<!-- Settings: the sections and their headings -->
+	<string name="settings_profile">个人资料</string>
+	<string name="settings_appearance">外观</string>
+	<string name="settings_sound">声音与震动</string>
+	<string name="settings_gameplay">游戏操作</string>
+	<string name="settings_gameplay_summary">快速游戏、反应、起始手牌</string>
+	<string name="settings_screen">游戏界面</string>
+	<string name="settings_screen_summary">计数、日志、最终得分</string>
+	<string name="settings_rules">卡牌规则</string>
+	<string name="settings_rules_summary">版本、黑市、勘误</string>
+	<string name="settings_advanced">高级</string>
+	<string name="settings_advanced_summary">维基链接、日志文件、测试选项</string>
+	<string name="settings_test_on">已开启测试选项，它会改变你的游戏。</string>
+	<string name="settings_sound_effects">声音</string>
+	<string name="settings_sound_effects_on">音效</string>
+	<string name="settings_volume">音量</string>
+	<string name="settings_sound_on">声音开，音量 %1$d%%</string>
+	<string name="settings_sound_off">声音关</string>
+	<string name="settings_vibration_on">震动</string>
+	<string name="settings_vibration_is_on">震动开</string>
+	<string name="settings_vibration_is_off">震动关</string>
+	<string name="settings_players">玩家</string>
+	<string name="settings_final_score">最终得分</string>
+	<string name="settings_editions">版本</string>
+	<string name="settings_errata_summary">关闭后按旧版印刷的卡牌进行游戏</string>
+	<string name="settings_card_details">卡牌详情</string>
+	<string name="settings_files">文件</string>
+	<string name="settings_folder">文件夹</string>
+	<string name="settings_folder_summary">选择用于保存日志文件和自己的卡牌图片的文件夹</string>
+	<string name="settings_logs_summary">否则文件夹中只保留上一局的日志</string>
+	<string name="settings_test_summary">仅用于测试，会改变你的游戏。</string>
+	<string name="userlang_default">系统默认</string>
+
 	<string name="name_pref_title">昵称</string>
 	<string name="name_pref_summary">您在游戏中的代号</string>
 	<string name="pref_theme_title">界面主题</string>
@@ -10,18 +42,6 @@
 		<item>主体白色，顶部黑色</item>
 	</string-array>
 	<string name="userlang_pref_title">语言</string>
-	<string name="userlang_pref" tools:ignore="MissingTranslation">userlang</string>
-	<string-array name="userlang_names" tools:ignore="MissingTranslation">
-		<item>系统默认</item>
-		<item>English</item>
-		<item>Deutsch</item>
-		<item>Español</item>
-		<item>Français</item>
-		<item>简体中文</item>
-		<item>日本語</item>
-		<item>Nederlands</item>
-		<item>Pусский</item>
-	</string-array>
 	<string name="faster_gameplay_pref_title">快速游戏</string>
 	<string name="quick_play_pref_title">懒人选项</string>
 	<string name="quick_play_pref_summary">有些可选条目会自动选择</string>
@@ -30,14 +50,11 @@
 	<string name="suppress_redundant_reactions_pref_title">快速反应</string>
 	<string name="suppress_redundant_reactions_pref_summary">有些【反应】自动展示或者使用</string>
 	<string name="vibescreen_pref_title">震动</string>
-	<string name="allvibes_pref_title">启用</string>
 	<string name="clickvibeon_pref_title">选中卡时</string>
 	<string name="actionvibeon_pref_title">需要操作时</string>
 	<string name="turnvibeon_pref_title">回合开始时</string>
 	<string name="gamevibeon_pref_title">游戏结束时</string>
 
-
-	<string name="game_rules_tab_pref_title">Game rules</string>
 	<string name="equal_start_hands_pref_title">镜像开局</string>
 	<string name="equal_start_hands_pref_summary">从下一场游戏开始，所有玩家的第一手牌将是相同的。</string>
 	<string name="black_market_title">黑市牌堆</string>
@@ -83,15 +100,8 @@
 	<string name="erratashuffling_pref_title">洗牌</string>
 	<string name="erratashuffling_pref_summary">抽卡数目比牌堆剩余卡的数目多时先切洗（皇輿爭霸第二版修正）</string>
 
-
-	<string name="ui_tab_pref_title">用户界面</string>
 	<string name="show_statusbar_pref_title">状态栏</string>
 	<string name="show_statusbar_pref_summary">屏幕顶部的系统信息</string>
-	<string name="pref_showactionbar_title">应用按钮</string>
-	<string name="pref_showactionbar_summary">为某些没有实体按键或者后退键的手机提供</string>
-	<string name="exitonback_pref_title">使用后退键退出</string>
-	<string name="exitonback_pref_summary">双击后退键后退出</string>
-	<string name="card_display_pref_title">卡片显示</string>
 	<string name="pref_viewstyle_title">卡片样式</string>
 	<string-array name="viewstyle_names">
 		<item>简洁卡片</item>
@@ -99,8 +109,6 @@
 		<item>图片卡片</item>
 		<item>带规则文字的卡片</item>
 	</string-array>
-	<string name="autodownload_pref_title">下载图片</string>
-	<string name="autodownload_pref_summary">打开卡的详细信息时后台下载</string>
 	<string name="showimages_pref_title">卡片描述</string>
 	<string-array name="showimages_names">
 		<item>仅文字</item>
@@ -111,8 +119,6 @@
 	<string name="wikilink_pref_summary">这里有详尽的卡片信息。将会重定向到~DominionStrategy wiki~（这是一个不属于~Androminion~的外部网站）。如果手机内存较低可能会导致游戏退出。</string>
 	<string name="showenglishnames_pref_title">同时显示英语原名</string>
 	<string name="showenglishnames_pref_summary">在中文译名后加上英文原名（推荐！）</string>
-	<string name="pref_show_game_log_title">游戏日志</string>
-	<string name="pref_show_game_log_summary">在游戏过程中显示日志</string>
 	<string name="one_turn_logs_pref_title">仅保留最近一轮的日志</string>
 	<string name="one_turn_logs_pref_summary">RT.</string>
 	<string name="game_over_castle_details_pref_title">显示【城堡】计分细节</string>
@@ -127,8 +133,6 @@
 	<string name="sort_cards_pref_title">手牌自动排序</string>
 	<string name="sort_cards_pref_summary">按照卡片类型排序：【动作~Action】，【宝藏~Treasure】，【诅咒~Curse】，【分数~Victory】</string>
 
-
-	<string name="logging_testings_tab_pref_title">Logs and debug</string>
 	<string name="logging_pref_title">游戏日志</string>
 	<string name="testing_pref_title">调试</string>
 	<string name="god_mode_pref_title">测试模式</string>

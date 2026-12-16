@@ -45,6 +45,7 @@ OnStartGameListener {
 
     private boolean mTwoColums = false; // Two-Column-Layout, possibly tablet
     private int mState = 0;
+    private String appearance;
 
     ActivityResultLauncher<Intent> activityResultLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -59,12 +60,10 @@ OnStartGameListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeSetter.setTheme(this, true);
+        ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
-        PreferenceManager.setDefaultValues(this, R.xml.pref_general, false);
-        PreferenceManager.setDefaultValues(this, R.xml.pref_game_rules, false);
-        PreferenceManager.setDefaultValues(this, R.xml.pref_user_interface, false);
-        PreferenceManager.setDefaultValues(this, R.xml.pref_logging_testing, false);
+        PreferenceManager.setDefaultValues(this, R.xml.settings, false);
+        appearance = ThemeSetter.getAppearance(this);
 
         // Fix so Androminion doesn't crash when updating
         SharedPreferences pref = PreferenceManager
@@ -114,7 +113,7 @@ OnStartGameListener {
             getSupportActionBar().hide(); // the menu already shows the name of the app
         }
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        if (!prefs.getString("LastVersion", "None").equals(getString(R.string.version))) {
+        if (!prefs.contains("LastVersion")) { // the app is started for the first time
             SharedPreferences.Editor edit = prefs.edit();
             edit.putString("LastVersion", getString(R.string.version));
             edit.commit();
@@ -276,8 +275,12 @@ OnStartGameListener {
     @Override
     public void onResume() {
         super.onResume();
-        ThemeSetter.setTheme(this, true);
+        ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
+        if (!ThemeSetter.getAppearance(this).equals(appearance)) {
+            recreate(); // the theme or the language has been changed in the settings
+            return;
+        }
         updateContinueButton();
     }
 }

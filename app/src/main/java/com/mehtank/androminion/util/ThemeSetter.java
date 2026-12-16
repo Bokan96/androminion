@@ -19,7 +19,7 @@ public class ThemeSetter {
 	
 	private static final Locale DefaultLocale = java.util.Locale.getDefault();
 
-	private static final HashMap<String, Integer> THEMES_BAR = new HashMap<String, Integer>() {
+	private static final HashMap<String, Integer> THEMES = new HashMap<String, Integer>() {
 		private static final long serialVersionUID = 1L;
 		{
 			put("androminion-dark", R.style.Theme_Androminion);
@@ -29,47 +29,23 @@ public class ThemeSetter {
 		}
 	};
 
-	private static final HashMap<String, Integer> THEMES_NOBAR = new HashMap<String, Integer>() {
-		private static final long serialVersionUID = 1L;
-		{
-			put("androminion-dark", R.style.Theme_Androminion_NoActionBar);
-			put("androminion-light", R.style.Theme_Androminion_Light_NoActionBar);
-			put("androminion-light-darkbar", R.style.Theme_Androminion_Light_NoActionBar);
-			// sync with R.array.theme_keys and themes
-		}
-	};
-
 	/**
-	 * Sets the theme of the passed Context to the theme chosen in preferences.
-	 * 
+	 * Sets the theme of the passed Context to the theme chosen in the settings.
+	 *
 	 * @param context
 	 *            The theme of this Context will be changed.
-	 * @param showActionbar
-	 *            true: Set theme without ActionBar. false: Set theme with
-	 *            ActionBar.
 	 */
-	public static void setTheme(Context context, boolean showActionbar) {
-		SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(context);
-		String themeStr = pref.getString("theme", "androminion-dark");
-		if (showActionbar) {
-			if (!THEMES_BAR.containsKey(themeStr)) {
-				themeStr = "androminion-dark";
-			}
-			Integer theme = THEMES_BAR.get(themeStr);
-			if (theme != null) {
-				context.setTheme(theme);
-				context.getApplicationContext().setTheme(theme);
-			}
-		} else {
-			if (!THEMES_NOBAR.containsKey(themeStr)) {
-				themeStr = "androminion-dark";
-			}
-			Integer theme = THEMES_NOBAR.get(themeStr);
-			if (theme != null) {
-				context.setTheme(theme);
-				context.getApplicationContext().setTheme(theme);
-			}
-		}
+	public static void setTheme(Context context) {
+		String name = PreferenceManager.getDefaultSharedPreferences(context).getString("theme", "androminion-dark");
+		Integer theme = THEMES.get(THEMES.containsKey(name) ? name : "androminion-dark");
+		context.setTheme(theme);
+		context.getApplicationContext().setTheme(theme);
+	}
+
+	/** @return changes when a screen has to be built again, because the theme or the language is another one */
+	public static String getAppearance(Context context) {
+		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+		return prefs.getString("theme", "") + prefs.getString("userlang", "");
 	}
 
 	public static void setLanguage(Context context) {
@@ -80,8 +56,10 @@ public class ThemeSetter {
 		if("default".equals(lang)){
 			lang = DefaultLocale.getLanguage();
 		}
-		if (!config.locale.getLanguage().equals(lang)) {
-			Locale locale = new Locale(lang);
+		// The Serbian texts are in Latin script. Android would look for Cyrillic ones on its own.
+		boolean isSerbian = "sr".equals(lang);
+		if (!config.locale.getLanguage().equals(lang) || isSerbian && !"Latn".equals(config.locale.getScript())) {
+			Locale locale = isSerbian ? Locale.forLanguageTag("sr-Latn") : new Locale(lang);
 			Locale.setDefault(locale);
 			config.locale = locale;
 			context.getResources().updateConfiguration(config, context.getResources().getDisplayMetrics());

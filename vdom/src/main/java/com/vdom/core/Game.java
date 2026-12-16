@@ -1925,7 +1925,6 @@ public class Game {
         keepSidewaysCardsWithExpansion = false;
         randomExpansionLimit = 0;
         randomExpansionAllocation = ExpansionAllocation.Random;
-        vpCounter = false;
 
         String gameCountArg = "-count";
         String debugArg = "-debug";
@@ -1943,7 +1942,6 @@ public class Game {
         String gameTypeStatsArg = "-test";
         String ignorePlayerErrorsArg = "-ignore";
         String showPlayersArg = "-showplayers";
-        String vpCounterArg = "-vpcounter";
         String siteArg = "-site=";
         String cardArg = "-cards=";
 
@@ -1974,8 +1972,6 @@ public class Game {
                     for (String player : showPlayersString.split(",")) {
                         showPlayers.add(player);
                     }
-                } else if (arg.toLowerCase().startsWith(vpCounterArg)) {
-                    vpCounter = true;
                 } else if (arg.toLowerCase().startsWith(ignorePlayerErrorsArg)) {
                     if (arg.trim().toLowerCase().equals(ignorePlayerErrorsArg)) {
                         ignoreAllPlayerErrors = true;
@@ -2149,6 +2145,7 @@ public class Game {
         quickPlay = false;
         sortCards = false;
         maskPlayerNames = false;
+        vpCounter = false;
         actionChains = false;
         suppressRedundantReactions = false;
         chanceForPlatColony = -1;
@@ -2170,6 +2167,7 @@ public class Game {
 
         String quickPlayArg = "-quickplay";
         String maskPlayerNamesArg = "-masknames";
+        String vpCounterArg = "-vpcounter";
         String sortCardsArg = "-sortcards";
         String actionChainsArg = "-actionchains";
         String suppressRedundantReactionsArg = "-suppressredundantreactions";
@@ -2208,6 +2206,8 @@ public class Game {
                     sortCards = true;
                 } else if (arg.toLowerCase().equals(maskPlayerNamesArg)) {
                     maskPlayerNames = true;
+                } else if (arg.toLowerCase().equals(vpCounterArg)) {
+                    vpCounter = true;
                 } else if (arg.toLowerCase().equals(actionChainsArg)) {
                     actionChains = true;
                 } else if (arg.toLowerCase().equals(suppressRedundantReactionsArg)) {

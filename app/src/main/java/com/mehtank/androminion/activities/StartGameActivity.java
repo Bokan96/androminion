@@ -28,7 +28,7 @@ OnStartGameListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeSetter.setTheme(this, true);
+        ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
         super.onCreate(savedInstanceState);
 
@@ -82,7 +82,7 @@ OnStartGameListener {
     @Override
     public void onResume() {
         super.onResume();
-        ThemeSetter.setTheme(this, true);
+        ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
     }
 }

@@ -41,6 +41,7 @@ import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.HapticFeedback.AlertType;
 import com.mehtank.androminion.util.PlayerAdapter;
 import com.mehtank.androminion.util.PlayerSummary;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
 import com.vdom.api.GameEvent;
 import com.vdom.api.GameEvent.EventType;
@@ -49,6 +50,7 @@ import com.vdom.comms.Event.EventObject;
 import com.vdom.comms.GameStatus;
 import com.vdom.comms.MyCard;
 import com.vdom.comms.SelectCardOptions;
+import com.vdom.core.Type;
 import com.vdom.comms.SelectCardOptions.PickType;
 
 public class GameTable extends LinearLayout implements OnItemClickListener, OnItemLongClickListener {
@@ -517,7 +519,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         showRequest("");
         gameScroller.clear();
         gameScroller.setNumPlayers(players.length);
-        setLogButtonVisibilityFromPrefs();
         closeLog();
         for (int i = 0; i < deckStatus.getChildCount(); i++)
             animator.clear(deckStatus.getChildAt(i));
@@ -641,13 +642,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             }
             group.notifyDataSetChanged();
         }
-    }
-
-    public void setLogButtonVisibilityFromPrefs() {
-        boolean show = PreferenceManager.getDefaultSharedPreferences(top).getBoolean("show_game_log", true);
-        logButton.setVisibility(show ? VISIBLE : GONE);
-        if (!show)
-            closeLog();
     }
 
 	/**
@@ -1195,6 +1189,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         for (int i : winners)
             if (i == gs.whoseTurn)
                 won = true;
+        if (gs.whoseTurn == 0)
+            SoundEffects.play(top, won ? SoundEffects.Sound.WIN : SoundEffects.Sound.LOSE);
 
         tr.setVisibility(GONE);
         deckStatus.setVisibility(GONE); // the scores are a list of the players, too
@@ -1291,12 +1287,15 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             return;
         }
         setPlayerName(gs);
+        playSound(event, objects);
 
         if (newTurn) {
             myTurn = gs.whoseTurn == 0;
             playersTurn = gs.whoseTurn;
-            if (myTurn)
+            if (myTurn) {
                 HapticFeedback.vibrate(getContext(),AlertType.TURNBEGIN);
+                SoundEffects.play(top, SoundEffects.Sound.TURN);
+            }
             animator.clear(deckStatus.getChildAt(gs.whoseTurn));
             showWhoPlays();
         }
@@ -1408,6 +1407,30 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setCardStates(top.findViewById(android.R.id.content));
     }
 
+    /** Plays the sound for something that the player does, or that happens to them. Other players' turns are silent. */
+    private void playSound(Event event, Object[] objects) {
+        if (event.gameEventType == null || event.s == null)
+            return;
+        String player = players.getItem(0).name;
+        boolean isPlayer = event.s.startsWith(player + ": ");
+        switch (event.gameEventType) {
+            case PlayingCard:
+                if (isPlayer && event.c != null)
+                    SoundEffects.play(top, event.c.is(Type.Treasure) ? SoundEffects.Sound.COINS : SoundEffects.Sound.PLAY);
+                break;
+            case DeckReplenished:
+                if (isPlayer)
+                    SoundEffects.play(top, SoundEffects.Sound.SHUFFLE);
+                break;
+            case PlayerAttacking:
+                if (!isPlayer && objects != null && objects.length > 1 && player.equals(objects[1]))
+                    SoundEffects.play(top, SoundEffects.Sound.ATTACK);
+                break;
+            default:
+                break;
+        }
+    }
+
     private boolean hasTokens(int playerIndex, int[][][] tokens) {
 		for (int[][] playerTokensForCard : tokens) {
 			if (playerTokensForCard[playerIndex].length > 0)
@@ -1499,6 +1522,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             }
         } else if (anchor != null) {
             animator.showCard(anchor, c, type, false);
+            if (player == 0 && type == CardAnimator.ShowCardType.OBTAINED)
+                SoundEffects.play(top, SoundEffects.Sound.GAIN);
+            else if (player == 0 && type == CardAnimator.ShowCardType.TRASHED)
+                SoundEffects.play(top, SoundEffects.Sound.TRASH);
         }
 
         return players.getItem(player).name + ": " + c.name;
@@ -1520,6 +1547,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         if (clickedCard.isChecked()) {
             HapticFeedback.vibrate(getContext(), AlertType.CLICK);
+            SoundEffects.play(top, SoundEffects.Sound.SELECT);
             for(int i=0;i<openedCards.size();i++){
                 CardInfo ci = openedCards.get(i);
                 if(ci.cs == clickedCard.getState() && ci.pos == position) { // this is the card we clicked
@@ -1535,6 +1563,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         } else {
             if (isAcceptable(clickedCard.getState(), clickedCard.parent)) {
                 HapticFeedback.vibrate(getContext(), AlertType.CLICK);
+                SoundEffects.play(top, SoundEffects.Sound.SELECT);
                 if (sco.isDifferent() && hasDuplicate(openedCards, clickedCard.getState().c)) {
                 	int duplicateIndex = getFirstIndex(openedCards, clickedCard.getState().c);
                 	CardInfo ci = openedCards.get(duplicateIndex);

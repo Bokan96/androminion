@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All settings. Each inner PreferenceScreen is a page of its own, see SettingsActivity.
+     The keys are saved on the player's device, so they must not be changed. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/settingsactivity_title">
+
+    <PreferenceScreen
+        android:key="section_profile"
+        android:icon="@drawable/ic_settings_profile"
+        android:title="@string/settings_profile">
+        <EditTextPreference
+            android:key="name"
+            android:title="@string/name_pref_title"
+            android:dialogTitle="@string/name_pref_title"
+            android:dialogMessage="@string/name_pref_summary"
+            android:defaultValue="@string/you"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:key="userlang"
+            android:title="@string/userlang_pref_title"
+            android:summary="%s"
+            android:entries="@array/userlang_names"
+            android:entryValues="@array/userlang_keys"
+            android:defaultValue="default" />
+        <SwitchPreferenceCompat
+            android:key="showenglishnames"
+            android:title="@string/showenglishnames_pref_title"
+            android:summary="@string/showenglishnames_pref_summary"
+            android:defaultValue="false" />
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="section_appearance"
+        android:icon="@drawable/ic_settings_appearance"
+        android:title="@string/settings_appearance">
+        <ListPreference
+            android:key="theme"
+            android:title="@string/pref_theme_title"
+            android:summary="%s"
+            android:entries="@array/theme_names"
+            android:entryValues="@array/theme_keys"
+            android:defaultValue="@string/pref_theme_default" />
+        <ListPreference
+            android:key="viewstyle"
+            android:title="@string/pref_viewstyle_title"
+            android:summary="%s"
+            android:entries="@array/viewstyle_names"
+            android:entryValues="@array/viewstyle_keys"
+            android:defaultValue="@string/pref_viewstyle_default" />
+        <ListPreference
+            android:key="showimages"
+            android:title="@string/showimages_pref_title"
+            android:summary="%s"
+            android:entries="@array/showimages_names"
+            android:entryValues="@array/showimages_keys"
+            android:defaultValue="@string/showimages_pref_default" />
+        <SwitchPreferenceCompat
+            android:key="sort_cards"
+            android:title="@string/sort_cards_pref_title"
+            android:summary="@string/sort_cards_pref_summary"
+            android:defaultValue="false" />
+        <SwitchPreferenceCompat
+            android:key="show_statusbar"
+            android:title="@string/show_statusbar_pref_title"
+            android:summary="@string/show_statusbar_pref_summary"
+            android:defaultValue="true" />
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="section_sound"
+        android:icon="@drawable/ic_settings_sound"
+        android:title="@string/settings_sound">
+        <PreferenceCategory
+            android:title="@string/settings_sound_effects">
+            <SwitchPreferenceCompat
+                android:key="sound_effects"
+                android:title="@string/settings_sound_effects_on"
+                android:defaultValue="true" />
+            <SeekBarPreference
+                android:key="sound_volume"
+                android:title="@string/settings_volume"
+                android:dependency="sound_effects"
+                android:max="100"
+                android:defaultValue="70"
+                app:min="5"
+                app:seekBarIncrement="5"
+                app:showSeekBarValue="true" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="@string/vibescreen_pref_title">
+            <SwitchPreferenceCompat
+                android:key="allvibeson"
+                android:title="@string/settings_vibration_on"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="clickvibeon"
+                android:title="@string/clickvibeon_pref_title"
+                android:dependency="allvibeson"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="actionvibeon"
+                android:title="@string/actionvibeon_pref_title"
+                android:dependency="allvibeson"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="turnvibeon"
+                android:title="@string/turnvibeon_pref_title"
+                android:dependency="allvibeson"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="gamevibeon"
+                android:title="@string/gamevibeon_pref_title"
+                android:dependency="allvibeson"
+                android:defaultValue="false" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="section_gameplay"
+        android:icon="@drawable/ic_settings_gameplay"
+        android:title="@string/settings_gameplay"
+        android:summary="@string/settings_gameplay_summary">
+        <PreferenceCategory
+            android:title="@string/faster_gameplay_pref_title">
+            <SwitchPreferenceCompat
+                android:key="quick_play"
+                android:title="@string/quick_play_pref_title"
+                android:summary="@string/quick_play_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="action_chains"
+                android:title="@string/action_chains_pref_title"
+                android:summary="@string/action_chains_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="suppress_redundant_reactions"
+                android:title="@string/suppress_redundant_reactions_pref_title"
+                android:summary="@string/suppress_redundant_reactions_pref_summary"
+                android:defaultValue="true" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="@string/next_game_pref_title">
+            <SwitchPreferenceCompat
+                android:key="equal_start_hands"
+                android:title="@string/equal_start_hands_pref_title"
+                android:summary="@string/equal_start_hands_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="mask_names"
+                android:title="@string/mask_names_pref_title"
+                android:summary="@string/mask_names_pref_summary"
+                android:defaultValue="false" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="section_screen"
+        android:icon="@drawable/ic_settings_screen"
+        android:title="@string/settings_screen"
+        android:summary="@string/settings_screen_summary">
+        <PreferenceCategory
+            android:title="@string/settings_players">
+            <SwitchPreferenceCompat
+                android:key="card_counts"
+                android:title="@string/card_counts_pref_title"
+                android:summary="@string/card_counts_pref_summary"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="vp_counter"
+                android:title="@string/vp_counter_pref_title"
+                android:summary="@string/vp_counter_pref_summary"
+                android:dependency="card_counts"
+                android:defaultValue="false" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="@string/logging_pref_title">
+            <SwitchPreferenceCompat
+                android:key="one_turn_logs"
+                android:title="@string/one_turn_logs_pref_title"
+                android:summary="@string/one_turn_logs_pref_summary"
+                android:defaultValue="false" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="@string/settings_final_score">
+            <SwitchPreferenceCompat
+                android:key="game_over_castle_details"
+                android:title="@string/game_over_castle_details_pref_title"
+                android:summary="@string/game_over_castle_details_pref_summary"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="game_over_vp_token_details"
+                android:title="@string/game_over_vp_token_details_pref_title"
+                android:summary="@string/game_over_vp_token_details_pref_summary"
+                android:defaultValue="true" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="section_rules"
+        android:icon="@drawable/ic_settings_rules"
+        android:title="@string/settings_rules"
+        android:summary="@string/settings_rules_summary">
+        <PreferenceCategory
+            android:title="@string/settings_editions"
+            android:summary="@string/editions_pref_title">
+            <ListPreference
+                android:key="base_set_edition"
+                android:title="@string/pref_base_set_edtion_title"
+                android:summary="%s"
+                android:entries="@array/pref_base_set_editions"
+                android:entryValues="@array/pref_base_set_edition_keys"
+                android:defaultValue="@string/pref_base_set_cards_default" />
+            <ListPreference
+                android:key="intrigue_edition"
+                android:title="@string/pref_intrigue_edtion_title"
+                android:summary="%s"
+                android:entries="@array/pref_intrigue_editions"
+                android:entryValues="@array/pref_intrigue_edition_keys"
+                android:defaultValue="@string/pref_intrigue_cards_default" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="@string/black_market_title">
+            <EditTextPreference
+                android:key="black_market_count"
+                android:title="@string/black_market_count_pref_title"
+                android:dialogTitle="@string/black_market_count_pref_title"
+                android:dialogMessage="@string/black_market_count_pref_summary"
+                android:defaultValue="25"
+                app:useSimpleSummaryProvider="true" />
+            <ListPreference
+                android:key="bm_split_piles"
+                android:title="@string/bm_split_piles_pref_title"
+                android:summary="%s"
+                android:entries="@array/bm_split_piles_entries"
+                android:entryValues="@array/bm_split_piles_pref_keys"
+                android:defaultValue="@string/bm_split_piles_pref_default" />
+            <SwitchPreferenceCompat
+                android:key="bmOnlyCardsFromUsedExpansions"
+                android:title="@string/bm_only_cards_from_used_exp_pref_title"
+                android:summary="@string/bm_only_cards_from_used_exp_pref_summary"
+                android:defaultValue="false" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="@string/errata_category_pref_title"
+            android:summary="@string/settings_errata_summary">
+            <SwitchPreferenceCompat
+                android:key="errata_masquerade"
+                android:title="@string/erratamasquerade_pref_title"
+                android:summary="@string/erratamasquerade_pref_summary"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="errata_mine"
+                android:title="@string/erratamine_pref_title"
+                android:summary="@string/erratamine_pref_summary"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="errata_moneylender"
+                android:title="@string/erratamoneylender_pref_title"
+                android:summary="@string/erratamoneylender_pref_summary"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="errata_throneroom"
+                android:title="@string/erratathroneroom_pref_title"
+                android:summary="@string/erratathroneroom_pref_summary"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="errata_shuffling"
+                android:title="@string/erratashuffling_pref_title"
+                android:summary="@string/erratashuffling_pref_summary"
+                android:defaultValue="true" />
+            <ListPreference
+                android:key="errata_possessor_tokens"
+                android:title="@string/pref_errata_possessor_tokens_pref_title"
+                android:summary="%s"
+                android:entries="@array/pref_errata_possessor_tokens"
+                android:entryValues="@array/pref_errata_possessor_tokens_keys"
+                android:defaultValue="@string/pref_errata_possessor_tokens_default" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+
+    <PreferenceScreen
+        android:key="section_advanced"
+        android:icon="@drawable/ic_settings_advanced"
+        android:title="@string/settings_advanced"
+        android:summary="@string/settings_advanced_summary">
+        <PreferenceCategory
+            android:title="@string/settings_card_details">
+            <SwitchPreferenceCompat
+                android:key="wikilink"
+                android:title="@string/wikilink_pref_title"
+                android:summary="@string/wikilink_pref_summary"
+                android:defaultValue="false" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="@string/settings_files">
+            <Preference
+                android:key="pref_game_directory"
+                android:title="@string/settings_folder"
+                android:summary="@string/settings_folder_summary" />
+            <SwitchPreferenceCompat
+                android:key="enable_logging"
+                android:title="@string/logging_enable_pref_title"
+                android:summary="@string/settings_logs_summary"
+                android:defaultValue="false" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="@string/testing_pref_title"
+            android:summary="@string/settings_test_summary">
+            <SwitchPreferenceCompat
+                android:key="god_mode"
+                android:title="@string/god_mode_pref_title"
+                android:summary="@string/god_mode_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="less_provinces"
+                android:title="@string/less_provinces_pref_title"
+                android:summary="@string/less_provinces_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="no_cards"
+                android:title="@string/start_no_cards_pref_title"
+                android:summary="@string/start_no_cards_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="control_ai"
+                android:title="@string/control_ai_pref_title"
+                android:summary="@string/control_ai_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="disable_ai"
+                android:title="@string/disable_ai_pref_title"
+                android:summary="@string/disable_ai_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="start_guilds_coin_tokens"
+                android:title="@string/start_guilds_coin_tokens_pref_title"
+                android:summary="@string/start_guilds_coin_tokens_pref_summary"
+                android:defaultValue="false" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+</PreferenceScreen>

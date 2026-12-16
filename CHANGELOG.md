@@ -6,7 +6,9 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 
 ### Added
 - **Continue an unfinished game** from the main menu, also after closing the app or restarting the phone. The cards, the log and the play time are the same as before. There is one saved game. Starting a new one asks first, and a finished game is removed. Games joined over the network aren't saved.
-- **Card glossary** in the main menu: all cards with their images, one tab per expansion. A click on a card shows its details. Cards without an image appear as tiles.
+- **Card glossary** in the main menu: all cards with their images, one tab per expansion. A click on a card shows its details. Cards without an image appear as tiles. In other languages than English, the name is below the image.
+- **Sound effects** for selecting and playing cards, Treasures, gained and trashed cards, shuffling, attacks on you, the start of your turn, and winning or losing. They have their own volume. Other players' turns are silent, except for attacks on you. Card, coin and sword sounds by [Kenney](https://www.kenney.nl) (CC0).
+- **Serbian** (Latin script). Card names and terms are the ones from the official Serbian edition where it has them.
 - **Card images can be built into the app.** Set `cardImages.dir=<folder>` in `local.properties` and the build packs the `.jpg` files from that folder into the APK. Long-press a card to see its image. No images are included in this repository.
 - `dev.ps1`: Windows helper to build, run, take screenshots, read logs and simulate AI games from the command line.
 
@@ -22,13 +24,16 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **The game log** opens with a button in the top bar and no longer takes up space on the board.
 - **Gained cards** stay next to each player's name until their next turn.
 - **Starting a game** has two steps: first the game type, then the players. A preset shows its cards as tiles, and a click on a card shows its details.
+- **Settings** are grouped in seven sections, with clearer names and explanations. A change of the theme or the language is visible at once, also on the Settings screen.
 - **Main menu and score screen** are redesigned. The score screen lists the best player first.
 - **Putting cards in order:** larger cards and clearer instructions.
 - **Tablets** show more cards per row, also after rotating, and have the buttons next to the hand.
-- **In-game help** matches the new layout in all 8 languages.
+- **In-game help** matches the new layout in all languages.
 
 ### Changed
-- The theme, the card style and the language can be changed during a game. They apply right away.
+- The theme, the card style, the language and the counters can be changed during a game. They apply right away.
+- **Removed settings:** App bar (without it, the menu was missing in the game), Exit with back button (always on), Game log (it only hid the button) and Download images (the address of the images doesn't exist any more). Images in your own folder still work.
+- The language list shows every language in its own words.
 - Card details show image and text by default. Cards without an image show text only.
 - Card details scroll when they don't fit on the screen.
 - **The Patrick AI is much stronger.** He counted every treasure twice and bought Victory cards far too early.
@@ -42,6 +47,10 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - Crash at game start when external storage is unavailable ([#695]).
 - Tapping the app's icon could open a second menu on top of a running game.
 - After changing the language, empty player slots turned into AI players.
+- Changing the language opened the list of old versions.
+- The victory point counter showed 0 for everyone when it was turned on during a game.
+- The text of the Bad Omens card was never shown.
+- Names with letters such as "Č" or "É" were sorted after "Z".
 
 ### Fixed: crashes and freezes
 - **Leaving a game** in the buy phase: the game kept playing in the background and could crash the app.

@@ -1,45 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-	<string name="general_tab_pref_title">General</string>
+	<!-- Settings: the sections and their headings -->
+	<string name="settings_profile">Profile</string>
+	<string name="settings_appearance">Appearance</string>
+	<string name="settings_sound">Sound and vibration</string>
+	<string name="settings_gameplay">Gameplay</string>
+	<string name="settings_gameplay_summary">Quick play, reactions, starting hands</string>
+	<string name="settings_screen">Game screen</string>
+	<string name="settings_screen_summary">Counters, log, final score</string>
+	<string name="settings_rules">Card rules</string>
+	<string name="settings_rules_summary">Editions, Black Market, errata</string>
+	<string name="settings_advanced">Advanced</string>
+	<string name="settings_advanced_summary">Wiki link, log files, test options</string>
+	<string name="settings_test_on">A test option is on. It changes your games.</string>
+	<string name="settings_sound_effects">Sound</string>
+	<string name="settings_sound_effects_on">Sound effects</string>
+	<string name="settings_volume">Volume</string>
+	<string name="settings_sound_on">Sound on, volume %1$d%%</string>
+	<string name="settings_sound_off">Sound off</string>
+	<string name="settings_vibration_on">Vibrate</string>
+	<string name="settings_vibration_is_on">Vibration on</string>
+	<string name="settings_vibration_is_off">Vibration off</string>
+	<string name="settings_players">Players</string>
+	<string name="settings_final_score">Final score</string>
+	<string name="settings_editions">Editions</string>
+	<string name="settings_errata_summary">Turn one off to play by the older printed card</string>
+	<string name="settings_card_details">Card details</string>
+	<string name="settings_files">Files</string>
+	<string name="settings_folder">Folder</string>
+	<string name="settings_folder_summary">Choose a folder for log files and your own card pictures</string>
+	<string name="settings_logs_summary">Otherwise only the log of the last game is kept in the folder</string>
+	<string name="settings_test_summary">Only for trying things out. They change your games.</string>
+	<string name="userlang_default">System default</string>
+
 	<string name="name_pref_title">Nickname</string>
 	<string name="name_pref_summary">Your display name in game</string>
-	<string name="pref_theme_title">App theme</string>
+	<string name="pref_theme_title">Theme</string>
 	<string-array name="theme_names">
 		<item>Dark</item>
 		<item>Light</item>
 		<item>Light with dark app bar</item>
 	</string-array>
 	<string name="userlang_pref_title">Language</string>
-	<string name="userlang_pref" tools:ignore="MissingTranslation">userlang</string>
-	<string-array name="userlang_names" tools:ignore="MissingTranslation">
-		<item>System default</item>
-		<item>English</item>
-		<item>German</item>
-		<item>Spanish</item>
-		<item>French</item>
-		<item>Chinese</item>
-		<item>Japanese</item>
-		<item>Dutch</item>
-		<item>Russian</item>
-	</string-array>
-	<string name="faster_gameplay_pref_title">Faster gameplay</string>
+	<string name="faster_gameplay_pref_title">Play faster</string>
 	<string name="quick_play_pref_title">Quick play</string>
-	<string name="quick_play_pref_summary">Some card interactions will be played automatically</string>
+	<string name="quick_play_pref_summary">Makes some simple choices for you</string>
 	<string name="action_chains_pref_title">Action chains</string>
-	<string name="action_chains_pref_summary">Allow selecting Actions to play in sequence</string>
-	<string name="suppress_redundant_reactions_pref_title">Suppress last reaction</string>
-	<string name="suppress_redundant_reactions_pref_summary">Prevent redundant Reaction card choices</string>
+	<string name="action_chains_pref_summary">Select several Actions and play them in that order</string>
+	<string name="suppress_redundant_reactions_pref_title">Skip needless reactions</string>
+	<string name="suppress_redundant_reactions_pref_summary">Don\'t ask about the same Reaction again</string>
 	<string name="vibescreen_pref_title">Vibration</string>
-	<string name="allvibes_pref_title">Enable</string>
-	<string name="clickvibeon_pref_title">When select card</string>
-	<string name="actionvibeon_pref_title">When input needed</string>
-	<string name="turnvibeon_pref_title">When turn starts</string>
-	<string name="gamevibeon_pref_title">When game ends</string>
+	<string name="clickvibeon_pref_title">When you select a card</string>
+	<string name="actionvibeon_pref_title">When you have to decide something</string>
+	<string name="turnvibeon_pref_title">When your turn starts</string>
+	<string name="gamevibeon_pref_title">When the game ends</string>
 
-
-	<string name="game_rules_tab_pref_title">Game rules</string>
-	<string name="equal_start_hands_pref_title">Equal start hands</string>
-	<string name="equal_start_hands_pref_summary">Next game, all players have the same starting hand</string>
+	<string name="equal_start_hands_pref_title">Equal starting hands</string>
+	<string name="equal_start_hands_pref_summary">All players start with the same cards</string>
 	<string name="black_market_title">Black Market deck</string>
 	<string name="black_market_count_pref_title">Deck size</string>
 	<string name="black_market_count_pref_summary">At least 15 recommended</string>
@@ -51,7 +68,7 @@
 		<item>All from pile</item>
 	</string-array>
 	<string name="bm_only_cards_from_used_exp_pref_title">Limit to expansions</string>
-	<string name="bm_only_cards_from_used_exp_pref_summary">Use cards only from expansions in current Kindgom</string>
+	<string name="bm_only_cards_from_used_exp_pref_summary">Only cards from expansions that are in the game</string>
 	<string name="editions_pref_title">For random and preset games</string>
 	<string name="pref_base_set_edtion_title">Base set edition</string>
 	<string-array name="pref_base_set_editions">
@@ -83,16 +100,8 @@
 	<string name="erratashuffling_pref_title">Shuffling</string>
 	<string name="erratashuffling_pref_summary">Shuffle before accessing more cards than are in deck (from Dominion 2E)</string>
 
-
-	<string name="ui_tab_pref_title">User interface</string>
 	<string name="show_statusbar_pref_title">Status bar</string>
-	<string name="show_statusbar_pref_summary">System info at top of screen</string>
-	<string name="pref_showactionbar_title">App bar</string>
-	<string name="pref_showactionbar_summary">For devices without hard menu/back buttons</string>
-	<string name="game_directory_pref_title">Game directory (images and logs)</string>
-	<string name="exitonback_pref_title">Exit with back button</string>
-	<string name="exitonback_pref_summary">When pressed twice</string>
-	<string name="card_display_pref_title">Card display</string>
+	<string name="show_statusbar_pref_summary">Clock and battery at the top while you play</string>
 	<string name="pref_viewstyle_title">Card style</string>
 	<string-array name="viewstyle_names">
 		<item>Tiles</item>
@@ -100,45 +109,39 @@
 		<item>Images</item>
 		<item>Tiles with rules text</item>
 	</string-array>
-	<string name="autodownload_pref_title">Download images</string>
-	<string name="autodownload_pref_summary">In background when card details are shown</string>
-	<string name="showimages_pref_title">Card description</string>
+	<string name="showimages_pref_title">Card details</string>
 	<string-array name="showimages_names">
 		<item>Text only</item>
 		<item>Image only</item>
 		<item>Image and text</item>
 	</string-array>
-	<string name="wikilink_pref_title">More info link</string>
-	<string name="wikilink_pref_summary">In details. Goes to DominionStrategy wiki (unaffiliated with Androminion). Can cause game to end if RAM is low.</string>
+	<string name="wikilink_pref_title">Link to the Dominion wiki</string>
+	<string name="wikilink_pref_summary">Opens the page about the card in your browser</string>
 	<string name="showenglishnames_pref_title">Also show English names</string>
-	<string name="showenglishnames_pref_summary">After card name when app language is not English</string>
-	<string name="pref_show_game_log_title">Game log</string>
-	<string name="pref_show_game_log_summary">Display what happened in game</string>
-	<string name="logging_enable_pref_title">Store log in game directory</string>
-	<string name="one_turn_logs_pref_title">Current turn log only</string>
-	<string name="one_turn_logs_pref_summary">Only show the current turn in the game log</string>
-	<string name="game_over_castle_details_pref_title">Display Castle details in game summary</string>
-	<string name="game_over_castle_details_pref_summary">Show amount of VP for each Castle</string>
-	<string name="game_over_vp_token_details_pref_title">Display victory token details in game summary</string>
-	<string name="game_over_vp_token_details_pref_summary">Display which cards added what amount of victory tokens</string>
-	<string name="next_game_pref_title">For subsequent games</string>
+	<string name="showenglishnames_pref_summary">In the card details, after the name</string>
+	<string name="logging_enable_pref_title">Keep the log of every game</string>
+	<string name="one_turn_logs_pref_title">Current turn only</string>
+	<string name="one_turn_logs_pref_summary">Hide earlier turns in the log</string>
+	<string name="game_over_castle_details_pref_title">Castles</string>
+	<string name="game_over_castle_details_pref_summary">Victory points of each Castle</string>
+	<string name="game_over_vp_token_details_pref_title">Victory tokens</string>
+	<string name="game_over_vp_token_details_pref_summary">Which cards gave how many tokens</string>
+	<string name="next_game_pref_title">From the next game on</string>
 	<string name="card_counts_pref_title">Card counts</string>
-	<string name="card_counts_pref_summary">Show deck / hand / total cards</string>
+	<string name="card_counts_pref_summary">Cards in the deck, in hand and in total</string>
 	<string name="vp_counter_pref_title">Victory point counter</string>
-	<string name="vp_counter_pref_summary">Show player VP during game</string>
+	<string name="vp_counter_pref_summary">Victory points of every player during the game</string>
 	<string name="mask_names_pref_title">Hide AI names</string>
 	<string name="mask_names_pref_summary">Until end of game</string>
 	<string name="sort_cards_pref_title">Sort cards in hand</string>
 	<string name="sort_cards_pref_summary">By type: Action, Treasure, Curse, Victory</string>
 
-
-	<string name="logging_testings_tab_pref_title">Logs and debug</string>
-	<string name="logging_pref_title">Game logs</string>
-	<string name="testing_pref_title">Debugging</string>
-	<string name="god_mode_pref_title">Test Mode</string>
+	<string name="logging_pref_title">Game log</string>
+	<string name="testing_pref_title">Test options</string>
+	<string name="god_mode_pref_title">Unlimited turns</string>
 	<string name="god_mode_pref_summary">Start turns with 999 Coins, 999 Buys, 999 Actions</string>
 	<string name="less_provinces_pref_title">One Province</string>
-	<string name="less_provinces_pref_summary">In supply pile</string>
+	<string name="less_provinces_pref_summary">The Province pile has a single card</string>
 	<string name="start_no_cards_pref_title">Start without cards</string>
 	<string name="start_no_cards_pref_summary">Zero cards in starting deck</string>
 	<string name="control_ai_pref_title">Control AI</string>

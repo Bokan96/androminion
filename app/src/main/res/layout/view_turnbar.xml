@@ -47,7 +47,7 @@
         android:layout_height="44dp"
         android:layout_marginLeft="6dp"
         android:background="@drawable/button_icon"
-        android:contentDescription="@string/pref_show_game_log_title"
+        android:contentDescription="@string/logging_pref_title"
         android:src="@drawable/ic_log"
         android:tint="?attr/tableTextColor" />
 

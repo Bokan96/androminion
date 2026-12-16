@@ -1,20 +1,12 @@
 package com.mehtank.androminion.ui;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.lang.reflect.Field;
-import java.net.URL;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.StringTokenizer;
 
 import android.app.AlertDialog;
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
@@ -22,7 +14,6 @@ import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.util.TypedValue;
@@ -51,7 +42,6 @@ import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
 import com.vdom.core.PlayerSupplyToken;
-import com.vdom.utils.Downloader;
 /**
  * Corresponds to a single card that is visible on the 'table'
  *
@@ -83,7 +73,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private boolean shaded;
     private TileDrawable tile;
     private int specialBorderColor;
-    private boolean autodownload;
     private Context top;
     private boolean hideCountLeft;
     private String showimages;
@@ -95,8 +84,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
     CardGroup parent;
     private CardState state;
-
-    private BroadcastReceiver receiver;
 
     /** Whether the player can pick this card right now. NONE means there is nothing to pick. */
     public enum Choice { NONE, ALLOWED, NOT_ALLOWED }
@@ -156,7 +143,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         layout = parent != null ? parent.getLayout() : CardGroup.Layout.WIDE;
         showRules = layout == CardGroup.Layout.WIDE && "viewstyle-descriptive".equals(getStyle(context));
-        autodownload = prefs.getBoolean("autodownload", false);
         showimages = prefs.getString("showimages", context.getString(R.string.showimages_pref_default));
         wikilink = prefs.getBoolean("wikilink", false);
 
@@ -674,71 +660,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         var imgName = filename + ".jpg";
         final ImageView cardImage = loadCardImage(cardView.getCard(), imgName);
 
-        final String finalImgName = imgName;
-
         final LinearLayout ll = new LinearLayout(view.getContext());
-        if (cardImage == null && autodownload) {
-            MyCard c = cardView.getCard();
-            int cardNameStringId = getId(c.originalSafeName + "_name", R.string.class);
-            String englishCardName = getLocaleStringResource(new Locale("en"), cardNameStringId, this.getContext());
-            String urlImageName = englishCardName.replace(" ", "_") + ".jpg";
-            String urlImageNameEncoded = urlImageName.replace("'", "%27");
-            String urlImageMd5 = md5(urlImageName);
-            String urlImageDir = urlImageMd5.charAt(0) + "/" + urlImageMd5.substring(0, 2) + "/";
-
-            int cardImgWidth = (c.isWay || c.isEvent || c.isLandmark || c.isProject) ? 320 : 200;
-            String imgurl = "http://wiki.dominionstrategy.com/images/thumb/" + urlImageDir + urlImageNameEncoded + "/" + cardImgWidth + "px-" + urlImageNameEncoded;
-
-            this.receiver = new BroadcastReceiver() {
-
-                @Override
-                public void onReceive(Context context, Intent intent) {
-                    String file = intent.getStringExtra("file");
-                    FileManager.getImageFile(getContext(), finalImgName);
-                    if (!finalImgName.equals(file)) {
-                        return;
-                    }
-                    CardView.this.receiver = null;
-                    getContext().unregisterReceiver(this);
-
-                    var df = FileManager.getImageFile(getContext(), finalImgName);
-                    if (df == null || !df.exists())
-                        return;
-                    ImageView im = new ImageView(getContext());
-                    im.setImageURI(df.getUri());
-
-                    if (im.getDrawable() != null) {
-                        if(showimages.equals("Image")) {
-                            ll.removeViewAt(0);
-                        }
-                        fitCardImage(im);
-                        ll.addView(im, 0);
-                    }
-                }
-            };
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                getContext().registerReceiver(receiver, new IntentFilter("com.mehtank.DOWNLOADER"), Context.RECEIVER_EXPORTED);
-            } else {
-                getContext().registerReceiver(receiver, new IntentFilter("com.mehtank.DOWNLOADER"));
-            }
-
-            new Thread(() -> {
-                try {
-                    byte[] bytes = Downloader.getBytes(new URL(imgurl));
-                    FileManager.writeImageFile(getContext(), finalImgName, bytes);
-
-                    Intent intent = new Intent("com.mehtank.DOWNLOADER");
-                    intent.putExtra("file", finalImgName);
-                    getContext().sendBroadcast(intent);
-                } catch (Exception e) {
-                    //TODO Log exception
-                    e.printStackTrace();
-                }
-            }).start();
-        }
-
-        //float dp = getResources().getDisplayMetrics().density;
-
         ll.setOrientation(LinearLayout.VERTICAL);
         ll.setGravity(Gravity.CENTER);
 
@@ -817,12 +739,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
                 .setCustomTitle(titlev)
                 .setView(v)
                 .setPositiveButton(android.R.string.ok, null)
-                .setOnDismissListener(dialog -> {
-                    if (receiver != null) {
-                        getContext().unregisterReceiver(receiver);
-                        receiver = null;
-                    }
-                })
                 .show();
         ad.getButton(AlertDialog.BUTTON_POSITIVE).setGravity(Gravity.CENTER);
 
@@ -860,31 +776,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         float zoom = Math.min(wp / width / 1.3f, hp / height / 2);
         im.setLayoutParams(new LinearLayout.LayoutParams((int) (width * zoom), (int) (height * zoom)));
         im.setScaleType(ImageView.ScaleType.FIT_CENTER);
-    }
-
-    private static String md5(String s) {
-        final String MD5 = "MD5";
-        try {
-            // Create MD5 Hash
-            MessageDigest digest = java.security.MessageDigest
-                    .getInstance(MD5);
-            digest.update(s.getBytes());
-            byte[] messageDigest = digest.digest();
-
-            // Create Hex String
-            StringBuilder hexString = new StringBuilder();
-            for (byte aMessageDigest : messageDigest) {
-                String h = Integer.toHexString(0xFF & aMessageDigest);
-                while (h.length() < 2)
-                    h = "0" + h;
-                hexString.append(h);
-            }
-            return hexString.toString();
-
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        }
-        return "";
     }
 
     private static String getLocaleStringResource(Locale requestedLocale, int resourceId, Context context) {

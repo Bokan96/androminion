@@ -86,16 +86,6 @@
         <item name="actionBarPopupTheme">@style/ThemeOverlay.AppCompat.Light</item>
     </style>
 
-    <style name="Theme.Androminion.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
-
-    <style name="Theme.Androminion.Light.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
-
     <!-- Buttons: gold for the main action, an outline for everything else -->
     <style name="Widget.Tabletop.Button" parent="Widget.AppCompat.Button">
         <item name="android:background">@drawable/button_outline</item>

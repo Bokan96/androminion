@@ -20,6 +20,7 @@ import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -55,6 +56,7 @@ import com.mehtank.androminion.ui.JoinGameDialog;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.HapticFeedback.AlertType;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
 import com.vdom.comms.Comms;
@@ -166,7 +168,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(top);
-		ThemeSetter.setTheme(this, prefs.getBoolean("show_action_bar", "true".equals(getString(R.string.pref_showactionbar_default))));
+		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);
 		super.onCreate(savedInstanceState);
 
@@ -183,6 +185,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		// StrictMode.ThreadPolicy.Builder().permitAll().build();
 		// StrictMode.setThreadPolicy(policy);
 		// }
+
+		SoundEffects.open(this);
+		setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
 		gt = (GameTable) findViewById(R.id.gameTable);
 		splash = findViewById(R.id.splash);
@@ -218,14 +223,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 		host = DEFAULT_HOST;
 		port = DEFAULT_PORT;
-
-		if (!prefs.getString("LastVersion", "None").equals(getString(R.string.version))) {
-			SharedPreferences.Editor edit = prefs.edit();
-			edit.putString("LastVersion", getString(R.string.version));
-			edit.commit();
-
-			// new AboutDialog(this, true);
-		}
 
 		// ds = new DominionServer(top);
 		// quickstart();
@@ -265,8 +262,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	private String getAppearance() {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-		return prefs.getString("theme", "") + prefs.getString("viewstyle", "") + prefs.getString("userlang", "")
-				+ prefs.getBoolean("show_action_bar", true);
+		return ThemeSetter.getAppearance(this) + prefs.getString("viewstyle", "")
+				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", false) + prefs.getBoolean("one_turn_logs", false);
 	}
 
 	/** Options like quick play can be changed during a game. */
@@ -295,16 +292,14 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			((Toolbar) turnBar.getParent()).setContentInsetStartWithNavigation(0);
 	}
 
-	/** The player wants to go back. Only leaves the game if that is allowed in the settings. */
+	/** The player wants to go back. Only leaves the game when that happens twice. */
 	private void leaveGame() {
-		if (getPref("exitonback") || !getPref("show_action_bar")) {
-			long now = System.currentTimeMillis();
-			if (now - lastBackClick < 3000) // 3 seconds
-				finish();
-			else {
-				lastBackClick = now;
-				Toast.makeText(top, getString(R.string.toast_quitconfirm), Toast.LENGTH_SHORT).show();
-			}
+		long now = System.currentTimeMillis();
+		if (now - lastBackClick < 3000) // 3 seconds
+			finish();
+		else {
+			lastBackClick = now;
+			Toast.makeText(top, getString(R.string.toast_quitconfirm), Toast.LENGTH_SHORT).show();
 		}
 	}
 
@@ -325,7 +320,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	public void onResume() {
 		super.onResume();
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(top);
-		ThemeSetter.setTheme(this, prefs.getBoolean("show_action_bar", "true".equals(getString(R.string.pref_showactionbar_default))));
+		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);
 		getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
 
@@ -338,20 +333,14 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			}
 		}
 		if (gameRunning && !restoring && GameRecord.getCurrent() != null && !getAppearance().equals(appearance)) {
+			applyOptions();
 			recreate(); // and continue the game on the new screen
 			return;
 		}
 		if (gameRunning && !restoring) {
 			applyOptions();
-			gt.setLogButtonVisibilityFromPrefs();
 			gt.resumeGameTimer();
 		}
-	}
-
-	boolean getPref(String prefName) {
-		SharedPreferences prefs;
-		prefs = PreferenceManager.getDefaultSharedPreferences(top);
-		return prefs.getBoolean(prefName, false);
 	}
 
 	ArrayList<String> getUserPrefs() {
@@ -374,6 +363,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 		if (prefs.getBoolean("mask_names", false)) {
 			strs.add("-masknames");
+		}
+
+		if (prefs.getBoolean("vp_counter", false)) {
+			strs.add("-vpcounter");
 		}
 
 		if (prefs.getBoolean("sort_cards", false)) {
@@ -541,6 +534,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	@Override
 	public void onDestroy() {
 		stopGame();
+		SoundEffects.close();
 		super.onDestroy();
 		// System.exit(0);
 	}
@@ -821,14 +815,14 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			else if (gs.turnStatus[0] == 0)
 				actions = top.getString(R.string.action_zero, "" + gs.turnStatus[0]);
 			else
-				actions = top.getString(R.string.action_multiple, "" + gs.turnStatus[0]);
+				actions = top.getString(Strings.forNumber(gs.turnStatus[0], R.string.action_multiple, R.string.action_many), "" + gs.turnStatus[0]);
 			String buys;
 			if (gs.turnStatus[1] == 1)
 				buys = top.getString(R.string.buy_single, "" + gs.turnStatus[1]);
 			else if (gs.turnStatus[1] == 0)
 				buys = top.getString(R.string.buy_zero, "" + gs.turnStatus[1]);
 			else
-				buys = top.getString(R.string.buy_multiple, "" + gs.turnStatus[1]);
+				buys = top.getString(Strings.forNumber(gs.turnStatus[1], R.string.buy_multiple, R.string.buy_many), "" + gs.turnStatus[1]);
 
 			String coinStr = "" + gs.turnStatus[2];
 			if (gs.potions == 1) {

@@ -747,6 +747,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             if (record.hasChoices())
                 return getRestoredChoice(checksum, resp);
             finishRestoring();
+            // With the options that were changed last. The checksum stays, it was made before that the first time, too.
+            status = fullStatusPacket(context, null, false);
         }
         if (record != null)
             record.setTurn(getTurnCount());

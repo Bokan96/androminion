@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-	<string name="general_tab_pref_title">Général</string>
+	<!-- Settings: the sections and their headings -->
+	<string name="settings_profile">Profil</string>
+	<string name="settings_appearance">Apparence</string>
+	<string name="settings_sound">Son et vibrations</string>
+	<string name="settings_gameplay">Déroulement du jeu</string>
+	<string name="settings_gameplay_summary">Jeu rapide, réactions, mains de départ</string>
+	<string name="settings_screen">Écran de jeu</string>
+	<string name="settings_screen_summary">Compteurs, log, score final</string>
+	<string name="settings_rules">Règles des cartes</string>
+	<string name="settings_rules_summary">Éditions, Marché noir, errata</string>
+	<string name="settings_advanced">Avancé</string>
+	<string name="settings_advanced_summary">Lien vers le wiki, fichiers log, options de test</string>
+	<string name="settings_test_on">Une option de test est activée. Elle modifie vos parties.</string>
+	<string name="settings_sound_effects">Son</string>
+	<string name="settings_sound_effects_on">Effets sonores</string>
+	<string name="settings_volume">Volume</string>
+	<string name="settings_sound_on">Son activé, volume %1$d%%</string>
+	<string name="settings_sound_off">Son désactivé</string>
+	<string name="settings_vibration_on">Vibrer</string>
+	<string name="settings_vibration_is_on">Vibrations activées</string>
+	<string name="settings_vibration_is_off">Vibrations désactivées</string>
+	<string name="settings_players">Joueurs</string>
+	<string name="settings_final_score">Score final</string>
+	<string name="settings_editions">Éditions</string>
+	<string name="settings_errata_summary">À désactiver pour jouer selon l\'ancienne carte imprimée</string>
+	<string name="settings_card_details">Détails de la carte</string>
+	<string name="settings_files">Fichiers</string>
+	<string name="settings_folder">Dossier</string>
+	<string name="settings_folder_summary">Choisir un dossier pour les logs et vos propres images de cartes</string>
+	<string name="settings_logs_summary">Sinon, seul le log de la dernière partie reste dans le dossier</string>
+	<string name="settings_test_summary">Uniquement pour faire des essais. Elles modifient vos parties.</string>
+	<string name="userlang_default">Langue du système</string>
+
 	<string name="name_pref_title">Nom</string>
 	<string name="name_pref_summary">Entrez votre pseudo</string>
 	<string name="pref_theme_title">Thème de l\'interface</string>
@@ -10,18 +42,6 @@
 		<item>Clair avec barre de statut sombre</item>
 	</string-array>
 	<string name="userlang_pref_title">Langue</string>
-	<string name="userlang_pref" tools:ignore="MissingTranslation">userlang</string>
-	<string-array name="userlang_names" tools:ignore="MissingTranslation">
-		<item>Défaut du système</item>
-		<item>Anglais</item>
-		<item>Allemand</item>
-		<item>Espagnol</item>
-		<item>Français</item>
-		<item>Chinois</item>
-		<item>Japonais</item>
-		<item>Néerlandais</item>
-		<item>Russe</item>
-	</string-array>
 	<string name="faster_gameplay_pref_title">Jeu plus rapide</string>
 	<string name="quick_play_pref_title">Jeu rapide</string>
 	<string name="quick_play_pref_summary">Certaines interactions de cartes seront jouées automatiquement</string>
@@ -30,14 +50,11 @@
 	<string name="suppress_redundant_reactions_pref_title">Masquer la dernière réaction</string>
 	<string name="suppress_redundant_reactions_pref_summary">Appliquer le même choix de réaction dans un même tour</string>
 	<string name="vibescreen_pref_title">Vibrations</string>
-	<string name="allvibes_pref_title">Activer les vibrations</string>
 	<string name="clickvibeon_pref_title">Pour la sélection de cartes</string>
 	<string name="actionvibeon_pref_title">Pour une Action attendue</string>
 	<string name="turnvibeon_pref_title">Pour le démarrage du tour</string>
 	<string name="gamevibeon_pref_title">Pour la fin de la partie</string>
 
-
-	<string name="game_rules_tab_pref_title">Règles du jeu</string>
 	<string name="equal_start_hands_pref_title">Cartes en main identiques au démarrage de la partie</string>
 	<string name="equal_start_hands_pref_summary">À la prochaine partie, tous les joueurs ont la même main de départ</string>
 	<string name="black_market_title">Deck du Marché Noir</string>
@@ -83,16 +100,8 @@
 	<string name="erratashuffling_pref_title">Mélange</string>
 	<string name="erratashuffling_pref_summary">Mélanger avant d\'accéder à plus de cartes qu\'il n\'y en a dans le deck (Dominion 2E)</string>
 
-
-	<string name="ui_tab_pref_title">Interface utilisateur</string>
 	<string name="show_statusbar_pref_title">Barre de statut</string>
 	<string name="show_statusbar_pref_summary">Affiche le statut en cours en haut de l\'écran</string>
-	<string name="pref_showactionbar_title">Barre d\'action</string>
-	<string name="pref_showactionbar_summary">Pour les appareils sans bouton Menu/Retour physique</string>
-	<string name="exitonback_pref_title">Bouton Retour</string>
-	<string name="exitonback_pref_summary">Presser le bouton Retour 2 fois pour quitter</string>
-	<string name="game_directory_pref_title">Dossier du jeu (images et logs)</string>
-	<string name="card_display_pref_title">Affichage des cartes</string>
 	<string name="pref_viewstyle_title">Style de carte</string>
 	<string-array name="viewstyle_names">
 		<item>Tuiles</item>
@@ -100,8 +109,6 @@
 		<item>Images</item>
 		<item>Tuiles avec le texte des règles</item>
 	</string-array>
-	<string name="autodownload_pref_title">Télécharger les images</string>
-	<string name="autodownload_pref_summary">En arrière-plan, télécharge sur la carte SD l\'image de la carte en anglais lorsque son descriptif est affiché</string>
 	<string name="showimages_pref_title">Description de la carte</string>
 	<string-array name="showimages_names">
 		<item>Texte seul</item>
@@ -112,8 +119,6 @@
 	<string name="wikilink_pref_summary">Dirige vers le wiki DominionStrategy (non-affilié à Androminion) pour plus de détails. Peut provoquer l\'arrêt du jeu si la RAM est faible.</string>
 	<string name="showenglishnames_pref_title">Ajouter les noms anglais</string>
 	<string name="showenglishnames_pref_summary">Affiche aussi le nom de la carte en anglais entre parenthèses lorsque la langue de l\'appli n\'est pas l\'anglais</string>
-	<string name="pref_show_game_log_title">Log du jeu</string>
-	<string name="pref_show_game_log_summary">Affiche ce qui s\'est passé dans le jeu</string>
 	<string name="logging_enable_pref_title">Enregister ce qui s\'est passé dans le dossier du jeu</string>
 	<string name="one_turn_logs_pref_title">Limiter la log</string>
 	<string name="one_turn_logs_pref_summary">Affiche uniquement le tour courant dans la log de jeu</string>
@@ -131,8 +136,6 @@
 	<string name="sort_cards_pref_title">Tri des cartes en main</string>
 	<string name="sort_cards_pref_summary">Par type: Action, Trésor, Malédiction, Victoire</string>
 
-
-	<string name="logging_testings_tab_pref_title">Logs et debug</string>
 	<string name="logging_pref_title">Logs du jeu</string>
 	<string name="testing_pref_title">Débogage</string>
 	<string name="god_mode_pref_title">Mode Test</string>

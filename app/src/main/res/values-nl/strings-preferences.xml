@@ -1,32 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="general_tab_pref_title">General</string>
+	<!-- Settings: the sections and their headings -->
+	<string name="settings_profile">Profiel</string>
+	<string name="settings_appearance">Weergave</string>
+	<string name="settings_sound">Geluid en trillen</string>
+	<string name="settings_gameplay">Spelverloop</string>
+	<string name="settings_gameplay_summary">Snel spel, reacties, beginhanden</string>
+	<string name="settings_screen">Spelscherm</string>
+	<string name="settings_screen_summary">Tellers, log, eindstand</string>
+	<string name="settings_rules">Kaartregels</string>
+	<string name="settings_rules_summary">Edities, Zwarte Markt, errata</string>
+	<string name="settings_advanced">Geavanceerd</string>
+	<string name="settings_advanced_summary">Wiki-link, logbestanden, testopties</string>
+	<string name="settings_test_on">Er staat een testoptie aan. Die verandert je spellen.</string>
+	<string name="settings_sound_effects">Geluid</string>
+	<string name="settings_sound_effects_on">Geluidseffecten</string>
+	<string name="settings_volume">Volume</string>
+	<string name="settings_sound_on">Geluid aan, volume %1$d%%</string>
+	<string name="settings_sound_off">Geluid uit</string>
+	<string name="settings_vibration_on">Trillen</string>
+	<string name="settings_vibration_is_on">Trillen aan</string>
+	<string name="settings_vibration_is_off">Trillen uit</string>
+	<string name="settings_players">Spelers</string>
+	<string name="settings_final_score">Eindstand</string>
+	<string name="settings_editions">Edities</string>
+	<string name="settings_errata_summary">Zet uit om volgens de oudere gedrukte kaart te spelen</string>
+	<string name="settings_card_details">Kaartdetails</string>
+	<string name="settings_files">Bestanden</string>
+	<string name="settings_folder">Map</string>
+	<string name="settings_folder_summary">Kies een map voor logbestanden en je eigen kaartafbeeldingen</string>
+	<string name="settings_logs_summary">Anders blijft alleen de log van het laatste spel in de map</string>
+	<string name="settings_test_summary">Alleen om dingen uit te proberen. Ze veranderen je spellen.</string>
+	<string name="userlang_default">Systeemtaal</string>
+
     <string name="name_pref_summary">Voer je bijnaam in</string>
     <string name="name_pref_title">Naam</string>
     <string name="quick_play_pref_title">Snel spel</string>
     <string name="quick_play_pref_summary">De meeste kaarten worden automatisch gespeeld (vanaf het volgende spel)</string>
     <string name="action_chains_pref_title">Actie kettingen</string>
     <string name="action_chains_pref_summary">Schakel meerdere actieselecties in volgorde in (vanaf het volgende spel)</string>
-    <string name="vibescreen_pref_title">Stel trillingen in…</string>
-    <string name="allvibes_pref_title">Schakel trillen in</string>
+    <string name="vibescreen_pref_title">Trillen</string>
     <string name="clickvibeon_pref_title">Tril feedback</string>
     <string name="actionvibeon_pref_title">Actie indicator</string>
     <string name="turnvibeon_pref_title">Beurt notificatie</string>
     <string name="gamevibeon_pref_title">Einde spel</string>
 
-
-    <string name="game_rules_tab_pref_title">Game rules</string>
-
-
-    <string name="ui_tab_pref_title">Gebruikersnterface</string>
-    <string name="exitonback_pref_summary">Stop het spel wanneer op de terugknop is gedrukt</string>
-    <string name="exitonback_pref_title">Stop bij de terugknop</string>
     <string name="showenglishnames_pref_title">Toon Engelse namen</string>
     <string name="showenglishnames_pref_summary">Toon de Engelse naam van een kaart tussen haakjes (nutteloos bij Engelse taal)</string>
     <string name="one_turn_logs_pref_title">Details van één beurt</string>
     <string name="one_turn_logs_pref_summary">Toon alleen de log van de huidige beurt onder in beeld (vanaf het volgende spel)</string>
 
-
-
-    <string name="logging_testings_tab_pref_title">Logs and debug</string>
 </resources>

@@ -93,36 +93,4 @@ public class FileManager {
         } catch (Exception e) {
         }
     }
-
-    public static void writeImageFile(Context context, String fileName, byte[] bytes) {
-        var sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        var str = sharedPreferences.getString("pref_game_directory", null);
-        if (str == null)
-            return;
-
-        var uri = Uri.parse(str);
-        var baseFile = DocumentFile.fromTreeUri(context, uri);
-        if (baseFile == null)
-            return;
-
-        var imgFile = baseFile.findFile("images");
-        if (imgFile == null || !imgFile.exists())
-            imgFile = baseFile.createDirectory("images");
-
-        if (imgFile == null || !imgFile.isDirectory())
-            return;
-
-        imgFile = imgFile.createFile("application/octet-stream", fileName);
-        if (imgFile == null)
-            return;
-        try {
-            var os = context.getContentResolver().openOutputStream(imgFile.getUri());
-            if (os != null) {
-                os.write(bytes);
-                os.close();
-            }
-        } catch (Exception e) {
-            imgFile.delete();
-        }
-    }
 }

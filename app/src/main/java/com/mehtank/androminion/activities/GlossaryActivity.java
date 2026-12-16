@@ -27,7 +27,7 @@ public class GlossaryActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeSetter.setTheme(this, true);
+        ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
         super.onCreate(savedInstanceState);
         Strings.initContext(this);
@@ -78,7 +78,7 @@ public class GlossaryActivity extends AppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
-        ThemeSetter.setTheme(this, true);
+        ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
     }
 }

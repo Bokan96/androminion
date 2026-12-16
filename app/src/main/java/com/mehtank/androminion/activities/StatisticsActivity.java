@@ -34,7 +34,7 @@ import java.util.ArrayList;
 public class StatisticsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeSetter.setTheme(this, true);
+        ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tabs);
@@ -129,7 +129,7 @@ public class StatisticsActivity extends AppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
-        ThemeSetter.setTheme(this, true);
+        ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
     }
 }

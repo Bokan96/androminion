@@ -35,11 +35,11 @@ public class HapticFeedback {
 				v.vibrate(new long[] {1, 75}, -1);
 			break;
 		case CLICK:
-			if (prefs.getBoolean("clickvibeon", false))
+			if (prefs.getBoolean("clickvibeon", true))
 				v.vibrate(new long[] {1, 20}, -1);
 			break;
 		case LONGCLICK:
-			if (prefs.getBoolean("clickvibeon", false))
+			if (prefs.getBoolean("clickvibeon", true))
 				v.vibrate(new long[] {1, 40}, -1);
 			break;
 		case FINAL:

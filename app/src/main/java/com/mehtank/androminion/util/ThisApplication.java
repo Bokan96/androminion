@@ -12,7 +12,7 @@ public class ThisApplication extends Application
 	private final Thread.UncaughtExceptionHandler defaultUncaughtHandler = Thread.getDefaultUncaughtExceptionHandler();
 	public void onCreate() {
 		super.onCreate();
-		ThemeSetter.setTheme(this, true);
+		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);
 		registerActivityLifecycleCallbacks(new SystemBarPadding());
 		Thread.setDefaultUncaughtExceptionHandler((thread, e) -> {
