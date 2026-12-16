@@ -729,6 +729,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				gt.orderCards(e.o.is);
 				break;
 
+			case ARRANGECARDS:
+				gt.arrangeCards(e.c, e.o.is);
+				break;
+
 			// FROM DIALOGS --
 			case HELLO: // received from JoinGameDialog; connect to standard
 						// port (which would be VDomServer)
@@ -761,6 +765,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			case SAY:
 			case CARD:
 			case CARDORDER:
+			case CARDARRANGEMENT:
 			case OPTION:
 			case BOOLEAN:
 				put(e);

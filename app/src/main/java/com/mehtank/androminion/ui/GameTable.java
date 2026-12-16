@@ -1145,6 +1145,16 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /**
+     * Prompt the user about cards that can be discarded, trashed or put back on the deck
+     * @param cardResponsible The card that initiated this action
+     * @param cards Indices into the cards in play
+     */
+    public void arrangeCards(Card cardResponsible, int[] cards) {
+        HapticFeedback.vibrate(getContext(),AlertType.SELECT);
+        new ArrangeCardsView(top, Strings.getCardName(cardResponsible), cards);
+    }
+
+    /**
      * Display the numbers of pile sizes for the card piles on the 'table'
      * @param supplySizes Sizes of piles
      * @param embargos number of embargos

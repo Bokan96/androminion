@@ -2028,6 +2028,14 @@ public abstract class Player {
     	PutBack
     }
 
+    /** What happens to the cards that a player looks at. Every card is in exactly one of the lists. */
+    public static class CardArrangement {
+        public final List<Card> trash = new ArrayList<Card>();
+        public final List<Card> discard = new ArrayList<Card>();
+        /** The cards that go back on the deck, the top card first */
+        public final List<Card> deck = new ArrayList<Card>();
+    }
+
     public static enum CourtierOption {
         AddAction,
         AddBuy,
@@ -2313,6 +2321,29 @@ public abstract class Player {
     
     public abstract Card[] poacher_cardsToDiscard(MoveContext context, int numToDiscard);
     
+    /** Decides about all cards at once. By default, this asks about every card, and then about the order. */
+    public CardArrangement sentry_arrangeCards(MoveContext context, Card[] cards) {
+        CardArrangement result = new CardArrangement();
+        for (Card c : cards) {
+            SentryOption option = sentry_chooseOption(context, c, cards);
+            if (option == null) {
+                Util.playerError(this, "Sentry chose null option - trashing card");
+                option = SentryOption.Trash;
+            }
+            (option == SentryOption.PutBack ? result.deck : option == SentryOption.Discard ? result.discard : result.trash).add(c);
+        }
+        if (result.deck.size() > 1) {
+            Card[] order = sentry_cardOrder(context, result.deck.toArray(new Card[0]));
+            if (order != null && order.length == result.deck.size() && Util.areCardsInList(order, result.deck)) {
+                result.deck.clear();
+                result.deck.addAll(Arrays.asList(order));
+            } else {
+                Util.playerError(this, "Sentry order cards error, ignoring.");
+            }
+        }
+        return result;
+    }
+
     public abstract SentryOption sentry_chooseOption(MoveContext context, Card card, Card[] cards);
     
     public abstract Card[] sentry_cardOrder(MoveContext context, Card[] cards);

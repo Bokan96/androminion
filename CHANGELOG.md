@@ -23,6 +23,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **The buttons say what they do** ("Play Treasures", "Skip"), so the usual steps of a turn don't need an instruction. Special choices are still explained.
 - **The game log** opens with a button in the top bar and no longer takes up space on the board.
 - **Gained cards** stay next to each player's name until their next turn.
+- **Sentry** shows both cards at once. Drag them to change their order, to discard or to trash them.
 - **Starting a game** has two steps: first the game type, then the players. A preset shows its cards as tiles, and a click on a card shows its details.
 - **Settings** are grouped in seven sections, with clearer names and explanations. A change of the theme or the language is visible at once, also on the Settings screen.
 - **Main menu and score screen** are redesigned. The score screen lists the best player first.

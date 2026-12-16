@@ -177,6 +177,20 @@ public class GameRecord {
         return false;
     }
 
+    /** @return the kind of the next choice, or null if there is none */
+    synchronized EType getNextType() {
+        for (int i = position; i < steps.size(); i++) {
+            if (steps.get(i)[0].equals("choice") && steps.get(i).length > 2) {
+                try {
+                    return EType.valueOf(steps.get(i)[2]);
+                } catch (IllegalArgumentException e) { // the file is damaged
+                    return null;
+                }
+            }
+        }
+        return null;
+    }
+
     /**
      * @param checksum see getChecksum()
      * @return what the player chose before the game was interrupted, or null if the saved game doesn't fit

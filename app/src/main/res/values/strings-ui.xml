@@ -235,6 +235,7 @@
     <string name="potion_cost_initial">p</string>
     <string name="accept">Accept</string>
     <string name="order_cards_summary">Drag the cards to change their order.</string>
+    <string name="arrange_cards_summary">Drag the cards to reorder, discard or trash them.</string>
     <string name="trash_header">Trash:</string>
     <string name="blackMarket_header">Bl. Market:</string>
     <string name="inheritance_header">Inherit:</string>

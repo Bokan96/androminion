@@ -1229,6 +1229,18 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     }
 
     @Override
+    protected int[] arrangeCards(MoveContext context, Card cardResponsible, int[] cards) {
+        // Games that were saved by an older version have one choice per card
+        if (restoring && record.hasChoices() && record.getNextType() != EType.CARDARRANGEMENT)
+            return null;
+
+        Event p = new Event(EType.ARRANGECARDS)
+                .setCard(cardResponsible)
+                .setObject(new EventObject(cards));
+        return query(context, p, EType.CARDARRANGEMENT).o.is;
+    }
+
+    @Override
     public boolean handle(Event e) {
 //        if (e.t == EType.CARDRANKING) {
 //            /*TODO frr*/

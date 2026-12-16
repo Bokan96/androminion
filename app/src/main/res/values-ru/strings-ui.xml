@@ -72,6 +72,7 @@
         <string name="accept">Принять</string>
 <!--         <string name="order_cards_summary">Drag/drop\nthe cards to\nrearrange\ntheir order.</string> -->
         <string name="order_cards_summary">Перетащите карты, чтобы изменить их порядок.</string>
+        <string name="arrange_cards_summary">Перетащите карты, чтобы изменить порядок, сбросить их или выкинуть.</string>
 	
         <string name="stats_menu">Статистика</string>
         <string name="whatsnew_menu">Что нового </string>

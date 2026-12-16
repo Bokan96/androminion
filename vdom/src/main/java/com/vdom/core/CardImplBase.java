@@ -6,7 +6,6 @@ import java.util.List;
 
 import com.vdom.api.Card;
 import com.vdom.api.GameEvent;
-import com.vdom.core.Player.SentryOption;
 
 public class CardImplBase extends CardImpl {
 	private static final long serialVersionUID = 1L;
@@ -539,54 +538,27 @@ public class CardImplBase extends CardImpl {
             }
         }
 
-        ArrayList<Card> toTrash = new ArrayList<Card>();
-        ArrayList<Card> toDiscard = new ArrayList<Card>();
-        ArrayList<Card> toReplace = new ArrayList<Card>();
-        if (topOfTheDeck.size() > 0) {
-        	for (Card c : topOfTheDeck) {
-        		SentryOption option = currentPlayer.controlPlayer.sentry_chooseOption(context, c, topOfTheDeck.toArray(new Card[topOfTheDeck.size()]));
-        		if (option == null) {
-        			Util.playerError(currentPlayer, "Sentry chose null option - trashing card");
-        			option = SentryOption.Trash;
-        		}
-        		switch (option) {
-	        		case Trash:
-	        			toTrash.add(c);
-	        			break;
-	        		case Discard:
-	        			toDiscard.add(c);
-	        			break;
-	        		case PutBack:
-	        			toReplace.add(c);
-	        			break;
-	        		default:
-	        			toTrash.add(c);
-	        			break;
-        		}
-        	}
-        	for (Card c : toTrash) {
-        		currentPlayer.trash(c, this, context);
-        	}
-        	for (Card c : toDiscard) {
-        		currentPlayer.discard(c, this, context);
-        	}
-        	if (toReplace.size() > 0) {
-	        	Card[] order;
-	            if(toReplace.size() == 1) {
-	                order = toReplace.toArray(new Card[toReplace.size()]);
-	            } else {
-	                order = currentPlayer.controlPlayer.sentry_cardOrder(context, toReplace.toArray(new Card[toReplace.size()]));
-	                if (!Util.areCardsInList(order, toReplace)) {
-	                	Util.playerError(currentPlayer, "Sentry order cards error, ignoring.");
-	                	order = toReplace.toArray(new Card[toReplace.size()]);
-	                }
-	            }
-	
-	            // Put the cards back on the deck
-	            for (int i = order.length - 1; i >= 0; i--) {
-	                currentPlayer.putOnTopOfDeck(order[i]);
-	            }
-        	}
+        if (topOfTheDeck.isEmpty())
+            return;
+
+        Player.CardArrangement choice = currentPlayer.controlPlayer.sentry_arrangeCards(context, topOfTheDeck.toArray(new Card[0]));
+        ArrayList<Card> chosen = new ArrayList<Card>(choice.trash);
+        chosen.addAll(choice.discard);
+        chosen.addAll(choice.deck);
+        if (chosen.size() != topOfTheDeck.size() || !Util.areCardsInList(chosen.toArray(new Card[0]), topOfTheDeck)) {
+            Util.playerError(currentPlayer, "Sentry cards error, putting all of them back.");
+            choice = new Player.CardArrangement();
+            choice.deck.addAll(topOfTheDeck);
+        }
+
+        for (Card c : choice.trash) {
+            currentPlayer.trash(c, this, context);
+        }
+        for (Card c : choice.discard) {
+            currentPlayer.discard(c, this, context);
+        }
+        for (int i = choice.deck.size() - 1; i >= 0; i--) {
+            currentPlayer.putOnTopOfDeck(choice.deck.get(i));
         }
     }
     

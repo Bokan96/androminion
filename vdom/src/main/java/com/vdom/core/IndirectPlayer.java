@@ -52,6 +52,14 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
     abstract protected int selectOption(MoveContext context, Card card, Object[] options);
     abstract protected int[] orderCards(MoveContext context, int[] cards);
 
+    /**
+     * The player decides which cards to trash, to discard and to put back on the deck.
+     * @return the positions in cards[] to trash, then NEXT_PLACE, those to discard, NEXT_PLACE, and those to put back,
+     * with the top card first. Or null if the player has to be asked about every card.
+     */
+    abstract protected int[] arrangeCards(MoveContext context, Card cardResponsible, int[] cards);
+    public static final int NEXT_PLACE = -1;
+
     abstract protected Card[] pickCards(MoveContext context, SelectCardOptions sco, int count, boolean exact);
     private Card pickACard(MoveContext context, SelectCardOptions sco) {
         Card[] cs = pickCards(context, sco, 1, true);
@@ -608,6 +616,27 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         return getFromHand(context, sco);
     }
     
+    @Override
+    public CardArrangement sentry_arrangeCards(MoveContext context, Card[] cards) {
+        if(context.isQuickPlay() && shouldAutoPlay_sentry_chooseOption(context, cards[0], cards)) {
+            return super.sentry_arrangeCards(context, cards);
+        }
+        int[] positions = arrangeCards(context, Cards.sentry, cardArrToIntArr(cards));
+        if (positions == null) {
+            return super.sentry_arrangeCards(context, cards);
+        }
+        CardArrangement result = new CardArrangement();
+        List<List<Card>> places = Arrays.asList(result.trash, result.discard, result.deck);
+        int place = 0;
+        for (int position : positions) {
+            if (position == NEXT_PLACE)
+                place++;
+            else
+                places.get(place).add(cards[position]);
+        }
+        return result;
+    }
+
     @Override
     public SentryOption sentry_chooseOption(MoveContext context, Card card, Card[] cards) {
     	if(context.isQuickPlay() && shouldAutoPlay_sentry_chooseOption(context, card, cards)) {

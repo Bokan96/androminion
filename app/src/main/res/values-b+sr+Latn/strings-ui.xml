@@ -162,6 +162,7 @@
     <string name="potion_cost_initial">n</string>
     <string name="accept">Prihvati</string>
     <string name="order_cards_summary">Prevucite karte da biste promenili redosled.</string>
+    <string name="arrange_cards_summary">Prevucite karte da biste promenili redosled, odbacili ih ili eliminisali.</string>
     <string name="trash_header">Eliminisano:</string>
     <string name="blackMarket_header">Crna berza:</string>
     <string name="inheritance_header">Nasledstvo:</string>

@@ -237,6 +237,7 @@
     <string name="potion_cost_initial">p</string>
     <string name="accept">Aceptar</string>
     <string name="order_cards_summary">Arrastra las cartas para cambiar su orden.</string>
+    <string name="arrange_cards_summary">Arrastra las cartas para cambiar su orden, descartarlas o eliminarlas.</string>
     <string name="trash_header">Eliminadas:</string>
     <string name="blackMarket_header">M. Negro:</string>
     <string name="inheritance_header">Herencia:</string>

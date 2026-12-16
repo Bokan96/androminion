@@ -298,6 +298,25 @@ public class Event implements Serializable{
          * @param o Has int[] set to the indices (into gameTable.cardsInPlay) of cards in desired order.
          */
         CARDORDER,
+        /**
+         * ARRANGECARDS
+         *
+         * Sent from RemotePlayer when the player needs to decide which cards to trash, to discard and to put back on
+         * the deck.
+         * <p><b>needs EType.CARDARRANGEMENT response</b></p>
+         *
+         * @param c Card that initiated the need for a response
+         * @param o has its int[] set to the card indices (into gameTable.cardsInPlay)
+         */
+        ARRANGECARDS,
+        /**
+         * CARDARRANGEMENT
+         *
+         * Sent from ArrangeCardsView to GameActivity, which forwards it to RemotePlayer, as a response to ARRANGECARDS.
+         *
+         * @param o Has int[] set to the result of IndirectPlayer.arrangeCards()
+         */
+        CARDARRANGEMENT,
 
         /**
          * CARDOBTAINED

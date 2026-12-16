@@ -235,6 +235,7 @@
     <string name="potion_cost_initial">p</string>
     <string name="accept">Accepter</string>
     <string name="order_cards_summary">Faites glisser les cartes pour changer leur ordre.</string>
+    <string name="arrange_cards_summary">Faites glisser les cartes pour changer leur ordre, les défausser ou les écarter.</string>
     <string name="trash_header">Rebut:</string>
     <string name="blackMarket_header">Marché noir:</string>
     <string name="inheritance_header">Héritage:</string>

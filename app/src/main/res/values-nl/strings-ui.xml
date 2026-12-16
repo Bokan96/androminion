@@ -70,6 +70,7 @@
 
 	<string name="accept">Accepteer</string>
 	<string name="order_cards_summary">Sleep de kaarten om hun volgorde te veranderen.</string>
+	<string name="arrange_cards_summary">Sleep de kaarten om hun volgorde te veranderen, ze af te leggen of te vernietigen.</string>
 	<string name="stats_menu">Statistieken</string>
 	<string name="whatsnew_menu">Wat is nieuw </string>
 	<string name="whatsnew_title">Wat is nieuw: </string>
