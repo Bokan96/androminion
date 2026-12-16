@@ -225,6 +225,7 @@
 	<string name="accept">Akzeptieren</string>
 	<string name="order_cards_summary">Ziehe die Karten, um ihre Reihenfolge zu ändern.</string>
 	<string name="arrange_cards_summary">Ziehe die Karten, um ihre Reihenfolge zu ändern, sie abzuwerfen oder zu entsorgen.</string>
+	<string name="discard_notice">%1$s: abgeworfen</string>
 	<string name="trash_header">Müll:</string>
 	<string name="blackMarket_header">Schwarzmarkt:</string>
 	<string name="inheritance_header">Erbe:</string>

@@ -172,6 +172,7 @@
     <string name="accept">了承</string>
     <string name="order_cards_summary">カードをドラッグして並び替えてください。</string>
     <string name="arrange_cards_summary">カードをドラッグして、順番を変えたり、捨て札や廃棄にしたりできます。</string>
+    <string name="discard_notice">%1$s：捨て札</string>
     <string name="trash_header">廃棄:</string>
 
 

@@ -140,6 +140,7 @@
     <string name="accept">接受</string>
     <string name="order_cards_summary">拖动卡片以重新排序。</string>
     <string name="arrange_cards_summary">拖动卡片以调整顺序、丢弃或废弃。</string>
+    <string name="discard_notice">%1$s：弃牌</string>
     <string name="trash_header">废弃：</string>
     <string name="blackMarket_header"> 黑市牌堆：</string>
     <string name="inheritance_header">继承：</string>

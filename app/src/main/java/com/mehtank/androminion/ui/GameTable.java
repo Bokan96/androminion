@@ -80,6 +80,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private View logButton;
     private int cardsInPlay;
     private String cardStyle;
+    private DiscardNotice discardNotice;
     LinearLayout gameOver;
     ScrollView gameOverScroll;
 
@@ -390,6 +391,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
         gameOverScroll = (ScrollView) findViewById(R.id.gameOverScroll);
         gameScroller = (GameScrollerView) findViewById(R.id.gameScroller);
+        discardNotice = (DiscardNotice) findViewById(R.id.discardNotice);
         gameScroller.setGameEvent("Dominion app loaded!", true, 0, false);
 
         // The buttons are in the first list so that they fade out on every page
@@ -538,6 +540,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         showRequest("");
         gameScroller.clear();
+        discardNotice.clear();
         gameScroller.setNumPlayers(players.length);
         closeLog();
         for (int i = 0; i < deckStatus.getChildCount(); i++)
@@ -1319,6 +1322,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         setPlayerName(gs);
         playSound(event, objects);
+        if (event.gameEventType == EventType.CardDiscarded && event.c != null && event.s.endsWith(": "))
+            discardNotice.show(event.s.substring(0, event.s.length() - 2), event.c);
 
         if (newTurn) {
             myTurn = gs.whoseTurn == 0;
