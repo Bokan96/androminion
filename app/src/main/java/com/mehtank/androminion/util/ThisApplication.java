@@ -7,7 +7,6 @@ import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 
-import java.io.FileWriter;
 import java.nio.charset.StandardCharsets;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;

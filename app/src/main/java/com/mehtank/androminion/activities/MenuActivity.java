@@ -18,8 +18,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -196,58 +194,6 @@ OnStartGameListener {
 
     public void onClickAbout(View view) {
         startActivity(new Intent(this, AboutActivity.class));
-    }
-
-    public void onClickJoinGame(View view) {
-        // TODO(matt): what in the world do I do here?  We need to have the user enter a host name
-        // and port, and pass that host name and port to the GameActivity, so that the GameActivity
-        // sends a HELLO event to the RemotePlayer that's listening at that port.
-        //
-        // Ok, to do this we need to call something like startActivityForResult(some_intent,
-        // some_result_code).  Then let that activity get us a host and port, and the activity
-        // calls setResult(RESULT_ok, data); finish(); (as in
-        // StartGameActivity.onStartGameClick()).  That will send us back here to
-        // onActivityResult(), where we need to add an additional check for the request code.
-
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        LinearLayout vg = new LinearLayout(this);
-        vg.setOrientation(LinearLayout.VERTICAL);
-        int padding = (int) (22 * getResources().getDisplayMetrics().density);
-        vg.setPadding(padding, 0, padding, 0);
-        final EditText name = new EditText(this);
-        name.setSingleLine();
-        name.setText(prefs.getString("name", GameActivity.DEFAULT_NAME));
-        TextView nameView = new TextView(this);
-        nameView.setText("\n"+getString(R.string.your_name));
-        vg.addView(nameView);
-        vg.addView(name);
-        final EditText host = new EditText(this);
-        host.setSingleLine();
-        host.setText(prefs.getString("host", "localhost"));
-        TextView hostView = new TextView(this);
-        hostView.setText("\n"+getString(R.string.host));
-        vg.addView(hostView);
-        vg.addView(host);
-        final EditText port = new EditText(this);
-        port.setSingleLine();
-        port.setText(prefs.getString("port", "2255"));
-        TextView portView = new TextView(this);
-        portView.setText("\n"+getString(R.string.port));
-        vg.addView(portView);
-        vg.addView(port);
-        new AlertDialog.Builder(this)
-                .setPositiveButton(android.R.string.ok, null)
-                .setView(vg)
-                .setTitle(getString(R.string.enter_host_and_port))
-                .setPositiveButton(android.R.string.ok, (dialog, id) -> {
-                    Intent i = new Intent(MenuActivity.this, GameActivity.class);
-                    i.putExtra("name", name.getText().toString());
-                    i.putExtra("host", host.getText().toString());
-                    i.putExtra("port", Integer.valueOf(port.getText().toString()));
-                    startActivity(i);
-                })
-                .create()
-                .show();
     }
 
     private void changeFragment(Fragment newFragment) {

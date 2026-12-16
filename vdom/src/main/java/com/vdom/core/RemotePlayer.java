@@ -1265,10 +1265,6 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             //	}
             return true;
         }
-        if (e.t == EType.SAY) {
-            vdomServer.say(name + ": " + e.s);
-            return true;
-        }
         //		if (e.t == EType.DISCONNECT) {
         //			debug("Comms issued disconnect");
         //			comm.doWait(); // clear notification

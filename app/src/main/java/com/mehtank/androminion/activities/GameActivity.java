@@ -2,13 +2,7 @@ package com.mehtank.androminion.activities;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.StreamCorruptedException;
-import java.net.InetAddress;
-import java.net.NetworkInterface;
-import java.net.SocketException;
-import java.net.UnknownHostException;
 import java.util.ArrayList;
-import java.util.Enumeration;
 import java.util.List;
 
 import android.app.Activity;
@@ -54,11 +48,8 @@ import androidx.preference.PreferenceManager;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.server.DominionServer;
 import com.mehtank.androminion.ui.GameTable;
-import com.mehtank.androminion.ui.JoinGameDialog;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.GameOptions;
-import com.mehtank.androminion.util.HapticFeedback;
-import com.mehtank.androminion.util.HapticFeedback.AlertType;
 import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
@@ -72,6 +63,7 @@ import com.vdom.comms.MyCard;
 import com.vdom.comms.NewGame;
 import com.vdom.core.Game;
 import com.vdom.core.GameRecord;
+import com.vdom.core.VDomServer;
 
 /**
  * How all this works:
@@ -95,11 +87,7 @@ import com.vdom.core.GameRecord;
  * RemotePlayer.java. RemotePlayer.java is executed by the vdom engine, and it
  * gets all the information that a player would usually get. RemotePlayer also
  * listens on a custom port for someone to connect. This port is reported to us
- * here with the GAMESTATS event. In the function handshake(), we create a class
- * JoinGameDialog, which parses the GAMESTATS and would ask us which position we
- * wanted to join if we had more than one option. We don't, so it uses the
- * option we have and sends us a JOINGAME event. This gives us the port to
- * connect to the RemotePlayer, and the name.
+ * here with the GAMESTATS event, see joinGame().
  * 
  * This makes us /disconnect/ from the vdomserver and /connect/ to the
  * RemotePlayer.
@@ -115,8 +103,6 @@ import com.vdom.core.GameRecord;
 
 public class GameActivity extends AppCompatActivity implements EventHandler {
 	private static final String TAG = "GameActivity";
-
-	static final boolean MULTIPLAYER = false;
 
 	private GameActivity top = this;
 
@@ -140,20 +126,11 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 														// messages.
 
 	private boolean gotQuit = false;
+	private static long lastLostConnection = 0;
 
 	public static final String DEFAULT_NAME = "You";
-	public static final String DEFAULT_HOST = "localhost";
-	public static final int DEFAULT_PORT = 1251;
 
 	private String name; // Name the player has in the game
-	private String host;
-	private int port;
-
-	// // for invites
-	// private String serverName;
-	// private String serverHost;
-	// private int serverPort;
-
 	private final boolean DEBUGGING = false;
 
 	private final ActivityResultLauncher<Intent> activityResultLauncher = registerForActivityResult(
@@ -200,7 +177,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
 			@Override
 			public void handleOnBackPressed() {
-				if (!gt.closeLog())
+				if (!gt.closeHelp() && !gt.closeLog())
 					leaveGame();
 			}
 		});
@@ -210,26 +187,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 		GameRecord.setFile(getSavedGame(this));
 		startServer();
-
-		Bundle extras = getIntent().getExtras();
-		if (extras != null) {
-			host = extras.getString("host");
-			port = extras.getInt("port");
-			if (getIntent().hasExtra("name")) {
-				name = extras.getString("name");
-			}
-			if (host != null && port != 0) {
-				handle(new Event(Event.EType.SETHOST).setString(host).setInteger(port));
-				// debug("Wants to connect to dom://" + host + ":" + port);
-				return;
-			}
-		}
-
-		host = DEFAULT_HOST;
-		port = DEFAULT_PORT;
-
-		// ds = new DominionServer(top);
-		// quickstart();
 
 		if (savedInstanceState != null || getIntent().getBooleanExtra(EXTRA_CONTINUE, false)) {
 			// Android has closed the app in the background, or the player wants to go on with an earlier game
@@ -393,12 +350,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 	}
 
-	public void quickstart() {
-		// startServer();
-		host = "localhost";
-		startGame(port);
-	}
-
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
 		MenuInflater inflater = getMenuInflater();
@@ -423,7 +374,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		super.onOptionsItemSelected(item);
 		int id = item.getItemId();
 		if (id == R.id.startgame_menu) {
-			quickstart();
+			startNewGame();
 			return true;
 		} else if (id == R.id.rules_menu) {
 			gt.showRules();
@@ -443,9 +394,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			return true;
 		}
 		return false;
-	}
-
-	protected void invite() {
 	}
 
 	@Override
@@ -485,10 +433,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	public void splash() {
 		if (splash != null)
 			splash.setVisibility(View.VISIBLE);
-	}
-
-	protected void alert(String title, String message) {
-		new AlertDialog.Builder(this).setTitle(title).setMessage(message).setPositiveButton(android.R.string.ok, (dialog, whichButton) -> dialog.dismiss()).show();
 	}
 
 	private void cannotContinue() {
@@ -546,9 +490,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			// FROM RADIO --
 			// startup
 			case GAMESTATS:
-				splash();
-				handshake(e);
-				disconnect();
+				joinGame(e);
 				break;
 
 			case NEWGAME:
@@ -593,10 +535,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				applyOptions();
 				gt.finishRestoring();
 				nosplash();
-				break;
-
-			case CHAT: // received chat message
-				Toast.makeText(top, e.s, Toast.LENGTH_LONG).show();
 				break;
 
 			case INFORM: // received inform message
@@ -657,36 +595,19 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				gt.arrangeCards(e.c, e.o.is);
 				break;
 
-			// FROM DIALOGS --
-			case HELLO: // received from JoinGameDialog; connect to standard
-						// port (which would be VDomServer)
-				startGame(port);
-				break;
-
-			case JOINGAME: // received from JoinGameDialog; connect to received
-							// port (would be a RemotePlayer instance)
-				name = e.s;
-				startGame(e.i);
-				break;
-
-			case SETHOST:
-				if (e.s != null)
-					host = e.s;
-				if (e.i > 0)
-					port = e.i;
-				startGame(port);
-				break;
-
+			// FROM THE APP --
 			case STARTGAME: // Sent from GameActivity to itself to connect to
 							// VDomServer
-				if (start(port))
+				// Every game starts on the port of the server. It may have changed.
+				if (connect(VDomServer.me.getPort()))
 					put(e);
+				else
+					lostConnection();
 				break;
 
 			// Whenever the user made a choice and sent this to GameTable (or
 			// various prompting dialogs), we receive it here.
 			// and send it on to RemotePlayer
-			case SAY:
 			case CARD:
 			case CARDORDER:
 			case CARDARRANGEMENT:
@@ -712,7 +633,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			case QUIT: // Server quit us
 				gotQuit = true;
 				disconnect();
-			case GETNAME:
 				break;
 			case GETSERVER:
 				break;
@@ -723,8 +643,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			case PONG:
 				break;
 			case SERVER:
-				break;
-			case SETNAME:
 				break;
 			case SLEEP:
 				break;
@@ -842,171 +760,101 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		gotQuit = false;
 
 		try {
-			comm = new Comms(this, host, p);
-			debug("New Comms connected to " + host + " on port " + p);
+			comm = new Comms(this, "localhost", p);
 			return true;
-		} catch (StreamCorruptedException e) {
-			alert(getString(R.string.connection_failed), getString(R.string.stream_corrupted));
-			e.printStackTrace();
-		} catch (UnknownHostException e) {
-			alert(getString(R.string.connection_failed), getString(R.string.unknown_host));
-		} catch (SocketException e) {
-			alert(getString(R.string.connection_failed), getString(R.string.network_unreachable));
 		} catch (IOException e) {
-			alert(getString(R.string.connection_failed), getString(R.string.io_error));
-			e.printStackTrace();
+			Log.w(TAG, "can't connect to the engine", e);
 		}
 		return false;
 	}
 
+	/** This should never happen, because the engine is a part of the app. But the game is saved, so just go on with it. */
 	private void lostConnection() {
-		alert("Error!", "Connection lost... Use the menu to try to reconnect.");
 		disconnect();
+		long now = SystemClock.elapsedRealtime();
+		boolean again = lastLostConnection > 0 && now - lastLostConnection < 30000;
+		lastLostConnection = now;
+		if (!again && GameRecord.load(getSavedGame(this)) != null)
+			recreate();
+		else
+			cannotContinue();
 	}
 
 	private void put(Event e) {
-		/*
-		 * The following try/catch block is made obsolete by the addition of
-		 * sendErrorHandler to the EventHandler-interface.
-		 * 
-		 * except it isn't: still getting NullPointerExceptions here [ 8/21/12 ]
-		 */
-
-		// maybe this will help?
-		if (comm == null) {
-			if (!connect(port)) {
-				lostConnection();
-				return;
-			}
-		}
-		// try {
-		comm.put_ts(e);
-		// } catch (Exception e1) {
-		// lostConnection();
-		// }
+		if (comm == null)
+			lostConnection();
+		else
+			comm.put_ts(e);
 	}
 
 	@Override
 	public void sendErrorHandler(Exception e) {
 		// need to asynchronously tell the UI-thread to call lostConnection().
-		Message m = Message.obtain(mHandler, MESSAGE_EVENT);
-		mHandler.sendMessage(m);
+		mHandler.sendEmptyMessage(MESSAGE_LOSTCONNECTION);
 	}
-
-	private boolean start(int p) {
-		if (!connect(p))
-			return false;
-
-		return true;
-	}
-
-	// private void saveHostPort() {
-	// SharedPreferences prefs;
-	// prefs = PreferenceManager.getDefaultSharedPreferences(top);
-	//
-	// SharedPreferences.Editor edit = prefs.edit();
-	// edit.putString("host", host);
-	// edit.putInt("port", port);
-	// edit.commit();
-	// }
 
 	/**
-	 * Connect to a VDomServer <b>or</b> a RemotePlayer instance.
-	 * 
-	 * Here we disconnect from wherever we were connected before, connect to
-	 * host (host is the class variable) at port p and send it HELLO, on which
-	 * RemotePlayer responds (ideally) with NEWGAME, VDomServer with GAMESTATS
-	 * 
+	 * Connects to a RemotePlayer instance and sends it HELLO. It responds with NEWGAME.
+	 *
 	 * @param p
 	 *            port to connect to
 	 */
 	private void startGame(int p) {
 
 		try {
-			if (!connect(p))
+			if (!connect(p)) {
+				lostConnection();
 				return;
-			// Toast.makeText(top, "Loading game...",
-			// Toast.LENGTH_SHORT).show();
-
-			/*
-			 * put(new Event(EType.GETSERVER)); Event e = comm.get(); if (e ==
-			 * null) throw (new IOException()); if (e.t == EType.SERVER) {
-			 * serverName = name; serverHost = e.s; serverPort = e.i; } else
-			 * throw (new IOException());
-			 */
-			// serverName = name;
-			// serverHost = getLocalIpAddress();
-			// serverPort = DEFAULT_PORT;
-
+			}
 			readyForMessages = false; // HACK
 			put(new Event(EType.HELLO).setString(name));
 			Event e = comm.doWait(); // Wait for response within timeout
 
 			if (e == null) {
-				throw new IOException("No response received. Expected " + EType.GAMESTATS + " or " + EType.NEWGAME);
+				throw new IOException("No response received. Expected " + EType.NEWGAME);
 			}
 
-			if (e.t == EType.GAMESTATS || e.t == EType.NEWGAME) {
+			if (e.t == EType.NEWGAME) {
 				Message m = Message.obtain(mHandler, MESSAGE_EVENT, e);
 				mHandler.handleMessage(m);
 			} else {
 				throw new IOException("Unknown response received. Event was " + e);
 			}
 			readyForMessages = true;
-			if (comm == null) { // This is the case when we connect to
-								// VDomServer
-				return;
-			}
 			while ((e = comm.poll()) != null) {
 				handle(e);
 			}
 
 		} catch (final IOException e) {
-			alert("Connection failed!", "Reported error was: " + e.getLocalizedMessage());
+			Log.w(TAG, "can't start the game", e);
+			readyForMessages = true;
+			lostConnection();
 		}
-	}
-
-	public String getLocalIpAddress() {
-		try {
-			for (Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces(); en.hasMoreElements();) {
-				NetworkInterface intf = en.nextElement();
-				for (Enumeration<InetAddress> enumIpAddr = intf.getInetAddresses(); enumIpAddr.hasMoreElements();) {
-					InetAddress inetAddress = enumIpAddr.nextElement();
-					if (!inetAddress.isLoopbackAddress()) {
-						return inetAddress.getHostAddress().toString();
-					}
-				}
-			}
-		} catch (SocketException ex) {
-			Log.e("DroidServer", ex.toString());
-		}
-		return null;
 	}
 
 	/**
-	 * 
+	 * The server has started the game. Takes the seat of the human player.
+	 *
 	 * @param e
-	 *            GAMESTATS event
+	 *            GAMESTATS event. Its free seats end with "||" and the port of their RemotePlayer.
 	 */
-	protected void handshake(Event e) {
-		if (e.b) // true if the game is started
-			new JoinGameDialog(top, e);
-		else
-			startNewGame(e);
+	private void joinGame(Event e) {
+		disconnect();
+		for (String seat : e.b ? e.o.ss : new String[0]) {
+			int port = seat.indexOf("||");
+			if (port >= 0) {
+				startGame(Integer.parseInt(seat.substring(port + 2)));
+				return;
+			}
+		}
+		lostConnection();
 	}
 
-	protected void startNewGame(Event e) {
-		// if (!NOTOASTS) Toast.makeText(top, "Starting game...",
-		// Toast.LENGTH_SHORT).show();
-		// handle(new Event(Event.EType.STARTGAME)
-		// .setObject(new String[] { "Random", "Human Player",
-		// "Drew (AI)", "Earl (AI)" }));
-
+	private void startNewGame() {
 		Intent i = new Intent(this, StartGameActivity.class);
 		if (getIntent().hasExtra("cards")) {
 			i.putExtras(getIntent());
 		}
 		activityResultLauncher.launch(i);
-		// new StartGameDialog(top, e, MULTIPLAYER, cardsPassedInExtras);
 	}
 }

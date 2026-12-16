@@ -8,6 +8,7 @@ import java.io.ObjectOutputStream;
 import java.io.IOException;
 import java.io.OptionalDataException;
 import java.io.StreamCorruptedException;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
@@ -155,7 +156,7 @@ public class Comms {
      * throws an error. TODO: This could block if the socket initialization
      * takes long (does that happen?)
      * @param parent In the example it's the VDomServer object
-     * @param port
+     * @param port 0 for any free port
      * @throws IOException
      */
     public Comms(EventHandler parent, int port) throws IOException {
@@ -180,7 +181,7 @@ public class Comms {
      * TODO: Do callers rely on the socket being connected as soon
      * as this returns?
      * @param parent (GameActivity)
-     * @param host
+     * @param host a name for the log. The server is always on the same device.
      * @param port
      */
     public Comms(EventHandler parent, String host, int port) throws StreamCorruptedException, IOException, UnknownHostException {
@@ -269,7 +270,9 @@ public class Comms {
         private void CreateServer() throws IOException {
             debug("Opening server socket...");
 
-            pserver = new ServerSocket(port);
+            // Only this device can connect
+            pserver = new ServerSocket(port, 50, InetAddress.getLoopbackAddress());
+            port = pserver.getLocalPort();
             host = pserver.getInetAddress().getHostAddress();
             debug("Opened: " + host + " / " + port);
         }
@@ -454,7 +457,7 @@ public class Comms {
             if (isServer)
                 pclient = pserver.accept();
             else
-                pclient = new Socket(host, port);
+                pclient = new Socket(InetAddress.getLoopbackAddress(), port);
 
             // Set read timeout, double for servers than for clients
             pclient.setSoTimeout(TIMEOUT * (isServer ? 2 : 1)); 

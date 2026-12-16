@@ -5,7 +5,6 @@ import java.util.List;
 
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.text.Html;
 import android.text.format.DateUtils;
@@ -30,7 +29,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ToggleButton;
 
-import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
@@ -500,6 +498,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         logButton.setActivated(open);
         if (open)
             gameScroller.showLatest();
+    }
+
+    /** @return false if the help wasn't open */
+    public boolean closeHelp() {
+        if (!helpView.isOpen())
+            return false;
+        helpView.showHelp(0);
+        return true;
     }
 
     /** @return false if the log wasn't open */

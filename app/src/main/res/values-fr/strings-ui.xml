@@ -6,7 +6,6 @@
 
     <!-- Menu Activity -->
     <string name="start_game_menu">Commencer à jouer</string>
-    <string name="join_game_menu">Rejoindre une partie</string>
     <string name="stats_menu">Statistiques</string>
     <string name="settings_menu">Paramètres</string>
     <string name="about_menu">À propos</string>
@@ -32,18 +31,6 @@
     <!-- About Activity -->
     <string name="aboutactivity_title">À propos</string>
     <string name="version">Version %1$s</string>
-    <string name="connections_menu">Connexions </string>
-    <string name="connections_title">Connexions: </string>
-    <string name="connections">
-	<![CDATA[
-        <h3>À propos des permissions réseau et leur utilisation</h3>
-		Cette application fonctionne en utilisant une couche réseau strictement locale pour les échanges entre le joueur et le jeu -- ainsi, sauf en mode multijoueur,  <b> aucune donnée n\'est envoyée dans ou en dehors du téléphone</b>.  Néanmoins, ce réseau local nécessite tout de même des permissions de type réseau, et ces échanges de données internes apparaitront dans la consommation totale de l\'application.<br><br>
-    	<h3>Etapes pour lancer un jeu en multijoueurs</h3>
-      	<b><font color="red">Vous avez besoin du code source pour compiler le serveur vdom!</font></b> Dans le répertoire vdom\\ , tappez \'ant run\' (ou démarrez juste com.vdom.core.Game avec les arguments que vous souhaitez - le fichier de compilation build.xml a quelques arguments par défaut).  Assurez-vous de connaître le nom d\'hôte (host name) ou l\'adresse IP de la machine sur laquelle tourne le serveur de jeu, et que les ports joueur (par défaut 2255 et 2256) ne sont pas bloqués par le pare-feu de votre machine.<br>
-      	Ouvrez l\'appli sur 2 appareils différents.  Utilisez le dialogue \"Rejoindre une partie\" pour entrer votre nom, le nom d\'hôte ou l\'adresse IP de la machine sur laquelle tourne le serveur de jeu, ainsi que le port qui apparaît dans le terminal où vous faites tourner le serveur.  Une fois que le premier joueur se connecte, un second port va apparaître; entrez celui-ci dans le deuxième appareil (cela devrait être 2255 ou 2256). L\'interface pour le premier joueur à se connecter va manquer de beaucoup de choses jusqu\'à ce que le second joueur se connecte. Une fois que les deux joueurs sont branchés, tout fonctionnera correctement.<br><br>
-		Source: <a href="https://code.google.com/p/androminion/issues/detail?id=582">https://code.google.com/p/androminion/issues/detail?id=582</a><br>
-	]]>
-        </string>
     <string name="whatsnew_menu">Nouveautés </string>
     <string name="whatsnew_title">Nouveautés: </string>
     <string name="whatsnew">

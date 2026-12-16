@@ -26,6 +26,7 @@ public class HelpView extends FrameLayout {
 	Button helpNext;
 	View[] showViews;
 	View[] parentViews;
+	private boolean open = false;
 
 	public HelpView(Context context, View[] showViews, View[] parentViews) {
 		super(context);
@@ -203,7 +204,8 @@ public class HelpView extends FrameLayout {
 		}
 
 
-		if (stringID != 0) {
+		open = stringID != 0;
+		if (open) {
 			if (!fadeout)
 				setVisibility(VISIBLE);
 			// Scroll to the part that is explained, and show the text next to it
@@ -213,6 +215,10 @@ public class HelpView extends FrameLayout {
 		}
 
 		return 0;
+	}
+
+	public boolean isOpen() {
+		return open;
 	}
 
 	public void hide() {

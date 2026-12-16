@@ -98,6 +98,8 @@ public class VDomServer implements EventHandler {
         // allPlayers.put("Best yet (AI)", "net.spack.vdom.BestYet@http://earlcahill.com/myVdom.jar");
     };
 
+    private static final int PORT = 1251;
+
     public static VDomServer me;  // will be the only instance of this class
     public static int maxPause = 300000; // 5 minutes in ms
     static boolean debugOutput = false;
@@ -160,11 +162,14 @@ public class VDomServer implements EventHandler {
     }
     private void connect() {
         try {
-            comm = new Comms(this, 1251);
+            comm = new Comms(this, PORT);
         } catch (IOException e) {
-            e.printStackTrace();
-            error("Could not start server!");
-            System.exit(-1); // TODO: This is not the android way
+            e.printStackTrace(); // another copy of the app can use it, e.g. in a work profile
+            try {
+                comm = new Comms(this, 0);
+            } catch (IOException e2) {
+                throw new IllegalStateException("Could not start the server", e2);
+            }
         }
     }
     private void disconnect() {
@@ -373,19 +378,6 @@ public class VDomServer implements EventHandler {
     public void quit() {
         endGame();
         disconnect();
-    }
-    public void say(String string) {
-        for (RemotePlayer rp : remotePlayers) {
-            /*
-             * The following try/catch block is made obsolete by the addition of
-             * sendErrorHandler to the EventHandler interface.
-             */
-            //            try {
-            rp.comm.put_ts(new Event(Event.EType.CHAT).setString(string));
-            //            } catch (Exception e) {
-            //                // whatever
-            //            }
-        }
     }
 
     public String getRandomAI(final String[] args) {

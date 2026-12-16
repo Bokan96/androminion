@@ -13,7 +13,6 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.AboutFragment;
 import com.mehtank.androminion.fragments.CreditsFragment;
 import com.mehtank.androminion.fragments.WhatsnewFragment;
-import com.mehtank.androminion.fragments.ConnectionsFragment;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.compat.TabInfo;
 import com.mehtank.androminion.util.compat.ViewPagerAdapter;
@@ -21,7 +20,7 @@ import com.mehtank.androminion.util.compat.ViewPagerAdapter;
 import java.util.ArrayList;
 
 /**
- * This activity just shows four tabs: about, connections, what's new and credits.
+ * This activity just shows three tabs: about, what's new and credits.
  * 
  * Rewrite to support actionbar, tabs and swipe gestures (backwards compatible
  * to API7).
@@ -36,7 +35,6 @@ public class AboutActivity extends AppCompatActivity {
 
 		ArrayList<TabInfo> list = new ArrayList<>();
 		list.add(new TabInfo(AboutFragment.class, android.R.drawable.ic_menu_info_details, R.string.about_menu));
-		list.add(new TabInfo(ConnectionsFragment.class, android.R.drawable.ic_menu_share, R.string.connections_menu));
 		list.add(new TabInfo(WhatsnewFragment.class, android.R.drawable.ic_menu_view, R.string.whatsnew_menu));
 		list.add(new TabInfo(CreditsFragment.class, android.R.drawable.ic_menu_my_calendar, R.string.contrib_menu));
 

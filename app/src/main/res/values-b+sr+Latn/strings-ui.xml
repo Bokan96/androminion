@@ -6,7 +6,6 @@
 
     <!-- Menu Activity -->
     <string name="start_game_menu">Nova igra</string>
-    <string name="join_game_menu">Pridruži se igri</string>
     <string name="stats_menu">Statistika</string>
     <string name="settings_menu">Podešavanja</string>
     <string name="about_menu">O aplikaciji</string>
@@ -32,17 +31,6 @@
     <!-- About Activity -->
     <string name="aboutactivity_title">O aplikaciji</string>
     <string name="version">Verzija %1$s</string>
-    <string name="connections_menu">Mreža </string>
-    <string name="connections_title">Mreža: </string>
-    <string name="connections">
-	<![CDATA[
-        <h3>O mreži i dozvolama</h3>
-		Aplikacija za vezu između igrača i igre koristi isključivo lokalnu mrežu. Osim u igri za više igrača, <b>nikakvi podaci ne izlaze iz telefona niti ulaze u njega</b>. Ipak, i lokalna mreža zahteva dozvolu za mrežu, pa taj unutrašnji prenos podataka može da se pojavi kao potrošnja aplikacije.<br><br>
-    	<h3>Igra za više igrača</h3>
-      	<b><font color="red">Potreban vam je izvorni kod da biste napravili server vdom!</font></b> U folderu vdom pokrenite \'ant run\' (ili com.vdom.core.Game sa argumentima koje želite; build.xml sadrži neke podrazumevane). Morate da znate ime ili IP adresu računara na kome radi server, a njegov zaštitni zid ne sme da blokira portove igrača (podrazumevano 2255 i 2256).<br>
-      	Otvorite aplikaciju na dva uređaja. Izaberite „Pridruži se igri“, unesite svoje ime, ime ili IP adresu računara sa serverom i port koji se pojavi u prozoru servera. Kada se prvi igrač poveže, pojaviće se drugi port; njega unesite na drugom uređaju (trebalo bi da budu 2255 i 2256). Dok se drugi igrač ne poveže, prvom igraču mnogo toga na ekranu nedostaje, a posle toga sve radi kako treba.<br><br>
-		Izvor: <a href="https://code.google.com/p/androminion/issues/detail?id=582">https://code.google.com/p/androminion/issues/detail?id=582</a><br>
-	]]></string>
     <string name="whatsnew_menu">Šta je novo</string>
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="contrib_menu">Zasluge </string>

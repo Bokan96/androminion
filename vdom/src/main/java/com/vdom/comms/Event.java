@@ -192,30 +192,6 @@ public class Event implements Serializable{
         STATUS,
 
         /**
-         * GETNAME
-         *
-         * NOT USED
-         */
-        GETNAME,
-        /**
-         * SETNAME
-         *
-         * NOT USED
-         */
-        SETNAME,
-        /**
-         * SETHOST
-         *
-         * Tells GameActivity to start a game with the given <i>RemotePlayer</i>-host.
-         * Sent from HostDialog.java
-         *
-         * @param s host name
-         * @param i port
-         *
-         */
-        SETHOST,
-
-        /**
          * GETCARD
          *
          * Sent from RemotePlayer when the player needs to choose cards. <p><b>needs EType.CARD response</b></p>
@@ -356,16 +332,6 @@ public class Event implements Serializable{
         CARDREVEALED,
 
         /**
-         * SAY
-         *
-         * Broadcast a chat message.
-         * When GameActivity receives this (from TalkView), it forwards it to RemotePlayer.
-         * VDomServer then causes all remote players to send back a CHAT message.
-         *
-         * @param s message
-         */
-        SAY,
-        /**
          * INFORM
          *
          * Broadcast a chat message.
@@ -375,15 +341,6 @@ public class Event implements Serializable{
          * @param s message
          */
         INFORM,
-        /**
-         * CHAT
-         *
-         * Sent to GameActivity to display a chat message.
-         *
-         * @params s message
-         */
-        CHAT,
-
         /**
          * Success
          *

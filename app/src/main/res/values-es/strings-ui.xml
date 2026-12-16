@@ -6,7 +6,6 @@
 
     <!-- Menu Activity -->
     <string name="start_game_menu">Iniciar Juego</string>
-    <string name="join_game_menu">Unirse a un Juego</string>
     <string name="stats_menu">Estadisticas</string>
     <string name="settings_menu">Ajustes</string>
     <string name="about_menu">Acerca de</string>
@@ -34,18 +33,6 @@
     <!-- About Activity -->
     <string name="aboutactivity_title">Acerca de</string>
     <string name="version">Versión %1$s</string>
-    <string name="connections_menu">Conexiones </string>
-    <string name="connections_title">Conexiones: </string>
-    <string name="connections">
-	<![CDATA[
-        <h3>Acerca de permisiones y uso del red</h3>
-		Esta aplicación funciona por usar una capa de red estrictamente local para transmitir entre el jugador y el juego -- al presente, excepto el uso del modo multijugador, <b>no hay datos transmitidos de o al dispositivo</b>. Sin embargo, esta red local todavía requiere permiso de red, y así datos transmitidos internamente pueden aparacer en el uso total de la aplicación.<br><br>
-    <h3>Pasos para hacer una partida de multijugador</h3>
-      	<b><font color="red">Necesitas el código fuente para compilar el servidor de vdom!</font></b> En el directorio de vdom\\, tecla \'ant run\' (o bien inicia com.vdom.core.Game con los argumentos que quieras - el archivo build.xml tiene algunos argumentos de defecto). Asegúrate de que sepas el nobre de equipo o dirección IP para la máquina que está ejecutando el servidor del juego, y los puertos de jugador (de defecto 2255 y 2256) no están bloqueados por el firewall de tu máquina.<br>
-      	Abre la applicación en dos depositivos distintos. Usa el diálogo \"Unirse a un juego\" para introducir tu nombre, el nobre de equipo o dirección IP de la máquina que está ejecutando el servidor, entonces el puerto que aparace en terminal donde estás ejecutando el servidor. Una vez que el primer jugador conecte, un puerto segundo aparecerá; introduce ese en el segundo depositivo (deberían ser 2255 y 2256). La interfaz para el primer jugador que conecte faltará muchas cosas hasta que el segundo jugador conecte, pero un vez que ambos están, funcionará bien.<br><br>
-		Referencia: <a href="https://code.google.com/p/androminion/issues/detail?id=582">https://code.google.com/p/androminion/issues/detail?id=582</a><br>
-	]]>
-</string>
     <string name="whatsnew_menu">Novedades</string>
     <string name="whatsnew_title">Novedades: </string>
     <string name="whatsnew">
