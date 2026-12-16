@@ -62,6 +62,7 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.mehtank.androminion.activities.MenuActivity" />
         </activity>
+        <activity android:name=".activities.GlossaryActivity" />
         <activity android:name=".activities.AboutActivity" >
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"

@@ -1,5 +1,7 @@
 package com.vdom.comms;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.EOFException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -387,16 +389,19 @@ public class Comms {
                         continue;
                     }
                     debug("sending event " + toSend.toString());
-                    if (toSend.t == EType.KILLSENDER) {
-                        break;
-                    }
+                    boolean isLast = toSend.t == EType.KILLSENDER;
                     try {
-                        oos.writeObject(toSend);
+                        if (!isLast)
+                            oos.writeObject(toSend);
+                        if (isLast || toSendQueue.isEmpty())
+                            oos.flush();
                     } catch (IOException e) {
                         if (!done) { // done is volatile, so this works
                             parent.sendErrorHandler(e);
                         }
                     }
+                    if (isLast)
+                        break;
                 } // while (true)
                 debug("sending thread dying");
             }
@@ -455,8 +460,11 @@ public class Comms {
             pclient.setSoTimeout(TIMEOUT * (isServer ? 2 : 1)); 
 
             // open I/O streams for objects
-            oos = new ObjectOutputStream(pclient.getOutputStream());
-            ois = new ObjectInputStream(pclient.getInputStream());
+            // Unbuffered, or with the delay for small packets, every event takes several milliseconds.
+            pclient.setTcpNoDelay(true);
+            oos = new ObjectOutputStream(new BufferedOutputStream(pclient.getOutputStream()));
+            oos.flush(); // the other side waits for the header
+            ois = new ObjectInputStream(new BufferedInputStream(pclient.getInputStream()));
             toSendQueue.clear();
             sendingThread = new SendingThread();
             sendingThread.start();

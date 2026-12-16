@@ -26,7 +26,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     protected static final Card[] CATAPULT_AMMO_CARDS = new Card[] { Cards.rocks, Cards.cursedGold, Cards.masterpiece, Cards.illGottenGains, Cards.silver, Cards.loan, Cards.rats, Cards.fortress, Cards.curse, Cards.estate, Cards.copper, Cards.overgrownEstate, Cards.ruinedVillage, Cards.ruinedMarket, Cards.hovel, Cards.survivors, Cards.ruinedLibrary, Cards.abandonedMine, Cards.virtualRuins};
     protected static final Card[] TREASURE_TRASH_CARDS = getTreasureCards(EARLY_TRASH_CARDS);
     
-    protected Random rand = new Random(System.currentTimeMillis());
+    protected Random rand = Game.newRandom();
     protected static final int COST_MAX = 14;
     protected int actionCardCount = 0;
     protected int throneRoomAndKingsCourtCount = 0;

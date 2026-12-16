@@ -141,7 +141,21 @@ public class Game {
     static boolean forceDownload = false;
     static HashMap<String, Double> overallWins = new HashMap<String, Double>();
 
-    public static Random rand = new Random(System.currentTimeMillis());
+    /** Every other source of randomness comes from this one, so that the same seed leads to the same game. */
+    private static Random seeds = new Random(System.currentTimeMillis());
+    public static Random rand = newRandom();
+
+    /** Call this before a game starts. Two games with the same seed, options and choices are identical. */
+    static void setSeed(long seed) {
+        CardSet.rand = null; // loads the class, so that it doesn't take a seed later
+        seeds = new Random(seed);
+        rand = newRandom();
+        CardSet.rand = newRandom();
+    }
+
+    public static Random newRandom() {
+        return new Random(seeds.nextLong());
+    }
     public HashMap<String, CardPile> piles = new HashMap<String, CardPile>();
     public HashMap<String, CardPile> placeholderPiles = new HashMap<String, CardPile>();
     public HashMap<String, Integer> embargos = new HashMap<String, Integer>();
@@ -2848,7 +2862,7 @@ public class Game {
     	if (boonDrawPile.isEmpty()) {
     		boonDrawPile.addAll(boonDiscardPile);
     		boonDiscardPile.clear();
-    		Collections.shuffle(boonDrawPile);
+    		Collections.shuffle(boonDrawPile, rand);
     	}
     }
     
@@ -2856,7 +2870,7 @@ public class Game {
     	if (hexDrawPile.isEmpty()) {
     		hexDrawPile.addAll(hexDiscardPile);
     		hexDiscardPile.clear();
-    		Collections.shuffle(hexDrawPile);
+    		Collections.shuffle(hexDrawPile, rand);
     	}
     }
     
@@ -3810,7 +3824,7 @@ public class Game {
         	boonDrawPile.add(Cards.theSunsGift.instantiate());
         	boonDrawPile.add(Cards.theSwampsGift.instantiate());
         	boonDrawPile.add(Cards.theWindsGift.instantiate());
-        	Collections.shuffle(boonDrawPile);
+        	Collections.shuffle(boonDrawPile, rand);
         	
         	if (piles.containsKey(Cards.druid.getName())) {
         		if(druidBoons.isEmpty()) {
@@ -3836,7 +3850,7 @@ public class Game {
         	hexDrawPile.add(Cards.plague.instantiate());
         	hexDrawPile.add(Cards.poverty.instantiate());
         	hexDrawPile.add(Cards.war.instantiate());
-        	Collections.shuffle(hexDrawPile);
+        	Collections.shuffle(hexDrawPile, rand);
         }
 
         if (piles.containsKey(Cards.tournament.getName()) && !piles.containsKey(Cards.bagOfGold.getName())) {

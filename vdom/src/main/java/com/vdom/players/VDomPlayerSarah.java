@@ -15,7 +15,7 @@ import com.vdom.core.MoveContext;
 import com.vdom.core.Type;
 
 public class VDomPlayerSarah extends BasePlayer {
-    protected Random rand = new Random(System.currentTimeMillis());
+    protected Random rand = Game.newRandom();
     protected static final int earlyGame = 5;
     protected static final int MAX_OF_ONE_ACTION_CARD = 4;
     protected int earlyCardBuyCount;

@@ -24,7 +24,7 @@ public class VDomPlayerEarl extends BasePlayer
         return true;
     }
     
-   Random rand = new Random(System.currentTimeMillis());
+   Random rand = Game.newRandom();
     // int turnCount = 0;
    private int treasureMapsBought = 0;
  

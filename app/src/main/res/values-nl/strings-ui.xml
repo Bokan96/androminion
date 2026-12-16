@@ -152,4 +152,20 @@
 	<string name="game_type_preset">Voorgedefinieerd</string>
 	<string name="game_type_last">Laatst gespeeld</string>
 	<string name="game_type_specified">Gespecificeerd</string>
+
+    <string name="continue_menu">Doorgaan</string>
+    <string name="continue_turn">Beurt %1$s</string>
+    <string name="glossary_menu">Kaartoverzicht</string>
+    <string name="loading_game">Je spel wordt geladen…</string>
+    <string name="cannot_continue">Dit spel kan niet worden voortgezet. De app is waarschijnlijk intussen bijgewerkt.</string>
+    <string name="replace_game">Je hebt een onafgemaakt spel (beurt %1$s). Als je een nieuw spel start, wordt het verwijderd.</string>
+    <string name="glossary_basic">Basiskaarten</string>
+    <string name="glossary_kingdom">Koninkrijkkaarten</string>
+    <string name="glossary_events">Gebeurtenissen</string>
+    <string name="glossary_projects">Projecten</string>
+    <string name="glossary_landmarks">Landmarks</string>
+    <string name="glossary_ways">Wegen</string>
+    <string name="glossary_boons">Zegeningen</string>
+    <string name="glossary_hexes">Vervloekingen</string>
+    <string name="glossary_other">Andere kaarten</string>
 </resources>

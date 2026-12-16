@@ -173,4 +173,20 @@
     <string name="order_cards_summary">カードをドラッグして並び替えてください。</string>
     <string name="trash_header">廃棄:</string>
 
+
+    <string name="continue_menu">続ける</string>
+    <string name="continue_turn">ターン %1$s</string>
+    <string name="glossary_menu">カード一覧</string>
+    <string name="loading_game">ゲームを読み込んでいます…</string>
+    <string name="cannot_continue">このゲームは続けられません。アプリが更新された可能性があります。</string>
+    <string name="replace_game">途中のゲームがあります（ターン %1$s）。新しいゲームを始めると削除されます。</string>
+    <string name="glossary_basic">基本カード</string>
+    <string name="glossary_kingdom">王国カード</string>
+    <string name="glossary_events">イベント</string>
+    <string name="glossary_projects">プロジェクト</string>
+    <string name="glossary_landmarks">ランドマーク</string>
+    <string name="glossary_ways">習性</string>
+    <string name="glossary_boons">祝福</string>
+    <string name="glossary_hexes">呪詛</string>
+    <string name="glossary_other">その他のカード</string>
 </resources>

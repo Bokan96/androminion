@@ -660,9 +660,9 @@ public class CardImplBase extends CardImpl {
     	Card draw = game.draw(context, Cards.warrior, 1);
         if (draw != null) {
         	player.discard(draw, this, context);
-        	int discardIndex = player.discard.size() - 1;
-        	if (draw.is(Type.Action, player) && player.controlPlayer.vassal_shouldPlayCard(context, draw)) {
-        		player.discard.remove(discardIndex);
+        	// The card may have reacted to being discarded, e.g. Faithful Hound. Then it isn't there anymore.
+        	if (player.discard.getLastCard() == draw && draw.is(Type.Action, player) && player.controlPlayer.vassal_shouldPlayCard(context, draw)) {
+        		player.discard.removeLastCard();
                 draw.play(game, context, false);
         	}
         }

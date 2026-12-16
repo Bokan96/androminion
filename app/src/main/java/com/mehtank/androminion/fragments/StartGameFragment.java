@@ -35,8 +35,10 @@ import android.widget.GridView;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
 import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.activities.GameActivity;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.ui.CardView;
 import com.mehtank.androminion.util.CardGroup;
@@ -48,6 +50,7 @@ import com.vdom.core.CardSet.ExpansionAllocation;
 import com.vdom.core.Player;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
+import com.vdom.core.GameRecord;
 import com.vdom.core.RemotePlayer;
 import com.vdom.core.Type;
 
@@ -273,7 +276,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			@Override
 			public void onClick(View v) {
 				if (mOnPlayersPage)
-					StartGameFragment.this.onClick(v);
+					askBeforeReplacing();
 				else
 					showPage(true);
 			}
@@ -644,6 +647,20 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		boolean shown = ((OnStartGameListener) getActivity()).showPageTitle(players ? R.string.select_players : R.string.select_gametype);
 		mView.findViewById(R.id.titleGameType).setVisibility(shown ? View.GONE : View.VISIBLE);
 		mView.findViewById(R.id.titlePlayers).setVisibility(shown ? View.GONE : View.VISIBLE);
+	}
+
+	/** There is only one unfinished game, and a new one takes its place. */
+	private void askBeforeReplacing() {
+		GameRecord game = GameRecord.load(GameActivity.getSavedGame(getActivity()));
+		if (game == null) {
+			onClick(mStartGame);
+			return;
+		}
+		new AlertDialog.Builder(getActivity())
+				.setMessage(getString(R.string.replace_game, "" + game.getTurn()))
+				.setPositiveButton(R.string.start_game, (dialog, button) -> onClick(mStartGame))
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
 	}
 
 	/** @return false if this already is the first page */

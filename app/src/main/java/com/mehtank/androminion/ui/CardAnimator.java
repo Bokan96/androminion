@@ -40,8 +40,13 @@ public class CardAnimator {
 		}
 	}
 
-	/** @param player the row of the player, see view_deck.xml */
-	public void showCard(View player, MyCard card, ShowCardType type) {
+	/**
+	 * @param player the row of the player, see view_deck.xml
+	 * @param isOld whether it happened before the game was interrupted. Then it is shown without animation.
+	 */
+	public void showCard(View player, MyCard card, ShowCardType type, boolean isOld) {
+		if (player == null)
+			return;
 		final LinearLayout labels = (LinearLayout) player.findViewById(R.id.labels);
 		TextView last = (TextView) labels.getChildAt(labels.getChildCount() - 1);
 		final TextView label;
@@ -58,6 +63,8 @@ public class CardAnimator {
 			labels.addView(label, lp);
 		}
 		removeOldLabels(player, labels);
+		if (isOld)
+			return;
 
 		AnimationSet anims = new AnimationSet(true);
 		anims.setInterpolator(new DecelerateInterpolator());

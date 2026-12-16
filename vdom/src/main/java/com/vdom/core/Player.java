@@ -18,7 +18,7 @@ import com.vdom.core.Game.PossessionPossessorTokens;
 
 public abstract class Player {
 
-    Random rand = new Random(System.currentTimeMillis());
+    Random rand = Game.newRandom();
 
     public static final String RANDOM_AI = "Random AI";
     public static final String DISTINCT_CARDS = "Distinct Cards";

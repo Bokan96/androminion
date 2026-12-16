@@ -13,6 +13,9 @@
         android:src="@drawable/bigicon" />
 
     <TextView
+        android:id="@+id/splashText"
+        android:gravity="center"
+        android:padding="24dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/splash"

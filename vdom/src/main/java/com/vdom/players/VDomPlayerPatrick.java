@@ -1,6 +1,7 @@
 package com.vdom.players;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -24,7 +25,7 @@ import com.vdom.core.Util;
  */
 public class VDomPlayerPatrick extends BasePlayer {
 	
-	Random rand = new Random(System.currentTimeMillis());
+	Random rand = Game.newRandom();
 	
 	private enum DiscardOption {
         Destructive,
@@ -443,7 +444,7 @@ public class VDomPlayerPatrick extends BasePlayer {
 		
 		// A pile with several different cards is listed once for each of them, so skip duplicates.
 		// An empty pile has no top card, so identify piles by their placeholder instead.
-		for (CardPile pile : new HashSet<CardPile>(game.piles.values())) {
+		for (CardPile pile : new LinkedHashSet<CardPile>(game.piles.values())) {
 			if (!pile.isSupply()) {
 				continue;
 			}

@@ -58,6 +58,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     private Thread gameThread = null; // vdom-engine-thread
     private int dieTries = 0; // How often we tried to kill the vdom-thread
+    private GameRecord record; // null if this game isn't saved
+    private boolean restoring = false; // The choices still come from the record
     private volatile boolean killed = false; // The player has left, so the thread of this game has to end
 
     /** Ends the thread of this game if the player has left. Only call this from the game thread. */
@@ -358,6 +360,24 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         	druidBoons = context.game.druidBoons;
         }
         wayOfTheMouseCard = context.game.wayOfTheMouseCard;
+    }
+
+    /** A status that only has what the log of the app needs. A full one is a lot of work for something nobody sees. */
+    private Event logPacket(MoveContext context, Player player) {
+        if (player == null)
+            player = context.getPlayer();
+        if (!allPlayers.contains(player))
+            allPlayers.add(player);
+        int[] turnCounts = new int[allPlayers.size()];
+        for (int i = 0; i < turnCounts.length; i++)
+            turnCounts[i] = allPlayers.get(i).getTurnCount();
+        matchToCardsInPlay(context, playedCardsUi, playedCardsUiNew); // depends on when it is called
+        GameStatus gs = new GameStatus();
+        gs.setTurnCounts(turnCounts)
+                .setCurPlayer(allPlayers.indexOf(player))
+                .setCurName(player.getPlayerName(Game.maskPlayerNames))
+                .setIsFleetRound(context.game.isFleetRound);
+        return new Event(EType.STATUS).setObject(new EventObject(gs));
     }
 
     public Event fullStatusPacket(MoveContext context, Player player, boolean isFinal) {
@@ -673,6 +693,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         context.addGameListener(this);
         setupCardsInPlay(context);
         gameThread = Thread.currentThread();
+        record = GameRecord.getCurrent();
+        restoring = record != null && record.hasChoices();
 
         allPlayers.clear();
         myPort = connect();
@@ -704,7 +726,12 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     }
 
     private void achievement(MoveContext context, String achievement) {
-        Event status = fullStatusPacket(curContext == null ? context : curContext, curPlayer, false).setString(achievement);
+        MoveContext statusContext = curContext == null ? context : curContext;
+        if (restoring) { // the player already has it
+            matchToCardsInPlay(statusContext, playedCardsUi, playedCardsUiNew); // as in fullStatusPacket()
+            return;
+        }
+        Event status = fullStatusPacket(statusContext, curPlayer, false).setString(achievement);
         try {
             sendWithAck(status.setType(EType.ACHIEVEMENT).setString(achievement), EType.Success);
         } catch (IOException e) {
@@ -714,16 +741,28 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     private Event query(MoveContext context, Event tosend, EType resp) {
         Event reply;
+        Event status = fullStatusPacket(context, null, false);
+        int checksum = GameRecord.getChecksum(status.o.gs, tosend);
+        if (restoring) {
+            if (record.hasChoices())
+                return getRestoredChoice(checksum, resp);
+            finishRestoring();
+        }
+        if (record != null)
+            record.setTurn(getTurnCount());
         for (int connections = 0; connections < NUM_RETRIES; connections++) {
             try {
                 //sendWithAck(fullStatusPacket(context, null, false), EType.Success);
-                comm.put_ts(fullStatusPacket(context, null, false));
+                comm.put_ts(status);
                 reply = sendWithAck(tosend, resp);
             } catch (IOException e) {
                 reply = null;
             }
-            if (reply != null)
+            if (reply != null) {
+                if (record != null)
+                    record.addChoice(checksum, reply);
                 return reply;
+            }
 
             stopIfKilled();
             reconnect("Could not complete query.");
@@ -739,6 +778,36 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         throw new ExitException();
     }
 
+    private Event getRestoredChoice(int checksum, EType resp) {
+        stopIfKilled();
+        Event choice = record.nextChoice(checksum);
+        if (choice != null && choice.t == resp)
+            return choice;
+
+        // Better no game than a wrong one
+        debug("The saved game can't be restored.");
+        record.delete();
+        comm.put_ts(new Event(EType.CONTINUED).setBoolean(false));
+        gameThread = null;
+        throw new ExitException();
+    }
+
+    /** All saved choices have been made again, so from now on the player decides. */
+    private void finishRestoring() {
+        if (!restoring)
+            return;
+        restoring = false;
+        record.applyLastOptions();
+        whenStarted = System.currentTimeMillis() - record.getPlayTime();
+        comm.put_ts(new Event(EType.CONTINUED).setBoolean(true));
+    }
+
+    /** While a game is being restored, the app only needs the events for its log. */
+    private void sendEvent(Event e) {
+        e.isOld = restoring;
+        comm.put_ts(e);
+    }
+
     Player curPlayer = null;
     MoveContext curContext = null;
     boolean gameOver = false;
@@ -749,7 +818,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         Event p = new Event(EType.INFORM)
             .setString("TRASHED")
             .setCard(card);
-        comm.put_ts(p);
+        if (!restoring)
+            comm.put_ts(p);
         
         super.trash(card, responsible, context);
     }    
@@ -759,6 +829,13 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         super.gameEvent(event);
 
         MoveContext context = event.getContext();
+
+        if (event.getType() == EventType.GameOver) {
+            finishRestoring();
+            if (record != null)
+                record.delete();
+            record = null;
+        }
 
         // First we check for achievements
         checkForAchievements(context, event.getType());
@@ -898,7 +975,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         boolean sendCard = (event.isCardPrivate() && event.getPlayer() != null && event.getPlayer() == this) || !event.isCardPrivate();
         // We need to wait until this point to actually create the event, because the logic above
         // modified some of these variables.
-        Event status = fullStatusPacket(curContext == null ? context : curContext, curPlayer, isFinal)
+        MoveContext statusContext = curContext == null ? context : curContext;
+        Event status = (restoring ? logPacket(statusContext, curPlayer) : fullStatusPacket(statusContext, curPlayer, isFinal))
                 .setGameEventType(event.getType())
                 .setString(playerName)
                 .setCard(sendCard ? event.getCard() : null)
@@ -910,27 +988,28 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         if (event.getPlayer() != null) {
             switch (event.getType()) {
                 case CardObtained:
-                    comm.put_ts(status.setType(EType.CARDOBTAINED).setString(playerInt).setInteger(cardToInt(event.getCard())));
+                    sendEvent(status.setType(EType.CARDOBTAINED).setString(playerInt).setInteger(cardToInt(event.getCard())));
 
                     break;
                 case CardTrashed:
-                    comm.put_ts(status.setType(EType.CARDTRASHED).setString(playerInt).setInteger(cardToInt(event.getCard())));
+                    sendEvent(status.setType(EType.CARDTRASHED).setString(playerInt).setInteger(cardToInt(event.getCard())));
 
                     break;
                 case CardRevealed:
-                    comm.put_ts(status.setType(EType.CARDREVEALED).setString(playerInt).setInteger(cardToInt(event.getCard())));
+                    sendEvent(status.setType(EType.CARDREVEALED).setString(playerInt).setInteger(cardToInt(event.getCard())));
 
                     break;
                 case PlayerDefended:
-                    comm.put_ts(status);
+                    sendEvent(status);
                     //comm.put_ts(status.setType(EType.CARDREVEALED).setString(playerInt).setInteger(cardToInt(event.getCard()))); /*causes error*/
 
                     break;
                 default:
                     if(sendEvent)
-                        comm.put_ts(status);
+                        sendEvent(status);
             }
-            comm.put_ts(new Event(EType.SLEEP).setInteger(100));
+            if (!restoring)
+                comm.put_ts(new Event(EType.SLEEP).setInteger(100));
         }
     }
 

@@ -279,4 +279,20 @@
 	<string name="status_victory_tokens">Punktemarker: %1$s</string>
 	<string name="card_more_info">Mehr Info</string>
 
+
+    <string name="continue_menu">Weiterspielen</string>
+    <string name="continue_turn">Zug %1$s</string>
+    <string name="glossary_menu">Kartenlexikon</string>
+    <string name="loading_game">Dein Spiel wird geladen…</string>
+    <string name="cannot_continue">Dieses Spiel kann nicht fortgesetzt werden. Wahrscheinlich wurde die App seitdem aktualisiert.</string>
+    <string name="replace_game">Du hast ein unfertiges Spiel (Zug %1$s). Es wird gelöscht, wenn du ein neues Spiel startest.</string>
+    <string name="glossary_basic">Basiskarten</string>
+    <string name="glossary_kingdom">Königreichkarten</string>
+    <string name="glossary_events">Ereignisse</string>
+    <string name="glossary_projects">Projekte</string>
+    <string name="glossary_landmarks">Landmarken</string>
+    <string name="glossary_ways">Wege</string>
+    <string name="glossary_boons">Gaben</string>
+    <string name="glossary_hexes">Plagen</string>
+    <string name="glossary_other">Weitere Karten</string>
 </resources>

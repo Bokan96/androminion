@@ -37,7 +37,7 @@ class RuinsPileCreator extends PileCreator {
             ruins.add(Cards.ruinedVillage);
             ruins.add(Cards.survivors);
         }
-        Collections.shuffle(ruins);
+        Collections.shuffle(ruins, Game.rand);
 
         int i = 0;
         for (Card c : ruins) {

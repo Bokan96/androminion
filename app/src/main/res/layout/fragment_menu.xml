@@ -34,6 +34,19 @@
             android:textColor="?attr/accentColor"
             android:textSize="@dimen/menu_title" />
 
+        <!-- Only shown while there is an unfinished game. Then the start button isn't the main button. -->
+
+        <Button
+            android:id="@+id/but_continue"
+            style="@style/Widget.Tabletop.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="64dp"
+            android:onClick="onClickContinue"
+            android:textSize="18sp"
+            android:visibility="gone" />
+
         <Button
             android:id="@+id/but_start"
             style="@style/Widget.Tabletop.Button.Primary"
@@ -52,6 +65,14 @@
             android:layout_marginTop="12dp"
             android:onClick="onClickJoinGame"
             android:text="@string/join_game_menu" />
+
+        <Button
+            android:id="@+id/but_glossary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:onClick="onClickGlossary"
+            android:text="@string/glossary_menu" />
 
         <Button
             android:id="@+id/but_stats"

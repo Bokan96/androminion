@@ -5,7 +5,6 @@ import android.view.MenuItem;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.NavUtils;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.tabs.TabLayout;
@@ -62,7 +61,7 @@ public class AboutActivity extends AppCompatActivity {
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
 		if (item.getItemId() == android.R.id.home) {
-			NavUtils.navigateUpFromSameTask(this);
+			finish(); // back to the menu or to the game
 			return true;
 		}
 		return super.onOptionsItemSelected(item);

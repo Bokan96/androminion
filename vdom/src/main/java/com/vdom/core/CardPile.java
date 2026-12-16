@@ -44,7 +44,7 @@ public class CardPile  {
 		}
 
 		if (!ordered) {
-			Collections.shuffle(cards);
+			Collections.shuffle(cards, Game.rand);
 		}
 	}
 

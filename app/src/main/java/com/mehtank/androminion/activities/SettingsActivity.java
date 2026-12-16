@@ -63,6 +63,13 @@ public class SettingsActivity extends AppCompatActivity {
         }
     }
 
+    /** Goes back to the menu or to the game. Without this, Android always goes to the menu and closes the game. */
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
+    }
+
     @Override
     public void onResume() {
         super.onResume();

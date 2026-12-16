@@ -8,7 +8,6 @@ import android.view.MenuItem;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.NavUtils;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
@@ -73,7 +72,7 @@ OnStartGameListener {
         switch (item.getItemId()) {
             case android.R.id.home:
                 if (!mStartGameFragment.goBack())
-                    NavUtils.navigateUpFromSameTask(this);
+                    finish();
                 return true;
             default:
                 return super.onOptionsItemSelected(item);

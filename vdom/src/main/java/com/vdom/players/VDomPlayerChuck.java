@@ -12,7 +12,7 @@ import com.vdom.core.MoveContext;
 import com.vdom.core.Type;
 
 public class VDomPlayerChuck extends BasePlayer  {
-    protected final Random rand = new Random(System.currentTimeMillis());
+    protected final Random rand = Game.newRandom();
     
     protected static final int ACTION_CARDS_MAX = 5;
 

@@ -351,4 +351,20 @@
 	]]>
     </string>
 	
+
+    <string name="continue_menu">Continuar</string>
+    <string name="continue_turn">Turno %1$s</string>
+    <string name="glossary_menu">Glosario</string>
+    <string name="loading_game">Cargando tu partida…</string>
+    <string name="cannot_continue">No se puede continuar esta partida. Probablemente la aplicación se ha actualizado desde entonces.</string>
+    <string name="replace_game">Tienes una partida sin terminar (turno %1$s). Si empiezas una nueva, se borrará.</string>
+    <string name="glossary_basic">Cartas básicas</string>
+    <string name="glossary_kingdom">Cartas de Reino</string>
+    <string name="glossary_events">Eventos</string>
+    <string name="glossary_projects">Proyectos</string>
+    <string name="glossary_landmarks">Hitos</string>
+    <string name="glossary_ways">Caminos</string>
+    <string name="glossary_boons">Bendiciones</string>
+    <string name="glossary_hexes">Maleficios</string>
+    <string name="glossary_other">Otras cartas</string>
 </resources>

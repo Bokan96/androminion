@@ -41,6 +41,7 @@ import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.CheckableEx;
 import com.mehtank.androminion.util.FileManager;
 import com.mehtank.androminion.util.HapticFeedback;
@@ -815,15 +816,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
      */
     private ImageView loadCardImage(MyCard card, String fileName) {
         ImageView im = new ImageView(getContext());
-        Bitmap bitmap = FileManager.getBundledCardImage(getContext(), fileName);
-        if (bitmap == null) {
-            // Some piles are named differently inside the game, e.g. "VirtualKnight" for Knights
-            int nameId = getResources().getIdentifier(card.originalSafeName + "_name", "string", getContext().getPackageName());
-            if (nameId != 0) {
-                String name = getLocaleStringResource(new Locale("en"), nameId, getContext());
-                bitmap = FileManager.getBundledCardImage(getContext(), name.toLowerCase(Locale.US).replaceAll("[^a-z0-9]", "") + ".jpg");
-            }
-        }
+        String bundled = CardImages.find(getContext(), card);
+        Bitmap bitmap = bundled == null ? null : FileManager.getBundledCardImage(getContext(), bundled);
         if (bitmap != null) {
             im.setImageBitmap(bitmap);
         } else {

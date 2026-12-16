@@ -1,5 +1,6 @@
 package com.mehtank.androminion.activities;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.StreamCorruptedException;
 import java.net.InetAddress;
@@ -13,6 +14,7 @@ import java.util.List;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
@@ -32,6 +34,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -63,6 +66,7 @@ import com.vdom.comms.GameStatus;
 import com.vdom.comms.MyCard;
 import com.vdom.comms.NewGame;
 import com.vdom.core.Game;
+import com.vdom.core.GameRecord;
 
 /**
  * How all this works:
@@ -115,7 +119,13 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private GameTable gt;
 	private View splash;
 
+	/** With this extra set to true, the unfinished game is continued. */
+	public static final String EXTRA_CONTINUE = "continue";
+
 	private boolean gameRunning = false;
+	private boolean restoring = false; // The unfinished game is being restored
+	private boolean stopped = false;
+	private String appearance; // Settings that need a new screen when they are changed
 	private long lastBackClick = 0;
 
 	private Comms comm;
@@ -187,7 +197,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		});
 
 		name = prefs.getString("name", DEFAULT_NAME);
+		appearance = getAppearance();
 
+		GameRecord.setFile(getSavedGame(this));
 		startServer();
 
 		Bundle extras = getIntent().getExtras();
@@ -218,7 +230,13 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		// ds = new DominionServer(top);
 		// quickstart();
 
-		if (savedInstanceState == null) {
+		if (savedInstanceState != null || getIntent().getBooleanExtra(EXTRA_CONTINUE, false)) {
+			// Android has closed the app in the background, or the player wants to go on with an earlier game
+			if (GameRecord.load(getSavedGame(this)) != null)
+				continueGame();
+			else
+				finish();
+		} else {
 			if (getIntent().hasExtra("command")) {
 				startGameWhenServerReady(getIntent().getStringArrayListExtra("command"));
 			} else if (getIntent().hasExtra("cards")) {
@@ -230,6 +248,35 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		if (gameRunning) {
 			Game.processUserPrefArgs(getUserPrefs().toArray(new String[0]));
 		}
+	}
+
+	/** @return the file with the unfinished game. It only exists if there is one. */
+	public static File getSavedGame(Context context) {
+		return new File(context.getFilesDir(), "unfinished_game.txt");
+	}
+
+	private void continueGame() {
+		restoring = true;
+		((TextView) findViewById(R.id.splashText)).setText(R.string.loading_game);
+		ArrayList<String> command = new ArrayList<String>();
+		command.add(GameRecord.CONTINUE);
+		startGameWhenServerReady(command);
+	}
+
+	private String getAppearance() {
+		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+		return prefs.getString("theme", "") + prefs.getString("viewstyle", "") + prefs.getString("userlang", "")
+				+ prefs.getBoolean("show_action_bar", true);
+	}
+
+	/** Options like quick play can be changed during a game. */
+	private void applyOptions() {
+		String[] options = getUserPrefs().toArray(new String[0]);
+		GameRecord record = GameRecord.getCurrent();
+		if (record != null)
+			record.setOptions(options);
+		else
+			Game.processUserPrefArgs(options);
 	}
 
 	/** Puts the top bar of the table into the app bar, so that they don't take up two rows. */
@@ -264,8 +311,14 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	@Override
 	protected void onPause() {
 		super.onPause();
-		if (gameRunning)
+		if (gameRunning && !restoring) {
 			gt.pauseGameTimer();
+			GameRecord record = GameRecord.getCurrent();
+			if (record != null)
+				record.setPlayTime(gt.getPlayTime());
+		}
+		if (isFinishing())
+			stopGame(); // onDestroy can come a lot later, when the next game has already started
 	}
 
 	@Override
@@ -284,8 +337,12 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				insetsController.show(WindowInsetsCompat.Type.statusBars());
 			}
 		}
-		if (gameRunning) {
-			Game.processUserPrefArgs(getUserPrefs().toArray(new String[0]));
+		if (gameRunning && !restoring && GameRecord.getCurrent() != null && !getAppearance().equals(appearance)) {
+			recreate(); // and continue the game on the new screen
+			return;
+		}
+		if (gameRunning && !restoring) {
+			applyOptions();
 			gt.setLogButtonVisibilityFromPrefs();
 			gt.resumeGameTimer();
 		}
@@ -434,7 +491,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			menu.findItem(R.id.startgame_menu).setVisible(false);
 			menu.findItem(R.id.help_menu).setVisible(true);
 		} else {
-			menu.findItem(R.id.startgame_menu).setVisible(true);
+			menu.findItem(R.id.startgame_menu).setVisible(!restoring); // it would replace the saved game
 			menu.findItem(R.id.help_menu).setVisible(false);
 		}
 		return super.onPrepareOptionsMenu(menu);
@@ -483,10 +540,17 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	@Override
 	public void onDestroy() {
-		disconnect();
-		stopServer();
+		stopGame();
 		super.onDestroy();
 		// System.exit(0);
+	}
+
+	private void stopGame() {
+		if (stopped)
+			return;
+		stopped = true;
+		disconnect();
+		stopServer();
 	}
 
 	public void addView(View v) {
@@ -494,7 +558,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	}
 
 	public void nosplash() {
-		if (splash != null)
+		if (splash != null && !restoring)
 			splash.setVisibility(View.INVISIBLE);
 	}
 
@@ -505,6 +569,13 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	protected void alert(String title, String message) {
 		new AlertDialog.Builder(this).setTitle(title).setMessage(message).setPositiveButton(android.R.string.ok, (dialog, whichButton) -> dialog.dismiss()).show();
+	}
+
+	private void cannotContinue() {
+		gotQuit = true; // the game ends now, so don't report a lost connection
+		new AlertDialog.Builder(this).setMessage(R.string.cannot_continue)
+				.setPositiveButton(android.R.string.ok, null)
+				.setOnDismissListener(dialog -> finish()).show();
 	}
 
 	static final int MESSAGE_EVENT = 0;
@@ -579,6 +650,20 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				break;
 
 			// during game
+			case CONTINUED: // all that happened before has been restored
+				restoring = false;
+				if (!e.b) {
+					cannotContinue();
+					break;
+				}
+				GameRecord record = GameRecord.getCurrent();
+				if (record != null)
+					gt.setPlayTime(record.getPlayTime());
+				applyOptions();
+				gt.finishRestoring();
+				nosplash();
+				break;
+
 			case CHAT: // received chat message
 				HapticFeedback.vibrate(top, AlertType.CHAT);
 				Toast.makeText(top, e.s, Toast.LENGTH_LONG).show();
@@ -599,17 +684,17 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				break;
 
 			case CARDOBTAINED: // a player got a card
-				setStatus(e.setString(gt.cardObtained(e.i, e.s)));
+				setStatus(e.setString(gt.cardObtained(e.i, e.s, e.isOld)));
 				// ack = true;
 				break;
 
 			case CARDTRASHED: // a player trashed a card
-				setStatus(e.setString(gt.cardTrashed(e.i, e.s)));
+				setStatus(e.setString(gt.cardTrashed(e.i, e.s, e.isOld)));
 				// ack = true;
 				break;
 
 			case CARDREVEALED: // a player revealed a card
-				setStatus(e.setString(gt.cardRevealed(e.i, e.s)));
+				setStatus(e.setString(gt.cardRevealed(e.i, e.s, e.isOld)));
 				// ack = true;
 				break;
 
@@ -685,7 +770,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				break;
 
 			case DISCONNECT: // lost connection; sent by Comms
-				if (!gotQuit)
+				if (!gotQuit && !stopped)
 					lostConnection();
 				break;
 
@@ -720,7 +805,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		private void setStatus(Event e) {
 			GameStatus gs = e.o.gs;
 			gt.setStatus(gs, e.o.os, e);
-			if (!gs.isFinal)
+			if (!gs.isFinal && !e.isOld)
 				showTurnInfo(gs);
 		}
 

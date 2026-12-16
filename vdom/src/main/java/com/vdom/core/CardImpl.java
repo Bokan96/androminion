@@ -1,6 +1,7 @@
 package com.vdom.core;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -529,7 +530,7 @@ public class CardImpl implements Card, Comparable<Card>{
         if (player == null || (!player.hasProject(Cards.capitalism) && (player.getInheritance() == null || !this.equals(Cards.estate)))) {
             return types;
         }
-        Set<Type> typeSet = new HashSet<>(Arrays.asList(types));
+        Set<Type> typeSet = new LinkedHashSet<>(Arrays.asList(types)); // always in the same order
         boolean isPlayersTurn = player.game.getCurrentPlayer() == player;
         if (player.getInheritance() != null && this.equals(Cards.estate) && isPlayersTurn) {
         	typeSet.add(Type.Action);

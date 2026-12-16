@@ -11,6 +11,7 @@ import android.text.Html;
 import android.text.format.DateUtils;
 import android.text.method.LinkMovementMethod;
 import android.util.AttributeSet;
+import android.util.SparseArray;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -127,6 +128,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     boolean exactOpened = true;
     int minOpened = 0;
     boolean myTurn;
+    private int playersTurn;
 
     boolean finalStatsReported = false;
 
@@ -141,6 +143,62 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     	}
     }
     
+    public long getPlayTime() {
+        return gameTime;
+    }
+
+    public void setPlayTime(long gameTime) {
+        this.gameTime = gameTime;
+        lastTimeClockStarted = System.currentTimeMillis();
+    }
+
+    /** What the players have gained since their last turn, while a game is being restored */
+    private final SparseArray<List<MyCard>> oldGains = new SparseArray<List<MyCard>>();
+
+    /**
+     * Something that happened before the game was interrupted. Nothing is shown before finishRestoring(), because
+     * that would take a long time.
+     */
+    private void addOldEvent(GameStatus gs, String s, Event event) {
+        setPlayerName(gs);
+        if (s != null)
+            gameScroller.addOldEvent(s, event.b, gs.turnCounts[gs.whoseTurn],
+                    gs.isFleetRound && event.gameEventType == GameEvent.EventType.TurnBegin);
+        if (event.b) {
+            myTurn = gs.whoseTurn == 0;
+            playersTurn = gs.whoseTurn;
+            oldGains.remove(gs.whoseTurn);
+        }
+    }
+
+    /** Shows everything from addOldEvent(). */
+    public void finishRestoring() {
+        gameScroller.showOldEvents();
+        showWhoPlays();
+        for (int i = 0; i < oldGains.size(); i++) {
+            for (MyCard card : oldGains.valueAt(i))
+                animator.showCard(deckStatus.getChildAt(oldGains.keyAt(i)), card, CardAnimator.ShowCardType.OBTAINED, true);
+        }
+        oldGains.clear();
+    }
+
+    /** Players are added to the list when their first turn begins. */
+    private void setPlayerName(GameStatus gs) {
+        if (players.getCount() <= gs.whoseTurn) {
+            for (int i = players.getCount(); i < gs.whoseTurn; i++)
+                addPlayer("--");
+            addPlayer(gs.name);
+        } else {
+            players.getItem(gs.whoseTurn).name = gs.name;
+        }
+    }
+
+    /** The heading of the cards in play */
+    private void showWhoPlays() {
+        playedHeader.setText(myTurn || playersTurn >= players.getCount() ? top.getString(R.string.played_header)
+                : players.getItem(playersTurn).name + ":");
+    }
+
     public void resumeGameTimer() {
     	lastTimeClockStarted = System.currentTimeMillis();
     	gameTimePaused = false;
@@ -1203,6 +1261,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     public void setStatus(GameStatus gs, Object[] objects, Event event) {
         boolean newTurn = event.b;
         String s = Strings.getStatusText(event, objects);
+        if (event.isOld) {
+            addOldEvent(gs, s, event);
+            return;
+        }
         if (s != null)
             gameScroller.setGameEvent(s, newTurn, gs.isFinal ? 0 : gs.turnCounts[gs.whoseTurn], 
             		gs.isFleetRound && event.gameEventType == GameEvent.EventType.TurnBegin);
@@ -1228,20 +1290,15 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             finalStatus(gs);
             return;
         }
-        if (players.getCount() <= gs.whoseTurn) {
-            for (int i = players.getCount(); i < gs.whoseTurn; i++)
-                addPlayer("--");
-            addPlayer(gs.name);
-        } else {
-            PlayerSummary ps = players.getItem(gs.whoseTurn);
-            ps.name = gs.name;
-        }
+        setPlayerName(gs);
 
         if (newTurn) {
             myTurn = gs.whoseTurn == 0;
+            playersTurn = gs.whoseTurn;
             if (myTurn)
                 HapticFeedback.vibrate(getContext(),AlertType.TURNBEGIN);
             animator.clear(deckStatus.getChildAt(gs.whoseTurn));
+            showWhoPlays();
         }
 
         turnStatus.setStatus(gs.turnStatus, gs.potions, myTurn);
@@ -1258,14 +1315,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         showRequest("");
 
-        if(newTurn) {
-            String header = top.getString(R.string.played_header);
-            if(!myTurn) {
-                header = players.getItem(gs.whoseTurn).name + ":";
-            }
-            playedHeader.setText(header);
-        }
-        
         GameTableViews.newCardGroup(hand, gs.myHand);
         GameTableViews.newCardGroup(played, gs.playedCards);
         setVisibleIfUsed(playedHeader, played);
@@ -1398,9 +1447,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param s player number, as a string
      * @return a message, either something like 'card obtained' from resources, or "&lt;playername&gt;: &lt;cardname&gt;"
      */
-    public String cardObtained(int i, String s) {
+    public String cardObtained(int i, String s, boolean isOld) {
     	boolean isEventOrProject = GameTableViews.cardsInPlay.get(i).isEvent || GameTableViews.cardsInPlay.get(i).isProject;
-        return top.getString(isEventOrProject ? R.string.eventBought : R.string.obtained, showCard(i, s, CardAnimator.ShowCardType.OBTAINED));
+        return top.getString(isEventOrProject ? R.string.eventBought : R.string.obtained, showCard(i, s, CardAnimator.ShowCardType.OBTAINED, isOld));
     }
 
     /**
@@ -1409,8 +1458,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param s player number, as a string
      * @return a message, either something like 'card trashed' from resources, or "&lt;playername&gt;: &lt;cardname&gt;"
      */
-    public String cardTrashed(int i, String s) {
-        return top.getString(R.string.trashed, showCard(i, s, CardAnimator.ShowCardType.TRASHED));
+    public String cardTrashed(int i, String s, boolean isOld) {
+        return top.getString(R.string.trashed, showCard(i, s, CardAnimator.ShowCardType.TRASHED, isOld));
     }
 
     /**
@@ -1419,20 +1468,21 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param s player number, as a string
      * @return a message, either something like 'card revealed' from resources, or "&lt;playername&gt;: &lt;cardname&gt;"
      */
-    public String cardRevealed(int i, String s) {
-        return top.getString(R.string.revealed, showCard(i, s, CardAnimator.ShowCardType.REVEALED));
+    public String cardRevealed(int i, String s, boolean isOld) {
+        return top.getString(R.string.revealed, showCard(i, s, CardAnimator.ShowCardType.REVEALED, isOld));
     }
-    public String cardRevealedFromHand(int i, String s) {
-        return top.getString(R.string.revealed_from_hand, showCard(i, s, CardAnimator.ShowCardType.REVEALED));
+    public String cardRevealedFromHand(int i, String s, boolean isOld) {
+        return top.getString(R.string.revealed_from_hand, showCard(i, s, CardAnimator.ShowCardType.REVEALED, isOld));
     }
     /**
      * Notify the user of a card played/revealed/... by a player.
      * @param card card index
      * @param playerInt player number, as a string
      * @param type how to show the card
+     * @param isOld whether it happened before the game was interrupted
      * @return "&lt;playername&gt;: &lt;cardname&gt;"
      */
-    public String showCard (int card, String playerInt, CardAnimator.ShowCardType type) {
+    private String showCard(int card, String playerInt, CardAnimator.ShowCardType type, boolean isOld) {
         int player = 0;
         MyCard c = GameTableViews.cardsInPlay.get(card);
         try {
@@ -1441,8 +1491,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             return "";
         }
         View anchor = deckStatus.getChildAt(player);
-        if (anchor != null) {
-            animator.showCard(anchor, c, type);
+        if (isOld) {
+            if (type == CardAnimator.ShowCardType.OBTAINED) {
+                if (oldGains.get(player) == null)
+                    oldGains.put(player, new ArrayList<MyCard>());
+                oldGains.get(player).add(c);
+            }
+        } else if (anchor != null) {
+            animator.showCard(anchor, c, type, false);
         }
 
         return players.getItem(player).name + ": " + c.name;

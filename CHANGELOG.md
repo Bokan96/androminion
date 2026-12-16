@@ -5,6 +5,8 @@
 Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 
 ### Added
+- **Continue an unfinished game** from the main menu, also after closing the app or restarting the phone. The cards, the log and the play time are the same as before. There is one saved game. Starting a new one asks first, and a finished game is removed. Games joined over the network aren't saved.
+- **Card glossary** in the main menu: all cards with their images, one tab per expansion. A click on a card shows its details. Cards without an image appear as tiles.
 - **Card images can be built into the app.** Set `cardImages.dir=<folder>` in `local.properties` and the build packs the `.jpg` files from that folder into the APK. Long-press a card to see its image. No images are included in this repository.
 - `dev.ps1`: Windows helper to build, run, take screenshots, read logs and simulate AI games from the command line.
 
@@ -26,11 +28,14 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **In-game help** matches the new layout in all 8 languages.
 
 ### Changed
+- The theme, the card style and the language can be changed during a game. They apply right away.
 - Card details show image and text by default. Cards without an image show text only.
 - Card details scroll when they don't fit on the screen.
 - **The Patrick AI is much stronger.** He counted every treasure twice and bought Victory cards far too early.
 
 ### Fixed: app
+- The arrow in Settings, About and Statistics led to the main menu and ended the game. Now it leads back to the game.
+- The game comes back if Android has closed the app in the background.
 - Game was lost about a minute after switching to another app ([#651]).
 - Game was lost when a tablet was rotated ([#694]).
 - "Connection failed!" when a game started before its server was ready ([#250]).
@@ -42,7 +47,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **Leaving a game** in the buy phase: the game kept playing in the background and could crash the app.
 - **Militia and similar attacks:** after an invalid choice, cards that should have been kept were discarded.
 - **Mine:** declining to trash a Treasure ([#619], [#638]).
-- **Loan / Venture:** discarding a card with a reaction, such as Faithful Hound ([#581]).
+- **Loan / Venture / Vassal:** discarding a card with a reaction, such as Faithful Hound ([#581]).
 - **Possession:** an AI controlling another player could play the same card forever and duplicate it.
 - **Patrick AI:** crash or endless game once a supply pile was empty ([#642]), and a crash with Prince in hand.
 - **Discard attacks:** AI crash when choosing which cards to keep ([#618], [#639]).
@@ -61,6 +66,8 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 
 ### Testing
 1,890 AI-only games and 960 games with a simulated human, across all expansions, ran without a crash. Before these changes, about 1 in 20 AI-only games crashed or froze.
+
+Also, 2,698 simulated games were stopped at a random point and continued in a new process. All of them were exactly the same as before.
 
 [#250]: https://github.com/mehtank/androminion/issues/250
 [#581]: https://github.com/mehtank/androminion/issues/581

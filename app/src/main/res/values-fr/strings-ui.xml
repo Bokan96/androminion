@@ -347,4 +347,20 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
 	]]>
     </string>
 	
+
+    <string name="continue_menu">Continuer</string>
+    <string name="continue_turn">Tour %1$s</string>
+    <string name="glossary_menu">Glossaire</string>
+    <string name="loading_game">Chargement de votre partie…</string>
+    <string name="cannot_continue">Cette partie ne peut pas être reprise. L\'application a sans doute été mise à jour depuis.</string>
+    <string name="replace_game">Vous avez une partie inachevée (tour %1$s). Elle sera supprimée si vous en commencez une nouvelle.</string>
+    <string name="glossary_basic">Cartes de base</string>
+    <string name="glossary_kingdom">Cartes Royaume</string>
+    <string name="glossary_events">Événements</string>
+    <string name="glossary_projects">Projets</string>
+    <string name="glossary_landmarks">Jalons</string>
+    <string name="glossary_ways">Voies</string>
+    <string name="glossary_boons">Aubaines</string>
+    <string name="glossary_hexes">Sortilèges</string>
+    <string name="glossary_other">Autres cartes</string>
 </resources>

@@ -1,0 +1,305 @@
+package com.vdom.core;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import com.vdom.comms.Event;
+import com.vdom.comms.Event.EType;
+import com.vdom.comms.Event.EventObject;
+import com.vdom.comms.GameStatus;
+
+/**
+ * An unfinished game in a file. It doesn't contain the cards on the table, but how the game started and all choices
+ * of the human player. With the same seed and the same choices, the engine arrives at exactly the same table again.
+ * To be sure, every choice is saved with a checksum of the table at that moment.
+ */
+public class GameRecord {
+    /** Starts the saved game instead of a new one, when it is the only argument of a new game. */
+    public static final String CONTINUE = "-continue";
+
+    private static final String VERSION = "androminion game 1";
+
+    private static File file;
+    private static GameRecord current;
+
+    private final long seed;
+    private final String[] args;
+    /** What happened in the game, see add(). */
+    private final List<String[]> steps = new ArrayList<String[]>();
+    private int position = 0;
+    private int turn = 1;
+    private long playTime = 0;
+    private String[] options;
+    private boolean closed = false;
+
+    private GameRecord(long seed, String[] args) {
+        this.seed = seed;
+        this.args = args;
+    }
+
+    /** @param file where games are saved, or null if they shouldn't be */
+    public static synchronized void setFile(File file) {
+        GameRecord.file = file;
+    }
+
+    /** @return the game that is being played, or null if it isn't saved */
+    public static synchronized GameRecord getCurrent() {
+        return current;
+    }
+
+    /** Replaces the saved game with a new one. */
+    static synchronized GameRecord start(long seed, String[] args) {
+        current = null;
+        if (file == null)
+            return null;
+        GameRecord record = new GameRecord(seed, args);
+        StringBuilder text = new StringBuilder(VERSION + "\nseed\t" + seed + "\n");
+        for (String arg : args)
+            text.append("arg\t").append(arg).append('\n');
+        try {
+            write(text.append("start\n").toString(), false);
+            current = record;
+        } catch (IOException e) {
+            e.printStackTrace();
+            file.delete();
+        }
+        return current;
+    }
+
+    /** Continues the saved game. */
+    static synchronized GameRecord resume() {
+        current = load(file);
+        return current;
+    }
+
+    /** Don't save what happens from now on, e.g. because the game is played over the network. */
+    static synchronized void stop() {
+        current = null;
+    }
+
+    /** @return the saved game, or null if there is none */
+    public static synchronized GameRecord load(File file) {
+        if (file == null || !file.exists())
+            return null;
+        try {
+            byte[] bytes = read(file);
+            // The last line is incomplete if the app was closed while it was written
+            int length = bytes.length;
+            while (length > 0 && bytes[length - 1] != '\n')
+                length--;
+            if (length < bytes.length) {
+                RandomAccessFile access = new RandomAccessFile(file, "rw");
+                access.setLength(length);
+                access.close();
+            }
+            return parse(new String(bytes, 0, length, "UTF-8").split("\n"));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    private static GameRecord parse(String[] lines) {
+        if (!lines[0].equals(VERSION))
+            return null;
+        long seed = Long.parseLong(lines[1].split("\t")[1]);
+        ArrayList<String> args = new ArrayList<String>();
+        int i = 2;
+        for (; !lines[i].equals("start"); i++)
+            args.add(lines[i].substring(lines[i].indexOf('\t') + 1));
+
+        GameRecord record = new GameRecord(seed, args.toArray(new String[0]));
+        for (i++; i < lines.length; i++) {
+            String[] step = lines[i].split("\t", -1);
+            if (step[0].equals("time")) {
+                record.playTime = Long.parseLong(step[1]);
+            } else if (step[0].equals("turn")) {
+                record.turn = Integer.parseInt(step[1]);
+            } else {
+                record.steps.add(step);
+            }
+        }
+        return record;
+    }
+
+    public long getSeed() {
+        return seed;
+    }
+
+    public String[] getArgs() {
+        return args.clone();
+    }
+
+    public synchronized int getTurn() {
+        return turn;
+    }
+
+    /** The player has to choose something in this turn. */
+    synchronized void setTurn(int turn) {
+        if (turn != this.turn) {
+            this.turn = turn;
+            append("turn\t" + turn);
+        }
+    }
+
+    /** @return how long the game has been played, in milliseconds */
+    public synchronized long getPlayTime() {
+        return playTime;
+    }
+
+    public synchronized void setPlayTime(long playTime) {
+        this.playTime = playTime;
+        append("time\t" + playTime);
+    }
+
+    /** @return whether there are choices left that were made before the game was interrupted */
+    synchronized boolean hasChoices() {
+        for (int i = position; i < steps.size(); i++) {
+            if (steps.get(i)[0].equals("choice"))
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * @param checksum see getChecksum()
+     * @return what the player chose before the game was interrupted, or null if the saved game doesn't fit
+     */
+    synchronized Event nextChoice(int checksum) {
+        try {
+            return readChoice(checksum);
+        } catch (RuntimeException e) { // the file is damaged
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    private Event readChoice(int checksum) {
+        while (position < steps.size()) {
+            String[] step = steps.get(position++);
+            if (step[0].equals("options")) {
+                applyOptions(step);
+                continue;
+            }
+            if (Integer.parseInt(step[1]) != checksum)
+                return null;
+            Event choice = new Event(EType.valueOf(step[2])).setInteger(Integer.parseInt(step[3])).setBoolean(step[4].equals("1"));
+            if (!step[5].equals("-")) {
+                String[] numbers = step[5].isEmpty() ? new String[0] : step[5].split(",");
+                int[] is = new int[numbers.length];
+                for (int i = 0; i < is.length; i++)
+                    is[i] = Integer.parseInt(numbers[i]);
+                choice.setObject(new EventObject(is));
+            }
+            return choice;
+        }
+        return null;
+    }
+
+    /** Options that were changed after the last choice. */
+    synchronized void applyLastOptions() {
+        while (position < steps.size()) {
+            String[] step = steps.get(position++);
+            if (step[0].equals("options"))
+                applyOptions(step);
+        }
+    }
+
+    private void applyOptions(String[] step) {
+        options = Arrays.copyOfRange(step, 1, step.length);
+        Game.processUserPrefArgs(options);
+    }
+
+    synchronized void addChoice(int checksum, Event choice) {
+        StringBuilder numbers = new StringBuilder();
+        if (choice.o == null || choice.o.is == null) {
+            numbers.append('-');
+        } else {
+            for (int i : choice.o.is)
+                numbers.append(numbers.length() > 0 ? "," : "").append(i);
+        }
+        append("choice\t" + checksum + "\t" + choice.t.name() + "\t" + choice.i + "\t" + (choice.b ? 1 : 0) + "\t" + numbers);
+    }
+
+    /** The player has changed the options during the game. They have an effect from the next choice on. */
+    public synchronized void setOptions(String[] args) {
+        if (Arrays.equals(args, options))
+            return;
+        options = args.clone();
+        Game.processUserPrefArgs(options);
+        StringBuilder line = new StringBuilder("options");
+        for (String arg : args)
+            line.append('\t').append(arg);
+        append(line.toString());
+    }
+
+    /** The game is over, or can't be continued. */
+    synchronized void delete() {
+        closed = true;
+        synchronized (GameRecord.class) {
+            if (current == this) {
+                current = null;
+                file.delete();
+            }
+        }
+    }
+
+    private void append(String line) {
+        synchronized (GameRecord.class) {
+            if (closed || current != this)
+                return; // another game has been started in the meantime
+            try {
+                write(line + "\n", true);
+            } catch (IOException e) {
+                e.printStackTrace();
+                delete(); // a game with a gap can't be restored
+            }
+        }
+    }
+
+    private static void write(String text, boolean append) throws IOException {
+        FileOutputStream out = new FileOutputStream(file, append);
+        try {
+            out.write(text.getBytes("UTF-8"));
+        } finally {
+            out.close();
+        }
+    }
+
+    private static byte[] read(File file) throws IOException {
+        InputStream in = new FileInputStream(file);
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            for (int n = in.read(buffer); n >= 0; n = in.read(buffer))
+                bytes.write(buffer, 0, n);
+            return bytes.toByteArray();
+        } finally {
+            in.close();
+        }
+    }
+
+    /** @return a number that depends on everything that is on the table and on what the player has to choose */
+    static int getChecksum(GameStatus gs, Event question) {
+        int checksum = question.t.name().hashCode();
+        for (int[] numbers : new int[][] { gs.turnCounts, gs.turnStatus, gs.supplySizes, gs.deckSizes, gs.handSizes, gs.numCards,
+                gs.myHand, gs.playedCards, gs.trashPile, gs.myTavern, gs.myExile, gs.costs, gs.victoryTokens, gs.debtTokens,
+                gs.guildsCoinTokens, gs.villagers, { question.i, question.b ? 1 : 0 } })
+            checksum = checksum * 31 + Arrays.hashCode(numbers);
+        if (question.o != null && question.o.sco != null)
+            checksum = checksum * 31 + question.o.sco.allowedCards.hashCode() + question.o.sco.pickType.name().hashCode();
+        if (question.o != null && question.o.os != null)
+            checksum = checksum * 31 + question.o.os.length;
+        if (question.o != null && question.o.is != null)
+            checksum = checksum * 31 + Arrays.hashCode(question.o.is);
+        return checksum;
+    }
+}

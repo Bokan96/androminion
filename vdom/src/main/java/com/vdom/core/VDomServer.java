@@ -2,6 +2,8 @@ package com.vdom.core;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
@@ -35,13 +37,17 @@ public class VDomServer implements EventHandler {
         private static final String TAG = "GameStarter";
 
         private String[] args;
-        public GameStarter(String[] args) {
+        private long seed;
+        public GameStarter(String[] args, long seed) {
             this.args = args;
+            this.seed = seed;
         }
         @Override
         public void run() {
             isRunning = true;
+            waitForLastGame();
             try {
+                Game.setSeed(seed);
                 Game.go(args, false); // don't call main(), which is only for commandline calling and catches the ExitException which /we want to handle here/.
             } catch (ExitException e) {
                 debug("Game exception!");
@@ -57,6 +63,21 @@ public class VDomServer implements EventHandler {
             if (isCurrentGame()) {
                 isRunning = false;
                 endGame();
+            }
+        }
+
+        /** Games share a lot of static fields. If the last one is still running, it would disturb this one. */
+        private void waitForLastGame() {
+            synchronized (VDomServer.class) {
+                Thread last = lastGame;
+                lastGame = Thread.currentThread();
+                if (last == null)
+                    return;
+                try {
+                    last.join(10000);
+                } catch (InterruptedException e) {
+                    // start anyway
+                }
             }
         }
 
@@ -84,6 +105,8 @@ public class VDomServer implements EventHandler {
     String gameType;
     ArrayList<String> gamePlayers = new ArrayList<String>();
     ArrayList<RemotePlayer> remotePlayers = new ArrayList<RemotePlayer>();
+
+    private static Thread lastGame;
 
     volatile Thread gt;
     boolean isStarted = false;
@@ -229,8 +252,17 @@ public class VDomServer implements EventHandler {
            } catch (Exception e) {}
            }
            */
+        endGame(); // the player may have left the last game only a moment ago
         gamePlayers.clear();
         remotePlayers.clear();
+
+        long seed = new Random().nextLong();
+        boolean continued = args[0].equals(GameRecord.CONTINUE);
+        if (continued) {
+            GameRecord record = GameRecord.resume();
+            args = record.getArgs();
+            seed = record.getSeed();
+        }
 
         ArrayList<String> gameArgs = new ArrayList<String>();
 
@@ -252,9 +284,16 @@ public class VDomServer implements EventHandler {
                 gameArgs.add(args[i]);
             }
         }
+        if (!continued) {
+            // After the random players have got their names. Games of several people can't be continued.
+            if (Collections.frequency(Arrays.asList(args), remotePlayerString) == 1)
+                GameRecord.start(seed, args);
+            else
+                GameRecord.stop();
+        }
         waitingPlayers = new CountDownLatch(1); // TODO: how many humans are there?
         isStarted = true;
-        gt = new Thread(new GameStarter(gameArgs.toArray(new String[0])));
+        gt = new Thread(new GameStarter(gameArgs.toArray(new String[0]), seed));
         gt.start();
         //    try {
         //        Thread.sleep(1000); // Made obsolete by CountDownLatch

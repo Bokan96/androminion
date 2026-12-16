@@ -18,7 +18,7 @@ import java.util.*;
  */
 public class CardSet {
 	
-	public static Random rand = new Random(System.currentTimeMillis());
+	public static Random rand = Game.newRandom();
 	private static final Map<GameType, CardSet> CardSetMap = new HashMap<GameType, CardSet>();
 
 	public static final GameType defaultGameType = GameType.Random;

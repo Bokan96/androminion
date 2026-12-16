@@ -7,12 +7,17 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
+import android.content.res.TypedArray;
 import android.os.Bundle;
 import android.text.Html;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
+import android.text.style.RelativeSizeSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -27,6 +32,8 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
 import com.mehtank.androminion.util.ThemeSetter;
+
+import com.vdom.core.GameRecord;
 
 /**
  * Start screen of the application, showing a menu.
@@ -156,6 +163,35 @@ OnStartGameListener {
         }
     }
 
+    /** Shows the button for the unfinished game, if there is one. */
+    private void updateContinueButton() {
+        Button continueButton = (Button) findViewById(R.id.but_continue);
+        Button startButton = (Button) findViewById(R.id.but_start);
+        if (continueButton == null)
+            return; // this menu closes right away, see onCreate()
+        GameRecord game = GameRecord.load(GameActivity.getSavedGame(this));
+        continueButton.setVisibility(game != null ? View.VISIBLE : View.GONE);
+        if (game != null) {
+            SpannableStringBuilder text = new SpannableStringBuilder(getString(R.string.continue_menu)).append("\n");
+            int start = text.length();
+            text.append(getString(R.string.continue_turn, "" + game.getTurn()));
+            text.setSpan(new RelativeSizeSpan(0.75f), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            continueButton.setText(text);
+        }
+        startButton.setBackgroundResource(game != null ? R.drawable.button_outline : R.drawable.button_primary);
+        TypedArray colors = obtainStyledAttributes(new int[] { game != null ? R.attr.buttonTextColors : R.attr.buttonPrimaryTextColors });
+        startButton.setTextColor(colors.getColorStateList(0));
+        colors.recycle();
+    }
+
+    public void onClickContinue(View view) {
+        startActivity(new Intent(this, GameActivity.class).putExtra(GameActivity.EXTRA_CONTINUE, true));
+    }
+
+    public void onClickGlossary(View view) {
+        startActivity(new Intent(this, GlossaryActivity.class));
+    }
+
     public void onClickStats(View view) {
         startActivity(new Intent(this, StatisticsActivity.class));
     }
@@ -242,5 +278,6 @@ OnStartGameListener {
         super.onResume();
         ThemeSetter.setTheme(this, true);
         ThemeSetter.setLanguage(this);
+        updateContinueButton();
     }
 }

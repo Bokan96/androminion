@@ -29,6 +29,9 @@ import com.vdom.api.GameEvent;
 public class Event implements Serializable{
     private static final long serialVersionUID = -590316466543954582L;
 
+    /** Happened before the game was interrupted. It is only sent again for the log. */
+    public boolean isOld;
+
     public static class EventObject implements Serializable {
         private static final long serialVersionUID = 6832528588406201248L;
 
@@ -280,6 +283,13 @@ public class Event implements Serializable{
          * @param o has its int[] set to the card indices (into gameTable.cardsInPlay) that are to be ordered.
          */
         ORDERCARDS,
+
+        /**
+         * An interrupted game has been restored, and goes on from here.
+         * Sent from RemotePlayer to GameActivity. <br>
+         * b: false if it can't be restored, then the game ends
+         */
+        CONTINUED,
         /**
          * CARDORDER
          *

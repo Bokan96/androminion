@@ -149,5 +149,21 @@
         <string name="game_type_preset">Настройка</string>
         <string name="game_type_last">Последняя сыгранная</string>
         <string name="game_type_specified">Указать карты</string>
+
+    <string name="continue_menu">Продолжить</string>
+    <string name="continue_turn">Ход %1$s</string>
+    <string name="glossary_menu">Список карт</string>
+    <string name="loading_game">Загрузка игры…</string>
+    <string name="cannot_continue">Эту игру нельзя продолжить. Вероятно, приложение с тех пор обновилось.</string>
+    <string name="replace_game">У Вас есть неоконченная игра (ход %1$s). Если начать новую, она будет удалена.</string>
+    <string name="glossary_basic">Базовые карты</string>
+    <string name="glossary_kingdom">Карты Королевства</string>
+    <string name="glossary_events">События</string>
+    <string name="glossary_projects">Проекты</string>
+    <string name="glossary_landmarks">Достопримечательности</string>
+    <string name="glossary_ways">Пути</string>
+    <string name="glossary_boons">Дары</string>
+    <string name="glossary_hexes">Проклятия</string>
+    <string name="glossary_other">Другие карты</string>
 </resources>
 

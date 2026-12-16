@@ -350,4 +350,20 @@
 	]]>
     </string>
 	
+
+    <string name="continue_menu">Continue</string>
+    <string name="continue_turn">Turn %1$s</string>
+    <string name="glossary_menu">Glossary</string>
+    <string name="loading_game">Loading your game…</string>
+    <string name="cannot_continue">This game can\'t be continued. The app has probably been updated since you played it.</string>
+    <string name="replace_game">You have an unfinished game (turn %1$s). Starting a new game deletes it.</string>
+    <string name="glossary_basic">Basic cards</string>
+    <string name="glossary_kingdom">Kingdom cards</string>
+    <string name="glossary_events">Events</string>
+    <string name="glossary_projects">Projects</string>
+    <string name="glossary_landmarks">Landmarks</string>
+    <string name="glossary_ways">Ways</string>
+    <string name="glossary_boons">Boons</string>
+    <string name="glossary_hexes">Hexes</string>
+    <string name="glossary_other">Other cards</string>
 </resources>
