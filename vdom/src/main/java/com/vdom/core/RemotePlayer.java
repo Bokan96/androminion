@@ -59,7 +59,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     private Thread gameThread = null; // vdom-engine-thread
     private int dieTries = 0; // How often we tried to kill the vdom-thread
     private GameRecord record; // null if this game isn't saved
-    private boolean restoring = false; // The choices still come from the record
+    private boolean restoring = false; // The choices still come from the record, and the app waits for CONTINUED
     private volatile boolean killed = false; // The player has left, so the thread of this game has to end
 
     /** Ends the thread of this game if the player has left. Only call this from the game thread. */
@@ -694,7 +694,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         setupCardsInPlay(context);
         gameThread = Thread.currentThread();
         record = GameRecord.getCurrent();
-        restoring = record != null && record.hasChoices();
+        restoring = record != null && record.isContinued();
 
         allPlayers.clear();
         myPort = connect();

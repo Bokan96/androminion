@@ -27,6 +27,8 @@ public class CardGroup extends BaseAdapter {
     public enum Layout {
         /** Cost, name and pile count next to each other */
         WIDE(R.layout.view_card, 4.8f, false),
+        /** The same, with the rules below, for the style Tiles with rules text */
+        RULES(R.layout.view_card, 11, false),
         /** Cost and pile count below the name, for the basic cards */
         COMPACT(R.layout.view_card_compact, 4.8f, false),
         /** Small squares for the piles in the Condensed style */

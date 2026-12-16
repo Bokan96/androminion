@@ -47,6 +47,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.lifecycle.Lifecycle;
 import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
@@ -262,8 +263,17 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	private String getAppearance() {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-		return ThemeSetter.getAppearance(this) + prefs.getString("viewstyle", "")
+		return ThemeSetter.getAppearance(this)
 				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", false) + prefs.getBoolean("one_turn_logs", false);
+	}
+
+	/** If it is necessary after a change of the settings, builds the screen again and continues the game there. */
+	private boolean restartForAppearance() {
+		if (!gameRunning || restoring || GameRecord.getCurrent() == null || getAppearance().equals(appearance))
+			return false;
+		applyOptions();
+		recreate();
+		return true;
 	}
 
 	/** Options like quick play can be changed during a game. */
@@ -332,11 +342,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				insetsController.show(WindowInsetsCompat.Type.statusBars());
 			}
 		}
-		if (gameRunning && !restoring && GameRecord.getCurrent() != null && !getAppearance().equals(appearance)) {
-			applyOptions();
-			recreate(); // and continue the game on the new screen
+		if (gt.isCardStyleOutdated())
+			gt.applyCardStyle();
+		if (restartForAppearance())
 			return;
-		}
 		if (gameRunning && !restoring) {
 			applyOptions();
 			gt.resumeGameTimer();
@@ -653,6 +662,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				GameRecord record = GameRecord.getCurrent();
 				if (record != null)
 					gt.setPlayTime(record.getPlayTime());
+				// The settings could be changed in the meantime. If they are still open, onResume() takes care of it.
+				if (getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED) && restartForAppearance())
+					break;
 				applyOptions();
 				gt.finishRestoring();
 				nosplash();

@@ -53,6 +53,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - Names with letters such as "Č" or "É" were sorted after "Z".
 
 ### Fixed: crashes and freezes
+- **Changing the card style or the theme before the first choice of a game** ended in an endless "Loading your game…". The same happened when such a game was continued.
 - **Leaving a game** in the buy phase: the game kept playing in the background and could crash the app.
 - **Militia and similar attacks:** after an invalid choice, cards that should have been kept were discarded.
 - **Mine:** declining to trash a Treasure ([#619], [#638]).

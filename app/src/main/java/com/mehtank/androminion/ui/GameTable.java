@@ -79,6 +79,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private View turnBar;
     private View logButton;
     private int cardsInPlay;
+    private String cardStyle;
     LinearLayout gameOver;
     ScrollView gameOverScroll;
 
@@ -246,14 +247,33 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         eventPileGV.setOnItemClickListener(this);
         eventPileGV.setOnItemLongClickListener(this);
 
-        if (CardView.hasSmallTiles(top)) {
-            boolean pictures = CardView.hasPictures(top);
-            for (CardGroup piles : new CardGroup[] { supplyPile, nonSupplyPile, prizePile })
-                piles.setLayout(pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
-            eventPile.setLayout(pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE_LOW);
-            for (GridView grid : new GridView[] { supplyPileGV, nonSupplyPileGV, prizePileGV, eventPileGV })
-                ((BoardGridView) grid).setColumns(R.integer.columns_squares);
-        }
+        applyCardStyle();
+    }
+
+    /** Shows the board in the card style from the settings. It can be changed during a game. */
+    public void applyCardStyle() {
+        boolean small = CardView.hasSmallTiles(top);
+        boolean pictures = CardView.hasPictures(top);
+        cardStyle = CardView.getStyle(top);
+
+        supplyPile.setLayout(!small ? CardGroup.Layout.RULES : pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
+        eventPile.setLayout(!small ? CardGroup.Layout.RULES : pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE_LOW);
+        for (CardGroup piles : new CardGroup[] { nonSupplyPile, prizePile })
+            piles.setLayout(!small ? CardGroup.Layout.COMPACT : pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
+
+        for (GridView grid : new GridView[] { supplyPileGV, eventPileGV })
+            ((BoardGridView) grid).setColumns(small ? R.integer.columns_squares : R.integer.columns_kingdom);
+        for (GridView grid : new GridView[] { nonSupplyPileGV, prizePileGV })
+            ((BoardGridView) grid).setColumns(small ? R.integer.columns_squares : R.integer.columns_cards);
+        for (GridView grid : new GridView[] { supplyPileGV, eventPileGV, nonSupplyPileGV, prizePileGV })
+            ((BoardGridView) grid).recreateTiles();
+        if (board != null)
+            arrangeExtraPiles();
+    }
+
+    /** @return whether the card style in the settings is another one than on the board */
+    public boolean isCardStyleOutdated() {
+        return !CardView.getStyle(top).equals(cardStyle);
     }
 
     /**
@@ -561,10 +581,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * they share a row if they fit.
      */
     private void arrangeExtraPiles() {
-        if (!CardView.hasSmallTiles(top))
-            return;
         int columns = getResources().getInteger(R.integer.columns_squares);
-        boolean oneRow = board.getWidth() > 0
+        boolean oneRow = CardView.hasSmallTiles(top) && board.getWidth() > 0
                 && eventPile.getCount() + nonSupplyPile.getCount() + prizePile.getCount() <= columns;
         int gap = getResources().getDimensionPixelSize(R.dimen.margin_cards);
         int tile = (board.getWidth() - board.getPaddingLeft() - board.getPaddingRight() - (columns - 1) * gap) / columns;
@@ -576,7 +594,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             lp.width = oneRow ? Math.max(1, count) * (tile + gap) - gap : LayoutParams.MATCH_PARENT;
             lp.rightMargin = oneRow ? gap : 0;
             grid.setLayoutParams(lp);
-            grid.setNumColumns(oneRow ? Math.max(1, count) : columns);
+            if (oneRow)
+                grid.setNumColumns(Math.max(1, count));
+            else
+                ((BoardGridView) grid).resetColumns();
         }
     }
 

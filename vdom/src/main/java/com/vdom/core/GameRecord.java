@@ -39,6 +39,7 @@ public class GameRecord {
     private long playTime = 0;
     private String[] options;
     private boolean closed = false;
+    private boolean continued = false;
 
     private GameRecord(long seed, String[] args) {
         this.seed = seed;
@@ -77,6 +78,8 @@ public class GameRecord {
     /** Continues the saved game. */
     static synchronized GameRecord resume() {
         current = load(file);
+        if (current != null)
+            current.continued = true;
         return current;
     }
 
@@ -158,6 +161,11 @@ public class GameRecord {
     public synchronized void setPlayTime(long playTime) {
         this.playTime = playTime;
         append("time\t" + playTime);
+    }
+
+    /** @return whether this game was interrupted before. It may not have any choices yet. */
+    boolean isContinued() {
+        return continued;
     }
 
     /** @return whether there are choices left that were made before the game was interrupted */

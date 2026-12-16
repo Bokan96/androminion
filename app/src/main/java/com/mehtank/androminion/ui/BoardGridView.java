@@ -25,17 +25,25 @@ public class BoardGridView extends GridView {
     /** @param columnsId the integer resource with the number of columns */
     public void setColumns(int columnsId) {
         this.columnsId = columnsId;
-        setNumColumns(getResources().getInteger(columnsId));
+        resetColumns();
+    }
+
+    public void resetColumns() {
+        if (columnsId != 0)
+            setNumColumns(getResources().getInteger(columnsId));
+    }
+
+    /** Creates all tiles again, because they look different now. */
+    public void recreateTiles() {
+        setAdapter(getAdapter());
     }
 
     /** The game isn't restarted when a tablet is rotated or a foldable is opened, so update the tiles here. */
     @Override
     protected void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        if (columnsId != 0) {
-            setNumColumns(getResources().getInteger(columnsId));
-        }
-        setAdapter(getAdapter()); // creates the tiles again, in case the size of text and dp has changed
+        resetColumns();
+        recreateTiles(); // in case the size of text and dp has changed
     }
 
     @Override

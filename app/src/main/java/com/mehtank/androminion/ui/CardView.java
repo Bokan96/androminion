@@ -61,7 +61,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private TextView cardDesc;
     private PlayerAdapter players;
 
-    private static final float HEIGHT_WITH_RULES = 11;
     /** Space for the name above a picture */
     private static final float NAME_HEIGHT = 3.2f;
     /** How far a selected card in a row sticks out */
@@ -69,7 +68,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
     private CardGroup.Layout layout;
     private SymbolsView symbols;
-    private boolean showRules;
     private boolean shaded;
     private TileDrawable tile;
     private int specialBorderColor;
@@ -142,7 +140,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         layout = parent != null ? parent.getLayout() : CardGroup.Layout.WIDE;
-        showRules = layout == CardGroup.Layout.WIDE && "viewstyle-descriptive".equals(getStyle(context));
         showimages = prefs.getString("showimages", context.getString(R.string.showimages_pref_default));
         wikilink = prefs.getBoolean("wikilink", false);
 
@@ -162,6 +159,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         checked = (TextView) findViewById(R.id.checked);
         cardDesc = (TextView) findViewById(R.id.cardDesc);
 
+        if (cardDesc != null)
+            cardDesc.setVisibility(layout == CardGroup.Layout.RULES ? VISIBLE : GONE);
         cardBox.getLayoutParams().height = getTileHeight(getResources(), layout.height);
         tile = new TileDrawable(getResources().getDisplayMetrics().density);
         cardBox.setBackground(tile);
@@ -260,13 +259,14 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return state.c.name.equals(other.state.c.name) && state.shade == other.state.shade;
     }
 
-    private static String getStyle(Context context) {
+    /** @return the key of the card style in the settings */
+    public static String getStyle(Context context) {
         return PreferenceManager.getDefaultSharedPreferences(context).getString("viewstyle", context.getString(R.string.pref_viewstyle_default));
     }
 
-    /** @return whether the piles are small squares, with symbols or with pictures */
+    /** @return whether the piles are small squares, with symbols or with pictures, and not wide tiles with the rules */
     public static boolean hasSmallTiles(Context context) {
-        return "viewstyle-condensed".equals(getStyle(context)) || "viewstyle-images".equals(getStyle(context));
+        return !"viewstyle-descriptive".equals(getStyle(context));
     }
 
     public static boolean hasPictures(Context context) {
@@ -616,24 +616,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         state = s;
         setCard(s.c);
         setChecked(s.opened, s.order, s.indicator);
-        setOnTable(s.onTable);
+        updateCount();
         if (s.shade)
             shade(true);
         else
             shade(false);
-    }
-
-    void setOnTable(boolean onTable) {
-        updateCount();
-        if (cardDesc != null) {
-            boolean rules = onTable && showRules;
-            cardDesc.setVisibility(rules ? VISIBLE : GONE);
-            int height = getTileHeight(getResources(), rules ? HEIGHT_WITH_RULES : layout.height);
-            if (cardBox.getLayoutParams().height != height) {
-                cardBox.getLayoutParams().height = height;
-                cardBox.requestLayout();
-            }
-        }
     }
 
     public CardState getState() {
