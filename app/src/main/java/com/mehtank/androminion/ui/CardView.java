@@ -3,9 +3,7 @@ package com.mehtank.androminion.ui;
 import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Locale;
-import java.util.StringTokenizer;
 
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
@@ -13,21 +11,20 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnLongClickListener;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
-import android.text.method.LinkMovementMethod;
 
+import androidx.documentfile.provider.DocumentFile;
 import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
@@ -282,7 +279,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return getThemeColor(getContext(), attribute);
     }
 
-    private static int getThemeColor(Context context, int attribute) {
+    static int getThemeColor(Context context, int attribute) {
         TypedValue value = new TypedValue();
         context.getTheme().resolveAttribute(attribute, value, true);
         return value.data;
@@ -635,100 +632,32 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         }
         HapticFeedback.vibrate(getContext(), AlertType.LONGCLICK);
 
-        String str = cardView.getCard().originalSafeName;
-        str = str.toLowerCase(Locale.US);
-        StringTokenizer st = new StringTokenizer(str, " ", false);
-        StringBuilder filename = new StringBuilder();
-        while (st.hasMoreElements())
-            filename.append(st.nextElement());
-
-        View v;
-
-        var imgName = filename + ".jpg";
-        final ImageView cardImage = loadCardImage(cardView.getCard(), imgName);
-
-        final LinearLayout ll = new LinearLayout(view.getContext());
-        ll.setOrientation(LinearLayout.VERTICAL);
-        ll.setGravity(Gravity.CENTER);
-
-        TextView textView = new TextView(view.getContext());
-        //textView.setPadding(15, 0, 15, 5);
-        textView.setPadding(30, 10, 30, 5);
-        textView.setGravity(Gravity.CENTER);
-        String text = GetCardTypeString(cardView.getCard());
-
-        if (cardView.getCard().expansion != null && cardView.getCard().expansion.length() != 0) {
-            Card card = Cards.cardNameToCard.get(cardView.getCard().originalSafeName);
-            text += " (" + Strings.getCardExpansion(card) + ")";
-        }
-
-        text += "\n";
-        text += cardView.getCard().desc;
-        textView.setText(text);
-
-        boolean showImage = cardImage != null && (showimages.equals("Image") || showimages.equals("Both"));
-        if (showImage)
-            ll.addView(cardImage);
-        boolean addText = !showImage || showimages.equals("Both");
-        if (addText)
-            ll.addView(textView);
-
-        String extraDescription = getExtraDescription();
-        if (!extraDescription.isEmpty()) {
-            TextView extraTextView = new TextView(view.getContext());
-            extraTextView.setPadding(30, 10, 30, 5);
-            extraTextView.setGravity(Gravity.CENTER);
-            extraTextView.setText(extraDescription);
-            ll.addView(extraTextView);
-        }
-
-        String englishName = null;
-
+        MyCard card = cardView.getCard();
         boolean isEnglish = "en".equals(getResources().getConfiguration().locale.getLanguage());
-        boolean showEnglishNames = PreferenceManager.getDefaultSharedPreferences(view.getContext()).getBoolean("showenglishnames", false);
-
-        if (wikilink || (!isEnglish && showEnglishNames)) {
-            int cardNameStringId = getId(cardView.getCard().originalSafeName + "_name", R.string.class);
-            englishName = getLocaleStringResource(new Locale("en"), cardNameStringId, this.getContext());
+        boolean showEnglishName = !isEnglish && PreferenceManager.getDefaultSharedPreferences(getContext()).getBoolean("showenglishnames", false);
+        String englishName = null;
+        if (wikilink || showEnglishName) {
+            int cardNameStringId = getId(card.originalSafeName + "_name", R.string.class);
+            englishName = getLocaleStringResource(new Locale("en"), cardNameStringId, getContext());
         }
 
-        if (wikilink) {
-            TextView linkView = new TextView(view.getContext());
-            String str2 = englishName.replace(" ", "_");
-            text = "<a href=\"http://wiki.dominionstrategy.com/index.php/" + str2 + "\">" + view.getContext().getString(R.string.card_more_info) + "</a>";
-            linkView.setClickable(true);
-            linkView.setMovementMethod(LinkMovementMethod.getInstance());
-            linkView.setText(android.text.Html.fromHtml(text));
-            linkView.setGravity(Gravity.CENTER);
-            ll.addView(linkView);
+        Drawable image = "Text".equals(showimages) ? null : loadCardImage(card);
+        // The name is on the image, but in English
+        String name = image != null && isEnglish ? null : showEnglishName ? card.name + " (" + englishName + ")" : card.name;
+
+        String type = null, text = "";
+        if (image == null || "Both".equals(showimages)) {
+            type = GetCardTypeString(card);
+            if (card.expansion != null && card.expansion.length() != 0)
+                type += " (" + Strings.getCardExpansion(Cards.cardNameToCard.get(card.originalSafeName)) + ")";
+            text = card.desc == null ? "" : card.desc.trim();
         }
-        // An image with a long description can be taller than the screen
-        ScrollView scroll = new ScrollView(view.getContext());
-        scroll.addView(ll);
-        v = scroll;
+        String extra = getExtraDescription().trim();
+        if (!extra.isEmpty())
+            text += (text.isEmpty() ? "" : "\n\n") + extra;
 
-        String title = cardView.getCard().name;
-        Log.d(TAG, "card title = " + title);
-
-        if (!isEnglish && showEnglishNames) {
-            title += " (" + englishName + ")";
-            Log.d(TAG, "card title now: " + title);
-        }
-
-        TextView titlev = new TextView(view.getContext());
-        titlev.setText(title);
-        titlev.setPadding(10, 10, 10, 10);
-        titlev.setTextSize(20);
-        titlev.setGravity(Gravity.CENTER);
-
-        AlertDialog ad = new AlertDialog.Builder(view.getContext())
-                //.setTitle(title)
-                .setCustomTitle(titlev)
-                .setView(v)
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
-        ad.getButton(AlertDialog.BUTTON_POSITIVE).setGravity(Gravity.CENTER);
-
+        String link = wikilink ? "http://wiki.dominionstrategy.com/index.php/" + englishName.replace(" ", "_") : null;
+        new CardPreview(view.getContext(), card, image, name, type, text, link).show();
         return true;
     }
 
@@ -736,33 +665,20 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
      * Finds the image for a card: first the images bundled with the app, then the ones in the game directory.
      * Returns null if there is no image.
      */
-    private ImageView loadCardImage(MyCard card, String fileName) {
-        ImageView im = new ImageView(getContext());
+    private Drawable loadCardImage(MyCard card) {
         String bundled = CardImages.find(getContext(), card);
         Bitmap bitmap = bundled == null ? null : FileManager.getBundledCardImage(getContext(), bundled);
-        if (bitmap != null) {
-            im.setImageBitmap(bitmap);
-        } else {
-            var df = FileManager.getImageFile(getContext(), fileName);
-            if (df == null || !df.exists())
-                return null;
-            im.setImageURI(df.getUri());
-        }
-        if (im.getDrawable() == null)
-            return null;
-        fitCardImage(im);
-        return im;
-    }
+        if (bitmap != null)
+            return new BitmapDrawable(getResources(), bitmap);
 
-    /** Scales a card image to fill most of the dialog's width, but at most half of the screen's height. */
-    private void fitCardImage(ImageView im) {
-        float wp = getResources().getDisplayMetrics().widthPixels;
-        float hp = getResources().getDisplayMetrics().heightPixels;
-        int width = im.getDrawable().getIntrinsicWidth();
-        int height = im.getDrawable().getIntrinsicHeight();
-        float zoom = Math.min(wp / width / 1.3f, hp / height / 2);
-        im.setLayoutParams(new LinearLayout.LayoutParams((int) (width * zoom), (int) (height * zoom)));
-        im.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        String fileName = card.originalSafeName.toLowerCase(Locale.US).replace(" ", "") + ".jpg";
+        DocumentFile file = FileManager.getImageFile(getContext(), fileName);
+        if (file == null || !file.exists())
+            return null;
+        ImageView view = new ImageView(getContext()); // can read a Uri
+        view.setImageURI(file.getUri());
+        Drawable image = view.getDrawable();
+        return image == null || image.getIntrinsicWidth() <= 0 || image.getIntrinsicHeight() <= 0 ? null : image;
     }
 
     private static String getLocaleStringResource(Locale requestedLocale, int resourceId, Context context) {
