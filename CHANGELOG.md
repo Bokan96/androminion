@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Hand order:** Victory cards are always last, after Actions, Treasures, Night cards and Curses. "Sort hand" is on by default.
+- **Discarded and trashed cards** are shown in the empty space between the piles and the cards in play when they fit there, instead of over the top of the board.
+
 ## 11.0b (2026-12-17)
 
 Changes since upstream `bf7cf3c4` (v10.00-prealpha).
