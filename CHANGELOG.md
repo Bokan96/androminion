@@ -6,7 +6,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 
 ### Added
 - **Continue an unfinished game** from the main menu, also after closing the app or restarting the phone. The cards, the log and the play time are the same as before. There is one saved game. Starting a new one asks first, and a finished game is removed.
-- **Card glossary** in the main menu: all cards with their images, one tab per expansion. A click on a card shows its details. Cards without an image appear as tiles. In other languages than English, the name is below the image.
+- **Card glossary** in the main menu: all cards with their images, one tab per expansion. A click on a card shows its details. Cards without an image appear as tiles. In other languages than English, the name is below the image. A search finds cards of all expansions by name, also the English one, or by rules text, without minding accents. Two filters show only cards of one cost or one type.
 - **Sound effects** for selecting and playing cards, Treasures, gained and trashed cards, shuffling, attacks on you, the start of your turn, and winning or losing. They have their own volume. Other players' turns are silent, except for attacks on you. Card, coin and sword sounds by [Kenney](https://www.kenney.nl) (CC0).
 - **Serbian** (Latin script). Card names and terms are the ones from the official Serbian edition where it has them.
 - **Card images can be built into the app.** Set `cardImages.dir=<folder>` in `local.properties` and the build packs the `.jpg` files from that folder into the APK. Long-press a card to see its image. No images are included in this repository.
@@ -20,7 +20,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **Your hand and the cards in play** are single rows of square tiles. Identical cards overlap when there are too many.
 - **Cards you can pick** have a bright edge, and all others are dimmed.
 - **Symbols for cards, actions and buys**, next to the existing coin. Cards in your hand and in play show what they give instead of what they cost. A symbol without a number means 1.
-- **Three card styles:** Condensed (small square tiles, 5 per row, with symbols), Images (the same size, with the card's picture instead of symbols) and Tiles with rules text. These replace the four old styles, and Settings shows what they look like. Images is only available if the app was built with card images, and cards without an image look like in Condensed.
+- **Three card styles:** Condensed (small square tiles, 5 per row, with symbols), Images (the same size, with the card's picture instead of symbols) and Tiles with rules text. These replace the four old styles, and Settings shows what they look like. Images is only available if the app was built with card images, and cards without an image look like in Condensed. In Images, your hand, the cards in play and the Treasure, Curse and Victory piles show their pictures too, with what a card gives on its picture.
 - **One top bar** shows the actions, buys and coins that are left.
 - **The buttons say what they do** ("Play Treasures", "Skip"), so the usual steps of a turn don't need an instruction. Special choices are still explained.
 - **The game log** opens with a button in the top bar and no longer takes up space on the board. Every turn is a tile in the colour of its player, without technical lines, and the same lines in a row are counted.
