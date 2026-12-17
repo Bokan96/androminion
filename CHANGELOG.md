@@ -11,6 +11,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **Serbian** (Latin script). Card names and terms are the ones from the official Serbian edition where it has them.
 - **Card images can be built into the app.** Set `cardImages.dir=<folder>` in `local.properties` and the build packs the `.jpg` files from that folder into the APK. Long-press a card to see its image. No images are included in this repository.
 - **Speed of computer players:** slow, normal or fast.
+- **Replay and Restart Game:** the game over screen has Replay, a new game with the same cards and players, and Main Menu. Restart Game in the menu does the same during a game, after asking.
 - **Play Treasures automatically:** plain Treasures are played without asking. It still asks if holding one back can matter, for example with Grand Market or Mint.
 - `dev.ps1`: Windows helper to build, run, take screenshots, read logs and simulate AI games from the command line.
 
@@ -24,7 +25,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **Three card styles:** Condensed (small square tiles, 5 per row, with symbols), Images (the same size, with the card's picture instead of symbols) and Tiles with rules text. These replace the four old styles, and Settings shows what they look like. Images is only available if the app was built with card images, and cards without an image look like in Condensed. In Images, your hand, the cards in play and the Treasure, Curse and Victory piles show their pictures too, with what a card gives on its picture. The basic cards show a part of their picture without the printed number.
 - **One top bar** shows the actions, buys and coins that are left, and your deck and discard pile with their number of cards. A tap on a pile shows its cards, each once with its number, so the order of the deck stays secret.
 - **The buttons say what they do** ("Play Treasures", "Skip"), so the usual steps of a turn don't need an instruction. Special choices are still explained.
-- **The game log** opens with a button in the top bar and no longer takes up space on the board. Every turn is a tile in the colour of its player, without technical lines, and the same lines in a row are counted.
+- **The game log** opens with a button in the top bar and no longer takes up space on the board. Every turn is a tile in the colour of its player, without technical lines, and the same lines in a row are counted. The cards bought in a turn are shown on the right as small tiles.
 - **Gained cards** stay next to each player's name until their next turn.
 - **Discarded and trashed cards** are shown for a few seconds, with one row per player. Not at the end of a turn, when everyone discards their hand. The slow messages for trashed cards are gone.
 - **Card details** fill the screen: the card in the middle, the game darkened behind it. A tap anywhere closes them. Holding a card for a quarter of a second is enough to open them.
@@ -36,11 +37,11 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **A sharp app icon** that fills the icon shape of current phones.
 - **Putting cards in order:** larger cards and clearer instructions.
 - **Tablets** show more cards per row, also after rotating, and have the buttons next to the hand.
-- **In-game help** matches the new layout in all languages.
 
 ### Changed
 - The theme, the card style, the language and the counters can be changed during a game. They apply right away.
-- The arrow at the top left of the game is gone. Leave a game with Back (twice) or with Quit in the menu.
+- The arrow at the top left of the game is gone. Leave a game with Back (twice) or with Main Menu in the menu.
+- **The menu during a game** only has Restart Game, How to Play, Settings and Main Menu (formerly Quit). The interface help is gone. About and Statistics are still in the main menu.
 - **28 settings instead of 47.** Removed: App bar (without it, the menu was missing in the game), Exit with back button (always on), Game log (it only hid the button), Download images (the address doesn't exist any more), Quick play (it made 118 kinds of choices, some of them badly), Skip needless reactions (always on), Action chains, Hide AI names, log files, Current turn only, the details for Castles and Victory tokens in the final log, the theme Light with dark app bar, and two of three Black Market options. Vibration is one switch, and the rule changes of six single cards are one switch, Old card rules. Images in your own folder still work.
 - **Join Game is gone.** The app could never host a game, and joining one on a PC could freeze it. The game now only listens on the phone itself, not in the whole Wi-Fi.
 - **End turn** doesn't ask "Are you sure?" if you can only afford Copper and Curse.
