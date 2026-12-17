@@ -308,6 +308,6 @@
     <string name="glossary_cost_potion">Sa napitkom</string>
     <string name="glossary_cost_debt">Sa dugom</string>
     <string name="glossary_no_results">Nema pronađenih karata</string>
-    <string name="pile_deck">Vaš špil (%1$s)</string>
-    <string name="pile_discard">Vaše odbačene karte (%1$s)</string>
+    <string name="pile_deck">Špil (%1$s)</string>
+    <string name="pile_discard">Odbačene karte (%1$s)</string>
 </resources>

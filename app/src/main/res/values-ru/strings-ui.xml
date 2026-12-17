@@ -177,7 +177,7 @@
     <string name="glossary_cost_potion">С Зельем</string>
     <string name="glossary_cost_debt">С долгом</string>
     <string name="glossary_no_results">Карты не найдены</string>
-    <string name="pile_deck">Ваша колода (%1$s)</string>
-    <string name="pile_discard">Ваш сброс (%1$s)</string>
+    <string name="pile_deck">Колода (%1$s)</string>
+    <string name="pile_discard">Сброс (%1$s)</string>
 </resources>
 

@@ -363,6 +363,6 @@
     <string name="glossary_cost_potion">Con Poción</string>
     <string name="glossary_cost_debt">Con Deuda</string>
     <string name="glossary_no_results">No se encontraron cartas</string>
-    <string name="pile_deck">Tu mazo (%1$s)</string>
-    <string name="pile_discard">Tu pila de descartes (%1$s)</string>
+    <string name="pile_deck">Mazo (%1$s)</string>
+    <string name="pile_discard">Pila de descartes (%1$s)</string>
 </resources>

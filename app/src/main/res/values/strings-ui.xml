@@ -379,6 +379,6 @@
     <string name="glossary_cost_potion">With Potion</string>
     <string name="glossary_cost_debt">With Debt</string>
     <string name="glossary_no_results">No cards found</string>
-    <string name="pile_deck">Your deck (%1$s)</string>
-    <string name="pile_discard">Your discard pile (%1$s)</string>
+    <string name="pile_deck">Deck (%1$s)</string>
+    <string name="pile_discard">Discard pile (%1$s)</string>
 </resources>
