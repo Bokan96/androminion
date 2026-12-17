@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A basic pile (Treasures, Curse, Victory cards) as a wide tile with a strip of the picture: the name on top,
-     everything else lies on the picture. Like view_card_picture.xml, with a single line for the name. -->
+<!-- A basic pile (Treasures, Curse, Victory cards) as a wide tile with a strip of the picture: the name and what
+     the card is worth on top, everything else lies on the picture. Like view_card_picture.xml, with a single line
+     for the name. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardBox"
@@ -11,16 +12,34 @@
     android:paddingLeft="11dp"
     android:paddingRight="6dp" >
 
-    <com.mehtank.androminion.ui.FittingTextView
-        android:id="@+id/name"
-        style="@style/style_cardview_name"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:paddingTop="2dp"
-        android:textSize="15sp" />
+        android:orientation="horizontal" >
+
+        <com.mehtank.androminion.ui.FittingTextView
+            android:id="@+id/name"
+            style="@style/style_cardview_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingTop="2dp"
+            android:textSize="15sp" />
+
+        <!-- What the card is worth: its coins or its victory points -->
+        <com.mehtank.androminion.ui.SymbolsView
+            android:id="@+id/symbols"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="2dp"
+            app:maxSymbolRows="1"
+            app:symbolSize="17sp" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -30,13 +49,10 @@
         android:gravity="bottom"
         android:orientation="horizontal" >
 
-        <com.mehtank.androminion.ui.SymbolsView
-            android:id="@+id/symbols"
+        <View
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            app:maxSymbolRows="2"
-            app:symbolSize="17sp" />
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <LinearLayout
             android:id="@+id/tokens"

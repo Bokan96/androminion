@@ -243,7 +243,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             tile.setArt(CardImages.getArt(getContext(), c), name.getLayoutParams().height, true);
         }
         if (symbols != null) {
-            symbols.setCard(layout.showsSymbols && !hasPicture ? Cards.cardNameToCard.get(c.originalSafeName) : null);
+            // A square with a picture has no room for symbols
+            boolean showSymbols = layout.showsSymbols && !(hasPicture && layout == CardGroup.Layout.PICTURE);
+            symbols.setCard(showSymbols ? Cards.cardNameToCard.get(c.originalSafeName) : null);
         }
 
         setTileColors(getContext(), tile, c);
