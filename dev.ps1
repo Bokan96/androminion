@@ -2,6 +2,8 @@
 Androminion developer launcher (Windows, command line only).
 
   .\dev.ps1 build                        Build the debug APK
+  .\dev.ps1 release <version>            Build the signed release APK, e.g. .\dev.ps1 release 11.0b
+                                         (the key is named by signing.properties in local.properties)
   .\dev.ps1 emulator                     Start the Android emulator (creates it the first time)
   .\dev.ps1 run                          Build, install and launch on the emulator or a USB phone
   .\dev.ps1 log                          Follow the app's log (Ctrl+C to stop)
@@ -16,7 +18,7 @@ JAVA_HOME and the Android SDK are set for this script only; system settings are 
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('help', 'build', 'emulator', 'devices', 'run', 'log', 'shot', 'sim')]
+    [ValidateSet('help', 'build', 'release', 'emulator', 'devices', 'run', 'log', 'shot', 'sim')]
     [string]$Command = 'help',
 
     [Parameter(Position = 1, ValueFromRemainingArguments = $true)]
@@ -67,7 +69,7 @@ if ($otherAdb -and $Command -in 'run', 'log', 'shot', 'devices') {
     Write-Warning "adb is already running from $($otherAdb[0].Path). If the device goes offline, run: & '$adb' kill-server"
 }
 
-$saved = @{ JAVA_HOME = $env:JAVA_HOME; ANDROID_HOME = $env:ANDROID_HOME }
+$saved = @{ JAVA_HOME = $env:JAVA_HOME; ANDROID_HOME = $env:ANDROID_HOME; VERSION_NAME = $env:VERSION_NAME }
 $env:JAVA_HOME = $jdk.FullName
 $env:ANDROID_HOME = $sdk
 try {
@@ -75,6 +77,18 @@ try {
         'build' {
             Invoke-Gradle @('assembleDebug')
             "APK: $Apk"
+        }
+        'release' {
+            if (-not $Rest.Count) { throw 'Give the version name, e.g. .\dev.ps1 release 11.0b' }
+            $version = $Rest[0]
+            $env:VERSION_NAME = $version # see app\build.gradle
+            Invoke-Gradle @('assembleRelease')
+            $release = Join-Path $PSScriptRoot "app\build\outputs\apk\release\Androminion_$version.apk"
+            $buildTools = Get-ChildItem "$sdk\build-tools" -Directory | Sort-Object Name | Select-Object -Last 1
+            & "$($buildTools.FullName)\apksigner.bat" verify --verbose --print-certs $release
+            Assert-Success 'Checking the signature'
+            "APK: $release"
+            "SHA-256: $((Get-FileHash $release -Algorithm SHA256).Hash)"
         }
         'devices' {
             & $adb devices -l
@@ -128,4 +142,5 @@ try {
 finally {
     $env:JAVA_HOME = $saved.JAVA_HOME
     $env:ANDROID_HOME = $saved.ANDROID_HOME
+    $env:VERSION_NAME = $saved.VERSION_NAME
 }

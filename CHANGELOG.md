@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 11.0b (2026-12-17)
 
 Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 

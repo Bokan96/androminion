@@ -10,6 +10,14 @@ if (localPropertiesFile.exists()) {
     localPropertiesFile.withReader('UTF-8') { localProperties.load(it) }
 }
 def cardImagesDir = localProperties.getProperty('cardImages.dir')
+
+// The key for release builds: from the file that signing.properties in local.properties names, kept outside the
+// repository, or else from the environment (SIGNING_STORE_PASSWORD and so on) with keystore.jks next to this file.
+def signingProperties = new Properties()
+def signingFile = localProperties.getProperty('signing.properties')
+if (signingFile && file(signingFile).isFile()) {
+    file(signingFile).withReader('UTF-8') { signingProperties.load(it) }
+}
 def cardImageAssets = layout.buildDirectory.dir('generated/cardImages')
 
 def bundleCardImages = tasks.register('bundleCardImages', Sync) {
@@ -48,10 +56,10 @@ android {
 
     signingConfigs {
         release {
-            storeFile file("keystore.jks")
-            storePassword System.getenv("SIGNING_STORE_PASSWORD")
-            keyAlias System.getenv("SIGNING_KEY_ALIAS")
-            keyPassword System.getenv("SIGNING_KEY_PASSWORD")
+            storeFile file(signingProperties.getProperty('storeFile', 'keystore.jks'))
+            storePassword signingProperties.getProperty('storePassword', System.getenv("SIGNING_STORE_PASSWORD"))
+            keyAlias signingProperties.getProperty('keyAlias', System.getenv("SIGNING_KEY_ALIAS"))
+            keyPassword signingProperties.getProperty('keyPassword', System.getenv("SIGNING_KEY_PASSWORD"))
         }
     }
 
