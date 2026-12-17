@@ -361,4 +361,6 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_cost_potion">Avec Potion</string>
     <string name="glossary_cost_debt">Avec Dette</string>
     <string name="glossary_no_results">Aucune carte trouvée</string>
+    <string name="pile_deck">Votre deck (%1$s)</string>
+    <string name="pile_discard">Votre défausse (%1$s)</string>
 </resources>

@@ -605,7 +605,10 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setArchive(getSetAsideColumnCardInts(player.archive, Cards.archive))
                 .setCrypt(getSetAsideColumnCardInts(player.crypt, Cards.crypt))
                 .setBlackMarket(arrayListToIntArr(player.game.GetBlackMarketPile()))
-                .setTrash(arrayListToIntArr(player.game.GetTrashPile()));
+                .setTrash(arrayListToIntArr(player.game.GetTrashPile()))
+                // Always the human player's own piles, also during the turns of others. Sorted copies, the piles stay as they are.
+                .setMyDeck(cardArrToIntArr(deck.sort(new Util.CardHandComparator())))
+                .setMyDiscard(cardArrToIntArr(discard.sort(new Util.CardHandComparator())));
 
         for (Card card : game.getCardsInGame(GetCardsInGameOptions.Placeholders, false)) {
             CardPile pile = game.getPile(card);

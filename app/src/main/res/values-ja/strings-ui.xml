@@ -199,4 +199,6 @@
     <string name="glossary_cost_potion">ポーション付き</string>
     <string name="glossary_cost_debt">負債付き</string>
     <string name="glossary_no_results">カードが見つかりません</string>
+    <string name="pile_deck">あなたの山札（%1$s）</string>
+    <string name="pile_discard">あなたの捨て札（%1$s）</string>
 </resources>

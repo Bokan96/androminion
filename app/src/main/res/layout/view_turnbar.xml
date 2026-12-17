@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The actions, buys and coins that are left, and the button for the log. It is in the app bar if there is one. -->
+<!-- The actions, buys and coins that are left, your deck and discard pile, and the button for the log.
+     It is in the app bar if there is one. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/turnBar"
     android:layout_width="match_parent"
@@ -40,6 +41,22 @@
         android:maxLines="1"
         android:text="@string/app_name"
         android:textSize="19sp" />
+
+    <!-- Your deck and discard pile with their number of cards. A tap shows their cards, see GameTable.setPiles(). -->
+
+    <TextView
+        android:id="@+id/myDeck"
+        style="@style/PileNumber"
+        android:background="@drawable/ic_pile_deck"
+        android:paddingRight="2dp"
+        android:textColor="@color/symbolVpLight" />
+
+    <TextView
+        android:id="@+id/myDiscard"
+        style="@style/PileNumber"
+        android:layout_marginRight="2dp"
+        android:background="@drawable/ic_pile_discard"
+        android:textColor="@color/coinText" />
 
     <ImageButton
         android:id="@+id/logButton"

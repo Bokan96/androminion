@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Your deck in the top bar: face-down cards. The number of cards is written on it, see GameTable. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp"
+    android:height="36dp"
+    android:viewportHeight="36"
+    android:viewportWidth="30" >
+
+    <path
+        android:fillColor="@color/cardBack"
+        android:pathData="M10,1.5h15.5a2.5,2.5 0 0 1 2.5,2.5v24a2.5,2.5 0 0 1 -2.5,2.5h-15.5a2.5,2.5 0 0 1 -2.5,-2.5v-24a2.5,2.5 0 0 1 2.5,-2.5z"
+        android:strokeColor="@color/cardBackEdge"
+        android:strokeWidth="1.5" />
+    <path
+        android:fillColor="@color/cardBack"
+        android:pathData="M4.5,5.5h15.5a2.5,2.5 0 0 1 2.5,2.5v24a2.5,2.5 0 0 1 -2.5,2.5h-15.5a2.5,2.5 0 0 1 -2.5,-2.5v-24a2.5,2.5 0 0 1 2.5,-2.5z"
+        android:strokeColor="@color/cardBackEdge"
+        android:strokeWidth="1.5" />
+    <!-- A thin frame on the back of the front card -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M6,8.5h12.5a1,1 0 0 1 1,1v21a1,1 0 0 1 -1,1h-12.5a1,1 0 0 1 -1,-1v-21a1,1 0 0 1 1,-1z"
+        android:strokeAlpha="0.55"
+        android:strokeColor="@color/cardBackEdge"
+        android:strokeWidth="0.8" />
+
+</vector>

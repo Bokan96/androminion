@@ -49,6 +49,9 @@ public class GameStatus implements Serializable {
     public int[] myArchive;
     public int[] myCrypt;
     public int[] trashPile;
+    /** Your own deck, sorted so that its order stays secret, and your own discard pile. Null in a status for the log only. */
+    public int[] myDeck;
+    public int[] myDiscard;
     public int[] blackMarketPile;
     public int[] blackMarketPileShuffled;
     public int[] turnStatus;
@@ -154,6 +157,8 @@ public class GameStatus implements Serializable {
     public GameStatus setCardCostModifier(int i) {cardCostModifier = i; return this;}
     public GameStatus setPotions(int i) {potions = i; return this;}
     public GameStatus setTrash(int[] is) {trashPile = is; return this;}
+    public GameStatus setMyDeck(int[] is) {myDeck = is; return this;}
+    public GameStatus setMyDiscard(int[] is) {myDiscard = is; return this;}
     public GameStatus setBlackMarket(int[] is) {blackMarketPile = is; return this;}
 
     public GameStatus addUpdatedCard(int cardId, Card card, int cost, int debtCost, int count) {

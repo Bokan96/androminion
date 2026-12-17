@@ -292,4 +292,6 @@
     <string name="glossary_cost_potion">Mit Trank</string>
     <string name="glossary_cost_debt">Mit Schulden</string>
     <string name="glossary_no_results">Keine Karten gefunden</string>
+    <string name="pile_deck">Dein Nachziehstapel (%1$s)</string>
+    <string name="pile_discard">Dein Ablagestapel (%1$s)</string>
 </resources>

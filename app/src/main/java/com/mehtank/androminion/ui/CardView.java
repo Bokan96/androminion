@@ -435,6 +435,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         updateTile();
     }
 
+    /** For a list of cards someone has, where the cost doesn't matter, e.g. the cards in your deck */
+    public void hideCost() {
+        cost.setVisibility(GONE);
+        debtCost.setVisibility(GONE);
+    }
+
     public void setCountLeft(int s) {
         countLeft.setText(String.valueOf(s));
         updateCount();

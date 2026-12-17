@@ -181,4 +181,6 @@
     <string name="glossary_cost_potion">Met Toverdrank</string>
     <string name="glossary_cost_debt">Met schuld</string>
     <string name="glossary_no_results">Geen kaarten gevonden</string>
+    <string name="pile_deck">Je trekstapel (%1$s)</string>
+    <string name="pile_discard">Je aflegstapel (%1$s)</string>
 </resources>

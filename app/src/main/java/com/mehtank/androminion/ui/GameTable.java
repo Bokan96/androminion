@@ -75,6 +75,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private ViewGroup board;
     private View turnBar;
     private View logButton;
+    /** Your deck and discard pile in the top bar, and their cards from the last status */
+    private TextView deckButton, discardButton;
+    private int[] myDeck = new int[0], myDiscard = new int[0];
     private int cardsInPlay;
     private String cardStyle;
     private CardNotice cardNotice;
@@ -393,6 +396,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         turnBar = findViewById(R.id.turnBar);
         logButton = findViewById(R.id.logButton);
         logButton.setOnClickListener(v -> logToggle());
+        deckButton = (TextView) findViewById(R.id.myDeck);
+        deckButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_deck, myDeck.length), myDeck).show());
+        discardButton = (TextView) findViewById(R.id.myDiscard);
+        discardButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_discard, myDiscard.length), myDiscard).show());
         initHand();
         initTurnPanel();
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
@@ -622,9 +629,25 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** Shows a text in the top bar instead of what is left of the turn. */
     private void showTitle(String title) {
         ((TextView) turnBar.findViewById(R.id.turnTitle)).setText(title);
-        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins })
+        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.myDeck, R.id.myDiscard })
             turnBar.findViewById(id).setVisibility(GONE);
         findViewById(R.id.turnEffects).setVisibility(GONE);
+    }
+
+    /** Shows how many cards your deck and discard pile have. An empty one is greyed out and can't be opened. */
+    private void setPiles(int[] deck, int[] discard) {
+        myDeck = deck;
+        myDiscard = discard;
+        showPile(deckButton, deck.length, R.string.pile_deck);
+        showPile(discardButton, discard.length, R.string.pile_discard);
+    }
+
+    private void showPile(TextView button, int count, int description) {
+        button.setVisibility(VISIBLE);
+        button.setText(String.valueOf(count));
+        button.setAlpha(count == 0 ? 0.35f : 1);
+        button.setEnabled(count > 0);
+        button.setContentDescription(getContext().getString(description, count));
     }
 
     /**
@@ -1375,6 +1398,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             		gs.whoseTurn == i, showColor, color);
         }
         players.notifyDataSetChanged();
+        if (gs.myDeck != null) // not in a status that is only for the log
+            setPiles(gs.myDeck, gs.myDiscard);
 
         showRequest("");
 
