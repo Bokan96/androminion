@@ -24,10 +24,13 @@ def bundleCardImages = tasks.register('bundleCardImages', Sync) {
     into cardImageAssets
     if (cardImagesDir && file(cardImagesDir).isDirectory()) {
         from(cardImagesDir) {
-            include '*.jpg'
+            include '*.jpg', '*.webp'
             into 'cards'
             // "Abandoned_Mine.jpg" -> "abandonedmine.jpg", the name the app looks for
-            rename { it.substring(0, it.length() - 4).toLowerCase(Locale.ROOT).replaceAll('[^a-z0-9]', '') + '.jpg' }
+            rename {
+                int dot = it.lastIndexOf('.')
+                it.substring(0, dot).toLowerCase(Locale.ROOT).replaceAll('[^a-z0-9]', '') + it.substring(dot).toLowerCase(Locale.ROOT)
+            }
         }
     } else if (cardImagesDir) {
         logger.warn("cardImages.dir does not exist, building without card images: ${cardImagesDir}")

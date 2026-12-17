@@ -22,8 +22,10 @@ import com.vdom.core.Cards;
  * Finds the images that were bundled with the app, see cardImages.dir in app/build.gradle.
  */
 public class CardImages {
-    /** The images of split piles are smaller than this, and too blurry for a tile */
+    /** The images of split piles are smaller than this, and too blurry for a tile. For pictures 200 pixels wide. */
     private static final int MIN_ART_SIZE = 150;
+    /** The width of the pictures compared to the 200 pixels of the originals, see getScale() */
+    private static float scale = 0;
 
     private static Set<String> names;
     /** Safe name of a card -> name of its image, or null if it has none */
@@ -107,10 +109,17 @@ public class CardImages {
         return found.get(safeName);
     }
 
+    /** The pictures can be WebP, e.g. made sharper with tools/upscale_card_images.py, or JPEG */
+    private static String withType(Set<String> names, String name) {
+        if (names.contains(name + ".webp"))
+            return name + ".webp";
+        return names.contains(name + ".jpg") ? name + ".jpg" : null;
+    }
+
     private static String search(Context context, String safeName) {
         Set<String> names = getNames(context);
-        String name = safeName.toLowerCase(Locale.US).replace(" ", "") + ".jpg";
-        if (names.contains(name))
+        String name = withType(names, safeName.toLowerCase(Locale.US).replace(" ", ""));
+        if (name != null)
             return name;
 
         // Some piles are named differently inside the game, e.g. "VirtualKnight" for Knights
@@ -119,8 +128,7 @@ public class CardImages {
             return null;
         Configuration english = new Configuration(context.getResources().getConfiguration());
         english.setLocale(Locale.ENGLISH);
-        name = context.createConfigurationContext(english).getString(id).toLowerCase(Locale.US).replaceAll("[^a-z0-9]", "") + ".jpg";
-        return names.contains(name) ? name : null;
+        return withType(names, context.createConfigurationContext(english).getString(id).toLowerCase(Locale.US).replaceAll("[^a-z0-9]", ""));
     }
 
     /** @return the image if it has been loaded before, otherwise null */
@@ -142,11 +150,22 @@ public class CardImages {
     /** @return the picture on the card, or null if there is none */
     public static Art getArt(Context context, MyCard card) {
         Bitmap image = getImage(context, card.originalSafeName);
-        if (image != null && Math.min(image.getWidth(), image.getHeight()) < MIN_ART_SIZE) {
+        if (image != null && Math.min(image.getWidth(), image.getHeight()) < MIN_ART_SIZE * getScale(context)) {
             Card first = getFirstOfPile(Cards.cardNameToCard.get(card.originalSafeName));
             image = first == null ? null : getImage(context, first.getSafeName());
         }
         return image == null ? null : new Art(image, PARTS_WITHOUT_NUMBERS.get(card.originalSafeName));
+    }
+
+    /** @return 2 if the pictures were made twice the size of the originals, from the width of the picture of Copper */
+    private static synchronized float getScale(Context context) {
+        if (scale == 0) {
+            scale = 1;
+            Bitmap copper = getImage(context, Cards.copper.getSafeName());
+            if (copper != null)
+                scale = Math.max(1, Math.min(copper.getWidth(), copper.getHeight()) / 200f);
+        }
+        return scale;
     }
 
     private static Bitmap getImage(Context context, String safeName) {
