@@ -17,25 +17,21 @@ import com.mehtank.androminion.R;
 import com.vdom.api.Card;
 
 /**
- * Shows what a card gives when it is played: cards, actions, buys, coins and potions, and the victory points it is
- * worth. A symbol without a number means 1. The symbols get smaller when there isn't enough room for all of them.
+ * Shows what a card gives when it is played: cards, actions, buys and coins. A symbol without a number means 1.
+ * The symbols get smaller when there isn't enough room for all of them.
  */
 public class SymbolsView extends View {
     private static final int[] SYMBOLS = { R.drawable.symbol_card, R.drawable.symbol_action, R.drawable.symbol_buy,
-            R.drawable.coin, R.drawable.coinpotion, R.drawable.symbol_vp };
-    /** The victory points, the only amount that can be negative (Curse) */
-    private static final int VP = 5;
+            R.drawable.coin, R.drawable.coinpotion };
     private static final int[] DESCRIPTIONS = { R.string.card_cards_multiple, R.string.card_actions_multiple,
             R.string.card_buys_multiple, R.string.card_coin_multiple };
     private static final int[] DESCRIPTIONS_MANY = { R.string.card_cards_many, R.string.card_actions_many,
             R.string.card_buys_many, R.string.card_coin_multiple };
     /** Where the middle of the number is, because it looks off-centre in an arrow or a bag otherwise */
-    private static final float[] TEXT_X = { 0.5f, 0.42f, 0.5f, 0.5f, 0.5f, 0.5f };
-    private static final float[] TEXT_Y = { 0.5f, 0.5f, 0.63f, 0.5f, 0.5f, 0.47f };
+    private static final float[] TEXT_X = { 0.5f, 0.42f, 0.5f, 0.5f, 0.5f };
+    private static final float[] TEXT_Y = { 0.5f, 0.5f, 0.63f, 0.5f, 0.5f };
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    /** A light edge around the number on the shield, which has dark and light parts */
-    private final Paint halo = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final int gap;
     private final int fullSize;
     private final int maxRows;
@@ -55,11 +51,6 @@ public class SymbolsView extends View {
         paint.setTypeface(Typeface.DEFAULT_BOLD);
         paint.setTextAlign(Paint.Align.CENTER);
         paint.setColor(getResources().getColor(R.color.coinText));
-        halo.setTypeface(Typeface.DEFAULT_BOLD);
-        halo.setTextAlign(Paint.Align.CENTER);
-        halo.setStyle(Paint.Style.STROKE);
-        halo.setStrokeJoin(Paint.Join.ROUND);
-        halo.setColor(getResources().getColor(R.color.symbolVpLight));
     }
 
     /** @param card may be null, e.g. for a placeholder that isn't a real card */
@@ -69,18 +60,14 @@ public class SymbolsView extends View {
         amounts[2] = card == null ? 0 : card.getAddBuys();
         amounts[3] = card == null ? 0 : card.getAddGold();
         amounts[4] = card != null && card.providePotion() ? 1 : 0;
-        amounts[VP] = card == null ? 0 : card.getVictoryPoints();
 
         count = 0;
         ArrayList<String> description = new ArrayList<String>();
         for (int i = 0; i < amounts.length; i++) {
-            if (amounts[i] != 0) {
+            if (amounts[i] > 0) {
                 count++;
                 if (i < DESCRIPTIONS.length)
                     description.add(getContext().getString(Strings.forNumber(amounts[i], DESCRIPTIONS[i], DESCRIPTIONS_MANY[i]), "" + amounts[i]));
-                else if (i == VP)
-                    description.add(getContext().getString(Math.abs(amounts[i]) == 1 ? R.string.vp_single
-                            : Strings.forNumber(amounts[i], R.string.vp_multiple, R.string.vp_many), "" + amounts[i]));
             }
         }
         setContentDescription(TextUtils.join(", ", description));
@@ -110,32 +97,20 @@ public class SymbolsView extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        paint.setTextSize(size * 0.62f);
+        float baseline = -(paint.ascent() + paint.descent()) / 2;
         int position = 0;
         for (int i = 0; i < amounts.length; i++) {
-            if (amounts[i] == 0)
+            if (amounts[i] <= 0)
                 continue;
             int x = position % columns * (size + gap);
             int y = position / columns * (size + gap);
             Drawable symbol = getResources().getDrawable(SYMBOLS[i]);
             symbol.setBounds(x, y, x + size, y + size);
             symbol.draw(canvas);
-            if (amounts[i] != 1)
-                drawNumber(canvas, i, amounts[i] < 0 ? "\u2212" + -amounts[i] : String.valueOf(amounts[i]), // a real minus, wider than "-"
-                        x + size * TEXT_X[i], y + size * TEXT_Y[i]);
+            if (amounts[i] > 1)
+                canvas.drawText(String.valueOf(amounts[i]), x + size * TEXT_X[i], y + size * TEXT_Y[i] + baseline, paint);
             position++;
         }
-    }
-
-    /** Two characters, such as "10" or "-1", are a bit smaller, so that they fit on the symbol */
-    private void drawNumber(Canvas canvas, int symbol, String text, float x, float middle) {
-        float textSize = size * (text.length() > 1 ? 0.5f : 0.62f);
-        paint.setTextSize(textSize);
-        float baseline = middle - (paint.ascent() + paint.descent()) / 2;
-        if (symbol == VP) {
-            halo.setTextSize(textSize);
-            halo.setStrokeWidth(textSize * 0.22f);
-            canvas.drawText(text, x, baseline, halo);
-        }
-        canvas.drawText(text, x, baseline, paint);
     }
 }

@@ -13,7 +13,7 @@
 	<string name="help_turn4">Wird mit der Karte Piratenschiff gespielt, wird die Anzahl der Piratenschiff Münzen in einem roten Kreis negben dem Namen des Spieles angezeigt.</string>
 	<string name="help_turn5">Die Knöpfe über deiner Hand zeigen, was du gerade tun kannst. Verlangt eine Karte eine besondere Auswahl, wird sie dort erklärt. Deine Aktionen, Käufe und dein Geld stehen oben auf dem Bildschirm. \n\nKarten, die du wählen kannst, haben einen hellen Rand, alle anderen sind abgedunkelt.</string>
 
-	<string name="help_hand1">Das sind die Karten auf deiner Hand. Nur du kannst sie sehen.&lt;p&gt;Die Symbole zeigen, was eine Karte beim Ausspielen gibt: Karten, Aktionen, Käufe oder Geld. Ein Schild zeigt, wie viele Siegpunkte sie wert ist. Ein Symbol ohne Zahl bedeutet 1.&lt;/p&gt;</string>
+	<string name="help_hand1">Das sind die Karten auf deiner Hand. Nur du kannst sie sehen.&lt;p&gt;Die Symbole zeigen, was eine Karte beim Ausspielen gibt: Karten, Aktionen, Käufe oder Geld. Ein Symbol ohne Zahl bedeutet 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Die ausgespielten Karten liegen auf dem Tisch unter den Stapeln. Alle können sie sehen.</string>
 	<string name="help_hand3">Karten auf Tableaus oder anderen Ablagen und der Müll liegen zwischen den Stapeln und den ausgespielten Karten. Verschiebe den Tisch, wenn du sie nicht siehst.</string>
 	<string name="help_hand4">Wenn du viele Karten hast, liegen gleiche Karten übereinander. Wische deine Hand zur Seite, wenn es noch mehr sind.</string>

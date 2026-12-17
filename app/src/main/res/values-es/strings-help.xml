@@ -16,7 +16,7 @@
 		&lt;p&gt;Pulsa unos momentos sobre un jugador para ver todos los detalles.&lt;/p&gt;</string>
 	<string name="help_turn5">Los botones encima de tu mano muestran lo que puedes hacer ahora. Si una carta pide una elección especial, se explica allí. El número de acciones, compras y $* (monedas) está en la parte superior de la pantalla. &lt;p&gt;Las cartas que puedes elegir tienen un borde claro y las demás se oscurecen.&lt;/p&gt;</string>
 
-	<string name="help_hand1">Estas son las cartas de tu mano. Solo tú puedes verlas.&lt;p&gt;Los símbolos muestran lo que te da una carta al jugarla: cartas, acciones, compras o monedas. Un escudo muestra los puntos de victoria que vale. Un símbolo sin número significa 1.&lt;/p&gt;</string>
+	<string name="help_hand1">Estas son las cartas de tu mano. Solo tú puedes verlas.&lt;p&gt;Los símbolos muestran lo que te da una carta al jugarla: cartas, acciones, compras o monedas. Un símbolo sin número significa 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Las cartas en juego se muestran en la mesa, debajo de los montones. Todos pueden verlas. Las cartas en gris se jugaron en este turno, pero ya no están en juego.</string>
 	<string name="help_hand3">Las cartas en tableros u otras zonas apartadas y las cartas eliminadas aparecen entre los montones y las cartas en juego. Desplaza la mesa si no las ves.</string>
 	<string name="help_hand4">Si tienes muchas cartas, las iguales se superponen. Desliza tu mano hacia los lados si hay todavía más.</string>
