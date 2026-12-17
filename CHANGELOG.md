@@ -10,7 +10,7 @@
 
 ### Changed
 - **Hand order:** Victory cards are always last, after Actions, Treasures, Night cards and Curses. "Sort hand" is on by default.
-- **Discarded and trashed cards** are shown in the empty space between the piles and the cards in play when they fit there, instead of over the top of the board. In the Images style, they have their pictures.
+- **Discarded and trashed cards** are shown for a few seconds right below the piles, where the trash used to be, instead of over the top of the board. Mostly they take the empty space there, so the cards in play don't move. In the Images style, they have their pictures.
 - **The trash** is a bin in the top bar, next to your deck and discard pile, with the number of trashed cards on it. A tap shows them, each once with its number. It no longer takes up room on the board.
 - **New defaults:** card details show the image only, and the victory point counter is on.
 - **The score screen** uses the right number forms ("1 turn", "2 turns"), with three forms in Serbian and Russian.

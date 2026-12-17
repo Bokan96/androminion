@@ -59,8 +59,24 @@
 
                 <include layout="@layout/view_mats" />
 
-                <!-- Pushes the cards in play to the bottom, next to the hand, where they don't move anything else.
-                     The card notice goes here if it fits, see GameTable.placeCardNotice(). -->
+                <!-- The cards that were discarded or trashed a moment ago, below the piles. Mostly it takes the empty
+                     space below, so that nothing else moves. -->
+
+                <com.mehtank.androminion.ui.CardNotice
+                    android:id="@+id/cardNotice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/notice"
+                    android:orientation="vertical"
+                    android:paddingBottom="10dp"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:paddingTop="2dp"
+                    android:visibility="gone" />
+
+                <!-- Pushes the cards in play to the bottom, next to the hand, where they don't move anything else. -->
 
                 <View
                     android:id="@+id/boardSpace"
@@ -85,23 +101,6 @@
                     android:visibility="gone" />
             </LinearLayout>
         </ScrollView>
-
-        <!-- The cards that were discarded or trashed a moment ago -->
-
-        <com.mehtank.androminion.ui.CardNotice
-            android:id="@+id/cardNotice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_margin="@dimen/margin_supply"
-            android:background="@drawable/notice"
-            android:elevation="8dp"
-            android:orientation="vertical"
-            android:paddingBottom="10dp"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
-            android:paddingTop="2dp"
-            android:visibility="gone" />
 
         <!-- Opened with the button in the top bar -->
 

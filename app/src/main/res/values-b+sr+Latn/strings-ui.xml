@@ -47,7 +47,7 @@
 		* Mary više ne eliminiše ceo svoj špil. <br>
 		* Pobedonosne karte su uvek poslednje u ruci. <br>
 		* Eliminisane karte su na gornjoj traci, pored špila i odbačenih karata. <br>
-		* U prikazu Slike, odbačene karte se vide sa slikom. <br>
+		* Odbačene i eliminisane karte se vide ispod gomila, u prikazu Slike sa slikom. <br>
 		* Detalji karte pokazuju samo sliku, a brojač bodova je uključen. <br>
 		<h3>Verzija 11.0b</h3>
 		* Cela aplikacija ima novi izgled, sa slikama karata, zvukovima i tri prikaza karata. <br>
