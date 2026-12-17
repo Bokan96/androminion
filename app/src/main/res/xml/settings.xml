@@ -65,7 +65,7 @@
             android:key="sort_cards"
             android:title="@string/sort_cards_pref_title"
             android:summary="@string/sort_cards_pref_summary"
-            android:defaultValue="false" />
+            android:defaultValue="true" />
         <SwitchPreferenceCompat
             android:key="show_statusbar"
             android:title="@string/show_statusbar_pref_title"

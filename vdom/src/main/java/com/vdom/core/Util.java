@@ -724,33 +724,26 @@ public class Util {
 	static public class CardTypeComparator implements Comparator<Card> {
 		@Override
 		public int compare(Card card0, Card card1) {
-			if(card0.is(Type.Action, null)) {
-				if(card1.is(Type.Action, null)) {
-					return 0;
-				} else {
-					return -1;
-				}
-			} else if(card1.is(Type.Action, null)) {
-				return 1;
-			} else if(card0.is(Type.Treasure, null) || card0.getKind() == Kind.Potion) {
-				if(card1.is(Type.Treasure, null) || card1.getKind() == Kind.Potion) {
-					return 0;
-				} else {
-					return -1;
-				}
-			} else if(card1.is(Type.Treasure, null) || card1.getKind() == Kind.Potion) {
-				return 1;
-			} else if(card0.is(Type.Curse, null)) {
-				if(card1.is(Type.Curse, null)) {
-					return 0;
-				} else {
-					return -1;
-				}
-			} else if(card1.is(Type.Curse, null)) {
-				return 1;
-			} else {
+			return Integer.compare(getGroup(card0), getGroup(card1));
+		}
+
+		/**
+		 * In the order they are played: Actions, Treasures, Night cards. Then other cards such as Hovel, then
+		 * Curses, and Victory cards last. A card with two types goes where it can be played, e.g. Great Hall
+		 * with the Actions and Harem with the Treasures.
+		 */
+		private static int getGroup(Card card) {
+			if (card.is(Type.Action, null))
 				return 0;
-			}
+			if (card.is(Type.Treasure, null) || card.getKind() == Kind.Potion)
+				return 1;
+			if (card.is(Type.Night, null))
+				return 2;
+			if (card.is(Type.Victory, null))
+				return 5;
+			if (card.is(Type.Curse, null))
+				return 4;
+			return 3;
 		}
 	}
 	

@@ -35,7 +35,7 @@ public class GameOptions {
         options.add("-pace" + getPace(prefs.getString("ai_speed", "normal")));
         if (prefs.getBoolean("auto_treasures", false))
             options.add("-autotreasures");
-        if (prefs.getBoolean("sort_cards", false))
+        if (prefs.getBoolean("sort_cards", true))
             options.add("-sortcards");
         if (prefs.getBoolean("vp_counter", false))
             options.add("-vpcounter");
