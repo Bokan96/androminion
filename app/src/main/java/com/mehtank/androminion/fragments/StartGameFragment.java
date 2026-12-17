@@ -178,10 +178,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			return gameType;
 		}
 
-		public String getDisplayString() {
-			return displayString;
-		}
-
 		@Override
 		public boolean equals(Object o) {
 			if (!(o instanceof GameTypeItem))

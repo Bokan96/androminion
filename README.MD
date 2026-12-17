@@ -6,16 +6,16 @@ This is neither supported nor endorsed by Rio Grande Games.
 
 ### How to compile
 
-(Coming soon)
+You need JDK 17 and the Android SDK. On Windows, `dev.ps1` in this folder builds the app, starts an emulator,
+installs the app and plays AI-only games on the PC:
 
-### Steps to run a multiplayer game
+    .\dev.ps1 build
+    .\dev.ps1 run
 
-**You need the source code to compile the server vdom!**
+Card images are not part of this repository, because they are copyrighted. To build them into the app, set
+`cardImages.dir` in `local.properties` to a folder with the images as `.jpg` files.
 
-In the vdom directory, type 'ant run' (or just start com.vdom.core.Game with whatever arguments you want - the build file build.xml has some default arguments).  Be sure you know the host name or ip address for the machine that's running the game server, and that the player ports (by default 2255 and 2256) aren't blocked by your machine's firewall.
+### On network permissions
 
-Open the app on two separate devices.  Use the "join game" dialog to enter your name, the host name or ip address of the machine running the server, then the port that shows up in the terminal where you're running the server.  Once the first player connects, a second port will show up; enter that one in on the second device (should be 2255 and 2256). The interface for the first player that connects will be missing a lot of stuff until the second player connects, but once both players are there, things work fine.
-
-### On network permissions and usage
-
-This app functions by using a strictly local networking layer to talk between the player and the game -- currently, unless using multiplayer, **no data is sent in or out of the phone**.  Nonetheless, this local network still requires networking permission, and such internal data transfer may show up as total app usage.
+The app talks to its own game engine over a connection on the device itself. No data leaves the phone. Android
+still needs the network permission for that.

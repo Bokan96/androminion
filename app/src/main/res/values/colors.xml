@@ -78,4 +78,7 @@
     <color name="player5LineColor">#c47b22</color>
     <color name="player6LineColor">#abacad</color>
 
+
+    <!-- Behind the shield on the home screen -->
+    <color name="icon_background">#F3EADB</color>
 </resources>

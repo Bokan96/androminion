@@ -1,38 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent" >
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="16dp"
+    android:paddingLeft="@dimen/page_side_padding"
+    android:paddingRight="@dimen/page_side_padding"
+    android:paddingTop="12dp" >
 
     <LinearLayout
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp" >
+        style="@style/Section"
+        android:paddingBottom="16dp" >
 
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
             android:text="@string/contrib_title"
-            android:textAppearance="?android:attr/textAppearanceLarge" />
+            android:textColor="?attr/accentColor"
+            android:textSize="17sp" />
 
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
             android:text="@string/contributors"
-            android:textAppearance="?android:attr/textAppearanceMedium" />
+            android:textColor="?attr/tableTextColor"
+            android:textSize="15sp" />
 
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:text="@string/settings_sound_effects_on"
-            android:textAppearance="?android:attr/textAppearanceLarge" />
+            android:textColor="?attr/accentColor"
+            android:textSize="17sp" />
 
         <TextView
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
             android:text="@string/sound_credits"
-            android:textAppearance="?android:attr/textAppearanceMedium" />
+            android:textColor="?attr/tableTextColor"
+            android:textSize="15sp" />
+
     </LinearLayout>
 
 </ScrollView>

@@ -19,10 +19,6 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 	private ArrayList<View> deckStatusItems = new ArrayList<View>();
 	
 	
-	public void setTurnStatus(View ts) {
-		container.addView(ts, 0);
-	}
-	
 	public void setContainer(LinearLayout l) {
 		container = l;
 	}

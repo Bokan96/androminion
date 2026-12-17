@@ -1,5 +1,6 @@
 package com.mehtank.androminion.fragments;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.text.Html;
 import android.text.method.LinkMovementMethod;
@@ -14,6 +15,11 @@ import androidx.fragment.app.Fragment;
 import com.mehtank.androminion.R;
 
 public class WhatsnewFragment extends Fragment {
+	/** @return the news of this version, then those of the older ones */
+	public static CharSequence getText(Context context) {
+		return Html.fromHtml(context.getString(R.string.whatsnew_fork) + context.getString(R.string.whatsnew));
+	}
+
 	private static final String TAG = "WhatsnewFragment";
 
 	@Override
@@ -22,7 +28,7 @@ public class WhatsnewFragment extends Fragment {
 
 		// inflate doesn't renter HTML, so do this now:
 		TextView tv = (TextView) scrollView.findViewById(R.id.whatsnew);
-		tv.setText(Html.fromHtml(getString(R.string.whatsnew)));
+		tv.setText(getText(requireContext()));
 		tv.setMovementMethod(LinkMovementMethod.getInstance());
 
 		return scrollView;

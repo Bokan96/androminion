@@ -5,11 +5,13 @@
 Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 
 ### Added
-- **Continue an unfinished game** from the main menu, also after closing the app or restarting the phone. The cards, the log and the play time are the same as before. There is one saved game. Starting a new one asks first, and a finished game is removed. Games joined over the network aren't saved.
+- **Continue an unfinished game** from the main menu, also after closing the app or restarting the phone. The cards, the log and the play time are the same as before. There is one saved game. Starting a new one asks first, and a finished game is removed.
 - **Card glossary** in the main menu: all cards with their images, one tab per expansion. A click on a card shows its details. Cards without an image appear as tiles. In other languages than English, the name is below the image.
 - **Sound effects** for selecting and playing cards, Treasures, gained and trashed cards, shuffling, attacks on you, the start of your turn, and winning or losing. They have their own volume. Other players' turns are silent, except for attacks on you. Card, coin and sword sounds by [Kenney](https://www.kenney.nl) (CC0).
 - **Serbian** (Latin script). Card names and terms are the ones from the official Serbian edition where it has them.
 - **Card images can be built into the app.** Set `cardImages.dir=<folder>` in `local.properties` and the build packs the `.jpg` files from that folder into the APK. Long-press a card to see its image. No images are included in this repository.
+- **Speed of computer players:** slow, normal or fast.
+- **Play Treasures automatically:** plain Treasures are played without asking. It still asks if holding one back can matter, for example with Grand Market or Mint.
 - `dev.ps1`: Windows helper to build, run, take screenshots, read logs and simulate AI games from the command line.
 
 ### New look
@@ -21,14 +23,16 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - **Three card styles:** Condensed (small square tiles, 5 per row, with symbols), Images (the same size, with the card's picture instead of symbols) and Tiles with rules text. These replace the four old styles, and Settings shows what they look like. Images is only available if the app was built with card images, and cards without an image look like in Condensed.
 - **One top bar** shows the actions, buys and coins that are left.
 - **The buttons say what they do** ("Play Treasures", "Skip"), so the usual steps of a turn don't need an instruction. Special choices are still explained.
-- **The game log** opens with a button in the top bar and no longer takes up space on the board.
+- **The game log** opens with a button in the top bar and no longer takes up space on the board. Every turn is a tile in the colour of its player, without technical lines, and the same lines in a row are counted.
 - **Gained cards** stay next to each player's name until their next turn.
-- **Discarded cards** are shown for a few seconds, with one row per player. Not at the end of a turn, when everyone discards their hand.
+- **Discarded and trashed cards** are shown for a few seconds, with one row per player. Not at the end of a turn, when everyone discards their hand. The slow messages for trashed cards are gone.
 - **Card details** fill the screen: the card in the middle, the game darkened behind it. A tap anywhere closes them. Holding a card for a quarter of a second is enough to open them.
 - **Sentry** shows both cards at once. Drag them to change their order, to discard or to trash them.
 - **Starting a game** has two steps: first the game type, then the players. A preset shows its cards as tiles, and a click on a card shows its details.
-- **Settings** are grouped in seven sections, with clearer names and explanations. A change of the theme or the language is visible at once, also on the Settings screen.
-- **Main menu and score screen** are redesigned. The score screen lists the best player first.
+- **Settings** are grouped in six sections, with clearer names and explanations. A change of the theme or the language is visible at once, also on the Settings screen.
+- **Main menu and score screen** are redesigned. The score screen lists the best player first, and a tap on a player shows where their points come from.
+- **Statistics, achievements and About** have panels like the rest of the app.
+- **A sharp app icon** that fills the icon shape of current phones.
 - **Putting cards in order:** larger cards and clearer instructions.
 - **Tablets** show more cards per row, also after rotating, and have the buttons next to the hand.
 - **In-game help** matches the new layout in all languages.
@@ -36,13 +40,26 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 ### Changed
 - The theme, the card style, the language and the counters can be changed during a game. They apply right away.
 - The arrow at the top left of the game is gone. Leave a game with Back (twice) or with Quit in the menu.
-- **Removed settings:** App bar (without it, the menu was missing in the game), Exit with back button (always on), Game log (it only hid the button) and Download images (the address of the images doesn't exist any more). Images in your own folder still work.
+- **28 settings instead of 47.** Removed: App bar (without it, the menu was missing in the game), Exit with back button (always on), Game log (it only hid the button), Download images (the address doesn't exist any more), Quick play (it made 118 kinds of choices, some of them badly), Skip needless reactions (always on), Action chains, Hide AI names, log files, Current turn only, the details for Castles and Victory tokens in the final log, the theme Light with dark app bar, and two of three Black Market options. Vibration is one switch, and the rule changes of six single cards are one switch, Old card rules. Images in your own folder still work.
+- **Join Game is gone.** The app could never host a game, and joining one on a PC could freeze it. The game now only listens on the phone itself, not in the whole Wi-Fi.
+- **End turn** doesn't ask "Are you sure?" if you can only afford Copper and Curse.
+- **Computer players** make fewer obvious mistakes. They keep their better cards against Militia and with Warehouse, Haven or Courtyard, don't buy Copper or Curses, don't end the game while they are behind, buy Duchies and Estates near the end, keep enough money with Chapel, and don't buy Mint while they have Gold in play. Against their old versions, they win 55–65% of the games, Patrick about half.
+- Games with a test option don't count for statistics and achievements.
 - The language list shows every language in its own words.
 - Card details show image and text by default. Cards without an image show text only.
 - Card details scroll when they don't fit on the screen.
 - **The Patrick AI is much stronger.** He counted every treasure twice and bought Victory cards far too early.
 
 ### Fixed: app
+- Card details: "Text only" showed only the picture, and a change didn't apply to a running game.
+- Starting a new game from the menu after a game, then going back, covered the scores.
+- Back during the in-game help started leaving the game.
+- Reset Statistics didn't update the screen. A win streak wasn't shown for names with spaces.
+- "Win with 100 points" and three other achievements were also given when you lost or tied.
+- A nickname could be empty or the name of a computer player, which mixed up the statistics.
+- The players page was wrong after rotating with random players. On tablets, Start Game did nothing and the page next to the menu could be outdated.
+- Two quick taps on Continue opened the game twice.
+- The Moneylender rule stayed old after switching it back, until the app was closed.
 - The arrow in Settings, About and Statistics led to the main menu and ended the game. Now it leads back to the game.
 - The game comes back if Android has closed the app in the background.
 - Game was lost about a minute after switching to another app ([#651]).
@@ -57,6 +74,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - Names with letters such as "Č" or "É" were sorted after "Z".
 
 ### Fixed: crashes and freezes
+- **Black Market deck size:** an empty number crashed every new game.
 - **Changing the card style or the theme before the first choice of a game** ended in an endless "Loading your game…". The same happened when such a game was continued.
 - **Leaving a game** in the buy phase: the game kept playing in the background and could crash the app.
 - **Militia and similar attacks:** after an invalid choice, cards that should have been kept were discarded.
@@ -69,6 +87,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - AI players could repeat an invalid action forever.
 
 ### Fixed: rules
+- **Venture** played the Treasure before discarding the other cards.
 - **Boons and Hexes** (e.g. Sacred Grove) affected the player whose turn it was instead of the player who received them ([#679]).
 - **Haunted Castle:** your choice of cards to put back was ignored.
 - **Trader:** the gained card vanished if the Silver pile was empty.

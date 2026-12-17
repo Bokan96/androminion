@@ -130,11 +130,6 @@ public class CardGroup extends BaseAdapter {
         notifyDataSetChanged();
     }
 
-    public void removeCard(int pos) {
-        cards.remove(pos);
-        notifyDataSetChanged();
-    }
-
     public void clear() {
         cards.clear();
         notifyDataSetChanged();

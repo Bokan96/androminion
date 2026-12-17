@@ -9,7 +9,6 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.content.res.TypedArray;
 import android.os.Bundle;
-import android.text.Html;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
@@ -28,6 +27,7 @@ import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
+import com.mehtank.androminion.fragments.WhatsnewFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
 import com.mehtank.androminion.util.ThemeSetter;
 
@@ -110,7 +110,7 @@ OnStartGameListener {
             LayoutInflater inflator = LayoutInflater.from(getApplicationContext());
             View v = inflator.inflate(R.layout.fragment_whatsnew, null);
             TextView tv = (TextView) v.findViewById(R.id.whatsnew);
-            tv.setText(Html.fromHtml(getString(R.string.whatsnew)));
+            tv.setText(WhatsnewFragment.getText(this));
             tv.setMovementMethod(LinkMovementMethod.getInstance());
 
             new AlertDialog.Builder(this)
