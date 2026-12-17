@@ -142,7 +142,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 					if (data!= null && data.hasExtra("command")) {
 						ArrayList<String> strs = data.getStringArrayListExtra("command");
 						startGameWhenServerReady(strs);
-						Toast.makeText(top, top.getString(R.string.toast_starting), Toast.LENGTH_SHORT).show();
 					}
 				}
 			});
@@ -230,7 +229,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private String getAppearance() {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
 		return ThemeSetter.getAppearance(this)
-				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", false);
+				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", true);
 	}
 
 	/** If it is necessary after a change of the settings, builds the screen again and continues the game there. */
@@ -281,7 +280,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			return;
 		}
 		startGameWhenServerReady(command);
-		Toast.makeText(top, top.getString(R.string.toast_starting), Toast.LENGTH_SHORT).show();
 	}
 
 	/** @return the start command, like the start screen makes it for "Last played", or null if it isn't known */

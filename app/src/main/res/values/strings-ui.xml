@@ -188,7 +188,6 @@
     <string name="splash">Use the menu to start a new game, or, while a game is running, to display help on how to play.</string>
 
     <!-- Game Activity: Ingame -->
-    <string name="toast_starting">Starting game…</string> <!-- Unused -->
     <string name="toast_quitconfirm">Click again to quit.</string>
     <string name="toast_mountainPassWinner">Mountain Pass: Highest bid is %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Mountain Pass: No bids</string>

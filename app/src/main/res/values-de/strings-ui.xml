@@ -161,7 +161,6 @@
 	<string name="splash">Benutze die Menütaste um ein neues Spiel zu starten oder um dir während eines Spiels die Hilfe anzuzeigen</string>
 	
 	<!-- Game Activity: Ingame -->
-	<string name="toast_starting">Starte Spiel&#8230;</string> <!-- Unused -->
 	<string name="toast_quitconfirm">Zum Schließen noch einmal drücken.</string>
 	<string name="toast_mountainPassWinner">Gebirgspass: Höchstes Gebot ist %1$s von %2$s</string>
 	<string name="toast_mountainPassNoBid">Gebigskpass: Kein Gebot</string>

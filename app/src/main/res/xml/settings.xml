@@ -83,7 +83,7 @@
                 android:title="@string/vp_counter_pref_title"
                 android:summary="@string/vp_counter_pref_summary"
                 android:dependency="card_counts"
-                android:defaultValue="false" />
+                android:defaultValue="true" />
         </PreferenceCategory>
     </PreferenceScreen>
 

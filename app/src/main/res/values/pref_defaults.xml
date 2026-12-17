@@ -7,7 +7,7 @@
     <string name="pref_base_set_cards_default">Base2E</string>
     <string name="pref_intrigue_cards_default">Intrigue2E</string>
 
-	<string name="showimages_pref_default">Both</string>
+	<string name="showimages_pref_default">Image</string>
 	
 	
 </resources>

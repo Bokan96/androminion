@@ -37,7 +37,7 @@ public class GameOptions {
             options.add("-autotreasures");
         if (prefs.getBoolean("sort_cards", true))
             options.add("-sortcards");
-        if (prefs.getBoolean("vp_counter", false))
+        if (prefs.getBoolean("vp_counter", true))
             options.add("-vpcounter");
         if (prefs.getBoolean("equal_start_hands", false))
             options.add("-equalstarthands");

@@ -172,7 +172,6 @@
     <string name="splash">Usa el menú para iniciar una nueva partida o, durante el juego, para ver cómo jugar.</string>
 
     <!-- Game Activity: Ingame -->
-    <string name="toast_starting">Inicializando el Juego…</string> <!-- Unused -->
     <string name="toast_quitconfirm">Pulsa de nuevo para salir.</string>
     <string name="toast_mountainPassWinner">Puerto de Montaña: La oferta más grande es %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Puerto de Montaña: No hubo ofertas</string>

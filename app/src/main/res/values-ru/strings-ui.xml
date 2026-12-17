@@ -63,7 +63,6 @@
 	<string name="win_loss_empty">Здесь считаются ваши законченные партии.</string>
 	<string name="achievements_count">%1$d из %2$d</string>
         <string name="quit_menu">Главное меню</string>
-        <string name="toast_starting">Начинаем игру…</string>
         <string name="toast_quitconfirm">Нажмите еще раз, чтобы выйти.</string>
 
         <string name="accept">Принять</string>

@@ -171,7 +171,6 @@
     <string name="splash">Utilisez le menu pour commencer une nouvelle partie, ou, pendant une partie, pour afficher l\'aide sur la façon de jouer.</string>
 
     <!-- Game Activity: Ingame -->
-    <string name="toast_starting">Démarrage du jeu…</string> <!-- Unused -->
     <string name="toast_quitconfirm">Cliquer de nouveau pour quitter.</string>
     <string name="toast_mountainPassWinner">Col: la plus haute enchère est %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Col: pas d\'enchère</string>

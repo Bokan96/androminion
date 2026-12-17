@@ -130,7 +130,6 @@
     <string name="splash">メニューを使用してゲーム開始。または、ゲーム中にメニューを使用してヘルプを表示。</string>
 
     <!-- Game Activity: Ingame -->
-    <string name="toast_starting">ゲーム開始中…</string> <!-- Unused -->
     <string name="toast_quitconfirm">もう一度クリックすると終了.</string>
     <string name="obtained">%1$s を獲得した</string>
     <string name="trashed">%1$s を廃棄した</string>

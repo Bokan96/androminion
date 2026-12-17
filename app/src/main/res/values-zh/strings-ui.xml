@@ -84,7 +84,6 @@
     <string name="splash">使用菜单开始新游戏，或者在游戏过程中使用帮助以查看如何游戏。</string>
 
     <!-- Game Activity: Ingame -->
-    <string name="toast_starting">开始游戏…</string> <!-- Unused -->
     <string name="toast_quitconfirm">再次点击以退出。</string>
     <string name="toast_mountainPassWinner">山口：最高出价%1$s（%2$s）</string>
     <string name="toast_mountainPassNoBid">山口：没有出价</string>

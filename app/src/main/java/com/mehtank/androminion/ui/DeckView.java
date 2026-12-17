@@ -127,7 +127,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
             counts.setVisibility(INVISIBLE);
         }
         
-        if(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("vp_counter", false)) {
+        if(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("vp_counter", true)) {
             showVp = true;
         }
         

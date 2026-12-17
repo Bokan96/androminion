@@ -62,7 +62,6 @@
 	<string name="win_loss_empty">Hier worden je voltooide spellen geteld.</string>
 	<string name="achievements_count">%1$d van %2$d</string>
 	<string name="quit_menu">Hoofdmenu</string>
-	<string name="toast_starting">Spel starten…</string>
 	<string name="toast_quitconfirm">Tik nogmaals om af te sluiten.</string>
 
 	<string name="accept">Accepteer</string>
