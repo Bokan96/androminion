@@ -20,6 +20,7 @@ import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.AdapterView.OnItemLongClickListener;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.GridView;
 import android.widget.LinearLayout;
 import android.widget.ImageView;
@@ -81,6 +82,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private int cardsInPlay;
     private String cardStyle;
     private CardNotice cardNotice;
+    /** The empty space on the board, see placeCardNotice() */
+    private View boardSpace;
     LinearLayout gameOver;
     ScrollView gameOverScroll;
     private View gameOverButtons;
@@ -411,6 +414,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         findViewById(R.id.mainMenuButton).setOnClickListener(v -> top.goToMainMenu());
         gameLog = (GameLogView) findViewById(R.id.gameLog);
         cardNotice = (CardNotice) findViewById(R.id.cardNotice);
+        boardSpace = findViewById(R.id.boardSpace);
+        View.OnLayoutChangeListener place = (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (bottom - top != oldBottom - oldTop)
+                post(this::placeCardNotice); // not during the layout
+        };
+        cardNotice.addOnLayoutChangeListener(place);
+        boardSpace.addOnLayoutChangeListener(place);
 
         arrangeForWidth();
     }
@@ -509,6 +519,24 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         logButton.setActivated(open);
         if (open)
             gameLog.showLatest();
+    }
+
+    /**
+     * The notice of discarded and trashed cards goes into the empty space between the piles and the cards in play,
+     * if it fits there. Otherwise it lies over the top of the board.
+     */
+    private void placeCardNotice() {
+        int margin = getResources().getDimensionPixelSize(R.dimen.margin_supply);
+        int height = cardNotice.getHeight();
+        int space = boardSpace.getHeight();
+        int top = margin;
+        if (height > 0 && space >= height + 2 * margin)
+            top = boardSpace.getTop() - boardScroll.getScrollY() + (space - height) / 2;
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) cardNotice.getLayoutParams();
+        if (lp.topMargin != top) {
+            lp.topMargin = top;
+            cardNotice.setLayoutParams(lp);
+        }
     }
 
     /** @return the names of all players in the game, or null before the first status */
