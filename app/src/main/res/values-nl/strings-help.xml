@@ -13,7 +13,7 @@
 	<string name="help_turn4">Als piratenschepen in het spel zitten, wordt het aantal piratenschipfiches rechts van de spelersnaam in een rode cirkel getoond. </string>
 	<string name="help_turn5">De knoppen boven je hand laten zien wat je nu kunt doen. Als een kaart om een speciale keuze vraagt, staat de uitleg daar. Je acties, aanschaffen en geld staan bovenin het scherm. \n\nKaarten die je kunt kiezen hebben een lichte rand, de andere zijn donkerder.</string>
 
-	<string name="help_hand1">Dit zijn de kaarten in je hand. Alleen jij kunt ze zien.&lt;p&gt;De symbolen laten zien wat een kaart oplevert als je hem speelt: kaarten, acties, aanschaffen of geld. Een symbool zonder getal betekent 1.&lt;/p&gt;</string>
+	<string name="help_hand1">Dit zijn de kaarten in je hand. Alleen jij kunt ze zien.&lt;p&gt;De symbolen laten zien wat een kaart oplevert als je hem speelt: kaarten, acties, aanschaffen of geld. Een schild laat zien hoeveel overwinningspunten hij waard is. Een symbool zonder getal betekent 1.&lt;/p&gt;</string>
 	<string name="help_hand2">De gespeelde kaarten liggen op tafel, onder de stapels. Iedereen kan ze zien.</string>
 	<string name="help_hand3">Kaarten op matten of in andere gebieden en het afval staan tussen de stapels en de gespeelde kaarten. Scrol de tafel als je ze niet ziet.</string>
 	<string name="help_hand4">Als je veel kaarten hebt, liggen gelijke kaarten over elkaar. Veeg je hand opzij als er nog meer zijn.</string>

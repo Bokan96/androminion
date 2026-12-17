@@ -16,7 +16,7 @@
 		&lt;p&gt;Dugim pritiskom na igrača otvarate sve o njemu.&lt;/p&gt;</string>
 	<string name="help_turn5">Dugmad iznad ruke pokazuju šta sada možete da uradite. Kada karta traži poseban izbor, objašnjenje je tamo. Broj akcija, kupovina i $* (novčića) je na vrhu ekrana. &lt;p&gt;Karte koje možete da izaberete imaju svetlu ivicu, a ostale su zatamnjene.&lt;/p&gt;</string>
 
-	<string name="help_hand1">Ovo su karte u vašoj ruci. Samo vi možete da ih vidite.&lt;p&gt;Simboli pokazuju šta karta daje kada je odigrate: karte, akcije, kupovine ili novčiće. Simbol bez broja znači 1.&lt;/p&gt;</string>
+	<string name="help_hand1">Ovo su karte u vašoj ruci. Samo vi možete da ih vidite.&lt;p&gt;Simboli pokazuju šta karta daje kada je odigrate: karte, akcije, kupovine ili novčiće. Štit pokazuje koliko bodova karta vredi. Simbol bez broja znači 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Karte u igri su na tabli, ispod gomila. Vide ih svi. Zatamnjene karte su odigrane u ovom potezu, ali više nisu u igri.</string>
 	<string name="help_hand3">Karte na podlogama, izdvojene i eliminisane karte prikazane su između gomila i karata u igri. Ako ih ne vidite, pomerite tablu.</string>
 	<string name="help_hand4">Ako imate mnogo karata, iste leže jedna preko druge. Ako ih je i dalje previše, prevucite ruku u stranu.</string>

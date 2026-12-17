@@ -16,7 +16,7 @@
 		&lt;p&gt;Long-press a player for full details.&lt;/p&gt;</string>
 	<string name="help_turn5">The buttons above your hand show what you can do now. When a card needs a special choice, it is explained there. The number of actions, buys and $* (coins) is at the top of the screen. &lt;p&gt;Cards you can choose have a bright edge, and all others are dimmed.&lt;/p&gt;</string>
 
-	<string name="help_hand1">These are the cards in your hand. Only you can see them.&lt;p&gt;The symbols show what a card gives you when you play it: cards, actions, buys or coins. A symbol without a number means 1.&lt;/p&gt;</string>
+	<string name="help_hand1">These are the cards in your hand. Only you can see them.&lt;p&gt;The symbols show what a card gives you when you play it: cards, actions, buys or coins. A shield shows the victory points it is worth. A symbol without a number means 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Cards in play are shown on the board, below the piles. Everyone can see them. Grayed-out cards were played for this turn but are no longer in play.</string>
 	<string name="help_hand3">Cards on mats or in other set-aside areas and the trash are shown between the piles and the cards in play. Scroll the board if you can\'t see them.</string>
 	<string name="help_hand4">If you have many cards, identical ones lie on top of each other. Swipe your hand sideways if there are still more.</string>
