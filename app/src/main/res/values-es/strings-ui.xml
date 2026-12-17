@@ -368,4 +368,5 @@
     <string name="replay">Jugar de nuevo</string>
     <string name="restart_menu">Reiniciar partida</string>
     <string name="restart_confirm">¿Empezar de nuevo esta partida con las mismas cartas y jugadores? La partida actual termina.</string>
+    <string name="undo_menu">Deshacer</string>
 </resources>

@@ -40,6 +40,8 @@ public class GameRecord {
     private String[] options;
     private boolean closed = false;
     private boolean continued = false;
+    /** How many choices the record has, see canUndo() */
+    private int choices = 0;
 
     private GameRecord(long seed, String[] args) {
         this.seed = seed;
@@ -128,6 +130,8 @@ public class GameRecord {
                 record.turn = Integer.parseInt(step[1]);
             } else {
                 record.steps.add(step);
+                if (step[0].equals("choice"))
+                    record.choices++;
             }
         }
         return record;
@@ -241,6 +245,7 @@ public class GameRecord {
     }
 
     synchronized void addChoice(int checksum, Event choice) {
+        choices++;
         StringBuilder numbers = new StringBuilder();
         if (choice.o == null || choice.o.is == null) {
             numbers.append('-');
@@ -261,6 +266,48 @@ public class GameRecord {
         for (String arg : args)
             line.append('\t').append(arg);
         append(line.toString());
+    }
+
+    /** @return whether the game that is being played has a choice that can be taken back */
+    public static synchronized boolean canUndo() {
+        return current != null && current.choices > 0;
+    }
+
+    /**
+     * Takes back the last choice: it is removed from the saved game, with the turn marks after it. Continuing the
+     * game then replays it without that choice, and the player gets the same question again. Setting changes
+     * after it stay.
+     * @return false if there is no choice to take back
+     */
+    public static synchronized boolean undoLastChoice() {
+        if (file == null || !file.exists())
+            return false;
+        try {
+            String content = new String(read(file), "UTF-8");
+            // Without a last line that was only half written, as in load()
+            String[] lines = content.substring(0, content.lastIndexOf('\n') + 1).split("\n");
+            int last = -1;
+            for (int i = 0; i < lines.length; i++) {
+                if (lines[i].startsWith("choice\t"))
+                    last = i;
+            }
+            if (last < 0)
+                return false;
+            StringBuilder text = new StringBuilder();
+            for (int i = 0; i < lines.length; i++) {
+                if (i != last && !lines[i].isEmpty() && !(i > last && lines[i].startsWith("turn\t")))
+                    text.append(lines[i]).append('\n');
+            }
+            // The game that is still running must not write into the shortened record
+            if (current != null)
+                current.closed = true;
+            current = null;
+            write(text.toString(), false);
+            return true;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     /** The game is over, or can't be continued. */

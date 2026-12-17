@@ -185,4 +185,5 @@
     <string name="replay">Opnieuw spelen</string>
     <string name="restart_menu">Spel opnieuw starten</string>
     <string name="restart_confirm">Dit spel opnieuw beginnen met dezelfde kaarten en spelers? Het huidige spel eindigt.</string>
+    <string name="undo_menu">Ongedaan maken</string>
 </resources>

@@ -213,6 +213,12 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		return new File(context.getFilesDir(), "unfinished_game.txt");
 	}
 
+	/** Takes back the last choice: the game is replayed without it, see GameRecord.undoLastChoice(). */
+	private void undo() {
+		if (GameRecord.undoLastChoice())
+			continueGame();
+	}
+
 	private void continueGame() {
 		restoring = true;
 		((TextView) findViewById(R.id.splashText)).setText(R.string.loading_game);
@@ -416,6 +422,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		// Starting another game would replace the saved game
 		menu.findItem(R.id.startgame_menu).setVisible(!gameRunning && !restoring);
 		menu.findItem(R.id.restart_menu).setVisible(gameRunning && !restoring);
+		menu.findItem(R.id.undo_menu).setVisible(gameRunning && !restoring && GameRecord.canUndo());
 		return super.onPrepareOptionsMenu(menu);
 	}
 
@@ -425,6 +432,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		int id = item.getItemId();
 		if (id == R.id.startgame_menu) {
 			startNewGame();
+			return true;
+		} else if (id == R.id.undo_menu) {
+			undo();
 			return true;
 		} else if (id == R.id.restart_menu) {
 			new AlertDialog.Builder(this)

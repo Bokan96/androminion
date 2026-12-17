@@ -365,4 +365,5 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="replay">Rejouer</string>
     <string name="restart_menu">Recommencer la partie</string>
     <string name="restart_confirm">Recommencer cette partie avec les mêmes cartes et joueurs ? La partie en cours se termine.</string>
+    <string name="undo_menu">Annuler</string>
 </resources>
