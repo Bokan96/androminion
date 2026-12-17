@@ -1,9 +1,24 @@
 # Changelog
 
-## Unreleased
+## 11.1b (2026-12-17)
 
+### Added
+- **Local multiplayer (pass and play):** every player on the start screen can be a Person with a name, next to the computer players, up to 6 players in all. When another person has to choose something, on their turn or against an attack like Militia, a screen asks to pass the device to them and hides the cards until they tap it. Continue, Undo, Replay and Restart keep the people. The log, the sounds and the achievements belong to the owner of the phone, and the statistics count every person by their name. Names must differ from each other and from the computer players. With other people, an owner who hasn't set a name in Settings is "Player 1".
+- **Undo** in the game menu takes back the last choice: a card played, bought or chosen, or the end of a turn. Several Undos in a row are possible.
+- **Points graph** on the game over screen: every player's victory points after each of their turns.
+- **Strength of the computer players** on the start screen, 1 to 5 stars, from a tournament of 3,000 games among them: Sarah 5, Earl and Drew 4, Patrick 3, Mary 2, Chuck 1.
+
+### Changed
 - **Hand order:** Victory cards are always last, after Actions, Treasures, Night cards and Curses. "Sort hand" is on by default.
 - **Discarded and trashed cards** are shown in the empty space between the piles and the cards in play when they fit there, instead of over the top of the board.
+- **New defaults:** card details show the image only, and the victory point counter is on.
+- **The score screen** uses the right number forms ("1 turn", "2 turns"), with three forms in Serbian and Russian.
+- The "Game starting" message is gone.
+
+### Fixed
+- **Mary no longer trashes her whole deck.** With Raze, Chapel, Steward, Temple and Mint, and with cards that make her trash, she keeps at least 5 cards and enough money. Raze had a counting mistake and always trashed the first card in hand. The other computer players use the same limit for Chapel. In about 1,000 test games against Sarah and herself, none got stuck.
+- A crash when a computer player played Mountain Village during a Possession turn.
+- After Undo, Replay or Restart, the cards gained in the last game no longer stay next to the players' names.
 
 ## 11.0b (2026-12-17)
 

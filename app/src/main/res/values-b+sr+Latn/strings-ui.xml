@@ -39,6 +39,14 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 11.1b</h3>
+		* Igrajte sa prijateljima na jednom uređaju: igrač može da bude Osoba sa imenom. Uređaj se predaje kad god neko drugi bira. <br>
+		* Poništi potez u meniju igre vraća vaš poslednji izbor. <br>
+		* Posle igre, grafikon bodova svih igrača. <br>
+		* Zvezdice pokazuju koliko je jak svaki računarski igrač. <br>
+		* Mary više ne eliminiše ceo svoj špil. <br>
+		* Pobedonosne karte su uvek poslednje u ruci. <br>
+		* Detalji karte pokazuju samo sliku, a brojač bodova je uključen. <br>
 		<h3>Verzija 11.0b</h3>
 		* Cela aplikacija ima novi izgled, sa slikama karata, zvukovima i tri prikaza karata. <br>
 		* Nezavršenu partiju možete da nastavite iz glavnog menija, i kada ste zatvorili aplikaciju. <br>
