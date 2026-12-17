@@ -39,6 +39,13 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 11.2b</h3>
+		* Presets are sorted by expansion, and a star keeps your favorites at the top. <br>
+		* Random games show their cards before the start. Draw new ones or swap single cards. <br>
+		* A warning when the game can end soon. <br>
+		* Tap your own row to see all your cards. <br>
+		* Lookout and Cartographer show all their cards at once, like Sentry. <br>
+		* Sharper card pictures. <br>
 		<h3>Version 11.1b</h3>
 		* Play with friends on one device: a player can be a Person with a name. The device is passed on whenever someone else has to choose. <br>
 		* Undo in the game menu takes back your last choice. <br>

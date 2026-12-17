@@ -39,6 +39,13 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 11.2b</h3>
+		* Gotovi setovi su razvrstani po proširenjima, a zvezdica drži omiljene na vrhu. <br>
+		* Nasumične partije pokazuju karte pre početka. Izvucite nove ili zamenite pojedinačne karte. <br>
+		* Upozorenje kada igra uskoro može da se završi. <br>
+		* Dodirnite svoj red da vidite sve svoje karte. <br>
+		* Osmatrač i Kartograf pokazuju sve karte odjednom, kao Straža. <br>
+		* Oštrije slike karata. <br>
 		<h3>Verzija 11.1b</h3>
 		* Igrajte sa prijateljima na jednom uređaju: igrač može da bude Osoba sa imenom. Uređaj se predaje kad god neko drugi bira. <br>
 		* Poništi potez u meniju igre vraća vaš poslednji izbor. <br>

@@ -1,5 +1,18 @@
 # Changelog
 
+## 11.2b (2026-12-17)
+
+### Added
+- **Presets by expansion:** the start screen first asks for an expansion, with its number of presets, then for one of its presets: those of that expansion alone first, then the ones mixed with other sets, e.g. "Reach for Tomorrow + Base 2E". A star makes a preset a favorite, and the favorites have their own group at the top. Before, all 214 presets were one long list.
+- **Preview of random games:** with game type Random, the cards are shown before the start. "New cards" draws all of them again, a tap on a card swaps only that one, and a long press shows its details. Changing an option draws again. The game starts with exactly these cards, including Platinum and Colony or Shelters when they come up.
+- **Game end warning** below the top bar, when 3 or fewer Provinces or Colonies are left, or one more empty pile would end the game, e.g. "Game can end soon: 3 Provinces left · 2 of 3 piles empty (Village, Cellar)".
+- **All your cards:** a tap on your own row in the player list shows all your cards, each once with its number.
+- **Lookout and Cartographer** use the drag-and-drop panel of Sentry, so all their cards are visible at once. Lookout's OK only works with exactly one card in the trash and one in the discard pile. Doctor is unchanged: when played it only orders the cards, and when overpaid it decides about each card before the next one is seen.
+- **Sharper card pictures:** the app takes WebP pictures as well as JPEG, and `tools/upscale_card_images.py` makes them twice as large with Real-ESRGAN. The pictures and the model weights are not in this repository.
+
+### Fixed
+- A Way of the Mouse card from "Last played" or Replay became a whole pile in the supply instead of one card beside it.
+
 ## 11.1b (2026-12-17)
 
 ### Added
