@@ -37,18 +37,46 @@ public class CardImages {
         }
     };
 
+    /**
+     * The basic cards have a big coin or a number with a shield in their picture. The tiles show a part of the
+     * picture without it: left, top, right and bottom in percent of the image. The tiles show what the card is
+     * worth with their own symbols instead.
+     */
+    private static final Map<String, int[]> PARTS_WITHOUT_NUMBERS = new HashMap<String, int[]>();
+    static {
+        addPart(Cards.copper, 7, 43, 93, 84); // the coins below the big coin
+        addPart(Cards.silver, 7, 43, 93, 84);
+        addPart(Cards.gold, 7, 43, 93, 84);
+        addPart(Cards.platinum, 7, 42, 93, 84);
+        addPart(Cards.potion, 7, 30, 93, 84); // no number, but the bottle is in the lower half
+        addPart(Cards.curse, 7, 15, 93, 56); // the crow above the "-1"
+        addPart(Cards.estate, 7, 36, 93, 84); // the house below the number
+        addPart(Cards.duchy, 7, 36, 93, 64); // the castle
+        addPart(Cards.province, 7, 38, 93, 86); // the flag and the ruins
+        addPart(Cards.colony, 7, 38, 93, 64); // the city
+    }
+
+    private static void addPart(Card card, int left, int top, int right, int bottom) {
+        PARTS_WITHOUT_NUMBERS.put(card.getSafeName(), new int[] { left, top, right, bottom });
+    }
+
     /** The part of a card image that shows the picture, without the frame, the name and the rules */
     public static class Art {
         public final Bitmap image;
         public final Rect part;
 
-        private Art(Bitmap image) {
+        /** @param percent see PARTS_WITHOUT_NUMBERS, or null for the usual part of the card */
+        private Art(Bitmap image, int[] percent) {
             this.image = image;
             int w = image.getWidth();
             int h = image.getHeight();
+            if (percent != null)
+                this.part = new Rect(w * percent[0] / 100, h * percent[1] / 100, w * percent[2] / 100, h * percent[3] / 100);
             // Cards that lie sideways have their cost and their type in the upper corners, so only take the middle
-            this.part = w < h ? new Rect(w * 8 / 100, h * 12 / 100, w * 92 / 100, h * 51 / 100)
-                    : new Rect(w * 27 / 100, h * 12 / 100, w * 73 / 100, h * 69 / 100);
+            else if (w < h)
+                this.part = new Rect(w * 8 / 100, h * 12 / 100, w * 92 / 100, h * 51 / 100);
+            else
+                this.part = new Rect(w * 27 / 100, h * 12 / 100, w * 73 / 100, h * 69 / 100);
         }
     }
 
@@ -118,7 +146,7 @@ public class CardImages {
             Card first = getFirstOfPile(Cards.cardNameToCard.get(card.originalSafeName));
             image = first == null ? null : getImage(context, first.getSafeName());
         }
-        return image == null ? null : new Art(image);
+        return image == null ? null : new Art(image, PARTS_WITHOUT_NUMBERS.get(card.originalSafeName));
     }
 
     private static Bitmap getImage(Context context, String safeName) {
