@@ -2,11 +2,13 @@ package com.mehtank.androminion.ui;
 
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 
 import com.mehtank.androminion.util.CardImages;
@@ -17,9 +19,13 @@ import com.mehtank.androminion.util.CardImages;
  */
 class TileDrawable extends Drawable {
     private static final float TINT = 0.14f;
+    /** How much of the picture gets darker towards the bottom, and how dark it gets there */
+    private static final float SHADE_PART = 0.55f;
+    private static final int SHADE_COLOR = 0xB0000000;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint artPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final Paint shadePaint = new Paint();
     private final Path clip = new Path();
     private final RectF rect = new RectF();
     private final RectF artRect = new RectF();
@@ -30,6 +36,7 @@ class TileDrawable extends Drawable {
     private float borderWidth;
     private CardImages.Art art;
     private int artTop;
+    private boolean shadeArt;
 
     TileDrawable(float density) {
         this.density = density;
@@ -46,10 +53,12 @@ class TileDrawable extends Drawable {
     /**
      * @param art null for a tile without a picture
      * @param top where the picture starts, so that there is space for the name
+     * @param shade whether the bottom of the picture gets darker, so that symbols on it are easy to see
      */
-    void setArt(CardImages.Art art, int top) {
+    void setArt(CardImages.Art art, int top, boolean shade) {
         this.art = art;
         this.artTop = top;
+        this.shadeArt = shade;
         invalidateSelf();
     }
 
@@ -100,6 +109,11 @@ class TileDrawable extends Drawable {
         artPart.inset(Math.round((art.part.width() - artRect.width() / scale) / 2),
                 Math.round((art.part.height() - artRect.height() / scale) / 2));
         canvas.drawBitmap(art.image, artPart, artRect, artPaint);
+        if (shadeArt) {
+            float top = artRect.bottom - artRect.height() * SHADE_PART;
+            shadePaint.setShader(new LinearGradient(0, top, 0, artRect.bottom, 0, SHADE_COLOR, Shader.TileMode.CLAMP));
+            canvas.drawRect(artRect.left, top, artRect.right, artRect.bottom, shadePaint);
+        }
     }
 
     private static int mix(int a, int b, float amount) {

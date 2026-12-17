@@ -268,6 +268,17 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             ((BoardGridView) grid).recreateTiles();
         if (board != null)
             arrangeExtraPiles();
+
+        if (hand != null) { // not yet while the table is built
+            hand.setLayout(getHandLayout());
+            played.setLayout(getHandLayout());
+            for (int id : new int[] { R.id.handGV, R.id.playedGV })
+                ((CardRowView) findViewById(id)).recreateTiles();
+        }
+    }
+
+    private CardGroup.Layout getHandLayout() {
+        return CardView.hasPictures(top) ? CardGroup.Layout.HAND_PICTURE : CardGroup.Layout.HAND;
     }
 
     /** @return whether the card style in the settings is another one than on the board */
@@ -279,9 +290,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Initialize card groups that belong to the user (hand, played, tavern, prince, island, village)
      */
     private void initHand() {
-        hand = newCardRow(R.id.handGV, CardGroup.Layout.HAND, true);
+        hand = newCardRow(R.id.handGV, getHandLayout(), true);
         ((CardRowView) findViewById(R.id.handGV)).keepHeight();
-        played = newCardRow(R.id.playedGV, CardGroup.Layout.HAND, true);
+        played = newCardRow(R.id.playedGV, getHandLayout(), true);
         playedGV = (CardRowView) findViewById(R.id.playedGV);
 
         tavern = newCardRow(R.id.tavernGV, CardGroup.Layout.MAT, false);

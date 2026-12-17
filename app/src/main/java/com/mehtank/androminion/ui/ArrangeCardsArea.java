@@ -69,7 +69,7 @@ public class ArrangeCardsArea extends ViewGroup {
         activeColor = getThemeColor(R.attr.accentColor);
         outline.setStyle(Paint.Style.STROKE);
         group = new CardGroup(context, false)
-                .setLayout(CardView.hasPictures(context) ? CardGroup.Layout.PICTURE : CardGroup.Layout.HAND);
+                .setLayout(CardView.hasPictures(context) ? CardGroup.Layout.HAND_PICTURE : CardGroup.Layout.HAND);
 
         int[] texts = { R.string.discard, R.string.top_of_deck, R.string.trash };
         for (int place = 0; place < PLACES; place++) {

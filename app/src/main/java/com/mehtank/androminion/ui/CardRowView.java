@@ -73,7 +73,12 @@ public class CardRowView extends HorizontalScrollView {
     @Override
     protected void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        row.removeAllViews(); // the size of text and dp may have changed
+        recreateTiles(); // the size of text and dp may have changed
+    }
+
+    /** Makes new tiles, e.g. after the layout of the cards has changed. Tiles can't change their layout. */
+    public void recreateTiles() {
+        row.removeAllViews();
         changed = true;
         requestLayout();
     }

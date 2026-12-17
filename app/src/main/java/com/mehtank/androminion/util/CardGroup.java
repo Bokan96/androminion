@@ -39,6 +39,8 @@ public class CardGroup extends BaseAdapter {
         PICTURE(R.layout.view_card_picture, 8.6f, true),
         /** Squares that show what the card gives, not what it costs */
         HAND(R.layout.view_card_hand, 7.6f, true),
+        /** The same in the Images style, with the picture of the card behind what it gives */
+        HAND_PICTURE(R.layout.view_card_hand_picture, 7.6f, true),
         /** Set-aside cards and the trash, where the cost matters more */
         MAT(R.layout.view_card_hand, 5.8f, false);
 
@@ -46,6 +48,11 @@ public class CardGroup extends BaseAdapter {
         /** See CardView.getTileHeight() */
         public final float height;
         public final boolean showsSymbols;
+
+        /** @return whether this is a card that a player holds or has played, not a pile */
+        public boolean isHand() {
+            return this == HAND || this == HAND_PICTURE;
+        }
 
         Layout(int id, float height, boolean showsSymbols) {
             this.id = id;

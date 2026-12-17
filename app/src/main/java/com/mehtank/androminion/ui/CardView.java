@@ -62,6 +62,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
     /** Space for the name above a picture */
     private static final float NAME_HEIGHT = 3.2f;
+    /** The same for a card in the hand, with a slightly bigger name */
+    private static final float HAND_NAME_HEIGHT = 3.3f;
     /** How far a selected card in a row sticks out */
     private static final int SELECTED_OFFSET_DP = 7;
 
@@ -160,8 +162,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         cardBox.setBackground(tile);
         if (layout == CardGroup.Layout.PICTURE) {
             name.getLayoutParams().height = getTileHeight(getResources(), NAME_HEIGHT);
+        } else if (layout == CardGroup.Layout.HAND_PICTURE) {
+            name.getLayoutParams().height = getTileHeight(getResources(), HAND_NAME_HEIGHT);
         }
-        if (layout.id == R.layout.view_card_hand) {
+        if (layout.id == R.layout.view_card_hand || layout.id == R.layout.view_card_hand_picture) {
             setBackgroundResource(R.drawable.card_back); // a dimmed card must not show the card below it
         }
 
@@ -219,7 +223,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         if (cost != null) {
             setCost(GameTable.getCardCost(c), c.isOverpay, c.debtCost);
         }
-        if (layout == CardGroup.Layout.HAND) {
+        if (layout.isHand()) {
             cost.setVisibility(GONE);
             debtCost.setVisibility(GONE);
         }
@@ -227,9 +231,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         if (layout == CardGroup.Layout.PICTURE) {
             CardImages.Art art = CardImages.getArt(getContext(), c);
             hasPicture = art != null;
-            tile.setArt(art, name.getLayoutParams().height);
+            tile.setArt(art, name.getLayoutParams().height, false);
             countLeft.setBackgroundResource(hasPicture ? R.drawable.count_badge_picture : R.drawable.count_badge);
             countLeft.setTextColor(hasPicture ? Color.WHITE : getThemeColor(R.attr.tableTextColor));
+        } else if (layout == CardGroup.Layout.HAND_PICTURE) {
+            // What the card gives stays visible on the picture, because it matters when playing
+            tile.setArt(CardImages.getArt(getContext(), c), name.getLayoutParams().height, true);
         }
         if (symbols != null) {
             symbols.setCard(layout.showsSymbols && !hasPicture ? Cards.cardNameToCard.get(c.originalSafeName) : null);
@@ -293,7 +300,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         } else {
             tile.setBorder(getThemeColor(R.attr.tileBorderColor), 1);
         }
-        if (layout == CardGroup.Layout.HAND) {
+        if (layout.isHand()) {
             setTranslationY(state.opened ? -SELECTED_OFFSET_DP * getResources().getDisplayMetrics().density : 0);
         }
         cardBox.setAlpha(shaded ? 0.4f : state.choice == Choice.NOT_ALLOWED && !state.opened ? 0.65f : 1);
