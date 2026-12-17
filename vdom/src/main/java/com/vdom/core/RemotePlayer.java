@@ -44,6 +44,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     private HashMap<String, Integer> cardNamesInPlay = new HashMap<String, Integer>();
     private ArrayList<Card> cardsInPlay = new ArrayList<Card>();
     private ArrayList<Player> allPlayers = new ArrayList<Player>();
+    /** Every player's victory points after each of their turns, for the graph at the end */
+    private final HashMap<Player, ArrayList<Integer>> pointsHistory = new HashMap<Player, ArrayList<Integer>>();
     private MyCard[] myCardsInPlay;
     private List<Card> druidBoons;
     private Card wayOfTheMouseCard;
@@ -609,6 +611,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 // Always the human player's own piles, also during the turns of others. Sorted copies, the piles stay as they are.
                 .setMyDeck(cardArrToIntArr(deck.sort(new Util.CardHandComparator())))
                 .setMyDiscard(cardArrToIntArr(discard.sort(new Util.CardHandComparator())));
+        if (isFinal)
+            gs.setPointsHistory(getPointsHistory());
 
         for (Card card : game.getCardsInGame(GetCardsInGameOptions.Placeholders, false)) {
             CardPile pile = game.getPile(card);
@@ -700,6 +704,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         restoring = record != null && record.isContinued();
 
         allPlayers.clear();
+        pointsHistory.clear();
         myPort = connect();
         if (vdomServer != null)
             vdomServer.registerRemotePlayer(this);
@@ -813,6 +818,32 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         comm.put_ts(e);
     }
 
+    /** Only counts the points, nothing in the game changes. An extra turn replaces the points of its turn. */
+    private void notePoints(Player player) {
+        ArrayList<Integer> points = pointsHistory.get(player);
+        if (points == null)
+            pointsHistory.put(player, points = new ArrayList<Integer>());
+        int turn = Math.max(1, player.getTurnCount());
+        while (points.size() < turn - 1)
+            points.add(points.isEmpty() ? 0 : points.get(points.size() - 1));
+        if (points.size() == turn - 1)
+            points.add(player.getVPs());
+        else
+            points.set(turn - 1, player.getVPs());
+    }
+
+    /** @return the points of every player after each of their turns, in the order of the status */
+    private int[][] getPointsHistory() {
+        int[][] history = new int[allPlayers.size()][];
+        for (int i = 0; i < history.length; i++) {
+            ArrayList<Integer> points = pointsHistory.get(allPlayers.get(i));
+            history[i] = new int[points == null ? 0 : points.size()];
+            for (int turn = 0; turn < history[i].length; turn++)
+                history[i][turn] = points.get(turn);
+        }
+        return history;
+    }
+
     Player curPlayer = null;
     MoveContext curContext = null;
     boolean gameOver = false;
@@ -822,6 +853,9 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         super.gameEvent(event);
 
         MoveContext context = event.getContext();
+
+        if (event.getType() == EventType.TurnEnd && event.getPlayer() != null)
+            notePoints(event.getPlayer());
 
         if (event.getType() == EventType.GameOver) {
             finishRestoring();

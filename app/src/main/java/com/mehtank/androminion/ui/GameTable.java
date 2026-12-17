@@ -1322,6 +1322,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOver.addView(fv, position);
         
         if (gameOver.getChildCount() == gs.turnCounts.length) {
+        	if (gs.pointsHistory != null) {
+        		PointsGraphView graph = new PointsGraphView(top);
+        		graph.setPoints(gs.pointsHistory, gs.realNames);
+        		LinearLayout.LayoutParams graphLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        		graphLp.topMargin = (int) (4 * getResources().getDisplayMetrics().density);
+        		gameOver.addView(graph, graphLp);
+        	}
         	TextView gameTimeText = new TextView(top);
         	String timeString = DateUtils.formatElapsedTime(gameTime / 1000);
         	gameTimeText.setText(String.format(getContext().getString(R.string.final_game_time), timeString));
