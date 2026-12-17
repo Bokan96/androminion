@@ -3,257 +3,291 @@
     android:layout_width="fill_parent"
     android:layout_height="wrap_content" >
 
-    <TextView
-        android:id="@+id/name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentTop="true"
-        android:singleLine="true"
-        android:textSize="13sp" />
-
-    <LinearLayout 
-        android:id="@+id/counts"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentTop="true">
-    
-        <TextView
-	        android:id="@+id/countsPrefix"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:textSize="12sp" />
-        <TextView
-	        android:id="@+id/countsDeck"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:textSize="12sp" />
-        <TextView
-	        android:id="@+id/countsMiddle"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:textSize="12sp" />
-        <TextView
-	        android:id="@+id/countsStashesInHand"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:textSize="12sp"
-	        android:textColor="?attr/stashTextColor" />
-        <TextView
-	        android:id="@+id/countsSuffix"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:textSize="12sp" />
-        
-    </LinearLayout>
-    
-    <LinearLayout 
-        android:id="@+id/statusIcons"
-        android:baselineAligned="false"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_marginLeft="6dp"
-        android:layout_toLeftOf="@id/counts"
-        android:layout_toRightOf="@id/name">
-    
-    <TextView
-        android:id="@+id/minusOneCoinToken"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/guildscointokens"
-        android:textColor="#0000FF"
-        android:textSize="12sp"
-        android:visibility="gone" />
-    
-    <TextView
-        android:id="@+id/minusOneCardToken"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/minusonecardtoken"
-        android:textColor="#ffffff"
-        android:textSize="12sp"
-        android:visibility="gone" />
-    
-    <TextView
-        android:id="@+id/journeyToken"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/journeytoken"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/journey_token_initial" />
-    
-    <TextView
-        android:id="@+id/deluded"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/state"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/deluded_initial"  />
-    
-    <TextView
-        android:id="@+id/envious"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/state"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/envious_initial"  />
-    
-    <TextView
-        android:id="@+id/lostInTheWoods"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/state"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/lostInTheWoods_initial"  />
-    
-    <TextView
-        android:id="@+id/miserable"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/state"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"  />
-    
-    <TextView
-        android:id="@+id/twiceMiserable"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/state"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"  />
-    
-    <TextView
-        android:id="@+id/flag"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/artifact"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/flag_initial"  />
-    
-    <TextView
-        android:id="@+id/horn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/artifact"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/horn_initial"  />
-    
-    <TextView
-        android:id="@+id/key"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/artifact"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/key_initial"  />
-    
-    <TextView
-        android:id="@+id/lantern"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/artifact"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/lantern_initial"  />
-    
-    <TextView
-        android:id="@+id/treasureChest"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/artifact"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone"
-        android:text="@string/treasureChest_initial"  />
-    
-    <TextView
-        android:id="@+id/villagerTokens"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/villagertokens"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone" />
-        
-    <TextView
-        android:id="@+id/guildsCoinTokens"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/guildscointokens"
-        android:textColor="#0000FF"
-        android:textSize="12sp"
-        android:visibility="gone" />
-    
-    <TextView
-        android:id="@+id/pirates"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/pirates"
-        android:textColor="#ffff00"
-        android:textSize="12sp"
-        android:visibility="gone" />
-    
-    <TextView
-        android:id="@+id/debtTokens"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/debttokens"
-        android:textColor="#FFF"
-        android:textSize="12sp"
-        android:visibility="gone" />
-        
-    <TextView
-        android:id="@+id/victoryTokens"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/victorytokens"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:visibility="gone" />
-    
-    <!-- What the player gained since the start of their last turn, see CardAnimator -->
-
+    <!-- One row: the name with the tokens and the cards gained, and on the right the numbers -->
     <LinearLayout
-        android:id="@+id/labels"
-        android:layout_width="wrap_content"
+        android:id="@+id/row"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal" />
+        android:gravity="center_vertical"
+        android:minHeight="28dp"
+        android:orientation="horizontal" >
 
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" >
+
+            <!-- Name and turn, shortened if the row is too narrow -->
+            <TextView
+                android:id="@+id/name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textSize="16sp" />
+
+            <LinearLayout 
+                android:id="@+id/statusIcons"
+                android:baselineAligned="false"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:gravity="center_vertical">
+    
+            <TextView
+                android:id="@+id/minusOneCoinToken"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/guildscointokens"
+                android:textColor="#0000FF"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone" />
+    
+            <TextView
+                android:id="@+id/minusOneCardToken"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/minusonecardtoken"
+                android:textColor="#ffffff"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone" />
+    
+            <TextView
+                android:id="@+id/journeyToken"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/journeytoken"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/journey_token_initial" />
+    
+            <TextView
+                android:id="@+id/deluded"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/state"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/deluded_initial"  />
+    
+            <TextView
+                android:id="@+id/envious"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/state"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/envious_initial"  />
+    
+            <TextView
+                android:id="@+id/lostInTheWoods"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/state"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/lostInTheWoods_initial"  />
+    
+            <TextView
+                android:id="@+id/miserable"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/state"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"  />
+    
+            <TextView
+                android:id="@+id/twiceMiserable"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/state"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"  />
+    
+            <TextView
+                android:id="@+id/flag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/artifact"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/flag_initial"  />
+    
+            <TextView
+                android:id="@+id/horn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/artifact"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/horn_initial"  />
+    
+            <TextView
+                android:id="@+id/key"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/artifact"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/key_initial"  />
+    
+            <TextView
+                android:id="@+id/lantern"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/artifact"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/lantern_initial"  />
+    
+            <TextView
+                android:id="@+id/treasureChest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/artifact"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:text="@string/treasureChest_initial"  />
+    
+            <TextView
+                android:id="@+id/villagerTokens"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/villagertokens"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone" />
+        
+            <TextView
+                android:id="@+id/guildsCoinTokens"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/guildscointokens"
+                android:textColor="#0000FF"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone" />
+    
+            <TextView
+                android:id="@+id/pirates"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/pirates"
+                android:textColor="#ffff00"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone" />
+    
+            <TextView
+                android:id="@+id/debtTokens"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/debttokens"
+                android:textColor="#FFF"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone" />
+        
+            <TextView
+                android:id="@+id/victoryTokens"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/victorytokens"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:visibility="gone" />
+    
+            <!-- What the player gained since the start of their last turn, see CardAnimator -->
+
+            <LinearLayout
+                android:id="@+id/labels"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Cards in deck, in hand and in all, and victory points. They are measured first, so they always fit. -->
+        <LinearLayout
+            android:id="@+id/counts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" >
+
+            <TextView
+                android:id="@+id/countsDeck"
+                style="@style/PlayerCount"
+                android:drawableLeft="@drawable/ic_stat_deck" />
+
+            <TextView
+                android:id="@+id/countsHand"
+                style="@style/PlayerCount"
+                android:drawableLeft="@drawable/ic_stat_hand" />
+
+            <TextView
+                android:id="@+id/countsStashesInHand"
+                style="@style/PlayerCount"
+                android:layout_marginLeft="2dp"
+                android:textColor="?attr/stashTextColor" />
+
+            <TextView
+                android:id="@+id/countsCards"
+                style="@style/PlayerCount"
+                android:drawableLeft="@drawable/ic_stat_cards" />
+
+            <TextView
+                android:id="@+id/countsVp"
+                style="@style/PlayerCount"
+                android:drawableLeft="@drawable/symbol_vp"
+                android:visibility="gone" />
+        </LinearLayout>
     </LinearLayout>
 </merge>

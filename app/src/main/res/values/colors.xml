@@ -59,6 +59,9 @@
     <color name="symbolVpEdge">#1D3B22</color>
     <color name="symbolVpStripe">#C8343A</color>
     <color name="symbolVpLight">#F6F1E7</color>
+    <!-- The back of a card, for the deck -->
+    <color name="cardBack">#6B4527</color>
+    <color name="cardBackEdge">#D9AE52</color>
     <color name="debtCoin">#B4402F</color>
     <color name="debtCoinText">#FFFFFF</color>
     <color name="potionCoin">#5CC4E8</color>

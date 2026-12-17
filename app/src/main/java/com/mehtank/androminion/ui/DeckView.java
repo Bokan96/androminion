@@ -43,11 +43,12 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	private TextView lantern;
 	private TextView treasureChest;
 	private LinearLayout counts;
-	private TextView countsPrefix;
+	private View statusIcons;
 	private TextView countsDeck;
-	private TextView countsMiddle;
+	private TextView countsHand;
 	private TextView countsStashesInHand;
-	private TextView countsSuffix;
+	private TextView countsCards;
+	private TextView countsVp;
 	
 	private String nameStr;
 	private int turns;
@@ -114,11 +115,12 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		lantern = (TextView) findViewById(R.id.lantern);
 		treasureChest = (TextView) findViewById(R.id.treasureChest);
 		counts = (LinearLayout) findViewById(R.id.counts);
-		countsPrefix = (TextView) findViewById(R.id.countsPrefix);
+		statusIcons = findViewById(R.id.statusIcons);
 		countsDeck = (TextView) findViewById(R.id.countsDeck);
-		countsMiddle = (TextView) findViewById(R.id.countsMiddle);
+		countsHand = (TextView) findViewById(R.id.countsHand);
 		countsStashesInHand = (TextView) findViewById(R.id.countsStashesInHand);
-		countsSuffix = (TextView) findViewById(R.id.countsSuffix);
+		countsCards = (TextView) findViewById(R.id.countsCards);
+		countsVp = (TextView) findViewById(R.id.countsVp);
 
         if(!PreferenceManager.getDefaultSharedPreferences(context).getBoolean("card_counts", true)) {
             showCardCounts = false;
@@ -313,16 +315,40 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         }
         
         if(showCardCounts) {
-        	countsPrefix.setText("");
-        	countsDeck.setText("\u2261 ");
+        	Context c = getContext();
+        	// A Stash on the deck changes the colour of its number
+        	countsDeck.setText(String.valueOf(deckSize));
         	countsDeck.setTextColor(stashOnDeck ? stashColor : textColor);
-        	countsMiddle.setText(deckSize + "    \u261e " + handSize);
-        	countsStashesInHand.setText(stashesInHand == 0 ? "" : " (" + stashesInHand + ")");
-        	countsSuffix.setText("    \u03a3 " + numCards +
-        		(showVp ? "    \u26c9 " + vp :""));
+        	countsDeck.setContentDescription(String.format(c.getString(R.string.status_deck_size), deckSize,
+        			stashOnDeck ? c.getString(R.string.status_stash_on_deck) : ""));
+        	countsHand.setText(String.valueOf(handSize));
+        	countsHand.setContentDescription(String.format(c.getString(R.string.status_hand_size), handSize));
+        	countsStashesInHand.setText(stashesInHand == 0 ? "" : "(" + stashesInHand + ")");
+        	countsStashesInHand.setVisibility(stashesInHand == 0 ? GONE : VISIBLE);
+        	countsCards.setText(String.valueOf(numCards));
+        	countsCards.setContentDescription(String.format(c.getString(R.string.status_total_cards), numCards));
+        	countsVp.setText(String.valueOf(vp));
+        	countsVp.setContentDescription(String.format(c.getString(R.string.status_vp), vp));
+        	countsVp.setVisibility(showVp ? VISIBLE : GONE);
         }
 	}
 	
+	/** A long name gets shorter, so that the tokens and the numbers next to it always fit. */
+	@Override
+	protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+		int width = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight();
+		if (MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED && width > 0) {
+			int unlimited = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
+			counts.measure(unlimited, unlimited);
+			statusIcons.measure(unlimited, unlimited);
+			int margin = ((MarginLayoutParams) statusIcons.getLayoutParams()).leftMargin;
+			int max = Math.max(width / 4, width - counts.getMeasuredWidth() - statusIcons.getMeasuredWidth() - margin);
+			if (name.getMaxWidth() != max)
+				name.setMaxWidth(max);
+		}
+		super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+	}
+
 	@Override
 	public boolean onLongClick(View view) {
 		HapticFeedback.vibrate(getContext(),AlertType.LONGCLICK);
