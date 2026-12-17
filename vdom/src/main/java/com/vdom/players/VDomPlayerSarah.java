@@ -410,8 +410,7 @@ public class VDomPlayerSarah extends BasePlayer {
         }
                 
         // don't play trashForced cards if no trash cards available (Apprentice, Ambassador, etc)
-        Card[] trashableCards = pickOutCards(context.getPlayer().getHand(), 1, getTrashCards());
-        if (trashableCards == null) {
+        if (!hasJunkToTrash(context)) {
             for (Iterator<Card> it = actionCards.iterator(); it.hasNext(); ) {
                 if (it.next().trashForced())
                     it.remove();
@@ -734,7 +733,7 @@ public class VDomPlayerSarah extends BasePlayer {
           cards.remove(cards.size() - 1);
         }
     
-        return keepSomeCopper(context, cards.toArray(new Card[0]));
+        return keepEnoughCards(context, cards.toArray(new Card[0]));
       }
 
     

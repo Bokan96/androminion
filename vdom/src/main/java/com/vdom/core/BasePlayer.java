@@ -178,11 +178,15 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     protected boolean wouldTrashGoodTreasures(MoveContext context, Card card) {
         if (!card.equals(Cards.mint))
             return false;
+        // Buying Mint trashes the Treasures in play. Coppers may go, but not so many that too little money stays.
+        int coppers = 0;
         for (Card c : context.getPlayer().playedCards) {
             if (c.is(Type.Treasure, context.getPlayer()) && !c.equals(Cards.copper))
                 return true;
+            if (c.equals(Cards.copper))
+                coppers++;
         }
-        return false;
+        return getCurrencyTotal(context) - coppers < MIN_COINS;
     }
 
     /** @return a card that can't be used this turn, but is good in the next one. Otherwise the one that hurts the least. */
@@ -825,7 +829,30 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     @Override
     public Card[] chapel_cardsToTrash(MoveContext context) {
         Card[] cards = pickOutCards(context.getPlayer().getHand(), 4, getTrashCards());
-        return cards == null ? null : keepSomeCopper(context, cards);
+        return cards == null ? null : keepEnoughCards(context, cards);
+    }
+
+    /**
+     * @return whether the hand has a card that can be trashed without hurting, see keepEnoughCards(). Cards that
+     * have to trash something, like Research or Stonemason, are only played then.
+     */
+    protected boolean hasJunkToTrash(MoveContext context) {
+        CardList hand = context.getPlayer().getHand();
+        Card[] junk = pickOutCards(hand, hand.size(), getTrashCards());
+        return junk != null && keepEnoughCards(context, junk).length > 0;
+    }
+
+    /** A smaller deck can't buy anything worth having, so computer players don't trash below this */
+    private static final int MIN_CARDS = 5;
+
+    /**
+     * @return the cards without the Coppers the player still needs, and without those that would leave fewer than
+     * MIN_CARDS cards. Mary used to trash her whole deck, and a game without her deck can go on forever.
+     */
+    protected Card[] keepEnoughCards(MoveContext context, Card[] cards) {
+        Card[] kept = keepSomeCopper(context, cards);
+        int max = Math.max(0, context.getPlayer().getAllCards().size() - MIN_CARDS);
+        return kept.length <= max ? kept : Arrays.copyOf(kept, max);
     }
 
     /** Coins that stay in the deck when a player trashes Copper */
@@ -1040,7 +1067,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
         int num = Math.min(2, context.getPlayer().getHand().size());
         if (num > 0) {
             Card[] cards = pickOutCards(context.getPlayer().getHand(), num, getTrashCards());
-            if (cards != null && cards.length >= num) {
+            // Only if both can go: Steward trashes exactly 2 cards
+            if (cards != null && cards.length >= num && keepEnoughCards(context, cards).length >= num) {
                 return StewardOption.TrashCards;        
             }
         }
@@ -3884,40 +3912,30 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     	return toTrash;
     }
     
+    /** Raze stays if there is junk in hand to trash instead of it. It used to stay always and trash the first card. */
     @Override
     public boolean raze_shouldTrashRazePlayed(MoveContext context, Card responsible) {
-    	if (getHand().size() == 0) {
-    		return true;
-    	}
-    	int numLowCostTrashCards = 0;
-    	for(Card c : getHand()) {
-	    	for(Card trash : getTrashCards()) {
-	            if(trash.equals(c) && (c.getCost(context) >= Cards.raze.getCost(context))) {
-	                return false;
-	            }
-	            numLowCostTrashCards++;
-	        }
-    	}    	
-    	//Currently favors keeping the Raze around if we have anything trashy to trash in hand that would
-    	// get at least as many cards than Raze
-    	return numLowCostTrashCards == 0;
+    	return razeJunk(context) == null;
     }
     
     @Override
     public Card raze_cardToTrash(MoveContext context) {
-    	ArrayList<Card> lowTrashCards = new ArrayList<Card>();
-    	for(Card c : getHand()) {
-	    	for(Card trash : getTrashCards()) {
-	            if(trash.equals(c) && (c.getCost(context) >= Cards.raze.getCost(context))) {
-	                return c;
-	            }
-	            lowTrashCards.add(c);
-	        }
+    	Card junk = razeJunk(context);
+    	return junk != null ? junk : lowestCard(context, context.getPlayer().getHand(), false);
+    }
+
+    /** @return the most expensive junk card in hand, because Raze shows as many cards as it costs, or null */
+    private Card razeJunk(MoveContext context) {
+    	List<Card> junk = Arrays.asList(getTrashCards());
+    	boolean coppersToSpare = getCurrencyTotal(context) > MIN_COINS;
+    	Card best = null;
+    	for (Card c : context.getPlayer().getHand()) {
+    		if (!junk.contains(c) || (c.equals(Cards.copper) && !coppersToSpare))
+    			continue;
+    		if (best == null || c.getCost(context) > best.getCost(context))
+    			best = c;
     	}
-    	if (!lowTrashCards.isEmpty()) {
-    		return lowTrashCards.get(0);
-    	}
-    	return lowestCard(context, getHand(), false);
+    	return best;
     }
     
     @Override
@@ -4562,7 +4580,9 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 		for (int i = 0; i < result.length; ++i) {
 			result[i] = trashCards[i];
 		}
-    	return result;
+		// Temple has to trash at least one card
+		Card[] kept = keepEnoughCards(context, result);
+		return kept.length > 0 ? kept : new Card[] { result[0] };
     }
     
     @Override
@@ -5231,6 +5251,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     @Override
     public Card mountainVillage_cardToPutInHand(MoveContext context) {
     	//TODO: favor non-terminals most of the time?
+    	// The discard pile of the player who played it, which isn't this one under Possession
+    	CardList discard = context.getPlayer().getDiscard();
     	ArrayList<Card> localDiscard = Util.copy(discard);
 		Iterator<Card> it = localDiscard.iterator();
 		while (it.hasNext()) {

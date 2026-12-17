@@ -834,7 +834,7 @@ public class VDomPlayerEarl extends BasePlayer
        cards.remove(cards.size() - 1);
      }
  
-     return keepSomeCopper(context, cards.toArray(new Card[0]));
+     return keepEnoughCards(context, cards.toArray(new Card[0]));
    }
  
    public Card[] cellar_cardsToDiscard(MoveContext context) {

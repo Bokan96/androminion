@@ -95,7 +95,7 @@ public class VDomPlayerChuck extends BasePlayer  {
         //}
         
         // don't trash a good card if there is no bad one
-        boolean hasTrash = pickOutCards(context.getPlayer().getHand(), 1, getTrashCards()) != null;
+        boolean hasTrash = hasJunkToTrash(context);
         int cost = COST_MAX;
         while (cost >= 0) {
             final ArrayList<Card> randList = new ArrayList<Card>();
