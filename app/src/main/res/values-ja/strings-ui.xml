@@ -9,8 +9,7 @@
     <string name="stats_menu">統計</string>
     <string name="settings_menu">設定</string>
     <string name="about_menu">アバウト</string>
-    <string name="help_menu">ヘルプ</string>
-    <string name="quit_menu">終了</string>
+    <string name="quit_menu">メインメニュー</string>
 
     <!-- Settings Activity -->
     <string name="settingsactivity_title">設定</string>

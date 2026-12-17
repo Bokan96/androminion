@@ -10,8 +10,7 @@
     <string name="settings_menu">Paramètres</string>
     <string name="about_menu">À propos</string>
     <string name="rules_menu">Comment jouer</string>
-    <string name="help_menu">Aide</string>
-    <string name="quit_menu">Quitter</string>
+    <string name="quit_menu">Menu principal</string>
 
     <!-- Settings Activity -->
     <string name="settingsactivity_title">Paramètres</string>

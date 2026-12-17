@@ -10,8 +10,7 @@
     <string name="settings_menu">Podešavanja</string>
     <string name="about_menu">O aplikaciji</string>
     <string name="rules_menu">Kako se igra</string>
-    <string name="help_menu">Pomoć za ekran</string>
-    <string name="quit_menu">Izađi</string>
+    <string name="quit_menu">Glavni meni</string>
 
     <!-- Settings Activity -->
     <string name="settingsactivity_title">Podešavanja</string>

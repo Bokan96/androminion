@@ -176,7 +176,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
 			@Override
 			public void handleOnBackPressed() {
-				if (!gt.closeHelp() && !gt.closeLog())
+				if (!gt.closeLog())
 					leaveGame();
 			}
 		});
@@ -262,6 +262,14 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	}
 
 	/** The player wants to go back. Only leaves the game when that happens twice. */
+	/** The game is saved and can be continued from there. The menu is usually below the game, but not always. */
+	public void goToMainMenu() {
+		Intent menu = new Intent(this, MenuActivity.class);
+		menu.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+		startActivity(menu);
+		finish();
+	}
+
 	private void leaveGame() {
 		long now = System.currentTimeMillis();
 		if (now - lastBackClick < 3000) // 3 seconds
@@ -360,13 +368,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	@Override
 	public boolean onPrepareOptionsMenu(Menu menu) {
-		if (gameRunning) {
-			menu.findItem(R.id.startgame_menu).setVisible(false);
-			menu.findItem(R.id.help_menu).setVisible(true);
-		} else {
-			menu.findItem(R.id.startgame_menu).setVisible(!restoring); // it would replace the saved game
-			menu.findItem(R.id.help_menu).setVisible(false);
-		}
+		// Starting another game would replace the saved game
+		menu.findItem(R.id.startgame_menu).setVisible(!gameRunning && !restoring);
 		return super.onPrepareOptionsMenu(menu);
 	}
 
@@ -379,19 +382,11 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			return true;
 		} else if (id == R.id.rules_menu) {
 			gt.showRules();
-		} else if (id == R.id.help_menu) {
-			gt.showHelp(1);
 		} else if (id == R.id.settings_menu) {
 			startActivity(new Intent(this, SettingsActivity.class));
 			return true;
-		} else if (id == R.id.about_menu) {
-			startActivity(new Intent(this, AboutActivity.class));
-			return true;
-		} else if (id == R.id.stats_menu) {
-			startActivity(new Intent(this, StatisticsActivity.class));
-			return true;
 		} else if (id == R.id.quit_menu) {
-			finish();
+			goToMainMenu();
 			return true;
 		}
 		return false;

@@ -9,8 +9,7 @@
 	<string name="stats_menu">Statistiken</string>
 	<string name="settings_menu">Einstellungen</string>
 	<string name="about_menu">Über</string>
-	<string name="help_menu">Hilfe</string>
-	<string name="quit_menu">Beenden</string>
+	<string name="quit_menu">Hauptmenü</string>
 	
 	<!-- Settings Activity -->
 	<string name="settingsactivity_title">Einstellungen</string>

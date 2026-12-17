@@ -52,7 +52,6 @@
         <string name="none_game_start">Нет</string>
         <string name="start_game">Начать игру!</string>
         <string name="you">Вы</string>
-        <string name="help_menu">Помощь</string>
         <string name="start_game_menu">Начало игры</string>
         <string name="settings_menu">Настройки</string>
         <string name="about_menu">О программе</string>
@@ -64,7 +63,7 @@
 	<string name="win_loss_ai">Компьютерные игроки</string>
 	<string name="win_loss_empty">Здесь считаются ваши законченные партии.</string>
 	<string name="achievements_count">%1$d из %2$d</string>
-        <string name="quit_menu">Выход</string>
+        <string name="quit_menu">Главное меню</string>
         <string name="toast_starting">Начинаем игру…</string>
         <string name="toast_quitconfirm">Нажмите еще раз, чтобы выйти.</string>
 

@@ -137,7 +137,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     double textScale = GameTableViews.textScale;
 
-    private HelpView helpView;
     
     public void pauseGameTimer() {
     	if (!gameTimePaused) {
@@ -407,8 +406,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameLog = (GameLogView) findViewById(R.id.gameLog);
         cardNotice = (CardNotice) findViewById(R.id.cardNotice);
 
-        // The buttons are in the first list so that they fade out on every page
-        helpView = new HelpView(this.top, new View[] {supply, deckStatus, myCardView, logButton, choice}, new View[] {this, boardScroll, boardScroll, this});
         arrangeForWidth();
     }
 
@@ -448,13 +445,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         return turnBar;
     }
 
-    public void showHelp(int page) {
-        try {
-            top.addView(helpView);
-        } catch (IllegalStateException e) {}
-        helpView.showHelp(page);
-    }
-    
     public void showRules() {
     	LinearLayout ll = new LinearLayout(getContext());
 		ll.setOrientation(LinearLayout.VERTICAL);
@@ -513,14 +503,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         logButton.setActivated(open);
         if (open)
             gameLog.showLatest();
-    }
-
-    /** @return false if the help wasn't open */
-    public boolean closeHelp() {
-        if (!helpView.isOpen())
-            return false;
-        helpView.showHelp(0);
-        return true;
     }
 
     /** @return false if the log wasn't open */

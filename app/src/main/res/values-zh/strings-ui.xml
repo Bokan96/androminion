@@ -9,8 +9,7 @@
     <string name="stats_menu">统计信息</string>
     <string name="settings_menu">设置</string>
     <string name="about_menu">关于</string>
-    <string name="help_menu">帮助</string>
-    <string name="quit_menu">退出</string>
+    <string name="quit_menu">主菜单</string>
 
     <!-- Settings Activity -->
     <string name="settingsactivity_title">设置</string>
