@@ -121,6 +121,9 @@
     <string name="game_type_preset">Por defecto</string>
     <string name="game_type_last">Último jugado</string>
     <string name="game_type_specified">Cartas Seleccionadas</string>
+    <string name="favorite_presets">Favoritos</string>
+    <string name="favorite_add">Añadir a favoritos</string>
+    <string name="favorite_remove">Quitar de favoritos</string>
     <string name="select_non_kingdom_cards">Cartas no de reino</string>
     <string name="random_non_kingdom_default">Por defecto</string>
     <string name="random_all_cards">Todas las cartas</string>

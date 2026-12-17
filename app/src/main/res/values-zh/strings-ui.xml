@@ -53,6 +53,9 @@
     <string name="game_type_preset">预设</string>
     <string name="game_type_last">重复上一次游玩</string>
     <string name="game_type_specified">指定要玩的卡</string>
+    <string name="favorite_presets">收藏</string>
+    <string name="favorite_add">加入收藏</string>
+    <string name="favorite_remove">取消收藏</string>
     <string name="random_all_cards">全部</string>
     <string name="include_platinum_colony">白金&amp;殖民地</string>
     <string name="include_shelters">避难所：</string>

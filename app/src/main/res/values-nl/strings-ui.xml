@@ -155,6 +155,9 @@
 	<string name="game_type_preset">Voorgedefinieerd</string>
 	<string name="game_type_last">Laatst gespeeld</string>
 	<string name="game_type_specified">Gespecificeerd</string>
+	<string name="favorite_presets">Favorieten</string>
+	<string name="favorite_add">Toevoegen aan favorieten</string>
+	<string name="favorite_remove">Verwijderen uit favorieten</string>
 
     <string name="continue_menu">Doorgaan</string>
     <string name="continue_turn">Beurt %1$s</string>

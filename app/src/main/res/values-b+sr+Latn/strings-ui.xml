@@ -76,6 +76,9 @@
     <string name="game_type_preset">Gotov set</string>
     <string name="game_type_last">Poslednji set</string>
     <string name="game_type_specified">Zadate karte</string>
+    <string name="favorite_presets">Omiljene</string>
+    <string name="favorite_add">Dodaj u omiljene</string>
+    <string name="favorite_remove">Ukloni iz omiljenih</string>
     <string name="select_non_kingdom_cards">Ostale karte</string>
     <string name="random_non_kingdom_default">Podrazumevano</string>
     <string name="random_all_cards">Sve karte</string>

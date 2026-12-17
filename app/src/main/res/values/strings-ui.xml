@@ -147,6 +147,9 @@
     <string name="game_type_preset">Preset</string>
     <string name="game_type_last">Last played</string>
     <string name="game_type_specified">Specified cards</string>
+    <string name="favorite_presets">Favorites</string>
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
     <string name="select_non_kingdom_cards">Non-Kingdom cards</string>
     <string name="random_non_kingdom_default">Default</string>
     <string name="random_all_cards">All cards</string>

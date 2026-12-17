@@ -3,6 +3,8 @@ package com.mehtank.androminion.fragments;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -10,13 +12,18 @@ import java.util.Random;
 import java.util.Collections;
 
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextWatcher;
+import android.text.style.ForegroundColorSpan;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
@@ -29,6 +36,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.CompoundButton.OnCheckedChangeListener;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.Spinner;
@@ -41,6 +49,7 @@ import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.widget.ImageViewCompat;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
@@ -92,6 +101,19 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	Spinner mCardsetSpinner;
 	Spinner mPresetSpinner;
+	/** Presets are chosen in two steps: a group, which is an expansion or the favourites, then one of its presets */
+	Spinner mPresetGroupSpinner;
+	ImageButton mFavoriteButton;
+	View mPresetChoice;
+	private static final String FAVORITES = "favorites";
+	private static final String FAVORITES_PREF = "favoritePresets";
+	/** The presets that can be played with the editions chosen in the settings, in their usual order */
+	private final ArrayList<GameType> mPresets = new ArrayList<GameType>();
+	/** The groups in the first list: FAVORITES or the name of an expansion */
+	private final ArrayList<String> mPresetGroups = new ArrayList<String>();
+	private ArrayAdapter<String> mPresetGroupAdapter;
+	private ArrayAdapter<GameTypeItem> mPresetAdapter;
+	private String mPresetGroup;
 	LinearLayout mRandomOptionsLayout;
 	CheckBox mRandomAllCheckbox;
 	CheckBox mNonKingdomDefaultCheckbox;
@@ -236,6 +258,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mCardsetSpinner = (Spinner) mView.findViewById(R.id.spinnerCardset);
 		mCardsetSpinner.setOnItemSelectedListener(this);
 		mPresetSpinner = (Spinner) mView.findViewById(R.id.spinnerPreset);
+		mPresetGroupSpinner = (Spinner) mView.findViewById(R.id.spinnerPresetExpansion);
+		mFavoriteButton = (ImageButton) mView.findViewById(R.id.presetFavorite);
+		mPresetChoice = mView.findViewById(R.id.presetChoice);
 
 		mRandomOptionsLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutRandomOptions);
 
@@ -373,8 +398,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		}
 
 		// Fill card set spinners
-		ArrayList<GameTypeItem> presets = new ArrayList<GameTypeItem>();
-		ArrayList<GameTypeItem> randoms = new ArrayList<GameTypeItem>();
 		ArrayList<Expansion> blackListedExpansions = new ArrayList<Expansion>();
 		switch (getBaseEdition()) {
 		case Base:
@@ -397,61 +420,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			break;
 		}
 
-		GameTypeLoop: for (GameType type : GameType.values()) {
-			if (type == GameType.Specified) {
-				continue;
-			}
-			String typeName = com.mehtank.androminion.ui.Strings.getGameTypeName(type);
-			if (type.name().startsWith("Random")) {
-				randoms.add(new GameTypeItem(type, typeName));
-			} else {
-				for (Expansion expansion : type.getExpansions()) {
-					if (blackListedExpansions.contains(expansion))
-						continue GameTypeLoop;
-				}
-				String suffix = "";
-				if (type.getExpansions().size() > 0) {
-					suffix = " (";
-					String separator = "";
-					for (Expansion expansion : type.getExpansions()) {
-						suffix += separator;
-						suffix += com.mehtank.androminion.ui.Strings.getExpansionName(expansion);
-						separator = ", ";
-					}
-					suffix += ")";
-				}
-				presets.add(new GameTypeItem(type, typeName + suffix));
-			}
-		}
-
-		ArrayAdapter<GameTypeItem> gameTypeAdapter = createArrayAdapter(presets);
-		mPresetSpinner.setOnItemSelectedListener(new OnItemSelectedListener() {
-
-			@Override
-			public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-				GameType g = ((GameTypeItem) mPresetSpinner.getSelectedItem()).gameType;
-				CardSet cardSet = CardSet.getCardSetMap().get(g);
-				showPresetCards(cardSet);
-			}
-
-			@Override
-			public void onNothingSelected(AdapterView<?> parent) {
-			}
-
-		});
-		mPresetSpinner.setAdapter(gameTypeAdapter);
-		String defaultGameType = getBaseEdition().equals(Expansion.Base) ? "FirstGame" : "FirstGame2";
-		GameType gameType;
-		try {
-			gameType = GameType.valueOf(mPrefs.getString("presetPref", defaultGameType));
-		} catch (IllegalArgumentException e) {
-			gameType = GameType.valueOf(defaultGameType);
-		}
-
-		int idx = gameTypeAdapter.getPosition(new GameTypeItem(gameType, ""));
-		if (idx == -1)
-			idx = 0;
-		mPresetSpinner.setSelection(idx);
+		setUpPresets(blackListedExpansions);
 
 		// Fill platinum/colony & shelters spinners
 		int platColonyChance = mPrefs.getInt(PLAT_COLONY_PREF, -1);
@@ -771,6 +740,213 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		return cards;
 	}
 
+	/** Fills the two lists of presets and chooses the preset of the last game. */
+	private void setUpPresets(List<Expansion> blackListedExpansions) {
+		mPresets.clear();
+		TypeLoop: for (GameType type : GameType.values()) {
+			if (type == GameType.Specified || type.name().startsWith("Random") || type.getExpansions().isEmpty())
+				continue;
+			for (Expansion expansion : type.getExpansions()) {
+				if (blackListedExpansions.contains(expansion))
+					continue TypeLoop;
+			}
+			mPresets.add(type);
+		}
+		mPresetGroupAdapter = createArrayAdapter(new ArrayList<String>());
+		mPresetGroupSpinner.setAdapter(mPresetGroupAdapter);
+		final int muted = getThemeColor(R.attr.tableMutedTextColor);
+		mPresetAdapter = new ArrayAdapter<GameTypeItem>(getActivity(), android.R.layout.simple_spinner_item, new ArrayList<GameTypeItem>()) {
+			@Override
+			public View getView(int position, View convertView, ViewGroup parent) {
+				return muteExpansions((TextView) super.getView(position, convertView, parent), muted);
+			}
+
+			@Override
+			public View getDropDownView(int position, View convertView, ViewGroup parent) {
+				return muteExpansions((TextView) super.getDropDownView(position, convertView, parent), muted);
+			}
+		};
+		mPresetAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		mPresetSpinner.setAdapter(mPresetAdapter);
+
+		String defaultGameType = getBaseEdition().equals(Expansion.Base) ? "FirstGame" : "FirstGame2";
+		GameType preset;
+		try {
+			preset = GameType.valueOf(mPrefs.getString("presetPref", defaultGameType));
+		} catch (IllegalArgumentException e) {
+			preset = GameType.valueOf(defaultGameType);
+		}
+		if (!mPresets.contains(preset)) // the editions have been changed in the meantime
+			preset = mPresets.get(0);
+		showPresetGroups();
+		String group = mPrefs.getString("presetGroup", null);
+		if (!mPresetGroups.contains(group) || !getPresetsOf(group).contains(preset))
+			group = getMainGroup(preset);
+		selectPresetGroup(group, preset);
+
+		mPresetGroupSpinner.setOnItemSelectedListener(new OnItemSelectedListener() {
+			@Override
+			public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+				String group = mPresetGroups.get(position);
+				if (!group.equals(mPresetGroup))
+					selectPresetGroup(group, getSelectedPreset());
+			}
+
+			@Override
+			public void onNothingSelected(AdapterView<?> parent) {
+			}
+		});
+		mPresetSpinner.setOnItemSelectedListener(new OnItemSelectedListener() {
+			@Override
+			public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+				showPreset();
+			}
+
+			@Override
+			public void onNothingSelected(AdapterView<?> parent) {
+			}
+		});
+		mFavoriteButton.setOnClickListener(v -> toggleFavorite());
+	}
+
+	/** Shows the other expansions of a preset, after its name, less bright than the name. See getPresetLabel(). */
+	private static TextView muteExpansions(TextView view, int color) {
+		String label = view.getText().toString();
+		int expansions = label.indexOf("  ");
+		if (expansions > 0) {
+			SpannableString text = new SpannableString(label);
+			text.setSpan(new ForegroundColorSpan(color), expansions, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+			view.setText(text);
+		}
+		return view;
+	}
+
+	/** The first list: the favourites, if there are any, and the expansions with their number of presets */
+	private void showPresetGroups() {
+		mPresetGroups.clear();
+		ArrayList<String> labels = new ArrayList<String>();
+		int favorites = getPresetsOf(FAVORITES).size();
+		if (favorites > 0) {
+			mPresetGroups.add(FAVORITES);
+			labels.add("\u2605 " + getString(R.string.favorite_presets) + " (" + favorites + ")");
+		}
+		for (Expansion expansion : Expansion.values()) {
+			int count = getPresetsOf(expansion.name()).size();
+			if (count == 0)
+				continue;
+			mPresetGroups.add(expansion.name());
+			labels.add(Strings.getExpansionName(expansion) + " (" + count + ")");
+		}
+		mPresetGroupAdapter.clear();
+		mPresetGroupAdapter.addAll(labels);
+	}
+
+	/**
+	 * @return the presets of a group. Those of only this expansion come first, then the ones with other expansions,
+	 *         in the order the other expansions came out.
+	 */
+	private List<GameType> getPresetsOf(String group) {
+		ArrayList<GameType> alone = new ArrayList<GameType>();
+		if (FAVORITES.equals(group)) {
+			Set<String> favorites = getFavorites();
+			for (GameType type : mPresets) {
+				if (favorites.contains(type.name()))
+					alone.add(type);
+			}
+			return alone;
+		}
+		final Expansion expansion = Expansion.valueOf(group);
+		ArrayList<GameType> mixed = new ArrayList<GameType>();
+		for (GameType type : mPresets) {
+			if (type.getExpansions().contains(expansion))
+				(type.getExpansions().size() == 1 ? alone : mixed).add(type);
+		}
+		Collections.sort(mixed, (a, b) -> getFirstOtherExpansion(a, expansion) - getFirstOtherExpansion(b, expansion));
+		alone.addAll(mixed);
+		return alone;
+	}
+
+	private static int getFirstOtherExpansion(GameType type, Expansion expansion) {
+		int first = Integer.MAX_VALUE;
+		for (Expansion other : type.getExpansions()) {
+			if (other != expansion)
+				first = Math.min(first, other.ordinal());
+		}
+		return first;
+	}
+
+	/** @return the group of a preset that isn't a favourite: its newest expansion, e.g. Seaside for Base and Seaside */
+	private static String getMainGroup(GameType type) {
+		return Collections.max(type.getExpansions()).name();
+	}
+
+	/** @return e.g. "Reach for Tomorrow + Base" in the group Seaside, "Reach for Tomorrow · Base + Seaside" in the favourites */
+	private String getPresetLabel(GameType type, String group) {
+		ArrayList<Expansion> others = new ArrayList<Expansion>(type.getExpansions());
+		boolean favorites = FAVORITES.equals(group);
+		if (!favorites)
+			others.remove(Expansion.valueOf(group));
+		Collections.sort(others);
+		StringBuilder label = new StringBuilder(Strings.getGameTypeName(type));
+		for (int i = 0; i < others.size(); i++)
+			label.append(i > 0 ? " + " : favorites ? "  \u00b7 " : "  + ").append(Strings.getExpansionName(others.get(i)));
+		return label.toString();
+	}
+
+	private void selectPresetGroup(String group, GameType preset) {
+		mPresetGroup = group;
+		List<GameType> presets = getPresetsOf(group);
+		mPresetAdapter.clear();
+		for (GameType type : presets)
+			mPresetAdapter.add(new GameTypeItem(type, getPresetLabel(type, group)));
+		mPresetSpinner.setSelection(Math.max(0, presets.indexOf(preset)));
+		mPresetGroupSpinner.setSelection(mPresetGroups.indexOf(group));
+		showPreset();
+	}
+
+	private GameType getSelectedPreset() {
+		GameTypeItem item = (GameTypeItem) mPresetSpinner.getSelectedItem();
+		return item == null ? null : item.gameType;
+	}
+
+	/** Shows the cards of the chosen preset, and whether it is a favourite. */
+	private void showPreset() {
+		GameType preset = getSelectedPreset();
+		if (preset == null)
+			return;
+		showPresetCards(CardSet.getCardSetMap().get(preset));
+		boolean favorite = getFavorites().contains(preset.name());
+		mFavoriteButton.setImageResource(favorite ? R.drawable.ic_star : R.drawable.ic_star_outline);
+		mFavoriteButton.setContentDescription(getString(favorite ? R.string.favorite_remove : R.string.favorite_add));
+		ImageViewCompat.setImageTintList(mFavoriteButton, ColorStateList.valueOf(getThemeColor(favorite ? R.attr.accentColor : R.attr.tableMutedTextColor)));
+	}
+
+	private int getThemeColor(int attr) {
+		TypedValue value = new TypedValue();
+		requireActivity().getTheme().resolveAttribute(attr, value, true);
+		return value.data;
+	}
+
+	private Set<String> getFavorites() {
+		return mPrefs.getStringSet(FAVORITES_PREF, Collections.<String>emptySet());
+	}
+
+	/** Makes the chosen preset a favourite or not. It stays chosen, in the favourites or in its expansion. */
+	private void toggleFavorite() {
+		GameType preset = getSelectedPreset();
+		if (preset == null)
+			return;
+		Set<String> favorites = new HashSet<String>(getFavorites());
+		if (!favorites.remove(preset.name()))
+			favorites.add(preset.name());
+		mPrefs.edit().putStringSet(FAVORITES_PREF, favorites).apply();
+		showPresetGroups();
+		String group = mPresetGroup;
+		if (!mPresetGroups.contains(group) || !getPresetsOf(group).contains(preset))
+			group = getMainGroup(preset);
+		selectPresetGroup(group, preset);
+	}
+
 	private void showPresetCards(CardSet cardSet) {
 		ArrayList<MyCard> cards = new ArrayList<MyCard>();
 		ArrayList<MyCard> extras = new ArrayList<MyCard>();
@@ -944,7 +1120,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mSidewaysCardsAmountsLayout.setVisibility(combineSideways ? View.GONE : View.VISIBLE);
 
 		int presetVisibility = mGameType == TypeOptions.PRESET ? View.VISIBLE : View.GONE;
-		mPresetSpinner.setVisibility(presetVisibility);
+		mPresetChoice.setVisibility(presetVisibility);
 		mPresetCardsGrid.setVisibility(presetVisibility);
 		mPresetExtrasGrid.setVisibility(mPresetExtras.getCount() > 0 ? presetVisibility : View.GONE);
 		mGameCards.setVisibility(mGameCards.length() > 0 ? presetVisibility : View.GONE);
@@ -1207,6 +1383,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			if (g != null)
 				strs.add(g.toString());
 			edit.putString("presetPref", g.toString());
+			edit.putString("presetGroup", mPresetGroup);
 			break;
 		case LAST:
 			edit.putString("gameType", TypeOptions.LAST.name());
