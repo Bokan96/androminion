@@ -58,4 +58,13 @@ public class GameTableViews {
 	public static MyCard intToMyCard(int card) {
 		return cardsInPlay.get(card);
 	}
+
+	/** @return the card on the table with this name, or null if there is none */
+	static MyCard findCard(Card card) {
+		for (MyCard c : cardsInPlay) {
+			if (c.originalSafeName.equals(card.getSafeName()))
+				return c;
+		}
+		return null;
+	}
 }
