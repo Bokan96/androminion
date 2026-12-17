@@ -37,6 +37,8 @@ public class CardGroup extends BaseAdapter {
         SQUARE_LOW(R.layout.view_card_square, 6, false),
         /** Small squares with the picture of the card in the Images style, or with symbols if there is no picture */
         PICTURE(R.layout.view_card_picture, 8.6f, true),
+        /** Wide tiles with a strip of the picture, for the basic cards in the Images style */
+        PICTURE_WIDE(R.layout.view_card_picture_wide, 6.4f, false),
         /** Squares that show what the card gives, not what it costs */
         HAND(R.layout.view_card_hand, 7.6f, true),
         /** The same in the Images style, with the picture of the card behind what it gives */

@@ -64,6 +64,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private static final float NAME_HEIGHT = 3.2f;
     /** The same for a card in the hand, with a slightly bigger name */
     private static final float HAND_NAME_HEIGHT = 3.3f;
+    /** The same for a wide tile, where the name has a single line */
+    private static final float WIDE_NAME_HEIGHT = 2.3f;
     /** How far a selected card in a row sticks out */
     private static final int SELECTED_OFFSET_DP = 7;
 
@@ -164,6 +166,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             name.getLayoutParams().height = getTileHeight(getResources(), NAME_HEIGHT);
         } else if (layout == CardGroup.Layout.HAND_PICTURE) {
             name.getLayoutParams().height = getTileHeight(getResources(), HAND_NAME_HEIGHT);
+        } else if (layout == CardGroup.Layout.PICTURE_WIDE) {
+            name.getLayoutParams().height = getTileHeight(getResources(), WIDE_NAME_HEIGHT);
         }
         if (layout.id == R.layout.view_card_hand || layout.id == R.layout.view_card_hand_picture) {
             setBackgroundResource(R.drawable.card_back); // a dimmed card must not show the card below it
@@ -228,7 +232,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             debtCost.setVisibility(GONE);
         }
         boolean hasPicture = false;
-        if (layout == CardGroup.Layout.PICTURE) {
+        if (layout == CardGroup.Layout.PICTURE || layout == CardGroup.Layout.PICTURE_WIDE) {
             CardImages.Art art = CardImages.getArt(getContext(), c);
             hasPicture = art != null;
             tile.setArt(art, name.getLayoutParams().height, false);
@@ -444,8 +448,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private void updateCount() {
         if (countLeft == null)
             return; // not a pile
-        // A square tile has no room for both the pile count and the tick
-        boolean isSmallSquare = layout.id == R.layout.view_card_square || layout == CardGroup.Layout.PICTURE;
+        // A square tile has no room for both the pile count and the tick, nor has a wide tile in a row of five
+        boolean isSmallSquare = layout.id == R.layout.view_card_square || layout == CardGroup.Layout.PICTURE
+                || layout == CardGroup.Layout.PICTURE_WIDE;
         boolean hidden = hideCountLeft || !state.onTable || isSmallSquare && state.opened;
         countLeft.setVisibility(hidden ? GONE : VISIBLE);
     }

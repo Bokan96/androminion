@@ -210,13 +210,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Initialize the card groups at the top of the screen, where the card piles go
      */
     private void initTable() {
-        moneyPile = new CardGroup(top, true).setLayout(CardGroup.Layout.COMPACT);
+        moneyPile = new CardGroup(top, true); // the layout depends on the card style
         moneyPileGV = (GridView) findViewById(R.id.moneyPileGV);
         moneyPileGV.setAdapter(moneyPile);
         moneyPileGV.setOnItemClickListener(this);
         moneyPileGV.setOnItemLongClickListener(this);
 
-        vpPile = new CardGroup(top, true).setLayout(CardGroup.Layout.COMPACT);
+        vpPile = new CardGroup(top, true);
         vpPileGV = (GridView) findViewById(R.id.vpPileGV);
         vpPileGV.setAdapter(vpPile);
         vpPileGV.setOnItemClickListener(this);
@@ -259,12 +259,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         eventPile.setLayout(!small ? CardGroup.Layout.RULES : pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE_LOW);
         for (CardGroup piles : new CardGroup[] { nonSupplyPile, prizePile })
             piles.setLayout(!small ? CardGroup.Layout.COMPACT : pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
+        for (CardGroup piles : new CardGroup[] { moneyPile, vpPile })
+            piles.setLayout(pictures ? CardGroup.Layout.PICTURE_WIDE : CardGroup.Layout.COMPACT);
 
         for (GridView grid : new GridView[] { supplyPileGV, eventPileGV })
             ((BoardGridView) grid).setColumns(small ? R.integer.columns_squares : R.integer.columns_kingdom);
         for (GridView grid : new GridView[] { nonSupplyPileGV, prizePileGV })
             ((BoardGridView) grid).setColumns(small ? R.integer.columns_squares : R.integer.columns_cards);
-        for (GridView grid : new GridView[] { supplyPileGV, eventPileGV, nonSupplyPileGV, prizePileGV })
+        for (GridView grid : new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, eventPileGV, nonSupplyPileGV, prizePileGV })
             ((BoardGridView) grid).recreateTiles();
         if (board != null)
             arrangeExtraPiles();
