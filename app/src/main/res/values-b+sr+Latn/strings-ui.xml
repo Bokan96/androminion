@@ -296,4 +296,16 @@
     <string name="glossary_boons">Blagodeti</string>
     <string name="glossary_hexes">Uroci</string>
     <string name="glossary_other">Ostale karte</string>
+    <string name="glossary_search_hint">Traži po imenu ili tekstu</string>
+    <string name="glossary_clear">Obriši pretragu</string>
+    <string name="glossary_cost">Cena</string>
+    <string name="glossary_type">Tip</string>
+    <string name="glossary_filter_value">%1$s: %2$s</string>
+    <string name="glossary_any_cost">Bilo koja cena</string>
+    <string name="glossary_any_type">Bilo koji tip</string>
+    <string name="glossary_cost_at_most">%1$d ili manje</string>
+    <string name="glossary_cost_at_least">%1$d ili više</string>
+    <string name="glossary_cost_potion">Sa napitkom</string>
+    <string name="glossary_cost_debt">Sa dugom</string>
+    <string name="glossary_no_results">Nema pronađenih karata</string>
 </resources>

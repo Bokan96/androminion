@@ -280,4 +280,16 @@
     <string name="glossary_boons">Gaben</string>
     <string name="glossary_hexes">Plagen</string>
     <string name="glossary_other">Weitere Karten</string>
+    <string name="glossary_search_hint">Name oder Text suchen</string>
+    <string name="glossary_clear">Suche löschen</string>
+    <string name="glossary_cost">Kosten</string>
+    <string name="glossary_type">Typ</string>
+    <string name="glossary_filter_value">%1$s: %2$s</string>
+    <string name="glossary_any_cost">Alle Kosten</string>
+    <string name="glossary_any_type">Alle Typen</string>
+    <string name="glossary_cost_at_most">%1$d oder weniger</string>
+    <string name="glossary_cost_at_least">%1$d oder mehr</string>
+    <string name="glossary_cost_potion">Mit Trank</string>
+    <string name="glossary_cost_debt">Mit Schulden</string>
+    <string name="glossary_no_results">Keine Karten gefunden</string>
 </resources>

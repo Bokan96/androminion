@@ -349,4 +349,16 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_boons">Aubaines</string>
     <string name="glossary_hexes">Sortilèges</string>
     <string name="glossary_other">Autres cartes</string>
+    <string name="glossary_search_hint">Chercher un nom ou un texte</string>
+    <string name="glossary_clear">Effacer la recherche</string>
+    <string name="glossary_cost">Coût</string>
+    <string name="glossary_type">Type</string>
+    <string name="glossary_filter_value">%1$s : %2$s</string>
+    <string name="glossary_any_cost">Tous les coûts</string>
+    <string name="glossary_any_type">Tous les types</string>
+    <string name="glossary_cost_at_most">%1$d ou moins</string>
+    <string name="glossary_cost_at_least">%1$d ou plus</string>
+    <string name="glossary_cost_potion">Avec Potion</string>
+    <string name="glossary_cost_debt">Avec Dette</string>
+    <string name="glossary_no_results">Aucune carte trouvée</string>
 </resources>

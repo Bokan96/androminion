@@ -187,4 +187,16 @@
     <string name="glossary_boons">祝福</string>
     <string name="glossary_hexes">呪詛</string>
     <string name="glossary_other">その他のカード</string>
+    <string name="glossary_search_hint">名前やテキストで検索</string>
+    <string name="glossary_clear">検索をクリア</string>
+    <string name="glossary_cost">コスト</string>
+    <string name="glossary_type">種類</string>
+    <string name="glossary_filter_value">%1$s：%2$s</string>
+    <string name="glossary_any_cost">すべてのコスト</string>
+    <string name="glossary_any_type">すべての種類</string>
+    <string name="glossary_cost_at_most">%1$d以下</string>
+    <string name="glossary_cost_at_least">%1$d以上</string>
+    <string name="glossary_cost_potion">ポーション付き</string>
+    <string name="glossary_cost_debt">負債付き</string>
+    <string name="glossary_no_results">カードが見つかりません</string>
 </resources>
