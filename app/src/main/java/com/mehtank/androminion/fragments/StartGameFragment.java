@@ -125,6 +125,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private RandomKingdom mRandomKingdom;
 	/** The arguments mRandomKingdom was drawn with */
 	private ArrayList<String> mRandomArgs;
+	/** False while the page is built: the options of a random game aren't all there yet */
+	private boolean mOptionsReady;
 	private View mRandomPreviewButtons;
 	LinearLayout mPlatColonyLayout;
 	Spinner mPlatColonySpinner;
@@ -669,6 +671,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			});
 		}
 
+		mOptionsReady = true; // now all options have their values
 		updateVisibility();
 		updatePlayersVisibility();
 		showPage(savedInstanceState != null && savedInstanceState.getBoolean(PAGE_STATE));
@@ -1405,7 +1408,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	/** Draws the cards of a random game again when its options have changed, and shows them. */
 	private void refreshRandomPreview() {
-		if (mGameType != TypeOptions.RANDOM)
+		if (mGameType != TypeOptions.RANDOM || !mOptionsReady)
 			return;
 		ArrayList<String> args = new ArrayList<String>();
 		addRandomArgs(args, mPrefs.edit()); // not committed
