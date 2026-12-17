@@ -20,7 +20,12 @@
     <string name="statisticsactivity_title">Statistics</string>
     <string name="resetstatistics_menu">Reset Statistics</string>
     <string name="win_loss_menu">Win/Loss Record</string>
-    <string name="win_loss_playerwins">%1$s player game wins</string>
+    <string name="win_loss_games">Won %1$d of %2$d</string>
+    <string name="win_loss_streak">%1$d in a row</string>
+    <string name="win_loss_players">With %1$d players</string>
+    <string name="win_loss_ai">Computer players</string>
+    <string name="win_loss_empty">Your finished games are counted here.</string>
+    <string name="achievements_count">%1$d of %2$d</string>
     <string name="achievements_menu">Achievements</string>
         <string-array name="reset_choices">
         <item>Reset statistic</item>
@@ -33,13 +38,28 @@
     <string name="version">Version %1$s</string>
     <string name="whatsnew_menu">What\'s new </string>
     <string name="whatsnew_title">What\'s new: </string>
+    <string name="whatsnew_fork">
+<![CDATA[
+		<h3>New in this version</h3>
+		* The whole app has a new look, with card pictures, sounds and three card styles. <br>
+		* Continue an unfinished game from the main menu, also after closing the app. <br>
+		* All cards are in the glossary. <br>
+		* Sentry shows both cards at once, and you drag them where they should go. <br>
+		* Discarded and trashed cards are shown for a few seconds. <br>
+		* Hold a card to see it in full size. A tap closes it. <br>
+		* The score shows where the points come from, and the game log is easier to read. <br>
+		* The computer players make fewer mistakes, and you can choose their speed. <br>
+		* Plain Treasures can be played automatically. <br>
+		* Fewer and clearer settings, and Serbian as a new language. <br>
+		* Many fixes for crashes and card rules. <br>
+]]>
+    </string>
     <string name="whatsnew">
 <![CDATA[
 		<h3>Please Read!</h3>
 		By request of Rio Grande Games, the publisher of Dominion, we have removed Androminion from the Play Store. Please do not publish it in any public app store as there will be an official Dominion app.<br><br>
 		<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
-		* Images and logs are now stored in the selected directory (Settings, User Interface tab)<br>
 		<h3>Version 9.06</h3>
 		* Renaissance Expansion! <br>
 		* Promo Cards: Captain, Church
@@ -152,7 +172,6 @@
 	<string name="probability_3_4_players">Chance of 3–4 players</string>
 	<string name="probability_5_6_players">Chance of 5–6 players</string>
 	<string name="player">Player </string>
-    <string name="currentplayer">Current Player</string>
     <string name="you">You</string>
     <string name="start_game">Start game!</string>
     <string name="card_set_bane">Bane: %1$s</string>
@@ -168,7 +187,6 @@
 
     <!-- Game Activity: Ingame -->
     <string name="toast_starting">Starting game…</string> <!-- Unused -->
-    <string name="toast_loading">Loading game…</string>
     <string name="toast_quitconfirm">Click again to quit.</string>
     <string name="toast_mountainPassWinner">Mountain Pass: Highest bid is %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Mountain Pass: No bids</string>
@@ -176,7 +194,6 @@
     <string name="eventBought">%1$s bought</string>
     <string name="trashed">%1$s trashed</string>
     <string name="revealed">%1$s revealed</string>
-    <string name="revealed_from_hand">%1$s revealed (from hand)</string>
     <string name="confirmation">Are you sure?</string>
     <string name="confirm_no">No</string>
     <string name="select_button">Select</string>
@@ -194,7 +211,6 @@
     <string name="skip_button">Skip</string>
     <string name="next_button">Next</string>
     <string name="back_button">Back</string>
-    <string name="hand_header">Hand:</string>
     <string name="played_header">Played:</string>
     <string name="tavern_header">Tavern:</string>
     <string name="exile_header">Exile:</string>
@@ -205,17 +221,12 @@
     <string name="prince_header">Prince:</string>
     <string name="turn_header">: Turn\u0020</string>
     <string name="turn_header_fleet">\u0020[Fleet]</string>
-    <string name="game_loaded" tools:ignore="TypographyOther">Game loaded!\nActions, buys and coins\navailable are shown in \nthe log as a/b/(c)</string>
-    <string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
     <string name="action_zero">%1$s actions</string>
     <string name="action_single">%1$s action</string>
     <string name="action_multiple">%1$s actions</string>
     <string name="buy_zero">%1$s buys</string>
     <string name="buy_single">%1$s buy</string>
     <string name="buy_multiple">%1$s buys</string>
-    <string name="coin_zero">$%1$s</string>
-    <string name="coin_single">$%1$s</string>
-    <string name="coin_multiple">$%1$s</string>
     <string name="final_view_card_counts">Card counts</string>
     <string name="final_view_text">%1$s: %2$s VPs.\n%3$s turns, %4$s cards.</string>
     <string name="final_game_time">Game time: %1$s</string>
@@ -224,6 +235,7 @@
     <string name="order_cards_summary">Drag the cards to change their order.</string>
     <string name="arrange_cards_summary">Drag the cards to reorder, discard or trash them.</string>
     <string name="discard_notice">%1$s discarded:</string>
+    <string name="trash_notice">%1$s trashed:</string>
     <string name="trash_header">Trash:</string>
     <string name="blackMarket_header">Bl. Market:</string>
     <string name="inheritance_header">Inherit:</string>

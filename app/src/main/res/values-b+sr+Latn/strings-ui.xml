@@ -20,7 +20,12 @@
     <string name="statisticsactivity_title">Statistika</string>
     <string name="resetstatistics_menu">Obriši statistiku</string>
     <string name="win_loss_menu">Pobede i porazi</string>
-    <string name="win_loss_playerwins">Pobede u partijama sa %1$s igrača</string>
+    <string name="win_loss_games">Pobede: %1$d od %2$d</string>
+    <string name="win_loss_streak">niz pobeda: %1$d</string>
+    <string name="win_loss_players">Sa %1$d igrača</string>
+    <string name="win_loss_ai">Računarski igrači</string>
+    <string name="win_loss_empty">Ovde se broje vaše završene partije.</string>
+    <string name="achievements_count">%1$d od %2$d</string>
     <string name="achievements_menu">Dostignuća</string>
         <string-array name="reset_choices">
 		<item>Obriši statistiku</item>
@@ -33,6 +38,22 @@
     <string name="version">Verzija %1$s</string>
     <string name="whatsnew_menu">Šta je novo</string>
     <string name="whatsnew_title">Šta je novo: </string>
+    <string name="whatsnew_fork">
+<![CDATA[
+		<h3>Novo u ovoj verziji</h3>
+		* Cela aplikacija ima novi izgled, sa slikama karata, zvukovima i tri prikaza karata. <br>
+		* Nezavršenu partiju možete da nastavite iz glavnog menija, i kada ste zatvorili aplikaciju. <br>
+		* Sve karte su u pregledu karata. <br>
+		* Straža pokazuje obe karte odjednom, a vi ih prevučete gde treba. <br>
+		* Odbačene i eliminisane karte se vide nekoliko sekundi. <br>
+		* Zadržite prst na karti da biste je videli uvećanu. Dodir je zatvara. <br>
+		* Rezultat pokazuje odakle su bodovi, a dnevnik igre je pregledniji. <br>
+		* Računarski igrači manje greše, a možete da izaberete njihovu brzinu. <br>
+		* Obična Blaga mogu da se odigraju automatski. <br>
+		* Manje podešavanja i jasnija su, a srpski je novi jezik. <br>
+		* Mnogo ispravki grešaka i pravila karata. <br>
+]]>
+    </string>
     <string name="contrib_menu">Zasluge </string>
     <string name="contrib_title">Saradnici: </string>
 
@@ -80,7 +101,6 @@
 	<string name="probability_3_4_players">Verovatnoća za 3–4 igrača</string>
 	<string name="probability_5_6_players">Verovatnoća za 5–6 igrača</string>
 	<string name="player">Igrač </string>
-    <string name="currentplayer">Igrač na potezu</string>
     <string name="you">Igrač</string>
     <string name="start_game">Počni igru!</string>
     <string name="card_set_bane">Protivotrov: %1$s</string>
@@ -96,7 +116,6 @@
 
     <!-- Game Activity: Ingame -->
     <string name="toast_starting">Igra počinje…</string> <!-- Unused -->
-    <string name="toast_loading">Učitavanje igre…</string>
     <string name="toast_quitconfirm">Pritisnite još jednom za izlaz.</string>
     <string name="toast_mountainPassWinner">Planinski prevoj: najviša ponuda je %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Planinski prevoj: nema ponuda</string>
@@ -104,7 +123,6 @@
     <string name="eventBought">%1$s - kupljeno</string>
     <string name="trashed">%1$s - eliminisana karta</string>
     <string name="revealed">%1$s - otkrivena karta</string>
-    <string name="revealed_from_hand">%1$s - karta otkrivena iz ruke</string>
     <string name="confirmation">Da li ste sigurni?</string>
     <string name="confirm_no">Ne</string>
     <string name="select_button">Izaberi</string>
@@ -122,7 +140,6 @@
     <string name="skip_button">Preskoči</string>
     <string name="next_button">Dalje</string>
     <string name="back_button">Nazad</string>
-    <string name="hand_header">Ruka:</string>
     <string name="played_header">Odigrano:</string>
     <string name="tavern_header">Krčma:</string>
     <string name="exile_header">Progonstvo:</string>
@@ -133,17 +150,12 @@
     <string name="prince_header">Princ:</string>
     <string name="turn_header">: Potez\u0020</string>
     <string name="turn_header_fleet">\u0020[Flota]</string>
-    <string name="game_loaded" tools:ignore="TypographyOther">Igra je učitana!\nAkcije, kupovine i novčići\nsu u dnevniku prikazani\nkao a/k/(n)</string>
-    <string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
     <string name="action_zero">%1$s akcija</string>
     <string name="action_single">%1$s akcija</string>
     <string name="action_multiple">%1$s akcije</string>
     <string name="buy_zero">%1$s kupovina</string>
     <string name="buy_single">%1$s kupovina</string>
     <string name="buy_multiple">%1$s kupovine</string>
-    <string name="coin_zero">$%1$s</string>
-    <string name="coin_single">$%1$s</string>
-    <string name="coin_multiple">$%1$s</string>
     <string name="final_view_card_counts">Broj karata</string>
     <string name="final_view_text">%1$s: %2$s bodova.\nPoteza: %3$s, karata: %4$s.</string>
     <string name="final_game_time">Trajanje partije: %1$s</string>
@@ -152,6 +164,7 @@
     <string name="order_cards_summary">Prevucite karte da biste promenili redosled.</string>
     <string name="arrange_cards_summary">Prevucite karte da biste promenili redosled, odbacili ih ili eliminisali.</string>
     <string name="discard_notice">%1$s: odbacuje</string>
+    <string name="trash_notice">%1$s: eliminiše</string>
     <string name="trash_header">Eliminisano:</string>
     <string name="blackMarket_header">Crna berza:</string>
     <string name="inheritance_header">Nasledstvo:</string>

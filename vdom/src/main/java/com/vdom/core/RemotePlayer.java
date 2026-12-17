@@ -815,18 +815,6 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     boolean gameOver = false;
 
     @Override
-    public void trash(Card card, Card responsible, MoveContext context) {
-        //inform about trashed card
-        Event p = new Event(EType.INFORM)
-            .setString("TRASHED")
-            .setCard(card);
-        if (!restoring)
-            comm.put_ts(p);
-        
-        super.trash(card, responsible, context);
-    }    
-    
-    @Override
     public void gameEvent(GameEvent event) {
         super.gameEvent(event);
 

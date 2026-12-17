@@ -11,5 +11,4 @@
 	<string name="achievements_gainmorethan30inaturn">1ターンに30勝利点以上得る</string>
 	<string name="achievements_win10inarow">10連勝する</string>
     
-    <string name="currentWinStreak">現在の連勝数: </string>
 </resources>

@@ -41,7 +41,6 @@ import com.mehtank.androminion.util.PlayerAdapter;
 import com.mehtank.androminion.util.PlayerSummary;
 import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
-import com.vdom.api.GameEvent;
 import com.vdom.api.GameEvent.EventType;
 import com.vdom.comms.Event;
 import com.vdom.comms.Event.EventObject;
@@ -67,7 +66,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     CardGroup hand, played, tavern, exile, archive, crypt, prince, island, village, inheritance, blackMarket, trash;
     View tavernColumn, exileColumn, archiveColumn, cryptColumn, princeColumn, islandColumn, villageColumn, inheritanceColumn, blackMarketColumn, trashColumn;
     TextView playedHeader;
-    LinearLayout myCards;
 
     GridView moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV;
     CardGroup moneyPile, vpPile, supplyPile, prizePile, nonSupplyPile, eventPile;
@@ -79,7 +77,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private View logButton;
     private int cardsInPlay;
     private String cardStyle;
-    private DiscardNotice discardNotice;
+    private CardNotice cardNotice;
     LinearLayout gameOver;
     ScrollView gameOverScroll;
 
@@ -90,13 +88,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     
     TextView actionText;
     LinearLayout deckStatus;
-    TurnView turnStatus;
     /**
      * Button that are pressed to confirm or decline an option
      */
     Button select, pass;
     String indicator;
-    GameScrollerView gameScroller;
+    private GameLogView gameLog;
     TextView latestTurn;
     SelectStringView sv;
 
@@ -164,9 +161,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      */
     private void addOldEvent(GameStatus gs, String s, Event event) {
         setPlayerName(gs);
-        if (s != null)
-            gameScroller.addOldEvent(s, event.b, gs.turnCounts[gs.whoseTurn],
-                    gs.isFleetRound && event.gameEventType == GameEvent.EventType.TurnBegin);
+        addToLog(gs, s, event);
         if (event.b) {
             myTurn = gs.whoseTurn == 0;
             playersTurn = gs.whoseTurn;
@@ -174,9 +169,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
     }
 
+    private void addToLog(GameStatus gs, String s, Event event) {
+        if (s != null)
+            gameLog.add(event, s, gs.name, gs.turnCounts[gs.whoseTurn], gs.isFleetRound && event.b, getPlayerColor(getResources(), gs.whoseTurn));
+    }
+
     /** Shows everything from addOldEvent(). */
     public void finishRestoring() {
-        gameScroller.showOldEvents();
         showWhoPlays();
         for (int i = 0; i < oldGains.size(); i++) {
             for (MyCard card : oldGains.valueAt(i))
@@ -339,11 +338,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         players.setContainer(deckStatus);
         deckStatus.setEnabled(true);
 
-        turnStatus = new TurnView(top);
-        turnStatus.setTextSize(12.0f);
-
         actionText = (TextView) findViewById(R.id.actionText);
-        players.setTurnStatus(turnStatus);
         showCardsButtons.clear();
     }
 
@@ -389,9 +384,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         initTurnPanel();
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
         gameOverScroll = (ScrollView) findViewById(R.id.gameOverScroll);
-        gameScroller = (GameScrollerView) findViewById(R.id.gameScroller);
-        discardNotice = (DiscardNotice) findViewById(R.id.discardNotice);
-        gameScroller.setGameEvent("Dominion app loaded!", true, 0, false);
+        gameLog = (GameLogView) findViewById(R.id.gameLog);
+        cardNotice = (CardNotice) findViewById(R.id.cardNotice);
 
         // The buttons are in the first list so that they fade out on every page
         helpView = new HelpView(this.top, new View[] {supply, deckStatus, myCardView, logButton, choice}, new View[] {this, boardScroll, boardScroll, this});
@@ -494,11 +488,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Turn log view on or off
      */
     public void logToggle() {
-        boolean open = gameScroller.getVisibility() != VISIBLE;
-        gameScroller.setVisibility(open ? VISIBLE : GONE);
+        boolean open = gameLog.getVisibility() != VISIBLE;
+        gameLog.setVisibility(open ? VISIBLE : GONE);
         logButton.setActivated(open);
         if (open)
-            gameScroller.showLatest();
+            gameLog.showLatest();
     }
 
     /** @return false if the help wasn't open */
@@ -511,7 +505,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /** @return false if the log wasn't open */
     public boolean closeLog() {
-        if (gameScroller.getVisibility() != VISIBLE)
+        if (gameLog.getVisibility() != VISIBLE)
             return false;
         logToggle();
         return true;
@@ -546,8 +540,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         this.players.clear();
 
         showRequest("");
-        gameScroller.clear();
-        discardNotice.clear();
+        gameLog.clear();
+        cardNotice.clear();
         closeLog();
         for (int i = 0; i < deckStatus.getChildCount(); i++)
             animator.clear(deckStatus.getChildAt(i));
@@ -578,8 +572,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         // done setting up, remove splash screen
         top.nosplash();
-        // log start of game
-        gameScroller.setGameEvent(top.getString(R.string.game_loaded), true, 0, false);
         gameTime = 0;
         lastTimeClockStarted = System.currentTimeMillis();
         gameTimePaused = false;
@@ -807,6 +799,18 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         canSelect();
     }
 
+    /** @return false if the player can only afford cards that are bad for the deck */
+    private boolean canBuyAnythingGood() {
+        for (CardGroup group : new CardGroup[] { moneyPile, vpPile, supplyPile, eventPile, nonSupplyPile, prizePile }) {
+            for (int i = 0; i < group.getCount(); i++) {
+                CardState cs = (CardState) group.getItem(i);
+                if (cs.choice == CardView.Choice.ALLOWED && !cs.c.isCurse && !cs.c.originalSafeName.equals("Copper"))
+                    return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * One of the two buttons was clicked
      * @param b Button that was clicked
@@ -849,6 +853,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             if (firstPass) {
                 firstPass = false;
                 resetButtons();
+            } else if (sco.isBuyPhase && !canBuyAnythingGood()) {
+                firstPass = true; // there is nothing to confirm
+                cardSelected(select);
             } else {
                 firstPass = true;
                 passButtons();
@@ -1185,7 +1192,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      *
      * @param gs
      */
-    public void finalStatus(GameStatus gs) {
+    public void finalStatus(GameStatus gs, Object[] extras) {
         if (!gs.isFinal) // does not happen as far as we know
             return;
 
@@ -1245,7 +1252,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         FinalView fv = new FinalView(top, this, gs.realNames[gs.whoseTurn], gs.turnCounts[gs.whoseTurn],
                                      gs.embargos, gs.pileVpTokens, gs.pileDebtTokens, gs.pileTradeRouteTokens, gs.tokens, gs.perPlayerTokens,
                                      gs.numCards[gs.whoseTurn], gs.supplySizes,
-                                     gs.handSizes[gs.whoseTurn], won);
+                                     gs.handSizes[gs.whoseTurn], won, Strings.getPoints(extras));
         lp.bottomMargin = (int) (8 * getResources().getDisplayMetrics().density);
         fv.setLayoutParams(lp);
         showCardsButtons.add(fv.showCards);
@@ -1263,11 +1270,15 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         	gameTimeText.setPadding((int) (4 * dp), (int) (4 * dp), 0, 0);
         	gameOver.addView(gameTimeText);
 
-        	// Leave half of the screen for the board, where the players' cards are counted
-        	gameOverScroll.measure(MeasureSpec.makeMeasureSpec(getWidth(), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-        	gameOverScroll.getLayoutParams().height = Math.min(gameOverScroll.getMeasuredHeight(), getHeight() / 2);
-        	gameOverScroll.requestLayout();
+        	fitScores();
         }
+    }
+
+    /** Leaves half of the screen for the board, where the players' cards are counted. */
+    void fitScores() {
+        gameOverScroll.measure(MeasureSpec.makeMeasureSpec(getWidth(), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+        gameOverScroll.getLayoutParams().height = Math.min(gameOverScroll.getMeasuredHeight(), getHeight() / 2);
+        gameOverScroll.requestLayout();
     }
 
     void uncheckAllShowCardsButtons() {
@@ -1302,9 +1313,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             addOldEvent(gs, s, event);
             return;
         }
-        if (s != null)
-            gameScroller.setGameEvent(s, newTurn, gs.isFinal ? 0 : gs.turnCounts[gs.whoseTurn], 
-            		gs.isFleetRound && event.gameEventType == GameEvent.EventType.TurnBegin);
+        addToLog(gs, s, event);
         if (event.gameEventType == EventType.MountainPassWinner) {
         	String winningPlayer = event.s;
         	int winningBid = (Integer) event.o.os[3];
@@ -1324,13 +1333,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             setSupplySizes(this.lastSupplySizes, this.lastEmbargos, this.lastPileVpTokens, this.lastPileDebtTokens, this.lastPileTradeRouteTokens, this.lastTokens, this.lastPerPlayerTokens);
             pauseGameTimer();
             HapticFeedback.vibrate(getContext(),AlertType.FINAL);
-            finalStatus(gs);
+            finalStatus(gs, objects);
             return;
         }
         setPlayerName(gs);
         playSound(event, objects);
         if (event.gameEventType == EventType.CardDiscarded && event.c != null && event.s.endsWith(": "))
-            discardNotice.show(event.s.substring(0, event.s.length() - 2), event.c);
+            cardNotice.showDiscarded(event.s.substring(0, event.s.length() - 2), event.c);
 
         if (newTurn) {
             myTurn = gs.whoseTurn == 0;
@@ -1343,7 +1352,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             showWhoPlays();
         }
 
-        turnStatus.setStatus(gs.turnStatus, gs.potions, myTurn);
         for (int i=0; i<players.getCount(); i++) {
         	int color = GameTable.getPlayerTextBackgroundColor(getContext(), i);
         	boolean showColor = hasTokens(i, gs.tokens);
@@ -1537,9 +1545,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     public String cardRevealed(int i, String s, boolean isOld) {
         return top.getString(R.string.revealed, showCard(i, s, CardAnimator.ShowCardType.REVEALED, isOld));
     }
-    public String cardRevealedFromHand(int i, String s, boolean isOld) {
-        return top.getString(R.string.revealed_from_hand, showCard(i, s, CardAnimator.ShowCardType.REVEALED, isOld));
-    }
     /**
      * Notify the user of a card played/revealed/... by a player.
      * @param card card index
@@ -1563,12 +1568,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                     oldGains.put(player, new ArrayList<MyCard>());
                 oldGains.get(player).add(c);
             }
+        } else if (type == CardAnimator.ShowCardType.TRASHED) {
+            cardNotice.showTrashed(players.getItem(player).name, c);
+            if (player == 0)
+                SoundEffects.play(top, SoundEffects.Sound.TRASH);
         } else if (anchor != null) {
             animator.showCard(anchor, c, type, false);
             if (player == 0 && type == CardAnimator.ShowCardType.OBTAINED)
                 SoundEffects.play(top, SoundEffects.Sound.GAIN);
-            else if (player == 0 && type == CardAnimator.ShowCardType.TRASHED)
-                SoundEffects.play(top, SoundEffects.Sound.TRASH);
         }
 
         return players.getItem(player).name + ": " + c.name;

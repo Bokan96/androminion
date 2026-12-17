@@ -19,7 +19,12 @@
     <string name="statisticsactivity_title">統計</string>
     <string name="resetstatistics_menu">統計のリセット</string>
     <string name="win_loss_menu">勝利/敗北 記録</string>
-    <string name="win_loss_playerwins">%1$s 人ゲームの勝利</string>
+    <string name="win_loss_games">%2$d回中%1$d勝</string>
+    <string name="win_loss_streak">%1$d連勝中</string>
+    <string name="win_loss_players">%1$d人プレイ</string>
+    <string name="win_loss_ai">コンピュータプレイヤー</string>
+    <string name="win_loss_empty">終了したゲームがここに記録されます。</string>
+    <string name="achievements_count">%2$d個中%1$d個</string>
     <string name="achievements_menu">業績</string>
         <string-array name="reset_choices">
         <item>統計のリセット</item>
@@ -42,7 +47,6 @@
 		-:ankur
 		<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
-		* Images and logs are now stored in the selected directory (Settings, User Interface tab)<br>
 		<h3>Version 9.06</h3>
 		* Renaissance Expansion! <br>
 		* Promo Cards: Captain, Church
@@ -118,7 +122,6 @@
     <string name="game_type_specified">カードの指定</string>
     <string name="select_players">プレイヤーの選択</string>
     <string name="player">プレイヤー </string>
-    <string name="currentplayer">現在のプレイヤー</string>
     <string name="you">あなた</string>
     <string name="start_game">ゲーム開始!</string>
     <string name="none_game_start">None</string>
@@ -128,12 +131,10 @@
 
     <!-- Game Activity: Ingame -->
     <string name="toast_starting">ゲーム開始中…</string> <!-- Unused -->
-    <string name="toast_loading">ゲームロード中…</string>
     <string name="toast_quitconfirm">もう一度クリックすると終了.</string>
     <string name="obtained">%1$s を獲得した</string>
     <string name="trashed">%1$s を廃棄した</string>
     <string name="revealed">%1$s を公開した</string>
-    <string name="revealed_from_hand">%1$s を公開した (手札から)</string>
     <string name="confirmation">本当にいいですね?</string>
     <string name="confirm_no">いいえ</string>
     <string name="select_button">選択</string>
@@ -150,22 +151,16 @@
     <string name="skip_button">スキップ</string>
     <string name="next_button">次へ</string>
     <string name="back_button">戻る</string>
-    <string name="hand_header">手札:</string>
     <string name="played_header">プレイ:</string>
     <string name="island_header">島:</string>
     <string name="village_header">村:</string>
     <string name="turn_header">: ターン\u0020</string>
-    <string name="game_loaded">ゲームロード完了!\nアクション/購入/(コイン)\nの形式でログに表示されます</string>
-    <string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
     <string name="action_zero">%1$s actions</string>
     <string name="action_single">%1$s action</string>
     <string name="action_multiple">%1$s actions</string>
     <string name="buy_zero">%1$s buys</string>
     <string name="buy_single">%1$s buy</string>
     <string name="buy_multiple">%1$s buys</string>
-    <string name="coin_zero">(%1$s) coins</string>
-    <string name="coin_single">(%1$s) coin</string>
-    <string name="coin_multiple">(%1$s) coins</string>
     <string name="final_view_card_counts">カード数</string>		
     <string name="final_view_text">%1$s: %2$s 勝利点.\n%3$s ターン, %4$s カード</string>
     <string name="potion_cost_initial">p</string>
@@ -173,6 +168,7 @@
     <string name="order_cards_summary">カードをドラッグして並び替えてください。</string>
     <string name="arrange_cards_summary">カードをドラッグして、順番を変えたり、捨て札や廃棄にしたりできます。</string>
     <string name="discard_notice">%1$s：捨て札</string>
+    <string name="trash_notice">%1$s：廃棄</string>
     <string name="trash_header">廃棄:</string>
 
 

@@ -34,16 +34,15 @@ public class AboutActivity extends AppCompatActivity {
 		setContentView(R.layout.activity_tabs);
 
 		ArrayList<TabInfo> list = new ArrayList<>();
-		list.add(new TabInfo(AboutFragment.class, android.R.drawable.ic_menu_info_details, R.string.about_menu));
-		list.add(new TabInfo(WhatsnewFragment.class, android.R.drawable.ic_menu_view, R.string.whatsnew_menu));
-		list.add(new TabInfo(CreditsFragment.class, android.R.drawable.ic_menu_my_calendar, R.string.contrib_menu));
+		list.add(new TabInfo(AboutFragment.class, R.string.about_menu));
+		list.add(new TabInfo(WhatsnewFragment.class, R.string.whatsnew_menu));
+		list.add(new TabInfo(CreditsFragment.class, R.string.contrib_menu));
 
 		ViewPager2 mViewPager = findViewById(R.id.viewpager);
 		mViewPager.setAdapter(new ViewPagerAdapter(this, list));
 
 		TabLayout mTabLayout = findViewById(R.id.tablayout);
 		new TabLayoutMediator(mTabLayout, mViewPager, (tab, position) -> {
-			tab.setIcon(list.get(position).getIconId());
 			tab.setText(list.get(position).getTextId());
 		}).attach();
 

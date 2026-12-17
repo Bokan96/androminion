@@ -478,7 +478,6 @@
   <string name="victory_tokens">Pobedonosni žetoni</string>
   
   <string name="Cartographer_query">Izaberite karte sa vrha špila koje odbacujete [%1$s]</string>
-  <string name="cards">Karte</string>
   <string name="take_normal">Uzmite kao i obično</string>
   <string name="opponent_discard">Izaberite kartu koju odbacuje %1$s (%2$s)</string>
   <string name="survivors_header">Preživeli otkrivaju: %1$s</string>

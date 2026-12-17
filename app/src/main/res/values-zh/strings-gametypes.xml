@@ -205,7 +205,7 @@
   <string name="CashFlow_gametype">财源滚滚~Cash Flow</string>
   
   <string name="SimplePlans_gametype">简单计划~Simple Plans</string>
-  <string name="Expansion_gametype">开疆辟土~Expansion</string>
+  <string name="HinterExpansion_gametype">开疆辟土~Expansion</string>
   
   <string name="TombOfTheRatKing_gametype">鼠王之末~Tomb of the Rat King</string>
   <string name="TriumphOfTheBanditKing_gametype">乱臣贼子~Triumph of the Bandit King</string>
@@ -246,6 +246,5 @@
   <string name="Luftschloss_gametype">空中楼阁~Luftschloss</string>
   <string name="PookaPranks_gametype">捣蛋恶灵~Pooka Pranks</string>
   
-  <string name="Test_gametype">测试专用</string>
 
 </resources>

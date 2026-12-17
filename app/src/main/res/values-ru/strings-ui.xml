@@ -27,24 +27,18 @@
         <string name="skip_button">Пропустить</string>
         <string name="next_button">Далее</string>
         <string name="back_button">Назад</string>
-        <string name="hand_header">Рука:</string>
         <string name="played_header">Сыграно:</string>
         <string name="island_header">Остров:</string>
         <string name="village_header">Деревня:</string>
 
 <!--        <string name="game_loaded">Game loaded!\nActions, buys and coins\navailable are shown in \nthe log as a/b/(c)</string>-->
-	<string name="game_loaded">Игра загружена!\nДоступные действия, покупки\n и монеты показаны\n в логах как а/б/(в)</string>
 	
-        <string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
         <string name="action_zero">%1$s дейст.</string>
         <string name="action_single">%1$s дейст.</string>
         <string name="action_multiple">%1$s дейст.</string>
         <string name="buy_zero">%1$s покуп.</string>
         <string name="buy_single">%1$s покуп.</string>
         <string name="buy_multiple">%1$s покуп.</string>
-        <string name="coin_zero">(%1$s) монет</string>
-		<string name="coin_single">(%1$s) монет</string>
-		<string name="coin_multiple">(%1$s) монет</string>
 
         <string name="final_view_card_counts">Счетчики карт</string>              
         <string name="final_view_text">%1$s: %2$s ПО.\n%3$s ходов, %4$s карт.</string>                
@@ -64,16 +58,22 @@
         <string name="about_menu">О программе</string>
         <string name="achievements_menu">Достижения</string>
 	<string name="win_loss_menu">Рекорды Побед/Пораж.</string>
+	<string name="win_loss_games">Победы: %1$d из %2$d</string>
+	<string name="win_loss_streak">подряд: %1$d</string>
+	<string name="win_loss_players">Игроков: %1$d</string>
+	<string name="win_loss_ai">Компьютерные игроки</string>
+	<string name="win_loss_empty">Здесь считаются ваши законченные партии.</string>
+	<string name="achievements_count">%1$d из %2$d</string>
         <string name="quit_menu">Выход</string>
         <string name="toast_starting">Начинаем игру…</string>
         <string name="toast_quitconfirm">Нажмите еще раз, чтобы выйти.</string>
-        <string name="toast_loading">Загружаю игру…</string>
 
         <string name="accept">Принять</string>
 <!--         <string name="order_cards_summary">Drag/drop\nthe cards to\nrearrange\ntheir order.</string> -->
         <string name="order_cards_summary">Перетащите карты, чтобы изменить их порядок.</string>
         <string name="arrange_cards_summary">Перетащите карты, чтобы изменить порядок, сбросить их или выкинуть.</string>
         <string name="discard_notice">%1$s: сброс</string>
+        <string name="trash_notice">%1$s: выкинуто</string>
 	
         <string name="stats_menu">Статистика</string>
         <string name="whatsnew_menu">Что нового </string>
@@ -85,7 +85,6 @@
 		-:ankur
 		<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
-		* Images and logs are now stored in the selected directory (Settings, User Interface tab)<br>
 		<h3>Version 9.06</h3>
 		* Renaissance Expansion! <br>
 		* Promo Cards: Captain, Church

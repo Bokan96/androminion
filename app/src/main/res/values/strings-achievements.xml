@@ -19,6 +19,5 @@
     <string name="achievements_13curses">Win a game with exactly 13 Curses in your deck</string>
     <string name="achievements_allEmpty">Win a game with no cards left in the Supply in any pile</string>
     
-    <string name="currentWinStreak">Current win streak: </string>
 
 </resources>

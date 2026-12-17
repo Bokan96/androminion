@@ -1,10 +1,12 @@
 package com.mehtank.androminion.ui;
 
+import java.util.List;
+
 import android.content.Context;
 import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.View.OnClickListener;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -13,11 +15,11 @@ import android.widget.ToggleButton;
 import com.mehtank.androminion.R;
 
 /**
- * Displays score etc upon end of game.
- *
+ * The score of a player at the end of the game. A tap shows where the points come from.
  */
 public class FinalView extends LinearLayout implements OnClickListener {
 	private static final String TAG = "FinalView";
+	private static final String CLOSED = "  \u25be", OPEN = "  \u25b4";
 	
 	private GameTable gt;
 	private int[] cardCounts, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens;
@@ -27,10 +29,9 @@ public class FinalView extends LinearLayout implements OnClickListener {
 	private final int vp, numTurns;
 	public ToggleButton showCards;
 
-	public FinalView(Context context, GameTable gt, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner) {
+	public FinalView(Context context, GameTable gt, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner, List<String[]> points) {
 		super(context);
-		setOrientation(HORIZONTAL);
-		setGravity(Gravity.CENTER_VERTICAL);
+		setOrientation(VERTICAL);
 		setBackgroundResource(R.drawable.score_row);
 		int padding = (int) (10 * getResources().getDisplayMetrics().density);
 		setPadding(padding + padding / 2, padding, padding, padding);
@@ -51,7 +52,18 @@ public class FinalView extends LinearLayout implements OnClickListener {
 		// The first line has the name and the points, the second one the turns and cards
 		String[] lines = context.getString(R.string.final_view_text, nameStr, "" + vp, "" + numTurns, "" + numCards).split("\n", 2);
 		name.setText(lines[0]);
-		((TextView) findViewById(R.id.details)).setText(lines[1]);
+		final TextView details = (TextView) findViewById(R.id.details);
+		final String summary = lines[1].trim();
+		final ViewGroup pointsView = (ViewGroup) findViewById(R.id.points);
+		for (String[] p : points)
+			addPoints(pointsView, p[0], p[1]);
+		details.setText(summary + CLOSED);
+		setOnClickListener(v -> {
+			boolean open = pointsView.getVisibility() != VISIBLE;
+			pointsView.setVisibility(open ? VISIBLE : GONE);
+			details.setText(summary + (open ? OPEN : CLOSED));
+			gt.fitScores();
+		});
 		if (winner) {
 			setActivated(true); // gold edge, see score_row.xml
 			TypedValue accent = new TypedValue();
@@ -61,6 +73,13 @@ public class FinalView extends LinearLayout implements OnClickListener {
 		
 		showCards = (ToggleButton) findViewById(R.id.showCards);
         showCards.setOnClickListener(this);
+	}
+
+	private void addPoints(ViewGroup parent, String source, String points) {
+		View row = LayoutInflater.from(getContext()).inflate(R.layout.view_final_points, parent, false);
+		((TextView) row.findViewById(R.id.source)).setText(source);
+		((TextView) row.findViewById(R.id.count)).setText(points);
+		parent.addView(row);
 	}
 
 	/** @return whether this player did better: more points, or as many points in fewer turns */

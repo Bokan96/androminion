@@ -20,7 +20,12 @@
     <string name="statisticsactivity_title">Estadisticas</string>
     <string name="resetstatistics_menu">Reiniciar Estadisticas</string>
     <string name="win_loss_menu">Récord de Victorias/Derrotas</string>
-    <string name="win_loss_playerwins">Victorias con %1$s jugadores</string>
+    <string name="win_loss_games">Ganadas: %1$d de %2$d</string>
+    <string name="win_loss_streak">%1$d seguidas</string>
+    <string name="win_loss_players">Con %1$d jugadores</string>
+    <string name="win_loss_ai">Jugadores del ordenador</string>
+    <string name="win_loss_empty">Aquí se cuentan tus partidas terminadas.</string>
+    <string name="achievements_count">%1$d de %2$d</string>
     <string name="achievements_menu">Logros</string>
 
     <string-array name="reset_choices">
@@ -41,7 +46,6 @@
 		Por la petición de Rio Grande Games, el Editor de Dominion, hemos sacado Androminion del Play Store. Por favor, no la publiques en cualquier tienda de apliciaciones pública ya que habrá una aplicación oficial de Dominion.<br><br>
 		<h3>Version 10.0</h3>
 		* ¡Expansión de Casa de Fieras! <br>
-		* Images and logs are now stored in the selected directory (Settings, User Interface tab)<br>
 		<h3>Version 9.06</h3>
 		* ¡Expansión de Renacimiento! <br>
 		* Cartas de promoción: Capitán, Iglesia
@@ -154,7 +158,6 @@
 	<string name="probability_3_4_players">Probabilidad de 3–4 jugadores</string>
 	<string name="probability_5_6_players">Probabilidad de 5–6 jugadores</string>
     <string name="player">Jugador </string>
-    <string name="currentplayer">Jugador actual</string>
     <string name="you">Tú</string>
     <string name="start_game">Iniciar Juego!</string>
     <string name="card_set_bane">Perdición: %1$s</string>
@@ -170,7 +173,6 @@
 
     <!-- Game Activity: Ingame -->
     <string name="toast_starting">Inicializando el Juego…</string> <!-- Unused -->
-    <string name="toast_loading">Cargando el Juego…</string>
     <string name="toast_quitconfirm">Pulsa de nuevo para salir.</string>
     <string name="toast_mountainPassWinner">Puerto de Montaña: La oferta más grande es %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Puerto de Montaña: No hubo ofertas</string>
@@ -178,7 +180,6 @@
     <string name="eventBought">%1$s comprado</string>
     <string name="trashed">%1$s eliminada</string>
     <string name="revealed">%1$s revelada</string>
-    <string name="revealed_from_hand">%1$s revelada (de mano)</string>
     <string name="confirmation">¿Estás seguro?</string>
     <string name="confirm_no">No</string>
     <string name="select_button">Seleccionar</string>
@@ -196,7 +197,6 @@
     <string name="skip_button">Omitir</string>
     <string name="next_button">Siguiente</string>
     <string name="back_button">Atrás</string>
-    <string name="hand_header">Mano:</string>
     <string name="played_header">En juego:</string>
     <string name="tavern_header">Taberna:</string>
     <string name="exile_header">Exilio:</string>
@@ -207,17 +207,12 @@
     <string name="prince_header">Príncipe:</string>
     <string name="turn_header">: Turno\u0020</string>
     <string name="turn_header_fleet">\u0020[Flota]</string>
-    <string name="game_loaded">Juego cargado!\nLas acciones, compras y monedas\ndisponibles se muestran en el \ntregistro como a/c/(m)</string>
-    <string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
     <string name="action_zero">%1$s acciónes</string>
     <string name="action_single">%1$s acción</string>
     <string name="action_multiple">%1$s acciones</string>
     <string name="buy_zero">%1$s compras</string>
     <string name="buy_single">%1$s compra</string>
     <string name="buy_multiple">%1$s compras</string>
-    <string name="coin_zero">$%1$s</string>
-    <string name="coin_single">$%1$s</string>
-    <string name="coin_multiple">$%1$s</string>
     <string name="final_view_card_counts">Número de cartas</string>
     <string name="final_view_text">%1$s: %2$s PVs.\n%3$s turnos, %4$s cartas.</string>
     <string name="final_game_time">Duración de la partida: %1$s</string>
@@ -226,6 +221,7 @@
     <string name="order_cards_summary">Arrastra las cartas para cambiar su orden.</string>
     <string name="arrange_cards_summary">Arrastra las cartas para cambiar su orden, descartarlas o eliminarlas.</string>
     <string name="discard_notice">%1$s: descarta</string>
+    <string name="trash_notice">%1$s: elimina</string>
     <string name="trash_header">Eliminadas:</string>
     <string name="blackMarket_header">M. Negro:</string>
     <string name="inheritance_header">Herencia:</string>

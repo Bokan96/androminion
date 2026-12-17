@@ -205,7 +205,7 @@
   <string name="CashFlow_gametype">Du flouze</string>
   
   <string name="SimplePlans_gametype">Des plans simples</string>
-  <string name="Expansion_gametype">Extension</string>
+  <string name="HinterExpansion_gametype">Extension</string>
   
   <string name="TombOfTheRatKing_gametype">La Tombe du Roi Rat</string>
   <string name="TriumphOfTheBanditKing_gametype">Le Triomphe du Roi Bandit</string>
@@ -322,6 +322,5 @@
   <string name="VillagerMadness_gametype">Folie villageoise</string>
 
 
-  <string name="Test_gametype">Essai (pour tests)</string>
 
 </resources>

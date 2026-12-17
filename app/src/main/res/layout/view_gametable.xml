@@ -84,10 +84,10 @@
             </LinearLayout>
         </ScrollView>
 
-        <!-- The cards that were discarded a moment ago -->
+        <!-- The cards that were discarded or trashed a moment ago -->
 
-        <com.mehtank.androminion.ui.DiscardNotice
-            android:id="@+id/discardNotice"
+        <com.mehtank.androminion.ui.CardNotice
+            android:id="@+id/cardNotice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="top|center_horizontal"
@@ -103,14 +103,15 @@
 
         <!-- Opened with the button in the top bar -->
 
-        <com.mehtank.androminion.ui.GameScrollerView
-            android:id="@+id/gameScroller"
+        <com.mehtank.androminion.ui.GameLogView
+            android:id="@+id/gameLog"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="?attr/panelBackground"
             android:clickable="true"
-            android:fillViewport="true"
-            android:padding="6dp"
+            android:clipToPadding="false"
+            android:elevation="9dp"
+            android:padding="8dp"
             android:visibility="gone" />
     </FrameLayout>
 

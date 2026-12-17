@@ -478,7 +478,6 @@
   <string name="victory_tokens">Victory Tokens</string>
   
   <string name="Cartographer_query">Select cards to discard from the top of your deck [%1$s]</string>
-  <string name="cards">Cards</string>
   <string name="take_normal">Gain normally</string>
   <string name="opponent_discard">Choose card for %1$s to discard (%2$s)</string>
   <string name="survivors_header">Survivors revealed: %1$s</string>

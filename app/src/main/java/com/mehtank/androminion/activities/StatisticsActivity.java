@@ -48,15 +48,14 @@ public class StatisticsActivity extends AppCompatActivity {
         }
 
         ArrayList<TabInfo> list = new ArrayList<>();
-        list.add(new TabInfo(WinlossFragment.class, android.R.drawable.ic_menu_myplaces, R.string.win_loss_menu));
-        list.add(new TabInfo(AchievementsFragment.class, android.R.drawable.ic_menu_agenda, R.string.achievements_menu));
+        list.add(new TabInfo(WinlossFragment.class, R.string.win_loss_menu));
+        list.add(new TabInfo(AchievementsFragment.class, R.string.achievements_menu));
 
         ViewPager2 mViewPager = findViewById(R.id.viewpager);
         mViewPager.setAdapter(new ViewPagerAdapter(this, list));
 
         TabLayout mTabLayout = findViewById(R.id.tablayout);
         new TabLayoutMediator(mTabLayout, mViewPager, (tab, position) -> {
-            tab.setIcon(list.get(position).getIconId());
             tab.setText(list.get(position).getTextId());
         }).attach();
     }
@@ -108,6 +107,7 @@ public class StatisticsActivity extends AppCompatActivity {
                 if (resetAchievements) {
                     achievements.resetAchievements();
                 }
+                recreate(); // with the new numbers
             }
 
             public void setDialog(AlertDialog dialog) {

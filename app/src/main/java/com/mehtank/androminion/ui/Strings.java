@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -207,14 +208,6 @@ public class Strings {
         return gametype;
     }
 
-    public static GameType getGameTypefromName(String s){
-
-        for (GameType g : GameType.values()) {
-            if (getGameTypeName(g).equals(s))
-            { return g; }
-        }
-        return null;
-    }
     
     public static String getExpansionName(Expansion expansion) {
 
@@ -420,17 +413,7 @@ public class Strings {
         } else if (event.gameEventType == GameEvent.EventType.GameStarting) {
             statusText += getString(R.string.GameStarting);
         } else if (event.gameEventType == GameEvent.EventType.GameOver) {
-            statusText += getGameTimeString((Long) extras[7]);
-            if (extras[8] != null) {
-                statusText += getGameTypeName((GameType) extras[8]);
-            }
-
-            statusText += "\n\n";
-            statusText = getVPOutput((String) extras[3],
-                                     (Map<Object, Integer>) extras[4],
-                                     (Map<Card, Integer>) extras[5],
-                                     (Map<Card, Integer>) extras[6]);
-            statusText += getString(R.string.GameOver);
+            return getPointsText(extras);
         } else if (event.gameEventType == GameEvent.EventType.CardRevealedFromHand) {
             statusText += getString(R.string.CardRevealedFromHand);
         } else if (event.gameEventType == GameEvent.EventType.CardNamed) {
@@ -2431,138 +2414,48 @@ public class Strings {
     }
 
     /**
-     * Not totally sure what the real use of this is yet, but it was a private method in
-     * RemotePlayer that didn't need to be there.
+     * @param extras of a GameOver event, see getStatusText()
+     * @return where the points of a player come from, as pairs of a text and a number
      */
-    public static String getCardText(final Map<Object, Integer> counts,
-                                     final Map<Card, Integer> totals,
-                                     final Card card) {
-        final StringBuilder sb = new StringBuilder()
-                .append('\t')
-                //.append(card.getName())
-                .append(getCardName(card))
-                .append(" x")
-                .append(counts.get(card))
-                .append(": ")
-                .append(totals.get(card))
-                .append(" ")
-                .append(Strings.getString(R.string.game_over_vps))
-                .append('\n');
+    @SuppressWarnings("unchecked")
+    public static List<String[]> getPoints(Object[] extras) {
+        Map<Object, Integer> counts = (Map<Object, Integer>) extras[4];
+        Map<Card, Integer> totals = (Map<Card, Integer>) extras[5];
+        Map<Card, Integer> tokens = (Map<Card, Integer>) extras[6];
 
-        return sb.toString();
+        List<Card> cards = new ArrayList<Card>(Arrays.asList(Cards.colony, Cards.province, Cards.duchy, Cards.estate, Cards.curse));
+        for (Card card : totals.keySet()) {
+            if (!cards.contains(card) && !card.is(Type.Castle) && !card.equals(Cards.victoryTokens))
+                cards.add(card);
+        }
+        cards.addAll(Cards.castleCards); // in their order
+
+        List<String[]> points = new ArrayList<String[]>();
+        for (Card card : cards) {
+            Integer count = counts.get(card), total = totals.get(card);
+            if (total == null || count != null && count == 0 || count == null && total == 0)
+                continue; // the player doesn't have it
+            points.add(new String[] { getCardName(card) + (count == null ? "" : " \u00d7" + count), "" + total });
+        }
+        Integer tokenTotal = totals.get(Cards.victoryTokens);
+        if (tokenTotal != null && tokenTotal > 0) {
+            StringBuilder sources = new StringBuilder();
+            for (Map.Entry<Card, Integer> entry : tokens.entrySet())
+                sources.append(sources.length() > 0 ? ", " : "").append(getCardName(entry.getKey())).append(' ').append(entry.getValue());
+            points.add(new String[] { getString(R.string.victory_tokens) + (sources.length() > 0 ? " (" + sources + ")" : ""), "" + tokenTotal });
+        }
+        return points;
     }
 
-    /**
-     * Get the end game text that shows victory point totals for a particular player.
-     */
-    public static String getVPOutput(String playerName,
-                                     Map<Object, Integer> counts,
-                                     Map<Card, Integer> totals,
-                                     Map<Card, Integer> victoryTokensTotals) {
-        int totalVPs = 0;
-        for (Integer total : totals.values()) {
-            totalVPs += total;
+    /** The same as a text, with the name of the player and all points in the first line */
+    private static String getPointsText(Object[] extras) {
+        int total = 0;
+        StringBuilder text = new StringBuilder();
+        for (String[] points : getPoints(extras)) {
+            total += Integer.parseInt(points[1]);
+            text.append('\n').append(points[0]).append(": ").append(points[1]);
         }
-        final StringBuilder sb
-                = new StringBuilder()
-                .append(playerName)
-                .append(": ")
-                .append(totalVPs)
-                .append(" ")
-                .append(Strings.getString(R.string.game_over_vps))
-                .append('\n');
-
-        sb.append(Strings.getCardText(counts, totals, Cards.estate));
-        sb.append(Strings.getCardText(counts, totals, Cards.duchy));
-        sb.append(Strings.getCardText(counts, totals, Cards.province));
-
-        if(counts.containsKey(Cards.colony)) {
-            sb.append(Strings.getCardText(counts, totals, Cards.colony));
-        }
-
-        sb.append(Strings.getCardText(counts, totals, Cards.curse));
-
-        // display victory cards from sets
-        boolean hasCastle = false;
-        for(Card card : totals.keySet()) {
-            if(Cards.isKingdomCard(card) || card.is(Type.Heirloom)) {
-                if (!card.is(Type.Castle)) {
-                    sb.append("  " + Strings.getCardText(counts, totals, card));
-                } else {
-                    hasCastle = true;
-                }
-            }
-        }
-
-        //Add the castles separately so they are ordered.
-        if (hasCastle) {
-            StringBuilder castleDetails = new StringBuilder();
-            int castleTotals = 0;
-            int castleVpCount = 0;
-            for (Card card : Cards.castleCards) {
-                if (totals.containsKey(card)) {
-                    if (counts.get(card) > 0) {
-                        castleDetails.append("\t" + Strings.getCardText(counts, totals, card));
-                        castleVpCount += totals.get(card);
-                        castleTotals += counts.get(card);
-                    }
-                }
-            }
-
-            //Add Castle Total count and VP summary
-            Map<Object, Integer> castlecnt = new HashMap<Object, Integer>();
-            Map<Card, Integer> castletot = new HashMap<Card, Integer>();
-            castlecnt.put(Cards.virtualCastle, castleTotals);
-            castletot.put(Cards.virtualCastle, castleVpCount);
-            sb.append(Strings.getCardText(castlecnt, castletot, Cards.virtualCastle));
-
-            sb.append(castleDetails);
-        }
-
-        
-        for(Card card : totals.keySet()) {
-            if(card.is(Type.Landmark)) {
-            	sb.append('\t')
-                .append(getCardName(card))
-                .append(": ")
-                .append(totals.get(card))
-                .append(" ")
-                .append(Strings.getString(R.string.game_over_vps))
-                .append('\n');
-            }
-        }
-        
-        for(Card card : totals.keySet()) {
-            if(card.is(Type.State)) {
-            	sb.append('\t')
-                .append(getCardName(card))
-                .append(": ")
-                .append(totals.get(card))
-                .append(" ")
-                .append(Strings.getString(R.string.game_over_vps))
-                .append('\n');
-            }
-        }
-
-        sb.append("\t"+Strings.getString(R.string.victory_tokens)+": ")
-                .append(totals.get(Cards.victoryTokens))
-                .append('\n');
-
-        boolean landmarks = false;
-        for (int i = 0; i < 2; i++) {
-            for (Map.Entry<Card, Integer> entry : victoryTokensTotals.entrySet()) {
-                if (entry.getKey().is(Type.Landmark) == landmarks) {
-                    sb.append("\t\t")
-                            .append(getCardName(entry.getKey()))
-                            .append(": ")
-                            .append(entry.getValue())
-                            .append("\n");
-                }
-            }
-            landmarks = !landmarks;
-        }
-
-        return sb.toString();
+        return extras[3] + ": " + total + " " + getString(R.string.game_over_vps) + text;
     }
 
     public static String getGameTimeString(long duration) {

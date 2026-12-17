@@ -10,11 +10,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-import android.widget.CheckedTextView;
 import android.widget.Toast;
 
 import androidx.preference.PreferenceManager;
@@ -63,7 +58,6 @@ public class Achievements {
     	R.string.achievements_allEmpty
     };
     public String[] text = new String[KEYS.length];
-    boolean[] achievementsDone = new boolean[KEYS.length];
 
     private static final String[] AI_PLAYERS = { "Chuck", "Drew", "Earl", "Mary", "Patrick", "Sarah" };
 
@@ -79,7 +73,6 @@ public class Achievements {
 
         for(int i=0; i < Achievements.KEYS.length; i++) {
         	text[i] = context.getString(ids[i]);
-            achievementsDone[i] = hasAchieved(i);
         }
     }
 
@@ -124,7 +117,6 @@ public class Achievements {
     	Editor editor = prefs.edit();
         for(int i=0; i < Achievements.KEYS.length; i++) {
         	editor.remove(Achievements.KEYS[i]);
-            achievementsDone[i] = false;
         }
         editor.commit();
     }
@@ -164,8 +156,7 @@ public class Achievements {
             Log.d("Androminion","ERROR: Acquired Achievement not found:" + achievement);
             return;
         }
-        if(!achievementsDone[index]) {
-            achievementsDone[index] = true;
+        if(!hasAchieved(index)) {
             Editor editor = prefs.edit();
             editor.putBoolean(KEYS[index], true);
             editor.commit();
@@ -280,7 +271,7 @@ public class Achievements {
     }
 
     public int getWinStreak(String player) {
-    	if (prefs.getString(WIN_STREAK_PLAYER_KEY, "").equals(player))
+    	if (getSafeName(prefs.getString(WIN_STREAK_PLAYER_KEY, "")).equals(getSafeName(player)))
     		return prefs.getInt(WIN_STREAK_COUNT_KEY, 0);
     	return 0;
     }
@@ -305,32 +296,5 @@ public class Achievements {
                 return false;
         }
         return true;
-    }
-
-    public AchievementsAdapter getNewAchievementsAdapter() {
-    	return new AchievementsAdapter();
-    }
-
-    public class AchievementsAdapter extends ArrayAdapter<String> {
-    	private final static int ROWLAYOUT = android.R.layout.simple_list_item_checked;
-    	public AchievementsAdapter() {
-    		super(context, ROWLAYOUT, text);
-    	}
-
-    	@Override
-    	public View getView(int position, View convertView, ViewGroup parent) {
-    		View rowView = convertView;
-    		if (rowView == null) {
-    			LayoutInflater inflater = LayoutInflater.from(context);
-    			rowView = inflater.inflate(ROWLAYOUT, null);
-    			CheckedTextView cbx = (CheckedTextView) rowView.findViewById(android.R.id.text1);
-    			rowView.setTag(cbx);
-    		}
-
-    		CheckedTextView cbx = (CheckedTextView) rowView.getTag();
-    		cbx.setText(text[position]);
-    		cbx.setChecked(achievementsDone[position]);
-    		return rowView;
-    	}
     }
 }

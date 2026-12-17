@@ -478,7 +478,6 @@
   <string name="victory_tokens">Jetons Victoire</string>
   
   <string name="Cartographer_query">Sélectionner une carte à défausser [%1$s]</string>
-  <string name="cards">Cartes</string>
   <string name="take_normal">Prendre normalement</string>
   <string name="opponent_discard">Choisir une carte de %1$s à défausser (%2$s)</string>
   <string name="survivors_header">Rescapés a révélé: %1$s</string>

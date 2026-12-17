@@ -332,16 +332,6 @@ public class Event implements Serializable{
         CARDREVEALED,
 
         /**
-         * INFORM
-         *
-         * Broadcast a chat message.
-         * When GameActivity receives this (from TalkView), it forwards it to RemotePlayer.
-         * VDomServer then causes all remote players to send back a CHAT message.
-         *
-         * @param s message
-         */
-        INFORM,
-        /**
          * Success
          *
          * Sent as ack-signal from GameActivity to RemotePlayer.

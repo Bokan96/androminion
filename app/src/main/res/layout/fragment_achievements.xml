@@ -1,7 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ListView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/achievementstab"
-    android:layout_width="fill_parent"
-    android:layout_height="wrap_content" >
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="16dp"
+    android:paddingLeft="@dimen/page_side_padding"
+    android:paddingRight="@dimen/page_side_padding"
+    android:paddingTop="4dp" >
 
-</ListView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" >
+
+        <include
+            android:id="@+id/achievementsCount"
+            layout="@layout/view_statistics_heading" />
+
+        <LinearLayout
+            android:id="@+id/achievements"
+            style="@style/Section"
+            android:paddingTop="8dp" />
+    </LinearLayout>
+
+</ScrollView>

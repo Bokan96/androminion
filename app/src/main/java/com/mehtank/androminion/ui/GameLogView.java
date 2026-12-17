@@ -1,0 +1,179 @@
+package com.mehtank.androminion.ui;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
+
+import com.mehtank.androminion.R;
+import com.vdom.api.GameEvent.EventType;
+import com.vdom.comms.Event;
+import com.vdom.comms.Event.EType;
+
+/**
+ * The game log: one tile per turn, with everything that happened in it. The newest turn is at the bottom.
+ */
+public class GameLogView extends ListView {
+    /** What the player can see anyway, or doesn't need to know */
+    private static final Set<EventType> HIDDEN = EnumSet.of(EventType.GameStarting, EventType.Status, EventType.NewHand,
+            EventType.TurnEnd, EventType.NoBuy, EventType.PlayedCard, EventType.CardAddedToHand, EventType.VictoryPoints);
+
+    private static class Line {
+        final String text, card;
+        int count = 1;
+
+        Line(String text, String card) {
+            this.text = text;
+            this.card = card;
+        }
+    }
+
+    private static class Turn {
+        final String title, player;
+        final int color;
+        final List<Line> lines = new ArrayList<Line>();
+
+        Turn(String title, String player, int color) {
+            this.title = title;
+            this.player = player;
+            this.color = color;
+        }
+    }
+
+    private final List<Turn> turns = new ArrayList<Turn>();
+    private String boughtCard; // It is gained right after that
+    private final Adapter adapter = new Adapter();
+
+    public GameLogView(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        setDivider(null);
+        setDividerHeight(Math.round(6 * getResources().getDisplayMetrics().density));
+        setSelector(android.R.color.transparent);
+        setAdapter(adapter);
+    }
+
+    public void clear() {
+        turns.clear();
+        boughtCard = null;
+        adapter.notifyDataSetChanged();
+    }
+
+    /**
+     * @param text see Strings.getStatusText()
+     * @param player name of the player whose turn it is
+     * @param color colour of this player
+     */
+    public void add(Event event, String text, String player, int turn, boolean isFleetRound, int color) {
+        boolean isFinal = event.gameEventType == EventType.GameOver;
+        String rest = null;
+        if (isFinal) {
+            // "name: points" in the first line, then where the points come from
+            String[] parts = text.split("\n", 2);
+            turns.add(new Turn(parts[0].trim(), player, color));
+            rest = parts.length > 1 ? parts[1] : null;
+        } else if (event.b) {
+            String title = player + getContext().getString(R.string.turn_header) + turn
+                    + (isFleetRound ? getContext().getString(R.string.turn_header_fleet) : "");
+            turns.add(new Turn(title, player, color));
+            // the first line says that the turn begins, others are about attacks
+            rest = text.contains("\n") ? text.substring(text.indexOf('\n') + 1) : null;
+        } else if (!turns.isEmpty() && !HIDDEN.contains(event.gameEventType)) {
+            rest = text;
+        }
+        if (rest != null)
+            addLines(event, rest);
+        adapter.notifyDataSetChanged();
+    }
+
+    private void addLines(Event event, String text) {
+        Turn turn = turns.get(turns.size() - 1);
+        String card = event.c == null ? null : Strings.getCardName(event.c);
+        if (event.t == EType.CARDOBTAINED && card != null && card.equals(boughtCard)) {
+            boughtCard = null;
+            return;
+        }
+        boughtCard = event.gameEventType == EventType.BuyingCard ? card : null;
+
+        for (String line : text.split("\n")) {
+            line = line.trim();
+            if (line.startsWith(turn.player + ": "))
+                line = line.substring(turn.player.length() + 2);
+            if (line.isEmpty())
+                continue;
+            Line last = turn.lines.isEmpty() ? null : turn.lines.get(turn.lines.size() - 1);
+            if (last != null && last.text.equals(line) && event.gameEventType != EventType.GameOver)
+                last.count++;
+            else
+                turn.lines.add(new Line(line, card));
+        }
+    }
+
+    /** Scrolls to the newest turn. */
+    public void showLatest() {
+        post(() -> setSelectionFromTop(turns.size() - 1, 0));
+    }
+
+    private class Adapter extends BaseAdapter {
+        @Override
+        public int getCount() {
+            return turns.size();
+        }
+
+        @Override
+        public Object getItem(int position) {
+            return turns.get(position);
+        }
+
+        @Override
+        public long getItemId(int position) {
+            return position;
+        }
+
+        @Override
+        public boolean isEnabled(int position) {
+            return false; // nothing happens on a click
+        }
+
+        @Override
+        public View getView(int position, View view, ViewGroup parent) {
+            Context context = getContext();
+            if (view == null) {
+                view = LayoutInflater.from(context).inflate(R.layout.view_log_turn, parent, false);
+                view.setBackground(new TileDrawable(getResources().getDisplayMetrics().density));
+            }
+            Turn turn = turns.get(position);
+            TileDrawable tile = (TileDrawable) view.getBackground();
+            tile.setCard(CardView.getThemeColor(context, R.attr.tileColor), turn.color, turn.color);
+            tile.setBorder(CardView.getThemeColor(context, R.attr.tileBorderColor), 1);
+            ((TextView) view.findViewById(R.id.title)).setText(turn.title);
+
+            SpannableStringBuilder text = new SpannableStringBuilder();
+            int highlight = CardView.getThemeColor(context, R.attr.tableTextColor);
+            for (Line line : turn.lines) {
+                int start = text.length() + (text.length() > 0 ? 1 : 0);
+                text.append(text.length() > 0 ? "\n" : "").append(line.text);
+                int card = line.card == null ? -1 : line.text.indexOf(line.card);
+                if (card >= 0)
+                    text.setSpan(new ForegroundColorSpan(highlight), start + card, start + card + line.card.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                if (line.count > 1)
+                    text.append(" \u00d7").append(String.valueOf(line.count));
+            }
+            TextView lines = (TextView) view.findViewById(R.id.lines);
+            lines.setText(text);
+            lines.setVisibility(text.length() > 0 ? VISIBLE : GONE);
+            return view;
+        }
+    }
+}

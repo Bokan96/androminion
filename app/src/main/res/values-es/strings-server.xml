@@ -479,7 +479,6 @@
   <string name="victory_tokens">Fichas de PV</string>
   
   <string name="Cartographer_query">Elige cartas para descartar de la parte superior de tu mazo [%1$s]</string>
-  <string name="cards">Cartas</string>
   <string name="take_normal">Ganar normalmente</string>
   <string name="opponent_discard">Elige una carta para que %1$s la descarte (%2$s)</string>
   <string name="survivors_header">Supervivientes reveló: %1$s</string>

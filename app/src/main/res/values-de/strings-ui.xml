@@ -19,7 +19,12 @@
 	<string name="statisticsactivity_title">Statistiken</string>
 	<string name="resetstatistics_menu">Statistiken zurücksetzen</string>
 	<string name="win_loss_menu">Siege/Verluste</string>
-	<string name="win_loss_playerwins">%1$s Spieler Spiele gewonnen</string>	
+	<string name="win_loss_games">%1$d von %2$d gewonnen</string>
+	<string name="win_loss_streak">%1$d in Folge</string>
+	<string name="win_loss_players">Mit %1$d Spielern</string>
+	<string name="win_loss_ai">Computerspieler</string>
+	<string name="win_loss_empty">Hier werden deine beendeten Spiele gezählt.</string>
+	<string name="achievements_count">%1$d von %2$d</string>
 	<string name="achievements_menu">Erfolge</string>
 	<string-array name="reset_choices">
 		<item>Statistik zurücksetzten</item>
@@ -38,7 +43,6 @@
 		Rio Grande Games, der Herausgeber von Dominion, hat uns aufgefordert, die Verbreitung von Androminion im Play Store, da sie eine offizielle digitale Version ihres Spiels herausbringen. Bitte veröffentliche Anrdominion in keinem öffentlichen AppStore.<br><br>
 		<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
-		* Images and logs are now stored in the selected directory (Settings, User Interface tab)<br>
 		<h3>Version 9.06</h3>
 		* Renaissance Erweiterung <br>
 		* Promokarten: Kapitän Tobias, Schweriner Dom
@@ -144,7 +148,6 @@
 	<string name="random_expansion_allocation_proportional">Proportional</string>
 	<string name="select_players">Spieler</string>
 	<string name="player">Spieler </string>
-	<string name="currentplayer">Aktueller Spieler</string>
 	<string name="you">Du</string>
 	<string name="start_game">Spiel starten!</string>
 	<string name="card_set_bane">Bannkarte: %1$s</string>
@@ -159,7 +162,6 @@
 	
 	<!-- Game Activity: Ingame -->
 	<string name="toast_starting">Starte Spiel&#8230;</string> <!-- Unused -->
-	<string name="toast_loading">Lade Spiel&#8230;</string>
 	<string name="toast_quitconfirm">Zum Schließen noch einmal drücken.</string>
 	<string name="toast_mountainPassWinner">Gebirgspass: Höchstes Gebot ist %1$s von %2$s</string>
 	<string name="toast_mountainPassNoBid">Gebigskpass: Kein Gebot</string>
@@ -167,7 +169,6 @@
 	<string name="eventBought">%1$s gekauft</string>
 	<string name="trashed">%1$s entsorgt</string>
 	<string name="revealed">%1$s aufgedeckt</string>
-	<string name="revealed_from_hand">%1$s von der Hand aufgedeckt</string>
 	<string name="confirmation">Bist du sicher?</string>
 	<string name="confirm_no">Nein</string>
 	<string name="select_button">Wähle</string>
@@ -184,7 +185,6 @@
 	<string name="skip_button">Überspringen</string>
 	<string name="next_button">Weiter</string>
 	<string name="back_button">Zurück</string>
-	<string name="hand_header">Hand:</string>
 	<string name="played_header">Gespielt:</string>
 	<string name="tavern_header">Wirtshaus:</string>
 	<string name="archive_header">Archiv:</string>
@@ -194,17 +194,12 @@
 	<string name="prince_header">Prinz:</string>
 	<string name="turn_header">: Zug\u0020</string>
 	<string name="turn_header_fleet">\u0020[Flotte]</string>
-	<string name="game_loaded">Spiel geladen!\nVerfügbare Aktionen, Käufe und Geld\nwerden im Log \nals a/k/(g) angezeigt</string>
-	<string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
 	<string name="action_zero">%1$s Aktionen</string>
 	<string name="action_single">%1$s Aktion</string>
 	<string name="action_multiple">%1$s Aktionen</string>
 	<string name="buy_zero">%1$s Käufe</string>
 	<string name="buy_single">%1$s Kauf</string>
 	<string name="buy_multiple">%1$s Käufe</string>
-	<string name="coin_zero">(%1$s) Geld</string>
-	<string name="coin_single">(%1$s) Geld</string>
-	<string name="coin_multiple">(%1$s) Geld</string>
 	<string name="final_view_card_counts">Kartenanzahl</string>
 	<string name="final_view_text">%1$s: %2$s SP.\n%3$s Züge, %4$s Karten.</string>
 	<string name="final_game_time">Dauer des Spiels: %1$s</string>
@@ -213,6 +208,7 @@
 	<string name="order_cards_summary">Ziehe die Karten, um ihre Reihenfolge zu ändern.</string>
 	<string name="arrange_cards_summary">Ziehe die Karten, um ihre Reihenfolge zu ändern, sie abzuwerfen oder zu entsorgen.</string>
 	<string name="discard_notice">%1$s: abgeworfen</string>
+	<string name="trash_notice">%1$s: entsorgt</string>
 	<string name="trash_header">Müll:</string>
 	<string name="blackMarket_header">Schwarzmarkt:</string>
 	<string name="inheritance_header">Erbe:</string>

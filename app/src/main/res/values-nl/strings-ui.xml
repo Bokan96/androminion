@@ -27,22 +27,16 @@
 	<string name="skip_button">Overslaan</string>
 	<string name="next_button">Volgende</string>
 	<string name="back_button">Terug</string>
-	<string name="hand_header">Hand:</string>
 	<string name="played_header">Gespeeld:</string>
 	<string name="island_header">Eiland:</string>
 	<string name="village_header">Dorp:</string>
-	<string name="game_loaded">Spel geladen!\nBeschikbare acties, aanschaffen en geld\nworden in de log getoond als a/a/(g)</string>
 
-	<string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
 	<string name="action_zero">%1$s acties</string>
 	<string name="action_single">%1$s actie</string>
 	<string name="action_multiple">%1$s acties</string>
 	<string name="buy_zero">%1$s aanschaf</string>
 	<string name="buy_single">%1$s aanschaf</string>
 	<string name="buy_multiple">%1$s aanschaf</string>
-	<string name="coin_zero">(%1$s) geld</string>
-    <string name="coin_single">(%1$s) geld</string>
-    <string name="coin_multiple">(%1$s) geld</string>
 
 	<string name="final_view_card_counts">Kaarten</string>		
 	<string name="final_view_text">%1$s: %2$s overwinningspunten.\n%3$s beurten, %4$s kaarten.</string>		
@@ -63,15 +57,21 @@
 	<string name="about_menu">Over</string>
 	<string name="achievements_menu">Prestaties</string>
 	<string name="win_loss_menu">Winst/verlies historie</string>
+	<string name="win_loss_games">%1$d van %2$d gewonnen</string>
+	<string name="win_loss_streak">%1$d op rij</string>
+	<string name="win_loss_players">Met %1$d spelers</string>
+	<string name="win_loss_ai">Computerspelers</string>
+	<string name="win_loss_empty">Hier worden je voltooide spellen geteld.</string>
+	<string name="achievements_count">%1$d van %2$d</string>
 	<string name="quit_menu">Stop</string>
 	<string name="toast_starting">Spel starten…</string>
 	<string name="toast_quitconfirm">Tik nogmaals om af te sluiten.</string>
-	<string name="toast_loading">Spel aan het laden…</string>
 
 	<string name="accept">Accepteer</string>
 	<string name="order_cards_summary">Sleep de kaarten om hun volgorde te veranderen.</string>
 	<string name="arrange_cards_summary">Sleep de kaarten om hun volgorde te veranderen, ze af te leggen of te vernietigen.</string>
 	<string name="discard_notice">%1$s: afgelegd</string>
+	<string name="trash_notice">%1$s: vernietigd</string>
 	<string name="stats_menu">Statistieken</string>
 	<string name="whatsnew_menu">Wat is nieuw </string>
 	<string name="whatsnew_title">Wat is nieuw: </string>
@@ -82,7 +82,6 @@
 		-:ankur
 		<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
-		* Images and logs are now stored in the selected directory (Settings, User Interface tab)<br>
 		<h3>Version 9.06</h3>
 		* Renaissance Expansion! <br>
 		* Promo Cards: Captain, Church

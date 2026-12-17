@@ -455,7 +455,6 @@
   <string name="victory_tokens">分数指示物</string>
   
   <string name="Cartographer_query">选择从你牌堆顶丢弃的卡[%1$s]</string>
-  <string name="cards">卡</string>
   <string name="take_normal">正常获取</string>
   <string name="opponent_discard">为%1$s选择要丢弃的卡[%2$s]</string>
   <string name="survivors_header">展示[幸存者]： %1$s</string>

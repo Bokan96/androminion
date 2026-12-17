@@ -1,7 +1,6 @@
 package com.mehtank.androminion.ui;
 
 import android.content.Context;
-import android.graphics.Paint;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -19,7 +18,7 @@ import com.mehtank.androminion.R;
 import com.vdom.comms.MyCard;
 
 /**
- * Shows which cards a player gained, trashed or revealed, as small labels next to the player's name.
+ * Shows which cards a player gained or revealed, as small labels next to the player's name.
  * Gained cards stay there until the next turn of that player, so that nobody has to look them up in the log.
  */
 public class CardAnimator {
@@ -68,15 +67,10 @@ public class CardAnimator {
 
 		AnimationSet anims = new AnimationSet(true);
 		anims.setInterpolator(new DecelerateInterpolator());
-		if (type == ShowCardType.TRASHED) {
-			anims.addAnimation(new AlphaAnimation(1, 0.5f));
-		} else {
-			anims.addAnimation(new AlphaAnimation(0, 1));
-			anims.addAnimation(new TranslateAnimation(0, 0, -player.getHeight(), 0));
-		}
+		anims.addAnimation(new AlphaAnimation(0, 1));
+		anims.addAnimation(new TranslateAnimation(0, 0, -player.getHeight(), 0));
 		for (Animation a : anims.getAnimations())
 			a.setDuration(FADE_MILLIS);
-		anims.setFillAfter(type == ShowCardType.TRASHED);
 		label.startAnimation(anims);
 
 		if (type != ShowCardType.OBTAINED) {
@@ -121,8 +115,6 @@ public class CardAnimator {
 		label.setText(card.name);
 		if (type == ShowCardType.OBTAINED)
 			label.setTag(new Gained(card.name));
-		if (type == ShowCardType.TRASHED)
-			label.setPaintFlags(label.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
 		TileDrawable tile = new TileDrawable(context.getResources().getDisplayMetrics().density);
 		CardView.setTileColors(context, tile, card);
 		label.setBackground(tile);

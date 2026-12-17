@@ -19,6 +19,5 @@
     <string name="achievements_13curses">在拥有恰好十三张&lt;诅咒&gt;的情况下赢得游戏</string>
     <string name="achievements_allEmpty">在所有补给堆全空的情况下赢得游戏</string>
     
-    <string name="currentWinStreak">当前连胜数：</string>
 
 </resources>

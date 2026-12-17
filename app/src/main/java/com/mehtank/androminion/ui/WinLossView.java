@@ -1,109 +1,86 @@
 package com.mehtank.androminion.ui;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.widget.FrameLayout;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.Achievements;
 
 /**
- * Shows statistics about wins and losses for each player known to Androminion
- * (humans and computers).
+ * Shows how many games each player has won, with one panel per player: first the people, then the computer players.
  */
-public class WinLossView extends FrameLayout {
-	private static final String TAG = "WinLossView";
+public class WinLossView extends LinearLayout {
+    private static final int MAX_PLAYERS = 6;
 
-	public WinLossView(Context context) {
-		this(context, null);
-	}
+    private final Achievements achievements;
 
-	public WinLossView(Context context, AttributeSet attrs) {
-		super(context, attrs);
-		init(context);
-	}
+    public WinLossView(Context context) {
+        this(context, null);
+    }
 
-	public WinLossView(Context context, AttributeSet attrs, int defStyle) {
-		super(context, attrs, defStyle);
-		init(context);
-	}
+    public WinLossView(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        setOrientation(VERTICAL);
+        achievements = new Achievements(context);
 
-	private void init(Context top) {
-		LinearLayout linearLayout = new LinearLayout(top);
-		linearLayout.setOrientation(LinearLayout.VERTICAL);
+        List<String> people = new ArrayList<String>(), computers = new ArrayList<String>();
+        for (String player : achievements.getAllPlayers())
+            (Achievements.isHumanPlayer(player) ? people : computers).add(player);
 
-		Achievements achievements = new Achievements(top);
+        for (String player : people)
+            addPlayer(player);
+        if (!computers.isEmpty())
+            addText(R.string.win_loss_ai);
+        for (String player : computers)
+            addPlayer(player);
+        if (people.isEmpty() && computers.isEmpty())
+            addText(R.string.win_loss_empty);
+    }
 
-		// Put human players to the top of the list
-		ArrayList<String> players = new ArrayList<String>();
-		int nrOfHumans = 0;
-		for (String s : achievements.getAllPlayers()) {
-			if (Achievements.isHumanPlayer(s)) {
-				players.add(nrOfHumans, s);
-				nrOfHumans++; // This should put players in the same order as Achievements delivers.
-			} else {
-				players.add(s);
-			}
-		}
+    private void addText(int text) {
+        TextView view = (TextView) LayoutInflater.from(getContext()).inflate(R.layout.view_statistics_heading, this, false);
+        view.setText(text);
+        addView(view);
+    }
 
-		// When there are neither human nor computer players, create the human player
-		if (players.size() == 0) {
-			players.add("You");
-		}
+    private void addPlayer(String player) {
+        View panel = LayoutInflater.from(getContext()).inflate(R.layout.view_winloss, this, false);
+        int wins = achievements.getTotalWins(player), games = wins + achievements.getTotalLosses(player);
+        int streak = achievements.getWinStreak(player);
+        setText(panel, R.id.name, player);
+        setText(panel, R.id.percent, getPercent(wins, games) + " %");
+        setText(panel, R.id.games, getContext().getString(R.string.win_loss_games, wins, games)
+                + (streak > 1 ? " \u00b7 " + getContext().getString(R.string.win_loss_streak, streak) : ""));
+        ((ProgressBar) panel.findViewById(R.id.bar)).setProgress(getPercent(wins, games));
 
-		for (String player : players) {
-			TextView textView;
+        ViewGroup details = (ViewGroup) panel.findViewById(R.id.details);
+        for (int players = 2; players <= MAX_PLAYERS; players++) {
+            wins = achievements.getPlayerWins(player, players);
+            games = wins + achievements.getPlayerLosses(player, players);
+            if (games == 0)
+                continue;
+            View row = LayoutInflater.from(getContext()).inflate(R.layout.view_final_points, details, false);
+            setText(row, R.id.source, getContext().getString(R.string.win_loss_players, players));
+            setText(row, R.id.count, getContext().getString(R.string.win_loss_games, wins, games));
+            details.addView(row);
+        }
+        addView(panel);
+    }
 
-			// Calculate wins, losses and percentage
-			int wins = achievements.getTotalWins(player);
-			int losses = achievements.getTotalLosses(player);
-			int percent = (int) ((float) wins / (wins + losses) * 100);
+    private static int getPercent(int wins, int games) {
+        return games == 0 ? 0 : Math.round(100f * wins / games);
+    }
 
-			// Headline with player name and basic statistics
-			textView = new TextView(top);
-			textView.setTextAppearance(getContext(), android.R.style.TextAppearance_Large);
-//			textView.setTextAppearance(top, android.R.attr.textColorPrimary);
-//			textView.setTextColor(getResources().getColor(android.R.color.primary_text_dark));
-//			textView.setTextSize(getResources().getDimension(R.dimen.winloss_playername));
-
-			String text = "  " + player + " - " + wins + "/" + (wins + losses) + " (" + percent + " %)";
-			textView.setText(text);
-			linearLayout.addView(textView);
-
-			// Second headline with current winning streak
-			textView = new TextView(top);
-			textView.setTextAppearance(getContext(), android.R.style.TextAppearance_Medium);
-//			textView.setTextColor(getResources().getColor(android.R.color.secondary_text_dark));
-//			textView.setTextSize(getResources().getDimension(R.dimen.winloss_streak));
-
-			int streak = achievements.getWinStreak(player);
-			if (streak > 0) {
-				text = "  * " + top.getString(R.string.currentWinStreak) + streak;
-				textView.setText(text);
-				linearLayout.addView(textView);
-			}
-
-			// Detailed statistics split by number of players in game
-			for (int numPlayers = 2; numPlayers <= 6; numPlayers++) {
-				wins = achievements.getPlayerWins(player, numPlayers);
-				losses = achievements.getPlayerLosses(player, numPlayers);
-				if (wins + losses == 0) continue;
-				percent = (int) ((float) wins / (wins + losses) * 100);
-				
-				textView = new TextView(top);
-//				textView.setTextColor(getResources().getColor(android.R.color.secondary_text_dark));
-//				textView.setTextSize(getResources().getDimension(R.dimen.winloss_detailed));
-
-				//text = "     " + numPlayers + " " + top.getString(R.string.win_loss_playerwins) + " " + wins + "/" + (wins + losses) + " (" + percent + " %)";
-				text = "     " + String.format(top.getString(R.string.win_loss_playerwins), numPlayers) + " " + wins + "/" + (wins + losses) + " (" + percent + " %)";
-				textView.setText(text);
-				linearLayout.addView(textView);
-			}
-		}
-		addView(linearLayout);
-	}
+    private static void setText(View parent, int id, String text) {
+        ((TextView) parent.findViewById(id)).setText(text);
+    }
 }

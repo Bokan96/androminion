@@ -4,7 +4,7 @@
 	<string name="help_supply2">Si no sabes como jugar al Dominion, lee la sección &quot;Cómo jugar&quot; para ver una resumen.</string>
 	<string name="help_supply3">Este es el Suministro.  El Suministro consiste de cards disponiles para comprar en el juego.
 		&lt;p&gt;Las cartas de Tesoro básicas están en la parte superior con las de Maldición y las de Victoria básicas debajo. Debajo de esas están las cartas del Reino, que cambian cada juego. Cualquier carta horizontal y las que no sean del Suministro se verán debajo del Suministro.&lt;/p&gt;</string>
-	<string name="help_supply4">El coste de cada carta se indica en el circulo amarillo a la izquierda de su nombre (circulos rojos indican un coste de Deuda y circulos azules indican uno con poción).
+	<string name="help_supply4">El coste de cada carta se indica en el circulo amarillo (circulos rojos indican un coste de Deuda y circulos azules indican uno con poción).
 &lt;br&gt;La cantidad de cartas restantes en el montón se indica a la derecha.
 &lt;br&gt;Cualquier marcador en un montón se muestra a la derecha.
 &lt;br&gt;Puedes pulsar unos momentos sobre una carta para ver todos los detalles sobre la misma.</string>

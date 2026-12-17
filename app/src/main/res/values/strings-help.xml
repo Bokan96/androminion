@@ -4,7 +4,7 @@
 	<string name="help_supply2">If you don\'t know how to play Dominion, read the How to Play section for a summary.</string>
 	<string name="help_supply3">This is the Supply. The Supply consists of cards available to buy during the game.
 	    &lt;p&gt;Basic Treasure cards are on top with Curse and basic Victory cards under. Beneath those are the Kingdom cards, which change every game. Any landscape and non-Supply cards will be shown under the Supply.&lt;/p&gt;</string>
-	<string name="help_supply4">&lt;p&gt;The cost of each card is in the yellow circle to the left of its name (red circles show Debt costs and blue circles are costs with potion).&lt;/p&gt; 
+	<string name="help_supply4">&lt;p&gt;The cost of each card is in the yellow circle (red circles show Debt costs and blue circles are costs with potion).&lt;/p&gt; 
 	    &lt;p&gt;The number on the right is the remaining count of cards in that pile.&lt;/p&gt;
 		&lt;p&gt;Any tokens on piles are shown next to it.&lt;/p&gt; 
 		&lt;p&gt;You can long-press on any card to see its full details.&lt;/p&gt;</string>

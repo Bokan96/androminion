@@ -19,7 +19,12 @@
     <string name="statisticsactivity_title">统计信息</string>
     <string name="resetstatistics_menu">重置统计数据</string>
     <string name="win_loss_menu">胜负记录</string>
-    <string name="win_loss_playerwins">%1$s 人游戏胜利</string>
+    <string name="win_loss_games">%2$d局中胜%1$d局</string>
+    <string name="win_loss_streak">%1$d连胜</string>
+    <string name="win_loss_players">%1$d人局</string>
+    <string name="win_loss_ai">电脑玩家</string>
+    <string name="win_loss_empty">已完成的对局会在此统计。</string>
+    <string name="achievements_count">%1$d/%2$d</string>
     <string name="achievements_menu">成就</string>
         <string-array name="reset_choices">
         <item>重置统计数据</item>
@@ -36,7 +41,6 @@
     <![CDATA[<h3>请仔细阅读！</h3>由版权方要求，我们在一个不存在的应用商店移除了~Androminion~。请！不要！把这个程序在任何其它公开的应用商店发布，因为今后将会有一个官方的Dominion程序。<br><br>
     	<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
-		* Images and logs are now stored in the selected directory (Settings, User Interface tab)<br>
         <h3>版本9.03</h3> * Renaissance Previews! <br><h3>版本 8.10</h3> * 午夜狂曲！<br> * 推广卡片：拆除<h3>版本 7.06</h3> * 帝国崛起！<br> * 皇輿争霸和暗潮汹涌第二版！<br> * 推广卡片：桑拿&冬泳<h3>版本 6.07</h3> * 冒险时刻！<br> * 推广卡片：藏匿，召唤<h3>版本 6.00</h3> * 冒险时刻（测试版）！<h3>版本 5.01</h3> * 推广卡片：黑市！<br> * 推广卡片：王子！<br> * 更多语言加入<br> * 成堆的Bug修复与其他修改<h3>版本 5.00</h3> * 同业公会！<br> * 更多语言加入<br> * Bug修复<br> <h3>版本 4.02</h3> * 神奇海盗团实现<br> * 许多Bug修复<h3>版本 4.00</h3> * 黑暗时代！*更早的更新懒得翻译了，请有兴趣的读者改成英文版看吧:)<font color="lime">~Androminion~现已开源！</font>这些更新如果没有许多成员的帮助将不可能实现，请移步致谢查看他（她）们的名字。你也可以加入！前往Github页面来提交Bug，请求，翻译或是任何其它你感兴趣的想法：<br/><a href="https://github.com/mehtank/androminion">https://github.com/mehtank/androminion</a><br/><br/>]]>
     </string>
     <string name="contrib_menu">致谢</string>
@@ -66,7 +70,6 @@
 	<string name="probability_3_4_players">三或四人游戏概率</string>
 	<string name="probability_5_6_players">五或六人游戏概率</string>
 	<string name="player">玩家</string>
-    <string name="currentplayer">当前玩家</string>
     <string name="you">你</string>
     <string name="start_game">开始游戏！</string>
     <string name="card_set_bane">祸根： %1$s</string>
@@ -82,7 +85,6 @@
 
     <!-- Game Activity: Ingame -->
     <string name="toast_starting">开始游戏…</string> <!-- Unused -->
-    <string name="toast_loading">载入游戏…</string>
     <string name="toast_quitconfirm">再次点击以退出。</string>
     <string name="toast_mountainPassWinner">山口：最高出价%1$s（%2$s）</string>
     <string name="toast_mountainPassNoBid">山口：没有出价</string>
@@ -90,7 +92,6 @@
     <string name="eventBought">购买 %1$s</string>
     <string name="trashed">废弃 %1$s</string>
     <string name="revealed">展示 %1$s</string>
-    <string name="revealed_from_hand">从手牌中展示 %1$s</string>
     <string name="confirmation">确定？</string>
     <string name="confirm_no">算了</string>
     <string name="select_button">选择</string>
@@ -107,7 +108,6 @@
     <string name="skip_button">跳过</string>
     <string name="next_button">下一步</string>
     <string name="back_button">返回</string>
-    <string name="hand_header">手牌：</string>
     <string name="played_header">打出的卡：</string>
     <string name="tavern_header">旅店：</string>
     <string name="archive_header">档案馆：</string>
@@ -116,17 +116,12 @@
     <string name="village_header">村庄：</string>
     <string name="prince_header">王子：</string>
     <string name="turn_header">： \u0020</string>
-    <string name="game_loaded" tools:ignore="TypographyOther">游戏已载入！\n行动，购买和现金\n的数目显示在\n日志里，形式为a/b/(c)</string>
-    <string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
     <string name="action_zero">%1$s 行动</string>
     <string name="action_single">%1$s 行动</string>
     <string name="action_multiple">%1$s 行动</string>
     <string name="buy_zero">%1$s 购买</string>
     <string name="buy_single">%1$s 购买</string>
     <string name="buy_multiple">%1$s 购买</string>
-    <string name="coin_zero">(%1$s) 现金</string>
-    <string name="coin_single">(%1$s) 现金</string>
-    <string name="coin_multiple">(%1$s) 现金</string>
     <string name="final_view_card_counts">查看卡组</string>
     <string name="final_view_text">%1$s：%2$s 分\n%3$s 回合, %4$s 张卡.</string>
     <string name="final_game_time">游戏时间： %1$s</string>
@@ -135,6 +130,7 @@
     <string name="order_cards_summary">拖动卡片以重新排序。</string>
     <string name="arrange_cards_summary">拖动卡片以调整顺序、丢弃或废弃。</string>
     <string name="discard_notice">%1$s：弃牌</string>
+    <string name="trash_notice">%1$s：废弃</string>
     <string name="trash_header">废弃：</string>
     <string name="blackMarket_header"> 黑市牌堆：</string>
     <string name="inheritance_header">继承：</string>

@@ -248,7 +248,6 @@
   <string name="game_over_vps"> Punten</string>
 
   <string name="Cartographer_query">Kies af te leggen kaart [%1$s]</string>
-  <string name="cards">Kaarten</string>
   <string name="take_normal">Pak normaal</string>
 
 </resources>

@@ -11,6 +11,5 @@
         <string name="achievements_gainmorethan30inaturn">Получить более 30 ПО за один ход</string>
         <string name="achievements_win10inarow">Выиграть 10 игр подряд</string>
         
-        <string name="currentWinStreak">Текущие достижения: </string>
 </resources>
 

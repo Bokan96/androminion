@@ -19,5 +19,4 @@
 	<string name="achievements_13curses">Ganar una partida con exactamente 13 cartas de Maldición en tu mazo</string>
 	<string name="achievements_allEmpty">Ganar una partida en la que ninguna carta se queda en el Suministro.</string>
 	
-	<string name="currentWinStreak">Logros conseguidos: </string>
 </resources>

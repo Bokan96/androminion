@@ -538,20 +538,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				nosplash();
 				break;
 
-			case INFORM: // received inform message
-				String s;
-				if (e.s != null) {
-					s = e.s;
-					if (e.s.equals("TRASHED")) {
-						s = getString(R.string.trashed);
-					}
-				} else {
-					s = "%1$s";
-				}
-				String inform = Strings.format(s, Strings.getCardName(e.c));
-				Toast.makeText(top, inform, Toast.LENGTH_LONG).show();
-				break;
-
 			case CARDOBTAINED: // a player got a card
 				setStatus(e.setString(gt.cardObtained(e.i, e.s, e.isOld)));
 				// ack = true;

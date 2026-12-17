@@ -20,7 +20,12 @@
     <string name="statisticsactivity_title">Statistiques</string>
     <string name="resetstatistics_menu">Réinitialiser Statistiques</string>
     <string name="win_loss_menu">Gagnées/Perdues</string>
-    <string name="win_loss_playerwins">%1$s joueurs, parties gagnées</string>
+    <string name="win_loss_games">Gagnées : %1$d sur %2$d</string>
+    <string name="win_loss_streak">%1$d d\'affilée</string>
+    <string name="win_loss_players">Avec %1$d joueurs</string>
+    <string name="win_loss_ai">Joueurs de l\'ordinateur</string>
+    <string name="win_loss_empty">Vos parties terminées sont comptées ici.</string>
+    <string name="achievements_count">%1$d sur %2$d</string>
     <string name="achievements_menu">Réussites</string>
         <string-array name="reset_choices">
         <item>Réinitialiser statistiques</item>
@@ -152,7 +157,6 @@
 	<string name="probability_3_4_players">Probabilité 3-4 joueurs</string>
 	<string name="probability_5_6_players">Probabilité 5-6 joueurs</string>
 	<string name="player">Joueur </string>
-    <string name="currentplayer">Joueur actuel</string>
     <string name="you">Vous</string>
     <string name="start_game">Jouer!</string>
     <string name="card_set_bane">Fléau: %1$s</string>
@@ -168,7 +172,6 @@
 
     <!-- Game Activity: Ingame -->
     <string name="toast_starting">Démarrage du jeu…</string> <!-- Unused -->
-    <string name="toast_loading">Chargement du jeu…</string>
     <string name="toast_quitconfirm">Cliquer de nouveau pour quitter.</string>
     <string name="toast_mountainPassWinner">Col: la plus haute enchère est %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Col: pas d\'enchère</string>
@@ -176,7 +179,6 @@
     <string name="eventBought">%1$s, carte achetée</string>
     <string name="trashed">%1$s, carte écartée</string>
     <string name="revealed">%1$s, carte révélée</string>
-    <string name="revealed_from_hand">%1$s, carte révélée (de la main)</string>
     <string name="confirmation">Êtes-vous sûr?</string>
     <string name="confirm_no">Non</string>
     <string name="select_button">Choisir</string>
@@ -194,7 +196,6 @@
     <string name="skip_button">Passer</string>
     <string name="next_button">Suivant</string>
     <string name="back_button">Retour</string>
-    <string name="hand_header">Main:</string>
     <string name="played_header">Joué:</string>
     <string name="tavern_header">Taverne:</string>
     <string name="exile_header">Exil:</string>
@@ -205,17 +206,12 @@
     <string name="prince_header">Prince:</string>
     <string name="turn_header">: Tour\u0020</string>
     <string name="turn_header_fleet">\u0020[Flotte]</string>
-    <string name="game_loaded" tools:ignore="TypographyOther">Jeu chargé!\nActions, achats et pièces\ndisponibles sont affichés\ndans la log comme a/b/(c)</string>
-    <string name="actions_buys_coins">%1$s, %2$s, %3$s.</string>
     <string name="action_zero">%1$s action</string>
     <string name="action_single">%1$s action</string>
     <string name="action_multiple">%1$s actions</string>
     <string name="buy_zero">%1$s achat</string>
     <string name="buy_single">%1$s achat</string>
     <string name="buy_multiple">%1$s achats</string>
-    <string name="coin_zero">(%1$s) Pièce</string>
-    <string name="coin_single">(%1$s) Pièce</string>
-    <string name="coin_multiple">(%1$s) Pièces</string>
     <string name="final_view_card_counts">Décompte des cartes</string>
     <string name="final_view_text">%1$s: %2$s PVs.\n%3$s tours, %4$s cartes.</string>
     <string name="final_game_time">Durée de la partie: %1$s</string>
@@ -224,6 +220,7 @@
     <string name="order_cards_summary">Faites glisser les cartes pour changer leur ordre.</string>
     <string name="arrange_cards_summary">Faites glisser les cartes pour changer leur ordre, les défausser ou les écarter.</string>
     <string name="discard_notice">%1$s : défausse</string>
+    <string name="trash_notice">%1$s : écarte</string>
     <string name="trash_header">Rebut:</string>
     <string name="blackMarket_header">Marché noir:</string>
     <string name="inheritance_header">Héritage:</string>

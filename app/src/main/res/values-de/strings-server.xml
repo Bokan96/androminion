@@ -453,7 +453,6 @@
 	<string name="victory_tokens">Punktemarker</string>
 	
 	<string name="Cartographer_query">Wähle Karte zum Abwerfen</string>
-	<string name="cards">Karten</string>
 	<string name="take_normal">Nimm normal</string>
 	<string name="opponent_discard">%2$s: %1$s muss ablegen:</string>
 	<string name="survivors_header">Die Überlebenden haben aufgedeckt: %1$s</string>
