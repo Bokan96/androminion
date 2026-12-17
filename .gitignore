@@ -2,6 +2,7 @@
 .idea
 .DS_Store
 build
+bin
 debug
 release
 local.properties
