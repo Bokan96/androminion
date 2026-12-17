@@ -816,7 +816,7 @@ public class Strings {
         	return strings;
         }
 
-        if (card != null && card.equals(Cards.secretPassage) && !(options[0] instanceof String && options[0].equals(IndirectPlayer.OPTION_CALL_RESOLVE_ACTION) || options[0].equals(IndirectPlayer.OPTION_WAY))) {
+        if (card != null && card.equals(Cards.secretPassage) && !(options[0] instanceof String && (options[0].equals(IndirectPlayer.OPTION_CALL_RESOLVE_ACTION) || options[0].equals(IndirectPlayer.OPTION_WAY)))) {
             if (strings.length > 0) strings[0] = getString(R.string.stash_on_top);
             for (int i = 1; i < strings.length - 1; ++i) {
                 strings[i] = format(i == 1 ? R.string.stash_1_card_down : R.string.stash_x_cards_down, i);

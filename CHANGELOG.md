@@ -74,6 +74,7 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 - Names with letters such as "Č" or "É" were sorted after "Z".
 
 ### Fixed: crashes and freezes
+- **Secret Passage:** the app crashed when you chose where to put the card in your deck.
 - **Black Market deck size:** an empty number crashed every new game.
 - **Changing the card style or the theme before the first choice of a game** ended in an endless "Loading your game…". The same happened when such a game was continued.
 - **Leaving a game** in the buy phase: the game kept playing in the background and could crash the app.

@@ -1100,7 +1100,7 @@ public class CardImpl implements Card, Comparable<Card>{
     }
 
     public boolean equals(Object object) {
-        return (object != null) && name.equals(((Card) object).getName()); // took away typecheck
+        return (object instanceof Card) && name.equals(((Card) object).getName());
     }
     
     public int hashCode() {
