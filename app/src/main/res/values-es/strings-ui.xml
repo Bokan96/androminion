@@ -112,6 +112,7 @@
     </string>
     <string name="contrib_menu">Creditos </string>
     <string name="contrib_title">Colaboradores: </string>
+    <string name="cocreator">Cocreador: Bojan Bozovic (2026). Corrección de errores y mejoras del aspecto y la interfaz.</string>
     
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Iniciar Juego</string>

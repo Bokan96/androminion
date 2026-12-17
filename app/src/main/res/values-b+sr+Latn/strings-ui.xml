@@ -57,6 +57,7 @@
     </string>
     <string name="contrib_menu">Zasluge </string>
     <string name="contrib_title">Saradnici: </string>
+    <string name="cocreator">Koautor: Bojan Bozovic (2026). Ispravke grešaka i poboljšan izgled i interfejs.</string>
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Nova igra</string>

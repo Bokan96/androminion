@@ -108,6 +108,7 @@
 	</string>
 	<string name="contrib_menu">Credits </string>
 	<string name="contrib_title">Mitwirkende: </string>
+	<string name="cocreator">Mitentwickler: Bojan Bozovic (2026). Fehlerbehebungen und verbessertes Aussehen und Bedienung.</string>
 
 	<!-- StartGame Activity -->
 	<string name="startgameactivity_title">Spiel starten</string>

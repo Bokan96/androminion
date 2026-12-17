@@ -128,6 +128,7 @@
     </string>
     <string name="contrib_menu">Credits </string>
     <string name="contrib_title">Contributors: </string>
+    <string name="cocreator">Co-creator: Bojan Bozovic (2026). Bug fixes and the improved look and interface.</string>
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Start Game</string>

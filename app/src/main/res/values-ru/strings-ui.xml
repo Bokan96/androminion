@@ -144,6 +144,7 @@
         ]]>     </string>
         <string name="contrib_menu">Создатели </string>
         <string name="contrib_title">Вкладчики: </string>
+        <string name="cocreator">Соавтор: Bojan Bozovic (2026). Исправление ошибок и улучшение внешнего вида и интерфейса.</string>
         <string name="logging_pref_title">Логи игры</string>
         <string name="game_type_random">Случайно</string>
         <string name="game_type_preset">Настройка</string>

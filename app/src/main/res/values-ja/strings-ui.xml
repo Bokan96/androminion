@@ -111,6 +111,7 @@
 	]]>	</string>
     <string name="contrib_menu">クレジット </string>
     <string name="contrib_title">貢献者: </string>
+    <string name="cocreator">共同制作者：Bojan Bozovic（2026年）。バグ修正と見た目・操作性の改善。</string>
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">ゲーム開始</string>

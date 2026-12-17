@@ -147,6 +147,7 @@
 	]]>	</string>
 	<string name="contrib_menu">Credits </string>
 	<string name="contrib_title">Bijgedragen door: </string>
+	<string name="cocreator">Medemaker: Bojan Bozovic (2026). Bugfixes en een verbeterd uiterlijk en bediening.</string>
 	<string name="logging_pref_title">Spel Logs</string>
 	<string name="game_type_random">Willekeurig</string>
 	<string name="game_type_preset">Voorgedefinieerd</string>

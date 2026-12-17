@@ -111,6 +111,7 @@
     </string>
     <string name="contrib_menu">Crédits </string>
     <string name="contrib_title">Contributeurs: </string>
+    <string name="cocreator">Cocréateur : Bojan Bozovic (2026). Corrections de bugs et amélioration de l\'apparence et de l\'interface.</string>
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Paramètres de la partie</string>

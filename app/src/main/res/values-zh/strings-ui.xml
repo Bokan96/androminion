@@ -44,6 +44,7 @@
     </string>
     <string name="contrib_menu">致谢</string>
     <string name="contrib_title">贡献者：</string>
+    <string name="cocreator">共同创作者：Bojan Bozovic（2026年）。修复错误并改进外观和界面。</string>
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">开始游戏</string>

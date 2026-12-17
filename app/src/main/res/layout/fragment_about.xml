@@ -51,6 +51,14 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/cocreator"
+            android:textColor="?attr/tableTextColor"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:text="@string/dom_copyright"
             android:textColor="?attr/tableMutedTextColor"
