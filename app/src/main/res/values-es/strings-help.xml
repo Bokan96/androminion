@@ -14,7 +14,7 @@
 	<string name="help_turn3">Si están habilitados, los numeros junto al nombre de los jugadores indican el numero de cartas en su mazo, mano y total de cartas y sus puntos de victoria.</string>
 	<string name="help_turn4">&lt;p&gt;Cualquier marcador que tenga un jugador se muestra a la derecha de su nombre.&lt;/p&gt;
 		&lt;p&gt;Pulsa unos momentos sobre un jugador para ver todos los detalles.&lt;/p&gt;</string>
-	<string name="help_turn5">Los botones encima de tu mano muestran lo que puedes hacer ahora. Si una carta pide una elección especial, se explica allí. El número de acciones, compras y $* (monedas) está en la parte superior de la pantalla. &lt;p&gt;Las cartas que puedes elegir tienen un borde claro y las demás se oscurecen.&lt;/p&gt;</string>
+	<string name="help_turn5">Los botones encima de tu mano muestran lo que puedes hacer ahora. Si una carta pide una elección especial, se explica allí. El número de acciones, compras y $* (monedas) está en la parte superior de la pantalla. Al lado están tu mazo y tu pila de descartes con su número de cartas. Tócalos para ver sus cartas. &lt;p&gt;Las cartas que puedes elegir tienen un borde claro y las demás se oscurecen.&lt;/p&gt;</string>
 
 	<string name="help_hand1">Estas son las cartas de tu mano. Solo tú puedes verlas.&lt;p&gt;Los símbolos muestran lo que te da una carta al jugarla: cartas, acciones, compras o monedas. Un símbolo sin número significa 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Las cartas en juego se muestran en la mesa, debajo de los montones. Todos pueden verlas. Las cartas en gris se jugaron en este turno, pero ya no están en juego.</string>

@@ -11,7 +11,7 @@
 	<string name="help_turn2">De huidige speler is gemarkeerd en de spelers zijn opgesomd in speelvolgorde.</string>
 	<string name="help_turn3">De getallen naast de spelersnamen geven respectievelijk het aantal kaarten in hun trekstapel, hand en deck (inclusief hun mat) aan. </string>
 	<string name="help_turn4">Als piratenschepen in het spel zitten, wordt het aantal piratenschipfiches rechts van de spelersnaam in een rode cirkel getoond. </string>
-	<string name="help_turn5">De knoppen boven je hand laten zien wat je nu kunt doen. Als een kaart om een speciale keuze vraagt, staat de uitleg daar. Je acties, aanschaffen en geld staan bovenin het scherm. \n\nKaarten die je kunt kiezen hebben een lichte rand, de andere zijn donkerder.</string>
+	<string name="help_turn5">De knoppen boven je hand laten zien wat je nu kunt doen. Als een kaart om een speciale keuze vraagt, staat de uitleg daar. Je acties, aanschaffen en geld staan bovenin het scherm. Daarnaast staan je trekstapel en aflegstapel met hun aantal kaarten. Tik erop om hun kaarten te zien. \n\nKaarten die je kunt kiezen hebben een lichte rand, de andere zijn donkerder.</string>
 
 	<string name="help_hand1">Dit zijn de kaarten in je hand. Alleen jij kunt ze zien.&lt;p&gt;De symbolen laten zien wat een kaart oplevert als je hem speelt: kaarten, acties, aanschaffen of geld. Een symbool zonder getal betekent 1.&lt;/p&gt;</string>
 	<string name="help_hand2">De gespeelde kaarten liggen op tafel, onder de stapels. Iedereen kan ze zien.</string>

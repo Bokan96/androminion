@@ -17,11 +17,12 @@ Changes since upstream `bf7cf3c4` (v10.00-prealpha).
 ### New look
 - **Dark tabletop theme** with gold accents. The light themes have matching colours.
 - **Game board:** cards are tiles with a coloured stripe for their type. The players are at the top, your hand and the buttons at the bottom, and the board in between scrolls.
+- **Player rows** at the top are larger, with drawn icons for the cards in deck, in hand and in all, and for victory points.
 - **Your hand and the cards in play** are single rows of square tiles. Identical cards overlap when there are too many.
 - **Cards you can pick** have a bright edge, and all others are dimmed.
 - **Symbols for cards, actions and buys**, next to the existing coin. Cards in your hand and in play show what they give instead of what they cost. A symbol without a number means 1.
 - **Three card styles:** Condensed (small square tiles, 5 per row, with symbols), Images (the same size, with the card's picture instead of symbols) and Tiles with rules text. These replace the four old styles, and Settings shows what they look like. Images is only available if the app was built with card images, and cards without an image look like in Condensed. In Images, your hand, the cards in play and the Treasure, Curse and Victory piles show their pictures too, with what a card gives on its picture. The basic cards show a part of their picture without the printed number.
-- **One top bar** shows the actions, buys and coins that are left.
+- **One top bar** shows the actions, buys and coins that are left, and your deck and discard pile with their number of cards. A tap on a pile shows its cards, each once with its number, so the order of the deck stays secret.
 - **The buttons say what they do** ("Play Treasures", "Skip"), so the usual steps of a turn don't need an instruction. Special choices are still explained.
 - **The game log** opens with a button in the top bar and no longer takes up space on the board. Every turn is a tile in the colour of its player, without technical lines, and the same lines in a row are counted.
 - **Gained cards** stay next to each player's name until their next turn.

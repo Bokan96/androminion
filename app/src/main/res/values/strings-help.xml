@@ -14,7 +14,7 @@
 	<string name="help_turn3">If enabled, the numbers next to the players\' names show the number of cards in their deck, hand, total cards and Victory points.</string>
 	<string name="help_turn4">&lt;p&gt;Any tokens a player has are shown to the right of their name.&lt;/p&gt;
 		&lt;p&gt;Long-press a player for full details.&lt;/p&gt;</string>
-	<string name="help_turn5">The buttons above your hand show what you can do now. When a card needs a special choice, it is explained there. The number of actions, buys and $* (coins) is at the top of the screen. &lt;p&gt;Cards you can choose have a bright edge, and all others are dimmed.&lt;/p&gt;</string>
+	<string name="help_turn5">The buttons above your hand show what you can do now. When a card needs a special choice, it is explained there. The number of actions, buys and $* (coins) is at the top of the screen. Next to it are your deck and discard pile with their number of cards. Tap them to see their cards. &lt;p&gt;Cards you can choose have a bright edge, and all others are dimmed.&lt;/p&gt;</string>
 
 	<string name="help_hand1">These are the cards in your hand. Only you can see them.&lt;p&gt;The symbols show what a card gives you when you play it: cards, actions, buys or coins. A symbol without a number means 1.&lt;/p&gt;</string>
 	<string name="help_hand2">Cards in play are shown on the board, below the piles. Everyone can see them. Grayed-out cards were played for this turn but are no longer in play.</string>
