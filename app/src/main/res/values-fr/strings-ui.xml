@@ -123,6 +123,8 @@
     <string name="favorite_presets">Favoris</string>
     <string name="favorite_add">Ajouter aux favoris</string>
     <string name="favorite_remove">Retirer des favoris</string>
+    <string name="new_cards">Nouvelles cartes</string>
+    <string name="swap_card_hint">Touchez une carte pour l’échanger</string>
     <string name="select_non_kingdom_cards">Cartes autre que Royaume</string>
     <string name="random_non_kingdom_default">Défaut</string>
     <string name="random_all_cards">Toutes les cartes</string>

@@ -123,6 +123,8 @@
     <string name="favorite_presets">お気に入り</string>
     <string name="favorite_add">お気に入りに追加</string>
     <string name="favorite_remove">お気に入りから削除</string>
+    <string name="new_cards">引き直す</string>
+    <string name="swap_card_hint">カードをタップで入れ替え</string>
     <string name="select_players">プレイヤーの選択</string>
     <string name="player">プレイヤー </string>
     <string name="you">あなた</string>

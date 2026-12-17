@@ -618,7 +618,7 @@ public class CardSet {
 		return bane;
 	}
 	
-	private static boolean isValidBane(Card c) {
+	static boolean isValidBane(Card c) {
 		int cost = c.getCost(null);
 		return !c.costPotion() && (cost == 2 || cost == 3) && !c.is(Type.Event) && !c.is(Type.Project) && !c.is(Type.Landmark) && !c.is(Type.Way);
 	}
@@ -645,7 +645,7 @@ public class CardSet {
 		return wayOfTheMouseCard;
 	}
 	
-	private static boolean isValidWayOfTheMouseCard(Card c) {
+	static boolean isValidWayOfTheMouseCard(Card c) {
 		int cost = c.getCost(null);
 		return c.is(Type.Action) && !c.costPotion() && (cost == 2 || cost == 3) && !c.is(Type.Event) && !c.is(Type.Project) && !c.is(Type.Landmark) && !c.is(Type.Way);
 	}

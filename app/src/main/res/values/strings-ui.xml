@@ -150,6 +150,8 @@
     <string name="favorite_presets">Favorites</string>
     <string name="favorite_add">Add to favorites</string>
     <string name="favorite_remove">Remove from favorites</string>
+    <string name="new_cards">New cards</string>
+    <string name="swap_card_hint">Tap a card to swap it</string>
     <string name="select_non_kingdom_cards">Non-Kingdom cards</string>
     <string name="random_non_kingdom_default">Default</string>
     <string name="random_all_cards">All cards</string>

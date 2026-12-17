@@ -155,6 +155,8 @@
         <string name="favorite_presets">Избранное</string>
         <string name="favorite_add">Добавить в избранное</string>
         <string name="favorite_remove">Убрать из избранного</string>
+        <string name="new_cards">Новые карты</string>
+        <string name="swap_card_hint">Нажмите на карту, чтобы заменить её</string>
 
     <string name="continue_menu">Продолжить</string>
     <string name="continue_turn">Ход %1$s</string>

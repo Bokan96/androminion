@@ -93,6 +93,32 @@
                         android:numColumns="5"
                         android:visibility="gone" />
 
+                    <!-- Below the cards of a random game -->
+
+                    <LinearLayout
+                        android:id="@+id/randomPreviewButtons"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone" >
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/swap_card_hint"
+                            android:textColor="?attr/tableMutedTextColor"
+                            android:textSize="14sp" />
+
+                        <Button
+                            android:id="@+id/butNewCards"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/new_cards" />
+                    </LinearLayout>
+
                     <TextView
                         android:id="@+id/gameCards"
                         android:layout_width="match_parent"

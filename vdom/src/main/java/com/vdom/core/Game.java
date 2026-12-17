@@ -3491,7 +3491,11 @@ public class Game {
                     obeliskCard = card;
                 }
                 if(card != null && wayOfTheMouse) {
+                    // One card beside the supply, as in a random game, not a pile of its own
                     wayOfTheMouseCard = card;
+                    if (!piles.containsKey(card.getName()))
+                        addPile(card, 1, false, false, false);
+                    continue;
                 }
                 if(card != null && blackMarket) {
                     blackMarketPile.add(card);

@@ -120,6 +120,8 @@
 	<string name="favorite_presets">Favoriten</string>
 	<string name="favorite_add">Zu Favoriten hinzufügen</string>
 	<string name="favorite_remove">Aus Favoriten entfernen</string>
+	<string name="new_cards">Neue Karten</string>
+	<string name="swap_card_hint">Tippe auf eine Karte, um sie zu tauschen</string>
 	<string name="select_non_kingdom_cards">Zusatzkarten</string>
 	<string name="random_non_kingdom_default">Vorgabe</string>
 	<string name="random_all_cards">Alle Karten</string>

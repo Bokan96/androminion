@@ -79,6 +79,8 @@
     <string name="favorite_presets">Omiljene</string>
     <string name="favorite_add">Dodaj u omiljene</string>
     <string name="favorite_remove">Ukloni iz omiljenih</string>
+    <string name="new_cards">Nove karte</string>
+    <string name="swap_card_hint">Dodirnite kartu da je zamenite</string>
     <string name="select_non_kingdom_cards">Ostale karte</string>
     <string name="random_non_kingdom_default">Podrazumevano</string>
     <string name="random_all_cards">Sve karte</string>

@@ -66,6 +66,7 @@ import com.vdom.core.Player;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.GameRecord;
+import com.vdom.core.RandomKingdom;
 import com.vdom.core.RemotePlayer;
 import com.vdom.core.Type;
 
@@ -120,6 +121,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	LinearLayout mNonKingdomCardOptionsLayout;
 	CheckBox mCombineMaxSidewaysCardsCheckbox;
 	TextView mGameCards;
+	/** The cards of a random game, shown before it starts, or null */
+	private RandomKingdom mRandomKingdom;
+	/** The arguments mRandomKingdom was drawn with */
+	private ArrayList<String> mRandomArgs;
+	private View mRandomPreviewButtons;
 	LinearLayout mPlatColonyLayout;
 	Spinner mPlatColonySpinner;
 	LinearLayout mSheltersLayout;
@@ -279,6 +285,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mRandomLandmarksSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomLandmarks);
 		mRandomWaysSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomWays);
 		mKeepSidewaysCardsWithExpansionCheckbox = (CheckBox) mView.findViewById(R.id.checkboxKeepSidewaysCardsWithExpansion);
+		mKeepSidewaysCardsWithExpansionCheckbox.setOnClickListener(v -> refreshRandomPreview());
 
 		mRandomAllCheckbox = (CheckBox) mView.findViewById(R.id.checkboxRandomAll);
 		mSelectExpansionLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutSelectExpansion);
@@ -287,6 +294,13 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mRandomExpansionsAllocationSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomExpansionsAllocation);
 		
 		mGameCards = (TextView) mView.findViewById(R.id.gameCards);
+		mRandomPreviewButtons = mView.findViewById(R.id.randomPreviewButtons);
+		mView.findViewById(R.id.butNewCards).setOnClickListener(v -> {
+			if (mRandomKingdom != null) {
+				mRandomKingdom.draw();
+				showRandomPreview();
+			}
+		});
 
 		mRandomPlayersCheckbox = (CheckBox) mView.findViewById(R.id.checkboxRandomPlayers);
 		mRandomPlayersLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutRandomPlayers);
@@ -734,9 +748,16 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		grid.setOnItemClickListener(new OnItemClickListener() {
 			@Override
 			public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-				((CardView) view).onLongClick(view); // shows the details
+				if (mGameType == TypeOptions.RANDOM && mRandomKingdom != null) {
+					// A random game: the card is swapped for another one
+					mRandomKingdom.swap(Cards.cardNameToCard.get(((CardView.CardState) cards.getItem(position)).c.originalSafeName));
+					showRandomPreview();
+				} else {
+					((CardView) view).onLongClick(view); // shows the details
+				}
 			}
 		});
+		grid.setOnItemLongClickListener((parent, view, position, rowId) -> ((CardView) view).onLongClick(view));
 		return cards;
 	}
 
@@ -1020,6 +1041,22 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		for (ToggleButton button : completeSets.values()) {
 			button.setOnCheckedChangeListener(coreSetsListener);
 		}
+		mRandomPromo.setOnCheckedChangeListener((button, checked) -> refreshRandomPreview());
+		// Another option draws the cards of a random game again
+		OnItemSelectedListener redraw = new OnItemSelectedListener() {
+			@Override
+			public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+				refreshRandomPreview();
+			}
+
+			@Override
+			public void onNothingSelected(AdapterView<?> parent) {
+			}
+		};
+		for (Spinner spinner : new Spinner[] { mPlatColonySpinner, mSheltersSpinner, mRandomSidewaysCardsSpinner, mRandomEventsSpinner,
+				mRandomProjectsSpinner, mRandomLandmarksSpinner, mRandomWaysSpinner, mRandomLimitExpansionsSpinner,
+				mRandomExpansionsAllocationSpinner })
+			spinner.setOnItemSelectedListener(redraw);
 	}
 
 	private int getNumChecked() {
@@ -1038,6 +1075,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			} else if (getNumChecked() == 1) {
 				disableFirstSelected();
 			}
+			refreshRandomPreview();
 		}
 	};
 
@@ -1119,11 +1157,15 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mSidewaysCardsAmountLayout.setVisibility(combineSideways ? View.VISIBLE : View.GONE);
 		mSidewaysCardsAmountsLayout.setVisibility(combineSideways ? View.GONE : View.VISIBLE);
 
-		int presetVisibility = mGameType == TypeOptions.PRESET ? View.VISIBLE : View.GONE;
-		mPresetChoice.setVisibility(presetVisibility);
-		mPresetCardsGrid.setVisibility(presetVisibility);
-		mPresetExtrasGrid.setVisibility(mPresetExtras.getCount() > 0 ? presetVisibility : View.GONE);
-		mGameCards.setVisibility(mGameCards.length() > 0 ? presetVisibility : View.GONE);
+		mPresetChoice.setVisibility(mGameType == TypeOptions.PRESET ? View.VISIBLE : View.GONE);
+		// The cards of a preset, or of a random game before it starts
+		boolean random = mGameType == TypeOptions.RANDOM && mRandomKingdom != null;
+		int previewVisibility = mGameType == TypeOptions.PRESET || random ? View.VISIBLE : View.GONE;
+		mPresetCardsGrid.setVisibility(previewVisibility);
+		mPresetExtrasGrid.setVisibility(mPresetExtras.getCount() > 0 ? previewVisibility : View.GONE);
+		mGameCards.setVisibility(mGameCards.length() > 0 ? previewVisibility : View.GONE);
+		mRandomPreviewButtons.setVisibility(random ? View.VISIBLE : View.GONE);
+		refreshRandomPreview();
 
 		int includeCardsVisibility = mGameType == TypeOptions.PRESET || mGameType == TypeOptions.RANDOM ? View.VISIBLE : View.GONE;
 		mPlatColonyLayout.setVisibility(includeCardsVisibility);
@@ -1244,6 +1286,146 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		}
 	}
 
+	/**
+	 * Adds the arguments of a random game, as the options on the page are set.
+	 * @param edit keeps the options for the next time when it is committed
+	 */
+	private void addRandomArgs(ArrayList<String> strs, SharedPreferences.Editor edit) {
+		GameType g = GameType.Random;
+		String gameTypeString = g.toString();
+		if (!mRandomAllCheckbox.isChecked()) {
+			for (Expansion set : completeSets.keySet()) {
+				if (completeSets.get(set).isChecked()) {
+					gameTypeString += "-" + set;
+				}
+			}
+			if (mRandomPromo.isChecked()) {
+				gameTypeString += "-" + Expansion.Promo;
+			}
+		}
+		strs.add(gameTypeString);
+		if (mRandomAllCheckbox.isChecked()) {
+			String exclusions = "";
+			if (getBaseEdition() == Expansion.Base) {
+				exclusions += "-" + Expansion.Base2E + "-" + Expansion.BaseAll;
+			} else if (getBaseEdition() == Expansion.Base2E) {
+				exclusions += "-" + Expansion.Base + "-" + Expansion.BaseAll;
+			} else {
+				exclusions += "-" + Expansion.Base + "-" + Expansion.Base2E;
+			}
+			if (getIntrigueEdition() == Expansion.Intrigue) {
+				exclusions += "-" + Expansion.Intrigue2E + "-" + Expansion.IntrigueAll;
+			} else if (getIntrigueEdition() == Expansion.Intrigue2E) {
+				exclusions += "-" + Expansion.Intrigue + "-" + Expansion.IntrigueAll;
+			} else {
+				exclusions += "-" + Expansion.Intrigue + "-" + Expansion.Intrigue2E;
+			}
+			if (exclusions.length() > 0) {
+				strs.add("-randomexcludes" + exclusions);
+			}
+		}
+		
+		boolean defaultNonKingdomCards = mNonKingdomDefaultCheckbox.isChecked();
+		edit.putBoolean(RANDOM_DEFAULT_NON_KINGDOM_CARDS_PREF, defaultNonKingdomCards);
+		
+		if (defaultNonKingdomCards) {
+			strs.add("-eventcards" + -DEFAULT_MAX_RANDOM_SIDEWAYS);
+		} else {
+			int platColonyChance = posToChance(mPlatColonySpinner.getSelectedItemPosition());
+			if (platColonyChance != -1) {
+				strs.add("-platcolony" + platColonyChance);
+			}
+			edit.putInt(PLAT_COLONY_PREF, platColonyChance);
+
+			int sheltersChance = posToChance(mSheltersSpinner.getSelectedItemPosition());
+			if (sheltersChance != -1) {
+				strs.add("-useshelters" + sheltersChance);
+			}
+			edit.putInt(SHELTERS_PREF, sheltersChance);
+			
+			edit.putBoolean(RANDOM_COMBINE_SIDEWAYS_CARDS_PREF, mCombineMaxSidewaysCardsCheckbox.isChecked());
+			if (mCombineMaxSidewaysCardsCheckbox.isChecked()) {
+				int numSideways = posToNumSideways(mRandomSidewaysCardsSpinner.getSelectedItemPosition());
+				if (numSideways != 0) {
+					strs.add("-eventcards" + numSideways);
+				}
+				edit.putInt(RANDOM_NUM_SIDEWAYS_CARDS_PREF, numSideways);
+			} else {
+				strs.add("-splitmaxsidewayscards");
+				int numEvents = posToNumSideways(mRandomEventsSpinner.getSelectedItemPosition());
+				if (numEvents != 0) {
+					strs.add("-eventcards" + numEvents);
+				}
+				int numProjects = posToNumSideways(mRandomProjectsSpinner.getSelectedItemPosition());
+				if (numProjects != 0) {
+					strs.add("-projectcards" + numProjects);
+				}
+				int numLandmarks = posToNumSideways(mRandomLandmarksSpinner.getSelectedItemPosition());
+				if (numLandmarks != 0) {
+					strs.add("-landmarkcards" + numLandmarks);
+				}
+				int numWays = posToNumSideways(mRandomWaysSpinner.getSelectedItemPosition());
+				if (numWays != 0) {
+					strs.add("-waycards" + numWays);
+				}
+				edit.putInt(RANDOM_NUM_EVENTS_PREF, numEvents);
+				edit.putInt(RANDOM_NUM_PROJECTS_PREF, numProjects);
+				edit.putInt(RANDOM_NUM_LANDMARKS_PREF, numLandmarks);
+				edit.putInt(RANDOM_NUM_WAYS_PREF, numWays);
+			}
+		
+			boolean keepSidewaysWithExpansion = mKeepSidewaysCardsWithExpansionCheckbox.isChecked();
+			edit.putBoolean(RANDOM_SIDEWAYS_CARDS_WITH_EXPANSION_PREF, keepSidewaysWithExpansion);
+			if (keepSidewaysWithExpansion) {
+				strs.add("-sidewayscardswithexpansion");
+			}
+		}
+			
+		edit.putBoolean(RANDOM_ALL_CARDS_PREF, mRandomAllCheckbox.isChecked());
+		
+		
+		
+		
+		for (Expansion set : completeSets.keySet()) {
+			edit.putBoolean(RANDOM_USE_SET_PREFIX + set, completeSets.get(set).isChecked());
+		}
+		edit.putBoolean(RANDOM_USE_SET_PREFIX + Expansion.Promo, mRandomPromo.isChecked());
+		
+		int limitExpansions = mRandomLimitExpansionsSpinner.getSelectedItemPosition();
+		edit.putInt(RANDOM_LIMIT_EXPANSIONS_PREF, limitExpansions);
+		if (limitExpansions != 0)
+			strs.add("-limitrandom" + limitExpansions);
+		
+		ExpansionAllocation ea = posToAllocation(mRandomExpansionsAllocationSpinner.getSelectedItemPosition());
+		edit.putString(RANDOM_EXPANSION_ALLOCATION_PREF, ea.name());
+		if (ea != ExpansionAllocation.Random) {
+			strs.add("-randomallocation" + ea.name());
+		}
+	}
+
+	/** Draws the cards of a random game again when its options have changed, and shows them. */
+	private void refreshRandomPreview() {
+		if (mGameType != TypeOptions.RANDOM)
+			return;
+		ArrayList<String> args = new ArrayList<String>();
+		addRandomArgs(args, mPrefs.edit()); // not committed
+		if (args.equals(mRandomArgs))
+			return;
+		mRandomArgs = args;
+		try {
+			mRandomKingdom = new RandomKingdom(args);
+		} catch (RuntimeException e) {
+			Log.w("StartGameFragment", "can't draw the cards", e);
+			mRandomKingdom = null; // the engine draws them when the game starts
+		}
+		showRandomPreview();
+	}
+
+	private void showRandomPreview() {
+		if (mRandomKingdom != null)
+			showPresetCards(mRandomKingdom.getCardSet());
+	}
+
 	private <T> ArrayAdapter<T> createArrayAdapter(ArrayList<T> list) {
 		ArrayAdapter<T> adapter = new ArrayAdapter<T>(getActivity(), android.R.layout.simple_spinner_item, list);
 		adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -1266,116 +1448,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			edit.putString("gameType", TypeOptions.RANDOM.name());
 
 			g = GameType.Random;
-			String gameTypeString = g.toString();
-			if (!mRandomAllCheckbox.isChecked()) {
-				for (Expansion set : completeSets.keySet()) {
-					if (completeSets.get(set).isChecked()) {
-						gameTypeString += "-" + set;
-					}
-				}
-				if (mRandomPromo.isChecked()) {
-					gameTypeString += "-" + Expansion.Promo;
-				}
-			}
-			strs.add(gameTypeString);
-			if (mRandomAllCheckbox.isChecked()) {
-				String exclusions = "";
-				if (getBaseEdition() == Expansion.Base) {
-					exclusions += "-" + Expansion.Base2E + "-" + Expansion.BaseAll;
-				} else if (getBaseEdition() == Expansion.Base2E) {
-					exclusions += "-" + Expansion.Base + "-" + Expansion.BaseAll;
-				} else {
-					exclusions += "-" + Expansion.Base + "-" + Expansion.Base2E;
-				}
-				if (getIntrigueEdition() == Expansion.Intrigue) {
-					exclusions += "-" + Expansion.Intrigue2E + "-" + Expansion.IntrigueAll;
-				} else if (getIntrigueEdition() == Expansion.Intrigue2E) {
-					exclusions += "-" + Expansion.Intrigue + "-" + Expansion.IntrigueAll;
-				} else {
-					exclusions += "-" + Expansion.Intrigue + "-" + Expansion.Intrigue2E;
-				}
-				if (exclusions.length() > 0) {
-					strs.add("-randomexcludes" + exclusions);
-				}
-			}
-			
-			boolean defaultNonKingdomCards = mNonKingdomDefaultCheckbox.isChecked();
-			edit.putBoolean(RANDOM_DEFAULT_NON_KINGDOM_CARDS_PREF, defaultNonKingdomCards);
-			
-			if (defaultNonKingdomCards) {
-				strs.add("-eventcards" + -DEFAULT_MAX_RANDOM_SIDEWAYS);
-			} else {
-				int platColonyChance = posToChance(mPlatColonySpinner.getSelectedItemPosition());
-				if (platColonyChance != -1) {
-					strs.add("-platcolony" + platColonyChance);
-				}
-				edit.putInt(PLAT_COLONY_PREF, platColonyChance);
-
-				int sheltersChance = posToChance(mSheltersSpinner.getSelectedItemPosition());
-				if (sheltersChance != -1) {
-					strs.add("-useshelters" + sheltersChance);
-				}
-				edit.putInt(SHELTERS_PREF, sheltersChance);
-				
-				edit.putBoolean(RANDOM_COMBINE_SIDEWAYS_CARDS_PREF, mCombineMaxSidewaysCardsCheckbox.isChecked());
-				if (mCombineMaxSidewaysCardsCheckbox.isChecked()) {
-					int numSideways = posToNumSideways(mRandomSidewaysCardsSpinner.getSelectedItemPosition());
-					if (numSideways != 0) {
-						strs.add("-eventcards" + numSideways);
-					}
-					edit.putInt(RANDOM_NUM_SIDEWAYS_CARDS_PREF, numSideways);
-				} else {
-					strs.add("-splitmaxsidewayscards");
-					int numEvents = posToNumSideways(mRandomEventsSpinner.getSelectedItemPosition());
-					if (numEvents != 0) {
-						strs.add("-eventcards" + numEvents);
-					}
-					int numProjects = posToNumSideways(mRandomProjectsSpinner.getSelectedItemPosition());
-					if (numProjects != 0) {
-						strs.add("-projectcards" + numProjects);
-					}
-					int numLandmarks = posToNumSideways(mRandomLandmarksSpinner.getSelectedItemPosition());
-					if (numLandmarks != 0) {
-						strs.add("-landmarkcards" + numLandmarks);
-					}
-					int numWays = posToNumSideways(mRandomWaysSpinner.getSelectedItemPosition());
-					if (numWays != 0) {
-						strs.add("-waycards" + numWays);
-					}
-					edit.putInt(RANDOM_NUM_EVENTS_PREF, numEvents);
-					edit.putInt(RANDOM_NUM_PROJECTS_PREF, numProjects);
-					edit.putInt(RANDOM_NUM_LANDMARKS_PREF, numLandmarks);
-					edit.putInt(RANDOM_NUM_WAYS_PREF, numWays);
-				}
-			
-				boolean keepSidewaysWithExpansion = mKeepSidewaysCardsWithExpansionCheckbox.isChecked();
-				edit.putBoolean(RANDOM_SIDEWAYS_CARDS_WITH_EXPANSION_PREF, keepSidewaysWithExpansion);
-				if (keepSidewaysWithExpansion) {
-					strs.add("-sidewayscardswithexpansion");
-				}
-			}
-				
-			edit.putBoolean(RANDOM_ALL_CARDS_PREF, mRandomAllCheckbox.isChecked());
-			
-			
-			
-			
-			for (Expansion set : completeSets.keySet()) {
-				edit.putBoolean(RANDOM_USE_SET_PREFIX + set, completeSets.get(set).isChecked());
-			}
-			edit.putBoolean(RANDOM_USE_SET_PREFIX + Expansion.Promo, mRandomPromo.isChecked());
-			
-			int limitExpansions = mRandomLimitExpansionsSpinner.getSelectedItemPosition();
-			edit.putInt(RANDOM_LIMIT_EXPANSIONS_PREF, limitExpansions);
-			if (limitExpansions != 0)
-				strs.add("-limitrandom" + limitExpansions);
-			
-			ExpansionAllocation ea = posToAllocation(mRandomExpansionsAllocationSpinner.getSelectedItemPosition());
-			edit.putString(RANDOM_EXPANSION_ALLOCATION_PREF, ea.name());
-			if (ea != ExpansionAllocation.Random) {
-				strs.add("-randomallocation" + ea.name());
-			}
-						
+			addRandomArgs(strs, edit);
+			if (mRandomKingdom != null) // the cards that were shown
+				cardsSpecified = mRandomKingdom.getCardNames();
 			break;
 		case PRESET:
 			edit.putString("gameType", TypeOptions.PRESET.name());
@@ -1491,6 +1566,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		} else if (parent.getItemAtPosition(pos) == getResources().getString(R.string.game_type_specified)) {
 			mGameType = TypeOptions.SPECIFIED;
 		}
+		// The same grids show the cards of a preset or of a random game
+		if (mGameType == TypeOptions.PRESET)
+			showPreset();
+		else if (mGameType == TypeOptions.RANDOM)
+			showRandomPreview();
 		updateVisibility();
 	}
 

@@ -158,6 +158,8 @@
 	<string name="favorite_presets">Favorieten</string>
 	<string name="favorite_add">Toevoegen aan favorieten</string>
 	<string name="favorite_remove">Verwijderen uit favorieten</string>
+	<string name="new_cards">Nieuwe kaarten</string>
+	<string name="swap_card_hint">Tik op een kaart om hem te wisselen</string>
 
     <string name="continue_menu">Doorgaan</string>
     <string name="continue_turn">Beurt %1$s</string>
