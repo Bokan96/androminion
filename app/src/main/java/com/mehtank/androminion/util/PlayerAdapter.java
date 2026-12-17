@@ -74,8 +74,8 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 				getView(i, child, container);
 			}
 		}
-		for (int i = numItems; i < container.getChildCount(); i++) {
-			container.removeViewAt(i);
+		while (container.getChildCount() > numItems) {
+			container.removeViewAt(numItems);
 		}
 		
 	}

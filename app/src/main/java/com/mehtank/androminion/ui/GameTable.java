@@ -1,6 +1,7 @@
 package com.mehtank.androminion.ui;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import android.app.AlertDialog;
@@ -138,6 +139,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     int minOpened = 0;
     boolean myTurn;
     private int playersTurn;
+    /** The people who play on this device, the owner first */
+    private List<String> people = new ArrayList<String>();
+    /** The index of the player whose cards are shown */
+    private int viewer = 0;
 
     boolean finalStatsReported = false;
 
@@ -171,10 +176,46 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setPlayerName(gs);
         addToLog(gs, s, event);
         if (event.b) {
-            myTurn = gs.whoseTurn == 0;
+            myTurn = gs.whoseTurn == viewer;
             playersTurn = gs.whoseTurn;
             oldGains.remove(gs.whoseTurn);
         }
+    }
+
+    /** @param people the people who play on this device, the owner first */
+    public void setPeople(List<String> people) {
+        this.people = new ArrayList<String>(people);
+        viewer = 0;
+    }
+
+    /** Another person has the device. */
+    public void setViewer(String name) {
+        for (int i = 0; i < players.getCount(); i++) {
+            if (name.equals(getPlayerName(i)))
+                viewer = i;
+        }
+        myTurn = playersTurn == viewer;
+        showWhoPlays();
+    }
+
+    private String getPlayerName(int player) {
+        if (realNames != null && player < realNames.length)
+            return realNames[player];
+        return player < players.getCount() ? players.getItem(player).name : null;
+    }
+
+    /** @return the names of the people on this device */
+    private List<String> getPeople() {
+        if (people.size() > 1 || players.getCount() == 0)
+            return people;
+        return Collections.singletonList(players.getItem(0).name);
+    }
+
+    /** @return whether the player with this index plays on this device */
+    private boolean isPerson(int player) {
+        if (people.size() <= 1)
+            return player == 0;
+        return people.contains(getPlayerName(player));
     }
 
     private void addToLog(GameStatus gs, String s, Event event) {
@@ -578,14 +619,16 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         trash.clear();
         blackMarket.clear();
         inheritance.clear();
+        // The rows are used again, so the cards gained in the last game have to go first
+        for (int i = 0; i < deckStatus.getChildCount(); i++)
+            animator.clear(deckStatus.getChildAt(i));
+        oldGains.clear();
         this.players.clear();
 
         showRequest("");
         gameLog.clear();
         cardNotice.clear();
         closeLog();
-        for (int i = 0; i < deckStatus.getChildCount(); i++)
-            animator.clear(deckStatus.getChildAt(i));
         gameOver.setVisibility(GONE);
         gameOver.removeAllViews(); // FIX: After playing two games in a row, winners of both games are displayed without this fix.
         gameOverScroll.setVisibility(GONE);
@@ -1276,9 +1319,15 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             }
         }
 
+        if (gs.realNames != null)
+            realNames = gs.realNames;
         try {
             if(!finalStatsReported) {
                 finalStatsReported = true;
+                boolean personWon = false;
+                for (int i : winners)
+                    personWon |= isPerson(i);
+                SoundEffects.play(top, personWon ? SoundEffects.Sound.WIN : SoundEffects.Sound.LOSE);
                 ArrayList<String> pl = new ArrayList<String>(players.getCount());
                 for(int i=0; i < players.getCount(); i++) {
                     pl.add(gs.realNames[i]);
@@ -1295,8 +1344,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         for (int i : winners)
             if (i == gs.whoseTurn)
                 won = true;
-        if (gs.whoseTurn == 0)
-            SoundEffects.play(top, won ? SoundEffects.Sound.WIN : SoundEffects.Sound.LOSE);
 
         tr.setVisibility(GONE);
         deckStatus.setVisibility(GONE); // the scores are a list of the players, too
@@ -1373,6 +1420,24 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param newTurn ?? don't know yet ??
      */
     public void setStatus(GameStatus gs, Object[] objects, Event event) {
+        setStatus(gs, objects, event, true, true);
+    }
+
+    /**
+     * @param log whether the event is for the log, its sounds and notices. With several people, only the status of
+     *            the first one is.
+     * @param board whether the status is for the cards on the table, because it is the status of the person who has
+     *            the device
+     */
+    public void setStatus(GameStatus gs, Object[] objects, Event event, boolean log, boolean board) {
+        if (log)
+            logStatus(gs, objects, event);
+        if (!board || event.isOld || gs.isFinal)
+            return;
+        showStatus(gs);
+    }
+
+    private void logStatus(GameStatus gs, Object[] objects, Event event) {
         boolean newTurn = event.b;
         String s = Strings.getStatusText(event, objects);
         if (event.isOld) {
@@ -1408,16 +1473,21 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             cardNotice.showDiscarded(event.s.substring(0, event.s.length() - 2), event.c);
 
         if (newTurn) {
-            myTurn = gs.whoseTurn == 0;
+            myTurn = gs.whoseTurn == viewer;
             playersTurn = gs.whoseTurn;
-            if (myTurn) {
+            if (isPerson(gs.whoseTurn)) {
                 HapticFeedback.vibrate(getContext(),AlertType.TURNBEGIN);
                 SoundEffects.play(top, SoundEffects.Sound.TURN);
             }
             animator.clear(deckStatus.getChildAt(gs.whoseTurn));
             showWhoPlays();
         }
+        if (gs.realNames != null)
+            realNames = gs.realNames;
+    }
 
+    /** Shows the cards and the players' counts of a status. */
+    private void showStatus(GameStatus gs) {
         for (int i=0; i<players.getCount(); i++) {
         	int color = GameTable.getPlayerTextBackgroundColor(getContext(), i);
         	boolean showColor = hasTokens(i, gs.tokens);
@@ -1532,8 +1602,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private void playSound(Event event, Object[] objects) {
         if (event.gameEventType == null || event.s == null)
             return;
-        String player = players.getItem(0).name;
-        boolean isPlayer = event.s.startsWith(player + ": ");
+        List<String> people = getPeople();
+        boolean isPlayer = false;
+        for (String person : people)
+            isPlayer |= event.s.startsWith(person + ": ");
         switch (event.gameEventType) {
             case PlayingCard:
                 if (isPlayer && event.c != null)
@@ -1544,7 +1616,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                     SoundEffects.play(top, SoundEffects.Sound.SHUFFLE);
                 break;
             case PlayerAttacking:
-                if (!isPlayer && objects != null && objects.length > 1 && player.equals(objects[1]))
+                if (!isPlayer && objects != null && objects.length > 1 && people.contains(objects[1]))
                     SoundEffects.play(top, SoundEffects.Sound.ATTACK);
                 break;
             default:
@@ -1640,11 +1712,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             }
         } else if (type == CardAnimator.ShowCardType.TRASHED) {
             cardNotice.showTrashed(players.getItem(player).name, c);
-            if (player == 0)
+            if (isPerson(player))
                 SoundEffects.play(top, SoundEffects.Sound.TRASH);
         } else if (anchor != null) {
             animator.showCard(anchor, c, type, false);
-            if (player == 0 && type == CardAnimator.ShowCardType.OBTAINED)
+            if (isPerson(player) && type == CardAnimator.ShowCardType.OBTAINED)
                 SoundEffects.play(top, SoundEffects.Sound.GAIN);
         }
 

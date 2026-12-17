@@ -183,6 +183,10 @@
     <string name="card_set_no_shelters">No Shelters</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="none_game_start">None</string>
+    <string name="player_person">Person</string>
+    <string name="name_taken">This name is already taken.</string>
+    <string name="pass_device">Pass the device to %1$s</string>
+    <string name="pass_device_tap">Tap to show your cards</string>
 
     <!-- Game Activity: Splash Screen -->
     <string name="splash">Use the menu to start a new game, or, while a game is running, to display help on how to play.</string>

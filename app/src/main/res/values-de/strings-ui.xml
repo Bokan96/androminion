@@ -156,6 +156,10 @@
 	<string name="card_set_shelters">Unterschlüpfe</string>
 	<string name="card_set_no_shelters">Keine Unterschlüpfe</string>
 	<string name="none_game_start">Keiner</string>
+	<string name="player_person">Person</string>
+	<string name="name_taken">Dieser Name ist schon vergeben.</string>
+	<string name="pass_device">Gib das Gerät an %1$s weiter</string>
+	<string name="pass_device_tap">Tippen, um deine Karten zu zeigen</string>
 
 	<!-- Game Activity: Splash Screen -->
 	<string name="splash">Benutze die Menütaste um ein neues Spiel zu starten oder um dir während eines Spiels die Hilfe anzuzeigen</string>

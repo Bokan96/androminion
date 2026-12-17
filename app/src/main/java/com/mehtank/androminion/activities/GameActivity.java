@@ -4,7 +4,12 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -13,6 +18,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.media.AudioManager;
@@ -89,7 +95,7 @@ import com.vdom.core.VDomServer;
  * RemotePlayer.java. RemotePlayer.java is executed by the vdom engine, and it
  * gets all the information that a player would usually get. RemotePlayer also
  * listens on a custom port for someone to connect. This port is reported to us
- * here with the GAMESTATS event, see joinGame().
+ * here with the GAMESTATS event, see takeSeats().
  * 
  * This makes us /disconnect/ from the vdomserver and /connect/ to the
  * RemotePlayer.
@@ -101,6 +107,10 @@ import com.vdom.core.VDomServer;
  * Everything that happens in the game from then on is sent to us as an event,
  * which we handle and respond to. The response contains the information about
  * what we are doing.
+ *
+ * Several people can play on this device. Each of them has a seat: a RemotePlayer with its own connection. The engine
+ * only makes the next seat when the last one has been taken, so we ask the server for it again. The log comes from the
+ * first seat, the cards on the table from the person who has the device, see Seat.
  */
 
 public class GameActivity extends AppCompatActivity implements EventHandler {
@@ -122,17 +132,82 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private String appearance; // Settings that need a new screen when they are changed
 	private long lastBackClick = 0;
 
-	private Comms comm;
-	private volatile boolean readyForMessages = true; // This is set to true
-														// when we may receive
-														// messages.
+	/** The connection to the server, while the seats are taken */
+	private volatile Comms serverComm;
+	/** The people who play on this device. The first one is the owner, who gets the log and the achievements. */
+	private final ArrayList<Seat> seats = new ArrayList<Seat>();
+	/** The person who has the device: their cards are shown, and they answer */
+	private int activeSeat = 0;
+	/** A question for another person, shown when they have taken the device */
+	private Event pendingQuestion;
+	private int pendingSeat;
+	private View passCover;
+	/** When the cover was shown. A tap right after that was meant for the last person's turn, not to take the device. */
+	private long passCoverShown;
+	/** Counts the games, so that events of a game that has been left are ignored */
+	private volatile int startGeneration = 0;
 
 	private boolean gotQuit = false;
 	private static long lastLostConnection = 0;
 
-
-	private String name; // Name the player has in the game
 	private final boolean DEBUGGING = false;
+
+	/** A person on this device, with their own seat in the engine */
+	private class Seat implements EventHandler {
+		final int index;
+		final String name;
+		final int generation;
+		volatile Comms comm;
+		/** Counted down when the engine has given this person their seat */
+		final CountDownLatch joined = new CountDownLatch(1);
+		/** The last full status of this person, to show their cards when they get the device. Only on the main thread. */
+		Event lastStatus;
+
+		Seat(int index, String name, int generation) {
+			this.index = index;
+			this.name = name;
+			this.generation = generation;
+		}
+
+		@Override
+		public boolean handle(Event e) {
+			if (e.t == EType.NEWGAME) {
+				joined.countDown();
+				if (index > 0)
+					return true; // the table is set up once, by the first seat
+			}
+			schedule(e, index, generation);
+			return true;
+		}
+
+		@Override
+		public void debug(String s) {
+			GameActivity.this.debug(s);
+		}
+
+		@Override
+		public void sendErrorHandler(Exception e) {
+			// need to asynchronously tell the UI-thread to call lostConnection().
+			mHandler.sendMessage(Message.obtain(mHandler, MESSAGE_LOSTCONNECTION, 0, generation));
+		}
+	}
+
+	/** The server only answers, the thread that takes the seats waits for it */
+	private final EventHandler serverHandler = new EventHandler() {
+		@Override
+		public boolean handle(Event e) {
+			return false;
+		}
+
+		@Override
+		public void debug(String s) {
+			GameActivity.this.debug(s);
+		}
+
+		@Override
+		public void sendErrorHandler(Exception e) {
+		}
+	};
 
 	private final ActivityResultLauncher<Intent> activityResultLauncher = registerForActivityResult(
 			new ActivityResultContracts.StartActivityForResult(),
@@ -172,6 +247,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 		gt = (GameTable) findViewById(R.id.gameTable);
 		splash = findViewById(R.id.splash);
+		passCover = findViewById(R.id.passDevice);
+		passCover.setOnClickListener(v -> takeDevice());
 		setUpActionBar();
 
 		getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -182,9 +259,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			}
 		});
 
-		name = prefs.getString("name", "").trim();
-		if (name.isEmpty())
-			name = getString(R.string.you);
 		appearance = getAppearance();
 
 		GameRecord.setFile(getSavedGame(this));
@@ -205,6 +279,49 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				activityResultLauncher.launch(i);
 			}
 		}
+	}
+
+	/**
+	 * @param withOthers whether other people play on this device, too. Then "You" would be confusing.
+	 * @return the name of the owner of this device in a game
+	 */
+	public static String getOwnerName(Context context, boolean withOthers) {
+		String name = PreferenceManager.getDefaultSharedPreferences(context).getString("name", "").trim();
+		if (!withOthers)
+			return name.isEmpty() ? context.getString(R.string.you) : name;
+		return name.isEmpty() || isDefaultName(context, name) ? context.getString(R.string.player) + " 1" : name;
+	}
+
+	/** @return whether the name in the settings hasn't been changed: it is "You" in one of the languages of the app */
+	private static boolean isDefaultName(Context context, String name) {
+		for (String lang : context.getResources().getStringArray(R.array.userlang_keys)) {
+			Configuration config = new Configuration(context.getResources().getConfiguration());
+			if ("sr".equals(lang))
+				config.setLocale(Locale.forLanguageTag("sr-Latn"));
+			else if (!"default".equals(lang))
+				config.setLocale(new Locale(lang));
+			if (name.equals(context.createConfigurationContext(config).getString(R.string.you)))
+				return true;
+		}
+		return false;
+	}
+
+	/** @return the people of a game, the owner first, from its start command or from the saved game */
+	private ArrayList<String> getPeople(String[] command) {
+		String[] args = command;
+		if (args.length > 0 && args[0].equals(GameRecord.CONTINUE)) {
+			GameRecord record = GameRecord.load(getSavedGame(this));
+			args = record != null ? record.getArgs() : new String[0];
+		}
+		ArrayList<String> others = new ArrayList<String>();
+		for (String arg : args) {
+			if (arg.startsWith(StartGameFragment.PERSON_PREFIX))
+				others.add(arg.substring(StartGameFragment.PERSON_PREFIX.length()));
+		}
+		ArrayList<String> people = new ArrayList<String>();
+		people.add(getOwnerName(this, !others.isEmpty()));
+		people.addAll(others);
+		return people;
 	}
 
 	/** @return the file with the unfinished game. It only exists if there is one. */
@@ -298,6 +415,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		for (String playerName : names) {
 			if (computerPlayers.contains(playerName + " (AI)"))
 				command.add(playerName + " (AI)");
+			for (int i = 1; i < seats.size(); i++) {
+				if (seats.get(i).name.equals(playerName))
+					command.add(StartGameFragment.PERSON_PREFIX + playerName);
+			}
 		}
 		command.addAll(GameOptions.get(this));
 
@@ -473,6 +594,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		if (stopped)
 			return;
 		stopped = true;
+		startGeneration++; // a thread that still takes seats shouldn't report anything
 		mHandler.removeCallbacksAndMessages(null);
 		disconnect();
 		stopServer();
@@ -508,31 +630,30 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			Log.d("Androminion", s);
 	}
 
+	/** Something the player has done, from the table. It goes to the person who has the device. */
 	@Override
 	public boolean handle(Event e) {
-		if (!readyForMessages) { // This if false if we expect to be using
-									// doWait or get_ts. Then we must return
-									// false here so the message is forwarded
-									// there.
-			return false;
-		}
-		if (Looper.myLooper() == Looper.getMainLooper()) {
-			mHandler.sendMessage(Message.obtain(mHandler, MESSAGE_EVENT, e)); // the player has done something
-		} else {
-			// The engine is a lot faster than the player can follow. SLEEP says how long an event stays.
-			nextEvent = Math.max(nextEvent, SystemClock.uptimeMillis());
-			if (e.t == EType.SLEEP)
-				nextEvent += e.i;
-			else
-				mHandler.sendMessageAtTime(Message.obtain(mHandler, MESSAGE_EVENT, e), nextEvent);
-		}
+		mHandler.sendMessage(Message.obtain(mHandler, MESSAGE_EVENT, activeSeat, startGeneration, e));
 		return true;
+	}
+
+	/** An event of the engine for the person in a seat. Comes from the threads of the connections. */
+	private synchronized void schedule(Event e, int seat, int generation) {
+		// The engine is a lot faster than the player can follow. SLEEP says how long an event stays.
+		nextEvent = Math.max(nextEvent, SystemClock.uptimeMillis());
+		if (e.t == EType.SLEEP) {
+			if (seat == 0) // every seat gets the same events
+				nextEvent += e.i;
+		} else {
+			mHandler.sendMessageAtTime(Message.obtain(mHandler, MESSAGE_EVENT, seat, generation, e), nextEvent);
+		}
 	}
 
 	final Handler mHandler = new Handler(Looper.myLooper()) {
 		@Override
 		public void handleMessage(Message msg) {
-
+			if (msg.arg2 != startGeneration)
+				return; // from a game that has been left
 			if (msg.what == MESSAGE_LOSTCONNECTION) {
 				lostConnection();
 				return;
@@ -540,22 +661,20 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			if (msg.what != MESSAGE_EVENT)
 				return;
 			Event e = (Event) msg.obj;
+			int seat = msg.arg1;
 			debug("Handling message: " + e.toString());
 			boolean ack = false;
 
 			switch (e.t) {
 			// FROM RADIO --
 			// startup
-			case GAMESTATS:
-				joinGame(e);
-				break;
-
 			case NEWGAME:
 				NewGame ng = e.o.ng;
 				splash();
 
 				saveLastCards(ng.cards, ng.druidBoons);
 				gt.newGame(ng.cards, ng.players, ng.druidBoons, ng.wayOfTheMouseCard);
+				gt.setPeople(getSeatNames());
 				gameRunning = true;
 
 				// for (int i=0; i < ng.cards.length - 1; i++) {
@@ -578,6 +697,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 			// during game
 			case CONTINUED: // all that happened before has been restored
+				if (e.b && !restoring)
+					break; // every seat says so
 				restoring = false;
 				if (!e.b) {
 					cannotContinue();
@@ -595,57 +716,40 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				break;
 
 			case CARDOBTAINED: // a player got a card
-				setStatus(e.setString(gt.cardObtained(e.i, e.s, e.isOld)));
-				// ack = true;
+				if (seat == 0)
+					e.setString(gt.cardObtained(e.i, e.s, e.isOld));
+				setStatus(e, seat);
 				break;
 
 			case CARDTRASHED: // a player trashed a card
-				setStatus(e.setString(gt.cardTrashed(e.i, e.s, e.isOld)));
-				// ack = true;
+				if (seat == 0)
+					e.setString(gt.cardTrashed(e.i, e.s, e.isOld));
+				setStatus(e, seat);
 				break;
 
 			case CARDREVEALED: // a player revealed a card
-				setStatus(e.setString(gt.cardRevealed(e.i, e.s, e.isOld)));
-				// ack = true;
+				if (seat == 0)
+					e.setString(gt.cardRevealed(e.i, e.s, e.isOld));
+				setStatus(e, seat);
 				break;
 
 			case STATUS: // RemotePlayer sent us the current status of the game,
 							// which we update
-				setStatus(e);
-				// ack = true;
+				setStatus(e, seat);
 				break;
 
-			case GETCARD: // RemotePlayer wants us to choose a card and send an
-							// EType.CARD event back
-				gt.selectCard(e.o.sco, e.s, e.i, e.b);
-				break;
-
-			case GETOPTION: // RemotePlayer wants us to choose an option (like
-							// the old GETSTRING, but we have to figure out the
-							// strings first)
-				gt.selectOption(e);
-				break;
-
+			// RemotePlayer wants us to choose something and send the answer back
+			case GETCARD:
+			case GETOPTION:
 			case GETBOOLEAN:
-				gt.selectBoolean(e.c, e.o.os);
-				break;
-
 			case ORDERCARDS:
-				gt.orderCards(e.o.is);
-				break;
-
 			case ARRANGECARDS:
-				gt.arrangeCards(e.c, e.o.is);
+				ask(e, seat);
 				break;
 
 			// FROM THE APP --
-			case STARTGAME: // Sent from GameActivity to itself to connect to
-							// VDomServer
-				// Every game starts on the port of the server. It may have changed.
-				if (connect(VDomServer.me.getPort()))
-					put(e);
-				else
-					lostConnection();
+			case STARTGAME: // Sent from GameActivity to itself to start a game in VDomServer
+				startGame(e);
 				break;
 
 			// Whenever the user made a choice and sent this to GameTable (or
@@ -659,8 +763,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				put(e);
 				break;
 
-			case ACHIEVEMENT: // got an achievement
-				gt.achieved(e.s);
+			case ACHIEVEMENT: // got an achievement. Only the owner of the device collects them.
+				if (seat == 0)
+					gt.achieved(e.s);
 				ack = true;
 				break;
 
@@ -694,16 +799,88 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			default:
 				break;
 			}
-			if (ack)
-				put(new Event(EType.Success));
+			if (ack && seat < seats.size() && seats.get(seat).comm != null)
+				seats.get(seat).comm.put_ts(new Event(EType.Success));
 		}
+	};
 
-		private void setStatus(Event e) {
-			GameStatus gs = e.o.gs;
-			gt.setStatus(gs, e.o.os, e);
-			if (!gs.isFinal && !e.isOld)
-				showTurnInfo(gs);
+	/**
+	 * The log comes from the first seat. The cards on the table come from the person who has the device, the others
+	 * are kept for when they get it.
+	 */
+	private void setStatus(Event e, int seat) {
+		GameStatus gs = e.o.gs;
+		if (seat > 0 && e.isOld)
+			return; // only for the log
+		if (seat < seats.size() && gs.myHand != null && !gs.isFinal)
+			seats.get(seat).lastStatus = e;
+		boolean board = seat == activeSeat && !e.isOld;
+		gt.setStatus(gs, e.o.os, e, seat == 0, board);
+		if (board && !gs.isFinal)
+			showTurnInfo(gs);
+	}
+
+	/** Asks the person in a seat. If somebody else has the device, they pass it on first. */
+	private void ask(Event question, int seat) {
+		if (seat != activeSeat && seat < seats.size()) {
+			pendingQuestion = question;
+			pendingSeat = seat;
+			((TextView) findViewById(R.id.passDeviceText)).setText(getString(R.string.pass_device, seats.get(seat).name));
+			passCover.setVisibility(View.VISIBLE);
+			passCoverShown = SystemClock.uptimeMillis();
+			return;
 		}
+		showQuestion(question);
+	}
+
+	private void showQuestion(Event e) {
+		switch (e.t) {
+		case GETCARD: // choose a card and send an EType.CARD event back
+			gt.selectCard(e.o.sco, e.s, e.i, e.b);
+			break;
+		case GETOPTION: // choose an option (like the old GETSTRING, but we have to figure out the strings first)
+			gt.selectOption(e);
+			break;
+		case GETBOOLEAN:
+			gt.selectBoolean(e.c, e.o.os);
+			break;
+		case ORDERCARDS:
+			gt.orderCards(e.o.is);
+			break;
+		case ARRANGECARDS:
+			gt.arrangeCards(e.c, e.o.is);
+			break;
+		default:
+			break;
+		}
+	}
+
+	/** The next person has the device: shows their cards and their question. */
+	private void takeDevice() {
+		if (SystemClock.uptimeMillis() - passCoverShown < 1000)
+			return;
+		passCover.setVisibility(View.GONE);
+		Event question = pendingQuestion;
+		if (question == null)
+			return;
+		pendingQuestion = null;
+		activeSeat = pendingSeat;
+		Seat seat = seats.get(activeSeat);
+		gt.setViewer(seat.name);
+		Event status = seat.lastStatus;
+		if (status != null) {
+			gt.setStatus(status.o.gs, status.o.os, status, false, true);
+			showTurnInfo(status.o.gs);
+		}
+		showQuestion(question);
+	}
+
+	private ArrayList<String> getSeatNames() {
+		ArrayList<String> names = new ArrayList<String>();
+		for (Seat seat : seats)
+			names.add(seat.name);
+		return names;
+	}
 
 		/**
 		 * Shows the actions, buys and coins the current player has left, and
@@ -763,7 +940,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				hintStringParts.add(TextUtils.join(", ", attackStates));
 			gt.setTurnInfo(gs.turnStatus[0], actions, gs.turnStatus[1], buys, coinStr, TextUtils.join("\n", hintStringParts));
 		}
-	};
 
 	private void saveLastCards(MyCard[] cards, List<Card> druidBoons) {
 		SharedPreferences prefs;
@@ -791,24 +967,15 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	}
 
 	private void disconnect() {
-		if (comm != null)
-			comm.stop();
-		comm = null;
-
-		gameRunning = false;
-	}
-
-	private boolean connect(int p) {
-		disconnect();
-		gotQuit = false;
-
-		try {
-			comm = new Comms(this, "localhost", p);
-			return true;
-		} catch (IOException e) {
-			Log.w(TAG, "can't connect to the engine", e);
+		Comms server = serverComm;
+		if (server != null)
+			server.stop();
+		serverComm = null;
+		for (Seat seat : seats) {
+			if (seat.comm != null)
+				seat.comm.stop();
 		}
-		return false;
+		gameRunning = false;
 	}
 
 	/** This should never happen, because the engine is a part of the app. But the game is saved, so just go on with it. */
@@ -823,7 +990,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			cannotContinue();
 	}
 
+	/** Sends the answer of the person who has the device. */
 	private void put(Event e) {
+		Comms comm = activeSeat < seats.size() ? seats.get(activeSeat).comm : null;
 		if (comm == null)
 			lostConnection();
 		else
@@ -832,65 +1001,108 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	@Override
 	public void sendErrorHandler(Exception e) {
-		// need to asynchronously tell the UI-thread to call lostConnection().
-		mHandler.sendEmptyMessage(MESSAGE_LOSTCONNECTION);
+		mHandler.sendMessage(Message.obtain(mHandler, MESSAGE_LOSTCONNECTION, 0, startGeneration));
 	}
 
 	/**
-	 * Connects to a RemotePlayer instance and sends it HELLO. It responds with NEWGAME.
-	 *
-	 * @param p
-	 *            port to connect to
+	 * Sends STARTGAME to the server, which starts the game and answers with GAMESTATS. Its free seats end with "||"
+	 * and the port of their RemotePlayer. Every person takes one, and gets NEWGAME for HELLO with their name.
 	 */
-	private void startGame(int p) {
-
-		try {
-			if (!connect(p)) {
-				lostConnection();
-				return;
-			}
-			readyForMessages = false; // HACK
-			put(new Event(EType.HELLO).setString(name));
-			Event e = comm.doWait(); // Wait for response within timeout
-
-			if (e == null) {
-				throw new IOException("No response received. Expected " + EType.NEWGAME);
-			}
-
-			if (e.t == EType.NEWGAME) {
-				Message m = Message.obtain(mHandler, MESSAGE_EVENT, e);
-				mHandler.handleMessage(m);
-			} else {
-				throw new IOException("Unknown response received. Event was " + e);
-			}
-			readyForMessages = true;
-			while ((e = comm.poll()) != null) {
-				handle(e);
-			}
-
-		} catch (final IOException e) {
-			Log.w(TAG, "can't start the game", e);
-			readyForMessages = true;
-			lostConnection();
-		}
-	}
-
-	/**
-	 * The server has started the game. Takes the seat of the human player.
-	 *
-	 * @param e
-	 *            GAMESTATS event. Its free seats end with "||" and the port of their RemotePlayer.
-	 */
-	private void joinGame(Event e) {
+	private void startGame(Event start) {
 		disconnect();
-		for (String seat : e.b ? e.o.ss : new String[0]) {
-			int port = seat.indexOf("||");
-			if (port >= 0) {
-				startGame(Integer.parseInt(seat.substring(port + 2)));
-				return;
+		gotQuit = false;
+		final int generation = ++startGeneration;
+		ArrayList<String> people = getPeople(start.o.ss);
+		seats.clear();
+		for (int i = 0; i < people.size(); i++)
+			seats.add(new Seat(i, people.get(i), generation));
+		activeSeat = 0;
+		pendingQuestion = null;
+		passCover.setVisibility(View.GONE);
+		final ArrayList<Seat> joining = new ArrayList<Seat>(seats);
+		new Thread(() -> {
+			try {
+				takeSeats(start, joining, generation);
+			} catch (IOException e) {
+				Log.w(TAG, "can't start the game", e);
+				mHandler.sendMessage(Message.obtain(mHandler, MESSAGE_LOSTCONNECTION, 0, generation));
+			}
+		}, "TakeSeats").start();
+	}
+
+	/** Runs in its own thread, because the engine needs a moment for every seat. */
+	private void takeSeats(Event start, List<Seat> joining, int generation) throws IOException {
+		Comms server = connectToServer();
+		serverComm = server;
+		try {
+			server.put_ts(start);
+			Event stats = server.doWait();
+			Set<Integer> taken = new HashSet<Integer>();
+			for (Seat seat : joining) {
+				// The next seat is made when the last one has been taken
+				long until = SystemClock.uptimeMillis() + 15000;
+				int port;
+				while ((port = findOpenSeat(stats, taken)) == 0 && SystemClock.uptimeMillis() < until) {
+					if (generation != startGeneration)
+						return;
+					SystemClock.sleep(50);
+					server.put_ts(new Event(EType.HELLO));
+					stats = server.doWait();
+				}
+				if (port <= 0)
+					throw new IOException("No seat for " + seat.name);
+				taken.add(port);
+				if (generation != startGeneration)
+					return;
+				seat.comm = new Comms(seat, "localhost", port);
+				if (generation != startGeneration) {
+					seat.comm.stop(); // the player has left in the meantime
+					return;
+				}
+				seat.comm.put_ts(new Event(EType.HELLO).setString(seat.name));
+				try {
+					if (!seat.joined.await(15, TimeUnit.SECONDS))
+						throw new IOException("No answer for " + seat.name);
+				} catch (InterruptedException e) {
+					throw new IOException(e);
+				}
+			}
+		} finally {
+			server.stop();
+			if (serverComm == server)
+				serverComm = null;
+		}
+	}
+
+	/** The server can have been started again a moment ago, after the last game. */
+	private Comms connectToServer() throws IOException {
+		IOException error = null;
+		for (int attempt = 0; attempt < 20; attempt++) {
+			try {
+				return new Comms(serverHandler, "localhost", VDomServer.me.getPort());
+			} catch (IOException e) {
+				error = e;
+			} catch (RuntimeException e) {
+				error = new IOException(e);
+			}
+			SystemClock.sleep(100);
+		}
+		throw error;
+	}
+
+	/** @return the port of a free seat, 0 if there is none yet, or -1 if the game hasn't started */
+	private static int findOpenSeat(Event stats, Set<Integer> taken) {
+		if (stats == null || stats.t != EType.GAMESTATS || !stats.b || stats.o == null || stats.o.ss == null)
+			return -1;
+		for (String seat : stats.o.ss) {
+			int separator = seat.indexOf("||");
+			if (separator >= 0) {
+				int port = Integer.parseInt(seat.substring(separator + 2));
+				if (!taken.contains(port))
+					return port;
 			}
 		}
-		lostConnection();
+		return 0;
 	}
 
 	private void startNewGame() {

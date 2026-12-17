@@ -48,6 +48,10 @@
 	<string name="select_players">Aantal spelers</string>
 	<string name="player">Speler </string>
 	<string name="none_game_start">Geen</string>
+	<string name="player_person">Persoon</string>
+	<string name="name_taken">Deze naam is al in gebruik.</string>
+	<string name="pass_device">Geef het apparaat aan %1$s</string>
+	<string name="pass_device_tap">Tik om je kaarten te zien</string>
 	<string name="start_game">Start spel!</string>
 	<string name="you">Jij</string>
 	<string name="start_game_menu">Nieuw Spel</string>

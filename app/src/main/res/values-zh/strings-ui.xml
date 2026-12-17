@@ -79,6 +79,10 @@
     <string name="card_set_no_shelters">没有避难所</string>
     <string name="card_set_card_options">%1$s（%2$s）</string>
     <string name="none_game_start">不使用</string>
+    <string name="player_person">真人</string>
+    <string name="name_taken">这个名字已被使用。</string>
+    <string name="pass_device">请把设备交给 %1$s</string>
+    <string name="pass_device_tap">点击查看你的牌</string>
 
     <!-- Game Activity: Splash Screen -->
     <string name="splash">使用菜单开始新游戏，或者在游戏过程中使用帮助以查看如何游戏。</string>

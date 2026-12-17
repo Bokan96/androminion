@@ -49,6 +49,10 @@
         <string name="select_players">Выбор игроков</string>
         <string name="player">Игрок </string>
         <string name="none_game_start">Нет</string>
+        <string name="player_person">Человек</string>
+        <string name="name_taken">Это имя уже занято.</string>
+        <string name="pass_device">Передайте устройство: %1$s</string>
+        <string name="pass_device_tap">Нажмите, чтобы увидеть свои карты</string>
         <string name="start_game">Начать игру!</string>
         <string name="you">Вы</string>
         <string name="start_game_menu">Начало игры</string>

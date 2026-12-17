@@ -112,6 +112,10 @@
     <string name="card_set_no_shelters">Bez Skloništa</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="none_game_start">Niko</string>
+    <string name="player_person">Osoba</string>
+    <string name="name_taken">Ovo ime je već zauzeto.</string>
+    <string name="pass_device">Uređaj preuzima %1$s</string>
+    <string name="pass_device_tap">Dodirni da vidiš svoje karte</string>
 
     <!-- Game Activity: Splash Screen -->
     <string name="splash">U meniju možete da počnete novu igru ili da tokom igre otvorite pomoć.</string>

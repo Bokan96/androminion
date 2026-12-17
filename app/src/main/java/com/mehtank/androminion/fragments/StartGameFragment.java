@@ -10,6 +10,10 @@ import java.util.Random;
 import java.util.Collections;
 
 import android.content.SharedPreferences;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.text.TextWatcher;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.util.Log;
@@ -24,6 +28,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.CompoundButton.OnCheckedChangeListener;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.Spinner;
@@ -135,6 +140,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	Spinner mPlayer4;
 	Spinner mPlayer5;
 	Spinner mPlayer6;
+	/** Players 2 to 6, and the names of the people among them */
+	Spinner[] mPlayerSpinners;
+	EditText[] mPlayerNames;
 
 	private CardGroup mPresetCards;
 	private CardGroup mPresetExtras;
@@ -182,6 +190,10 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	}
 
 	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)", Player.RANDOM_AI, };
+
+	/** Seats of other people on this device are HUMANPLAYER, this and their name */
+	public static final String PERSON_PREFIX = HUMANPLAYER + ":";
+	private static final int MAX_NAME_LENGTH = 16;
 
 	enum TypeOptions {
 		RANDOM, PRESET, LAST, SPECIFIED
@@ -607,6 +619,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		((TextView) mView.findViewById(R.id.txtPlayer1)).setText(player + " 1");
 
 		ArrayList<String> players = new ArrayList<String>(Arrays.asList(PLAYERTYPES));
+		players.add(HUMANPLAYER);
 		players.add(getString(R.string.none_game_start));
 		ArrayAdapter<String> adapter = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, players) {
 			@Override
@@ -623,6 +636,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 				String item = getItem(position);
 				if (Player.RANDOM_AI.equals(item))
 					((TextView) view).setText(R.string.random_players);
+				else if (HUMANPLAYER.equals(item))
+					((TextView) view).setText(R.string.player_person);
 				else if (STRENGTH.containsKey(item))
 					((TextView) view).setText(getStrengthLabel(item));
 				return view;
@@ -654,6 +669,22 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mPlayer6.setPrompt(player + " 6");
 		mPlayer6.setAdapter(adapter);
 		selectPlayer(mPlayer6, adapter, "gamePref6");
+
+		mPlayerSpinners = new Spinner[] { mPlayer2, mPlayer3, mPlayer4, mPlayer5, mPlayer6 };
+		mPlayerNames = new EditText[mPlayerSpinners.length];
+		for (int i = 0; i < mPlayerSpinners.length; i++) {
+			mPlayerNames[i] = newNameField(mPlayersLayout.get(i + 1), i + 2);
+			mPlayerSpinners[i].setOnItemSelectedListener(new OnItemSelectedListener() {
+				@Override
+				public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+					updatePeople();
+				}
+
+				@Override
+				public void onNothingSelected(AdapterView<?> parent) {
+				}
+			});
+		}
 
 		updateVisibility();
 		updatePlayersVisibility();
@@ -705,6 +736,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	/** There is only one unfinished game, and a new one takes its place. */
 	private void askBeforeReplacing() {
+		if (!checkNames())
+			return;
 		GameRecord game = GameRecord.load(GameActivity.getSavedGame(getActivity()));
 		if (game == null) {
 			onClick(mStartGame);
@@ -927,6 +960,92 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		for (LinearLayout layout : mPlayersLayout) {
 			layout.setVisibility(!mRandomPlayersCheckbox.isChecked() ? View.VISIBLE : View.GONE);
 		}
+		updatePeople();
+	}
+
+	/** A field for the name of player 2 to 6, next to the list. It is only there when the player is a person. */
+	private EditText newNameField(LinearLayout row, final int player) {
+		final EditText field = new EditText(getActivity());
+		field.setSingleLine();
+		field.setFilters(new InputFilter[] { new InputFilter.LengthFilter(MAX_NAME_LENGTH) });
+		field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+		field.setText(mPrefs.getString("gameName" + player, ""));
+		field.addTextChangedListener(new TextWatcher() {
+			@Override
+			public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+			}
+
+			@Override
+			public void onTextChanged(CharSequence s, int start, int before, int count) {
+			}
+
+			@Override
+			public void afterTextChanged(Editable s) {
+				mPrefs.edit().putString("gameName" + player, s.toString()).apply();
+				field.setError(null);
+			}
+		});
+		row.addView(field, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+		return field;
+	}
+
+	/** Shows the name fields of the people, and what the first player is called with them. */
+	private void updatePeople() {
+		if (mPlayerSpinners == null)
+			return;
+		boolean others = false;
+		for (int i = 0; i < mPlayerSpinners.length; i++) {
+			boolean person = !mRandomPlayersCheckbox.isChecked() && HUMANPLAYER.equals(mPlayerSpinners[i].getSelectedItem());
+			mPlayerNames[i].setVisibility(person ? View.VISIBLE : View.GONE);
+			mPlayerNames[i].setHint(getDefaultName(i + 2));
+			others |= person;
+		}
+		((TextView) mView.findViewById(R.id.txtPlayer1Name)).setText(GameActivity.getOwnerName(getActivity(), others));
+	}
+
+	private String getDefaultName(int player) {
+		return getString(R.string.player) + " " + player;
+	}
+
+	/** @return the name of player 2 to 6, if it is a person: what was typed, without what can't be in a saved game */
+	private String getPersonName(int i) {
+		String name = mPlayerNames[i].getText().toString().replaceAll("[\\t\\n\\r|]", " ").trim();
+		return name.isEmpty() ? getDefaultName(i + 2) : name;
+	}
+
+	/**
+	 * Every player needs a name of their own, so that the table and the statistics can tell them apart.
+	 * @return false if a name is taken, then its field shows that
+	 */
+	private boolean checkNames() {
+		if (mRandomPlayersCheckbox.isChecked())
+			return true;
+		ArrayList<String> taken = new ArrayList<String>();
+		for (String player : PLAYERTYPES)
+			taken.add(player.replace(" (AI)", "").toLowerCase(Locale.ROOT));
+		boolean others = false;
+		for (Spinner spinner : mPlayerSpinners)
+			others |= HUMANPLAYER.equals(spinner.getSelectedItem());
+		taken.add(GameActivity.getOwnerName(getActivity(), others).toLowerCase(Locale.ROOT));
+		for (int i = 0; i < mPlayerSpinners.length; i++) {
+			if (!HUMANPLAYER.equals(mPlayerSpinners[i].getSelectedItem()))
+				continue;
+			String name = getPersonName(i).toLowerCase(Locale.ROOT);
+			if (taken.contains(name)) {
+				mPlayerNames[i].setError(getString(R.string.name_taken));
+				mPlayerNames[i].requestFocus();
+				return false;
+			}
+			taken.add(name);
+		}
+		return true;
+	}
+
+	/** Adds player 2 to 6 to the start command, and keeps the choice for the next game. */
+	private void addPlayer(ArrayList<String> command, SharedPreferences.Editor edit, int i) {
+		String player = (String) mPlayerSpinners[i].getSelectedItem();
+		edit.putString("gamePref" + (i + 2), player);
+		command.add(HUMANPLAYER.equals(player) ? PERSON_PREFIX + getPersonName(i) : player);
 	}
 
 	private void getLastCards() {
@@ -957,6 +1076,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	@Override
 	public void onClick(View arg0) {
+		if (!checkNames())
+			return;
 		SharedPreferences.Editor edit = mPrefs.edit();
 
 		String[] cardsSpecified = null;
@@ -1147,25 +1268,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			}
 
 		} else {
-			str = (String) mPlayer2.getSelectedItem();
-			strs.add(str);
-			edit.putString("gamePref2", str);
-
-			str = (String) mPlayer3.getSelectedItem();
-			strs.add(str);
-			edit.putString("gamePref3", str);
-
-			str = (String) mPlayer4.getSelectedItem();
-			strs.add(str);
-			edit.putString("gamePref4", str);
-
-			str = (String) mPlayer5.getSelectedItem();
-			strs.add(str);
-			edit.putString("gamePref5", str);
-
-			str = (String) mPlayer6.getSelectedItem();
-			strs.add(str);
-			edit.putString("gamePref6", str);
+			for (int i = 0; i < mPlayerSpinners.length; i++)
+				addPlayer(strs, edit, i);
 		}
 
 		strs.addAll(GameOptions.get(getActivity()));

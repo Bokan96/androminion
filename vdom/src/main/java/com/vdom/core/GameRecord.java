@@ -149,9 +149,9 @@ public class GameRecord {
         return turn;
     }
 
-    /** The player has to choose something in this turn. */
+    /** The player has to choose something in this turn. With several people, the turn of the one who is furthest. */
     synchronized void setTurn(int turn) {
-        if (turn != this.turn) {
+        if (turn > this.turn) {
             this.turn = turn;
             append("turn\t" + turn);
         }

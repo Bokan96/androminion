@@ -43,6 +43,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     protected String name;
     private HashMap<String, Integer> cardNamesInPlay = new HashMap<String, Integer>();
     private ArrayList<Card> cardsInPlay = new ArrayList<Card>();
+    /** The players in the order of the status, the same for all people of a game, see newGame() */
     private ArrayList<Player> allPlayers = new ArrayList<Player>();
     /** Every player's victory points after each of their turns, for the graph at the end */
     private final HashMap<Player, ArrayList<Integer>> pointsHistory = new HashMap<Player, ArrayList<Integer>>();
@@ -703,7 +704,15 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         record = GameRecord.getCurrent();
         restoring = record != null && record.isContinued();
 
-        allPlayers.clear();
+        // Several people on one device share one table, so their statuses have the players in the same order: the
+        // order of the first of them. With only one, the first player is always this one.
+        allPlayers = new ArrayList<Player>();
+        for (Player player : Game.players) {
+            if (player != this && player instanceof RemotePlayer) {
+                allPlayers = ((RemotePlayer) player).allPlayers;
+                break;
+            }
+        }
         pointsHistory.clear();
         myPort = connect();
         if (vdomServer != null)
@@ -806,10 +815,25 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     private void finishRestoring() {
         if (!restoring)
             return;
-        restoring = false;
         record.applyLastOptions();
-        whenStarted = System.currentTimeMillis() - record.getPlayTime();
-        comm.put_ts(new Event(EType.CONTINUED).setBoolean(true));
+        // Several people on one device: the game goes on for all of them at the same time
+        for (Player player : Game.players) {
+            if (player instanceof RemotePlayer && ((RemotePlayer) player).restoring) {
+                RemotePlayer person = (RemotePlayer) player;
+                person.restoring = false;
+                person.whenStarted = System.currentTimeMillis() - record.getPlayTime();
+                person.comm.put_ts(new Event(EType.CONTINUED).setBoolean(true));
+            }
+        }
+    }
+
+    /** @return whether several people play on this device. They all see the log, so nobody's secret cards are in it. */
+    private boolean isSharedScreen() {
+        int people = 0;
+        for (Player player : Game.players)
+            if (player instanceof RemotePlayer)
+                people++;
+        return people > 1;
     }
 
     /** While a game is being restored, the app only needs the events for its log. */
@@ -999,7 +1023,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             extras.add(coin);
         }
         
-        boolean sendCard = (event.isCardPrivate() && event.getPlayer() != null && event.getPlayer() == this) || !event.isCardPrivate();
+        boolean sendCard = (event.isCardPrivate() && event.getPlayer() != null && event.getPlayer() == this && !isSharedScreen()) || !event.isCardPrivate();
         // We need to wait until this point to actually create the event, because the logic above
         // modified some of these variables.
         MoveContext statusContext = curContext == null ? context : curContext;
@@ -1036,7 +1060,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                         sendEvent(status);
             }
             if (!restoring)
-                comm.put_ts(new Event(EType.SLEEP).setInteger(event.getPlayer() == this ? 100 : Game.pace));
+                // What people do on this device needs no time to follow, they have just done it
+                comm.put_ts(new Event(EType.SLEEP).setInteger(event.getPlayer() instanceof RemotePlayer ? 100 : Game.pace));
         }
     }
 

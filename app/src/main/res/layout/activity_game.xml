@@ -8,6 +8,39 @@
         android:layout_width="fill_parent"
         android:layout_height="fill_parent" />
 
+    <!-- Between the turns of two people on this device, so that the next one doesn't see the cards of the last one -->
+    <LinearLayout
+        android:id="@+id/passDevice"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="?attr/tableBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone" >
+
+        <TextView
+            android:id="@+id/passDeviceText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="?attr/tableTextColor"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="12dp"
+            android:text="@string/pass_device_tap"
+            android:textColor="?attr/tableMutedTextColor"
+            android:textSize="15sp" />
+
+    </LinearLayout>
+
     <include
         android:id="@+id/splash"
         layout="@layout/view_splash" />

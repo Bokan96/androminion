@@ -167,6 +167,10 @@
     <string name="card_set_no_shelters">Sin Cobijos</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="none_game_start">Ninguno</string>
+    <string name="player_person">Persona</string>
+    <string name="name_taken">Este nombre ya está en uso.</string>
+    <string name="pass_device">Pasa el dispositivo a %1$s</string>
+    <string name="pass_device_tap">Toca para ver tus cartas</string>
 
     <!-- Game Activity: Splash Screen -->
     <string name="splash">Usa el menú para iniciar una nueva partida o, durante el juego, para ver cómo jugar.</string>

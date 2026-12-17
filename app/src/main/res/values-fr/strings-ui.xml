@@ -166,6 +166,10 @@
     <string name="card_set_no_shelters">Pas de Refuge</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="none_game_start">Aucun</string>
+    <string name="player_person">Personne</string>
+    <string name="name_taken">Ce nom est déjà pris.</string>
+    <string name="pass_device">Passez l’appareil à %1$s</string>
+    <string name="pass_device_tap">Touchez pour voir vos cartes</string>
 
     <!-- Game Activity: Splash Screen -->
     <string name="splash">Utilisez le menu pour commencer une nouvelle partie, ou, pendant une partie, pour afficher l\'aide sur la façon de jouer.</string>

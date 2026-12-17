@@ -2,8 +2,6 @@ package com.vdom.core;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
@@ -88,6 +86,14 @@ public class VDomServer implements EventHandler {
     }
 
     static final String remotePlayerString = "Human Player";
+
+    /**
+     * @return whether a seat is for a person on this device. The first one is "Human Player", the others of a game
+     * with several people "Human Player:" and their name. Only the app uses the name, the engine gets it in HELLO.
+     */
+    static boolean isHuman(String player) {
+        return player.equals(remotePlayerString) || player.startsWith(remotePlayerString + ":");
+    }
     /**
      * List of all players name => classname
      */
@@ -206,11 +212,17 @@ public class VDomServer implements EventHandler {
             }
             int currentHuman = 0;
             ArrayList<String> runningStrings = new ArrayList<String>();
+            // The seats of people are made one after the other: the next one only when the last one has been taken
+            ArrayList<RemotePlayer> registered;
+            synchronized (remotePlayers) {
+                registered = new ArrayList<RemotePlayer>(remotePlayers);
+            }
 
             for (String s : gamePlayers) {  // We infer gamePlayers from the Game.java-command line arguments we received via the STARTGAME event.
-                if (s.equals(remotePlayerString)) {   // the player is human
-                    //while (remotePlayers.size() <= currentHuman); // WE SOLVE THIS WITH THE COUNTDOWN LATCH
-                    RemotePlayer rp = remotePlayers.get(currentHuman++);
+                if (isHuman(s) && currentHuman >= registered.size()) {
+                    runningStrings.add("Human player (not connected)");
+                } else if (isHuman(s)) {   // the player is human
+                    RemotePlayer rp = registered.get(currentHuman++);
                     String name = "Human player";
                     if (rp.getPlayerName() != "")
                         name += ": " + rp.getPlayerName(); // name is now "Human player: <chosen player name>"
@@ -284,14 +296,14 @@ public class VDomServer implements EventHandler {
 
                 gamePlayers.add(args[i]);
 
-                gameArgs.add(allPlayers.get(args[i]));
+                gameArgs.add(allPlayers.get(isHuman(args[i]) ? remotePlayerString : args[i]));
             } else {
                 gameArgs.add(args[i]);
             }
         }
         if (!continued) {
-            // After the random players have got their names. Games of several people can't be continued.
-            if (Collections.frequency(Arrays.asList(args), remotePlayerString) == 1)
+            // After the random players have got their names. All people play on this device, so their games are saved.
+            if (countHumans(gamePlayers) > 0)
                 GameRecord.start(seed, args);
             else
                 GameRecord.stop();
@@ -305,12 +317,22 @@ public class VDomServer implements EventHandler {
         //    } catch (InterruptedException e) {}
     }
 
+    private static int countHumans(List<String> players) {
+        int humans = 0;
+        for (String player : players)
+            if (isHuman(player))
+                humans++;
+        return humans;
+    }
+
     public void registerRemotePlayer(RemotePlayer rp) {
         if (!isStarted) { // the player left while the game was still being set up
             rp.kill_game();
             return;
         }
-        remotePlayers.add(rp);
+        synchronized (remotePlayers) {
+            remotePlayers.add(rp);
+        }
         waitingPlayers.countDown();
     }
     @Override
@@ -356,7 +378,11 @@ public class VDomServer implements EventHandler {
 
     public void endGame() {
         if (isStarted) {
-            for (RemotePlayer rp : remotePlayers) {
+            ArrayList<RemotePlayer> players;
+            synchronized (remotePlayers) {
+                players = new ArrayList<RemotePlayer>(remotePlayers);
+            }
+            for (RemotePlayer rp : players) {
                 try {
                     rp.sendQuit();
                 } catch (Exception e) {
