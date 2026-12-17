@@ -94,6 +94,8 @@ public class VDomPlayerChuck extends BasePlayer  {
             }
         //}
         
+        // don't trash a good card if there is no bad one
+        boolean hasTrash = pickOutCards(context.getPlayer().getHand(), 1, getTrashCards()) != null;
         int cost = COST_MAX;
         while (cost >= 0) {
             final ArrayList<Card> randList = new ArrayList<Card>();
@@ -103,6 +105,7 @@ public class VDomPlayerChuck extends BasePlayer  {
                 final Card card = arrayOfCard2[localActionCard1];
                 if (   !context.canPlay(card)
                     || card.equals(Cards.treasureMap)
+                    || card.trashForced() && !hasTrash
                     || card.equals(Cards.tactician) && context.countCardsInPlay(Cards.tactician) > 0
                    ) {
                     continue;
@@ -125,6 +128,10 @@ public class VDomPlayerChuck extends BasePlayer  {
 
     @Override
     public Card doBuy(MoveContext context) {
+        return checkBuy(context, chooseBuy(context));
+    }
+
+    private Card chooseBuy(MoveContext context) {
         final int coinAvailableForBuy = context.getCoinAvailableForBuy();
 
         if (coinAvailableForBuy == 0) {
@@ -212,6 +219,8 @@ public class VDomPlayerChuck extends BasePlayer  {
                         card.equals(Cards.virtualRuins) || 
                         card.equals(Cards.copper) || 
                         card.equals(Cards.rats) || 
+                        card.equals(Cards.treasureMap) || // only good as a pair
+                        wouldTrashGoodTreasures(context, card) ||
                         card.equals(Cards.potion) && !shouldBuyPotion() ||
                         card.equals(Cards.throneRoom) && throneRoomAndKingsCourtCount >= 2 ||
                         card.equals(Cards.disciple) && throneRoomAndKingsCourtCount >= 2 ||

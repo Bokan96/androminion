@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Random;
 
 import com.vdom.api.Card;
@@ -1103,13 +1102,7 @@ public class VDomPlayerPatrick extends BasePlayer {
 
 	@Override
 	public Card[] ghostShip_attack_cardsToPutBackOnDeck(MoveContext context) {
-		//TODO rewrite
-	    ArrayList<Card> cards = new ArrayList<Card>();
-	    for (int i = 0; i < context.getPlayer().getHand().size() - 3; i++) {
-	        cards.add(context.getPlayer().getHand().get(i));
-	    }
-	
-	    return cards.toArray(new Card[cards.size()]);
+		return super.ghostShip_attack_cardsToPutBackOnDeck(context);
 	}
 
 	@Override
@@ -2417,12 +2410,14 @@ public class VDomPlayerPatrick extends BasePlayer {
 				}
 			}
 			
-			for (Card a : ac) {
-				if (knownTrashingCards.contains(ac)) {
-					if ((this.getDeckSize() < 6) || (getCardToTrash(DiscardOption.SemiDestructive) == null) || (a.equals(Cards.masquerade))) {
-						ac.remove(a);
-					}
+			for (Card a : new ArrayList<Card>(ac)) {
+				// nothing to trash, and the card would take a good one
+				if (a.trashForced() && knownTrashingCards.contains(a) && getCardToTrash(DiscardOption.SemiDestructive) == null) {
+					ac.remove(a);
 				}
+			}
+			if (ac.isEmpty()) {
+				return null;
 			}
 			
 	        // don't play candidates if prince is on hand

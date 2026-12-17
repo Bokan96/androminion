@@ -128,6 +128,86 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     // Helper Methods
     // ////////////////////////
 
+    /** Nobody wants to buy these, except for a special reason. */
+    private static boolean isJunk(Card card) {
+        return card.equals(Cards.copper) || card.equals(Cards.curse) || card.equals(Cards.virtualRuins) || card.is(Type.Ruins);
+    }
+
+    /**
+     * The last check of what a player wants to buy: wins the game if that is possible, doesn't end it while somebody
+     * else has more points, and takes points when it is almost over.
+     */
+    protected Card checkBuy(MoveContext context, Card card) {
+        Card winning = null;
+        int bestLead = 0;
+        for (Card c : context.getCardsInGame(GetCardsInGameOptions.Buyables)) {
+            if (Cards.isSupplyCard(c) && context.canBuy(c) && game.buyWouldEndGame(c) && calculateLead(c) > bestLead) {
+                winning = c;
+                bestLead = calculateLead(c);
+            }
+        }
+        if (winning != null)
+            return winning;
+
+        if (card != null && (isJunk(card) || losesGame(card)))
+            card = null;
+        int provinces = game.pileSize(Cards.province);
+        if (game.isColonyInGame())
+            provinces = Math.min(provinces, game.pileSize(Cards.colony));
+        if (card == null || !card.is(Type.Victory)) {
+            if (provinces <= DUCHY_PROVINCES && canBuyPoints(context, Cards.duchy))
+                return Cards.duchy;
+            if (provinces <= ESTATE_PROVINCES && canBuyPoints(context, Cards.estate))
+                return Cards.estate;
+        }
+        return card;
+    }
+
+    /** When so many Provinces are left, every point is worth more than another good card */
+    private static final int DUCHY_PROVINCES = 4, ESTATE_PROVINCES = 2;
+
+    private boolean losesGame(Card card) {
+        return Cards.isSupplyCard(card) && game.buyWouldEndGame(card) && calculateLead(card) < 0;
+    }
+
+    private boolean canBuyPoints(MoveContext context, Card card) {
+        return context.canBuy(card) && context.getEmbargosIfCursesLeft(card) == 0 && !losesGame(card);
+    }
+
+    /** Buying Mint trashes all Treasures in play. */
+    protected boolean wouldTrashGoodTreasures(MoveContext context, Card card) {
+        if (!card.equals(Cards.mint))
+            return false;
+        for (Card c : context.getPlayer().playedCards) {
+            if (c.is(Type.Treasure, context.getPlayer()) && !c.equals(Cards.copper))
+                return true;
+        }
+        return false;
+    }
+
+    /** @return a card that can't be used this turn, but is good in the next one. Otherwise the one that hurts the least. */
+    private Card cardForNextTurn(MoveContext context) {
+        CardList hand = context.getPlayer().getHand();
+        if (hand.isEmpty())
+            return null;
+        Card best = null;
+        if (context.getActionsLeft() == 0) {
+            for (Card c : hand) {
+                if (c.is(Type.Action, context.getPlayer()) && !isTrashCard(c) && (best == null || c.getCost(context) > best.getCost(context)))
+                    best = c;
+            }
+        }
+        if (best != null)
+            return best;
+        int coins = context.getCoins() + getCoinEstimate(context);
+        for (Card c : hand) {
+            if (isOnlyTreasure(c, context.getPlayer()) && c.getAddGold() > 0 && coins - c.getAddGold() >= 8
+                    && (best == null || c.getAddGold() > best.getAddGold()))
+                best = c;
+        }
+        return best != null ? best : lowestCard(context, hand, true);
+    }
+
     //taken from MoveContext.getCoinForStatus()
     protected int getCoinEstimate(MoveContext context) {
        int coin = 0;
@@ -389,6 +469,14 @@ public abstract class BasePlayer extends Player implements GameEventListener {
                 if (ret.size() == num) {
                     return ret.toArray(new Card[ret.size()]);
                 }
+            }
+        }
+
+        // Copper costs nothing, but it isn't good
+        while (cardArray.contains(Cards.copper)) {
+            ret.add(cardArray.take(Cards.copper));
+            if (ret.size() == num) {
+                return ret.toArray(new Card[ret.size()]);
             }
         }
 
@@ -736,7 +824,26 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card[] chapel_cardsToTrash(MoveContext context) {
-        return pickOutCards(context.getPlayer().getHand(), 4, getTrashCards());
+        Card[] cards = pickOutCards(context.getPlayer().getHand(), 4, getTrashCards());
+        return cards == null ? null : keepSomeCopper(context, cards);
+    }
+
+    /** Coins that stay in the deck when a player trashes Copper */
+    private static final int MIN_COINS = 4;
+
+    /** @return the cards without those Coppers that the player still needs */
+    protected Card[] keepSomeCopper(MoveContext context, Card[] cards) {
+        ArrayList<Card> result = new ArrayList<Card>();
+        int coins = getCurrencyTotal(context);
+        for (Card c : cards) {
+            if (c.equals(Cards.copper)) {
+                if (coins <= MIN_COINS)
+                    continue;
+                coins--;
+            }
+            result.add(c);
+        }
+        return result.toArray(new Card[0]);
     }
 
     @Override
@@ -816,7 +923,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card harbinger_cardToPutBackOnDeck(MoveContext context) {
-    	return scavenger_cardToPutBackOnDeck(context);
+    	Card card = scavenger_cardToPutBackOnDeck(context);
+    	return card == null || isTrashCard(card) || card.equals(Cards.copper) ? null : card;
     }
     
     @Override
@@ -870,12 +978,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
             return context.getPlayer().getHand().toArray();
         }
 
-        // Just putting back the first two cards, could be quite a bit smarter here...
-        Card[] cards = new Card[2];
-        cards[0] = context.getPlayer().getHand().get(0);
-        cards[1] = context.getPlayer().getHand().get(1);
-
-        return cards;
+        return lowestCards(context, context.getPlayer().getHand(), 2, true);
     }
 
     @Override
@@ -1009,7 +1112,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     }
 
     public Card courtyard_cardToPutBackOnDeck(MoveContext context) {
-        return context.getPlayer().getHand().get(0);
+        return cardForNextTurn(context);
     }
 
     @Override
@@ -1143,7 +1246,23 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     public Card wishingWell_cardGuess(MoveContext context, ArrayList<Card> cardList) {
     	if (context.getPlayer().isStashOnDeck())
     		return Cards.stash;
-        return Cards.silver;
+        // The players know what is left in their deck, but not the order
+        CardList deck = context.getPlayer().deck.isEmpty() ? context.getPlayer().getDiscard() : context.getPlayer().deck;
+        Card best = null;
+        for (Card c : deck) {
+            if (cardList.contains(c) && (best == null || count(deck, c) > count(deck, best)))
+                best = c;
+        }
+        return best == null ? Cards.silver : best;
+    }
+
+    private static int count(CardList cards, Card card) {
+        int count = 0;
+        for (Card c : cards) {
+            if (c.equals(card))
+                count++;
+        }
+        return count;
     }
 
     @Override
@@ -1247,50 +1366,13 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     // ////////////////////////////////////////////
     @Override
     public Card[] ghostShip_attack_cardsToPutBackOnDeck(MoveContext context) {
-        ArrayList<Card> cards = new ArrayList<Card>();
-        for (int i = 0; i < context.attackedPlayer.getHand().size() - 3; i++) {
-            cards.add(context.attackedPlayer.getHand().get(i));
-        }
-
-        return cards.toArray(new Card[0]);
+        CardList hand = context.attackedPlayer.getHand();
+        return hand.size() <= 3 ? new Card[0] : lowestCards(context, hand, hand.size() - 3, true);
     }
 
     @Override
     public Card[] warehouse_cardsToDiscard(MoveContext context) {
-        ArrayList<Card> cardsToDiscard = new ArrayList<Card>();
-
-        for (Card card : context.getPlayer().getHand()) {
-            if (shouldDiscard(card, context)) {
-                cardsToDiscard.add(card);
-            }
-
-            if (cardsToDiscard.size() == 3) {
-                break;
-            }
-        }
-
-        if (cardsToDiscard.size() < 3) {
-            ArrayList<Card> handCopy = new ArrayList<Card>();
-            for (Card card : context.getPlayer().getHand()) {
-                handCopy.add(card);
-            }
-
-            for (Card card : cardsToDiscard) {
-                handCopy.remove(card);
-            }
-
-            while (cardsToDiscard.size() < 3) {
-
-                cardsToDiscard.add(handCopy.remove(0));
-
-                // Card c = pickACard(context, "Warehouse:Card " + (cardsToDiscard.size() + 1) +
-                // " to discard", handCopy.toArray(new Card[0]), false);
-                // handCopy.remove(c);
-                // cardsToDiscard.add(c);
-            }
-        }
-
-        return cardsToDiscard.toArray(new Card[0]);
+        return lowestCards(context, context.getPlayer().getHand(), 3, true);
     }
 
     @Override
@@ -1461,12 +1543,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card haven_cardToSetAside(MoveContext context) {
-        //TODO: better logic
-        if (context.getPlayer().getHand().size() == 0) {
-            return null;
-        }
-
-        return context.getPlayer().getHand().get(0);
+        return cardForNextTurn(context);
     }
 
     @Override
@@ -1665,6 +1742,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
     @Override
     public Card forge_cardToObtain(MoveContext context, int exactCost) {
+        if (exactCost == 0 && game.pileSize(Cards.copper) > 0)
+            return Cards.copper; // better than a Curse
         return bestCardInPlay(context, exactCost, true, true);
     }
 
@@ -1676,7 +1755,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     @Override
     public Card mint_treasureToMint(MoveContext context) {
         Card cardToMint = null;
-        int cost = -1;
+        int cost = 0; // nobody needs another Copper
         for (Card c : context.getPlayer().getTreasuresInHand(context)) {
             if (c.is(Type.Treasure, context.getPlayer(), context) && context.game.pileSize(c) > 0 && Cards.isSupplyCard(c)) {
                 if(c.getCost(context) > cost) {
@@ -2450,36 +2529,9 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card[] inn_cardsToDiscard(MoveContext context) {
-        ArrayList<Card> cardsToDiscard = new ArrayList<Card>();
-
-        for (Card card : context.getPlayer().getHand()) {
-            if (shouldDiscard(card, context)) {
-                cardsToDiscard.add(card);
-            }
-
-            if (cardsToDiscard.size() == 2) {
-                break;
-            }
-        }
-
-        if (cardsToDiscard.size() < 2) {
-            ArrayList<Card> handCopy = new ArrayList<Card>();
-            for (Card card : context.getPlayer().getHand()) {
-                handCopy.add(card);
-            }
-
-            for (Card card : cardsToDiscard) {
-                handCopy.remove(card);
-            }
-
-            while (cardsToDiscard.size() < 2) {
-                cardsToDiscard.add(handCopy.remove(0));
-            }
-        }
-
-        return cardsToDiscard.toArray(new Card[0]);
+        return lowestCards(context, context.getPlayer().getHand(), 2, true);
     }
-    
+
     @Override
     public boolean inn_shuffleCardBackIntoDeck(MoveContext context, Card card) {
         return true;

@@ -591,7 +591,7 @@ public class VDomPlayerEarl extends BasePlayer
        return cardToBuy;
      }
  
-     if ((attackingCardsInPlay(context) > 0) && (cardInPlay(context, Cards.moat))) {
+     if ((attackingCardsInPlay(context) > 0) && (cardInPlay(context, Cards.moat)) && (getMyCardCount(Cards.moat) < 2)) {
        return Cards.moat;
      }
  
@@ -603,10 +603,7 @@ public class VDomPlayerEarl extends BasePlayer
        return Cards.estate;
      if ((context.canBuy(Cards.cellar)) && (getMyCardCount(Cards.cellar) < 2))
        return Cards.cellar;
-     if (!(isChapelGame(context))) {
-       return Cards.copper;
-     }
- 
+
      return null;
    }
  
@@ -630,44 +627,18 @@ public class VDomPlayerEarl extends BasePlayer
      return null;
    }
  
-   private boolean willWin(Card card)
-   {
-     boolean willWin = false;
- 
-     return willWin;
-   }
- 
-   private boolean wouldLose(Card card)
-   {
-     boolean wouldLose = false;
- 
-     return wouldLose;
-   }
- 
    public Card doBuy(MoveContext context) {
      Card card = calculateBuy(context, context.getCoinAvailableForBuy());
- 
-     if (willWin(card))
-     {
-       return card; }
-     if (wouldLose(card)) {
-       if (card.equals(Cards.province))
-         card = Cards.estate;
-       else if (context.getBuysLeft() == 0) {
-         card = null;
-       }
-     }
-     
      if (!context.canBuy(card))
     	 card = null;
  
-     return card;
+     return checkBuy(context, card);
    }
  
    private boolean cardInPlay(MoveContext context, Card card) {
      boolean cardInPlay = false;
      for (Card thisCard : context.getCardsInGame(GetCardsInGameOptions.Templates, true)) {
-       if (thisCard.equals(card) && Cards.isSupplyCard(thisCard)) {
+       if (thisCard.equals(card) && Cards.isSupplyCard(thisCard) && game.pileSize(thisCard) > 0) {
          cardInPlay = true;
          break;
        }
@@ -704,7 +675,7 @@ public class VDomPlayerEarl extends BasePlayer
  
      cardToBuy = handleEightGold(context, cardToBuy);
  
-     switch (goldAvailable)
+     switch (Math.min(goldAvailable, 7))
      {
      case 7:
        cardToBuy = handleSevenGold(context, cardToBuy);
@@ -729,9 +700,6 @@ public class VDomPlayerEarl extends BasePlayer
      }
  
      if (goldAvailable <= 2) {
-       if (this.turnCount < 15) {
-         return Cards.copper;
-       }
        return null;
      }
  
@@ -811,32 +779,6 @@ public class VDomPlayerEarl extends BasePlayer
      return calculateBuy(context, maxCost);
    }
  
-   public Card[] militia_attack_cardsToKeep(MoveContext context) {
-     ArrayList<Card> cards = new ArrayList<Card>();
-     for (Card card : getHand()) {
-       if (   !(card.is(Type.Victory, context.getPlayer()))
-           && !(card.is(Type.Curse, context.getPlayer()))
-           && !card.is(Type.Shelter, context.getPlayer())
-           && !(card.is(Type.Ruins, context.getPlayer()))) {
-         cards.add(card);
-       }
-     }
- 
-     while (cards.size() > 3) {
-       cards.remove(0);
-     }
- 
-     if (cards.size() < 3) {
-       cards.clear();
-       Card[] hand = getHand().toArray();
-       for (int j = 0; j < 3; ++j) {
-         cards.add(hand[j]);
-       }
-     }
- 
-     return cards.toArray(new Card[0]);
-   }
- 
    public boolean moneylender_shouldTrashCopper(MoveContext context) {
      return (getCurrencyTotal(context) >= 4);
    }
@@ -892,7 +834,7 @@ public class VDomPlayerEarl extends BasePlayer
        cards.remove(cards.size() - 1);
      }
  
-     return cards.toArray(new Card[0]);
+     return keepSomeCopper(context, cards.toArray(new Card[0]));
    }
  
    public Card[] cellar_cardsToDiscard(MoveContext context) {

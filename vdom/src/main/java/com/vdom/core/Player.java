@@ -1291,11 +1291,18 @@ public abstract class Player {
         return cardCount;
     }
 
+    /** @return how many points this player would be ahead of the best opponent after gaining a card */
     public int calculateLead(Card card) {
         checkLeadCard = card;
-        int lead = getVPs();
+        int points = getVPs();
         checkLeadCard = null;
-        return lead;
+
+        int best = 0;
+        for (Player opponent : Game.players) {
+            if (opponent != null && opponent != this)
+                best = Math.max(best, opponent.getVPs());
+        }
+        return points - best;
     }
 
     public int getVPs() {

@@ -484,6 +484,8 @@ public class VDomPlayerSarah extends BasePlayer {
                 card.equals(Cards.virtualRuins) ||
                 card.equals(Cards.copper) || 
                 card.equals(Cards.rats) || 
+                card.equals(Cards.treasureMap) || // only good as a pair
+                wouldTrashGoodTreasures(context, card) ||
                 card.equals(Cards.potion) && !shouldBuyPotion() ||
                 card.equals(Cards.throneRoom) && throneRoomAndKingsCourtCount >= throneRoomsAndKingsCourtsMax ||
                 card.equals(Cards.disciple) && throneRoomAndKingsCourtCount >= throneRoomsAndKingsCourtsMax ||
@@ -494,6 +496,10 @@ public class VDomPlayerSarah extends BasePlayer {
 
     @Override
     public Card doBuy(MoveContext context) {
+        return checkBuy(context, chooseBuy(context));
+    }
+
+    private Card chooseBuy(MoveContext context) {
         final int coinAvailableForBuy = context.getCoinAvailableForBuy();
 
         if (earlyCardBuyCount < earlyCardBuyMax) {
@@ -556,6 +562,10 @@ public class VDomPlayerSarah extends BasePlayer {
             return Cards.possession;
         }
 
+        if (context.canBuy(Cards.grandMarket) && context.getPlayer().getHand().contains(Cards.copper)) {
+            return Cards.grandMarket; // that's why the Copper wasn't played
+        }
+
         if(context.canBuy(Cards.grandMarket) && rand.nextInt(MAX_OF_ONE_ACTION_CARD * 2) < getMyCardCount(Cards.grandMarket)) {
             return Cards.grandMarket;
         }
@@ -604,13 +614,14 @@ public class VDomPlayerSarah extends BasePlayer {
         Card ret = null;
         if(!improvise) {
             ret = bestBuy(coinAvailableForBuy, context, valuedCards);
-            if(ret != null) {
-                return ret;
-            }
         }
-
-        ret = bestBuy(coinAvailableForBuy, context, context.getCardsInGame(GetCardsInGameOptions.Buyables));
-        if(ret != null) {
+        if(ret == null) {
+            ret = bestBuy(coinAvailableForBuy, context, context.getCardsInGame(GetCardsInGameOptions.Buyables));
+        }
+        // Even a player who prefers Actions doesn't waste the coins for a Gold on a cheap one
+        boolean isWaste = ret != null && coinAvailableForBuy >= 6 && ret.getCost(context) <= 4 && context.canBuy(Cards.gold)
+                && context.getEmbargosIfCursesLeft(Cards.gold) == 0;
+        if(ret != null && !isWaste) {
             return ret;
         }
 
@@ -645,7 +656,8 @@ public class VDomPlayerSarah extends BasePlayer {
                 }
             }
             
-            if(coinWithoutCopper >= Cards.grandMarket.getCost(context)) {
+            boolean canBuy = game.pileSize(Cards.grandMarket) > 0 && context.countCardsInPlay(Cards.copper) == 0;
+            if(canBuy && context.getCoins() + coinWithoutCopper >= Cards.grandMarket.getCost(context)) {
                 return cards;
             }
         }
@@ -722,7 +734,7 @@ public class VDomPlayerSarah extends BasePlayer {
           cards.remove(cards.size() - 1);
         }
     
-        return cards.toArray(new Card[0]);
+        return keepSomeCopper(context, cards.toArray(new Card[0]));
       }
 
     
