@@ -41,7 +41,6 @@
         <string name="buy_multiple">%1$s покуп.</string>
 
         <string name="final_view_card_counts">Счетчики карт</string>              
-        <string name="final_view_text">%1$s: %2$s ПО.\n%3$s ходов, %4$s карт.</string>                
 
     <string name="reset">Сброс</string>
 

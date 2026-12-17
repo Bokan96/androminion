@@ -3,6 +3,7 @@ package com.mehtank.androminion.ui;
 import java.util.List;
 
 import android.content.Context;
+import android.content.res.Resources;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -49,11 +50,13 @@ public class FinalView extends LinearLayout implements OnClickListener {
 
 		LayoutInflater.from(context).inflate(R.layout.view_final, this, true);
 		TextView name = (TextView) findViewById(R.id.name);
-		// The first line has the name and the points, the second one the turns and cards
-		String[] lines = context.getString(R.string.final_view_text, nameStr, "" + vp, "" + numTurns, "" + numCards).split("\n", 2);
-		name.setText(lines[0]);
+		// The name and the points, below them the turns and cards, each in the form its number needs
+		Resources resources = context.getResources();
+		name.setText(resources.getQuantityString(R.plurals.final_points, vp, nameStr, vp));
 		final TextView details = (TextView) findViewById(R.id.details);
-		final String summary = lines[1].trim();
+		final String summary = context.getString(R.string.final_details,
+				resources.getQuantityString(R.plurals.final_turns, numTurns, numTurns),
+				resources.getQuantityString(R.plurals.final_cards, numCards, numCards));
 		final ViewGroup pointsView = (ViewGroup) findViewById(R.id.points);
 		for (String[] p : points)
 			addPoints(pointsView, p[0], p[1]);

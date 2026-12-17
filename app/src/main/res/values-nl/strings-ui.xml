@@ -39,7 +39,6 @@
 	<string name="buy_multiple">%1$s aanschaf</string>
 
 	<string name="final_view_card_counts">Kaarten</string>		
-	<string name="final_view_text">%1$s: %2$s overwinningspunten.\n%3$s beurten, %4$s kaarten.</string>		
 
     <string name="reset">Reset</string>
     

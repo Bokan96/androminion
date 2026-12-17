@@ -159,7 +159,6 @@
     <string name="buy_single">%1$s kupovina</string>
     <string name="buy_multiple">%1$s kupovine</string>
     <string name="final_view_card_counts">Broj karata</string>
-    <string name="final_view_text">%1$s: %2$s bodova.\nPoteza: %3$s, karata: %4$s.</string>
     <string name="final_game_time">Trajanje partije: %1$s</string>
     <string name="potion_cost_initial">n</string>
     <string name="accept">Prihvati</string>

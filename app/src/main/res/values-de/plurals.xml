@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts with a number, in the forms this language needs for it -->
+<resources>
+    <plurals name="final_points">
+        <item quantity="one">%1$s: %2$d SP.</item>
+        <item quantity="other">%1$s: %2$d SP.</item>
+    </plurals>
+    <plurals name="final_turns">
+        <item quantity="one">%d Zug</item>
+        <item quantity="other">%d Züge</item>
+    </plurals>
+    <plurals name="final_cards">
+        <item quantity="one">%d Karte</item>
+        <item quantity="other">%d Karten</item>
+    </plurals>
+    <!-- The turns and the cards of a player on the score screen -->
+    <string name="final_details">%1$s, %2$s.</string>
+</resources>

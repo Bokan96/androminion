@@ -213,7 +213,6 @@
     <string name="buy_single">%1$s achat</string>
     <string name="buy_multiple">%1$s achats</string>
     <string name="final_view_card_counts">Décompte des cartes</string>
-    <string name="final_view_text">%1$s: %2$s PVs.\n%3$s tours, %4$s cartes.</string>
     <string name="final_game_time">Durée de la partie: %1$s</string>
     <string name="potion_cost_initial">p</string>
     <string name="accept">Accepter</string>

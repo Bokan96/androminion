@@ -162,7 +162,6 @@
     <string name="buy_single">%1$s buy</string>
     <string name="buy_multiple">%1$s buys</string>
     <string name="final_view_card_counts">カード数</string>		
-    <string name="final_view_text">%1$s: %2$s 勝利点.\n%3$s ターン, %4$s カード</string>
     <string name="potion_cost_initial">p</string>
     <string name="accept">了承</string>
     <string name="order_cards_summary">カードをドラッグして並び替えてください。</string>

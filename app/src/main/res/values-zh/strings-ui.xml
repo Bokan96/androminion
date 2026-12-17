@@ -123,7 +123,6 @@
     <string name="buy_single">%1$s 购买</string>
     <string name="buy_multiple">%1$s 购买</string>
     <string name="final_view_card_counts">查看卡组</string>
-    <string name="final_view_text">%1$s：%2$s 分\n%3$s 回合, %4$s 张卡.</string>
     <string name="final_game_time">游戏时间： %1$s</string>
     <string name="potion_cost_initial">p</string>
     <string name="accept">接受</string>
