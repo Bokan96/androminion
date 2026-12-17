@@ -12,4 +12,10 @@
     </plurals>
     <!-- The turns and the cards of a player on the score screen -->
     <string name="final_details">%1$s、%2$s</string>
+    <plurals name="end_provinces">
+        <item quantity="other">属州 残り%d枚</item>
+    </plurals>
+    <plurals name="end_colonies">
+        <item quantity="other">植民地 残り%d枚</item>
+    </plurals>
 </resources>

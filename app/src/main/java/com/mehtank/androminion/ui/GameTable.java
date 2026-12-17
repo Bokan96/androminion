@@ -8,6 +8,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.res.Resources;
 import android.text.Html;
+import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.text.method.LinkMovementMethod;
 import android.util.AttributeSet;
@@ -48,6 +49,7 @@ import com.vdom.comms.Event.EventObject;
 import com.vdom.comms.GameStatus;
 import com.vdom.comms.MyCard;
 import com.vdom.comms.SelectCardOptions;
+import com.vdom.core.Cards;
 import com.vdom.core.Game;
 import com.vdom.core.Type;
 import com.vdom.comms.SelectCardOptions.PickType;
@@ -79,6 +81,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** Your deck and discard pile in the top bar, and their cards from the last status */
     private TextView deckButton, discardButton, trashButton;
     private int[] myDeck = new int[0], myDiscard = new int[0], trashPile = new int[0];
+    /** The empty supply piles and how many of them end the game, see getEndWarning() */
+    private int[] emptyPiles = new int[0];
+    private int pilesToEnd = 3;
     private int cardsInPlay;
     private String cardStyle;
     private CardNotice cardNotice;
@@ -589,6 +594,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         island.clear();
         village.clear();
         trashPile = new int[0];
+        emptyPiles = new int[0];
         blackMarket.clear();
         inheritance.clear();
         // The rows are used again, so the cards gained in the last game have to go first
@@ -703,7 +709,36 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setTextOrHide(buysView, "" + buys);
         buysView.setContentDescription(buysText);
         setTextOrHide((TextView) turnBar.findViewById(R.id.turnCoins), coins);
-        setTextOrHide((TextView) findViewById(R.id.turnEffects), effects);
+        String warning = getEndWarning();
+        setTextOrHide((TextView) findViewById(R.id.turnEffects), effects.isEmpty() || warning.isEmpty() ? effects + warning : effects + "\n" + warning);
+    }
+
+    /** Provinces or Colonies that are left with this many cards, or fewer, bring the end of the game near */
+    private static final int FEW_LEFT = 3;
+
+    /**
+     * @return a warning that the game can end soon, or "": when few Provinces or Colonies are left, or one more empty
+     *         pile would end it
+     */
+    private String getEndWarning() {
+        ArrayList<String> reasons = new ArrayList<String>();
+        for (MyCard card : GameTableViews.cardsInPlay) {
+            boolean province = card.originalSafeName.equals(Cards.province.getSafeName());
+            if (!province && !card.originalSafeName.equals(Cards.colony.getSafeName()))
+                continue;
+            int left = lastSupplySizes != null && card.id < lastSupplySizes.length ? lastSupplySizes[card.id] : FEW_LEFT + 1;
+            if (left > 0 && left <= FEW_LEFT)
+                reasons.add(getResources().getQuantityString(province ? R.plurals.end_provinces : R.plurals.end_colonies, left, left));
+        }
+        if (emptyPiles.length > 0 && emptyPiles.length >= pilesToEnd - 1) {
+            ArrayList<String> names = new ArrayList<String>();
+            for (int pile : emptyPiles) {
+                if (pile >= 0 && pile < GameTableViews.cardsInPlay.size())
+                    names.add(GameTableViews.cardsInPlay.get(pile).name);
+            }
+            reasons.add(top.getString(R.string.end_piles, emptyPiles.length, pilesToEnd, TextUtils.join(", ", names)));
+        }
+        return reasons.isEmpty() ? "" : top.getString(R.string.end_warning, TextUtils.join(" \u00b7 ", reasons));
     }
 
     private static void setTextOrHide(TextView view, String text) {
@@ -1474,6 +1509,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         players.notifyDataSetChanged();
         if (gs.myDeck != null) // not in a status that is only for the log
             setPiles(gs.myDeck, gs.myDiscard, gs.trashPile);
+        if (gs.emptyPiles != null) {
+            emptyPiles = gs.emptyPiles;
+            pilesToEnd = gs.pilesToEnd;
+        }
         if (gs.realNames != null)
             realNames = gs.realNames;
 

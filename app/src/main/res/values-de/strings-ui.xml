@@ -299,6 +299,8 @@
     <string name="pile_deck">Nachziehstapel (%1$s)</string>
     <string name="pile_discard">Ablagestapel (%1$s)</string>
     <string name="pile_trash">Müll (%1$s)</string>
+    <string name="end_warning">Das Spiel kann bald enden: %1$s</string>
+    <string name="end_piles">%1$d von %2$d Stapeln leer (%3$s)</string>
     <string name="replay">Nochmal spielen</string>
     <string name="restart_menu">Spiel neu starten</string>
     <string name="restart_confirm">Dieses Spiel mit denselben Karten und Spielern neu beginnen? Das laufende Spiel endet.</string>

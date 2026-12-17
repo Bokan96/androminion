@@ -15,4 +15,12 @@
     </plurals>
     <!-- The turns and the cards of a player on the score screen -->
     <string name="final_details">%1$s, %2$s.</string>
+    <plurals name="end_provinces">
+        <item quantity="one">noch %d Provinz</item>
+        <item quantity="other">noch %d Provinzen</item>
+    </plurals>
+    <plurals name="end_colonies">
+        <item quantity="one">noch %d Kolonie</item>
+        <item quantity="other">noch %d Kolonien</item>
+    </plurals>
 </resources>

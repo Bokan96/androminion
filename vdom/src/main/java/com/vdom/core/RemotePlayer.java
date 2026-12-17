@@ -383,6 +383,22 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         return new Event(EType.STATUS).setObject(new EventObject(gs));
     }
 
+    /** @return the empty supply piles, a pile of several cards once, as Game.emptyPiles() counts them */
+    private int[] getEmptyPiles(Game game) {
+        ArrayList<CardPile> counted = new ArrayList<CardPile>();
+        ArrayList<Integer> empty = new ArrayList<Integer>();
+        for (CardPile pile : game.piles.values()) {
+            if (pile.getCount() <= 0 && pile.isSupply() && !counted.contains(pile)) {
+                counted.add(pile);
+                empty.add(cardToInt(pile.placeholderCard()));
+            }
+        }
+        int[] result = new int[empty.size()];
+        for (int i = 0; i < result.length; i++)
+            result[i] = empty.get(i);
+        return result;
+    }
+
     public Event fullStatusPacket(MoveContext context, Player player, boolean isFinal) {
         if (player == null)
             player = context.getPlayer();
@@ -609,6 +625,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setCrypt(getSetAsideColumnCardInts(player.crypt, Cards.crypt))
                 .setBlackMarket(arrayListToIntArr(player.game.GetBlackMarketPile()))
                 .setTrash(arrayListToIntArr(player.game.GetTrashPile()))
+                .setEmptyPiles(getEmptyPiles(context.game), Game.numPlayers > 4 ? 4 : 3)
                 // Always the human player's own piles, also during the turns of others. Sorted copies, the piles stay as they are.
                 .setMyDeck(cardArrToIntArr(deck.sort(new Util.CardHandComparator())))
                 .setMyDiscard(cardArrToIntArr(discard.sort(new Util.CardHandComparator())));

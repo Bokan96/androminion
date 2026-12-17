@@ -213,6 +213,8 @@
     <string name="pile_deck">牌堆（%1$s）</string>
     <string name="pile_discard">弃牌堆（%1$s）</string>
     <string name="pile_trash">废弃堆 (%1$s)</string>
+    <string name="end_warning">游戏可能即将结束：%1$s</string>
+    <string name="end_piles">已空牌堆 %1$d/%2$d（%3$s）</string>
     <string name="replay">再玩一次</string>
     <string name="restart_menu">重新开始游戏</string>
     <string name="restart_confirm">用相同的卡片和玩家重新开始这局游戏？当前游戏将结束。</string>

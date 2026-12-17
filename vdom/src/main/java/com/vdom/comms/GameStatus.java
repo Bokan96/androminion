@@ -49,6 +49,9 @@ public class GameStatus implements Serializable {
     public int[] myArchive;
     public int[] myCrypt;
     public int[] trashPile;
+    /** The empty supply piles, each once, and how many end the game, see Game.checkGameOver() */
+    public int[] emptyPiles;
+    public int pilesToEnd;
     /** Your own deck, sorted so that its order stays secret, and your own discard pile. Null in a status for the log only. */
     public int[] myDeck;
     public int[] myDiscard;
@@ -159,6 +162,7 @@ public class GameStatus implements Serializable {
     public GameStatus setCardCostModifier(int i) {cardCostModifier = i; return this;}
     public GameStatus setPotions(int i) {potions = i; return this;}
     public GameStatus setTrash(int[] is) {trashPile = is; return this;}
+    public GameStatus setEmptyPiles(int[] is, int toEnd) {emptyPiles = is; pilesToEnd = toEnd; return this;}
     public GameStatus setMyDeck(int[] is) {myDeck = is; return this;}
     public GameStatus setMyDiscard(int[] is) {myDiscard = is; return this;}
     public GameStatus setPointsHistory(int[][] is) {pointsHistory = is; return this;}
