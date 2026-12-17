@@ -227,6 +227,8 @@
     <string name="accept">Aceptar</string>
     <string name="order_cards_summary">Arrastra las cartas para cambiar su orden.</string>
     <string name="arrange_cards_summary">Arrastra las cartas para cambiar su orden, descartarlas o eliminarlas.</string>
+    <string name="arrange_lookout_summary">Arrastra una carta a eliminadas y otra a descartes. La última vuelve a tu mazo.</string>
+    <string name="arrange_cartographer_summary">Arrastra las cartas que quieras descartar. Ordena las demás, la de arriba primero.</string>
     <string name="discard_notice">%1$s: descarta</string>
     <string name="trash_notice">%1$s: elimina</string>
     <string name="blackMarket_header">M. Negro:</string>

@@ -73,6 +73,8 @@
 <!--         <string name="order_cards_summary">Drag/drop\nthe cards to\nrearrange\ntheir order.</string> -->
         <string name="order_cards_summary">Перетащите карты, чтобы изменить их порядок.</string>
         <string name="arrange_cards_summary">Перетащите карты, чтобы изменить порядок, сбросить их или выкинуть.</string>
+        <string name="arrange_lookout_summary">Перетащите одну карту на свалку и одну в сброс. Последняя вернётся на колоду.</string>
+        <string name="arrange_cartographer_summary">Перетащите карты, которые хотите сбросить. Остальные расположите по порядку, верхняя первой.</string>
         <string name="discard_notice">%1$s: сброс</string>
         <string name="trash_notice">%1$s: выкинуто</string>
 	

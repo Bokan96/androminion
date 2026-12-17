@@ -24,12 +24,17 @@ import com.vdom.comms.MyCard;
 import com.vdom.core.IndirectPlayer;
 
 /**
- * Three places for cards next to each other: to discard, to put back on the deck, and to trash. All cards start on the
- * deck, and the player drags them around. Holding a card without moving it shows its details.
+ * Three places for cards next to each other: to discard, to put back on the deck, and to trash, or only the first two.
+ * All cards start on the deck, and the player drags them around. Holding a card without moving it shows its details.
  */
 public class ArrangeCardsArea extends ViewGroup {
     /** The places from left to right */
-    private static final int DISCARD = 0, DECK = 1, TRASH = 2, PLACES = 3;
+    private static final int DISCARD = 0, DECK = 1, TRASH = 2;
+    /** The number of places: 3, or 2 without the trash */
+    private int placeCount = 3;
+    /** How many cards have to be trashed and discarded, or -1 for any number */
+    private int toTrash = -1, toDiscard = -1;
+    private Runnable onChange;
 
     private static final int MAX_WIDTH_DP = 480;
     private static final int MAX_CARD_DP = 96;
@@ -43,7 +48,7 @@ public class ArrangeCardsArea extends ViewGroup {
     private final int outlineColor, activeColor;
     private final CardGroup group;
 
-    private final TextView[] titles = new TextView[PLACES];
+    private final TextView[] titles = new TextView[3];
     private final List<CardView> cards = new ArrayList<CardView>();
     /** The cards in every place, from top to bottom */
     private final List<List<CardView>> places = new ArrayList<List<CardView>>();
@@ -72,7 +77,7 @@ public class ArrangeCardsArea extends ViewGroup {
                 .setLayout(CardView.hasPictures(context) ? CardGroup.Layout.HAND_PICTURE : CardGroup.Layout.HAND);
 
         int[] texts = { R.string.discard, R.string.top_of_deck, R.string.trash };
-        for (int place = 0; place < PLACES; place++) {
+        for (int place = 0; place < titles.length; place++) {
             places.add(new ArrayList<CardView>());
             TextView title = new TextView(context);
             title.setTextAppearance(context, R.style.TextAppearance_Tabletop_Header);
@@ -89,6 +94,28 @@ public class ArrangeCardsArea extends ViewGroup {
         return value.data;
     }
 
+    /** For cards that can't trash, e.g. Cartographer. Call this before adding the cards. */
+    public void setWithoutTrash() {
+        placeCount = 2;
+        removeView(titles[TRASH]);
+    }
+
+    /** For cards that trash and discard a certain number of cards, e.g. Lookout */
+    public void setLimits(int toTrash, int toDiscard) {
+        this.toTrash = toTrash;
+        this.toDiscard = toDiscard;
+    }
+
+    /** @param onChange is told when a card has been moved */
+    public void setOnChangeListener(Runnable onChange) {
+        this.onChange = onChange;
+    }
+
+    /** @return whether the cards are where the card that looks at them allows */
+    public boolean isComplete() {
+        return (toTrash < 0 || places.get(TRASH).size() == toTrash) && (toDiscard < 0 || places.get(DISCARD).size() == toDiscard);
+    }
+
     /** The first card is the top card of the deck. */
     public void addCard(MyCard card) {
         CardView view = new CardView(getContext(), group, card);
@@ -99,7 +126,7 @@ public class ArrangeCardsArea extends ViewGroup {
 
     /** @return see IndirectPlayer.arrangeCards() */
     public int[] getArrangement() {
-        int[] result = new int[cards.size() + PLACES - 1];
+        int[] result = new int[cards.size() + 2];
         int i = 0;
         for (int place : new int[] { TRASH, DISCARD, DECK }) {
             if (place != TRASH)
@@ -117,14 +144,14 @@ public class ArrangeCardsArea extends ViewGroup {
         int available = MeasureSpec.getSize(widthMeasureSpec);
         int width = Math.min(available, Math.round(MAX_WIDTH_DP * density));
         left = (available - width) / 2;
-        placeWidth = (width - (PLACES - 1) * gap) / PLACES;
+        placeWidth = (width - (placeCount - 1) * gap) / placeCount;
         cardWidth = Math.min(placeWidth - 2 * gap, Math.round(MAX_CARD_DP * density));
 
         int unlimited = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
         titleHeight = 0;
-        for (TextView title : titles) {
-            title.measure(MeasureSpec.makeMeasureSpec(placeWidth - gap, MeasureSpec.EXACTLY), unlimited);
-            titleHeight = Math.max(titleHeight, title.getMeasuredHeight());
+        for (int place = 0; place < placeCount; place++) {
+            titles[place].measure(MeasureSpec.makeMeasureSpec(placeWidth - gap, MeasureSpec.EXACTLY), unlimited);
+            titleHeight = Math.max(titleHeight, titles[place].getMeasuredHeight());
         }
         cardHeight = 0;
         for (CardView card : cards) {
@@ -145,7 +172,7 @@ public class ArrangeCardsArea extends ViewGroup {
 
     @Override
     protected void onLayout(boolean changed, int l, int t, int r, int b) {
-        for (int place = 0; place < PLACES; place++)
+        for (int place = 0; place < placeCount; place++)
             titles[place].layout(getLeft(place) + gap / 2, gap, getLeft(place) + placeWidth - gap / 2, gap + titles[place].getMeasuredHeight());
         for (CardView card : cards)
             card.layout(0, 0, card.getMeasuredWidth(), card.getMeasuredHeight()); // the rest is done with the translation
@@ -154,7 +181,7 @@ public class ArrangeCardsArea extends ViewGroup {
 
     /** Moves all cards to their place, except for the one under the finger. */
     private void moveCards(boolean animated) {
-        for (int place = 0; place < PLACES; place++) {
+        for (int place = 0; place < placeCount; place++) {
             for (CardView card : places.get(place)) {
                 if (dragging && card == touched)
                     continue;
@@ -174,7 +201,7 @@ public class ArrangeCardsArea extends ViewGroup {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        for (int place = 0; place < PLACES; place++) {
+        for (int place = 0; place < placeCount; place++) {
             boolean active = dragging && places.get(place).contains(touched);
             outline.setColor(active ? activeColor : outlineColor);
             outline.setAlpha(active ? 255 : 110);
@@ -247,7 +274,7 @@ public class ArrangeCardsArea extends ViewGroup {
         touched.setTranslationY(startY + y);
 
         float middleX = touched.getTranslationX() + cardWidth / 2f, middleY = touched.getTranslationY() + cardHeight / 2f;
-        int place = Math.max(0, Math.min(PLACES - 1, (int) Math.floor((middleX - left + gap / 2f) / (placeWidth + gap))));
+        int place = Math.max(0, Math.min(placeCount - 1, (int) Math.floor((middleX - left + gap / 2f) / (placeWidth + gap))));
         for (List<CardView> list : places)
             list.remove(touched);
         List<CardView> target = places.get(place);
@@ -262,6 +289,8 @@ public class ArrangeCardsArea extends ViewGroup {
         setTranslationZ(0);
         SoundEffects.play(getContext(), SoundEffects.Sound.SELECT);
         moveCards(true);
+        if (onChange != null)
+            onChange.run();
     }
 
     @Override

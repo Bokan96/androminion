@@ -4,25 +4,44 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import android.widget.TextView;
+
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
+import com.vdom.api.Card;
+import com.vdom.core.Cards;
 import com.vdom.comms.Event;
 import com.vdom.comms.Event.EventObject;
 
 /**
- * Lets the player decide which cards to discard, to trash and to put back on the deck, e.g. for Sentry.
+ * Lets the player decide which cards to discard, to trash and to put back on the deck: for Sentry, Lookout and
+ * Cartographer. Cartographer can't trash, and Lookout trashes exactly one card and discards exactly one.
  */
 public class ArrangeCardsView extends BottomInputView {
     private static final String TAG = "ArrangeCardsView";
 
-    /** @param cards indices into the cards in play */
-    public ArrangeCardsView(GameActivity top, String header, int[] cards) {
-        super(top, header); // calls makeContentView
+    /**
+     * @param card the card that looks at the cards
+     * @param cards indices into the cards in play
+     */
+    public ArrangeCardsView(GameActivity top, Card card, int[] cards) {
+        super(top, Strings.getCardName(card)); // calls makeContentView
         setClipChildren(false); // the cards can be dragged over the edge
         final ArrangeCardsArea area = (ArrangeCardsArea) findViewById(R.id.arrangeArea);
-        for (int card : cards)
-            area.addCard(GameTableViews.intToMyCard(card));
-        findViewById(R.id.accept).setOnClickListener(v -> {
+        final View accept = findViewById(R.id.accept);
+        TextView summary = (TextView) findViewById(R.id.arrangeSummary);
+        if (card.equals(Cards.lookout)) {
+            summary.setText(R.string.arrange_lookout_summary);
+            area.setLimits(1, Math.min(1, cards.length - 1));
+        } else if (card.equals(Cards.cartographer)) {
+            summary.setText(R.string.arrange_cartographer_summary);
+            area.setWithoutTrash();
+        }
+        for (int c : cards)
+            area.addCard(GameTableViews.intToMyCard(c));
+        area.setOnChangeListener(() -> accept.setEnabled(area.isComplete()));
+        accept.setEnabled(area.isComplete());
+        accept.setOnClickListener(v -> {
             ((ViewGroup) getParent()).removeView(this);
             top.handle(new Event(Event.EType.CARDARRANGEMENT).setObject(new EventObject(area.getArrangement())));
         });

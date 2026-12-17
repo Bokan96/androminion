@@ -253,6 +253,8 @@
     <string name="accept">Accept</string>
     <string name="order_cards_summary">Drag the cards to change their order.</string>
     <string name="arrange_cards_summary">Drag the cards to reorder, discard or trash them.</string>
+    <string name="arrange_lookout_summary">Drag one card to the trash and one to the discard pile. The last one goes back on your deck.</string>
+    <string name="arrange_cartographer_summary">Drag the cards you want to discard. Put the others in order, the top card first.</string>
     <string name="discard_notice">%1$s discarded:</string>
     <string name="trash_notice">%1$s trashed:</string>
     <string name="blackMarket_header">Bl. Market:</string>

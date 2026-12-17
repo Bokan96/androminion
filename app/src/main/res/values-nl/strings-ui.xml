@@ -71,6 +71,8 @@
 	<string name="accept">Accepteer</string>
 	<string name="order_cards_summary">Sleep de kaarten om hun volgorde te veranderen.</string>
 	<string name="arrange_cards_summary">Sleep de kaarten om hun volgorde te veranderen, ze af te leggen of te vernietigen.</string>
+	<string name="arrange_lookout_summary">Sleep één kaart naar de vuilnis en één naar de aflegstapel. De laatste gaat terug op je trekstapel.</string>
+	<string name="arrange_cartographer_summary">Sleep de kaarten die je wilt afleggen. Leg de andere in volgorde, de bovenste eerst.</string>
 	<string name="discard_notice">%1$s: afgelegd</string>
 	<string name="trash_notice">%1$s: vernietigd</string>
 	<string name="stats_menu">Statistieken</string>

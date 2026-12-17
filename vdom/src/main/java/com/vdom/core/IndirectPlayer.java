@@ -641,6 +641,11 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if (positions == null) {
             return super.sentry_arrangeCards(context, cards);
         }
+        return toArrangement(cards, positions);
+    }
+
+    /** @param positions see arrangeCards() */
+    private static CardArrangement toArrangement(Card[] cards, int[] positions) {
         CardArrangement result = new CardArrangement();
         List<List<Card>> places = Arrays.asList(result.trash, result.discard, result.deck);
         int place = 0;
@@ -651,6 +656,26 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
                 places.get(place).add(cards[position]);
         }
         return result;
+    }
+
+    /**
+     * Lookout and Cartographer ask twice, but the player decides about all cards at once, as with Sentry. The second
+     * answer is kept from the first question. It is null if the player was asked the old way, e.g. when a game saved
+     * before is continued.
+     */
+    private CardArrangement lookoutArrangement;
+    private Card[] cartographerOrder;
+
+    /** @return whether both have the same cards, in any order */
+    private static boolean sameCards(Card[] a, Card[] b) {
+        if (a.length != b.length)
+            return false;
+        List<Card> rest = new ArrayList<Card>(Arrays.asList(b));
+        for (Card card : a) {
+            if (!rest.remove(card))
+                return false;
+        }
+        return true;
     }
 
     @Override
@@ -1261,6 +1286,15 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(context.isQuickPlay() && shouldAutoPlay_lookout_cardToTrash(context, cards)) {
             return super.lookout_cardToTrash(context, cards);
         }
+        lookoutArrangement = null;
+        int[] positions = arrangeCards(context, Cards.lookout, cardArrToIntArr(cards));
+        if (positions != null) {
+            CardArrangement arrangement = toArrangement(cards, positions);
+            if (arrangement.trash.size() == 1 && arrangement.discard.size() == 1) {
+                lookoutArrangement = arrangement;
+                return arrangement.trash.get(0);
+            }
+        }
         Object[] options = new Object[1 + cards.length];
         options[0] = ActionType.TRASH;
         for (int i = 0; i < cards.length; i++) {
@@ -1275,6 +1309,10 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(context.isQuickPlay() && shouldAutoPlay_lookout_cardToDiscard(context, cards)) {
             return super.lookout_cardToDiscard(context, cards);
         }
+        CardArrangement arrangement = lookoutArrangement;
+        lookoutArrangement = null;
+        if (arrangement != null && Arrays.asList(cards).contains(arrangement.discard.get(0)))
+            return arrangement.discard.get(0);
         Object[] options = new Object[1 + cards.length];
         options[0] = ActionType.DISCARD;
         for (int i = 0; i < cards.length; i++) {
@@ -2012,6 +2050,15 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(cards == null || cards.length == 0) {
             return cards;
         }
+        cartographerOrder = null;
+        int[] positions = arrangeCards(context, Cards.cartographer, cardArrToIntArr(cards));
+        if (positions != null) {
+            CardArrangement arrangement = toArrangement(cards, positions);
+            if (arrangement.trash.isEmpty()) {
+                cartographerOrder = arrangement.deck.toArray(new Card[0]); // the top card first, as cartographer_cardOrder() returns it
+                return arrangement.discard.toArray(new Card[0]);
+            }
+        }
         ArrayList<Card> options = new ArrayList<Card>();
         options.add(null);
         for (Card c : cards)
@@ -2034,6 +2081,10 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(context.isQuickPlay() && shouldAutoPlay_cartographer_cardOrder(context, cards)) {
             return super.cartographer_cardOrder(context, cards);
         }
+        Card[] arranged = cartographerOrder;
+        cartographerOrder = null;
+        if (arranged != null && sameCards(arranged, cards))
+            return arranged;
         ArrayList<Card> orderedCards = new ArrayList<Card>();
         int[] order = orderCards(context, cardArrToIntArr(cards));
         for (int i : order)

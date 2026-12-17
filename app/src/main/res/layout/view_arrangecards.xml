@@ -10,6 +10,7 @@
     android:paddingRight="16dp" >
 
     <TextView
+        android:id="@+id/arrangeSummary"
         style="@style/style_actiontext"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

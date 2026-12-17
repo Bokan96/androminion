@@ -226,6 +226,8 @@
     <string name="accept">Accepter</string>
     <string name="order_cards_summary">Faites glisser les cartes pour changer leur ordre.</string>
     <string name="arrange_cards_summary">Faites glisser les cartes pour changer leur ordre, les défausser ou les écarter.</string>
+    <string name="arrange_lookout_summary">Glissez une carte au rebut et une dans la défausse. La dernière retourne sur votre pioche.</string>
+    <string name="arrange_cartographer_summary">Glissez les cartes à défausser. Ordonnez les autres, celle du dessus en premier.</string>
     <string name="discard_notice">%1$s : défausse</string>
     <string name="trash_notice">%1$s : écarte</string>
     <string name="blackMarket_header">Marché noir:</string>

@@ -1285,7 +1285,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      */
     public void arrangeCards(Card cardResponsible, int[] cards) {
         HapticFeedback.vibrate(getContext(),AlertType.SELECT);
-        new ArrangeCardsView(top, Strings.getCardName(cardResponsible), cards);
+        new ArrangeCardsView(top, cardResponsible, cards);
     }
 
     /**

@@ -182,6 +182,8 @@
     <string name="accept">Prihvati</string>
     <string name="order_cards_summary">Prevucite karte da biste promenili redosled.</string>
     <string name="arrange_cards_summary">Prevucite karte da biste promenili redosled, odbacili ih ili eliminisali.</string>
+    <string name="arrange_lookout_summary">Prevucite jednu kartu u eliminisane i jednu u odbačene. Poslednja se vraća na vaš špil.</string>
+    <string name="arrange_cartographer_summary">Prevucite karte koje želite da odbacite. Ostale poređajte, gornja karta prva.</string>
     <string name="discard_notice">%1$s: odbacuje</string>
     <string name="trash_notice">%1$s: eliminiše</string>
     <string name="blackMarket_header">Crna berza:</string>
