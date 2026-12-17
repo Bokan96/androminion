@@ -128,7 +128,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private boolean gotQuit = false;
 	private static long lastLostConnection = 0;
 
-	public static final String DEFAULT_NAME = "You";
 
 	private String name; // Name the player has in the game
 	private final boolean DEBUGGING = false;
@@ -182,7 +181,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			}
 		});
 
-		name = prefs.getString("name", DEFAULT_NAME);
+		name = prefs.getString("name", "").trim();
+		if (name.isEmpty())
+			name = getString(R.string.you);
 		appearance = getAppearance();
 
 		GameRecord.setFile(getSavedGame(this));

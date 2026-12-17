@@ -29,6 +29,7 @@
 
 	<string name="name_pref_title">Nombre</string>
 	<string name="name_pref_summary">Como se ve tu nombre en el juego</string>
+	<string name="name_pref_taken">Un jugador del ordenador ya se llama así</string>
 	<string name="pref_theme_title">Tema del app</string>
 	<string-array name="theme_names">
 		<item>Oscuro</item>

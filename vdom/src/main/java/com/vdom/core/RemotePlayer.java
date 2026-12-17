@@ -727,7 +727,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     private void achievement(MoveContext context, String achievement) {
         MoveContext statusContext = curContext == null ? context : curContext;
-        if (restoring) { // the player already has it
+        if (restoring || Game.tested) { // the player already has it, or it would be too easy
             matchToCardsInPlay(statusContext, playedCardsUi, playedCardsUiNew); // as in fullStatusPacket()
             return;
         }
@@ -1037,7 +1037,13 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 achievement(context, "3or4players10provinces");
             }
             int vp = this.getVPs();
-            if(vp >= 100) {
+            boolean won = Game.numPlayers > 1;
+            for(Player opp : context.game.getPlayersInTurnOrder()) {
+                if(opp != this && (opp.getVPs() > vp || opp.getVPs() == vp && opp.getTurnCount() < getTurnCount())) {
+                    won = false;
+                }
+            }
+            if(won && vp >= 100) {
                 achievement(context, "score100");
                 
                 // without Prosperity?
@@ -1058,21 +1064,16 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                     achievement(context, "score100withoutProsperity");
                 }
             }
-            if(vp >= 500) {
+            if(won && vp >= 500) {
                 achievement(context, "score500");
             }
             boolean beatBy50 = true;
             boolean skunk = false;
             boolean beatBy1 = false;
             boolean equalVp = false;
-            boolean mostVp = true;
             for(Player opp : context.game.getPlayersInTurnOrder()) {
                 if(opp != this) {
                     int oppVP = opp.getVPs();
-                    if(oppVP > vp) {
-                        mostVp = false;
-                    }
-
                     if(oppVP <= 0) {
                         skunk = true;
                     }
@@ -1082,25 +1083,25 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                     if(vp == oppVP + 1) {
                         beatBy1 = true;
                     }
-                    if(vp < oppVP + 50) {
+                    if(vp <= oppVP + 50) {
                         beatBy50 = false;
                     }
                 }
             }
-            if(mostVp && beatBy50 && !equalVp && Game.numPlayers > 1) {
+            if(won && beatBy50) {
                 achievement(context, "score50more");
             }
-            if(mostVp && skunk) {
+            if(won && skunk) {
                 achievement(context, "skunk");
             }
-            if(mostVp && beatBy1 && !equalVp) {
+            if(won && beatBy1 && !equalVp) {
                 achievement(context, "score1more");
             }
 
-            if(mostVp && !achievementSingleCardFailed) {
+            if(won && !achievementSingleCardFailed) {
                 achievement(context, "singlecard");
             }
-            if(mostVp && curses == 13) {
+            if(won && curses == 13) {
                 achievement(context, "13curses");
             }
             // no cards left in the Supply
@@ -1112,7 +1113,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                     break;
                 }
             }
-            if(mostVp && allEmpty) {
+            if(won && allEmpty) {
                 achievement(context, "allEmpty");
             }
 
@@ -1131,7 +1132,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                     achievement(context, "2tacticians");
             }
         } else if (eventType == EventType.OverpayForCard) {
-            if (context != null && context.overpayAmount >= 10) {
+            if (context != null && context.getPlayer() == this && context.overpayAmount >= 10) {
                 achievement(context, "overpayby10ormore");
             }
         } else if (eventType == EventType.GuildsTokenObtained) {

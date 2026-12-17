@@ -18,6 +18,7 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -33,6 +34,7 @@ import androidx.preference.PreferenceGroupAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.SoundEffects;
@@ -76,6 +78,19 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                     return true;
                 });
             }
+        }
+
+        EditTextPreference name = findPreference("name");
+        if (name != null) {
+            name.setOnPreferenceChangeListener((p, value) -> {
+                String newName = value.toString().trim();
+                if (!Achievements.isHumanPlayer(newName)) {
+                    Toast.makeText(getContext(), R.string.name_pref_taken, Toast.LENGTH_LONG).show();
+                    return false;
+                }
+                name.setText(newName.isEmpty() ? getString(R.string.you) : newName);
+                return false; // it has been saved without the spaces
+            });
         }
 
         Preference englishNames = findPreference("showenglishnames");

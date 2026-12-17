@@ -29,6 +29,7 @@
 
 	<string name="name_pref_title">Ime</string>
 	<string name="name_pref_summary">Ime koje se prikazuje u igri</string>
+	<string name="name_pref_taken">Računarski igrač već ima to ime</string>
 	<string name="pref_theme_title">Tema</string>
 	<string-array name="theme_names">
 		<item>Tamna</item>

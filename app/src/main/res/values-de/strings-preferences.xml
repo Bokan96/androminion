@@ -29,6 +29,7 @@
 
 	<string name="name_pref_title">Name</string>
 	<string name="name_pref_summary">Dein Name im Spiel</string>
+	<string name="name_pref_taken">So heißt ein Computerspieler</string>
 	<string name="pref_theme_title">Design</string>
 	<string-array name="theme_names">
 		<item>Dunkel</item>

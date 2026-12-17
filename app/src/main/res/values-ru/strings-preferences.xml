@@ -27,6 +27,7 @@
 	<string name="userlang_default">Как в системе</string>
 
     <string name="name_pref_summary">Введите свой никнейм</string>
+    <string name="name_pref_taken">Так зовут компьютерного игрока</string>
     <string name="name_pref_title">Имя</string>
     <string name="vibescreen_pref_title">Вибрация</string>
 

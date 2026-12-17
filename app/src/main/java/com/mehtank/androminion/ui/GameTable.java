@@ -48,6 +48,7 @@ import com.vdom.comms.Event.EventObject;
 import com.vdom.comms.GameStatus;
 import com.vdom.comms.MyCard;
 import com.vdom.comms.SelectCardOptions;
+import com.vdom.core.Game;
 import com.vdom.core.Type;
 import com.vdom.comms.SelectCardOptions.PickType;
 
@@ -1217,7 +1218,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 for(int i=0; i < players.getCount(); i++) {
                     pl.add(gs.realNames[i]);
                 }
-                achievements.gameOver(pl, winners);
+                if (!Game.tested)
+                    achievements.gameOver(pl, winners);
             }
         }
         catch(Exception e) {

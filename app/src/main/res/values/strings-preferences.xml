@@ -29,6 +29,7 @@
 
 	<string name="name_pref_title">Nickname</string>
 	<string name="name_pref_summary">Your display name in game</string>
+	<string name="name_pref_taken">A computer player has this name</string>
 	<string name="pref_theme_title">Theme</string>
 	<string-array name="theme_names">
 		<item>Dark</item>

@@ -45,6 +45,7 @@
         <activity
             android:name=".activities.GameActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|fontScale|uiMode"
+            android:launchMode="singleTop"
             android:screenOrientation="portrait" />
         <activity android:name=".activities.StartGameActivity" >
             <meta-data

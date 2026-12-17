@@ -29,6 +29,7 @@
 
 	<string name="name_pref_title">Nom</string>
 	<string name="name_pref_summary">Entrez votre pseudo</string>
+	<string name="name_pref_taken">Un joueur de l\'ordinateur porte ce nom</string>
 	<string name="pref_theme_title">Thème de l\'interface</string>
 	<string-array name="theme_names">
 		<item>Sombre</item>

@@ -275,14 +275,16 @@ public class CardImplProsperity extends CardImpl {
                 } else {
                     player.discard(treasureCardFound, this, context);
                 }
-            } else if (equals(Cards.venture)) {
-                treasureCardFound.play(game, context, false);
             }
         }
 
         while (!toDiscard.isEmpty()) {
             // Needs the context: discarding can trigger reactions such as Faithful Hound
             player.discard(toDiscard.remove(0), this, context);
+        }
+
+        if (treasureCardFound != null && equals(Cards.venture)) {
+            treasureCardFound.play(game, context, false);
         }
     }
     

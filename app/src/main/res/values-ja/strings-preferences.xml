@@ -28,6 +28,7 @@
 	<string name="userlang_default">システムの設定</string>
 
     <string name="name_pref_summary">ニックネームを入力</string>
+    <string name="name_pref_taken">コンピュータプレイヤーと同じ名前です</string>
     <string name="name_pref_title">名前</string>
     <string name="pref_theme_title">テーマ</string>
     <string-array name="theme_names">

@@ -19,7 +19,7 @@ public class ThisApplication extends Application
 	private static final String[] OLD_SETTINGS = { "quick_play", "action_chains", "suppress_redundant_reactions", "mask_names", "clickvibeon",
 			"actionvibeon", "turnvibeon", "gamevibeon", "one_turn_logs", "game_over_castle_details", "game_over_vp_token_details", "enable_logging",
 			"bm_split_piles", "bmOnlyCardsFromUsedExpansions", "errata_masquerade", "errata_mine", "errata_moneylender", "errata_throneroom",
-			"errata_shuffling", "errata_possessor_tokens" };
+			"errata_shuffling", "errata_possessor_tokens", "chatvibeon", "show_action_bar", "show_game_log", "exitonback", "autodownload" };
 
 	/** The player may have chosen something in an older version that doesn't exist any more. */
 	private void replaceOldSettings() {

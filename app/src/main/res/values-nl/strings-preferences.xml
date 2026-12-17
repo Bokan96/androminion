@@ -27,6 +27,7 @@
 	<string name="userlang_default">Systeemtaal</string>
 
     <string name="name_pref_summary">Voer je bijnaam in</string>
+    <string name="name_pref_taken">Een computerspeler heeft deze naam</string>
     <string name="name_pref_title">Naam</string>
     <string name="vibescreen_pref_title">Trillen</string>
 

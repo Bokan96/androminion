@@ -65,6 +65,8 @@ public class Achievements {
     public String[] text = new String[KEYS.length];
     boolean[] achievementsDone = new boolean[KEYS.length];
 
+    private static final String[] AI_PLAYERS = { "Chuck", "Drew", "Earl", "Mary", "Patrick", "Sarah" };
+
     public static final String WIN_STREAK_PLAYER_KEY = "win_streak_player";
     public static final String WIN_STREAK_COUNT_KEY = "win_streak_count";
 
@@ -298,10 +300,11 @@ public class Achievements {
     }
 
     public static boolean isHumanPlayer(String s) {
-        if(!s.equals("Mary") && !s.equals("Sarah") && !s.equals("Earl") && !s.equals("Drew") && !s.equals("Chuck") && !s.equals("Patrick")) {
-            return true;
+        for (String name : AI_PLAYERS) {
+            if (name.equalsIgnoreCase(s))
+                return false;
         }
-        return false;
+        return true;
     }
 
     public AchievementsAdapter getNewAchievementsAdapter() {

@@ -39,6 +39,8 @@ import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
 import com.vdom.core.PlayerSupplyToken;
+import com.vdom.core.Type;
+
 /**
  * Corresponds to a single card that is visible on the 'table'
  *
@@ -70,8 +72,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private int specialBorderColor;
     private Context top;
     private boolean hideCountLeft;
-    private String showimages;
-    private boolean wikilink;
 
     private int[][] currentTokens;
     private int[] currentPerPlayerTokens;
@@ -135,10 +135,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         this.parent = parent;
         this.top = context;
 
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         layout = parent != null ? parent.getLayout() : CardGroup.Layout.WIDE;
-        showimages = prefs.getString("showimages", context.getString(R.string.showimages_pref_default));
-        wikilink = prefs.getBoolean("wikilink", false);
 
         LayoutInflater.from(context).inflate(layout.id, this, true);
 
@@ -634,19 +631,22 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
         MyCard card = cardView.getCard();
         boolean isEnglish = "en".equals(getResources().getConfiguration().locale.getLanguage());
-        boolean showEnglishName = !isEnglish && PreferenceManager.getDefaultSharedPreferences(getContext()).getBoolean("showenglishnames", false);
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
+        String details = prefs.getString("showimages", getContext().getString(R.string.showimages_pref_default)); // see showimages_keys
+        boolean wikilink = prefs.getBoolean("wikilink", false);
+        boolean showEnglishName = !isEnglish && prefs.getBoolean("showenglishnames", false);
         String englishName = null;
         if (wikilink || showEnglishName) {
             int cardNameStringId = getId(card.originalSafeName + "_name", R.string.class);
             englishName = getLocaleStringResource(new Locale("en"), cardNameStringId, getContext());
         }
 
-        Drawable image = "Text".equals(showimages) ? null : loadCardImage(card);
+        Drawable image = "Desc".equals(details) ? null : loadCardImage(card);
         // The name is on the image, but in English
         String name = image != null && isEnglish ? null : showEnglishName ? card.name + " (" + englishName + ")" : card.name;
 
         String type = null, text = "";
-        if (image == null || "Both".equals(showimages)) {
+        if (image == null || "Both".equals(details)) {
             type = GetCardTypeString(card);
             if (card.expansion != null && card.expansion.length() != 0)
                 type += " (" + Strings.getCardExpansion(Cards.cardNameToCard.get(card.originalSafeName)) + ")";
@@ -972,6 +972,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             cardType += context.getString(R.string.type_hex);
         } else if (c.isState) {
             cardType += context.getString(R.string.type_state);
+        } else if (Cards.cardNameToCard.get(c.originalSafeName) != null && Cards.cardNameToCard.get(c.originalSafeName).is(Type.Artifact)) {
+            cardType += context.getString(R.string.type_artifact);
         } else if (c.name.equalsIgnoreCase("hovel")) {
             cardType += context.getString(R.string.type_reaction) + " - " + context.getString(R.string.type_shelter);
         } else if (c.isCurse) {

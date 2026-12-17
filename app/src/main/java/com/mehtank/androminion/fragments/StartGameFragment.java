@@ -150,14 +150,14 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	// Options & Co
 	SharedPreferences mPrefs;
-	boolean mMultiplayer = false;
+	private String mBasis;
 	String[] mLastCards;
 	String[] mDruidBoons;
 	String[] mCardsPassOnStartup;
 
 	// TODO: find a better solution for these
 	static final String HUMANPLAYER = "Human Player";
-	static final String[] PLAYERTYPES = { HUMANPLAYER, "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)", Player.RANDOM_AI, };
+	static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)", Player.RANDOM_AI, };
 
 	enum TypeOptions {
 		RANDOM, PRESET, LAST, SPECIFIED
@@ -302,6 +302,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mPresetExtras = newCardGrid(R.id.presetExtras, pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE_LOW);
 		mPresetExtrasGrid = mView.findViewById(R.id.presetExtras);
 
+		mBasis = getBasis();
 		getLastCards();
 		getLastDruidBoons();
 
@@ -582,21 +583,29 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		initListeners();
 
 		// Fill player spinners
-		ArrayList<String> players = new ArrayList<String>(PLAYERTYPES.length + 1);
-		for (String s : PLAYERTYPES) {
-			players.add(s);
-		}
-		if (!mMultiplayer) {
-			players.remove("Human Player");
-		}
 		String player = getString(R.string.player);
-		ArrayAdapter<String> adapter = createArrayAdapter(players);
-
 		((TextView) mView.findViewById(R.id.txtPlayer1)).setText(player + " 1");
 
-		players = new ArrayList<String>(players);
+		ArrayList<String> players = new ArrayList<String>(Arrays.asList(PLAYERTYPES));
 		players.add(getString(R.string.none_game_start));
-		adapter = createArrayAdapter(players);
+		ArrayAdapter<String> adapter = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, players) {
+			@Override
+			public View getView(int position, View convertView, ViewGroup parent) {
+				return translate(position, super.getView(position, convertView, parent));
+			}
+
+			@Override
+			public View getDropDownView(int position, View convertView, ViewGroup parent) {
+				return translate(position, super.getDropDownView(position, convertView, parent));
+			}
+
+			private View translate(int position, View view) {
+				if (Player.RANDOM_AI.equals(getItem(position)))
+					((TextView) view).setText(R.string.random_players);
+				return view;
+			}
+		};
+		adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
 		((TextView) mView.findViewById(R.id.txtPlayer2)).setText(player + " 2");
 		mPlayer2.setPrompt(player + " 2");
@@ -628,6 +637,26 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		showPage(savedInstanceState != null && savedInstanceState.getBoolean(PAGE_STATE));
 
 		return mView;
+	}
+
+	@Override
+	public void onViewStateRestored(Bundle savedInstanceState) {
+		super.onViewStateRestored(savedInstanceState);
+		updateVisibility(); // some check boxes have been restored
+		updatePlayersVisibility();
+	}
+
+	/** @return something that changes when this page has to be built again, because other cards can be chosen */
+	private String getBasis() {
+		StringBuilder basis = new StringBuilder().append(getBaseEdition()).append(getIntrigueEdition());
+		for (int i = 0; i < mPrefs.getInt("LastCardCount", 0); i++)
+			basis.append(mPrefs.getString("LastCard" + i, ""));
+		return basis.toString();
+	}
+
+	/** On tablets, this page stays next to the menu while a game is played or the settings are changed. */
+	public boolean isOutdated() {
+		return mPrefs != null && !getBasis().equals(mBasis);
 	}
 
 	@Override

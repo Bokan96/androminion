@@ -111,6 +111,8 @@ public class Game {
     public static boolean equalStartHands = false;
     public static boolean errataMasqueradeAlwaysAffects = false; //Errata introduced Oct 2016 - true enables old behavior
     public static boolean errataMineForced = false; //Errata introduced Oct 2016 - true enables old behavior
+    /** Whether an option that is only for testing has been on in this game, so that it doesn't count */
+    public static boolean tested = false;
     /** Treasures without anything special are played without asking the player */
     public static boolean autoTreasures = false;
     /** How long the app shows every step of the other players, in milliseconds */
@@ -1911,7 +1913,7 @@ public class Game {
     }
 
     protected static void processNewGameArgs(String[] args) throws ExitException {
-    	
+        tested = false;
         numPlayers = 0;
         cardsSpecifiedAtLaunch = null;
         overallWins.clear();
@@ -2264,6 +2266,7 @@ public class Game {
                 }
             }
         }
+        tested |= startGuildsCoinTokens || lessProvinces || noCards || godMode || controlAi || disableAi;
     }
 
     public boolean isValidAction(MoveContext context, Card action) {

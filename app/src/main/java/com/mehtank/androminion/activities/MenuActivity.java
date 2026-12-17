@@ -42,7 +42,6 @@ OnStartGameListener {
     private static final String TAG = "MenuActivity";
 
     private boolean mTwoColums = false; // Two-Column-Layout, possibly tablet
-    private int mState = 0;
     private String appearance;
 
     ActivityResultLauncher<Intent> activityResultLauncher = registerForActivityResult(
@@ -97,11 +96,8 @@ OnStartGameListener {
                 getSupportFragmentManager().beginTransaction()
                         .add(R.id.fragment_content, createStartGameFragment())
                         .commit();
-                mState = R.id.but_start;
             }
-            if (savedInstanceState != null) {
-                mState = savedInstanceState.getInt("mState");
-            }
+            findViewById(R.id.but_start).setVisibility(View.GONE); // its page is always open
         } else if (getSupportActionBar() != null) {
             getSupportActionBar().hide(); // the menu already shows the name of the app
         }
@@ -134,25 +130,12 @@ OnStartGameListener {
         return f;
     }
 
-    @Override
-    protected void onSaveInstanceState(Bundle savedInstanceState) {
-        savedInstanceState.putInt("mState", mState);
-        super.onSaveInstanceState(savedInstanceState);
-    }
-
     public void onClickStartGame(View view) {
-        if (mTwoColums) {
-            if (mState != R.id.but_start) {
-                mState = R.id.but_start;
-                changeFragment(createStartGameFragment());
-            }
-        } else {
-            Intent i = new Intent(this, StartGameActivity.class);
-            if (getIntent().hasExtra("cards")) {
-                i.putExtras(getIntent());
-            }
-            activityResultLauncher.launch(i);
+        Intent i = new Intent(this, StartGameActivity.class);
+        if (getIntent().hasExtra("cards")) {
+            i.putExtras(getIntent());
         }
+        activityResultLauncher.launch(i);
     }
 
     /** Shows the button for the unfinished game, if there is one. */
@@ -196,11 +179,6 @@ OnStartGameListener {
         startActivity(new Intent(this, AboutActivity.class));
     }
 
-    private void changeFragment(Fragment newFragment) {
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragment_content, newFragment).commit();
-    }
-
     @Override
     public void onStartGameClick(ArrayList<String> values) {
         Intent i = new Intent(this, GameActivity.class);
@@ -223,5 +201,8 @@ OnStartGameListener {
             return;
         }
         updateContinueButton();
+        Fragment page = getSupportFragmentManager().findFragmentById(R.id.fragment_content);
+        if (mTwoColums && page instanceof StartGameFragment && ((StartGameFragment) page).isOutdated())
+            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_content, createStartGameFragment()).commit();
     }
 }
