@@ -189,6 +189,7 @@
     <string name="pile_deck">Trekstapel (%1$s)</string>
     <string name="pile_discard">Aflegstapel (%1$s)</string>
     <string name="pile_trash">Vernietigde kaarten (%1$s)</string>
+    <string name="pile_all">Al je kaarten (%1$s)</string>
     <string name="end_warning">Het spel kan bijna eindigen: %1$s</string>
     <string name="end_piles">%1$d van %2$d stapels leeg (%3$s)</string>
     <string name="replay">Opnieuw spelen</string>

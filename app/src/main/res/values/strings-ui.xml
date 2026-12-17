@@ -398,6 +398,7 @@
     <string name="pile_deck">Deck (%1$s)</string>
     <string name="pile_discard">Discard pile (%1$s)</string>
     <string name="pile_trash">Trash (%1$s)</string>
+    <string name="pile_all">All your cards (%1$s)</string>
     <string name="end_warning">Game can end soon: %1$s</string>
     <string name="end_piles">%1$d of %2$d piles empty (%3$s)</string>
     <string name="replay">Replay</string>

@@ -16,6 +16,17 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 	
 	private LinearLayout container = null;
 
+	/** Is told about a tap on the row of a player */
+	public interface OnRowClickListener {
+		void onRowClick(int player);
+	}
+
+	private OnRowClickListener rowClickListener;
+
+	public void setOnRowClickListener(OnRowClickListener listener) {
+		rowClickListener = listener;
+	}
+
 	private ArrayList<View> deckStatusItems = new ArrayList<View>();
 	
 	
@@ -46,6 +57,11 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 			dv = (DeckView) origView;
 		}
 		ps = getItem(pos);
+		final int player = pos;
+		dv.setOnClickListener(v -> {
+			if (rowClickListener != null)
+				rowClickListener.onRowClick(player);
+		});
 		dv.set(ps.name, ps.turns, ps.deckSize, ps.stashOnDeck, ps.handSize, ps.stashesInHand, ps.numCards, ps.vp, ps.pt, ps.vt, ps.dt, ps.gct, ps.villagers, 
 				ps.minusOneCoinTokenOn, ps.minusOneCardTokenOn, ps.journeyToken,
 				ps.hasDeluded, ps.hasEnvious, ps.hasLostInTheWoods, ps.hasMiserable, ps.hasTwiceMiserable,

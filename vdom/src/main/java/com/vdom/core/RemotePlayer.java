@@ -383,6 +383,13 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         return new Event(EType.STATUS).setObject(new EventObject(gs));
     }
 
+    /** @return all cards of this player, sorted like the hand */
+    private Card[] getSortedCards() {
+        Card[] cards = getAllCards().toArray(new Card[0]);
+        java.util.Arrays.sort(cards, new Util.CardHandComparator());
+        return cards;
+    }
+
     /** @return the empty supply piles, a pile of several cards once, as Game.emptyPiles() counts them */
     private int[] getEmptyPiles(Game game) {
         ArrayList<CardPile> counted = new ArrayList<CardPile>();
@@ -628,7 +635,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setEmptyPiles(getEmptyPiles(context.game), Game.numPlayers > 4 ? 4 : 3)
                 // Always the human player's own piles, also during the turns of others. Sorted copies, the piles stay as they are.
                 .setMyDeck(cardArrToIntArr(deck.sort(new Util.CardHandComparator())))
-                .setMyDiscard(cardArrToIntArr(discard.sort(new Util.CardHandComparator())));
+                .setMyDiscard(cardArrToIntArr(discard.sort(new Util.CardHandComparator())))
+                .setMyCards(cardArrToIntArr(getSortedCards()));
         if (isFinal)
             gs.setPointsHistory(getPointsHistory());
 

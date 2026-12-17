@@ -371,6 +371,7 @@
     <string name="pile_deck">Mazo (%1$s)</string>
     <string name="pile_discard">Pila de descartes (%1$s)</string>
     <string name="pile_trash">Eliminadas (%1$s)</string>
+    <string name="pile_all">Todas tus cartas (%1$s)</string>
     <string name="end_warning">La partida puede terminar pronto: %1$s</string>
     <string name="end_piles">%1$d de %2$d montones vacíos (%3$s)</string>
     <string name="replay">Jugar de nuevo</string>

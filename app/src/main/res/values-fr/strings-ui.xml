@@ -368,6 +368,7 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="pile_deck">Deck (%1$s)</string>
     <string name="pile_discard">Défausse (%1$s)</string>
     <string name="pile_trash">Rebut (%1$s)</string>
+    <string name="pile_all">Toutes vos cartes (%1$s)</string>
     <string name="end_warning">La partie peut bientôt finir : %1$s</string>
     <string name="end_piles">%1$d piles vides sur %2$d (%3$s)</string>
     <string name="replay">Rejouer</string>

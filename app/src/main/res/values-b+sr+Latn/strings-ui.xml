@@ -327,6 +327,7 @@
     <string name="pile_deck">Špil (%1$s)</string>
     <string name="pile_discard">Odbačene karte (%1$s)</string>
     <string name="pile_trash">Eliminisane karte (%1$s)</string>
+    <string name="pile_all">Sve vaše karte (%1$s)</string>
     <string name="end_warning">Igra uskoro može da se završi: %1$s</string>
     <string name="end_piles">prazne gomile: %1$d od %2$d (%3$s)</string>
     <string name="replay">Igraj ponovo</string>

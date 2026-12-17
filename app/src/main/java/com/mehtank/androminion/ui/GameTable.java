@@ -83,6 +83,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private int[] myDeck = new int[0], myDiscard = new int[0], trashPile = new int[0];
     /** The empty supply piles and how many of them end the game, see getEndWarning() */
     private int[] emptyPiles = new int[0];
+    /** All cards of the player who has the device */
+    private int[] myCards = new int[0];
     private int pilesToEnd = 3;
     private int cardsInPlay;
     private String cardStyle;
@@ -448,6 +450,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         discardButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_discard, myDiscard.length), myDiscard).show());
         trashButton = (TextView) findViewById(R.id.trashPile);
         trashButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_trash, trashPile.length), trashPile).show());
+        // A tap on your own row shows all your cards. The others' cards are secret.
+        players.setOnRowClickListener(player -> {
+            if (player == viewer && myCards.length > 0)
+                new PileDialog(top, getContext().getString(R.string.pile_all, myCards.length), myCards).show();
+        });
         initHand();
         initTurnPanel();
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
@@ -595,6 +602,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         village.clear();
         trashPile = new int[0];
         emptyPiles = new int[0];
+        myCards = new int[0];
         blackMarket.clear();
         inheritance.clear();
         // The rows are used again, so the cards gained in the last game have to go first
@@ -1509,6 +1517,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         players.notifyDataSetChanged();
         if (gs.myDeck != null) // not in a status that is only for the log
             setPiles(gs.myDeck, gs.myDiscard, gs.trashPile);
+        if (gs.myCards != null)
+            myCards = gs.myCards;
         if (gs.emptyPiles != null) {
             emptyPiles = gs.emptyPiles;
             pilesToEnd = gs.pilesToEnd;

@@ -55,6 +55,8 @@ public class GameStatus implements Serializable {
     /** Your own deck, sorted so that its order stays secret, and your own discard pile. Null in a status for the log only. */
     public int[] myDeck;
     public int[] myDiscard;
+    /** All cards of the player, wherever they are, sorted like the hand */
+    public int[] myCards;
     /** In the final status: every player's victory points after each of their turns, see RemotePlayer.notePoints() */
     public int[][] pointsHistory;
     public int[] blackMarketPile;
@@ -165,6 +167,7 @@ public class GameStatus implements Serializable {
     public GameStatus setEmptyPiles(int[] is, int toEnd) {emptyPiles = is; pilesToEnd = toEnd; return this;}
     public GameStatus setMyDeck(int[] is) {myDeck = is; return this;}
     public GameStatus setMyDiscard(int[] is) {myDiscard = is; return this;}
+    public GameStatus setMyCards(int[] is) {myCards = is; return this;}
     public GameStatus setPointsHistory(int[][] is) {pointsHistory = is; return this;}
     public GameStatus setBlackMarket(int[] is) {blackMarketPile = is; return this;}
 
