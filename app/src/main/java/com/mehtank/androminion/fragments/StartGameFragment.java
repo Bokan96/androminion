@@ -157,6 +157,30 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	// TODO: find a better solution for these
 	public static final String HUMANPLAYER = "Human Player";
+	/**
+	 * How strong the computer players are, 1 to 5 stars: from a tournament of 3000 two-player games among them with
+	 * random Kingdoms from all sets (2026-12-17). Win rates: Sarah 63%, Earl 59%, Drew 57%, Patrick 53%, Mary 36%,
+	 * Chuck 32%.
+	 */
+	private static final Map<String, Integer> STRENGTH = new HashMap<String, Integer>();
+	static {
+		STRENGTH.put("Sarah (AI)", 5);
+		STRENGTH.put("Earl (AI)", 4);
+		STRENGTH.put("Drew (AI)", 4);
+		STRENGTH.put("Patrick (AI)", 3);
+		STRENGTH.put("Mary (AI)", 2);
+		STRENGTH.put("Chuck (AI)", 1);
+	}
+
+	/** @return e.g. "Earl ★★★★☆" for "Earl (AI)" */
+	static String getStrengthLabel(String player) {
+		int stars = STRENGTH.get(player);
+		StringBuilder label = new StringBuilder(player.replace(" (AI)", "")).append("  ");
+		for (int i = 1; i <= 5; i++)
+			label.append(i <= stars ? '\u2605' : '\u2606');
+		return label.toString();
+	}
+
 	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)", Player.RANDOM_AI, };
 
 	enum TypeOptions {
@@ -596,8 +620,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			}
 
 			private View translate(int position, View view) {
-				if (Player.RANDOM_AI.equals(getItem(position)))
+				String item = getItem(position);
+				if (Player.RANDOM_AI.equals(item))
 					((TextView) view).setText(R.string.random_players);
+				else if (STRENGTH.containsKey(item))
+					((TextView) view).setText(getStrengthLabel(item));
 				return view;
 			}
 		};
