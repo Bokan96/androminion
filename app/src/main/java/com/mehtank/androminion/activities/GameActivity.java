@@ -3,6 +3,7 @@ package com.mehtank.androminion.activities;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import android.app.Activity;
@@ -49,6 +50,7 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.server.DominionServer;
 import com.mehtank.androminion.ui.GameTable;
 import com.mehtank.androminion.ui.Strings;
+import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
@@ -262,6 +264,49 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	}
 
 	/** The player wants to go back. Only leaves the game when that happens twice. */
+	/**
+	 * Starts a new game with the cards and the players of the current or the last game, with a new shuffle. The engine
+	 * ends a game that is still running.
+	 */
+	public void replay() {
+		ArrayList<String> command = getReplayCommand();
+		if (command == null) {
+			startNewGame(); // nothing to repeat yet
+			return;
+		}
+		startGameWhenServerReady(command);
+		Toast.makeText(top, top.getString(R.string.toast_starting), Toast.LENGTH_SHORT).show();
+	}
+
+	/** @return the start command, like the start screen makes it for "Last played", or null if it isn't known */
+	private ArrayList<String> getReplayCommand() {
+		String[] names = gt.getRealNames();
+		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+		int cardCount = prefs.getInt("LastCardCount", 0);
+		if (names == null || cardCount == 0)
+			return null;
+
+		ArrayList<String> command = new ArrayList<String>();
+		command.add("Random");
+		command.add(StartGameFragment.HUMANPLAYER);
+		// The computer players are known by their names. A nickname can't be one of them, see SettingsFragment.
+		List<String> computerPlayers = Arrays.asList(StartGameFragment.PLAYERTYPES);
+		for (String playerName : names) {
+			if (computerPlayers.contains(playerName + " (AI)"))
+				command.add(playerName + " (AI)");
+		}
+		command.addAll(GameOptions.get(this));
+
+		StringBuilder cards = new StringBuilder("-cards=");
+		for (int i = 0; i < cardCount; i++)
+			cards.append(i == 0 ? "" : "-").append(prefs.getString("LastCard" + i, ""));
+		int boonCount = prefs.getInt("LastDruidBoonCount", 0);
+		for (int i = 0; i < boonCount; i++)
+			cards.append("-").append(prefs.getString("LastDruidBoon" + i, ""));
+		command.add(cards.toString());
+		return command;
+	}
+
 	/** The game is saved and can be continued from there. The menu is usually below the game, but not always. */
 	public void goToMainMenu() {
 		Intent menu = new Intent(this, MenuActivity.class);
@@ -370,6 +415,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	public boolean onPrepareOptionsMenu(Menu menu) {
 		// Starting another game would replace the saved game
 		menu.findItem(R.id.startgame_menu).setVisible(!gameRunning && !restoring);
+		menu.findItem(R.id.restart_menu).setVisible(gameRunning && !restoring);
 		return super.onPrepareOptionsMenu(menu);
 	}
 
@@ -379,6 +425,13 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		int id = item.getItemId();
 		if (id == R.id.startgame_menu) {
 			startNewGame();
+			return true;
+		} else if (id == R.id.restart_menu) {
+			new AlertDialog.Builder(this)
+					.setMessage(R.string.restart_confirm)
+					.setPositiveButton(R.string.restart_menu, (dialog, which) -> replay())
+					.setNegativeButton(android.R.string.cancel, null)
+					.show();
 			return true;
 		} else if (id == R.id.rules_menu) {
 			gt.showRules();

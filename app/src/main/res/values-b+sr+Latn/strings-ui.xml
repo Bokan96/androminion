@@ -310,4 +310,7 @@
     <string name="glossary_no_results">Nema pronađenih karata</string>
     <string name="pile_deck">Špil (%1$s)</string>
     <string name="pile_discard">Odbačene karte (%1$s)</string>
+    <string name="replay">Igraj ponovo</string>
+    <string name="restart_menu">Počni ispočetka</string>
+    <string name="restart_confirm">Početi ovu partiju ponovo sa istim kartama i igračima? Trenutna partija se završava.</string>
 </resources>

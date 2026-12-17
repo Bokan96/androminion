@@ -365,4 +365,7 @@
     <string name="glossary_no_results">No se encontraron cartas</string>
     <string name="pile_deck">Mazo (%1$s)</string>
     <string name="pile_discard">Pila de descartes (%1$s)</string>
+    <string name="replay">Jugar de nuevo</string>
+    <string name="restart_menu">Reiniciar partida</string>
+    <string name="restart_confirm">¿Empezar de nuevo esta partida con las mismas cartas y jugadores? La partida actual termina.</string>
 </resources>

@@ -293,4 +293,7 @@
     <string name="glossary_no_results">Keine Karten gefunden</string>
     <string name="pile_deck">Nachziehstapel (%1$s)</string>
     <string name="pile_discard">Ablagestapel (%1$s)</string>
+    <string name="replay">Nochmal spielen</string>
+    <string name="restart_menu">Spiel neu starten</string>
+    <string name="restart_confirm">Dieses Spiel mit denselben Karten und Spielern neu beginnen? Das laufende Spiel endet.</string>
 </resources>

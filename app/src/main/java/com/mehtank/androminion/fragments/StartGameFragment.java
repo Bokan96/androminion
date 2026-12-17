@@ -156,8 +156,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	String[] mCardsPassOnStartup;
 
 	// TODO: find a better solution for these
-	static final String HUMANPLAYER = "Human Player";
-	static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)", Player.RANDOM_AI, };
+	public static final String HUMANPLAYER = "Human Player";
+	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)", Player.RANDOM_AI, };
 
 	enum TypeOptions {
 		RANDOM, PRESET, LAST, SPECIFIED

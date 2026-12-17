@@ -381,4 +381,7 @@
     <string name="glossary_no_results">No cards found</string>
     <string name="pile_deck">Deck (%1$s)</string>
     <string name="pile_discard">Discard pile (%1$s)</string>
+    <string name="replay">Replay</string>
+    <string name="restart_menu">Restart Game</string>
+    <string name="restart_confirm">Start this game again with the same cards and players? The current game ends.</string>
 </resources>

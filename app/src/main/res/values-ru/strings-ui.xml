@@ -179,5 +179,8 @@
     <string name="glossary_no_results">Карты не найдены</string>
     <string name="pile_deck">Колода (%1$s)</string>
     <string name="pile_discard">Сброс (%1$s)</string>
+    <string name="replay">Сыграть ещё раз</string>
+    <string name="restart_menu">Начать заново</string>
+    <string name="restart_confirm">Начать эту партию заново с теми же картами и игроками? Текущая партия закончится.</string>
 </resources>
 

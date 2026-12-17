@@ -207,4 +207,7 @@
     <string name="glossary_no_results">未找到卡片</string>
     <string name="pile_deck">牌堆（%1$s）</string>
     <string name="pile_discard">弃牌堆（%1$s）</string>
+    <string name="replay">再玩一次</string>
+    <string name="restart_menu">重新开始游戏</string>
+    <string name="restart_confirm">用相同的卡片和玩家重新开始这局游戏？当前游戏将结束。</string>
 </resources>

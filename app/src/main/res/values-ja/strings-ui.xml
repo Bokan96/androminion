@@ -200,4 +200,7 @@
     <string name="glossary_no_results">カードが見つかりません</string>
     <string name="pile_deck">山札（%1$s）</string>
     <string name="pile_discard">捨て札（%1$s）</string>
+    <string name="replay">もう一度プレイ</string>
+    <string name="restart_menu">ゲームをやり直す</string>
+    <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>
 </resources>

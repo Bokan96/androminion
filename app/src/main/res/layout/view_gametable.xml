@@ -131,6 +131,37 @@
             android:visibility="gone" />
     </ScrollView>
 
+    <!-- After a game: the same cards and players again, or the main menu -->
+
+    <LinearLayout
+        android:id="@+id/gameOverButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/panelBackground"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp"
+        android:paddingLeft="@dimen/margin_supply"
+        android:paddingRight="@dimen/margin_supply"
+        android:paddingTop="4dp"
+        android:visibility="gone" >
+
+        <Button
+            android:id="@+id/replayButton"
+            style="@style/Widget.Tabletop.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="8dp"
+            android:layout_weight="1"
+            android:text="@string/replay" />
+
+        <Button
+            android:id="@+id/mainMenuButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/quit_menu" />
+    </LinearLayout>
+
     <!-- Always visible: what to do now, and the hand. Next to each other on a wide screen, see GameTable.arrangeForWidth() -->
 
     <LinearLayout

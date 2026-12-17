@@ -362,4 +362,7 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_no_results">Aucune carte trouvée</string>
     <string name="pile_deck">Deck (%1$s)</string>
     <string name="pile_discard">Défausse (%1$s)</string>
+    <string name="replay">Rejouer</string>
+    <string name="restart_menu">Recommencer la partie</string>
+    <string name="restart_confirm">Recommencer cette partie avec les mêmes cartes et joueurs ? La partie en cours se termine.</string>
 </resources>

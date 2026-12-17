@@ -182,4 +182,7 @@
     <string name="glossary_no_results">Geen kaarten gevonden</string>
     <string name="pile_deck">Trekstapel (%1$s)</string>
     <string name="pile_discard">Aflegstapel (%1$s)</string>
+    <string name="replay">Opnieuw spelen</string>
+    <string name="restart_menu">Spel opnieuw starten</string>
+    <string name="restart_confirm">Dit spel opnieuw beginnen met dezelfde kaarten en spelers? Het huidige spel eindigt.</string>
 </resources>

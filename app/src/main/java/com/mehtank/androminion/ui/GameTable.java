@@ -83,6 +83,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private CardNotice cardNotice;
     LinearLayout gameOver;
     ScrollView gameOverScroll;
+    private View gameOverButtons;
+    /** The players' names from the last status, see GameActivity.replay() */
+    private String[] realNames;
 
     View supply;
     private View choice;
@@ -403,6 +406,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         initTurnPanel();
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
         gameOverScroll = (ScrollView) findViewById(R.id.gameOverScroll);
+        gameOverButtons = findViewById(R.id.gameOverButtons);
+        findViewById(R.id.replayButton).setOnClickListener(v -> top.replay());
+        findViewById(R.id.mainMenuButton).setOnClickListener(v -> top.goToMainMenu());
         gameLog = (GameLogView) findViewById(R.id.gameLog);
         cardNotice = (CardNotice) findViewById(R.id.cardNotice);
 
@@ -505,6 +511,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             gameLog.showLatest();
     }
 
+    /** @return the names of all players in the game, or null before the first status */
+    public String[] getRealNames() {
+        return realNames;
+    }
+
     /** @return false if the log wasn't open */
     public boolean closeLog() {
         if (gameLog.getVisibility() != VISIBLE)
@@ -550,6 +561,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOver.setVisibility(GONE);
         gameOver.removeAllViews(); // FIX: After playing two games in a row, winners of both games are displayed without this fix.
         gameOverScroll.setVisibility(GONE);
+        gameOverButtons.setVisibility(GONE);
         tr.setVisibility(VISIBLE);
         deckStatus.setVisibility(VISIBLE);
         finalStatsReported = false;
@@ -1263,6 +1275,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         showTitle(top.getString(R.string.GameOver));
         gameOver.setVisibility(VISIBLE);
         gameOverScroll.setVisibility(VISIBLE);
+        gameOverButtons.setVisibility(VISIBLE);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.FILL_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1382,6 +1395,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         players.notifyDataSetChanged();
         if (gs.myDeck != null) // not in a status that is only for the log
             setPiles(gs.myDeck, gs.myDiscard);
+        if (gs.realNames != null)
+            realNames = gs.realNames;
 
         showRequest("");
 
