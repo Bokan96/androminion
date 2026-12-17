@@ -40,10 +40,11 @@ public class CardNotice extends LinearLayout {
             title.setTextAppearance(context, R.style.style_cardview_name);
             title.setText(text);
             float density = getResources().getDisplayMetrics().density;
-            title.setPadding(0, Math.round(8 * density), 0, Math.round(6 * density));
+            title.setPadding(0, Math.round(6 * density), 0, Math.round(5 * density));
             view.addView(title);
 
-            cards = new CardGroup(context, false).setLayout(CardGroup.Layout.MAT);
+            // With their pictures in the Images style, like the cards in the hand
+            cards = new CardGroup(context, false).setLayout(CardView.hasPictures(context) ? CardGroup.Layout.HAND_PICTURE : CardGroup.Layout.MAT);
             CardRowView row = new CardRowView(context, null);
             row.setCards(cards, (card, group, position) -> clear());
             view.addView(row, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));

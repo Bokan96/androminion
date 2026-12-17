@@ -42,7 +42,8 @@
         android:text="@string/app_name"
         android:textSize="19sp" />
 
-    <!-- Your deck and discard pile with their number of cards. A tap shows their cards, see GameTable.setPiles(). -->
+    <!-- Your deck, your discard pile and the trash with their number of cards. A tap shows their cards, see
+         GameTable.setPiles(). -->
 
     <TextView
         android:id="@+id/myDeck"
@@ -54,8 +55,15 @@
     <TextView
         android:id="@+id/myDiscard"
         style="@style/PileNumber"
-        android:layout_marginRight="2dp"
         android:background="@drawable/ic_pile_discard"
+        android:textColor="@color/coinText" />
+
+    <TextView
+        android:id="@+id/trashPile"
+        style="@style/PileNumber"
+        android:layout_marginRight="2dp"
+        android:background="@drawable/ic_pile_trash"
+        android:paddingTop="8dp"
         android:textColor="@color/coinText" />
 
     <ImageButton

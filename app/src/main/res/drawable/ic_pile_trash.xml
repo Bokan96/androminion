@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The trash in the top bar: a bin with a lid. The number of trashed cards is written on it, see GameTable. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp"
+    android:height="36dp"
+    android:viewportHeight="36"
+    android:viewportWidth="30" >
+
+    <!-- The handle of the lid -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M11.5,7v-2.3a1,1 0 0 1 1,-1h5a1,1 0 0 1 1,1v2.3"
+        android:strokeColor="@color/symbolCardEdge"
+        android:strokeWidth="1.5" />
+    <!-- The bin, a bit narrower at the bottom -->
+    <path
+        android:fillColor="@color/symbolCard"
+        android:pathData="M5.5,10.5h19l-1.8,21a2,2 0 0 1 -2,1.8h-11.4a2,2 0 0 1 -2,-1.8z"
+        android:strokeColor="@color/symbolCardEdge"
+        android:strokeWidth="1.5" />
+    <!-- The lid -->
+    <path
+        android:fillColor="@color/symbolCardEdge"
+        android:pathData="M4,6.5h22a1.2,1.2 0 0 1 1.2,1.2v1.3a0.6,0.6 0 0 1 -0.6,0.6h-23.2a0.6,0.6 0 0 1 -0.6,-0.6v-1.3a1.2,1.2 0 0 1 1.2,-1.2z" />
+
+</vector>

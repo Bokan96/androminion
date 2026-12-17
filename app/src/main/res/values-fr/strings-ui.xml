@@ -223,7 +223,6 @@
     <string name="arrange_cards_summary">Faites glisser les cartes pour changer leur ordre, les défausser ou les écarter.</string>
     <string name="discard_notice">%1$s : défausse</string>
     <string name="trash_notice">%1$s : écarte</string>
-    <string name="trash_header">Rebut:</string>
     <string name="blackMarket_header">Marché noir:</string>
     <string name="inheritance_header">Héritage:</string>
 	<string name="journey_token_initial">\u0020\u0020V\u0020\u0020</string>
@@ -365,6 +364,7 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_no_results">Aucune carte trouvée</string>
     <string name="pile_deck">Deck (%1$s)</string>
     <string name="pile_discard">Défausse (%1$s)</string>
+    <string name="pile_trash">Rebut (%1$s)</string>
     <string name="replay">Rejouer</string>
     <string name="restart_menu">Recommencer la partie</string>
     <string name="restart_confirm">Recommencer cette partie avec les mêmes cartes et joueurs ? La partie en cours se termine.</string>

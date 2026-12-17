@@ -133,7 +133,6 @@
     <string name="arrange_cards_summary">拖动卡片以调整顺序、丢弃或废弃。</string>
     <string name="discard_notice">%1$s：弃牌</string>
     <string name="trash_notice">%1$s：废弃</string>
-    <string name="trash_header">废弃：</string>
     <string name="blackMarket_header"> 黑市牌堆：</string>
     <string name="inheritance_header">继承：</string>
 	<string name="journey_token_initial">\u0020\u0020旅\u0020\u0020</string>
@@ -210,6 +209,7 @@
     <string name="glossary_no_results">未找到卡片</string>
     <string name="pile_deck">牌堆（%1$s）</string>
     <string name="pile_discard">弃牌堆（%1$s）</string>
+    <string name="pile_trash">废弃堆 (%1$s)</string>
     <string name="replay">再玩一次</string>
     <string name="restart_menu">重新开始游戏</string>
     <string name="restart_confirm">用相同的卡片和玩家重新开始这局游戏？当前游戏将结束。</string>

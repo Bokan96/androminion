@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Set-aside cards and the trash. Each area is only shown while there are cards in it. -->
+<!-- Set-aside cards. Each area is only shown while there are cards in it. The trash is in the top bar. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -189,27 +189,6 @@
 
         <com.mehtank.androminion.ui.CardRowView
             android:id="@+id/blackMarketGV"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/trashColumn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="vertical"
-        android:visibility="gone" >
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/trash_header"
-            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
-
-        <com.mehtank.androminion.ui.CardRowView
-            android:id="@+id/trashGV"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp" />

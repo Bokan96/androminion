@@ -46,6 +46,8 @@
 		* Zvezdice pokazuju koliko je jak svaki računarski igrač. <br>
 		* Mary više ne eliminiše ceo svoj špil. <br>
 		* Pobedonosne karte su uvek poslednje u ruci. <br>
+		* Eliminisane karte su na gornjoj traci, pored špila i odbačenih karata. <br>
+		* U prikazu Slike, odbačene karte se vide sa slikom. <br>
 		* Detalji karte pokazuju samo sliku, a brojač bodova je uključen. <br>
 		<h3>Verzija 11.0b</h3>
 		* Cela aplikacija ima novi izgled, sa slikama karata, zvukovima i tri prikaza karata. <br>
@@ -177,7 +179,6 @@
     <string name="arrange_cards_summary">Prevucite karte da biste promenili redosled, odbacili ih ili eliminisali.</string>
     <string name="discard_notice">%1$s: odbacuje</string>
     <string name="trash_notice">%1$s: eliminiše</string>
-    <string name="trash_header">Eliminisano:</string>
     <string name="blackMarket_header">Crna berza:</string>
     <string name="inheritance_header">Nasledstvo:</string>
 	<string name="journey_token_initial">\u0020\u0020P\u0020\u0020</string>
@@ -322,6 +323,7 @@
     <string name="glossary_no_results">Nema pronađenih karata</string>
     <string name="pile_deck">Špil (%1$s)</string>
     <string name="pile_discard">Odbačene karte (%1$s)</string>
+    <string name="pile_trash">Eliminisane karte (%1$s)</string>
     <string name="replay">Igraj ponovo</string>
     <string name="restart_menu">Počni ispočetka</string>
     <string name="restart_confirm">Početi ovu partiju ponovo sa istim kartama i igračima? Trenutna partija se završava.</string>

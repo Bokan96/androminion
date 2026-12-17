@@ -65,8 +65,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     private CardRowView playedGV;
-    CardGroup hand, played, tavern, exile, archive, crypt, prince, island, village, inheritance, blackMarket, trash;
-    View tavernColumn, exileColumn, archiveColumn, cryptColumn, princeColumn, islandColumn, villageColumn, inheritanceColumn, blackMarketColumn, trashColumn;
+    CardGroup hand, played, tavern, exile, archive, crypt, prince, island, village, inheritance, blackMarket;
+    View tavernColumn, exileColumn, archiveColumn, cryptColumn, princeColumn, islandColumn, villageColumn, inheritanceColumn, blackMarketColumn;
     TextView playedHeader;
 
     GridView moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV;
@@ -78,8 +78,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private View turnBar;
     private View logButton;
     /** Your deck and discard pile in the top bar, and their cards from the last status */
-    private TextView deckButton, discardButton;
-    private int[] myDeck = new int[0], myDiscard = new int[0];
+    private TextView deckButton, discardButton, trashButton;
+    private int[] myDeck = new int[0], myDiscard = new int[0], trashPile = new int[0];
     private int cardsInPlay;
     private String cardStyle;
     private CardNotice cardNotice;
@@ -364,8 +364,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         inheritanceColumn = findViewById(R.id.inheritanceColumn);
         blackMarket = newCardRow(R.id.blackMarketGV, CardGroup.Layout.MAT, false);
         blackMarketColumn = findViewById(R.id.blackMarketColumn);
-        trash = newCardRow(R.id.trashGV, CardGroup.Layout.MAT, false);
-        trashColumn = findViewById(R.id.trashColumn);
 
         playedHeader = (TextView) findViewById(R.id.playedHeader);
 
@@ -446,6 +444,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         deckButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_deck, myDeck.length), myDeck).show());
         discardButton = (TextView) findViewById(R.id.myDiscard);
         discardButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_discard, myDiscard.length), myDiscard).show());
+        trashButton = (TextView) findViewById(R.id.trashPile);
+        trashButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_trash, trashPile.length), trashPile).show());
         initHand();
         initTurnPanel();
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
@@ -571,7 +571,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         int height = cardNotice.getHeight();
         int space = boardSpace.getHeight();
         int top = margin;
-        if (height > 0 && space >= height + 2 * margin)
+        if (height > 0 && space >= height + margin) // half a margin above and below is enough between the rows
             top = boardSpace.getTop() - boardScroll.getScrollY() + (space - height) / 2;
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) cardNotice.getLayoutParams();
         if (lp.topMargin != top) {
@@ -616,7 +616,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         prince.clear();
         island.clear();
         village.clear();
-        trash.clear();
+        trashPile = new int[0];
         blackMarket.clear();
         inheritance.clear();
         // The rows are used again, so the cards gained in the last game have to go first
@@ -694,17 +694,19 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** Shows a text in the top bar instead of what is left of the turn. */
     private void showTitle(String title) {
         ((TextView) turnBar.findViewById(R.id.turnTitle)).setText(title);
-        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.myDeck, R.id.myDiscard })
+        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.myDeck, R.id.myDiscard, R.id.trashPile })
             turnBar.findViewById(id).setVisibility(GONE);
         findViewById(R.id.turnEffects).setVisibility(GONE);
     }
 
-    /** Shows how many cards your deck and discard pile have. An empty one is greyed out and can't be opened. */
-    private void setPiles(int[] deck, int[] discard) {
+    /** Shows how many cards your deck, your discard pile and the trash have. An empty one is greyed out and can't be opened. */
+    private void setPiles(int[] deck, int[] discard, int[] trash) {
         myDeck = deck;
         myDiscard = discard;
+        trashPile = trash;
         showPile(deckButton, deck.length, R.string.pile_deck);
         showPile(discardButton, discard.length, R.string.pile_discard);
+        showPile(trashButton, trash.length, R.string.pile_trash);
     }
 
     private void showPile(TextView button, int count, int description) {
@@ -1499,7 +1501,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         players.notifyDataSetChanged();
         if (gs.myDeck != null) // not in a status that is only for the log
-            setPiles(gs.myDeck, gs.myDiscard);
+            setPiles(gs.myDeck, gs.myDiscard, gs.trashPile);
         if (gs.realNames != null)
             realNames = gs.realNames;
 
@@ -1573,13 +1575,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         	blackMarketColumn.setVisibility(GONE);
         }
         
-        GameTableViews.newCardGroup(trash, gs.trashPile);
-        if (gs.trashPile.length > 0) {
-            trashColumn.setVisibility(VISIBLE);
-        } else {
-            trashColumn.setVisibility(GONE);
-        }
-
         this.lastSupplySizes = gs.supplySizes;
         this.lastEmbargos = gs.embargos;
         this.lastPileVpTokens = gs.pileVpTokens;

@@ -171,7 +171,6 @@
     <string name="arrange_cards_summary">カードをドラッグして、順番を変えたり、捨て札や廃棄にしたりできます。</string>
     <string name="discard_notice">%1$s：捨て札</string>
     <string name="trash_notice">%1$s：廃棄</string>
-    <string name="trash_header">廃棄:</string>
 
 
     <string name="continue_menu">続ける</string>
@@ -203,6 +202,7 @@
     <string name="glossary_no_results">カードが見つかりません</string>
     <string name="pile_deck">山札（%1$s）</string>
     <string name="pile_discard">捨て札（%1$s）</string>
+    <string name="pile_trash">廃棄 (%1$s)</string>
     <string name="replay">もう一度プレイ</string>
     <string name="restart_menu">ゲームをやり直す</string>
     <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>
