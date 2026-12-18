@@ -61,6 +61,7 @@ public class MyCard implements Serializable {
 	public boolean isZombie    = false;
 	public boolean isCommand   = false;
 	public boolean isWay       = false;
+	public boolean isAlly      = false;
 	public boolean isBlackMarket = false;
 	public boolean isStash    = false;
 	

@@ -75,7 +75,7 @@ public class GlossaryList {
 
         boolean matches(MyCard c, Card card) {
             boolean hasCost = !(c.isPrize || card.is(Type.Landmark) || card.is(Type.Way) || card.is(Type.Boon)
-                    || card.is(Type.Hex) || card.is(Type.State) || card.is(Type.Artifact));
+                    || card.is(Type.Hex) || card.is(Type.State) || card.is(Type.Artifact) || card.is(Type.Ally));
             // A card that only costs debt doesn't cost 0 coins in a way that matters here
             boolean coins = hasCost && !(c.debtCost > 0 && c.cost == 0);
             switch (this) {
@@ -97,7 +97,7 @@ public class GlossaryList {
     /** @param expansion null for the basic cards */
     public static List<Item> getItems(Context context, Expansion expansion) {
         int[] headings = { R.string.glossary_kingdom, R.string.glossary_events, R.string.glossary_projects, R.string.glossary_landmarks,
-                R.string.glossary_ways, R.string.glossary_boons, R.string.glossary_hexes, R.string.glossary_other };
+                R.string.glossary_ways, R.string.glossary_boons, R.string.glossary_hexes, R.string.glossary_allies, R.string.glossary_other };
         List<List<MyCard>> groups = new ArrayList<List<MyCard>>();
         for (int i = 0; i < headings.length; i++)
             groups.add(new ArrayList<MyCard>());
@@ -206,11 +206,14 @@ public class GlossaryList {
             return 5;
         if (card.is(Type.Hex))
             return 6;
-        return expansion == null || Cards.actionCards.contains(card) ? 0 : 7;
+        if (card.is(Type.Ally))
+            return 7;
+        boolean isKingdom = Cards.actionCards.contains(card) || Cards.alliesCards.contains(card) && !Cards.alliesPileCards.contains(card);
+        return expansion == null || isKingdom ? 0 : 8;
     }
 
     private static boolean isWide(Card card) {
-        for (Type type : new Type[] { Type.Event, Type.Project, Type.Landmark, Type.Way, Type.Boon, Type.Hex, Type.State, Type.Artifact }) {
+        for (Type type : new Type[] { Type.Event, Type.Project, Type.Landmark, Type.Way, Type.Boon, Type.Hex, Type.State, Type.Artifact, Type.Ally }) {
             if (card.is(type))
                 return true;
         }

@@ -11,5 +11,7 @@ public enum Type {
 	Doom, Fate, Heirloom, Night, Spirit, Zombie,
 	Artifact, Project,
 	Event, Landmark, Boon, Hex, State, Way,
-	Command
+	Command,
+	// Allies, only in the glossary so far
+	Liaison, Augur, Clash, Fort, Odyssey, Townsfolk, Wizard, Ally
 }

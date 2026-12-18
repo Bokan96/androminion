@@ -154,7 +154,7 @@ public class RandomKingdom {
         List<Expansion> result = new ArrayList<Expansion>();
         boolean all = expansions == null || expansions.isEmpty();
         for (Expansion expansion : all ? Arrays.asList(Expansion.values()) : expansions) {
-            if ((all && expansion.isAggregate()) || (excluded != null && excluded.contains(expansion)))
+            if ((all && expansion.isAggregate()) || !expansion.isPlayable() || (excluded != null && excluded.contains(expansion)))
                 continue;
             result.add(expansion);
         }

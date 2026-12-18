@@ -38,6 +38,7 @@ import com.mehtank.androminion.util.PlayerAdapter;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
+import com.vdom.core.Expansion;
 import com.vdom.core.PlayerSupplyToken;
 import com.vdom.core.Type;
 
@@ -203,13 +204,13 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             debtCost.setVisibility(GONE);
         }
 
-        if (c.isPrize || c.isLandmark || c.isWay || (c.debtCost > 0 && !c.costPotion && c.cost == 0)) {
+        if (c.isPrize || c.isLandmark || c.isWay || c.isAlly || (c.debtCost > 0 && !c.costPotion && c.cost == 0)) {
             cost.setVisibility(GONE);
         } else {
             cost.setVisibility(VISIBLE);
         }
 
-        if (c.isEvent || c.isProject || c.isLandmark || c.isWay) {
+        if (c.isEvent || c.isProject || c.isLandmark || c.isWay || c.isAlly) {
             hideCountLeft = true;
         }
 
@@ -398,6 +399,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             return R.style.CardView_Landmark;
         } else if (c.isWay) {
             return R.style.CardView_Way;
+        } else if (c.isAlly) {
+            return R.style.CardView_Event;
         } else {
             return R.style.CardView_Action;
         }
@@ -931,6 +934,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         } else if (c.isTreasure) {
             cardType += context.getString(R.string.type_treasure);
 
+            if (c.isDuration) {
+                cardType += " - " + context.getString(R.string.type_duration);
+            }
+
             if (c.isAttack) {
                 cardType += " - " + context.getString(R.string.type_attack);
             }
@@ -984,6 +991,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             cardType += context.getString(R.string.type_landmark);
         } else if (c.isWay) {
             cardType += context.getString(R.string.type_way);
+        } else if (c.isAlly) {
+            cardType += context.getString(R.string.type_ally);
         } else if (c.isBoon) {
             cardType += context.getString(R.string.type_boon);
         } else if (c.isHex) {
@@ -998,6 +1007,16 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             cardType += context.getString(R.string.type_curse);
         }
 
+        // The types of Allies, after the others as on the cards
+        Card card = Cards.cardNameToCard.get(c.originalSafeName);
+        if (card != null && card.getExpansion() == Expansion.Allies) {
+            for (Type type : ALLIES_TYPES) {
+                if (card.is(type))
+                    cardType += " - " + Strings.getTypeName(type);
+            }
+        }
         return cardType;
     }
+
+    private static final Type[] ALLIES_TYPES = { Type.Liaison, Type.Augur, Type.Clash, Type.Fort, Type.Odyssey, Type.Townsfolk, Type.Wizard };
 }

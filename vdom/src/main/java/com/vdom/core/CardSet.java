@@ -183,7 +183,7 @@ public class CardSet {
 				} else {
 					List<Expansion> expansions = new ArrayList<Expansion>();
 					for (Expansion expansion : Expansion.values()) {
-						if (expansion.isAggregate() || 
+						if (expansion.isAggregate() || !expansion.isPlayable() ||
 								(randomExcludedExpansions != null && randomExcludedExpansions.contains(expansion)))
 							continue;
 						expansions.add(expansion);
@@ -215,7 +215,7 @@ public class CardSet {
 					possibleExpansions = randomExpansions.toArray(new Expansion[randomExpansions.size()]);
 				}
 				for (Expansion expansion : possibleExpansions) {
-					if (randomExcludedExpansions != null && randomExcludedExpansions.contains(expansion))
+					if (!expansion.isPlayable() || randomExcludedExpansions != null && randomExcludedExpansions.contains(expansion))
 						continue;
 					kingdomCardsByExpansion.add(new ArrayList<Card>(expansion.getKingdomCards()));
 				}

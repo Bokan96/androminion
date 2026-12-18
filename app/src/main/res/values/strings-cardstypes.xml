@@ -30,5 +30,13 @@
     <string name="type_project">Project</string>
     <string name="type_command">Command</string>
     <string name="type_way">Way</string>
+    <string name="type_liaison">Liaison</string>
+    <string name="type_augur">Augur</string>
+    <string name="type_clash">Clash</string>
+    <string name="type_fort">Fort</string>
+    <string name="type_odyssey">Odyssey</string>
+    <string name="type_townsfolk">Townsfolk</string>
+    <string name="type_wizard">Wizard</string>
+    <string name="type_ally">Ally</string>
     <string name="type_curse">Curse</string>
 </resources>

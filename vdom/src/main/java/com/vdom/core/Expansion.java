@@ -24,6 +24,8 @@ public enum Expansion {
 	Nocturne,
 	Renaissance,
 	Menagerie,
+	/** Only in the glossary: the rules of its cards aren't implemented, so games never use it */
+	Allies(false, false),
 	Promo;
 	
 	private List<Card> kingdomCards = new ArrayList<Card>(0);
@@ -32,13 +34,19 @@ public enum Expansion {
 	private List<Card> landmarkCards = new ArrayList<Card>(0);
 	private List<Card> wayCards = new ArrayList<Card>(0);
 	private final boolean isAggregate;
+	private final boolean isPlayable;
 
 	private Expansion() {
-		isAggregate = false;
+		this(false, true);
 	}
 	
 	private Expansion(boolean isAggregate) {
+		this(isAggregate, true);
+	}
+
+	private Expansion(boolean isAggregate, boolean isPlayable) {
 		this.isAggregate = isAggregate;
+		this.isPlayable = isPlayable;
 	}
 	
 	public List<Card> getKingdomCards() {
@@ -83,5 +91,10 @@ public enum Expansion {
 	
 	public boolean isAggregate() {
 		return isAggregate;
+	}
+
+	/** @return false for an expansion that is only in the glossary */
+	public boolean isPlayable() {
+		return isPlayable;
 	}
 }

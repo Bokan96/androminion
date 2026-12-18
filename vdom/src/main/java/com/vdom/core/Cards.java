@@ -33,6 +33,10 @@ public class Cards {
     public static ArrayList<Card> eventCardsMenagerie = new ArrayList<Card>();
     public static ArrayList<Card> wayCardsMenagerie = new ArrayList<Card>();
     public static ArrayList<Card> actionCardsPromo = new ArrayList<Card>();
+    /** The cards of Allies, only for the glossary: their rules aren't implemented, so they are in no other list */
+    public static ArrayList<Card> alliesCards = new ArrayList<Card>();
+    /** The cards in the split piles of Allies, such as Town Crier in Townsfolk; also in alliesCards */
+    public static ArrayList<Card> alliesPileCards = new ArrayList<Card>();
     public static ArrayList<Card> eventCardsPromo = new ArrayList<Card>();
     public static ArrayList<Card> actionCards = new ArrayList<Card>();
     public static ArrayList<Card> prizeCards = new ArrayList<Card>();
@@ -165,6 +169,17 @@ public class Cards {
         WayOfTheMole, WayOfTheMonkey, WayOfTheMouse, WayOfTheMule, WayOfTheOtter, WayOfTheOwl, WayOfTheOx,
         WayOfThePig, WayOfTheRat, WayOfTheSeal, WayOfTheSheep, WayOfTheSquirrel, WayOfTheTurtle, WayOfTheWorm,
         
+        // Allies Expansion (only in the glossary: the rules of these cards are not implemented)
+        Bauble, Sycophant, TownCrier, Townsfolk, Augurs, BattlePlan, Blacksmith, Clashes, Forts, HerbGatherer, Importer,
+        MerchantCamp, Odysseys, OldMap, Sentinel, Student, Tent, Underling, Wizards, Acolyte, Archer, Broker, Carpenter,
+        Conjurer, Courier, Garrison, Innkeeper, Miller, RoyalGalley, Town, Voyage, Barbarian, CapitalCity, Contract, Elder,
+        Emissary, Galleria, Guildmaster, Highwayman, HillFort, Hunter, Modify, Skirmisher, Sorcerer, Sorceress, Specialist,
+        SunkenTreasure, Swap, Warlord, DistantShore, Lich, Marquis, Sibyl, Stronghold, Territory, ArchitectsGuild,
+        BandOfNomads, CaveDwellers, CircleOfWitches, CityState, CoastalHaven, CraftersGuild, DesertGuides, FamilyOfInventors,
+        FellowshipOfScribes, ForestDwellers, GangOfPickpockets, IslandFolk, LeagueOfBankers, LeagueOfShopkeepers,
+        MarketTowns, MountainFolk, OrderOfAstrologers, OrderOfMasons, PeacefulCult, PlateauShepherds, TrappersLodge,
+        WoodworkersGuild,
+
         // Promo Cards
         Envoy, Governor, WalledVillage, Prince, BlackMarket, Stash, Summon, Sauna, Avanto, Dismantle,
         SaunaAvanto, Church, Captain,
@@ -1513,6 +1528,86 @@ public class Cards {
         actionCardsPromo.add(captain       = new CardImpl.Builder(Cards.Kind.Captain, 6, Type.Action, Type.Duration, Type.Command).description("Now and at the start of your next turn: Play a non-Duration non-Command Action card from the Supply costing up to (4) Coins, leaving it there.").expansion(Expansion.Promo).build());
         
         eventCardsPromo.add(summon         = new CardImpl.Builder(Cards.Kind.Summon, 5, Type.Event).description("Gain an Action card costing up to 4 Coins. Set it aside. If you do, then at the start of your next turn, play it.").expansion(Expansion.Promo).build());
+        // Allies: only the texts, for the glossary (the rules of these cards are not implemented)
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Bauble, 2, Type.Treasure, Type.Liaison).description("Choose two different options: +1 Buy; +$1; +1 Favor; this turn, when you gain a card, you may put it onto your deck.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Sycophant, 2, Type.Action, Type.Liaison).addActions(1).description("Discard 3 cards. If you discarded at least one, +$3.\n\u2014\nWhen you gain or trash this, +2 Favors.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.TownCrier, 2, Type.Action, Type.Townsfolk).description("Choose one: +$2; or gain a Silver; or +1 Card and +1 Action.\nYou may rotate the Townsfolk.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Townsfolk, 2, Type.Action, Type.Townsfolk).description("This pile starts the game with 4 copies each of Town Crier, Blacksmith, Miller, and Elder, in that order. Only the top card can be gained or bought.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Augurs, 3, Type.Action, Type.Augur).description("This pile starts the game with 4 copies each of Herb Gatherer, Acolyte, Sorceress, and Sibyl, in that order. Only the top card can be gained or bought.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.BattlePlan, 3, Type.Action, Type.Clash).addCards(1).addActions(1).description("You may reveal an Attack card from your hand for +1 Card.\nYou may rotate any Supply pile.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Blacksmith, 3, Type.Action, Type.Townsfolk).description("Choose one: Draw until you have 6 cards in hand; or +2 Cards; or +1 Card and +1 Action.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Clashes, 3, Type.Action, Type.Clash).description("This pile starts the game with 4 copies each of Battle Plan, Archer, Warlord, and Territory, in that order. Only the top card can be gained or bought.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Forts, 3, Type.Action, Type.Fort).description("This pile starts the game with 4 copies each of Tent, Garrison, Hill Fort, and Stronghold, in that order. Only the top card can be gained or bought.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.HerbGatherer, 3, Type.Action, Type.Augur).addBuys(1).description("Put your deck into your discard pile. Look through it and you may play a Treasure from it.\nYou may rotate the Augurs.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Importer, 3, Type.Action, Type.Duration, Type.Liaison).description("At the start of your next turn, gain a card costing up to $5.\n\u2014\nSetup: Each player gets +4 Favors.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.MerchantCamp, 3, Type.Action).addActions(2).addGold(1).description("\u2014\nWhen you discard this from play, you may put it onto your deck.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Odysseys, 3, Type.Action, Type.Odyssey).description("This pile starts the game with 4 copies each of Old Map, Voyage, Sunken Treasure, and Distant Shore, in that order. Only the top card can be gained or bought.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.OldMap, 3, Type.Action, Type.Odyssey).addCards(1).addActions(1).description("Discard a card. +1 Card.\nYou may rotate the Odysseys.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Sentinel, 3, Type.Action).description("Look at the top 5 cards of your deck. You may trash up to 2 of them. Put the rest back in any order.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Student, 3, Type.Action, Type.Liaison, Type.Wizard).addActions(1).description("You may rotate the Wizards.\nTrash a card from your hand. If it's a Treasure, +1 Favor and put this onto your deck.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Tent, 3, Type.Action, Type.Fort).addGold(2).description("You may rotate the Forts.\n\u2014\nWhen you discard this from play, you may put it onto your deck.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Underling, 3, Type.Action, Type.Liaison).addCards(1).addActions(1).description("+1 Favor").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Wizards, 3, Type.Action, Type.Wizard).description("This pile starts the game with 4 copies each of Student, Conjurer, Sorcerer, and Lich, in that order. Only the top card can be gained or bought.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Acolyte, 4, Type.Action, Type.Augur).description("You may trash an Action or Victory card from your hand to gain a Gold.\nYou may trash this to gain an Augur.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Archer, 4, Type.Action, Type.Attack, Type.Clash).addGold(2).description("Each other player with 5 or more cards in hand reveals all but one, and discards one of them that you choose.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Broker, 4, Type.Action, Type.Liaison).description("Trash a card from your hand and choose one: +1 Card per $1 it costs; or +1 Action per $1 it costs; or +$1 per $1 it costs; or +1 Favor per $1 it costs.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Carpenter, 4, Type.Action).description("If no Supply piles are empty, +1 Action and gain a card costing up to $4.\nOtherwise, trash a card from your hand and gain a card costing up to $2 more than it.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Conjurer, 4, Type.Action, Type.Duration, Type.Wizard).description("Gain a card costing up to $4.\nAt the start of your next turn, put this into your hand.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Courier, 4, Type.Action).addGold(1).description("Discard the top card of your deck. Look through your discard pile; you may play an Action or Treasure from it.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Garrison, 4, Type.Action, Type.Duration, Type.Fort).addGold(2).description("This turn, when you gain a card, add a token here. At the start of your next turn, remove them for +1 Card each.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Innkeeper, 4, Type.Action).addActions(1).description("Choose one: +1 Card; or +3 Cards, then discard 3 cards; or +5 Cards, then discard 6 cards.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Miller, 4, Type.Action, Type.Townsfolk).addActions(1).description("Look at the top 4 cards of your deck. Put one into your hand and discard the rest.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.RoyalGalley, 4, Type.Action, Type.Duration).addCards(1).description("You may play a non-Duration Action card from your hand. Set it aside; if you did, then at the start of your next turn, play it.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Town, 4, Type.Action).description("Choose one: +1 Card and +2 Actions; or +1 Buy and +$2.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Voyage, 4, Type.Action, Type.Duration, Type.Odyssey).addActions(1).description("If the previous turn wasn't yours, take an extra turn after this one, during which you can only play 3 cards from your hand.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Barbarian, 5, Type.Action, Type.Attack).addGold(2).description("Each other player trashes the top card of their deck. If it costs $3 or more they gain a cheaper card sharing a type with it; otherwise they gain a Curse.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.CapitalCity, 5, Type.Action).addCards(1).addActions(2).description("You may discard 2 cards for +$2. You may pay $2 for +2 Cards.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Contract, 5, Type.Treasure, Type.Duration, Type.Liaison).addGold(2).description("+1 Favor\nYou may set aside an Action from your hand to play it at the start of your next turn.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Elder, 5, Type.Action, Type.Townsfolk).addGold(2).description("You may play an Action card from your hand. When it gives you a choice of abilities (e.g. \"choose one\") this turn, you may choose an extra (different) thing.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Emissary, 5, Type.Action, Type.Liaison).addCards(3).description("If this made you shuffle (at least one card), +1 Action and +2 Favors.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Galleria, 5, Type.Action).addGold(3).description("This turn, when you gain a card costing $3 or $4, +1 Buy.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Guildmaster, 5, Type.Action, Type.Liaison).addGold(3).description("This turn, when you gain a card, +1 Favor.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Highwayman, 5, Type.Action, Type.Duration, Type.Attack).description("At the start of your next turn, discard this from play and +3 Cards.\nUntil then, the first Treasure each other player plays each turn does nothing.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.HillFort, 5, Type.Action, Type.Fort).description("Gain a card costing up to $4. Choose one: Put it into your hand; or +1 Card and +1 Action.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Hunter, 5, Type.Action).addActions(1).description("Reveal the top 3 cards of your deck. From those cards, put an Action, a Treasure, and a Victory card into your hand. Discard the rest.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Modify, 5, Type.Action).description("Trash a card from your hand. Choose one: +1 Card and +1 Action; or gain a card costing up to $2 more than the trashed card.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Skirmisher, 5, Type.Action, Type.Attack).addCards(1).addActions(1).addGold(1).description("This turn, when you gain an Attack card, each other player discards down to 3 cards in hand.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Sorcerer, 5, Type.Action, Type.Attack, Type.Wizard).addCards(1).addActions(1).description("Each other player names a card, then reveals the top card of their deck. If wrong, they gain a Curse.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Sorceress, 5, Type.Action, Type.Attack, Type.Augur).addActions(1).description("Name a card. Reveal the top card of your deck and put it into your hand. If it's the named card, each other player gains a Curse.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Specialist, 5, Type.Action).description("You may play an Action or Treasure from your hand. Choose one: Play it again; or gain a copy of it.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.SunkenTreasure, 5, Type.Treasure, Type.Odyssey).description("Gain an Action card you don't have a copy of in play.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Swap, 5, Type.Action).addCards(1).addActions(1).description("You may return an Action from your hand to its pile, to gain to your hand a different Action card costing up to $5.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Warlord, 5, Type.Action, Type.Duration, Type.Attack, Type.Clash).addActions(1).description("At the start of your next turn, +2 Cards. Until then, other players can't play an Action from their hand that they have 2 or more copies of in play.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.DistantShore, 6, Type.Action, Type.Victory, Type.Odyssey).addCards(2).addActions(1).vp(2).description("Gain an Estate.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Lich, 6, Type.Action, Type.Wizard).addCards(6).addActions(2).description("Skip a turn.\n\u2014\nWhen you trash this, discard it and gain a cheaper card from the trash.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.Marquis, 6, Type.Action).addBuys(1).description("+1 Card per card in your hand. Discard down to 10 cards in hand.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Sibyl, 6, Type.Action, Type.Augur).addCards(4).addActions(1).description("Put a card from your hand on top of your deck, and another on the bottom.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Stronghold, 6, Type.Action, Type.Duration, Type.Victory, Type.Fort).vp(2).description("Choose one: +$3; or at the start of your next turn, +3 Cards.").expansion(Expansion.Allies).build());
+        alliesPileCards.add(new CardImpl.Builder(Cards.Kind.Territory, 6, Type.Victory, Type.Clash).description("Worth 1 VP per differently named Victory card you have.\n\u2014\nWhen you gain this, gain a Gold per empty Supply pile.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.ArchitectsGuild, 0, Type.Ally).description("When you gain a card, you may spend 2 Favors to gain a cheaper non-Victory card.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.BandOfNomads, 0, Type.Ally).description("When you gain a card costing $3 or more, you may spend a Favor, for +1 Card, or +1 Action, or +1 Buy.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.CaveDwellers, 0, Type.Ally).description("At the start of your turn, you may spend a Favor, to discard a card then draw a card. Repeat as desired.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.CircleOfWitches, 0, Type.Ally).description("After playing a Liaison, you may spend 3 Favors to have each other player gain a Curse.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.CityState, 0, Type.Ally).description("When you gain an Action card during your turn, you may spend 2 Favors to play it.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.CoastalHaven, 0, Type.Ally).description("When discarding your hand in Clean-up, you may spend any number of Favors to keep that many cards in hand for next turn (you still draw 5).").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.CraftersGuild, 0, Type.Ally).description("At the start of your turn, you may spend 2 Favors to gain a card costing up to $4 onto your deck.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.DesertGuides, 0, Type.Ally).description("At the start of your turn, you may spend a Favor to discard your hand and draw 5 cards. Repeat as desired.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.FamilyOfInventors, 0, Type.Ally).description("At the start of your Buy phase, you may put a Favor token you have on a non-Victory Supply pile. Cards cost $1 less per Favor token on their piles.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.FellowshipOfScribes, 0, Type.Ally).description("After playing an Action, if you have 4 or fewer cards in hand, you may spend a Favor for +1 Card.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.ForestDwellers, 0, Type.Ally).description("At the start of your turn, you may spend a Favor to look at the top 3 cards of your deck, discard any number and put the rest back in any order.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.GangOfPickpockets, 0, Type.Ally).description("At the start of your turn, discard down to 4 cards in hand unless you spend a Favor.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.IslandFolk, 0, Type.Ally).description("At the end of your turn, if the previous turn wasn't yours, you may spend 5 Favors to take another turn.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.LeagueOfBankers, 0, Type.Ally).description("At the start of your Buy phase, +$1 per 4 Favors you have (round down).").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.LeagueOfShopkeepers, 0, Type.Ally).description("After playing a Liaison, if you have 5 or more Favors, +$1, and if 10 or more, +1 Action and +1 Buy.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.MarketTowns, 0, Type.Ally).description("At the start of your Buy phase, you may spend a Favor to play an Action card from your hand. Repeat as desired.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.MountainFolk, 0, Type.Ally).description("At the start of your turn, you may spend 5 Favors for +3 Cards.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.OrderOfAstrologers, 0, Type.Ally).description("When shuffling, you may pick one card per Favor you spend to go on top.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.OrderOfMasons, 0, Type.Ally).description("When shuffling, you may pick up to 2 cards per Favor you spend to put into your discard pile.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.PeacefulCult, 0, Type.Ally).description("At the start of your Buy phase, you may spend any number of Favors to trash that many cards from your hand.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.PlateauShepherds, 0, Type.Ally).description("When scoring, pair up your Favors with cards you have costing $2, for 2 VP per pair.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.TrappersLodge, 0, Type.Ally).description("When you gain a card, you may spend a Favor to put it onto your deck.").expansion(Expansion.Allies).build());
+        alliesCards.add(new CardImpl.Builder(Cards.Kind.WoodworkersGuild, 0, Type.Ally).description("At the start of your Buy phase, you may spend a Favor to trash an Action card from your hand. If you did, gain an Action card.").expansion(Expansion.Allies).build());
+        alliesCards.addAll(alliesPileCards);
 
         // Create map for from variable pile card to randomizer
         for (Card card : knightsCards) { variablePileCardToRandomizer.put(card, virtualKnight); }
@@ -1611,6 +1706,7 @@ public class Cards {
         for (Card card : stateCards)        { cardNameToCard.put(card.getName(), card); }
         for (Card card : projectCards)      { cardNameToCard.put(card.getName(), card); }
         for (Card card : wayCards)          { cardNameToCard.put(card.getName(), card); }
+        for (Card card : alliesCards)       { cardNameToCard.put(card.getName(), card); }
         
         blackMarketCards.clear(); // Cards in Black Market deck are not in supply
     }

@@ -148,6 +148,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         card.isCommand = c.is(Type.Command);
         card.isLandmark = c.is(Type.Landmark);
         card.isWay = c.is(Type.Way);
+        card.isAlly = c.is(Type.Ally);
         card.isAttack = c.is(Type.Attack) || c.equals(Cards.virtualKnight);
         if (c.equals(Cards.virtualRuins))
             card.isRuins = true;

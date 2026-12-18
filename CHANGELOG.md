@@ -9,6 +9,7 @@
 - **All your cards:** a tap on your own row in the player list shows all your cards, each once with its number.
 - **Lookout and Cartographer** use the drag-and-drop panel of Sentry, so all their cards are visible at once. Lookout's OK only works with exactly one card in the trash and one in the discard pile. Doctor is unchanged: when played it only orders the cards, and when overpaid it decides about each card before the next one is seen.
 - **Sharper card pictures:** the app takes WebP pictures as well as JPEG, and `tools/upscale_card_images.py` makes them twice as large with Real-ESRGAN. The pictures and the model weights are not in this repository.
+- **Allies in the glossary:** all 78 cards of Allies, with their costs, types and texts: the kingdom cards, the cards in its six split piles such as Townsfolk, and the 23 Allies. The type filter has the new types Liaison, Augur, Clash, Fort, Odyssey, Townsfolk, Wizard and Ally. Their rules are not implemented yet, so games never use these cards. The texts are in English in every language for now.
 
 ### Fixed
 - A Way of the Mouse card from "Last played" or Replay became a whole pile in the supply instead of one card beside it.
