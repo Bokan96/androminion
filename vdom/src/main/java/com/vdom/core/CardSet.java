@@ -299,14 +299,37 @@ public class CardSet {
 				++i;
 			}
 		} else if (expansionAllocation == ExpansionAllocation.Proportional) {
+			// Each expansion gets its share of the cards by its size. Rounding each share on its own gave too many or
+			// too few cards with many expansions, so the shares are rounded down and the rest goes to the largest remainders.
 			int totalCards = 0;
 			for(List<Card> cards : kingdomCardsByExpansion) {
 				totalCards += cards.size();
 			}
-			for(List<Card> cards : kingdomCardsByExpansion) {
-				int numToPick = (int) Math.round((cards.size() / ((double)totalCards)) * count);
+			int expansions = kingdomCardsByExpansion.size();
+			final int[] picks = new int[expansions];
+			final double[] remainders = new double[expansions];
+			int picked = 0;
+			List<Integer> order = new ArrayList<Integer>();
+			for (int e = 0; e < expansions; e++) {
+				double share = kingdomCardsByExpansion.get(e).size() * (double) count / totalCards;
+				picks[e] = (int) share;
+				remainders[e] = share - picks[e];
+				picked += picks[e];
+				order.add(e);
+			}
+			shuffle(order); // equal remainders are decided by chance
+			Collections.sort(order, (a, b) -> Double.compare(remainders[b], remainders[a]));
+			for (int k = 0; picked < count && k < order.size(); k++) {
+				int e = order.get(k);
+				if (picks[e] < kingdomCardsByExpansion.get(e).size()) {
+					picks[e]++;
+					picked++;
+				}
+			}
+			for (int e = 0; e < expansions; e++) {
+				List<Card> cards = kingdomCardsByExpansion.get(e);
 				shuffle(cards);
-				for (int i = 0; i < numToPick; ++i) {
+				for (int i = 0; i < picks[e]; ++i) {
 					cardSetList.add(cards.get(i));
 				}
 			}
