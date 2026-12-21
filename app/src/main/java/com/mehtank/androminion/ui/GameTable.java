@@ -1,5 +1,7 @@
 package com.mehtank.androminion.ui;
 
+import android.os.SystemClock;
+
 import android.graphics.Color;
 
 import android.graphics.drawable.ColorDrawable;
@@ -97,6 +99,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private boolean gameOverShown;
     /** An explanation of a counter in the top bar, see showCounterTip() */
     private PopupWindow tip;
+    /** The counter of the last explanation, and when it closed: a second tap on that counter only closes it */
+    private View tipCounter;
+    private long tipClosedAt;
     private int pilesToEnd = 3;
     private int cardsInPlay;
     private String cardStyle;
@@ -595,8 +600,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /** A short explanation below a counter of the top bar. It closes by itself, or with a tap anywhere. */
     private void showCounterTip(View counter) {
-        if (tip != null)
-            tip.dismiss();
+        // A tap on the counter first closes its explanation as a tap outside it, so don't open it again right away
+        if (tip != null && tip.isShowing() || counter == tipCounter && SystemClock.uptimeMillis() - tipClosedAt < 400) {
+            boolean same = counter == tipCounter;
+            if (tip != null)
+                tip.dismiss();
+            if (same)
+                return;
+        }
         Context context = getContext();
         String text;
         if (counter.getId() == R.id.turnActions)
@@ -615,9 +626,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         shown.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT)); // so that a tap outside closes it
         shown.setOutsideTouchable(true);
         shown.setElevation(6 * getResources().getDisplayMetrics().density);
+        shown.setOnDismissListener(() -> tipClosedAt = SystemClock.uptimeMillis());
+        view.setOnClickListener(v -> shown.dismiss()); // a tap on the text closes it
         shown.showAsDropDown(counter, 0, (int) (4 * getResources().getDisplayMetrics().density));
         view.postDelayed(shown::dismiss, 3500);
         tip = shown;
+        tipCounter = counter;
     }
 
     /** @return the names of all players in the game, or null before the first status */
