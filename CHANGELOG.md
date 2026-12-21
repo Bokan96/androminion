@@ -4,6 +4,13 @@
 
 A bug hunt: 1,875 games between computer players in every expansion (0 crashes), 450 saved games continued in another process (all identical), and the newest features on the emulator.
 
+### Added
+- **Expansion symbols** in the glossary tabs, on the expansion chips of the glossary filters, in the expansion list of the presets and on the Random expansion buttons. They come from the Complete Dominion Companion and, like the card pictures, are not in this repository: the build takes them from an `expansions` folder in `cardImages.dir`.
+- **Allies in Serbian:** all 78 cards and the new types; Favor is "Naklonost", the expansion "Saveznici".
+
+### Changed
+- The explanation of Actions, Buys or Coins also closes with a second tap on the symbol or a tap on its text.
+
 ### Fixed
 - **Random games with all expansions and "Proportional" allocation** had the wrong number of kingdom cards every time, because each expansion's share was rounded on its own. They now always have 10.
 - **Computer players** chose wrongly for Ambassador (cards that aren't in the Supply), Vault (Patrick picked a card twice or discarded Silver and Gold, and sent an empty choice when discarding to draw), Gear (more than 2 cards) and, under Possession, Harbinger and Scavenger (the wrong discard pile).
