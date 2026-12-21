@@ -549,8 +549,10 @@ public class CardImplDarkAges extends CardImpl {
 
             case TrashActionCard:
                 Card toTrash = currentPlayer.controlPlayer.graverobber_cardToTrash(context);
+                if (toTrash == null) // allowed: with no Action card in hand there is nothing to trash
+                    return;
 
-                if (toTrash == null || !currentPlayer.hand.contains(toTrash) || !(toTrash.is(Type.Action, currentPlayer))) {
+                if (!currentPlayer.hand.contains(toTrash) || !(toTrash.is(Type.Action, currentPlayer))) {
                     Util.playerError(currentPlayer, "Graverobber trash error, trashing nothing.");
                     return;
                 }

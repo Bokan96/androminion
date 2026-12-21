@@ -1003,7 +1003,7 @@ public class VDomPlayerPatrick extends BasePlayer {
         	cards2keep.remove(card2discard);
         }
         
-        return cards2keep.toArray(new Card[3]);
+        return cards2keep.toArray(new Card[0]);
 	}
 
 	@Override
@@ -1015,66 +1015,47 @@ public class VDomPlayerPatrick extends BasePlayer {
 	@Override
 	public Card[] torturer_attack_cardsToDiscard(MoveContext context) {
 		//TODO test
-		return this.getCardsToDiscard(this.hand.toArrayListClone(), 2, DiscardOption.Destructive, context).toArray(new Card[2]);
+		return this.getCardsToDiscard(this.hand.toArrayListClone(), 2, DiscardOption.Destructive, context).toArray(new Card[0]);
 	}
 
 	@Override
 	public Card[] vault_cardsToDiscardForGold(MoveContext context) {
-		//TODO test
+		// Every discarded card gives $1. Each card is picked once, and Treasures are kept: they are worth as much or more.
 		ArrayList<Card> temphand = this.hand.toArrayListClone();
-		ArrayList<Card> ret = new ArrayList<Card>(); 
+		ArrayList<Card> ret = new ArrayList<Card>();
 		Card card = null;
-		
+
 		while (ret.size() < 2) {
 			card = this.getCardToDiscard(temphand, DiscardOption.SemiDestructive, context);
 			if (card == null) {
 				break;
-			} 
+			}
 			temphand.remove(card);
 			ret.add(card);
 		}
-		
-		if (ret.size() < 2 && getMyAddActions() == 0) {
-			for (Card acard : temphand) {
-				if (acard.is(Type.Action, context.player)) {
-					ret.add(acard);
-					if (ret.size() == 2) {
-						break;
-					}
-				}
-			}
-			// A card that is both an Action and a Victory card must not be picked twice
-			temphand.removeAll(ret);
-		}
-		
-		if (ret.size() < 2) {
-			for (Card vCard : temphand) {
-				if (vCard.is(Type.Victory, context.player)) {
-					ret.add(vCard);
-					if (ret.size() == 2) {
-						break;
-					}
-				}
+
+		for (Card c : new ArrayList<Card>(temphand)) {
+			if (ret.size() == 2)
+				break;
+			if (c.is(Type.Action, context.player) && getMyAddActions() == 0) {
+				temphand.remove(c);
+				ret.add(c);
 			}
 		}
-		
-		if (ret.size() < 2) {
-			for (Card tCard : temphand) {
-				if (!(tCard.is(Type.Treasure, this))) {
-					ret.add(tCard);
-					if (ret.size() == 2) {
-						break;
-					}
-				}
+		for (Card c : new ArrayList<Card>(temphand)) {
+			if (ret.size() == 2)
+				break;
+			if (c.is(Type.Victory, context.player)) {
+				temphand.remove(c);
+				ret.add(c);
 			}
 		}
-		
-		if (ret.size() < 2) {
-			for (Card tCard : temphand) {
-				ret.add(tCard);
-				if (ret.size() == 2) {
-					break;
-				}
+		for (Card c : new ArrayList<Card>(temphand)) {
+			if (ret.size() == 2)
+				break;
+			if (!c.is(Type.Treasure, this)) {
+				temphand.remove(c);
+				ret.add(c);
 			}
 		}
         this.log("vault: chosen " + ret);
@@ -2075,7 +2056,9 @@ public class VDomPlayerPatrick extends BasePlayer {
 
 	@Override
 	public Card[] vault_cardsToDiscardForCard(MoveContext context) {
-		return this.getCardsToDiscard(hand.toArrayListClone(), 2, DiscardOption.SemiDestructive, context).toArray(new Card[2]);
+		ArrayList<Card> cards = this.getCardsToDiscard(hand.toArrayListClone(), 2, DiscardOption.SemiDestructive, context);
+		// It takes two discarded cards to draw one, unless there is only one card in hand
+		return cards.size() < 2 && hand.size() > 1 ? null : cards.toArray(new Card[0]);
 	}
 
 
@@ -2269,7 +2252,15 @@ public class VDomPlayerPatrick extends BasePlayer {
 
 	@Override
 	public Card ambassador_revealedCard(MoveContext context) {
-		return this.getCardToTrash(this.hand.toArrayListClone(), new ArrayList<Card>(), DiscardOption.Destructive, true);
+		// Only cards from the Supply can be returned to it
+		ArrayList<Card> supplyCards = new ArrayList<Card>();
+		for (Card c : this.hand) {
+			com.vdom.core.CardPile pile = context.game.getPile(c);
+			if (pile != null && pile.isSupply())
+				supplyCards.add(c);
+		}
+		Card card = supplyCards.isEmpty() ? null : this.getCardToTrash(supplyCards, new ArrayList<Card>(), DiscardOption.Destructive, true);
+		return card != null ? card : super.ambassador_revealedCard(context);
 	}
 
 	public Card lookout_cardToDiscard(MoveContext context, Card[] cards) {

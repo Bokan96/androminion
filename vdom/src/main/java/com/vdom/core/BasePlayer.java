@@ -1618,9 +1618,11 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
     @Override
     public Card ambassador_revealedCard(MoveContext context) {
+        // Only cards from the Supply can be returned to it, so e.g. Spoils or Shelters are no good
         ArrayList<Card> ambassadorCards = new ArrayList<Card>();
         for(Card c : getTrashCards()) {
-            if (!c.is(Type.Shelter, context.getPlayer())) {
+            CardPile pile = context.game.getPile(c);
+            if (!c.is(Type.Shelter, context.getPlayer()) && pile != null && pile.isSupply()) {
                 ambassadorCards.add(c);
             }
         }
@@ -1824,6 +1826,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
             Card card = it.next();
             if (card.is(Type.Treasure, context.getPlayer(), context) && !card.equals(Cards.copper))
                 it.remove();
+            else if (card.is(Type.Action, context.getPlayer()) && context.getActionsLeft() > 0)
+                it.remove(); // it can still be played
         }
         return discardCards.toArray(new Card[0]);
     }
@@ -2844,11 +2848,13 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
 	@Override
 	public Card scavenger_cardToPutBackOnDeck(MoveContext context) {
-		ArrayList<Card> localDiscard = Util.copy(discard);
+		// The discard pile of the player whose turn it is: with Possession that is not this player's own
+		Player player = context.getPlayer();
+		ArrayList<Card> localDiscard = Util.copy(player.discard);
 		Iterator<Card> it = localDiscard.iterator();
 		while (it.hasNext()) {
 			Card c = it.next();
-			if (isOnlyVictory(c, this))
+			if (isOnlyVictory(c, player))
 				it.remove();
 		}
 		return highestCard(context, localDiscard);
@@ -3854,6 +3860,10 @@ public abstract class BasePlayer extends Player implements GameEventListener {
                 cards.add(card);
             }
         }
+        // Gear sets aside up to 2 cards: the most expensive ones
+        Collections.sort(cards, (a, b) -> b.getCost(context) - a.getCost(context));
+        while (cards.size() > 2)
+            cards.remove(cards.size() - 1);
 
         return cards.toArray(new Card[0]);
     }
