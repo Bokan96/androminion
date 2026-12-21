@@ -30,5 +30,13 @@
     <string name="type_project">Projekat</string>
     <string name="type_command">Naredba</string>
     <string name="type_way">Put</string>
+    <string name="type_liaison">Posrednik</string>
+    <string name="type_augur">Avgur</string>
+    <string name="type_clash">Sukob</string>
+    <string name="type_fort">Utvrđenje</string>
+    <string name="type_odyssey">Odiseja</string>
+    <string name="type_townsfolk">Meštani</string>
+    <string name="type_wizard">Čarobnjak</string>
+    <string name="type_ally">Saveznik</string>
     <string name="type_curse">Kletva</string>
 </resources>
