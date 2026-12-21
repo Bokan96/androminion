@@ -1,5 +1,13 @@
 # Changelog
 
+## 11.3b (2026-12-21)
+
+A bug hunt: 1,875 games between computer players in every expansion (0 crashes), 450 saved games continued in another process (all identical), and the newest features on the emulator.
+
+### Fixed
+- **Random games with all expansions and "Proportional" allocation** had the wrong number of kingdom cards every time, because each expansion's share was rounded on its own. They now always have 10.
+- **Computer players** chose wrongly for Ambassador (cards that aren't in the Supply), Vault (Patrick picked a card twice or discarded Silver and Gold, and sent an empty choice when discarding to draw), Gear (more than 2 cards) and, under Possession, Harbinger and Scavenger (the wrong discard pile).
+
 ## 11.2b (2026-12-17)
 
 ### Added

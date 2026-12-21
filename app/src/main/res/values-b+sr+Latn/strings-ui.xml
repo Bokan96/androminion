@@ -40,6 +40,9 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 11.3b</h3>
+		* Nasumične partije sa svim proširenjima i srazmernom raspodelom uvek imaju 10 karata. <br>
+		* Računarski igrači manje greše sa kartama Ambasador, Trezor, Naoružanje i Glasnik. <br>
 		<h3>Verzija 11.2b</h3>
 		* Gotovi setovi su razvrstani po proširenjima, a zvezdica drži omiljene na vrhu. <br>
 		* Nasumične partije pokazuju karte pre početka. Izvucite nove ili zamenite pojedinačne karte. <br>

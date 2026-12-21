@@ -40,6 +40,9 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 11.3b</h3>
+		* Random games with all expansions and Proportional allocation always have 10 cards. <br>
+		* Computer players make fewer mistakes with Ambassador, Vault, Gear and Harbinger. <br>
 		<h3>Version 11.2b</h3>
 		* Presets are sorted by expansion, and a star keeps your favorites at the top. <br>
 		* Random games show their cards before the start. Draw new ones or swap single cards. <br>
