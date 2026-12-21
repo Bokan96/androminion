@@ -32,6 +32,12 @@ def bundleCardImages = tasks.register('bundleCardImages', Sync) {
                 it.substring(0, dot).toLowerCase(Locale.ROOT).replaceAll('[^a-z0-9]', '') + it.substring(dot).toLowerCase(Locale.ROOT)
             }
         }
+        // The symbols of the expansions, e.g. "Seaside.png" -> "seaside.png", see ExpansionIcons
+        from("${cardImagesDir}/expansions") {
+            include '*.png', '*.webp'
+            into 'expansions'
+            rename { it.toLowerCase(Locale.ROOT) }
+        }
     } else if (cardImagesDir) {
         logger.warn("cardImages.dir does not exist, building without card images: ${cardImagesDir}")
     }

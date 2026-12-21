@@ -11,6 +11,7 @@ import java.util.Set;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -45,6 +46,7 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.GlossaryFragment;
 import com.mehtank.androminion.ui.GlossaryList;
 import com.mehtank.androminion.ui.Strings;
+import com.mehtank.androminion.util.ExpansionIcons;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
 import com.vdom.core.Cards;
@@ -111,7 +113,13 @@ public class GlossaryActivity extends AppCompatActivity {
             }
         });
         TabLayout tabLayout = findViewById(R.id.tablayout);
-        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> tab.setText(getTitle(expansions.get(position)))).attach();
+        tabLayout.setTabIconTint(tabLayout.getTabTextColors()); // the symbols in the colours of the names
+        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
+            tab.setText(getTitle(expansions.get(position)));
+            Drawable icon = getIcon(expansions.get(position), 18);
+            if (icon != null)
+                tab.setIcon(icon);
+        }).attach();
         tabs = tabLayout;
         pager = viewPager;
 
@@ -253,14 +261,24 @@ public class GlossaryActivity extends AppCompatActivity {
                 refresh.run();
             }));
         }
+        int[][] states = { { android.R.attr.state_checked }, {} };
+        ColorStateList iconColors = new ColorStateList(states, new int[] { onColor(getThemeColor(R.attr.accentColor)), getThemeColor(R.attr.tableTextColor) });
         for (final Expansion expansion : expansions) {
-            chips.add(addChip(expansionChips, getTitle(expansion), edit.expansions.contains(expansion), (b, checked) -> {
+            Chip chip = addChip(expansionChips, getTitle(expansion), edit.expansions.contains(expansion), (b, checked) -> {
                 if (checked)
                     edit.expansions.add(expansion);
                 else
                     edit.expansions.remove(expansion);
                 refresh.run();
-            }));
+            });
+            Drawable icon = getIcon(expansion, 16);
+            if (icon != null) {
+                chip.setChipIcon(icon);
+                chip.setChipIconTint(iconColors);
+                chip.setChipIconSize(icon.getIntrinsicHeight());
+                chip.setChipIconVisible(true);
+            }
+            chips.add(chip);
         }
 
         dialog.setOnShowListener(d -> {
@@ -275,6 +293,12 @@ public class GlossaryActivity extends AppCompatActivity {
             refresh.run();
         });
         dialog.show();
+    }
+
+    /** @return the symbol of an expansion: the second edition for Base and Intrigue, whose tabs hold both editions */
+    private Drawable getIcon(Expansion expansion, float heightDp) {
+        Expansion shown = expansion == Expansion.Base ? Expansion.Base2E : expansion == Expansion.Intrigue ? Expansion.Intrigue2E : expansion;
+        return ExpansionIcons.get(this, shown, heightDp);
     }
 
     private String costLabel(int cost) {

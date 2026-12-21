@@ -42,6 +42,9 @@ import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.ToggleButton;
+import com.mehtank.androminion.util.ExpansionIcons;
+import androidx.core.widget.TextViewCompat;
+import android.graphics.drawable.Drawable;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.GridView;
 
@@ -336,6 +339,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		completeSets.put(Expansion.Renaissance, mRandomRenaissance = (ToggleButton) mView.findViewById(R.id.toggleButtonRenaissance));
 		completeSets.put(Expansion.Menagerie, mRandomMenagerie = (ToggleButton) mView.findViewById(R.id.toggleButtonMenagerie));
 		mRandomPromo = (ToggleButton) mView.findViewById(R.id.toggleButtonPromo);
+		for (Map.Entry<Expansion, ToggleButton> set : completeSets.entrySet())
+			showIcon(set.getValue(), set.getKey());
+		showIcon(mRandomPromo, Expansion.Promo);
 
 		mPlayer2 = (Spinner) mView.findViewById(R.id.spPlayer2);
 		mPlayer3 = (Spinner) mView.findViewById(R.id.spPlayer3);
@@ -776,7 +782,32 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			}
 			mPresets.add(type);
 		}
-		mPresetGroupAdapter = createArrayAdapter(new ArrayList<String>());
+		// The expansions of the presets, each with its symbol
+		mPresetGroupAdapter = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, new ArrayList<String>()) {
+			@Override
+			public View getView(int position, View convertView, ViewGroup parent) {
+				return withIcon(super.getView(position, convertView, parent), position);
+			}
+
+			@Override
+			public View getDropDownView(int position, View convertView, ViewGroup parent) {
+				return withIcon(super.getDropDownView(position, convertView, parent), position);
+			}
+
+			private View withIcon(View view, int position) {
+				if (view instanceof TextView && position < mPresetGroups.size()) {
+					TextView text = (TextView) view;
+					String group = mPresetGroups.get(position);
+					Drawable icon = FAVORITES.equals(group) ? null : ExpansionIcons.get(getActivity(), Expansion.valueOf(group), 18);
+					if (icon != null)
+						icon.setTint(text.getCurrentTextColor());
+					text.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
+					text.setCompoundDrawablePadding((int) (8 * getResources().getDisplayMetrics().density));
+				}
+				return view;
+			}
+		};
+		mPresetGroupAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 		mPresetGroupSpinner.setAdapter(mPresetGroupAdapter);
 		final int muted = getThemeColor(R.attr.tableMutedTextColor);
 		mPresetAdapter = new ArrayAdapter<GameTypeItem>(getActivity(), android.R.layout.simple_spinner_item, new ArrayList<GameTypeItem>()) {
@@ -1427,6 +1458,15 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private void showRandomPreview() {
 		if (mRandomKingdom != null)
 			showPresetCards(mRandomKingdom.getCardSet());
+	}
+
+	/** The symbol of the expansion at the left of its button, in the colours of its text */
+	private void showIcon(ToggleButton button, Expansion expansion) {
+		Drawable icon = button == null ? null : ExpansionIcons.get(getActivity(), expansion, 18);
+		if (icon == null)
+			return;
+		button.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
+		TextViewCompat.setCompoundDrawableTintList(button, button.getTextColors());
 	}
 
 	private <T> ArrayAdapter<T> createArrayAdapter(ArrayList<T> list) {
