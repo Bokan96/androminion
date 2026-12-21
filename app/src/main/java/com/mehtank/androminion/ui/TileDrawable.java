@@ -70,7 +70,7 @@ class TileDrawable extends Drawable {
 
     @Override
     public void draw(Canvas canvas) {
-        float radius = 8 * density;
+        float radius = 4 * density;
         float stripe = 5 * density;
         rect.set(getBounds());
 

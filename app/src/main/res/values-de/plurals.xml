@@ -23,4 +23,8 @@
         <item quantity="one">noch %d Kolonie</item>
         <item quantity="other">noch %d Kolonien</item>
     </plurals>
+    <plurals name="glossary_show_cards">
+        <item quantity="one">%d Karte zeigen</item>
+        <item quantity="other">%d Karten zeigen</item>
+    </plurals>
 </resources>

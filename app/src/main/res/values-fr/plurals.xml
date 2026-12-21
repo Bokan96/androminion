@@ -23,4 +23,8 @@
         <item quantity="one">%d Colonie restante</item>
         <item quantity="other">%d Colonies restantes</item>
     </plurals>
+    <plurals name="glossary_show_cards">
+        <item quantity="one">Afficher %d carte</item>
+        <item quantity="other">Afficher %d cartes</item>
+    </plurals>
 </resources>

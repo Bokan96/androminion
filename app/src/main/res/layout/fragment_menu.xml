@@ -89,6 +89,14 @@
             android:layout_marginTop="12dp"
             android:onClick="onClickAbout"
             android:text="@string/about_menu" />
+
+        <Button
+            android:id="@+id/but_exit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:onClick="onClickExit"
+            android:text="@string/exit_menu" />
     </LinearLayout>
 
 </ScrollView>

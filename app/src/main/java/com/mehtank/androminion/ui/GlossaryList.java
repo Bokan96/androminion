@@ -57,38 +57,71 @@ public class GlossaryList {
         private String text;
     }
 
-    /** Which cards to show. Leave a field at its default to show all cards. */
+    /** Which cards to show. A filter at its defaults shows all cards. */
     public static class Filter {
+        /** The highest cost on the scale of the filter: it stands for this cost or more */
+        public static final int MAX_COST = 8;
+
         /** Text that must appear in the name, the English name or the rules text */
         public String query = "";
-        public CostFilter cost = CostFilter.ANY;
-        /** null for all types */
-        public Type type;
+        /** The cost in coins, both ends included */
+        public int minCost = 0, maxCost = MAX_COST;
+        /** Only cards with a Potion, or with Debt, in their cost */
+        public boolean potion, debt;
+        /** The cards must have all of these types */
+        public final Set<Type> types = new HashSet<Type>();
+        /** The expansions to show, null for the basic cards. Empty for all of them. */
+        public final Set<Expansion> expansions = new HashSet<Expansion>();
 
         public boolean isEmpty() {
-            return query.trim().isEmpty() && cost == CostFilter.ANY && type == null;
+            return query.trim().isEmpty() && countFilters() == 0;
         }
-    }
 
-    public enum CostFilter {
-        ANY, AT_MOST_2, COST_3, COST_4, COST_5, COST_6, AT_LEAST_7, POTION, DEBT;
+        /** @return how many filters are set: for the cost, for the types and for the expansions */
+        public int countFilters() {
+            return (hasCost() ? 1 : 0) + (types.isEmpty() ? 0 : 1) + (expansions.isEmpty() ? 0 : 1);
+        }
 
-        boolean matches(MyCard c, Card card) {
+        private boolean hasCost() {
+            return minCost > 0 || maxCost < MAX_COST || potion || debt;
+        }
+
+        /** Takes the cost, the types and the expansions of another filter, but not its text. */
+        public void setFilters(Filter other) {
+            minCost = other.minCost;
+            maxCost = other.maxCost;
+            potion = other.potion;
+            debt = other.debt;
+            types.clear();
+            types.addAll(other.types);
+            expansions.clear();
+            expansions.addAll(other.expansions);
+        }
+
+        public void clearFilters() {
+            setFilters(new Filter());
+        }
+
+        public Filter copy() {
+            Filter copy = new Filter();
+            copy.query = query;
+            copy.setFilters(this);
+            return copy;
+        }
+
+        boolean matchesCost(MyCard c, Card card) {
+            if (!hasCost())
+                return true;
             boolean hasCost = !(c.isPrize || card.is(Type.Landmark) || card.is(Type.Way) || card.is(Type.Boon)
                     || card.is(Type.Hex) || card.is(Type.State) || card.is(Type.Artifact) || card.is(Type.Ally));
+            if (!hasCost || potion && !c.costPotion || debt && c.debtCost == 0)
+                return false;
+            if (minCost == 0 && maxCost == MAX_COST)
+                return true;
             // A card that only costs debt doesn't cost 0 coins in a way that matters here
-            boolean coins = hasCost && !(c.debtCost > 0 && c.cost == 0);
-            switch (this) {
-                case ANY: return true;
-                case AT_MOST_2: return coins && c.cost <= 2;
-                case COST_3: return coins && c.cost == 3;
-                case COST_4: return coins && c.cost == 4;
-                case COST_5: return coins && c.cost == 5;
-                case COST_6: return coins && c.cost == 6;
-                case AT_LEAST_7: return coins && c.cost >= 7;
-                case POTION: return hasCost && c.costPotion;
-                default: return hasCost && c.debtCost > 0;
-            }
+            boolean coins = !(c.debtCost > 0 && c.cost == 0);
+            int cost = Math.min(c.cost, MAX_COST);
+            return coins && cost >= minCost && cost <= maxCost;
         }
     }
 
@@ -147,13 +180,16 @@ public class GlossaryList {
     /**
      * @param lists the items of each expansion, see getItems()
      * @param titles the heading for each of them
+     * @param expansions the expansion of each of them, null for the basic cards
      * @return the cards that match, with a heading for each expansion that has some
      */
-    public static List<Item> search(List<List<Item>> lists, List<String> titles, Filter filter) {
+    public static List<Item> search(List<List<Item>> lists, List<String> titles, List<Expansion> expansions, Filter filter) {
         // The words in this order, so that "+2 Actions" doesn't find a card with "+2 Cards" and "Action"
         String text = simplify(filter.query).trim();
         List<Item> results = new ArrayList<Item>();
         for (int i = 0; i < lists.size(); i++) {
+            if (!filter.expansions.isEmpty() && !filter.expansions.contains(expansions.get(i)))
+                continue;
             boolean first = true;
             for (Item item : lists.get(i)) {
                 if (item.kind == HEADING || !matches(item, text, filter))
@@ -167,10 +203,22 @@ public class GlossaryList {
         return results;
     }
 
+    /** @return how many cards there are among the items, without the headings */
+    public static int countCards(List<Item> items) {
+        int count = 0;
+        for (Item item : items)
+            count += item.kind == HEADING ? 0 : 1;
+        return count;
+    }
+
     private static boolean matches(Item item, String text, Filter filter) {
         Card card = Cards.cardNameToCard.get(item.card.originalSafeName);
-        if (card == null || filter.type != null && !card.is(filter.type) || !filter.cost.matches(item.card, card))
+        if (card == null || !filter.matchesCost(item.card, card))
             return false;
+        for (Type type : filter.types) {
+            if (!card.is(type))
+                return false;
+        }
         if (item.text == null) // the separator keeps a search from running from the name into the rules
             item.text = simplify(item.card.name + " | " + item.card.originalName + " | " + item.card.desc);
         return item.text.contains(text);

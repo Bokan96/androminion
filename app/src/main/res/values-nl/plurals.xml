@@ -23,4 +23,8 @@
         <item quantity="one">nog %d Kolonie</item>
         <item quantity="other">nog %d Kolonies</item>
     </plurals>
+    <plurals name="glossary_show_cards">
+        <item quantity="one">Toon %d kaart</item>
+        <item quantity="other">Toon %d kaarten</item>
+    </plurals>
 </resources>

@@ -163,6 +163,26 @@
             android:text="@string/quit_menu" />
     </LinearLayout>
 
+    <!-- While the log is open, instead of the buttons and the hand, see GameTable.showBottomBar() -->
+
+    <LinearLayout
+        android:id="@+id/closeLogBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/panelBackground"
+        android:paddingBottom="8dp"
+        android:paddingLeft="@dimen/margin_supply"
+        android:paddingRight="@dimen/margin_supply"
+        android:paddingTop="8dp"
+        android:visibility="gone" >
+
+        <Button
+            android:id="@+id/closeLogButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/close_log" />
+    </LinearLayout>
+
     <!-- Always visible: what to do now, and the hand. Next to each other on a wide screen, see GameTable.arrangeForWidth() -->
 
     <LinearLayout

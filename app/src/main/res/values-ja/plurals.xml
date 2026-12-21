@@ -18,4 +18,7 @@
     <plurals name="end_colonies">
         <item quantity="other">植民地 残り%d枚</item>
     </plurals>
+    <plurals name="glossary_show_cards">
+        <item quantity="other">%d枚を表示</item>
+    </plurals>
 </resources>

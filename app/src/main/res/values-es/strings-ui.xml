@@ -9,6 +9,7 @@
     <string name="stats_menu">Estadisticas</string>
     <string name="settings_menu">Ajustes</string>
     <string name="about_menu">Acerca de</string>
+    <string name="exit_menu">Salir</string>
     <string name="rules_menu">Cómo jugar</string>
     <string name="quit_menu">Menú principal</string>
 
@@ -364,18 +365,24 @@
     <string name="glossary_clear">Borrar búsqueda</string>
     <string name="glossary_cost">Coste</string>
     <string name="glossary_type">Tipo</string>
-    <string name="glossary_filter_value">%1$s: %2$s</string>
     <string name="glossary_any_cost">Cualquier coste</string>
-    <string name="glossary_any_type">Cualquier tipo</string>
-    <string name="glossary_cost_at_most">%1$d o menos</string>
-    <string name="glossary_cost_at_least">%1$d o más</string>
     <string name="glossary_cost_potion">Con Poción</string>
     <string name="glossary_cost_debt">Con Deuda</string>
     <string name="glossary_no_results">No se encontraron cartas</string>
+    <string name="glossary_filters">Filtros</string>
+    <string name="glossary_expansions">Expansiones</string>
+    <string name="glossary_types_hint">Cartas con todos los tipos elegidos</string>
+    <string name="glossary_reset">Restablecer</string>
     <string name="pile_deck">Mazo (%1$s)</string>
     <string name="pile_discard">Pila de descartes (%1$s)</string>
     <string name="pile_trash">Eliminadas (%1$s)</string>
     <string name="pile_all">Todas tus cartas (%1$s)</string>
+    <string name="pile_player">%1$s: todas sus cartas (%2$s)</string>
+    <string name="close_log">Cerrar registro</string>
+    <string name="tip_actions">Acciones: cuántas cartas de Acción puedes jugar aún en este turno</string>
+    <string name="tip_buys">Compras: cuántas cartas puedes comprar aún en este turno</string>
+    <string name="tip_coins">Monedas: lo que puedes gastar en cartas en este turno</string>
+    <string name="tip_potions">%1$s: Pociones que puedes gastar</string>
     <string name="end_warning">La partida puede terminar pronto: %1$s</string>
     <string name="end_piles">%1$d de %2$d montones vacíos (%3$s)</string>
     <string name="replay">Jugar de nuevo</string>

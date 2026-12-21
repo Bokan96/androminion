@@ -384,9 +384,9 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         return new Event(EType.STATUS).setObject(new EventObject(gs));
     }
 
-    /** @return all cards of this player, sorted like the hand */
-    private Card[] getSortedCards() {
-        Card[] cards = getAllCards().toArray(new Card[0]);
+    /** @return all cards of a player, sorted like the hand */
+    private static Card[] getSortedCards(Player player) {
+        Card[] cards = player.getAllCards().toArray(new Card[0]);
         java.util.Arrays.sort(cards, new Util.CardHandComparator());
         return cards;
     }
@@ -461,6 +461,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         int curPlayerIndex = allPlayers.indexOf(player);
 
         int numCards[] = new int[numPlayers];
+        int allCards[][] = new int[numPlayers][];
         int vp[] = new int[numPlayers];
         int turnCounts[] = new int[numPlayers];
         int deckSizes[] = new int[numPlayers];
@@ -500,6 +501,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             stashOnDeck[i] = p.isStashOnDeck();
             discardSizes[i] = p.getDiscardSize();
             numCards[i] = p.getAllCards().size();
+            allCards[i] = cardArrToIntArr(getSortedCards(p));
             vp[i] = Game.vpCounter ? p.getVPs() : 0;
             pirates[i] = p.getPirateShipTreasure();
             victoryTokens[i] = p.getVictoryTokens();
@@ -637,7 +639,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 // Always the human player's own piles, also during the turns of others. Sorted copies, the piles stay as they are.
                 .setMyDeck(cardArrToIntArr(deck.sort(new Util.CardHandComparator())))
                 .setMyDiscard(cardArrToIntArr(discard.sort(new Util.CardHandComparator())))
-                .setMyCards(cardArrToIntArr(getSortedCards()));
+                .setAllCards(allCards);
         if (isFinal)
             gs.setPointsHistory(getPointsHistory());
 

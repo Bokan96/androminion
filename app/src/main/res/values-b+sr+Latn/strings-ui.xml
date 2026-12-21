@@ -9,6 +9,7 @@
     <string name="stats_menu">Statistika</string>
     <string name="settings_menu">Podešavanja</string>
     <string name="about_menu">O aplikaciji</string>
+    <string name="exit_menu">Izađi</string>
     <string name="rules_menu">Kako se igra</string>
     <string name="quit_menu">Glavni meni</string>
 
@@ -43,10 +44,14 @@
 		* Gotovi setovi su razvrstani po proširenjima, a zvezdica drži omiljene na vrhu. <br>
 		* Nasumične partije pokazuju karte pre početka. Izvucite nove ili zamenite pojedinačne karte. <br>
 		* Upozorenje kada igra uskoro može da se završi. <br>
-		* Dodirnite svoj red da vidite sve svoje karte. <br>
+		* Dodirnite red igrača da vidite sve njegove karte. <br>
 		* Osmatrač i Kartograf pokazuju sve karte odjednom, kao Straža. <br>
 		* Oštrije slike karata. <br>
 		* U meniju Karte je i proširenje Allies. Njegovim kartama se za sada ne može igrati. <br>
+		* Filteri u meniju Karte: raspon cene, tipovi i proširenja. <br>
+		* Dodirnite akcije, kupovine ili novčiće na gornjoj traci za kratko objašnjenje. <br>
+		* Otvoren dnevnik ima svoje dugme za zatvaranje. <br>
+		* Izađi u glavnom meniju, i manje zaobljeni uglovi karata. <br>
 		<h3>Verzija 11.1b</h3>
 		* Igrajte sa prijateljima na jednom uređaju: igrač može da bude Osoba sa imenom. Uređaj se predaje kad god neko drugi bira. <br>
 		* Poništi potez u meniju igre vraća vaš poslednji izbor. <br>
@@ -328,18 +333,24 @@
     <string name="glossary_clear">Obriši pretragu</string>
     <string name="glossary_cost">Cena</string>
     <string name="glossary_type">Tip</string>
-    <string name="glossary_filter_value">%1$s: %2$s</string>
     <string name="glossary_any_cost">Bilo koja cena</string>
-    <string name="glossary_any_type">Bilo koji tip</string>
-    <string name="glossary_cost_at_most">%1$d ili manje</string>
-    <string name="glossary_cost_at_least">%1$d ili više</string>
     <string name="glossary_cost_potion">Sa napitkom</string>
     <string name="glossary_cost_debt">Sa dugom</string>
     <string name="glossary_no_results">Nema pronađenih karata</string>
+    <string name="glossary_filters">Filteri</string>
+    <string name="glossary_expansions">Proširenja</string>
+    <string name="glossary_types_hint">Karte sa svim izabranim tipovima</string>
+    <string name="glossary_reset">Poništi</string>
     <string name="pile_deck">Špil (%1$s)</string>
     <string name="pile_discard">Odbačene karte (%1$s)</string>
     <string name="pile_trash">Eliminisane karte (%1$s)</string>
     <string name="pile_all">Sve vaše karte (%1$s)</string>
+    <string name="pile_player">%1$s: sve karte (%2$s)</string>
+    <string name="close_log">Zatvori dnevnik</string>
+    <string name="tip_actions">Akcije: koliko još akcijskih karata možete da odigrate u ovom potezu</string>
+    <string name="tip_buys">Kupovine: koliko još karata možete da kupite u ovom potezu</string>
+    <string name="tip_coins">Novčići: koliko možete da potrošite na karte u ovom potezu</string>
+    <string name="tip_potions">%1$s: napici koje možete da potrošite</string>
     <string name="end_warning">Igra uskoro može da se završi: %1$s</string>
     <string name="end_piles">prazne gomile: %1$d od %2$d (%3$s)</string>
     <string name="replay">Igraj ponovo</string>

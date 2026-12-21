@@ -2,5 +2,5 @@
 <!-- Below a tile, with the same corners. See TileDrawable. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="?attr/panelColor" />
-    <corners android:radius="8dp" />
+    <corners android:radius="4dp" />
 </shape>

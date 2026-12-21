@@ -6,12 +6,20 @@
 - **Presets by expansion:** the start screen first asks for an expansion, with its number of presets, then for one of its presets: those of that expansion alone first, then the ones mixed with other sets, e.g. "Reach for Tomorrow + Base 2E". A star makes a preset a favorite, and the favorites have their own group at the top. Before, all 214 presets were one long list.
 - **Preview of random games:** with game type Random, the cards are shown before the start. "New cards" draws all of them again, a tap on a card swaps only that one, and a long press shows its details. Changing an option draws again. The game starts with exactly these cards, including Platinum and Colony or Shelters when they come up.
 - **Game end warning** below the top bar, when 3 or fewer Provinces or Colonies are left, or one more empty pile would end the game, e.g. "Game can end soon: 3 Provinces left · 2 of 3 piles empty (Village, Cellar)".
-- **All your cards:** a tap on your own row in the player list shows all your cards, each once with its number.
+- **All of a player's cards:** a tap on a row in the player list shows all cards of that player, each once with its number; on your own row, all your cards.
 - **Lookout and Cartographer** use the drag-and-drop panel of Sentry, so all their cards are visible at once. Lookout's OK only works with exactly one card in the trash and one in the discard pile. Doctor is unchanged: when played it only orders the cards, and when overpaid it decides about each card before the next one is seen.
 - **Sharper card pictures:** the app takes WebP pictures as well as JPEG, and `tools/upscale_card_images.py` makes them twice as large with Real-ESRGAN. The pictures and the model weights are not in this repository.
 - **Allies in the glossary:** all 78 cards of Allies, with their costs, types and texts: the kingdom cards, the cards in its six split piles such as Townsfolk, and the 23 Allies. The type filter has the new types Liaison, Augur, Clash, Fort, Odyssey, Townsfolk, Wizard and Ally. Their rules are not implemented yet, so games never use these cards. The texts are in English in every language for now.
+- **Filters in the glossary:** a Filters button next to the search replaces the two dropdowns. It chooses a range of costs, cards with a Potion or Debt, types (a card must have all chosen ones) and expansions, and shows how many cards match before they are applied.
+- **What the counters mean:** a tap on Actions, Buys or Coins in the top bar explains it in one line.
+- **Close log:** while the log is open, a Close log button takes the place of the buttons and the hand.
+- **Exit** in the main menu. An unfinished game stays saved.
+
+### Changed
+- Cards have less rounded corners, on the table and enlarged.
 
 ### Fixed
+- After Undo, Restart or Replay, a panel like Lookout's stayed on the screen although its question was gone.
 - A Way of the Mouse card from "Last played" or Replay became a whole pile in the supply instead of one card beside it.
 
 ## 11.1b (2026-12-17)

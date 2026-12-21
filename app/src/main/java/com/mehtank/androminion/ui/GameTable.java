@@ -1,5 +1,11 @@
 package com.mehtank.androminion.ui;
 
+import android.graphics.Color;
+
+import android.graphics.drawable.ColorDrawable;
+
+import android.widget.PopupWindow;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -84,7 +90,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** The empty supply piles and how many of them end the game, see getEndWarning() */
     private int[] emptyPiles = new int[0];
     /** All cards of the player who has the device */
-    private int[] myCards = new int[0];
+    /** All cards of each player, see GameStatus.allCards */
+    private int[][] allCards = new int[0][];
+    /** While the log is open, a button to close it takes the place of the buttons and the hand */
+    private View closeLogBar;
+    private boolean gameOverShown;
+    /** An explanation of a counter in the top bar, see showCounterTip() */
+    private PopupWindow tip;
     private int pilesToEnd = 3;
     private int cardsInPlay;
     private String cardStyle;
@@ -450,11 +462,17 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         discardButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_discard, myDiscard.length), myDiscard).show());
         trashButton = (TextView) findViewById(R.id.trashPile);
         trashButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_trash, trashPile.length), trashPile).show());
-        // A tap on your own row shows all your cards. The others' cards are secret.
+        // A tap on a player's row shows all of their cards
         players.setOnRowClickListener(player -> {
-            if (player == viewer && myCards.length > 0)
-                new PileDialog(top, getContext().getString(R.string.pile_all, myCards.length), myCards).show();
+            if (player >= allCards.length || allCards[player] == null || allCards[player].length == 0)
+                return;
+            int[] cards = allCards[player];
+            String title = player == viewer ? getContext().getString(R.string.pile_all, cards.length)
+                    : getContext().getString(R.string.pile_player, players.getItem(player).name, cards.length);
+            new PileDialog(top, title, cards).show();
         });
+        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins })
+            turnBar.findViewById(id).setOnClickListener(this::showCounterTip);
         initHand();
         initTurnPanel();
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
@@ -463,6 +481,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         findViewById(R.id.replayButton).setOnClickListener(v -> top.replay());
         findViewById(R.id.mainMenuButton).setOnClickListener(v -> top.goToMainMenu());
         gameLog = (GameLogView) findViewById(R.id.gameLog);
+        closeLogBar = findViewById(R.id.closeLogBar);
+        findViewById(R.id.closeLogButton).setOnClickListener(v -> closeLog());
         cardNotice = (CardNotice) findViewById(R.id.cardNotice);
 
         arrangeForWidth();
@@ -562,6 +582,42 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         logButton.setActivated(open);
         if (open)
             gameLog.showLatest();
+        showBottomBar();
+    }
+
+    /** Shows the buttons and the hand, or after the game its buttons. While the log is open, only a button that closes it. */
+    private void showBottomBar() {
+        boolean logOpen = gameLog.getVisibility() == VISIBLE;
+        closeLogBar.setVisibility(logOpen ? VISIBLE : GONE);
+        tr.setVisibility(!logOpen && !gameOverShown ? VISIBLE : GONE);
+        gameOverButtons.setVisibility(!logOpen && gameOverShown ? VISIBLE : GONE);
+    }
+
+    /** A short explanation below a counter of the top bar. It closes by itself, or with a tap anywhere. */
+    private void showCounterTip(View counter) {
+        if (tip != null)
+            tip.dismiss();
+        Context context = getContext();
+        String text;
+        if (counter.getId() == R.id.turnActions)
+            text = context.getString(R.string.tip_actions);
+        else if (counter.getId() == R.id.turnBuys)
+            text = context.getString(R.string.tip_buys);
+        else {
+            text = context.getString(R.string.tip_coins);
+            String coins = ((TextView) counter).getText().toString();
+            if (!coins.matches("\\d*")) // e.g. "3p" with a Potion
+                text += "\n" + context.getString(R.string.tip_potions, context.getString(R.string.potion_cost_initial));
+        }
+        TextView view = (TextView) LayoutInflater.from(context).inflate(R.layout.view_tip, null);
+        view.setText(text);
+        final PopupWindow shown = new PopupWindow(view, LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+        shown.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT)); // so that a tap outside closes it
+        shown.setOutsideTouchable(true);
+        shown.setElevation(6 * getResources().getDisplayMetrics().density);
+        shown.showAsDropDown(counter, 0, (int) (4 * getResources().getDisplayMetrics().density));
+        view.postDelayed(shown::dismiss, 3500);
+        tip = shown;
     }
 
     /** @return the names of all players in the game, or null before the first status */
@@ -602,7 +658,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         village.clear();
         trashPile = new int[0];
         emptyPiles = new int[0];
-        myCards = new int[0];
+        allCards = new int[0][];
         blackMarket.clear();
         inheritance.clear();
         // The rows are used again, so the cards gained in the last game have to go first
@@ -618,8 +674,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOver.setVisibility(GONE);
         gameOver.removeAllViews(); // FIX: After playing two games in a row, winners of both games are displayed without this fix.
         gameOverScroll.setVisibility(GONE);
-        gameOverButtons.setVisibility(GONE);
-        tr.setVisibility(VISIBLE);
+        gameOverShown = false;
+        showBottomBar();
         deckStatus.setVisibility(VISIBLE);
         finalStatsReported = false;
 
@@ -1362,12 +1418,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             if (i == gs.whoseTurn)
                 won = true;
 
-        tr.setVisibility(GONE);
+        gameOverShown = true;
         deckStatus.setVisibility(GONE); // the scores are a list of the players, too
         showTitle(top.getString(R.string.GameOver));
         gameOver.setVisibility(VISIBLE);
         gameOverScroll.setVisibility(VISIBLE);
-        gameOverButtons.setVisibility(VISIBLE);
+        showBottomBar();
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.FILL_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1517,8 +1573,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         players.notifyDataSetChanged();
         if (gs.myDeck != null) // not in a status that is only for the log
             setPiles(gs.myDeck, gs.myDiscard, gs.trashPile);
-        if (gs.myCards != null)
-            myCards = gs.myCards;
+        if (gs.allCards != null)
+            allCards = gs.allCards;
         if (gs.emptyPiles != null) {
             emptyPiles = gs.emptyPiles;
             pilesToEnd = gs.pilesToEnd;

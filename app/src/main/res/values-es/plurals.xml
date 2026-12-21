@@ -23,4 +23,8 @@
         <item quantity="one">queda %d Colonia</item>
         <item quantity="other">quedan %d Colonias</item>
     </plurals>
+    <plurals name="glossary_show_cards">
+        <item quantity="one">Mostrar %d carta</item>
+        <item quantity="other">Mostrar %d cartas</item>
+    </plurals>
 </resources>

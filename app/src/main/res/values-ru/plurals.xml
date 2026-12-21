@@ -33,4 +33,10 @@
         <item quantity="many">осталось %d Колоний</item>
         <item quantity="other">осталось %d Колонии</item>
     </plurals>
+    <plurals name="glossary_show_cards">
+        <item quantity="one">Показать %d карту</item>
+        <item quantity="few">Показать %d карты</item>
+        <item quantity="many">Показать %d карт</item>
+        <item quantity="other">Показать %d карты</item>
+    </plurals>
 </resources>

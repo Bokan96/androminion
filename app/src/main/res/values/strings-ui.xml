@@ -9,6 +9,7 @@
     <string name="stats_menu">Statistics</string>
     <string name="settings_menu">Settings</string>
     <string name="about_menu">About</string>
+    <string name="exit_menu">Exit</string>
     <string name="rules_menu">How to Play</string>
     <string name="quit_menu">Main Menu</string>
 
@@ -43,10 +44,14 @@
 		* Presets are sorted by expansion, and a star keeps your favorites at the top. <br>
 		* Random games show their cards before the start. Draw new ones or swap single cards. <br>
 		* A warning when the game can end soon. <br>
-		* Tap your own row to see all your cards. <br>
+		* Tap a player\'s row to see all of their cards. <br>
 		* Lookout and Cartographer show all their cards at once, like Sentry. <br>
 		* Sharper card pictures. <br>
 		* The Glossary has the cards of Allies. They can\'t be played yet. <br>
+		* Filters in the Glossary: cost range, types and expansions. <br>
+		* Tap Actions, Buys or Coins in the top bar for a short explanation. <br>
+		* The open log has its own Close button. <br>
+		* Exit in the main menu, and less rounded card corners. <br>
 		<h3>Version 11.1b</h3>
 		* Play with friends on one device: a player can be a Person with a name. The device is passed on whenever someone else has to choose. <br>
 		* Undo in the game menu takes back your last choice. <br>
@@ -400,18 +405,24 @@
     <string name="glossary_clear">Clear search</string>
     <string name="glossary_cost">Cost</string>
     <string name="glossary_type">Type</string>
-    <string name="glossary_filter_value">%1$s: %2$s</string>
     <string name="glossary_any_cost">Any cost</string>
-    <string name="glossary_any_type">Any type</string>
-    <string name="glossary_cost_at_most">%1$d or less</string>
-    <string name="glossary_cost_at_least">%1$d or more</string>
     <string name="glossary_cost_potion">With Potion</string>
     <string name="glossary_cost_debt">With Debt</string>
     <string name="glossary_no_results">No cards found</string>
+    <string name="glossary_filters">Filters</string>
+    <string name="glossary_expansions">Expansions</string>
+    <string name="glossary_types_hint">Cards with all chosen types</string>
+    <string name="glossary_reset">Reset</string>
     <string name="pile_deck">Deck (%1$s)</string>
     <string name="pile_discard">Discard pile (%1$s)</string>
     <string name="pile_trash">Trash (%1$s)</string>
     <string name="pile_all">All your cards (%1$s)</string>
+    <string name="pile_player">%1$s: all cards (%2$s)</string>
+    <string name="close_log">Close log</string>
+    <string name="tip_actions">Actions: how many more Action cards you can play this turn</string>
+    <string name="tip_buys">Buys: how many more cards you can buy this turn</string>
+    <string name="tip_coins">Coins: what you can spend on cards this turn</string>
+    <string name="tip_potions">%1$s: Potions you can spend</string>
     <string name="end_warning">Game can end soon: %1$s</string>
     <string name="end_piles">%1$d of %2$d piles empty (%3$s)</string>
     <string name="replay">Replay</string>

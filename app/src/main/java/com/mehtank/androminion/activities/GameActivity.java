@@ -54,6 +54,7 @@ import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.server.DominionServer;
+import com.mehtank.androminion.ui.BottomInputView;
 import com.mehtank.androminion.ui.GameTable;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.fragments.StartGameFragment;
@@ -521,6 +522,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	/** Connecting before the server is listening fails, so wait for it if necessary. */
 	private void startGameWhenServerReady(ArrayList<String> command) {
+		closeQuestionPanels();
 		Runnable start = () -> handle(new Event(EType.STARTGAME).setObject(new EventObject(command.toArray(new String[0]))));
 		if (serverReady) {
 			start.run();
@@ -602,6 +604,14 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	public void addView(View v) {
 		topView.addView(v);
+	}
+
+	/** Closes panels like Lookout's: after Undo, Restart or Replay their question no longer exists. */
+	private void closeQuestionPanels() {
+		for (int i = topView.getChildCount() - 1; i >= 0; i--) {
+			if (topView.getChildAt(i) instanceof BottomInputView)
+				topView.removeViewAt(i);
+		}
 	}
 
 	public void nosplash() {

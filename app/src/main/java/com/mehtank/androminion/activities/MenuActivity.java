@@ -179,6 +179,11 @@ OnStartGameListener {
         startActivity(new Intent(this, AboutActivity.class));
     }
 
+    /** Closes the app. An unfinished game stays saved. */
+    public void onClickExit(View view) {
+        finishAffinity();
+    }
+
     @Override
     public void onStartGameClick(ArrayList<String> values) {
         Intent i = new Intent(this, GameActivity.class);

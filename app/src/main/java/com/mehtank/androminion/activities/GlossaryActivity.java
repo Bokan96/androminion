@@ -4,32 +4,41 @@ import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.ColorUtils;
+import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.slider.LabelFormatter;
+import com.google.android.material.slider.RangeSlider;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.mehtank.androminion.R;
@@ -37,17 +46,20 @@ import com.mehtank.androminion.fragments.GlossaryFragment;
 import com.mehtank.androminion.ui.GlossaryList;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.ThemeSetter;
+import com.vdom.api.Card;
+import com.vdom.core.Cards;
 import com.vdom.core.Expansion;
 import com.vdom.core.Type;
 
 /**
- * Shows all cards of the game, with a tab for each expansion. A search and two filters show the matching cards
- * of all expansions instead.
+ * Shows all cards of the game, with a tab for each expansion. A search, or the filters for cost, type and expansion,
+ * show the matching cards of all expansions instead.
  */
 public class GlossaryActivity extends AppCompatActivity {
-    /** The types in the filter: the usual ones first, the others follow in alphabetical order */
+    /** The types in the filters: the usual ones first, the others follow in alphabetical order */
     private static final List<Type> COMMON_TYPES = Arrays.asList(Type.Action, Type.Attack, Type.Reaction, Type.Treasure,
             Type.Victory, Type.Curse, Type.Duration, Type.Night, Type.Reserve, Type.Command);
+    private static final int MAX_COST = GlossaryList.Filter.MAX_COST;
 
     private final List<Expansion> expansions = new ArrayList<Expansion>();
     private final List<Type> types = new ArrayList<Type>();
@@ -57,8 +69,8 @@ public class GlossaryActivity extends AppCompatActivity {
     private List<String> titles;
 
     private EditText search;
+    private TextView filterButton;
     private View clear, tabs, pager, results, noResults;
-    private Spinner costFilter, typeFilter;
     private RecyclerView resultList;
 
     private final OnBackPressedCallback clearOnBack = new OnBackPressedCallback(false) {
@@ -149,46 +161,181 @@ public class GlossaryActivity extends AppCompatActivity {
     }
 
     private void setUpFilters() {
-        List<String> costs = new ArrayList<String>();
-        costs.add(getString(R.string.glossary_any_cost));
-        costs.add(getString(R.string.glossary_cost_at_most, 2));
-        for (int cost = 3; cost <= 6; cost++)
-            costs.add(String.valueOf(cost));
-        costs.add(getString(R.string.glossary_cost_at_least, 7));
-        costs.add(getString(R.string.glossary_cost_potion));
-        costs.add(getString(R.string.glossary_cost_debt));
-        costFilter = findViewById(R.id.costFilter);
-        costFilter.setAdapter(new FilterAdapter(this, costs, getString(R.string.glossary_cost), true));
-        costFilter.setOnItemSelectedListener(new Selected() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                filter.cost = GlossaryList.CostFilter.values()[position];
-                update();
+        // Only the types that some cards have
+        Set<Type> used = EnumSet.noneOf(Type.class);
+        for (Card card : Cards.cardNameToCard.values()) {
+            for (Type type : Type.values()) {
+                if (card.is(type))
+                    used.add(type);
             }
-        });
-
+        }
         types.addAll(COMMON_TYPES);
         List<Type> others = new ArrayList<Type>();
         for (Type type : Type.values()) {
-            if (!COMMON_TYPES.contains(type))
+            if (!COMMON_TYPES.contains(type) && used.contains(type))
                 others.add(type);
         }
         final Collator collator = Collator.getInstance();
         Collections.sort(others, (a, b) -> collator.compare(Strings.getTypeName(a), Strings.getTypeName(b)));
         types.addAll(others);
-        List<String> names = new ArrayList<String>();
-        names.add(getString(R.string.glossary_any_type));
-        for (Type type : types)
-            names.add(Strings.getTypeName(type));
-        typeFilter = findViewById(R.id.typeFilter);
-        typeFilter.setAdapter(new FilterAdapter(this, names, getString(R.string.glossary_type), false));
-        typeFilter.setOnItemSelectedListener(new Selected() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                filter.type = position == 0 ? null : types.get(position - 1);
-                update();
+
+        filterButton = findViewById(R.id.filterButton);
+        filterButton.setOnClickListener(v -> showFilters());
+        showFilterButton();
+    }
+
+    /** The button says how many filters are set, in the accent colour */
+    private void showFilterButton() {
+        int count = filter.countFilters();
+        String name = getString(R.string.glossary_filters);
+        filterButton.setText(count == 0 ? name : name + " · " + count);
+        int color = getThemeColor(count == 0 ? R.attr.tableTextColor : R.attr.accentColor);
+        filterButton.setTextColor(color);
+        TextViewCompat.setCompoundDrawableTintList(filterButton, ColorStateList.valueOf(color));
+    }
+
+    /** The filters for cost, type and expansion. They only change the glossary when they are confirmed. */
+    private void showFilters() {
+        hideKeyboard();
+        final GlossaryList.Filter edit = filter.copy();
+        View view = getLayoutInflater().inflate(R.layout.dialog_glossary_filters, null);
+        final TextView costValue = view.findViewById(R.id.costValue);
+        final RangeSlider slider = view.findViewById(R.id.costSlider);
+        ChipGroup costChips = view.findViewById(R.id.costChips);
+        ChipGroup typeChips = view.findViewById(R.id.typeChips);
+        ChipGroup expansionChips = view.findViewById(R.id.expansionChips);
+        final List<Chip> chips = new ArrayList<Chip>();
+
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.glossary_filters)
+                .setView(view)
+                .setPositiveButton(" ", (d, which) -> {
+                    filter.setFilters(edit);
+                    showFilterButton();
+                    update();
+                })
+                .setNeutralButton(R.string.glossary_reset, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        final Runnable refresh = () -> {
+            costValue.setText(edit.minCost == 0 && edit.maxCost == MAX_COST ? getString(R.string.glossary_any_cost)
+                    : edit.minCost == edit.maxCost ? costLabel(edit.minCost) : costLabel(edit.minCost) + " – " + costLabel(edit.maxCost));
+            Button show = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            if (show != null) {
+                int count = countMatches(edit);
+                show.setText(getResources().getQuantityString(R.plurals.glossary_show_cards, count, count));
+                show.setEnabled(count > 0);
             }
+        };
+
+        styleSlider(slider);
+        slider.setValues((float) edit.minCost, (float) edit.maxCost);
+        slider.addOnChangeListener((s, value, fromUser) -> {
+            List<Float> values = s.getValues();
+            edit.minCost = Math.round(values.get(0));
+            edit.maxCost = Math.round(values.get(1));
+            refresh.run();
         });
+        chips.add(addChip(costChips, getString(R.string.glossary_cost_potion), edit.potion, (b, checked) -> {
+            edit.potion = checked;
+            refresh.run();
+        }));
+        chips.add(addChip(costChips, getString(R.string.glossary_cost_debt), edit.debt, (b, checked) -> {
+            edit.debt = checked;
+            refresh.run();
+        }));
+        for (final Type type : types) {
+            chips.add(addChip(typeChips, Strings.getTypeName(type), edit.types.contains(type), (b, checked) -> {
+                if (checked)
+                    edit.types.add(type);
+                else
+                    edit.types.remove(type);
+                refresh.run();
+            }));
+        }
+        for (final Expansion expansion : expansions) {
+            chips.add(addChip(expansionChips, getTitle(expansion), edit.expansions.contains(expansion), (b, checked) -> {
+                if (checked)
+                    edit.expansions.add(expansion);
+                else
+                    edit.expansions.remove(expansion);
+                refresh.run();
+            }));
+        }
+
+        dialog.setOnShowListener(d -> {
+            // Reset keeps the dialog open
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
+                for (Chip chip : chips)
+                    chip.setChecked(false);
+                edit.clearFilters();
+                slider.setValues(0f, (float) MAX_COST);
+                refresh.run();
+            });
+            refresh.run();
+        });
+        dialog.show();
+    }
+
+    private String costLabel(int cost) {
+        return cost == MAX_COST ? cost + "+" : String.valueOf(cost);
+    }
+
+    /** @return how many cards a filter finds, together with the text of the search */
+    private int countMatches(GlossaryList.Filter f) {
+        makeAllItems();
+        return GlossaryList.countCards(GlossaryList.search(allItems, titles, expansions, f));
+    }
+
+    private Chip addChip(ChipGroup group, String text, boolean checked, CompoundButton.OnCheckedChangeListener listener) {
+        int accent = getThemeColor(R.attr.accentColor);
+        int[][] states = { { android.R.attr.state_checked }, {} };
+        Chip chip = new Chip(this);
+        chip.setText(text);
+        chip.setCheckable(true);
+        chip.setCheckedIconVisible(false);
+        chip.setChecked(checked);
+        chip.setEnsureMinTouchTargetSize(false);
+        chip.setChipBackgroundColor(new ColorStateList(states, new int[] { accent, Color.TRANSPARENT }));
+        chip.setChipStrokeColor(new ColorStateList(states, new int[] { accent, getThemeColor(R.attr.tableMutedTextColor) }));
+        chip.setChipStrokeWidth(getResources().getDisplayMetrics().density);
+        chip.setTextColor(new ColorStateList(states, new int[] { onColor(accent), getThemeColor(R.attr.tableTextColor) }));
+        chip.setOnCheckedChangeListener(listener);
+        group.addView(chip);
+        return chip;
+    }
+
+    private void styleSlider(RangeSlider slider) {
+        int accent = getThemeColor(R.attr.accentColor), muted = getThemeColor(R.attr.tableMutedTextColor);
+        slider.setLabelBehavior(LabelFormatter.LABEL_GONE);
+        slider.setThumbTintList(ColorStateList.valueOf(accent));
+        slider.setTrackActiveTintList(ColorStateList.valueOf(accent));
+        slider.setTrackInactiveTintList(ColorStateList.valueOf(ColorUtils.setAlphaComponent(muted, 0x66)));
+        slider.setTickActiveTintList(ColorStateList.valueOf(onColor(accent)));
+        slider.setTickInactiveTintList(ColorStateList.valueOf(muted));
+        slider.setHaloTintList(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 0x40)));
+    }
+
+    /** @return text colour that can be read on this colour */
+    private static int onColor(int color) {
+        return ColorUtils.calculateLuminance(color) > 0.45 ? 0xFF1E1A16 : Color.WHITE;
+    }
+
+    private int getThemeColor(int attr) {
+        TypedValue value = new TypedValue();
+        getTheme().resolveAttribute(attr, value, true);
+        return value.data;
+    }
+
+    private void makeAllItems() {
+        if (allItems != null)
+            return;
+        allItems = new ArrayList<List<GlossaryList.Item>>();
+        titles = new ArrayList<String>();
+        for (Expansion expansion : expansions) {
+            allItems.add(GlossaryList.getItems(this, expansion));
+            titles.add(getTitle(expansion));
+        }
     }
 
     /** Shows the tabs, or the cards that match the search and the filters. */
@@ -202,23 +349,18 @@ public class GlossaryActivity extends AppCompatActivity {
         if (!searching)
             return;
 
-        if (allItems == null) {
-            allItems = new ArrayList<List<GlossaryList.Item>>();
-            titles = new ArrayList<String>();
-            for (Expansion expansion : expansions) {
-                allItems.add(GlossaryList.getItems(this, expansion));
-                titles.add(getTitle(expansion));
-            }
-        }
-        List<GlossaryList.Item> found = GlossaryList.search(allItems, titles, filter);
+        makeAllItems();
+        List<GlossaryList.Item> found = GlossaryList.search(allItems, titles, expansions, filter);
         GlossaryList.show(resultList, found);
         noResults.setVisibility(found.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
+    /** Back clears the search and the filters. */
     private void clearSearch() {
-        search.setText("");
-        costFilter.setSelection(0);
-        typeFilter.setSelection(0);
+        filter.clearFilters();
+        showFilterButton();
+        search.setText(""); // updates the list
+        update();
         hideKeyboard();
     }
 
@@ -239,39 +381,5 @@ public class GlossaryActivity extends AppCompatActivity {
         super.onResume();
         ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
-    }
-
-    /** A filter: the first choice means "all", and the filter then only shows its name. A chosen value stands out. */
-    private static class FilterAdapter extends ArrayAdapter<String> {
-        private final String name;
-        /** Whether a chosen value needs the name of the filter in front of it, e.g. a cost of "5" */
-        private final boolean withName;
-
-        FilterAdapter(Context context, List<String> choices, String name, boolean withName) {
-            super(context, R.layout.view_filter_item, choices);
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            this.name = name;
-            this.withName = withName;
-        }
-
-        @NonNull
-        @Override
-        public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-            TextView view = (TextView) super.getView(position, convertView, parent);
-            if (position == 0)
-                view.setText(name);
-            else if (withName)
-                view.setText(getContext().getString(R.string.glossary_filter_value, name, getItem(position)));
-            TypedValue color = new TypedValue();
-            getContext().getTheme().resolveAttribute(position == 0 ? R.attr.tableTextColor : R.attr.accentColor, color, true);
-            view.setTextColor(color.data);
-            return view;
-        }
-    }
-
-    private abstract static class Selected implements AdapterView.OnItemSelectedListener {
-        @Override
-        public void onNothingSelected(AdapterView<?> parent) {
-        }
     }
 }

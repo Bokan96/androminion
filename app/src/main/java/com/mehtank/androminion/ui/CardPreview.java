@@ -151,7 +151,7 @@ class CardPreview extends Dialog {
         view.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View v, Outline outline) {
-                outline.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(14));
+                outline.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(6));
             }
         });
         view.setClipToOutline(true);

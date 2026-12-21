@@ -9,6 +9,7 @@
 	<string name="stats_menu">Statistiken</string>
 	<string name="settings_menu">Einstellungen</string>
 	<string name="about_menu">Über</string>
+	<string name="exit_menu">Beenden</string>
 	<string name="quit_menu">Hauptmenü</string>
 	
 	<!-- Settings Activity -->
@@ -292,18 +293,24 @@
     <string name="glossary_clear">Suche löschen</string>
     <string name="glossary_cost">Kosten</string>
     <string name="glossary_type">Typ</string>
-    <string name="glossary_filter_value">%1$s: %2$s</string>
     <string name="glossary_any_cost">Alle Kosten</string>
-    <string name="glossary_any_type">Alle Typen</string>
-    <string name="glossary_cost_at_most">%1$d oder weniger</string>
-    <string name="glossary_cost_at_least">%1$d oder mehr</string>
     <string name="glossary_cost_potion">Mit Trank</string>
     <string name="glossary_cost_debt">Mit Schulden</string>
     <string name="glossary_no_results">Keine Karten gefunden</string>
+    <string name="glossary_filters">Filter</string>
+    <string name="glossary_expansions">Erweiterungen</string>
+    <string name="glossary_types_hint">Karten mit allen gewählten Typen</string>
+    <string name="glossary_reset">Zurücksetzen</string>
     <string name="pile_deck">Nachziehstapel (%1$s)</string>
     <string name="pile_discard">Ablagestapel (%1$s)</string>
     <string name="pile_trash">Müll (%1$s)</string>
     <string name="pile_all">Alle deine Karten (%1$s)</string>
+    <string name="pile_player">%1$s: alle Karten (%2$s)</string>
+    <string name="close_log">Logbuch schließen</string>
+    <string name="tip_actions">Aktionen: wie viele Aktionskarten du in diesem Zug noch spielen kannst</string>
+    <string name="tip_buys">Käufe: wie viele Karten du in diesem Zug noch kaufen kannst</string>
+    <string name="tip_coins">Geld: was du in diesem Zug für Karten ausgeben kannst</string>
+    <string name="tip_potions">%1$s: Tränke, die du ausgeben kannst</string>
     <string name="end_warning">Das Spiel kann bald enden: %1$s</string>
     <string name="end_piles">%1$d von %2$d Stapeln leer (%3$s)</string>
     <string name="replay">Nochmal spielen</string>

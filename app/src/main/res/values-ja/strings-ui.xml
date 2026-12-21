@@ -9,6 +9,7 @@
     <string name="stats_menu">統計</string>
     <string name="settings_menu">設定</string>
     <string name="about_menu">アバウト</string>
+    <string name="exit_menu">終了</string>
     <string name="quit_menu">メインメニュー</string>
 
     <!-- Settings Activity -->
@@ -199,18 +200,24 @@
     <string name="glossary_clear">検索をクリア</string>
     <string name="glossary_cost">コスト</string>
     <string name="glossary_type">種類</string>
-    <string name="glossary_filter_value">%1$s：%2$s</string>
     <string name="glossary_any_cost">すべてのコスト</string>
-    <string name="glossary_any_type">すべての種類</string>
-    <string name="glossary_cost_at_most">%1$d以下</string>
-    <string name="glossary_cost_at_least">%1$d以上</string>
     <string name="glossary_cost_potion">ポーション付き</string>
     <string name="glossary_cost_debt">負債付き</string>
     <string name="glossary_no_results">カードが見つかりません</string>
+    <string name="glossary_filters">フィルター</string>
+    <string name="glossary_expansions">拡張</string>
+    <string name="glossary_types_hint">選んだ種類をすべて持つカード</string>
+    <string name="glossary_reset">リセット</string>
     <string name="pile_deck">山札（%1$s）</string>
     <string name="pile_discard">捨て札（%1$s）</string>
     <string name="pile_trash">廃棄 (%1$s)</string>
     <string name="pile_all">あなたの全カード (%1$s)</string>
+    <string name="pile_player">%1$s：全カード (%2$s)</string>
+    <string name="close_log">ログを閉じる</string>
+    <string name="tip_actions">アクション：このターンにあと何枚アクションカードを使えるか</string>
+    <string name="tip_buys">購入：このターンにあと何枚カードを買えるか</string>
+    <string name="tip_coins">コイン：このターンにカードに使える金額</string>
+    <string name="tip_potions">%1$s：使えるポーション</string>
     <string name="end_warning">まもなくゲーム終了の可能性: %1$s</string>
     <string name="end_piles">空の山 %1$d/%2$d (%3$s)</string>
     <string name="replay">もう一度プレイ</string>
