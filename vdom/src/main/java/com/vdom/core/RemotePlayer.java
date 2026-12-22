@@ -903,6 +903,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     @Override
     public void gameEvent(GameEvent event) {
         super.gameEvent(event);
+        reopenIfLost();
 
         MoveContext context = event.getContext();
 
@@ -1376,6 +1377,19 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         hasJoined = false;
         myPort = 0;
     }
+    /**
+     * A person on another phone can lose the connection during the others' turns. Their seat opens again at once, on a
+     * new port, so that they can come back and follow the game before their next question. Not while a saved game is
+     * restored: that has no connection yet.
+     */
+    private void reopenIfLost() {
+        if (restoring || killed || !hasJoined || comm == null || !comm.isDone())
+            return;
+        debug("Connection lost, opening the seat again");
+        disconnect();
+        myPort = connect();
+    }
+
     private void reconnect(String s) {
         if (vdomServer != null) {
             // TODO reconnect

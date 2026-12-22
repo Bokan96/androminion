@@ -205,6 +205,11 @@ public class Comms {
     public String getHost() {
         return host;
     }
+
+    /** @return whether the connection has ended, e.g. because the other side is gone */
+    public boolean isDone() {
+        return networkThread.getDone();
+    }
     public int getPort() {
         return port;
     }
@@ -467,7 +472,7 @@ public class Comms {
             pclient.setTcpNoDelay(true);
             oos = new ObjectOutputStream(new BufferedOutputStream(pclient.getOutputStream()));
             oos.flush(); // the other side waits for the header
-            ois = new ObjectInputStream(new BufferedInputStream(pclient.getInputStream()));
+            ois = new SafeObjectInputStream(new BufferedInputStream(pclient.getInputStream()));
             toSendQueue.clear();
             sendingThread = new SendingThread();
             sendingThread.start();
