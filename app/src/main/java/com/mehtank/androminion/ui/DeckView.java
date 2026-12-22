@@ -46,6 +46,11 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	private View statusIcons;
 	private TextView countsDeck;
 	private TextView countsHand;
+	private TextView countsDiscard;
+	/** For the other players: whether only the total of their cards is shown, see the setting other_players_cards */
+	private boolean othersTotalOnly;
+	private boolean ownRow;
+	private int discardSize = -1;
 	private TextView countsStashesInHand;
 	private TextView countsCards;
 	private TextView countsVp;
@@ -118,6 +123,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		statusIcons = findViewById(R.id.statusIcons);
 		countsDeck = (TextView) findViewById(R.id.countsDeck);
 		countsHand = (TextView) findViewById(R.id.countsHand);
+		countsDiscard = (TextView) findViewById(R.id.countsDiscard);
 		countsStashesInHand = (TextView) findViewById(R.id.countsStashesInHand);
 		countsCards = (TextView) findViewById(R.id.countsCards);
 		countsVp = (TextView) findViewById(R.id.countsVp);
@@ -130,6 +136,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         if(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("vp_counter", true)) {
             showVp = true;
         }
+        othersTotalOnly = "total".equals(PreferenceManager.getDefaultSharedPreferences(context).getString("other_players_cards", "separate"));
         
         TypedValue typedValue = new TypedValue();
 		context.getTheme().resolveAttribute(R.attr.stashTextColor, typedValue, true);
@@ -141,6 +148,15 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		accentColor = typedValue.data;
 		
 		setOnLongClickListener(this);
+	}
+
+	/**
+	 * @param own whether this is the row of the person who has the device
+	 * @param discardSize the cards in the discard pile, -1 if not known
+	 */
+	public void setRow(boolean own, int discardSize) {
+		this.ownRow = own;
+		this.discardSize = discardSize;
 	}
 
 	public void set(String nameStr, int turns, int deckSize, boolean stashOnDeck, int handSize, int stashesInHand, int numCards, int vp, 
@@ -330,6 +346,21 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         	countsVp.setText(String.valueOf(vp));
         	countsVp.setContentDescription(String.format(c.getString(R.string.status_vp), vp));
         	countsVp.setVisibility(showVp ? VISIBLE : GONE);
+
+        	// Your own row: deck, hand and all cards. The others: deck, discard pile and hand, or only all their cards.
+        	boolean totalOnly = !ownRow && othersTotalOnly;
+        	if (totalOnly) {
+        		countsDeck.setText(String.valueOf(numCards));
+        		countsDeck.setTextColor(textColor);
+        		countsDeck.setContentDescription(String.format(c.getString(R.string.status_total_cards), numCards));
+        	}
+        	countsDiscard.setText(String.valueOf(discardSize));
+        	countsDiscard.setContentDescription(String.format(c.getString(R.string.status_discard_size), discardSize));
+        	countsDiscard.setVisibility(!ownRow && !totalOnly && discardSize >= 0 ? VISIBLE : GONE);
+        	countsHand.setVisibility(totalOnly ? GONE : VISIBLE);
+        	if (totalOnly)
+        		countsStashesInHand.setVisibility(GONE);
+        	countsCards.setVisibility(ownRow ? VISIBLE : GONE);
         }
 	}
 	

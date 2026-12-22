@@ -1585,6 +1585,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             		gs.hasDeluded[i], gs.hasEnvious[i], gs.hasLostInTheWoods[i], gs.hasMiserable[i], gs.hasTwiceMiserable[i],
             		gs.hasFlag[i], gs.hasHorn[i], gs.hasKey[i], gs.hasLantern[i], gs.hasTreasureChest[i],
             		gs.whoseTurn == i, showColor, color);
+            players.getItem(i).discardSize = gs.discardSizes != null ? gs.discardSizes[i] : -1;
+            players.getItem(i).isViewer = i == viewer;
         }
         players.notifyDataSetChanged();
         if (gs.myDeck != null) // not in a status that is only for the log

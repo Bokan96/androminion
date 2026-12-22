@@ -598,6 +598,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setDeckSizes(deckSizes)
                 .setStashOnDeck(stashOnDeck)
                 .setNumCards(numCards)
+                .setDiscardSizes(discardSizes)
                 .setVp(vp)
                 .setPirates(pirates)
                 .setVictoryTokens(victoryTokens)

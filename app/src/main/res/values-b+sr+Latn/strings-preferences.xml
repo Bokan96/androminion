@@ -90,6 +90,9 @@
 	<string name="card_counts_pref_summary">Karte u špilu, u ruci i ukupno</string>
 	<string name="vp_counter_pref_title">Brojač bodova</string>
 	<string name="vp_counter_pref_summary">Pobedonosni bodovi svih igrača tokom partije</string>
+	<string name="other_players_cards_pref_title">Karte drugih igrača</string>
+	<string name="other_players_cards_separate">Špil, odbačene karte i ruka</string>
+	<string name="other_players_cards_total">Samo ukupno</string>
 	<string name="sort_cards_pref_title">Sortiraj karte u ruci</string>
 	<string name="sort_cards_pref_summary">Po vrsti: Akcija, Blago, Kletva, Pobedonosna</string>
 

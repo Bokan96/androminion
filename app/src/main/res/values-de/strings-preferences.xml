@@ -90,6 +90,9 @@
 	<string name="card_counts_pref_summary">Im Nachziehstapel, auf der Hand und alle Karten</string>
 	<string name="vp_counter_pref_title">Siegpunktezähler</string>
 	<string name="vp_counter_pref_summary">Zeige im Spiel immer die Siegpunkte jedes Spielers</string>
+	<string name="other_players_cards_pref_title">Karten der anderen Spieler</string>
+	<string name="other_players_cards_separate">Nachziehstapel, Ablagestapel und Hand</string>
+	<string name="other_players_cards_total">Nur insgesamt</string>
 	<string name="sort_cards_pref_title">Karten in der Hand Sortieren</string>
 	<string name="sort_cards_pref_summary">Sortiert die Karten auf der Hand nach Aktion, Geld, Fluch, Siegpunkt und Wert</string>
 

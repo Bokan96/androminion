@@ -347,7 +347,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private String getAppearance() {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
 		return ThemeSetter.getAppearance(this)
-				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", true);
+				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", true)
+				+ prefs.getString("other_players_cards", "separate");
 	}
 
 	/** If it is necessary after a change of the settings, builds the screen again and continues the game there. */

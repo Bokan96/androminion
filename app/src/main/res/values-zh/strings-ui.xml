@@ -172,6 +172,7 @@
 	<string name="status_hand_size">手牌： %1$s</string>
 	<string name="status_hand_stashes">手牌中的&lt;藏匿&gt;： %1$s</string>
 	<string name="status_total_cards">总卡数： %1$s</string>
+	<string name="status_discard_size">弃牌堆中的卡牌：%1$s</string>
 	<string name="status_has_minus_coin_token">拥有~-(1) 现金~指示物</string>
 	<string name="status_has_minus_card_token">拥有~-1 抽卡~指示物</string>
 	<string name="status_journey_token_up">旅行指示物正面朝上</string>

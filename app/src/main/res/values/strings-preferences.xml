@@ -90,6 +90,9 @@
 	<string name="card_counts_pref_summary">Cards in the deck, in hand and in total</string>
 	<string name="vp_counter_pref_title">Victory point counter</string>
 	<string name="vp_counter_pref_summary">Victory points of every player during the game</string>
+	<string name="other_players_cards_pref_title">Other players\' cards</string>
+	<string name="other_players_cards_separate">Deck, discard pile and hand</string>
+	<string name="other_players_cards_total">Total only</string>
 	<string name="sort_cards_pref_title">Sort cards in hand</string>
 	<string name="sort_cards_pref_summary">By type: Action, Treasure, Curse, Victory</string>
 

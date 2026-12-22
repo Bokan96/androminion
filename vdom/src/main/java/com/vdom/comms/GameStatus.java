@@ -75,6 +75,8 @@ public class GameStatus implements Serializable {
     public int[] handSizes;
     public int[] stashesInHand;
     public int[] numCards;
+    /** How many cards each player has in their discard pile */
+    public int[] discardSizes;
     public int[] vp;
     public int[] pirates;
     public int[] victoryTokens;
@@ -136,6 +138,7 @@ public class GameStatus implements Serializable {
     public GameStatus setHandSizes(int[] is) {handSizes = is; return this;};
     public GameStatus setStashesInHand(int[] is) {stashesInHand = is; return this;};
     public GameStatus setNumCards(int[] is) {numCards = is; return this;}
+    public GameStatus setDiscardSizes(int[] is) {discardSizes = is; return this;}
     public GameStatus setVp(int[] is) {vp = is; return this;}
     public GameStatus setPirates(int[] is) {pirates = is; return this;}
     public GameStatus setVictoryTokens(int[] is) {victoryTokens = is; return this;}

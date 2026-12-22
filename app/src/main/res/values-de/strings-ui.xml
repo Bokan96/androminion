@@ -251,6 +251,7 @@
 	<string name="status_hand_size">Karten auf der Hand: %1$s</string>
 	<string name="status_hand_stashes">Geldverstecke auf der Hand: %1$s</string>
 	<string name="status_total_cards">Karten insgesammt: %1$s</string>
+	<string name="status_discard_size">Karten im Ablagestapel: %1$s</string>
 	<string name="status_vp">Siegpunkte: %1$s</string>
 	<string name="status_has_minus_coin_token">Hat -1 Geld Marker</string>
 	<string name="status_has_minus_card_token">Hat -1 Karte Marker</string>

@@ -34,4 +34,7 @@
     <string name="showenglishnames_pref_title">Toon Engelse namen</string>
     <string name="showenglishnames_pref_summary">Toon de Engelse naam van een kaart tussen haakjes (nutteloos bij Engelse taal)</string>
 
+    <string name="other_players_cards_pref_title">Kaarten van andere spelers</string>
+    <string name="other_players_cards_separate">Trekstapel, aflegstapel en hand</string>
+    <string name="other_players_cards_total">Alleen totaal</string>
 </resources>

@@ -65,4 +65,7 @@
     </string-array>
     <string name="old_rules_pref_title">カードの旧ルール</string>
     <string name="old_rules_pref_summary">初版のルール：仮面舞踏会、鉱山、金貸し、玉座の間、支配、シャッフル</string>
+    <string name="other_players_cards_pref_title">他のプレイヤーのカード</string>
+    <string name="other_players_cards_separate">山札、捨て札、手札</string>
+    <string name="other_players_cards_total">合計のみ</string>
 </resources>

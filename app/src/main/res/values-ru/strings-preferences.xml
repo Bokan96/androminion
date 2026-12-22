@@ -34,4 +34,7 @@
     <string name="showenglishnames_pref_title">Английские названия</string>
     <string name="showenglishnames_pref_summary">Показывать английские названия карт с скобках (бессмысленно в английской локали)</string>
 
+    <string name="other_players_cards_pref_title">Карты других игроков</string>
+    <string name="other_players_cards_separate">Колода, сброс и рука</string>
+    <string name="other_players_cards_total">Только всего</string>
 </resources>

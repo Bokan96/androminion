@@ -224,4 +224,5 @@
     <string name="restart_menu">ゲームをやり直す</string>
     <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>
     <string name="undo_menu">元に戻す</string>
+    <string name="status_discard_size">捨て札の枚数: %1$s</string>
 </resources>

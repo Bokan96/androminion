@@ -204,5 +204,6 @@
     <string name="restart_menu">Начать заново</string>
     <string name="restart_confirm">Начать эту партию заново с теми же картами и игроками? Текущая партия закончится.</string>
     <string name="undo_menu">Отменить ход</string>
+    <string name="status_discard_size">Карт в сбросе: %1$s</string>
 </resources>
 

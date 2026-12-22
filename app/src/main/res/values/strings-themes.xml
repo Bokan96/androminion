@@ -36,4 +36,13 @@
         <item>viewstyle-descriptive</item>
     </string-array>
 
+    <!-- The cards of the other players in their rows, see DeckView -->
+    <string-array name="other_players_cards_names">
+        <item>@string/other_players_cards_separate</item>
+        <item>@string/other_players_cards_total</item>
+    </string-array>
+    <string-array name="other_players_cards_keys" translatable="false">
+        <item>separate</item>
+        <item>total</item>
+    </string-array>
 </resources>

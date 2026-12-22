@@ -90,6 +90,9 @@
 	<string name="card_counts_pref_summary">Affichage du nombre de cartes : Deck / Main / Total</string>
 	<string name="vp_counter_pref_title">Compteur de points Victoire</string>
 	<string name="vp_counter_pref_summary">Afficher les PVs du joueur pendant la partie</string>
+	<string name="other_players_cards_pref_title">Cartes des autres joueurs</string>
+	<string name="other_players_cards_separate">Pioche, défausse et main</string>
+	<string name="other_players_cards_total">Total seulement</string>
 	<string name="sort_cards_pref_title">Tri des cartes en main</string>
 	<string name="sort_cards_pref_summary">Par type: Action, Trésor, Malédiction, Victoire</string>
 
