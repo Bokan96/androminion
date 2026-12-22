@@ -290,12 +290,10 @@ public class CardImplHinterlands extends CardImpl {
 
             boolean bad = false;
 
+            // Only cards with the same Debt and Potion cost count, as when the cards were asked for above
             if(cardsToGain.length == 0) {
-                for(Card c : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true)) {
-                    if(Cards.isSupplyCard(c) && (c.getCost(context) == trashedCardCost - 1 || c.getCost(context) == trashedCardCost + 1) && context.isCardOnTop(c)) {
-                        bad = true;
-                    }
-                }
+                bad = context.isNewCardAvailable(trashedCardCost - 1, trashedCardDebt, trashedCardPotion)
+                        || context.isNewCardAvailable(trashedCardCost + 1, trashedCardDebt, trashedCardPotion);
             }
             else if(cardsToGain.length == 1) {
                 if(cardsToGain[0].getCost(context) != trashedCardCost -1 && cardsToGain[0].getCost(context) != trashedCardCost + 1) {
@@ -310,10 +308,8 @@ public class CardImplHinterlands extends CardImpl {
                         costToCheck = trashedCardCost - 1;
                     }
 
-                    for(Card c : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true)) {
-                        if(Cards.isSupplyCard(c) && c.getCost(context) == costToCheck && context.isCardOnTop(c)) {
-                            bad = true;
-                        }
+                    if (context.isNewCardAvailable(costToCheck, trashedCardDebt, trashedCardPotion)) {
+                        bad = true;
                     }
                 }
             }
