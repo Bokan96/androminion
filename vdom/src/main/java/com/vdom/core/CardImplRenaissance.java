@@ -176,14 +176,12 @@ public class CardImplRenaissance extends CardImpl {
 			return;
 		}
         Card cardToTrash = player.getHand().size() == 1 ? player.getHand().get(0) : player.controlPlayer.cathedral_cardToTrash(context);
-        if (cardToTrash != null) {
-        	if (!player.getHand().contains(cardToTrash)) {
-        		Util.playerError(player, "Cathedral error, invalid card to trash, trashing random card.");
-        		cardToTrash = Util.randomCard(player.getHand());
-        	} else {
-        		player.trashFromHand(cardToTrash, this, context);
-        	}
+        // Trashing a card is not optional: a wrong choice trashes a random card instead
+        if (cardToTrash == null || !player.getHand().contains(cardToTrash)) {
+        	Util.playerError(player, "Cathedral error, invalid card to trash, trashing random card.");
+        	cardToTrash = Util.randomCard(player.getHand());
         }
+        player.trashFromHand(cardToTrash, this, context);
 	}
 	
 	private void cityGate(Game game, MoveContext context, Player player) {

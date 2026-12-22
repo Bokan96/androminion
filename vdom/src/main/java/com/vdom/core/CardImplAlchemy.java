@@ -163,6 +163,8 @@ public class CardImplAlchemy extends CardImpl {
     }
     
     private void transmute(MoveContext context, Player currentPlayer) {
+        if (currentPlayer.hand.isEmpty())
+            return; // nothing to trash
         Card cardToTrash = currentPlayer.controlPlayer.transmute_cardToTrash(context);
         if (cardToTrash == null) {
             Util.playerError(currentPlayer, "Transmute card to trash was null, not trashing anything.");

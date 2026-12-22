@@ -5190,9 +5190,11 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card cathedral_cardToTrash(MoveContext context) {
-    	Card toTrash = pickOutCard(context.getPlayer().getHand(), getTrashCards());
+    	// The hand of the player whose turn it is: with Possession, that isn't this player
+    	CardList hand = context.getPlayer().getHand();
+    	Card toTrash = pickOutCard(hand, getTrashCards());
     	if (toTrash == null) {
-    		toTrash = lowestCard(context, getHand(), false);
+    		toTrash = lowestCard(context, hand, false);
     	}
     	return toTrash;
     }
