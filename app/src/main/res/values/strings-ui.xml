@@ -41,6 +41,11 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Version 11.3b</h3>
+		* Other players\' rows show deck, discard pile and hand, or only the total (Settings). <br>
+		* The points after a game show card pictures and \"2 × 3\". <br>
+		* Card pictures without black edges and the small text at the bottom. <br>
+		* A sound for buying a card. <br>
+		* Selected cards have a thick gold frame and rise above the others. <br>
 		* Expansion symbols in the Glossary and on the start screen. <br>
 		* A second tap closes the explanation of Actions, Buys or Coins. <br>
 		* Random games with all expansions and Proportional allocation always have 10 cards. <br>

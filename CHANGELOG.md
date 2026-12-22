@@ -7,9 +7,14 @@ A bug hunt: 1,875 games between computer players in every expansion (0 crashes),
 ### Added
 - **Expansion symbols** in the glossary tabs, on the expansion chips of the glossary filters, in the expansion list of the presets and on the Random expansion buttons. They come from the Complete Dominion Companion and, like the card pictures, are not in this repository: the build takes them from an `expansions` folder in `cardImages.dir`.
 - **Allies in Serbian:** all 78 cards and the new types; Favor is "Naklonost", the expansion "Saveznici".
+- **Other players' cards** (Settings, Players): their rows show the deck, the discard pile and the hand, each with its icon, or only one deck icon with all their cards. Your own row keeps deck, hand and total.
+- **Points after the game:** each row shows the card's picture in the Images style and the copies times their points, e.g. "2 × 3" with the VP symbol, next to the total.
+- **A sound for buying a card**, instead of the sound for gaining one (Kenney, CC0).
+- **Card pictures without the black around them and without the illustrator and copyright text at their bottom:** `tools/transparent_card_edges.py` makes them; the pictures themselves are not in this repository.
 
 ### Changed
 - The explanation of Actions, Buys or Coins also closes with a second tap on the symbol or a tap on its text.
+- **Selected cards** have a thick gold frame and rise above the others, also on the table; the tick is gone, numbers stay where the order matters.
 
 ### Fixed
 - **Random games with all expansions and "Proportional" allocation** had the wrong number of kingdom cards every time, because each expansion's share was rounded on its own. They now always have 10.
