@@ -22,6 +22,19 @@
     <color name="light_textMuted">#66553F</color>
     <color name="light_accent">#80520E</color>
     <color name="light_disabled">#DDD0B8</color>
+    <!-- A selected card's frame: gold that stands out on the pale tiles, see CardView.updateTile() -->
+    <color name="light_selected">#C8900E</color>
+
+    <!-- Midnight: the dark tabletop in deep navy, inspired by the Night cards -->
+    <color name="midnight_tableTop">#101826</color>
+    <color name="midnight_tableBottom">#090D16</color>
+    <color name="midnight_panel">#151F31</color>
+    <color name="midnight_tile">#18233A</color>
+    <color name="midnight_tileBorder">#324566</color>
+    <color name="midnight_text">#E8EDF5</color>
+    <color name="midnight_textMuted">#9DABC2</color>
+    <color name="midnight_accent">#E6C77A</color>
+    <color name="midnight_disabled">#1E2A40</color>
 
     <!-- Card types: the stripe on the left of a tile, also used to tint it -->
     <color name="cardAction">#CDBFAA</color>

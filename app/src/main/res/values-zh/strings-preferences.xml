@@ -34,6 +34,7 @@
 	<string-array name="theme_names">
 		<item>黑色</item>
 		<item>白色</item>
+		<item>午夜</item>
 	</string-array>
 	<string name="userlang_pref_title">语言</string>
 	<string name="faster_gameplay_pref_title">快速游戏</string>

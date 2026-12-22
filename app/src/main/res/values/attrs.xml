@@ -16,6 +16,8 @@
     <attr name="tableTextColor" format="color" />
     <attr name="tableMutedTextColor" format="color" />
     <attr name="accentColor" format="color" />
+    <!-- The frame of a selected card: gold in every theme -->
+    <attr name="selectedColor" format="color" />
     <attr name="panelColor" format="color" />
     <attr name="disabledColor" format="color" />
     <attr name="buttonTextColors" format="reference" />

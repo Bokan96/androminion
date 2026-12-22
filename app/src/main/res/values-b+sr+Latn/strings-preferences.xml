@@ -34,6 +34,7 @@
 	<string-array name="theme_names">
 		<item>Tamna</item>
 		<item>Svetla</item>
+		<item>Ponoćna</item>
 	</string-array>
 	<string name="userlang_pref_title">Jezik</string>
 	<string name="faster_gameplay_pref_title">Brža igra</string>

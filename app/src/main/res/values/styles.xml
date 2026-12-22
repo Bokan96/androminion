@@ -17,6 +17,7 @@
         <item name="tableTextColor">@color/dark_text</item>
         <item name="tableMutedTextColor">@color/dark_textMuted</item>
         <item name="accentColor">@color/dark_accent</item>
+        <item name="selectedColor">@color/dark_accent</item>
         <item name="panelColor">@color/dark_panel</item>
         <item name="disabledColor">@color/dark_disabled</item>
         <item name="buttonTextColors">@color/button_text_dark</item>
@@ -30,6 +31,46 @@
         <item name="android:textColorPrimary">@color/dark_text</item>
         <item name="android:textColorSecondary">@color/dark_textMuted</item>
         <item name="android:windowBackground">@drawable/table_dark</item>
+        <item name="buttonStyle">@style/Widget.Tabletop.Button</item>
+        <item name="android:buttonStyle">@style/Widget.Tabletop.Button</item>
+        <item name="android:buttonStyleToggle">@style/Widget.Tabletop.Toggle</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.Tabletop.OverflowMenu</item>
+        <item name="spinnerStyle">@style/Widget.Tabletop.Spinner</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+    </style>
+
+    <!-- The dark tabletop in deep navy -->
+    <style name="Theme.Androminion.Midnight" parent="Theme.MaterialComponents.Bridge">
+        <item name="player1TextBackgroundColor">@color/player1LineColor</item>
+        <item name="player2TextBackgroundColor">@color/player2LineColor</item>
+        <item name="player3TextBackgroundColor">@color/player3LineColor</item>
+        <item name="player4TextBackgroundColor">@color/player4LineColor</item>
+        <item name="player5TextBackgroundColor">@color/player5LineColor</item>
+        <item name="player6TextBackgroundColor">@color/player6LineColor</item>
+        <item name="stashTextColor">@color/stashTextLight</item>
+
+        <item name="tableBackground">@drawable/table_midnight</item>
+        <item name="panelBackground">@drawable/panel_midnight</item>
+        <item name="tileColor">@color/midnight_tile</item>
+        <item name="tileBorderColor">@color/midnight_tileBorder</item>
+        <item name="tableTextColor">@color/midnight_text</item>
+        <item name="tableMutedTextColor">@color/midnight_textMuted</item>
+        <item name="accentColor">@color/midnight_accent</item>
+        <item name="selectedColor">@color/midnight_accent</item>
+        <item name="panelColor">@color/midnight_panel</item>
+        <item name="disabledColor">@color/midnight_disabled</item>
+        <item name="buttonTextColors">@color/button_text_midnight</item>
+        <item name="buttonPrimaryTextColors">@color/button_primary_text_midnight</item>
+
+        <item name="colorPrimary">@color/midnight_panel</item>
+        <item name="colorPrimaryDark">@color/midnight_tableTop</item>
+        <item name="colorAccent">@color/midnight_accent</item>
+        <item name="colorBackgroundFloating">@color/midnight_panel</item>
+        <item name="android:colorBackgroundFloating" tools:targetApi="23">@color/midnight_panel</item>
+        <item name="android:textColorPrimary">@color/midnight_text</item>
+        <item name="android:textColorSecondary">@color/midnight_textMuted</item>
+        <item name="android:windowBackground">@drawable/table_midnight</item>
         <item name="buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyleToggle">@style/Widget.Tabletop.Toggle</item>
@@ -55,6 +96,7 @@
         <item name="tableTextColor">@color/light_text</item>
         <item name="tableMutedTextColor">@color/light_textMuted</item>
         <item name="accentColor">@color/light_accent</item>
+        <item name="selectedColor">@color/light_selected</item>
         <item name="panelColor">@color/light_panel</item>
         <item name="disabledColor">@color/light_disabled</item>
         <item name="buttonTextColors">@color/button_text_light</item>

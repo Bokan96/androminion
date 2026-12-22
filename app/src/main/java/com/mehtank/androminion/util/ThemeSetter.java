@@ -24,6 +24,7 @@ public class ThemeSetter {
 		{
 			put("androminion-dark", R.style.Theme_Androminion);
 			put("androminion-light", R.style.Theme_Androminion_Light);
+			put("androminion-midnight", R.style.Theme_Androminion_Midnight);
 			// sync with R.array.theme_keys and themes
 		}
 	};

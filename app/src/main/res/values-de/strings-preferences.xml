@@ -34,6 +34,7 @@
 	<string-array name="theme_names">
 		<item>Dunkel</item>
 		<item>Hell</item>
+		<item>Mitternacht</item>
 	</string-array>
 	<string name="userlang_pref_title">Sprache</string>
 	<string name="faster_gameplay_pref_title">Schnelles Spiel</string>

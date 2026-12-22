@@ -34,6 +34,7 @@
 	<string-array name="theme_names">
 		<item>Dark</item>
 		<item>Light</item>
+		<item>Midnight</item>
 	</string-array>
 	<string name="userlang_pref_title">Language</string>
 	<string name="faster_gameplay_pref_title">Play faster</string>

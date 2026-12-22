@@ -34,6 +34,7 @@
     <string-array name="theme_names">
         <item>Dark</item>
         <item>Light</item>
+        <item>Midnight</item>
     </string-array>
     <string name="userlang_pref_title">言語</string>
     <string name="vibescreen_pref_title">バイブレーション</string>

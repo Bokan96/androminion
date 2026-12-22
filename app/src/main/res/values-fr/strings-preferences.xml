@@ -34,6 +34,7 @@
 	<string-array name="theme_names">
 		<item>Sombre</item>
 		<item>Clair</item>
+		<item>Minuit</item>
 	</string-array>
 	<string name="userlang_pref_title">Langue</string>
 	<string name="faster_gameplay_pref_title">Jeu plus rapide</string>
