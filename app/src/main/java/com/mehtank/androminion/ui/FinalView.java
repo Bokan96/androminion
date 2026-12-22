@@ -96,10 +96,16 @@ public class FinalView extends LinearLayout implements OnClickListener {
 		each.setVisibility(points.copies > 0 ? VISIBLE : GONE);
 		((TextView) row.findViewById(R.id.count)).setText(String.valueOf(points.total));
 		ImageView picture = (ImageView) row.findViewById(R.id.picture);
-		Bitmap art = pictures && points.card != null ? getArt(points.card) : null;
-		if (art != null) {
-			picture.setImageBitmap(art);
-			picture.setVisibility(VISIBLE);
+		if (pictures) {
+			// The victory tokens get their symbol, and a row without a picture keeps the space, so that the names line up
+			Bitmap art = points.card != null ? getArt(points.card) : null;
+			if (art != null) {
+				picture.setImageBitmap(art);
+			} else if (points.card == null) {
+				picture.setScaleType(ImageView.ScaleType.FIT_CENTER);
+				picture.setImageResource(R.drawable.symbol_vp);
+			}
+			picture.setVisibility(art != null || points.card == null ? VISIBLE : INVISIBLE);
 		}
 		parent.addView(row);
 	}
