@@ -45,12 +45,15 @@
 		* Bodovi posle partije prikazuju slike karata i „2 × 3“. <br>
 		* Slike karata bez crnih ivica i sitnog teksta na dnu. <br>
 		* Zvuk za kupovinu karte. <br>
-		* Izabrane karte imaju debeo zlatni okvir i izdižu se iznad ostalih. <br>
+		* Tema Ponoćna, u tamnoplavoj boji. <br>
+		* Stil karata Minimalno: niske pločice samo sa imenom, cenom i brojem karata. <br>
+		* Dvostruki dodir na gomilu je kupuje. <br>
+		* Izabrane karte imaju debeo zlatni okvir u svakoj temi i izdižu se iznad ostalih. <br>
 		* Proširenje Saveznici je prevedeno na srpski. <br>
 		* Simboli proširenja u meniju Karte i na početnom ekranu. <br>
 		* Drugi dodir zatvara objašnjenje akcija, kupovina ili novčića. <br>
 		* Nasumične partije sa svim proširenjima i srazmernom raspodelom uvek imaju 10 karata. <br>
-		* Računarski igrači manje greše sa kartama Ambasador, Trezor, Naoružanje i Glasnik. <br>
+		* Računarski igrači manje greše sa kartama Ambasador, Trezor, Naoružanje, Glasnik i Katedrala. <br>
 		<h3>Verzija 11.2b</h3>
 		* Gotovi setovi su razvrstani po proširenjima, a zvezdica drži omiljene na vrhu. <br>
 		* Nasumične partije pokazuju karte pre početka. Izvucite nove ili zamenite pojedinačne karte. <br>

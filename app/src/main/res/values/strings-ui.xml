@@ -45,11 +45,14 @@
 		* The points after a game show card pictures and \"2 × 3\". <br>
 		* Card pictures without black edges and the small text at the bottom. <br>
 		* A sound for buying a card. <br>
-		* Selected cards have a thick gold frame and rise above the others. <br>
+		* A Midnight theme in deep navy. <br>
+		* A Minimal card style: short tiles with only the name, cost and pile count. <br>
+		* Double-tap a pile to buy it. <br>
+		* Selected cards have a thick gold frame in every theme and rise above the others. <br>
 		* Expansion symbols in the Glossary and on the start screen. <br>
 		* A second tap closes the explanation of Actions, Buys or Coins. <br>
 		* Random games with all expansions and Proportional allocation always have 10 cards. <br>
-		* Computer players make fewer mistakes with Ambassador, Vault, Gear and Harbinger. <br>
+		* Computer players make fewer mistakes with Ambassador, Vault, Gear, Harbinger and Cathedral. <br>
 		<h3>Version 11.2b</h3>
 		* Presets are sorted by expansion, and a star keeps your favorites at the top. <br>
 		* Random games show their cards before the start. Draw new ones or swap single cards. <br>

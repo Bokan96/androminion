@@ -10,15 +10,21 @@ A bug hunt: 1,875 games between computer players in every expansion (0 crashes),
 - **Other players' cards** (Settings, Players): their rows show the deck, the discard pile and the hand, each with its icon, or only one deck icon with all their cards. Your own row keeps deck, hand and total.
 - **Points after the game:** each row shows the card's picture in the Images style and the copies times their points, e.g. "2 × 3" with the VP symbol, next to the total.
 - **A sound for buying a card**, instead of the sound for gaining one (Kenney, CC0).
-- **Card pictures without the black around them and without the illustrator and copyright text at their bottom:** `tools/transparent_card_edges.py` makes them; the pictures themselves are not in this repository.
+- **Card pictures without the black around them and without the illustrator and copyright text at their bottom:** `tools/transparent_card_edges.py` makes them, keeping the wooden posts at the sides of the cards and giving them a smooth outline; the pictures themselves are not in this repository.
+- **Midnight theme:** the dark tabletop in deep navy with a pale gold accent, next to Dark and Light.
+- **Minimal card style:** the piles are short tiles with only the name, the cost, any tokens and the pile count, without the symbols for what a card gives. The basic cards and the hand look as in Condensed.
+- **Double-tap to buy:** in the buy phase, a quick second tap on the pile just picked buys it, also an Event. A slower second tap still puts it back.
 
 ### Changed
 - The explanation of Actions, Buys or Coins also closes with a second tap on the symbol or a tap on its text.
-- **Selected cards** have a thick gold frame and rise above the others, also on the table; the tick is gone, numbers stay where the order matters.
+- **Selected cards** have a thick gold frame in every theme and rise above the others, also on the table; the tick is gone, numbers stay where the order matters. A selected pile keeps its count.
+- **Patrick uses Vault better:** he discards every card that is of no use this turn for $1 each, not at most 2.
 
 ### Fixed
 - **Random games with all expansions and "Proportional" allocation** had the wrong number of kingdom cards every time, because each expansion's share was rounded on its own. They now always have 10.
-- **Computer players** chose wrongly for Ambassador (cards that aren't in the Supply), Vault (Patrick picked a card twice or discarded Silver and Gold, and sent an empty choice when discarding to draw), Gear (more than 2 cards) and, under Possession, Harbinger and Scavenger (the wrong discard pile).
+- **Computer players** chose wrongly for Ambassador (cards that aren't in the Supply), Vault (Patrick picked a card twice or discarded Silver and Gold, and sent an empty choice when discarding to draw), Gear (more than 2 cards) and, under Possession, Harbinger, Scavenger (the wrong discard pile) and Cathedral (a card from their own hand instead of the possessed player's).
+- **Cathedral** trashed nothing when a computer player chose a card that isn't in the hand; now it trashes a random card, as trashing one is not optional.
+- **Transmute** with an empty hand asked for a card to trash and reported an error; now it does nothing then.
 
 ## 11.2b (2026-12-17)
 
