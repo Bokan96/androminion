@@ -89,7 +89,7 @@
 	<string name="showenglishnames_pref_summary">在中文译名后加上英文原名（推荐！）</string>
 	<string name="next_game_pref_title">游戏内选项（在之后的游戏中生效）</string>
 	<string name="card_counts_pref_title">查看卡组</string>
-	<string name="card_counts_pref_summary">显示牌堆、手牌和拥有的总卡数</string>
+	<string name="card_counts_pref_summary">其他玩家的手牌数和总卡数</string>
 	<string name="sort_cards_pref_title">手牌自动排序</string>
 	<string name="sort_cards_pref_summary">按照卡片类型排序：【动作~Action】，【宝藏~Treasure】，【诅咒~Curse】，【分数~Victory】</string>
 
@@ -107,7 +107,4 @@
 	<string name="disable_ai_pref_summary">AI玩家什么都不做</string>
 	<string name="start_guilds_coin_tokens_pref_title">资金</string>
 	<string name="start_guilds_coin_tokens_pref_summary">开始时 +99 资金</string>
-    <string name="other_players_cards_pref_title">其他玩家的卡牌</string>
-    <string name="other_players_cards_separate">牌库、弃牌堆和手牌</string>
-    <string name="other_players_cards_total">仅总数</string>
 </resources>

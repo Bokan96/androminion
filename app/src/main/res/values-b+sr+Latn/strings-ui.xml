@@ -251,7 +251,6 @@
 	<string name="status_hand_size">Karata u ruci: %1$s</string>
 	<string name="status_hand_stashes">Karata Tajna zaliha u ruci: %1$s</string>
 	<string name="status_total_cards">Ukupno karata: %1$s</string>
-	<string name="status_discard_size">Odbačenih karata: %1$s</string>
 	<string name="status_vp">Pobedonosnih bodova: %1$s</string>
 	<string name="status_has_minus_coin_token">Ima žeton -$1</string>
 	<string name="status_has_minus_card_token">Ima žeton -1 Karta</string>

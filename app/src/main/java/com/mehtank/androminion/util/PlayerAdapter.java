@@ -62,7 +62,7 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 			if (rowClickListener != null)
 				rowClickListener.onRowClick(player);
 		});
-		dv.setRow(ps.isViewer, ps.discardSize);
+		dv.setRow(ps.isViewer);
 		dv.set(ps.name, ps.turns, ps.deckSize, ps.stashOnDeck, ps.handSize, ps.stashesInHand, ps.numCards, ps.vp, ps.pt, ps.vt, ps.dt, ps.gct, ps.villagers, 
 				ps.minusOneCoinTokenOn, ps.minusOneCardTokenOn, ps.journeyToken,
 				ps.hasDeluded, ps.hasEnvious, ps.hasLostInTheWoods, ps.hasMiserable, ps.hasTwiceMiserable,

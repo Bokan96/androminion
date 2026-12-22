@@ -41,10 +41,12 @@
     </style>
 
     <!-- A number with an icon in a player's row: deck, hand, all cards, victory points -->
+    <!-- A count in a player's row: the icon and room for 3 digits, so that the counts of all rows line up -->
     <style name="PlayerCount">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginLeft">9dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:layout_marginLeft">6dp</item>
         <item name="android:drawablePadding">2dp</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:includeFontPadding">false</item>

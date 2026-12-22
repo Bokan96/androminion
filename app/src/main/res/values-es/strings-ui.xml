@@ -269,7 +269,6 @@
 	<string name="status_hand_size">Cartas en mano: %1$s</string>
 	<string name="status_hand_stashes">Cartas de Alijo en mano: %1$s</string>
 	<string name="status_total_cards">Total de cartas: %1$s</string>
-	<string name="status_discard_size">Cartas en descartes: %1$s</string>
 	<string name="status_vp">Puntos de Victoria: %1$s</string>
 	<string name="status_has_minus_coin_token">Tiene marcador de -$1</string>
 	<string name="status_has_minus_card_token">Tiene marcador de -1 Carta</string>

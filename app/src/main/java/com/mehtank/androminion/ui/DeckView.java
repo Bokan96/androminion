@@ -4,6 +4,9 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -44,14 +47,9 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	private TextView treasureChest;
 	private LinearLayout counts;
 	private View statusIcons;
-	private TextView countsDeck;
 	private TextView countsHand;
-	private TextView countsDiscard;
-	/** For the other players: whether only the total of their cards is shown, see the setting other_players_cards */
-	private boolean othersTotalOnly;
+	/** The row of the person who has the device: only the points, the rest is in the top bar */
 	private boolean ownRow;
-	private int discardSize = -1;
-	private TextView countsStashesInHand;
 	private TextView countsCards;
 	private TextView countsVp;
 	
@@ -121,10 +119,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		treasureChest = (TextView) findViewById(R.id.treasureChest);
 		counts = (LinearLayout) findViewById(R.id.counts);
 		statusIcons = findViewById(R.id.statusIcons);
-		countsDeck = (TextView) findViewById(R.id.countsDeck);
 		countsHand = (TextView) findViewById(R.id.countsHand);
-		countsDiscard = (TextView) findViewById(R.id.countsDiscard);
-		countsStashesInHand = (TextView) findViewById(R.id.countsStashesInHand);
 		countsCards = (TextView) findViewById(R.id.countsCards);
 		countsVp = (TextView) findViewById(R.id.countsVp);
 
@@ -136,7 +131,6 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         if(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("vp_counter", true)) {
             showVp = true;
         }
-        othersTotalOnly = "total".equals(PreferenceManager.getDefaultSharedPreferences(context).getString("other_players_cards", "separate"));
         
         TypedValue typedValue = new TypedValue();
 		context.getTheme().resolveAttribute(R.attr.stashTextColor, typedValue, true);
@@ -150,13 +144,9 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		setOnLongClickListener(this);
 	}
 
-	/**
-	 * @param own whether this is the row of the person who has the device
-	 * @param discardSize the cards in the discard pile, -1 if not known
-	 */
-	public void setRow(boolean own, int discardSize) {
+	/** @param own whether this is the row of the person who has the device */
+	public void setRow(boolean own) {
 		this.ownRow = own;
-		this.discardSize = discardSize;
 	}
 
 	public void set(String nameStr, int turns, int deckSize, boolean stashOnDeck, int handSize, int stashesInHand, int numCards, int vp, 
@@ -332,35 +322,24 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         
         if(showCardCounts) {
         	Context c = getContext();
-        	// A Stash on the deck changes the colour of its number
-        	countsDeck.setText(String.valueOf(deckSize));
-        	countsDeck.setTextColor(stashOnDeck ? stashColor : textColor);
-        	countsDeck.setContentDescription(String.format(c.getString(R.string.status_deck_size), deckSize,
-        			stashOnDeck ? c.getString(R.string.status_stash_on_deck) : ""));
-        	countsHand.setText(String.valueOf(handSize));
-        	countsHand.setContentDescription(String.format(c.getString(R.string.status_hand_size), handSize));
-        	countsStashesInHand.setText(stashesInHand == 0 ? "" : "(" + stashesInHand + ")");
-        	countsStashesInHand.setVisibility(stashesInHand == 0 ? GONE : VISIBLE);
+        	// The other players: cards in hand, with Stashes in their colour, and all their cards. Your own row only has
+        	// the points: your deck and discard pile are in the top bar, and you see your hand.
+        	SpannableStringBuilder hand = new SpannableStringBuilder(String.valueOf(handSize));
+        	if (stashesInHand > 0) {
+        		int from = hand.length();
+        		hand.append(" (").append(String.valueOf(stashesInHand)).append(')');
+        		hand.setSpan(new ForegroundColorSpan(stashColor), from, hand.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        	}
+        	countsHand.setText(hand);
+        	countsHand.setContentDescription(String.format(c.getString(R.string.status_hand_size), handSize)
+        			+ (stashesInHand > 0 ? ", " + String.format(c.getString(R.string.status_hand_stashes), stashesInHand) : ""));
         	countsCards.setText(String.valueOf(numCards));
         	countsCards.setContentDescription(String.format(c.getString(R.string.status_total_cards), numCards));
         	countsVp.setText(String.valueOf(vp));
         	countsVp.setContentDescription(String.format(c.getString(R.string.status_vp), vp));
         	countsVp.setVisibility(showVp ? VISIBLE : GONE);
-
-        	// Your own row: deck, hand and all cards. The others: deck, discard pile and hand, or only all their cards.
-        	boolean totalOnly = !ownRow && othersTotalOnly;
-        	if (totalOnly) {
-        		countsDeck.setText(String.valueOf(numCards));
-        		countsDeck.setTextColor(textColor);
-        		countsDeck.setContentDescription(String.format(c.getString(R.string.status_total_cards), numCards));
-        	}
-        	countsDiscard.setText(String.valueOf(discardSize));
-        	countsDiscard.setContentDescription(String.format(c.getString(R.string.status_discard_size), discardSize));
-        	countsDiscard.setVisibility(!ownRow && !totalOnly && discardSize >= 0 ? VISIBLE : GONE);
-        	countsHand.setVisibility(totalOnly ? GONE : VISIBLE);
-        	if (totalOnly)
-        		countsStashesInHand.setVisibility(GONE);
-        	countsCards.setVisibility(ownRow ? VISIBLE : GONE);
+        	countsHand.setVisibility(ownRow ? GONE : VISIBLE);
+        	countsCards.setVisibility(ownRow ? GONE : VISIBLE);
         }
 	}
 	

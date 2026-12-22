@@ -321,7 +321,6 @@
 	<string name="status_hand_size">Cards in hand: %1$s</string>
 	<string name="status_hand_stashes">Stash cards in hand: %1$s</string>
 	<string name="status_total_cards">Total cards: %1$s</string>
-	<string name="status_discard_size">Cards in discard pile: %1$s</string>
 	<string name="status_vp">Victory points: %1$s</string>
 	<string name="status_has_minus_coin_token">Has -$1 token</string>
 	<string name="status_has_minus_card_token">Has -1 Card token</string>

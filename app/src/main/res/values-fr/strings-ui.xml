@@ -268,7 +268,6 @@
 	<string name="status_hand_size">Cartes en main: %1$s</string>
 	<string name="status_hand_stashes">Cartes Cachette en main: %1$s</string>
 	<string name="status_total_cards">Total de cartes: %1$s</string>
-	<string name="status_discard_size">Cartes dans la défausse : %1$s</string>
 	<string name="status_vp">Points Victoire: %1$s</string>
 	<string name="status_has_minus_coin_token">A un jeton -1 Pièce</string>
 	<string name="status_has_minus_card_token">A un jeton -1 Carte</string>

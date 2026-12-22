@@ -254,7 +254,8 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Cards in deck, in the discard pile (other players), in hand and in all, and victory points. They are measured first, so they always fit. -->
+        <!-- Cards in hand and in all (other players), and victory points, in cells of the same width in every row, so that
+             they line up. They are measured first, so they always fit. -->
         <LinearLayout
             android:id="@+id/counts"
             android:layout_width="wrap_content"
@@ -263,26 +264,9 @@
             android:orientation="horizontal" >
 
             <TextView
-                android:id="@+id/countsDeck"
-                style="@style/PlayerCount"
-                android:drawableLeft="@drawable/ic_stat_deck" />
-
-            <TextView
-                android:id="@+id/countsDiscard"
-                style="@style/PlayerCount"
-                android:drawableLeft="@drawable/ic_stat_discard"
-                android:visibility="gone" />
-
-            <TextView
                 android:id="@+id/countsHand"
                 style="@style/PlayerCount"
                 android:drawableLeft="@drawable/ic_stat_hand" />
-
-            <TextView
-                android:id="@+id/countsStashesInHand"
-                style="@style/PlayerCount"
-                android:layout_marginLeft="2dp"
-                android:textColor="?attr/stashTextColor" />
 
             <TextView
                 android:id="@+id/countsCards"

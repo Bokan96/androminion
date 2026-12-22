@@ -41,8 +41,6 @@ public class PlayerSummary {
 	public boolean showColor = false;
 	public int color;
 	public int turns;
-	/** Cards in the discard pile, -1 if not known */
-	public int discardSize = -1;
 	/** Whether this is the row of the person who has the device, see GameTable.viewer */
 	public boolean isViewer;
 	
