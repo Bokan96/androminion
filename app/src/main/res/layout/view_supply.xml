@@ -3,6 +3,7 @@
     android:id="@+id/supply"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:clipChildren="false"
     android:orientation="vertical" >
 
     <com.mehtank.androminion.ui.BoardGridView
@@ -27,6 +28,7 @@
 
     <LinearLayout
         android:id="@+id/extraPiles"
+        android:clipChildren="false"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:baselineAligned="false"

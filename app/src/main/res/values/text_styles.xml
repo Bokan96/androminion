@@ -79,6 +79,9 @@
         <item name="android:listSelector">@android:color/transparent</item>
         <item name="android:stretchMode">columnWidth</item>
         <item name="android:numColumns">@integer/columns_cards</item>
+        <!-- A selected card rises a little out of its place, see CardView.updateTile() -->
+        <item name="android:clipChildren">false</item>
+        <item name="android:clipToPadding">false</item>
     </style>
 
 </resources>

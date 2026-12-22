@@ -69,6 +69,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private static final float WIDE_NAME_HEIGHT = 2.3f;
     /** How far a selected card in a row sticks out */
     private static final int SELECTED_OFFSET_DP = 7;
+    /** The same on the table, where the cards are closer together; a selected card also casts a shadow */
+    private static final int TABLE_OFFSET_DP = 4, SELECTED_SHADOW_DP = 6;
+    private static final float SELECTED_BORDER_DP = 4;
 
     private CardGroup.Layout layout;
     private SymbolsView symbols;
@@ -297,7 +300,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     /** Shows whether the card is selected, can be selected, or is empty or not in play. */
     private void updateTile() {
         if (state.opened) {
-            tile.setBorder(getThemeColor(R.attr.accentColor), 2.5f);
+            tile.setBorder(getThemeColor(R.attr.accentColor), SELECTED_BORDER_DP);
         } else if (specialBorderColor != 0) {
             tile.setBorder(specialBorderColor, 2);
         } else if (state.choice == Choice.ALLOWED) {
@@ -305,9 +308,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         } else {
             tile.setBorder(getThemeColor(R.attr.tileBorderColor), 1);
         }
-        if (layout.isHand()) {
-            setTranslationY(state.opened ? -SELECTED_OFFSET_DP * getResources().getDisplayMetrics().density : 0);
-        }
+        // A selected card rises above the others, in the hand and on the table
+        float density = getResources().getDisplayMetrics().density;
+        setTranslationY(state.opened ? -(layout.isHand() ? SELECTED_OFFSET_DP : TABLE_OFFSET_DP) * density : 0);
+        setTranslationZ(state.opened ? SELECTED_SHADOW_DP * density : 0);
         cardBox.setAlpha(shaded ? 0.4f : state.choice == Choice.NOT_ALLOWED && !state.opened ? 0.65f : 1);
     }
 
@@ -431,9 +435,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         state.opened = arg0;
         state.indicator = indicator;
         state.order = order;
-        // A number if the order matters, otherwise a tick
-        checked.setText(order >= 0 ? String.valueOf(order + 1) : "\u2713");
-        checked.setVisibility(state.opened ? VISIBLE : GONE);
+        // A number if the order matters. Otherwise the gold frame and the raised card show the choice.
+        checked.setText(order >= 0 ? String.valueOf(order + 1) : "");
+        checked.setVisibility(state.opened && order >= 0 ? VISIBLE : GONE);
         updateCount();
         updateTile();
     }
