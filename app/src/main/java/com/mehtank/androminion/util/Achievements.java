@@ -59,7 +59,7 @@ public class Achievements {
     };
     public String[] text = new String[KEYS.length];
 
-    private static final String[] AI_PLAYERS = { "Chuck", "Drew", "Earl", "Mary", "Patrick", "Sarah" };
+    private static final String[] AI_PLAYERS = { "Chuck", "Drew", "Earl", "Mary", "Patrick", "Sarah", "Bill", "Vera", "Otto", "Gus" };
 
     public static final String WIN_STREAK_PLAYER_KEY = "win_streak_player";
     public static final String WIN_STREAK_COUNT_KEY = "win_streak_count";

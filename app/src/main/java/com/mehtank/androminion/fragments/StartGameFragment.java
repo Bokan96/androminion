@@ -199,18 +199,35 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	// TODO: find a better solution for these
 	public static final String HUMANPLAYER = "Human Player";
 	/**
-	 * How strong the computer players are, 1 to 5 stars: from a tournament of 3000 two-player games among them with
-	 * random Kingdoms from all sets (2026-12-17). Win rates: Sarah 63%, Earl 59%, Drew 57%, Patrick 53%, Mary 36%,
-	 * Chuck 32%.
+	 * How strong the computer players are, 1 to 5 stars: from a round robin of 2517 two-player games among all ten, both
+	 * seating orders, random Kingdoms from all sets with Events and the like (2026-12-22). Win rates: Vera 63%,
+	 * Otto 61%, Bill 61%, Drew 57%, Sarah 55%, Earl 53%, Patrick 45%, Gus 42%, Chuck 32%, Mary 29%.
+	 * Stars: 60% and more 5, from 55% 4, from 48% 3, from 40% 2, below 1.
 	 */
 	private static final Map<String, Integer> STRENGTH = new HashMap<String, Integer>();
+	/** How each computer player plays, one line under its name in the list */
+	private static final Map<String, Integer> STYLE = new HashMap<String, Integer>();
 	static {
-		STRENGTH.put("Sarah (AI)", 5);
-		STRENGTH.put("Earl (AI)", 4);
+		STRENGTH.put("Vera (AI)", 5);
+		STRENGTH.put("Otto (AI)", 5);
+		STRENGTH.put("Bill (AI)", 5);
 		STRENGTH.put("Drew (AI)", 4);
-		STRENGTH.put("Patrick (AI)", 3);
-		STRENGTH.put("Mary (AI)", 2);
+		STRENGTH.put("Sarah (AI)", 4);
+		STRENGTH.put("Earl (AI)", 3);
+		STRENGTH.put("Patrick (AI)", 2);
+		STRENGTH.put("Gus (AI)", 2);
 		STRENGTH.put("Chuck (AI)", 1);
+		STRENGTH.put("Mary (AI)", 1);
+		STYLE.put("Sarah (AI)", R.string.ai_style_sarah);
+		STYLE.put("Drew (AI)", R.string.ai_style_drew);
+		STYLE.put("Earl (AI)", R.string.ai_style_earl);
+		STYLE.put("Patrick (AI)", R.string.ai_style_patrick);
+		STYLE.put("Mary (AI)", R.string.ai_style_mary);
+		STYLE.put("Chuck (AI)", R.string.ai_style_chuck);
+		STYLE.put("Bill (AI)", R.string.ai_style_bill);
+		STYLE.put("Vera (AI)", R.string.ai_style_vera);
+		STYLE.put("Otto (AI)", R.string.ai_style_otto);
+		STYLE.put("Gus (AI)", R.string.ai_style_gus);
 	}
 
 	/** @return e.g. "Earl ★★★★☆" for "Earl (AI)" */
@@ -222,7 +239,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		return label.toString();
 	}
 
-	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)", Player.RANDOM_AI, };
+	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)",
+			"Bill (AI)", "Vera (AI)", "Otto (AI)", "Gus (AI)", Player.RANDOM_AI, };
 
 	/** Seats of other people on this device are HUMANPLAYER, this and their name */
 	public static final String PERSON_PREFIX = HUMANPLAYER + ":";
@@ -619,7 +637,19 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 			@Override
 			public View getDropDownView(int position, View convertView, ViewGroup parent) {
-				return translate(position, super.getDropDownView(position, convertView, parent));
+				// Two lines: the name with the stars, and how a computer player plays
+				View view = convertView != null && convertView.getId() == R.id.playerChoice ? convertView
+						: LayoutInflater.from(parent.getContext()).inflate(R.layout.view_player_choice, parent, false);
+				String item = getItem(position);
+				TextView name = (TextView) view.findViewById(R.id.playerName);
+				name.setText(item);
+				translate(position, name);
+				TextView style = (TextView) view.findViewById(R.id.playerStyle);
+				Integer text = STYLE.get(item);
+				if (text != null)
+					style.setText(text);
+				style.setVisibility(text != null ? View.VISIBLE : View.GONE);
+				return view;
 			}
 
 			private View translate(int position, View view) {

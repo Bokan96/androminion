@@ -442,4 +442,15 @@
     <string name="restart_menu">Restart Game</string>
     <string name="restart_confirm">Start this game again with the same cards and players? The current game ends.</string>
     <string name="undo_menu">Undo</string>
+    <!-- How each computer player plays, under its name when players are chosen -->
+    <string name="ai_style_sarah">Balanced: an early Attack, good Actions and money</string>
+    <string name="ai_style_drew">Like Sarah, with fewer Actions and Estates at the end</string>
+    <string name="ai_style_earl">Picks Actions by their price and keeps them balanced</string>
+    <string name="ai_style_patrick">Chooses a strategy for each Kingdom</string>
+    <string name="ai_style_mary">Buys Attacks and little money</string>
+    <string name="ai_style_chuck">Buys almost at random, the most expensive he can</string>
+    <string name="ai_style_bill">Big Money: Treasures and one card that draws</string>
+    <string name="ai_style_vera">Attacks first, then money</string>
+    <string name="ai_style_otto">Builds an engine: villages, card draw, +Buy</string>
+    <string name="ai_style_gus">Goes for points early: Gardens, Duke, Duchies</string>
 </resources>

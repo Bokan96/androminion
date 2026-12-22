@@ -372,4 +372,15 @@
     <string name="restart_menu">Počni ispočetka</string>
     <string name="restart_confirm">Početi ovu partiju ponovo sa istim kartama i igračima? Trenutna partija se završava.</string>
     <string name="undo_menu">Poništi potez</string>
+    <!-- How each computer player plays, under its name when players are chosen -->
+    <string name="ai_style_sarah">Uravnotežena: rani napad, dobre akcije i novac</string>
+    <string name="ai_style_drew">Kao Sarah, sa manje akcija i Imanjima na kraju</string>
+    <string name="ai_style_earl">Bira akcije po ceni i drži ih u ravnoteži</string>
+    <string name="ai_style_patrick">Bira strategiju za svako kraljevstvo</string>
+    <string name="ai_style_mary">Kupuje napade, a malo novca</string>
+    <string name="ai_style_chuck">Kupuje skoro nasumično, najskuplje što može</string>
+    <string name="ai_style_bill">Veliki novac: blago i jedna karta za vučenje</string>
+    <string name="ai_style_vera">Prvo napadi, zatim novac</string>
+    <string name="ai_style_otto">Gradi mašinu: sela, vučenje karata, +kupovina</string>
+    <string name="ai_style_gus">Rano ide na bodove: Vrtovi, Vojvoda, Vojvodstva</string>
 </resources>

@@ -204,5 +204,16 @@
     <string name="restart_menu">Начать заново</string>
     <string name="restart_confirm">Начать эту партию заново с теми же картами и игроками? Текущая партия закончится.</string>
     <string name="undo_menu">Отменить ход</string>
+    <!-- How each computer player plays, under its name when players are chosen -->
+    <string name="ai_style_sarah">Сбалансированная: ранняя атака, хорошие действия и деньги</string>
+    <string name="ai_style_drew">Как Sarah, но меньше действий и Поместья в конце</string>
+    <string name="ai_style_earl">Выбирает действия по цене и держит баланс</string>
+    <string name="ai_style_patrick">Выбирает стратегию для каждого королевства</string>
+    <string name="ai_style_mary">Покупает атаки и мало денег</string>
+    <string name="ai_style_chuck">Покупает почти наугад самое дорогое, что может</string>
+    <string name="ai_style_bill">Большие деньги: сокровища и одна карта добора</string>
+    <string name="ai_style_vera">Сначала атаки, потом деньги</string>
+    <string name="ai_style_otto">Строит движок: деревни, добор карт, +покупка</string>
+    <string name="ai_style_gus">Рано идёт за очками: Сады, Граф, Герцогства</string>
 </resources>
 

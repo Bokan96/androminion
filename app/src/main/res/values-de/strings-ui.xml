@@ -317,4 +317,15 @@
     <string name="restart_menu">Spiel neu starten</string>
     <string name="restart_confirm">Dieses Spiel mit denselben Karten und Spielern neu beginnen? Das laufende Spiel endet.</string>
     <string name="undo_menu">Rückgängig</string>
+    <!-- How each computer player plays, under its name when players are chosen -->
+    <string name="ai_style_sarah">Ausgewogen: früher Angriff, gute Aktionen und Geld</string>
+    <string name="ai_style_drew">Wie Sarah, mit weniger Aktionen und Anwesen zum Schluss</string>
+    <string name="ai_style_earl">Wählt Aktionen nach Preis, schön ausgewogen</string>
+    <string name="ai_style_patrick">Wählt für jedes Königreich eine Strategie</string>
+    <string name="ai_style_mary">Kauft Angriffe und wenig Geld</string>
+    <string name="ai_style_chuck">Kauft fast zufällig, das Teuerste, was er kann</string>
+    <string name="ai_style_bill">Großes Geld: Geldkarten und eine Karte, die zieht</string>
+    <string name="ai_style_vera">Erst Angriffe, dann Geld</string>
+    <string name="ai_style_otto">Baut eine Engine: Dörfer, Kartenziehen, +Kauf</string>
+    <string name="ai_style_gus">Geht früh auf Punkte: Gärten, Herzog, Herzogtümer</string>
 </resources>

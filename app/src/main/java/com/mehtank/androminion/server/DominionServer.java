@@ -8,12 +8,16 @@ import java.util.Enumeration;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.core.VDomServer;
+import com.vdom.players.VDomPlayerBill;
 import com.vdom.players.VDomPlayerChuck;
 import com.vdom.players.VDomPlayerDrew;
 import com.vdom.players.VDomPlayerEarl;
+import com.vdom.players.VDomPlayerGus;
 import com.vdom.players.VDomPlayerMary;
+import com.vdom.players.VDomPlayerOtto;
 import com.vdom.players.VDomPlayerPatrick;
 import com.vdom.players.VDomPlayerSarah;
+import com.vdom.players.VDomPlayerVera;
 
 import android.app.Service;
 import android.content.Intent;
@@ -49,6 +53,10 @@ public class DominionServer extends Service {
                 "Chuck (AI)", VDomPlayerChuck.class.getName(),
                 "Sarah (AI)", VDomPlayerSarah.class.getName(),
                 "Patrick (AI)", VDomPlayerPatrick.class.getName(),
+                "Bill (AI)", VDomPlayerBill.class.getName(),
+                "Vera (AI)", VDomPlayerVera.class.getName(),
+                "Otto (AI)", VDomPlayerOtto.class.getName(),
+                "Gus (AI)", VDomPlayerGus.class.getName(),
                 // "-debug"
         });
         vds = VDomServer.me;

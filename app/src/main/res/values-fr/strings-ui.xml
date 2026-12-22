@@ -386,4 +386,15 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="restart_menu">Recommencer la partie</string>
     <string name="restart_confirm">Recommencer cette partie avec les mêmes cartes et joueurs ? La partie en cours se termine.</string>
     <string name="undo_menu">Annuler</string>
+    <!-- How each computer player plays, under its name when players are chosen -->
+    <string name="ai_style_sarah">Équilibrée : une attaque tôt, de bonnes actions et de l\'argent</string>
+    <string name="ai_style_drew">Comme Sarah, avec moins d\'actions et des Domaines à la fin</string>
+    <string name="ai_style_earl">Choisit ses actions selon leur prix, bien équilibrées</string>
+    <string name="ai_style_patrick">Choisit une stratégie pour chaque royaume</string>
+    <string name="ai_style_mary">Achète des attaques et peu d\'argent</string>
+    <string name="ai_style_chuck">Achète presque au hasard, le plus cher possible</string>
+    <string name="ai_style_bill">Gros argent : trésors et une carte qui pioche</string>
+    <string name="ai_style_vera">D\'abord les attaques, ensuite l\'argent</string>
+    <string name="ai_style_otto">Construit un moteur : villages, pioche, +achat</string>
+    <string name="ai_style_gus">Vise tôt les points : Jardins, Duc, Duchés</string>
 </resources>

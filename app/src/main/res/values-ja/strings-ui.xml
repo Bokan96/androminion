@@ -224,4 +224,15 @@
     <string name="restart_menu">ゲームをやり直す</string>
     <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>
     <string name="undo_menu">元に戻す</string>
+    <!-- How each computer player plays, under its name when players are chosen -->
+    <string name="ai_style_sarah">バランス型：早めのアタック、良いアクションとお金</string>
+    <string name="ai_style_drew">Sarahに似ているが、アクションは少なめで終盤に屋敷</string>
+    <string name="ai_style_earl">値段でアクションを選び、バランスを取る</string>
+    <string name="ai_style_patrick">王国ごとに戦略を選ぶ</string>
+    <string name="ai_style_mary">アタックを買い、お金は少なめ</string>
+    <string name="ai_style_chuck">ほぼランダムに、買える一番高いカードを買う</string>
+    <string name="ai_style_bill">ビッグマネー：財宝とドローカード1種</string>
+    <string name="ai_style_vera">まずアタック、それからお金</string>
+    <string name="ai_style_otto">エンジンを組む：村、ドロー、+購入</string>
+    <string name="ai_style_gus">早めに勝利点を狙う：庭園、公爵、公領</string>
 </resources>

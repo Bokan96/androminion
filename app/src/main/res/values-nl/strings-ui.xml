@@ -207,4 +207,15 @@
     <string name="restart_menu">Spel opnieuw starten</string>
     <string name="restart_confirm">Dit spel opnieuw beginnen met dezelfde kaarten en spelers? Het huidige spel eindigt.</string>
     <string name="undo_menu">Ongedaan maken</string>
+    <!-- How each computer player plays, under its name when players are chosen -->
+    <string name="ai_style_sarah">Evenwichtig: vroege aanval, goede acties en geld</string>
+    <string name="ai_style_drew">Zoals Sarah, met minder acties en Landgoederen aan het eind</string>
+    <string name="ai_style_earl">Kiest acties op prijs, mooi in evenwicht</string>
+    <string name="ai_style_patrick">Kiest een strategie voor elk koninkrijk</string>
+    <string name="ai_style_mary">Koopt aanvallen en weinig geld</string>
+    <string name="ai_style_chuck">Koopt bijna willekeurig, het duurste dat hij kan</string>
+    <string name="ai_style_bill">Groot geld: schatten en één kaart die trekt</string>
+    <string name="ai_style_vera">Eerst aanvallen, dan geld</string>
+    <string name="ai_style_otto">Bouwt een motor: dorpen, kaarten trekken, +aankoop</string>
+    <string name="ai_style_gus">Gaat vroeg voor punten: Tuinen, Hertog, Hertogdommen</string>
 </resources>
