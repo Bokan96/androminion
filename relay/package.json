@@ -1,0 +1,13 @@
+{
+  "name": "androminion-relay",
+  "private": true,
+  "description": "Passes the frames of Androminion's network games between the host's phone and its guests",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "wrangler": "^4.0.0"
+  }
+}

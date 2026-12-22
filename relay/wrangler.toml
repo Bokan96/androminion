@@ -1,0 +1,14 @@
+# The relay for Androminion's games over the internet: a Cloudflare Worker with one Durable Object per room, on the
+# free plan. See README.md.
+name = "androminion-relay"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# The free plan only has Durable Objects that store in SQLite
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
