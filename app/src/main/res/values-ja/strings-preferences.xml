@@ -47,6 +47,7 @@
     <string name="pref_viewstyle_title">ユーザーインタフェーススタイル</string>
     <string-array name="viewstyle_names">
 		<item>コンパクト</item>
+		<item>ミニマル</item>
 		<item>画像</item>
 		<item>タイル（ルール文つき）</item>
     </string-array>

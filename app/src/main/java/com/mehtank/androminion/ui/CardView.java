@@ -282,6 +282,24 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return "viewstyle-images".equals(getStyle(context)) && CardImages.isAvailable(context);
     }
 
+    /**
+     * @param notAPile an event or another card that isn't a pile, which has no count
+     * @return how small tiles look in the card style from the settings: also in the style with the rules, where
+     * only the board has wide tiles
+     */
+    public static CardGroup.Layout getSmallPileLayout(Context context, boolean notAPile) {
+        return getSmallPileLayout(getStyle(context), CardImages.isAvailable(context), notAPile);
+    }
+
+    /** The same for a card style, see getStyle() */
+    public static CardGroup.Layout getSmallPileLayout(String style, boolean picturesAvailable, boolean notAPile) {
+        if ("viewstyle-minimal".equals(style))
+            return CardGroup.Layout.MINI;
+        if ("viewstyle-images".equals(style) && picturesAvailable)
+            return CardGroup.Layout.PICTURE;
+        return notAPile ? CardGroup.Layout.SQUARE_LOW : CardGroup.Layout.SQUARE;
+    }
+
     /** Height of a tile. All tiles in a grid need the same height. */
     static int getTileHeight(Resources resources, float units) {
         return Math.round(resources.getDimension(R.dimen.tile_unit) * units);

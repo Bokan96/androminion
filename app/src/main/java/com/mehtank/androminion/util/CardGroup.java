@@ -35,6 +35,8 @@ public class CardGroup extends BaseAdapter {
         SQUARE(R.layout.view_card_square, 8.6f, true),
         /** The same for events and other cards that aren't piles */
         SQUARE_LOW(R.layout.view_card_square, 6, false),
+        /** Short tiles in the Minimal style: name, cost, tokens and pile count, without symbols */
+        MINI(R.layout.view_card_mini, 5.4f, false),
         /** Small squares with the picture of the card in the Images style, or with symbols if there is no picture */
         PICTURE(R.layout.view_card_picture, 8.6f, true),
         /** Wide tiles with a strip of the picture, for the basic cards in the Images style */

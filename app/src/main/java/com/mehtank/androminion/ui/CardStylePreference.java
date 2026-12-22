@@ -90,7 +90,7 @@ public class CardStylePreference extends ListPreference {
         int columns = Math.round(Math.min(MAX_WIDTH_DP, screen) * columnsOnBoard / (float) screen);
 
         CardGroup group = new CardGroup(context, true).setLayout(rules ? CardGroup.Layout.RULES
-                : style.equals("viewstyle-images") ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
+                : CardView.getSmallPileLayout(style, true, false));
         LinearLayout row = new LinearLayout(context);
         for (int i = 0; i < Math.min(columns, samples.length); i++) {
             MyCard card = RemotePlayer.makeMyCard(samples[i], Integer.MAX_VALUE, false, false, false, false, true);

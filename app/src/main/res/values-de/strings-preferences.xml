@@ -73,6 +73,7 @@
 	<string name="pref_viewstyle_title">Darstellung der Karten</string>
 	<string-array name="viewstyle_names">
 		<item>Kompakt</item>
+		<item>Minimal</item>
 		<item>Bilder</item>
 		<item>Kacheln mit Regeltext</item>
 	</string-array>

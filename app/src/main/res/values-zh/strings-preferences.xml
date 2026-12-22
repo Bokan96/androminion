@@ -73,6 +73,7 @@
 	<string name="pref_viewstyle_title">卡片样式</string>
 	<string-array name="viewstyle_names">
 		<item>紧凑卡片</item>
+		<item>极简卡片</item>
 		<item>图片卡片</item>
 		<item>带规则文字的卡片</item>
 	</string-array>

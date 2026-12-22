@@ -327,10 +327,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         boolean pictures = CardView.hasPictures(top);
         cardStyle = CardView.getStyle(top);
 
-        supplyPile.setLayout(!small ? CardGroup.Layout.RULES : pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
-        eventPile.setLayout(!small ? CardGroup.Layout.RULES : pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE_LOW);
+        supplyPile.setLayout(!small ? CardGroup.Layout.RULES : CardView.getSmallPileLayout(top, false));
+        eventPile.setLayout(!small ? CardGroup.Layout.RULES : CardView.getSmallPileLayout(top, true));
         for (CardGroup piles : new CardGroup[] { nonSupplyPile, prizePile })
-            piles.setLayout(!small ? CardGroup.Layout.COMPACT : pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
+            piles.setLayout(!small ? CardGroup.Layout.COMPACT : CardView.getSmallPileLayout(top, false));
         for (CardGroup piles : new CardGroup[] { moneyPile, vpPile })
             piles.setLayout(pictures ? CardGroup.Layout.PICTURE_WIDE : CardGroup.Layout.COMPACT);
 

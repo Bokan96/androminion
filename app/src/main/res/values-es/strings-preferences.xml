@@ -73,6 +73,7 @@
 	<string name="pref_viewstyle_title">Estilo de cartas</string>
 	<string-array name="viewstyle_names">
 		<item>Compacto</item>
+		<item>Mínimo</item>
 		<item>Imágenes</item>
 		<item>Fichas con texto de reglas</item>
 	</string-array>

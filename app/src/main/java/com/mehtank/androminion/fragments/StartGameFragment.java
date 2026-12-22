@@ -375,10 +375,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		};
 		requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), mBackToGameType);
 
-		boolean pictures = CardView.hasPictures(getActivity());
-		mPresetCards = newCardGrid(R.id.presetCards, pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
+		mPresetCards = newCardGrid(R.id.presetCards, CardView.getSmallPileLayout(getActivity(), false));
 		mPresetCardsGrid = mView.findViewById(R.id.presetCards);
-		mPresetExtras = newCardGrid(R.id.presetExtras, pictures ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE_LOW);
+		mPresetExtras = newCardGrid(R.id.presetExtras, CardView.getSmallPileLayout(getActivity(), true));
 		mPresetExtrasGrid = mView.findViewById(R.id.presetExtras);
 
 		mBasis = getBasis();

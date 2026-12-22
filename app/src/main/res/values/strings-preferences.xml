@@ -73,6 +73,7 @@
 	<string name="pref_viewstyle_title">Card style</string>
 	<string-array name="viewstyle_names">
 		<item>Condensed</item>
+		<item>Minimal</item>
 		<item>Images</item>
 		<item>Tiles with rules text</item>
 	</string-array>

@@ -75,8 +75,7 @@ class PileDialog extends Dialog {
         int gap = context.getResources().getDimensionPixelSize(R.dimen.margin_cards);
         int tileWidth = (width - (columns - 1) * gap) / columns;
 
-        CardGroup group = new CardGroup(context, true)
-                .setLayout(CardView.hasPictures(context) ? CardGroup.Layout.PICTURE : CardGroup.Layout.SQUARE);
+        CardGroup group = new CardGroup(context, true).setLayout(CardView.getSmallPileLayout(context, false));
         LinearLayout row = null;
         for (Map.Entry<Integer, Integer> entry : counts.entrySet()) {
             if (row == null || row.getChildCount() == columns) {

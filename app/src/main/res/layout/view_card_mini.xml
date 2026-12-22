@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A pile as a short tile for the Minimal style: the name on top, cost, any tokens and the pile count below.
+     No symbols for what the card gives. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cardBox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="4dp"
+    android:paddingLeft="9dp"
+    android:paddingRight="4dp"
+    android:paddingTop="3dp" >
+
+    <!-- Up to two lines, smaller if the name is long -->
+    <com.mehtank.androminion.ui.FittingTextView
+        android:id="@+id/name"
+        style="@style/style_cardview_name"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal" >
+
+        <TextView
+            android:id="@+id/cost"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="19sp"
+            android:background="@drawable/coin"
+            android:minWidth="19sp"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:textColor="@color/coinText" />
+
+        <TextView
+            android:id="@+id/debtCost"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="19sp"
+            android:background="@drawable/coindebt"
+            android:minWidth="19sp"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:textColor="@color/debtCoinText"
+            android:visibility="gone" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Tokens that players have put on this pile -->
+        <LinearLayout
+            android:id="@+id/tokens"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/pileTradeRouteTokens"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="16sp"
+            android:layout_marginLeft="2dp"
+            android:background="@drawable/coin"
+            android:minWidth="16sp"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:textColor="@color/coinText"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/embargos"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="16sp"
+            android:layout_marginLeft="2dp"
+            android:background="@drawable/embargos"
+            android:minWidth="16sp"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:textColor="@android:color/white"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pileDebtTokens"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="16sp"
+            android:layout_marginLeft="2dp"
+            android:background="@drawable/debttokens"
+            android:minWidth="16sp"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:textColor="@android:color/white"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pileVpTokens"
+            style="@style/style_cardview_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="16sp"
+            android:layout_marginLeft="2dp"
+            android:background="@drawable/victorytokens"
+            android:minWidth="16sp"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:textColor="@android:color/black"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/countLeft"
+            style="@style/style_cardview_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:background="@drawable/count_badge"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/checked"
+            style="@style/style_cardview_cost"
+            android:layout_width="17sp"
+            android:layout_height="17sp"
+            android:layout_marginLeft="2dp"
+            android:background="@drawable/tick"
+            android:textColor="?attr/panelColor"
+            android:visibility="gone" />
+    </LinearLayout>
+
+</LinearLayout>
