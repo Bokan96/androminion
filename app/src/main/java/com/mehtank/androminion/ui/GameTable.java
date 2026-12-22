@@ -101,6 +101,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private PopupWindow tip;
     /** The card a person has just bought, see playSound() */
     private String boughtCard;
+    /** The pile picked last, and when: a quick second tap on it buys it, see onCardClick() */
+    private CardState doubleTapCard;
+    private long doubleTapAt;
+    private static final long DOUBLE_TAP_MS = 400;
     /** The counter of the last explanation, and when it closed: a second tap on that counter only closes it */
     private View tipCounter;
     private long tipClosedAt;
@@ -1838,6 +1842,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             return;
 
         if (clickedCard.isChecked()) {
+            // A quick second tap on the pile just picked buys it, as Buy would. Not while asked whether to end the turn.
+            if (sco.isBuyPhase && !firstPass && openedCards.size() == 1 && doubleTapCard == clickedCard.getState()
+                    && SystemClock.uptimeMillis() - doubleTapAt < DOUBLE_TAP_MS
+                    && select.isEnabled() && select.getVisibility() == VISIBLE) {
+                doubleTapCard = null;
+                cardSelected(select);
+                return;
+            }
             HapticFeedback.vibrate(getContext(), AlertType.CLICK);
             SoundEffects.play(top, SoundEffects.Sound.SELECT);
             for(int i=0;i<openedCards.size();i++){
@@ -1877,6 +1889,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 CardInfo ci = new CardInfo(clickedCard.getState(), group, position);
                 openedCards.add(ci);
                 selectButtonState();
+                doubleTapCard = clickedCard.getState();
+                doubleTapAt = SystemClock.uptimeMillis();
             }
         }
         // Picking a card can rule out others, e.g. when all cards have to be the same
