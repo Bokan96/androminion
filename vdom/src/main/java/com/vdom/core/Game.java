@@ -1543,7 +1543,9 @@ public class Game {
             	setAsideCards = (ArrayList<Card>) durationEffects.get(selection+1);
             }
             if (card2 == null) {
-                Util.log("ERROR: duration_cardToPlay returned " + selection);
+                // Archive and Crypt have their set-aside cards there, which is no error
+                if (setAsideCards == null)
+                    Util.log("ERROR: duration_cardToPlay returned " + selection);
                 card2 = card;
             }
 
