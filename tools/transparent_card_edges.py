@@ -4,8 +4,9 @@ copyright), so that only the card itself is left. The pictures keep their size.
 
     python tools/transparent_card_edges.py <source folder> <target folder> [names...]
 
-The source and the target may be the same folder. Pictures already made transparent are skipped. Without names,
-every .webp picture is done. Needs Pillow, numpy and scipy.
+The source and the target may be the same folder. Pictures already made transparent are skipped, and pictures
+without black around them are copied as they are. Without names, every .webp picture is done. Needs Pillow, numpy
+and scipy. To redo the pictures, run it from a copy of the untouched ones.
 
 How it works, for each picture:
 1. The text at the bottom. On an upright card it is in the black strip below the frame: the rows from the bottom up
@@ -13,21 +14,32 @@ How it works, for each picture:
    stay. On a wide card (Events and the like) the text is inside the frame, in a dark bar above its bottom line:
    that bar is filled with its own colour.
 2. Dark pixels that are connected to the border of the picture, but only within a narrow band along the border,
-   are the black around the card. The band keeps the dark frames of Night cards from being taken as well. In the
-   strip at the bottom of an upright card everything dark goes, as the black there is lighter after upscaling.
-3. The edge of what is left is softened, so that it doesn't look jagged.
+   are the black around the card. The band keeps the dark frames of Night cards from being taken as well. Dark
+   pixels that are warm (clearly more red than blue) are the wooden posts at the sides and stay, unless they are
+   nearly black; the dark navy around Night cards goes. In the strip at the bottom of an upright card the limit for
+   dark is higher, as the black there is lighter after upscaling.
+3. The outline of what is left is smoothed: loose specks go, the card keeps a pixel of margin around the posts,
+   small notches are filled and the outline is rounded. Wide cards have no posts, there only the specks go, as
+   filling the notches would leave dark blobs between their ornaments. Then the edge is softened.
 """
 import argparse
 import os
+import shutil
 import sys
 
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-DARK = 45                    # a pixel with all of red, green and blue below this is black
+DARK = 48                    # a pixel with all of red, green and blue below this is dark (the navy reaches 46)
 STRIP_DARK = 70              # the same in the strip at the bottom
+BLACK = 10                   # below this a pixel is black, whatever its colour
+WARM = 12                    # a dark pixel whose red is this much above its blue is part of a wooden post
 SIDE, TOP, BOTTOM = 0.06, 0.035, 0.12   # the bands, as parts of the width and the height
+# The smoothing of the outline, see smooth(): margin and notches (in pixels), rounding (blur radius)
+UPRIGHT_SMOOTHING = (1, 2, 1.2)
+WIDE_SMOOTHING = (0, 0, 1.0)
+MIN_PART = 80                # parts of the card smaller than this, not connected to it, are specks
 
 
 def dark_share(brightness, y, left, right):
@@ -68,6 +80,32 @@ def hide_text(rgb):
     return h
 
 
+def disk(radius):
+    y, x = np.ogrid[-radius:radius + 1, -radius:radius + 1]
+    return x * x + y * y <= radius * radius + radius
+
+
+def smooth(rgb, card, band, margin, notches, rounding):
+    """Step 3, see above. @param card where the card is, @return the alpha channel"""
+    h, w = card.shape
+    labels, count = ndimage.label(card)
+    if count > 1:
+        sizes = ndimage.sum(np.ones((h, w)), labels, range(1, count + 1))
+        card = np.isin(labels, [i + 1 for i, s in enumerate(sizes) if s >= MIN_PART])
+    if margin:
+        bluish = (rgb[..., 2] - rgb[..., 0]) > 15   # not into the navy around Night cards
+        card |= ndimage.binary_dilation(card, disk(margin)) & ~bluish
+    if notches:
+        pad = notches + 1
+        card = ndimage.binary_closing(np.pad(card, pad, mode="edge"), disk(notches))[pad:-pad, pad:-pad]
+    if rounding:
+        # blurred and cut again, only in the band: the rest is the card anyway
+        card = np.where(band, ndimage.gaussian_filter(card.astype(np.float32), rounding) >= 0.5, card)
+    alpha = ndimage.gaussian_filter(card.astype(np.float32), 0.7) * 255
+    alpha[card & ~ndimage.binary_dilation(~card, iterations=1)] = 255
+    return np.clip(alpha, 0, 255).astype(np.uint8)
+
+
 def transparent(image):
     """@return the picture with transparency, or None if it doesn't have the black around it"""
     rgb = np.asarray(image.convert("RGB")).astype(np.int16).copy()
@@ -79,8 +117,9 @@ def transparent(image):
     band[:top, :] = True
     band[strip:, :] = True
     brightness = rgb.max(axis=2)
-    dark = brightness < DARK
-    dark[strip:] = brightness[strip:] < STRIP_DARK
+    warm = (rgb[..., 0] - rgb[..., 2]) >= WARM
+    dark = (brightness < BLACK) | ((brightness < DARK) & ~warm)
+    dark[strip:] = ((brightness < BLACK) | ((brightness < STRIP_DARK) & ~warm))[strip:]
 
     # 2. The black connected to the border, within the band
     labels, count = ndimage.label(dark & band)
@@ -91,23 +130,8 @@ def transparent(image):
     if background.mean() < 0.005:
         return None
 
-    # Specks left in the strip, not connected to the card
-    if strip < h:
-        labels, count = ndimage.label(~background & (np.arange(h)[:, None] >= strip))
-        if count:
-            sizes = ndimage.sum(np.ones((h, w)), labels, range(1, count + 1))
-            upper = set(np.unique(labels[strip, :])) - {0}
-            background |= np.isin(labels, [i + 1 for i, s in enumerate(sizes) if s < 60 and i + 1 not in upper])
-
-    # 3. Soft edges: pixels next to the card fade with how dark they are
-    alpha = np.where(background, 0, 255).astype(np.float32)
-    edge = background & ndimage.binary_dilation(~background, iterations=1)
-    alpha[edge] = np.clip((brightness[edge] - 8) / (DARK - 8), 0, 1) * 200
-    alpha = ndimage.gaussian_filter(alpha, 0.6)
-    alpha[~background] = 255
-
-    rgba = np.dstack([rgb.astype(np.uint8), alpha.astype(np.uint8)])
-    return Image.fromarray(rgba, "RGBA")
+    alpha = smooth(rgb, ~background, band, *(WIDE_SMOOTHING if w > h else UPRIGHT_SMOOTHING))
+    return Image.fromarray(np.dstack([rgb.astype(np.uint8), alpha]), "RGBA")
 
 
 def main():
@@ -131,6 +155,8 @@ def main():
         result = transparent(image)
         if result is None:
             skipped += 1
+            if os.path.abspath(args.source) != os.path.abspath(args.target):
+                shutil.copyfile(os.path.join(args.source, name), os.path.join(args.target, name))  # as it is
             continue
         result.save(os.path.join(args.target, name), "WEBP", quality=args.quality, alpha_quality=90, method=6)
         done += 1
