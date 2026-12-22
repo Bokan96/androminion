@@ -22,6 +22,8 @@ class TileDrawable extends Drawable {
     /** How much of the picture gets darker towards the bottom, and how dark it gets there */
     private static final float SHADE_PART = 0.55f;
     private static final int SHADE_COLOR = 0xB0000000;
+    /** How much of the picture's width a panning picture shows when it is fully closer, see setPan() */
+    private static final float PAN_ZOOM = 0.8f;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint artPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
@@ -37,6 +39,8 @@ class TileDrawable extends Drawable {
     private CardImages.Art art;
     private int artTop;
     private boolean shadeArt;
+    /** Where a panning picture is, 0 (left) to 1 (right), and how much closer it is, 0 to 1; see setPan() */
+    private float pan = 0.5f, zoom = 0;
 
     TileDrawable(float density) {
         this.density = density;
@@ -59,6 +63,16 @@ class TileDrawable extends Drawable {
         this.art = art;
         this.artTop = top;
         this.shadeArt = shade;
+        invalidateSelf();
+    }
+
+    /**
+     * A selected card's picture slowly pans across: a part of it, closer by up to PAN_ZOOM, moves from the left of the
+     * picture (0) to its right (1) and a little from top to bottom. With zoom 0 the picture is as usual.
+     */
+    void setPan(float pan, float zoom) {
+        this.pan = pan;
+        this.zoom = zoom;
         invalidateSelf();
     }
 
@@ -108,6 +122,14 @@ class TileDrawable extends Drawable {
         artPart.set(art.part);
         artPart.inset(Math.round((art.part.width() - artRect.width() / scale) / 2),
                 Math.round((art.part.height() - artRect.height() / scale) / 2));
+        if (zoom > 0) {
+            // Closer, and moving across the part of the picture that the tiles show
+            float closer = 1 - (1 - PAN_ZOOM) * zoom;
+            int width = Math.round(artPart.width() * closer), height = Math.round(artPart.height() * closer);
+            int left = art.part.left + Math.round((art.part.width() - width) * pan);
+            int top = artPart.top + Math.round((artPart.height() - height) * (0.25f + 0.5f * pan));
+            artPart.set(left, top, left + width, top + height);
+        }
         canvas.drawBitmap(art.image, artPart, artRect, artPaint);
         if (shadeArt) {
             float top = artRect.bottom - artRect.height() * SHADE_PART;

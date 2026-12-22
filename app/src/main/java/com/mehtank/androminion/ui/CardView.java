@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Locale;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
@@ -14,11 +15,14 @@ import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.provider.Settings;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.View.OnLongClickListener;
+import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -77,6 +81,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private SymbolsView symbols;
     private boolean shaded;
     private TileDrawable tile;
+    /** Whether the tile shows the card's picture, in the Images style */
+    private boolean pictureShown;
+    /** A selected pile's picture pans slowly back and forth, see updatePan() */
+    private ValueAnimator panAnimator, zoomAnimator;
+    private static final long PAN_MS = 4000, ZOOM_MS = 700;
     private int specialBorderColor;
     private Context top;
     private boolean hideCountLeft;
@@ -236,9 +245,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             debtCost.setVisibility(GONE);
         }
         boolean hasPicture = false;
+        pictureShown = false;
         if (layout == CardGroup.Layout.PICTURE || layout == CardGroup.Layout.PICTURE_WIDE) {
             CardImages.Art art = CardImages.getArt(getContext(), c);
             hasPicture = art != null;
+            pictureShown = hasPicture;
             tile.setArt(art, name.getLayoutParams().height, false);
             countLeft.setBackgroundResource(hasPicture ? R.drawable.count_badge_picture : R.drawable.count_badge);
             countLeft.setTextColor(hasPicture ? Color.WHITE : getThemeColor(R.attr.tableTextColor));
@@ -331,6 +342,66 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         setTranslationY(state.opened ? -(layout.isHand() ? SELECTED_OFFSET_DP : TABLE_OFFSET_DP) * density : 0);
         setTranslationZ(state.opened ? SELECTED_SHADOW_DP * density : 0);
         cardBox.setAlpha(shaded ? 0.4f : state.choice == Choice.NOT_ALLOWED && !state.opened ? 0.65f : 1);
+        updatePan();
+    }
+
+    /**
+     * In the Images style, the picture of a selected pile on the table, e.g. the one to buy, pans slowly back and forth:
+     * it comes a little closer and moves across, see TileDrawable.setPan(). Not when the system turns animations off.
+     */
+    private void updatePan() {
+        boolean on = pictureShown && state.opened && state.onTable && isAttachedToWindow() && animationsOn();
+        if (on == (panAnimator != null))
+            return;
+        if (!on) {
+            stopPan();
+            return;
+        }
+        final float[] now = { 0.5f, 0 }; // where the picture is and how close, see TileDrawable.setPan()
+        panAnimator = ValueAnimator.ofFloat(0, 1);
+        panAnimator.setDuration(PAN_MS);
+        panAnimator.setRepeatMode(ValueAnimator.REVERSE);
+        panAnimator.setRepeatCount(ValueAnimator.INFINITE);
+        panAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
+        panAnimator.addUpdateListener(animator -> {
+            now[0] = (float) animator.getAnimatedValue();
+            tile.setPan(now[0], now[1]);
+        });
+        zoomAnimator = ValueAnimator.ofFloat(0, 1);
+        zoomAnimator.setDuration(ZOOM_MS);
+        zoomAnimator.setInterpolator(new DecelerateInterpolator());
+        zoomAnimator.addUpdateListener(animator -> {
+            now[1] = (float) animator.getAnimatedValue();
+            tile.setPan(now[0], now[1]);
+        });
+        panAnimator.start();
+        panAnimator.setCurrentPlayTime(PAN_MS / 2); // from the middle, where the picture is now
+        zoomAnimator.start();
+    }
+
+    private void stopPan() {
+        if (panAnimator != null)
+            panAnimator.cancel();
+        if (zoomAnimator != null)
+            zoomAnimator.cancel();
+        panAnimator = zoomAnimator = null;
+        tile.setPan(0.5f, 0);
+    }
+
+    private boolean animationsOn() {
+        return Settings.Global.getFloat(getContext().getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1) > 0;
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        updatePan(); // a selected pile that comes back on the screen
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        stopPan();
+        super.onDetachedFromWindow();
     }
 
     private static int getStyleForCard(MyCard c) {
