@@ -28,6 +28,7 @@ A bug hunt: 1,875 games between computer players in every expansion (0 crashes),
 - **Computer players** chose wrongly for Ambassador (cards that aren't in the Supply), Vault (Patrick picked a card twice or discarded Silver and Gold, and sent an empty choice when discarding to draw), Gear (more than 2 cards) and, under Possession, Harbinger, Scavenger (the wrong discard pile) and Cathedral (a card from their own hand instead of the possessed player's).
 - **Ambassador** reported revealing a card that isn't in the Supply as an error even when the hand held nothing else; that is legal, and Ambassador then does nothing.
 - **Archive and Crypt** made the engine log a false error at the start of every turn with set-aside cards.
+- **Develop** gained nothing when the only card at the other cost had a Debt or Potion cost (Engineer, City Quarter, Familiar…): a correct choice was taken for an invalid one.
 - **Cathedral** trashed nothing when a computer player chose a card that isn't in the hand; now it trashes a random card, as trashing one is not optional.
 - **Transmute** with an empty hand asked for a card to trash and reported an error; now it does nothing then.
 
