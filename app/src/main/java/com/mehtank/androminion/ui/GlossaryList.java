@@ -13,6 +13,7 @@ import java.util.concurrent.Executors;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.LayoutInflater;
@@ -369,6 +370,13 @@ public class GlossaryList {
                 showImage(holder);
         }
 
+        /** The background stands in for a picture while it loads. Then it goes: the pictures have transparent edges. */
+        private static void showPlaceholder(ImageView view, boolean show) {
+            if (view.getTag(R.id.cardImage) == null)
+                view.setTag(R.id.cardImage, view.getBackground());
+            view.setBackground(show ? (Drawable) view.getTag(R.id.cardImage) : null);
+        }
+
         private static void showImage(final Holder holder) {
             final ImageView view = holder.itemView.findViewById(R.id.cardImage);
             final Item item = holder.item;
@@ -380,6 +388,7 @@ public class GlossaryList {
             name.setText(item.card.name);
             Bitmap image = CardImages.getLoaded(item.image);
             view.setImageBitmap(image);
+            showPlaceholder(view, image == null);
             if (image != null)
                 return;
             final Context context = view.getContext().getApplicationContext();
@@ -388,8 +397,10 @@ public class GlossaryList {
                 if (loaded == null)
                     return;
                 mainThread.post(() -> { // not view.post(), that can get lost while the view is added to the screen
-                    if (holder.item == item) // it may show another card by now
+                    if (holder.item == item) { // it may show another card by now
                         view.setImageBitmap(loaded);
+                        showPlaceholder(view, false);
+                    }
                 });
             });
         }
