@@ -4,16 +4,23 @@ import java.util.List;
 
 import android.content.Context;
 import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.View.OnClickListener;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.ToggleButton;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.CardImages;
+import com.vdom.api.Card;
+import com.vdom.comms.MyCard;
+import com.vdom.core.RemotePlayer;
 
 /**
  * The score of a player at the end of the game. A tap shows where the points come from.
@@ -30,7 +37,7 @@ public class FinalView extends LinearLayout implements OnClickListener {
 	private final int vp, numTurns;
 	public ToggleButton showCards;
 
-	public FinalView(Context context, GameTable gt, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner, List<String[]> points) {
+	public FinalView(Context context, GameTable gt, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner, List<Strings.Points> points) {
 		super(context);
 		setOrientation(VERTICAL);
 		setBackgroundResource(R.drawable.score_row);
@@ -58,8 +65,9 @@ public class FinalView extends LinearLayout implements OnClickListener {
 				resources.getQuantityString(R.plurals.final_turns, numTurns, numTurns),
 				resources.getQuantityString(R.plurals.final_cards, numCards, numCards));
 		final ViewGroup pointsView = (ViewGroup) findViewById(R.id.points);
-		for (String[] p : points)
-			addPoints(pointsView, p[0], p[1]);
+		boolean pictures = CardView.hasPictures(context);
+		for (Strings.Points p : points)
+			addPoints(pointsView, p, pictures);
 		details.setText(summary + CLOSED);
 		setOnClickListener(v -> {
 			boolean open = pointsView.getVisibility() != VISIBLE;
@@ -78,11 +86,32 @@ public class FinalView extends LinearLayout implements OnClickListener {
         showCards.setOnClickListener(this);
 	}
 
-	private void addPoints(ViewGroup parent, String source, String points) {
+	/** A row: the picture of the card in the Images style, its name, "2 × 3" points and the total */
+	private void addPoints(ViewGroup parent, Strings.Points points, boolean pictures) {
 		View row = LayoutInflater.from(getContext()).inflate(R.layout.view_final_points, parent, false);
-		((TextView) row.findViewById(R.id.source)).setText(source);
-		((TextView) row.findViewById(R.id.count)).setText(points);
+		((TextView) row.findViewById(R.id.source)).setText(points.name);
+		TextView each = (TextView) row.findViewById(R.id.each);
+		each.setText(points.getCountText());
+		each.setCompoundDrawablesWithIntrinsicBounds(0, 0, points.isEven() ? R.drawable.symbol_vp : 0, 0);
+		each.setVisibility(points.copies > 0 ? VISIBLE : GONE);
+		((TextView) row.findViewById(R.id.count)).setText(String.valueOf(points.total));
+		ImageView picture = (ImageView) row.findViewById(R.id.picture);
+		Bitmap art = pictures && points.card != null ? getArt(points.card) : null;
+		if (art != null) {
+			picture.setImageBitmap(art);
+			picture.setVisibility(VISIBLE);
+		}
 		parent.addView(row);
+	}
+
+	/** @return the part of the card's picture that the tiles show, or null if there is none */
+	private Bitmap getArt(Card card) {
+		MyCard c = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, false, false, false, false, true);
+		CardImages.Art art = CardImages.getArt(getContext(), c);
+		if (art == null)
+			return null;
+		Rect part = art.part;
+		return Bitmap.createBitmap(art.image, part.left, part.top, part.width(), part.height());
 	}
 
 	/** @return whether this player did better: more points, or as many points in fewer turns */

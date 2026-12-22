@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Where some of the points of a player come from, see FinalView.addPoints() -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingBottom="2dp"
     android:paddingTop="2dp" >
+
+    <!-- The picture of the card, in the Images style -->
+    <ImageView
+        android:id="@+id/picture"
+        android:layout_width="40dp"
+        android:layout_height="28dp"
+        android:layout_marginRight="8dp"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/source"
@@ -14,12 +26,26 @@
         android:textColor="?attr/tableTextColor"
         android:textSize="15sp" />
 
+    <!-- "2 × 3" and the symbol for victory points -->
+    <TextView
+        android:id="@+id/each"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:drawablePadding="3dp"
+        android:gravity="center_vertical"
+        android:textColor="?attr/tableMutedTextColor"
+        android:textSize="15sp" />
+
     <TextView
         android:id="@+id/count"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginLeft="12dp"
+        android:minWidth="24dp"
+        android:gravity="right"
         android:textColor="?attr/tableTextColor"
-        android:textSize="15sp" />
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
 </LinearLayout>

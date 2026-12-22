@@ -2413,12 +2413,39 @@ public class Strings {
         throw new RuntimeException("Found a card in getActionCardText that I don't know how to handle yet: " + cardName);
     }
 
+    /** Where some of a player's points come from: the copies of a card, or the victory tokens */
+    public static class Points {
+        /** null for the victory tokens */
+        public final Card card;
+        public final String name;
+        /** The number of copies, 0 when it doesn't matter (a Castle, the victory tokens) */
+        public final int copies;
+        public final int total;
+
+        Points(Card card, String name, int copies, int total) {
+            this.card = card;
+            this.name = name;
+            this.copies = copies;
+            this.total = total;
+        }
+
+        /** @return whether all copies are worth the same, so that "2 × 3" can be shown */
+        public boolean isEven() {
+            return copies > 0 && total % copies == 0;
+        }
+
+        /** @return "2 × 3" for two copies worth 3 each, "×2" when they are worth different points, or "" */
+        public String getCountText() {
+            return copies <= 0 ? "" : isEven() ? copies + " \u00d7 " + total / copies : "\u00d7" + copies;
+        }
+    }
+
     /**
      * @param extras of a GameOver event, see getStatusText()
-     * @return where the points of a player come from, as pairs of a text and a number
+     * @return where the points of a player come from
      */
     @SuppressWarnings("unchecked")
-    public static List<String[]> getPoints(Object[] extras) {
+    public static List<Points> getPoints(Object[] extras) {
         Map<Object, Integer> counts = (Map<Object, Integer>) extras[4];
         Map<Card, Integer> totals = (Map<Card, Integer>) extras[5];
         Map<Card, Integer> tokens = (Map<Card, Integer>) extras[6];
@@ -2430,19 +2457,19 @@ public class Strings {
         }
         cards.addAll(Cards.castleCards); // in their order
 
-        List<String[]> points = new ArrayList<String[]>();
+        List<Points> points = new ArrayList<Points>();
         for (Card card : cards) {
             Integer count = counts.get(card), total = totals.get(card);
             if (total == null || count != null && count == 0 || count == null && total == 0)
                 continue; // the player doesn't have it
-            points.add(new String[] { getCardName(card) + (count == null ? "" : " \u00d7" + count), "" + total });
+            points.add(new Points(card, getCardName(card), count == null ? 0 : count, total));
         }
         Integer tokenTotal = totals.get(Cards.victoryTokens);
         if (tokenTotal != null && tokenTotal > 0) {
             StringBuilder sources = new StringBuilder();
             for (Map.Entry<Card, Integer> entry : tokens.entrySet())
                 sources.append(sources.length() > 0 ? ", " : "").append(getCardName(entry.getKey())).append(' ').append(entry.getValue());
-            points.add(new String[] { getString(R.string.victory_tokens) + (sources.length() > 0 ? " (" + sources + ")" : ""), "" + tokenTotal });
+            points.add(new Points(null, getString(R.string.victory_tokens) + (sources.length() > 0 ? " (" + sources + ")" : ""), 0, tokenTotal));
         }
         return points;
     }
@@ -2451,9 +2478,12 @@ public class Strings {
     private static String getPointsText(Object[] extras) {
         int total = 0;
         StringBuilder text = new StringBuilder();
-        for (String[] points : getPoints(extras)) {
-            total += Integer.parseInt(points[1]);
-            text.append('\n').append(points[0]).append(": ").append(points[1]);
+        String vp = getString(R.string.game_over_vps);
+        for (Points points : getPoints(extras)) {
+            total += points.total;
+            String count = points.getCountText();
+            text.append('\n').append(points.name).append(count.isEmpty() ? "" : " " + count + (points.isEven() ? " " + vp : ""))
+                    .append(": ").append(points.total);
         }
         return extras[3] + ": " + total + " " + getString(R.string.game_over_vps) + text;
     }
