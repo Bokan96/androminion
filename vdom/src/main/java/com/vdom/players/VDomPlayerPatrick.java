@@ -1020,50 +1020,34 @@ public class VDomPlayerPatrick extends BasePlayer {
 
 	@Override
 	public Card[] vault_cardsToDiscardForGold(MoveContext context) {
-		// Every discarded card gives $1. Each card is picked once, and Treasures are kept: they are worth as much or more.
+		// Every discarded card gives $1, as many as there are: all cards that are of no use this turn go. Treasures stay, they
+		// are worth as much or more, and so do Night cards, which can still be played. Each card is picked once.
 		ArrayList<Card> temphand = this.hand.toArrayListClone();
 		ArrayList<Card> ret = new ArrayList<Card>();
-		Card card = null;
+		boolean actionsLeft = context.getActionsLeft() > 0;
 
-		while (ret.size() < 2) {
-			card = this.getCardToDiscard(temphand, DiscardOption.SemiDestructive, context);
-			if (card == null) {
-				break;
-			}
+		// What the usual discarding gives up: Tunnel, Curses and Ruins that won't be trashed, Victory cards with no other use
+		for (Card card = getCardToDiscard(temphand, DiscardOption.NonDestructive, context); card != null;
+				card = getCardToDiscard(temphand, DiscardOption.NonDestructive, context)) {
 			temphand.remove(card);
-			ret.add(card);
+			if (!keepFromVault(card, actionsLeft))
+				ret.add(card);
 		}
+		// Then Actions and Curses that can't be played or trashed any more, and the other Victory cards with no other use
+		for (Card card : temphand) {
+			if (keepFromVault(card, actionsLeft))
+				continue;
+			if (!actionsLeft && (card.is(Type.Action, this) || card.is(Type.Curse, this)) || isOnlyVictory(card, this))
+				ret.add(card);
+		}
+		this.log("vault: chosen " + ret);
+		return ret.isEmpty() ? null : ret.toArray(new Card[0]);
+	}
 
-		for (Card c : new ArrayList<Card>(temphand)) {
-			if (ret.size() == 2)
-				break;
-			if (c.is(Type.Action, context.player) && getMyAddActions() == 0) {
-				temphand.remove(c);
-				ret.add(c);
-			}
-		}
-		for (Card c : new ArrayList<Card>(temphand)) {
-			if (ret.size() == 2)
-				break;
-			if (c.is(Type.Victory, context.player)) {
-				temphand.remove(c);
-				ret.add(c);
-			}
-		}
-		for (Card c : new ArrayList<Card>(temphand)) {
-			if (ret.size() == 2)
-				break;
-			if (!c.is(Type.Treasure, this)) {
-				temphand.remove(c);
-				ret.add(c);
-			}
-		}
-        this.log("vault: chosen " + ret);
-        
-        if (ret.size() > 0) {
-        	return ret.toArray(new Card[ret.size()]);
-        } 
-    	return null;
+	/** @return whether a card is worth more in hand than the $1 Vault gives for it */
+	private boolean keepFromVault(Card card, boolean actionsLeft) {
+		return card.is(Type.Treasure, this) || card.is(Type.Night, this)
+				|| actionsLeft && card.is(Type.Action, this) && !card.is(Type.Ruins, this);
 	}
 
 	@Override
