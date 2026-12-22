@@ -7,7 +7,10 @@ A bug hunt: 1,875 games between computer players in every expansion (0 crashes),
 ### Added
 - **Expansion symbols** in the glossary tabs, on the expansion chips of the glossary filters, in the expansion list of the presets and on the Random expansion buttons. They come from the Complete Dominion Companion and, like the card pictures, are not in this repository: the build takes them from an `expansions` folder in `cardImages.dir`.
 - **Allies in Serbian:** all 78 cards and the new types; Favor is "Naklonost", the expansion "Saveznici".
-- **Other players' cards** (Settings, Players): their rows show the deck, the discard pile and the hand, each with its icon, or only one deck icon with all their cards. Your own row keeps deck, hand and total.
+- **Four new computer players**, each with a style of its own: **Bill** plays Big Money (Treasures and one card that draws), **Vera** attacks first, **Otto** builds an engine (villages, card draw, +Buy) and **Gus** goes for points early (Gardens, Duke, Silk Road, otherwise early Duchies). Random picks among all ten.
+- **How each computer player plays:** in a player's list on the start screen, a second, smaller line under each name, in all nine languages. The stars of all ten come from a new round robin of 2,517 games among them: Vera, Otto and Bill 5, Drew and Sarah 4, Earl 3, Patrick and Gus 2, Chuck and Mary 1.
+- **Player rows in columns:** the other players' rows show their cards in hand, all their cards and their points, each count in a cell of the same width, so that the numbers of all rows sit one below another; a Stash in hand is in the hand cell. Your own row only has your points: your deck and discard pile are in the top bar.
+- **A selected pile's picture pans** slowly back and forth in the Images style, e.g. when buying it, until it is no longer selected.
 - **Points after the game:** each row shows the card's picture in the Images style and the copies times their points, e.g. "2 × 3" with the VP symbol, next to the total.
 - **A sound for buying a card**, instead of the sound for gaining one (Kenney, CC0).
 - **Card pictures without the black around them and without the illustrator and copyright text at their bottom:** `tools/transparent_card_edges.py` makes them, keeping the wooden posts at the sides of the cards and giving them a smooth outline; the pictures themselves are not in this repository.
@@ -23,6 +26,8 @@ A bug hunt: 1,875 games between computer players in every expansion (0 crashes),
 ### Fixed
 - **Random games with all expansions and "Proportional" allocation** had the wrong number of kingdom cards every time, because each expansion's share was rounded on its own. They now always have 10.
 - **Computer players** chose wrongly for Ambassador (cards that aren't in the Supply), Vault (Patrick picked a card twice or discarded Silver and Gold, and sent an empty choice when discarding to draw), Gear (more than 2 cards) and, under Possession, Harbinger, Scavenger (the wrong discard pile) and Cathedral (a card from their own hand instead of the possessed player's).
+- **Ambassador** reported revealing a card that isn't in the Supply as an error even when the hand held nothing else; that is legal, and Ambassador then does nothing.
+- **Archive and Crypt** made the engine log a false error at the start of every turn with set-aside cards.
 - **Cathedral** trashed nothing when a computer player chose a card that isn't in the hand; now it trashes a random card, as trashing one is not optional.
 - **Transmute** with an empty hand asked for a card to trash and reported an error; now it does nothing then.
 

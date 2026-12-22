@@ -41,7 +41,9 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Version 11.3b</h3>
-		* Other players\' rows show deck, discard pile and hand, or only the total (Settings). <br>
+		* Four new computer players: Bill, Vera, Otto and Gus, and a line on how each one plays. <br>
+		* Player rows show cards in hand, all cards and points, lined up in columns. <br>
+		* In the Images style, a selected pile\'s picture pans slowly. <br>
 		* The points after a game show card pictures and \"2 × 3\". <br>
 		* Card pictures without black edges and the small text at the bottom. <br>
 		* A sound for buying a card. <br>
