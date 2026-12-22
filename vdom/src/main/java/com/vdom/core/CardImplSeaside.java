@@ -102,8 +102,15 @@ public class CardImplSeaside extends CardImpl {
 
         int returnCount = -1;
         if (!pile.isSupply()) {
-            // Wiki: If you reveal a card which is not in the Supply, such as Spoils, Madman Mercenary, or Shelters, Ambassador does nothing
-            Util.playerError(currentPlayer, "Ambassador revealed card not in supply, returning 0.");
+            // Wiki: If you reveal a card which is not in the Supply, such as Spoils, Madman Mercenary, or Shelters, Ambassador does nothing.
+            // That is only a wrong choice when the hand had a card of the Supply.
+            boolean couldReturn = false;
+            for (Card c : currentPlayer.hand) {
+                CardPile other = game.getGamePile(c);
+                couldReturn |= other != null && other.isSupply();
+            }
+            if (couldReturn)
+                Util.playerError(currentPlayer, "Ambassador revealed card not in supply, returning 0.");
         } else {
             returnCount = currentPlayer.controlPlayer.ambassador_returnToSupplyFromHand(context, card);
             if (returnCount > 2) {
