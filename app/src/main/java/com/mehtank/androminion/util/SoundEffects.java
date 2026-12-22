@@ -23,6 +23,7 @@ public class SoundEffects {
         /** The player plays Treasures, usually many at once */
         COINS(R.raw.sfx_coins, 400),
         GAIN(R.raw.sfx_gain, 150),
+        BUY(R.raw.sfx_buy, 300),
         TRASH(R.raw.sfx_trash, 300),
         SHUFFLE(R.raw.sfx_shuffle, 1000),
         /** Somebody attacks the player */

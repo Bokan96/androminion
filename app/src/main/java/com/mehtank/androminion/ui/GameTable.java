@@ -99,6 +99,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private boolean gameOverShown;
     /** An explanation of a counter in the top bar, see showCounterTip() */
     private PopupWindow tip;
+    /** The card a person has just bought, see playSound() */
+    private String boughtCard;
     /** The counter of the last explanation, and when it closed: a second tap on that counter only closes it */
     private View tipCounter;
     private long tipClosedAt;
@@ -1701,6 +1703,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 if (isPlayer)
                     SoundEffects.play(top, SoundEffects.Sound.SHUFFLE);
                 break;
+            case BuyingCard:
+                if (isPlayer && event.c != null) {
+                    SoundEffects.play(top, SoundEffects.Sound.BUY);
+                    boughtCard = event.c.getName(); // its gain follows, without the sound for gaining
+                }
+                break;
             case PlayerAttacking:
                 if (!isPlayer && objects != null && objects.length > 1 && people.contains(objects[1]))
                     SoundEffects.play(top, SoundEffects.Sound.ATTACK);
@@ -1802,8 +1810,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 SoundEffects.play(top, SoundEffects.Sound.TRASH);
         } else if (anchor != null) {
             animator.showCard(anchor, c, type, false);
-            if (isPerson(player) && type == CardAnimator.ShowCardType.OBTAINED)
-                SoundEffects.play(top, SoundEffects.Sound.GAIN);
+            if (isPerson(player) && type == CardAnimator.ShowCardType.OBTAINED) {
+                if (c.originalSafeName.equals(boughtCard))
+                    boughtCard = null; // the buy had its own sound
+                else
+                    SoundEffects.play(top, SoundEffects.Sound.GAIN);
+            }
         }
 
         return players.getItem(player).name + ": " + c.name;
