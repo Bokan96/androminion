@@ -318,7 +318,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     /** Shows whether the card is selected, can be selected, or is empty or not in play. */
     private void updateTile() {
         if (state.opened) {
-            tile.setBorder(getThemeColor(R.attr.accentColor), SELECTED_BORDER_DP);
+            tile.setBorder(getThemeColor(R.attr.selectedColor), SELECTED_BORDER_DP);
         } else if (specialBorderColor != 0) {
             tile.setBorder(specialBorderColor, 2);
         } else if (state.choice == Choice.ALLOWED) {
@@ -479,10 +479,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private void updateCount() {
         if (countLeft == null)
             return; // not a pile
-        // A square tile has no room for both the pile count and the tick, nor has a wide tile in a row of five
+        // A small tile has no room for both the pile count and the number of a choice in order, nor has a wide tile
+        // in a row of five. A selected tile without a number keeps its count.
         boolean isSmallSquare = layout.id == R.layout.view_card_square || layout == CardGroup.Layout.PICTURE
-                || layout == CardGroup.Layout.PICTURE_WIDE;
-        boolean hidden = hideCountLeft || !state.onTable || isSmallSquare && state.opened;
+                || layout == CardGroup.Layout.PICTURE_WIDE || layout == CardGroup.Layout.MINI;
+        boolean hidden = hideCountLeft || !state.onTable || isSmallSquare && state.opened && state.order >= 0;
         countLeft.setVisibility(hidden ? GONE : VISIBLE);
     }
 
