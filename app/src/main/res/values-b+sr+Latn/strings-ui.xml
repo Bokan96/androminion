@@ -43,6 +43,7 @@
 		<h3>Verzija 11.4b</h3>
 		* Igrajte sa osobama na drugim telefonima: na istom Wi-Fi-ju ili preko interneta sa kodom. <br>
 		* „Pridruži se igri” u glavnom meniju. <br>
+		* Aplikacija javlja kada je dostupna nova verzija i sama se ažurira. <br>
 		* Prekinuta veza se sama ponovo uspostavlja, a u partiju koja traje možete ponovo da se pridružite. <br>
 		* Domaćin može kasnije da nastavi mrežnu partiju sa istim igračima. <br>
 		* Kraći glavni meni: dugmad za igru, a ostalo u redu pločica. <br>
@@ -446,4 +447,18 @@
     <string name="network_guest_back">%1$s je ponovo u igri.</string>
     <string name="network_ended">Domaćin je završio partiju.</string>
     <string name="network_ended_lost">Veza sa domaćinom ne može ponovo da se uspostavi. Partija je završena za ovaj telefon.</string>
+
+    <!-- Updates, see util/Updates.java -->
+    <string name="update_banner">Dostupna je verzija %1$s · Ažuriraj</string>
+    <string name="update_available_size">Dostupna je verzija %1$s (%2$d MB). Ažurirati sada?</string>
+    <string name="update_install">Ažuriraj</string>
+    <string name="update_later">Kasnije</string>
+    <string name="update_check">Proveri ažuriranja</string>
+    <string name="update_checking">Provera…</string>
+    <string name="update_none">Imate najnoviju verziju.</string>
+    <string name="update_failed">Provera ažuriranja nije uspela: %1$s</string>
+    <string name="update_downloading">Preuzimanje verzije %1$s…</string>
+    <string name="update_download_failed">Preuzimanje nije uspelo: %1$s</string>
+    <string name="update_damaged">Preuzeta datoteka je oštećena. Pokušajte ponovo.</string>
+    <string name="update_allow">Za ažuriranje dozvolite Androminionu da instalira aplikacije na sledećem ekranu, pa ponovo dodirnite Ažuriraj.</string>
 </resources>

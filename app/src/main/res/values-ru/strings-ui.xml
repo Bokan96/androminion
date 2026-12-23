@@ -265,5 +265,19 @@
     <string name="network_guest_back">%1$s снова в игре.</string>
     <string name="network_ended">Хост завершил игру.</string>
     <string name="network_ended_lost">Не удалось восстановить соединение с хостом. Для этого телефона игра окончена.</string>
+
+    <!-- Updates, see util/Updates.java -->
+    <string name="update_banner">Доступна версия %1$s · Обновить</string>
+    <string name="update_available_size">Доступна версия %1$s (%2$d МБ). Обновить сейчас?</string>
+    <string name="update_install">Обновить</string>
+    <string name="update_later">Позже</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_checking">Проверка…</string>
+    <string name="update_none">У Вас последняя версия.</string>
+    <string name="update_failed">Не удалось проверить обновления: %1$s</string>
+    <string name="update_downloading">Загрузка версии %1$s…</string>
+    <string name="update_download_failed">Загрузка не удалась: %1$s</string>
+    <string name="update_damaged">Загруженный файл повреждён. Попробуйте ещё раз.</string>
+    <string name="update_allow">Чтобы обновить, разрешите Androminion устанавливать приложения на следующем экране, затем снова нажмите «Обновить».</string>
 </resources>
 

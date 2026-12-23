@@ -30,6 +30,7 @@ import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.fragments.WhatsnewFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
 import com.mehtank.androminion.util.ThemeSetter;
+import com.mehtank.androminion.util.Updates;
 
 import com.mehtank.androminion.netplay.NetPlay;
 import com.vdom.core.GameRecord;
@@ -165,6 +166,27 @@ OnStartGameListener {
         colors.recycle();
     }
 
+    /** The relay's newer release, while the bar for it is shown */
+    private Updates.Release update;
+
+    /** Shows the bar for a newer version, if the relay has one; it looks once a day, see Updates */
+    private void checkForUpdate() {
+        Updates.checkDaily(this, (newer, error) -> {
+            Button bar = (Button) findViewById(R.id.but_update);
+            if (bar == null)
+                return;
+            update = newer;
+            bar.setVisibility(newer != null ? View.VISIBLE : View.GONE);
+            if (newer != null)
+                bar.setText(getString(R.string.update_banner, newer.name));
+        });
+    }
+
+    public void onClickUpdate(View view) {
+        if (update != null)
+            Updates.offer(this, update);
+    }
+
     public void onClickContinue(View view) {
         // A network game goes on once its people on other phones have joined again
         ArrayList<String> guests = GameActivity.getSavedNetworkGuests(this);
@@ -219,6 +241,7 @@ OnStartGameListener {
             return;
         }
         updateContinueButton();
+        checkForUpdate();
         Fragment page = getSupportFragmentManager().findFragmentById(R.id.fragment_content);
         if (mTwoColums && page instanceof StartGameFragment && ((StartGameFragment) page).isOutdated())
             getSupportFragmentManager().beginTransaction().replace(R.id.fragment_content, createStartGameFragment()).commit();

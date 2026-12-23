@@ -13,6 +13,8 @@ def cardImagesDir = localProperties.getProperty('cardImages.dir')
 // Optional: the address of the relay for network games over the internet (see relay/README.md). Without it the app
 // has no internet option, only games on the same network.
 def relayUrl = localProperties.getProperty('relay.url', '')
+// The key with which the app asks the relay for updates (a secret of the relay too); without it, no update check
+def updateKey = localProperties.getProperty('update.key', '')
 // Debug builds can use another relay, such as `npx wrangler dev` on this PC (http://10.0.2.2:8787 from the emulator)
 def debugRelayUrl = localProperties.getProperty('relay.debug.url', relayUrl)
 
@@ -53,7 +55,10 @@ android {
     compileSdkVersion 36
 
     String versionNameEnv = System.getenv("VERSION_NAME") ?: "develop"
-    Integer versionCodeEnv = Integer.parseInt(new Date().format('yyMMdd'))
+    // The hour of the build too: two releases of one day must differ for the update check, see util/Updates.java.
+    // VERSION_CODE can set it, e.g. to release again within the same hour.
+    Integer versionCodeEnv = System.getenv("VERSION_CODE") ? Integer.parseInt(System.getenv("VERSION_CODE"))
+            : Integer.parseInt(new Date().format('yyMMddHH'))
 
     defaultConfig {
         applicationId "com.mehtank.androminion"
@@ -62,6 +67,7 @@ android {
         versionCode versionCodeEnv
         versionName versionNameEnv
         buildConfigField "String", "RELAY_URL", "\"${relayUrl}\""
+        buildConfigField "String", "UPDATE_KEY", "\"${updateKey}\""
     }
 
     buildFeatures {

@@ -34,6 +34,17 @@
             android:textColor="?attr/accentColor"
             android:textSize="@dimen/menu_title" />
 
+        <!-- Only shown when the relay has a newer version, see util/Updates.java -->
+
+        <Button
+            android:id="@+id/but_update"
+            style="@style/Widget.Tabletop.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="onClickUpdate"
+            android:textColor="?attr/accentColor"
+            android:visibility="gone" />
+
         <!-- Only shown while there is an unfinished game. Then the start button isn't the main button. -->
 
         <Button

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where the downloaded update is, see util/Updates.java -->
+<paths>
+    <cache-path
+        name="updates"
+        path="updates/" />
+</paths>

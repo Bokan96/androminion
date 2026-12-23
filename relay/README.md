@@ -12,6 +12,19 @@ It is a Cloudflare Worker with one Durable Object per room, on Cloudflare's free
 - The Durable Object uses the WebSocket hibernation API, so a waiting room costs nothing.
 - When the host leaves, its guests are closed with code 4001. A room ends 10 minutes after its host has left (or, if the host never connects, 10 minutes after it was made), or 12 hours after it was made.
 
+## Updates
+
+The relay also keeps the app's releases, privately, so that the app can update itself (`app/.../util/Updates.java`):
+
+- `GET /app/latest` returns the newest release: `{ versionName, versionCode, size, sha256, parts }`.
+- `GET /app/apk/<versionCode>` sends its APK.
+- Both answer only with the header `X-App-Key`, which must be the Worker's secret `UPDATE_KEY`. The app gets the same key from `update.key` in `local.properties` when it is built; neither is in the repository. A new key: put it in `local.properties` and run `npx wrangler secret put UPDATE_KEY` here.
+- The APKs are in the KV namespace `UPDATES`, in parts of 20 MiB, because a value can't be larger than 25 MiB.
+
+A new release: build it with `.\dev.ps1 release <version>`, then run `python tools/upload_release.py` at the top of the repository. It uploads the APK, makes it the newest, and deletes all but the last 3 releases. The version code is the build's date and hour (`yyMMddHH`); to release again within the same hour, set `VERSION_CODE` to a higher number before building. The app looks once a day, and on the About page when asked; a newer version code is an update.
+
+KV's free plan: 1 GB, 100,000 reads and 1,000 writes a day. An update check is 1 read, a download 3, an upload about 4 writes.
+
 ## Free plan
 
 The Workers Free plan includes SQLite-backed Durable Objects: 100,000 requests a day. Incoming WebSocket messages count as one request per 20 messages.

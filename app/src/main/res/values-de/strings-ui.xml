@@ -378,4 +378,18 @@
     <string name="network_guest_back">%1$s ist zurück.</string>
     <string name="network_ended">Der Gastgeber hat das Spiel beendet.</string>
     <string name="network_ended_lost">Die Verbindung zum Gastgeber kam nicht wieder zustande. Das Spiel ist für dieses Handy vorbei.</string>
+
+    <!-- Updates, see util/Updates.java -->
+    <string name="update_banner">Version %1$s ist verfügbar · Aktualisieren</string>
+    <string name="update_available_size">Version %1$s ist verfügbar (%2$d MB). Jetzt aktualisieren?</string>
+    <string name="update_install">Aktualisieren</string>
+    <string name="update_later">Später</string>
+    <string name="update_check">Nach Updates suchen</string>
+    <string name="update_checking">Suche…</string>
+    <string name="update_none">Du hast die neueste Version.</string>
+    <string name="update_failed">Suche nach Updates fehlgeschlagen: %1$s</string>
+    <string name="update_downloading">Version %1$s wird geladen…</string>
+    <string name="update_download_failed">Der Download ist fehlgeschlagen: %1$s</string>
+    <string name="update_damaged">Die geladene Datei ist beschädigt. Bitte versuche es noch einmal.</string>
+    <string name="update_allow">Erlaube Androminion auf dem nächsten Bildschirm, Apps zu installieren, und tippe dann noch einmal auf Aktualisieren.</string>
 </resources>

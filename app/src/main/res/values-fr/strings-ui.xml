@@ -447,4 +447,18 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="network_guest_back">%1$s est de retour.</string>
     <string name="network_ended">L\'hôte a terminé la partie.</string>
     <string name="network_ended_lost">La connexion à l\'hôte n\'a pas pu être rétablie. La partie est terminée pour ce téléphone.</string>
+
+    <!-- Updates, see util/Updates.java -->
+    <string name="update_banner">La version %1$s est disponible · Mettre à jour</string>
+    <string name="update_available_size">La version %1$s est disponible (%2$d Mo). Mettre à jour maintenant ?</string>
+    <string name="update_install">Mettre à jour</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_check">Rechercher des mises à jour</string>
+    <string name="update_checking">Recherche…</string>
+    <string name="update_none">Vous avez la version la plus récente.</string>
+    <string name="update_failed">Impossible de rechercher des mises à jour : %1$s</string>
+    <string name="update_downloading">Téléchargement de la version %1$s…</string>
+    <string name="update_download_failed">Le téléchargement a échoué : %1$s</string>
+    <string name="update_damaged">Le fichier téléchargé est endommagé. Veuillez réessayer.</string>
+    <string name="update_allow">Pour mettre à jour, autorisez Androminion à installer des applications sur l\'écran suivant, puis touchez à nouveau Mettre à jour.</string>
 </resources>

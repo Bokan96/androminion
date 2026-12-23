@@ -39,6 +39,15 @@
             android:textColor="?attr/tableMutedTextColor"
             android:textSize="15sp" />
 
+        <!-- Asks the relay for a newer version, see util/Updates.java; hidden in a build without the relay -->
+        <Button
+            android:id="@+id/checkUpdate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text="@string/update_check" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

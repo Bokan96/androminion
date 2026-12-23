@@ -11,10 +11,25 @@
  *
  * One Durable Object per room. It uses the WebSocket hibernation API, so a room that waits costs nothing. A room ends
  * 10 minutes after its host has gone, and in any case after 12 hours.
+ *
+ * The app's updates: GET /app/latest says which version is the newest, GET /app/apk/<versionCode> sends its APK.
+ * Both only for the app, which sends the key UPDATE_KEY (a secret of this Worker) in X-App-Key. The APKs are in KV,
+ * in parts of at most 20 MiB because a value can't be larger than 25 MiB; tools/upload_release.py puts them there.
  */
 
 export interface Env {
   ROOMS: DurableObjectNamespace;
+  UPDATES: KVNamespace;
+  UPDATE_KEY: string;
+}
+
+/** A release in KV: "release:<versionCode>", and the newest one also as "latest" */
+interface Release {
+  versionName: string;
+  versionCode: number;
+  size: number;
+  sha256: string;
+  parts: number;
 }
 
 // The room codes: 88 common English words that are easy to say and type, many of them from the game's world. A room
@@ -38,6 +53,48 @@ const MAX_GUESTS = 8; // the host refuses those it has no seat for
 const ROOM_HOURS = 12;
 const HOST_AWAY_MINUTES = 10;
 
+/** The app's update check and download, see the comment at the top */
+async function updates(request: Request, env: Env, ctx: ExecutionContext, parts: string[]): Promise<Response> {
+  if (!env.UPDATE_KEY || request.headers.get("X-App-Key") !== env.UPDATE_KEY)
+    return new Response("Not allowed", { status: 403 });
+  if (request.method !== "GET")
+    return new Response("Not allowed", { status: 405 });
+
+  if (parts.length === 2 && parts[1] === "latest") {
+    const latest = await env.UPDATES.get("latest");
+    if (!latest)
+      return new Response("No release", { status: 404 });
+    return new Response(latest, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  }
+
+  if (parts.length === 3 && parts[1] === "apk" && /^[0-9]+$/.test(parts[2])) {
+    const release = await env.UPDATES.get<Release>("release:" + parts[2], "json");
+    if (!release)
+      return new Response("No such version", { status: 404 });
+    // The parts one after the other, with the whole length, so that the app can show how far the download is
+    const { readable, writable } = new FixedLengthStream(release.size);
+    ctx.waitUntil((async () => {
+      for (let i = 0; i < release.parts; i++) {
+        const part = await env.UPDATES.get("apk:" + release.versionCode + ":" + i, "stream");
+        if (!part) {
+          await writable.abort("A part of the APK is missing");
+          return;
+        }
+        await part.pipeTo(writable, { preventClose: true });
+      }
+      await writable.close();
+    })());
+    return new Response(readable, {
+      headers: {
+        "Content-Type": "application/vnd.android.package-archive",
+        "Content-Disposition": `attachment; filename="Androminion_${release.versionName}.apk"`,
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+  return new Response("Not found", { status: 404 });
+}
+
 function randomIndex(count: number): number {
   const value = new Uint32Array(1);
   crypto.getRandomValues(value);
@@ -51,9 +108,12 @@ function randomString(length: number, alphabet: string): string {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const parts = url.pathname.split("/").filter((p) => p.length > 0);
+
+    if (parts[0] === "app")
+      return updates(request, env, ctx, parts);
 
     if (request.method === "POST" && parts.length === 1 && parts[0] === "rooms") {
       // A new room, under a word that no other room has now

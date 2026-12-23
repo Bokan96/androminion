@@ -10,6 +10,11 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
   - On the same Wi-Fi, the others' Join screen finds the game by itself, also on a phone's hotspot without internet.
   - Elsewhere they join over the internet with a code, a short English word such as SUN, which Share sends. The relay gives each room a word that no other room has at the time.
 - **Join a game** in the main menu: games found on this Wi-Fi, or a code.
+- **Updates:** once a day the app asks the relay whether there is a newer version, and then the main menu shows "Version … is available · Update". About has "Check for updates".
+  - Update downloads the new version, checks it against its SHA-256 and opens Android's installer. Saved games and settings stay.
+  - Android asks once to allow installs from Androminion.
+  - The releases are kept privately in the relay's Cloudflare storage. `tools/upload_release.py` puts them there, see `relay/README.md`.
+  - The version code is now the build's date and hour.
 - **Over the internet** through a small relay on Cloudflare's free plan (`relay/`, see its README). The host's phone runs the game; the relay only passes it on. The app gets the relay's address from `relay.url` in `local.properties`; without it, there is no internet option.
 - **Lost connections:**
   - A phone that loses its connection makes it again by itself, and the others see a notice saying whom they are waiting for.

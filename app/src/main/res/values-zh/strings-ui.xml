@@ -292,4 +292,18 @@
     <string name="network_guest_back">%1$s 回来了。</string>
     <string name="network_ended">主机已结束游戏。</string>
     <string name="network_ended_lost">无法重新连接到主机。本机的游戏已结束。</string>
+
+    <!-- Updates, see util/Updates.java -->
+    <string name="update_banner">版本 %1$s 可用 · 更新</string>
+    <string name="update_available_size">版本 %1$s 可用（%2$d MB）。现在更新吗？</string>
+    <string name="update_install">更新</string>
+    <string name="update_later">稍后</string>
+    <string name="update_check">检查更新</string>
+    <string name="update_checking">正在检查…</string>
+    <string name="update_none">您使用的是最新版本。</string>
+    <string name="update_failed">无法检查更新：%1$s</string>
+    <string name="update_downloading">正在下载版本 %1$s…</string>
+    <string name="update_download_failed">下载失败：%1$s</string>
+    <string name="update_damaged">下载的文件已损坏。请重试。</string>
+    <string name="update_allow">要更新，请在下一个屏幕上允许 Androminion 安装应用，然后再次点按“更新”。</string>
 </resources>

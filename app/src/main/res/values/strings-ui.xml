@@ -43,6 +43,7 @@
 		<h3>Version 11.4b</h3>
 		* Play with people on other phones: on the same Wi-Fi, or over the internet with a code. <br>
 		* Join a game from the main menu. <br>
+		* The app tells you when a new version is available, and updates itself. <br>
 		* A lost connection is made again by itself, and you can join a running game again. <br>
 		* The host can continue a network game later with the same people. <br>
 		* A shorter main menu: the buttons for playing, and a row of tiles for the rest. <br>
@@ -516,4 +517,18 @@
     <string name="network_guest_back">%1$s is back.</string>
     <string name="network_ended">The host has ended the game.</string>
     <string name="network_ended_lost">The connection to the host couldn\'t be made again. The game is over for this phone.</string>
+
+    <!-- Updates, see util/Updates.java -->
+    <string name="update_banner">Version %1$s is available · Update</string>
+    <string name="update_available_size">Version %1$s is available (%2$d MB). Update now?</string>
+    <string name="update_install">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_none">You have the newest version.</string>
+    <string name="update_failed">Couldn\'t check for updates: %1$s</string>
+    <string name="update_downloading">Downloading version %1$s…</string>
+    <string name="update_download_failed">The download failed: %1$s</string>
+    <string name="update_damaged">The downloaded file is damaged. Please try again.</string>
+    <string name="update_allow">To update, allow Androminion to install apps on the next screen, then tap Update again.</string>
 </resources>

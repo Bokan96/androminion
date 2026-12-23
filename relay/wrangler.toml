@@ -8,6 +8,11 @@ compatibility_date = "2026-12-01"
 name = "ROOMS"
 class_name = "Room"
 
+# The app's releases, for its update check: see the README and tools/upload_release.py
+[[kv_namespaces]]
+binding = "UPDATES"
+id = "bf4c2d1d1daa43e09aa9195ebda59dd6"
+
 # The free plan only has Durable Objects that store in SQLite
 [[migrations]]
 tag = "v1"

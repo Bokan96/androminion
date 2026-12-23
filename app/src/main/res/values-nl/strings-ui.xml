@@ -268,4 +268,18 @@
     <string name="network_guest_back">%1$s is terug.</string>
     <string name="network_ended">De host heeft het spel beëindigd.</string>
     <string name="network_ended_lost">De verbinding met de host kon niet worden hersteld. Het spel is voorbij voor deze telefoon.</string>
+
+    <!-- Updates, see util/Updates.java -->
+    <string name="update_banner">Versie %1$s is beschikbaar · Bijwerken</string>
+    <string name="update_available_size">Versie %1$s is beschikbaar (%2$d MB). Nu bijwerken?</string>
+    <string name="update_install">Bijwerken</string>
+    <string name="update_later">Later</string>
+    <string name="update_check">Zoeken naar updates</string>
+    <string name="update_checking">Zoeken…</string>
+    <string name="update_none">Je hebt de nieuwste versie.</string>
+    <string name="update_failed">Zoeken naar updates mislukt: %1$s</string>
+    <string name="update_downloading">Versie %1$s downloaden…</string>
+    <string name="update_download_failed">Downloaden mislukt: %1$s</string>
+    <string name="update_damaged">Het gedownloade bestand is beschadigd. Probeer het opnieuw.</string>
+    <string name="update_allow">Sta Androminion op het volgende scherm toe apps te installeren en tik dan opnieuw op Bijwerken.</string>
 </resources>
