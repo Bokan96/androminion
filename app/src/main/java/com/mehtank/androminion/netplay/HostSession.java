@@ -70,6 +70,8 @@ public class HostSession implements Link.Listener {
     private volatile Listener listener;
     private volatile SeatFinder finder;
     private boolean started, ended;
+    /** When a saved game goes on: only its people can join, see setExpectedNames() */
+    private List<String> expectedNames;
 
     /**
      * @param seats how many people can join
@@ -85,12 +87,23 @@ public class HostSession implements Link.Listener {
         this.reservedNames.add(hostName.toLowerCase(Locale.ROOT));
     }
 
+    /** Only if it is still this one: the game screen sets its own before the lobby is gone */
+    public synchronized void removeListener(Listener listener) {
+        if (this.listener == listener)
+            this.listener = null;
+    }
+
     public void setListener(Listener listener) {
         this.listener = listener;
     }
 
     public void setSeatFinder(SeatFinder finder) {
         this.finder = finder;
+    }
+
+    /** For a saved game that goes on: only the people of that game can join, with their names */
+    public synchronized void setExpectedNames(List<String> names) {
+        expectedNames = new ArrayList<String>(names);
     }
 
     public String getHostName() {
@@ -217,6 +230,8 @@ public class HostSession implements Link.Listener {
                 return;
             }
             Guest guest = token.isEmpty() ? null : byToken(token);
+            if (guest == null && started)
+                guest = byLostName(name); // their app was closed, and with it the token
             if (guest != null) {
                 // The same person again, after they lost the connection. The connection to their seat ends, so that
                 // the seat opens again for their game screen's new one.
@@ -238,7 +253,12 @@ public class HostSession implements Link.Listener {
             } else if (guests.size() >= seats) {
                 refuse(link, Frame.REFUSED_FULL);
                 return;
-            } else if (name.isEmpty() || isTaken(name)) {
+            } else if (expectedNames != null && !expectedNames.contains(name)) {
+                // exactly as in the saved game: the engine knows its people by these names
+                refuse(link, Frame.REFUSED_NOT_IN_GAME);
+                return;
+            } else if (name.isEmpty() || java.util.regex.Pattern.compile("[\\t\\n\\r|]").matcher(name).find() || isTaken(name)) {
+                // also what can't be in a saved game, as on the start screen
                 refuse(link, Frame.REFUSED_NAME);
                 return;
             } else {
@@ -359,6 +379,15 @@ public class HostSession implements Link.Listener {
     private Guest byName(String name) {
         for (Guest guest : guests) {
             if (guest.name.equals(name))
+                return guest;
+        }
+        return null;
+    }
+
+    /** @return the guest of the game with this name whose connection has been lost, or null */
+    private Guest byLostName(String name) {
+        for (Guest guest : guests) {
+            if (guest.link == null && guest.name.equals(name))
                 return guest;
         }
         return null;

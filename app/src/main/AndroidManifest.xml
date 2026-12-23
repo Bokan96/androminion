@@ -4,6 +4,13 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Network games: the address on the Wi-Fi, finding games on it, and the engine kept running while hosting -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <supports-screens
         android:anyDensity="true"
@@ -52,11 +59,14 @@
         <activity android:name=".activities.SettingsActivity"  />
         <activity android:name=".activities.GlossaryActivity" />
         <activity android:name=".activities.AboutActivity"  />
+        <activity android:name=".activities.HostLobbyActivity" />
+        <activity android:name=".activities.JoinActivity" />
 
         <service
             android:name=".server.DominionServer"
             android:enabled="true"
-            android:exported="false" />
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
     </application>
 
 </manifest>

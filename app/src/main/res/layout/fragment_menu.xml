@@ -59,6 +59,14 @@
             android:textSize="18sp" />
 
         <Button
+            android:id="@+id/but_join"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:onClick="onClickJoin"
+            android:text="@string/join_menu" />
+
+        <Button
             android:id="@+id/but_glossary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

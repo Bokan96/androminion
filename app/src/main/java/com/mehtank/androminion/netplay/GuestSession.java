@@ -22,8 +22,8 @@ public class GuestSession implements Link.Listener {
         /** The host doesn't let this phone join, see the REFUSED_ reasons of Frame */
         void onRefused(String reason);
 
-        /** The game starts: open the table and connect it to getLocalPort() */
-        void onStart();
+        /** The game starts: open the table and connect it to getLocalPort(). Not onStart(): activities have that. */
+        void onGameStart();
 
         /** The connection to the host is lost; it is being made again */
         void onLinkLost();
@@ -163,7 +163,7 @@ public class GuestSession implements Link.Listener {
                     }
                 }
                 if (first && l != null)
-                    l.onStart();
+                    l.onGameStart();
                 break;
             }
             case DATA:

@@ -71,6 +71,10 @@ import com.vdom.comms.GameStatus;
 import com.vdom.comms.MyCard;
 import com.vdom.comms.NewGame;
 import com.vdom.core.Game;
+import com.mehtank.androminion.netplay.Frame;
+import com.mehtank.androminion.netplay.GuestSession;
+import com.mehtank.androminion.netplay.HostSession;
+import com.mehtank.androminion.netplay.NetPlay;
 import com.vdom.core.GameRecord;
 import com.vdom.core.VDomServer;
 
@@ -139,6 +143,18 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private final ArrayList<Seat> seats = new ArrayList<Seat>();
 	/** The person who has the device: their cards are shown, and they answer */
 	private int activeSeat = 0;
+	/** In a network game on the host: the people on other phones, see NetPlay. Their seats go to HostSession. */
+	private final Set<String> remoteNames = new HashSet<String>();
+	/** This phone is a guest of a network game: no engine here, its one seat connects through GuestSession */
+	private boolean guestMode;
+	/** The people on other phones whose connection is lost (host), see showNetworkNotice() */
+	private final Set<String> lostGuests = new java.util.LinkedHashSet<String>();
+	/** This guest's connection to the host is lost */
+	private boolean linkLost;
+	/** The final score is on the table: when the host leaves now, the guest keeps looking at it */
+	private boolean finalShown;
+	/** How long the host waits for the seat of someone on another phone to be taken */
+	private static final long REMOTE_SEAT_MS = 3 * 60 * 1000;
 	/** A question for another person, shown when they have taken the device */
 	private Event pendingQuestion;
 	private int pendingSeat;
@@ -217,6 +233,12 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 					Intent data = result.getData();
 					if (data!= null && data.hasExtra("command")) {
 						ArrayList<String> strs = data.getStringArrayListExtra("command");
+						if (NetPlay.countNetworkSeats(strs) > 0) {
+							// People on other phones join in the lobby first, which then opens a new game screen
+							startActivity(NetPlay.startIntent(this, strs));
+							finish();
+							return;
+						}
 						startGameWhenServerReady(strs);
 					}
 				}
@@ -261,6 +283,26 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		});
 
 		appearance = getAppearance();
+
+		guestMode = getIntent().getBooleanExtra(NetPlay.EXTRA_GUEST, false);
+		ArrayList<String> guests = getIntent().getStringArrayListExtra(NetPlay.EXTRA_GUESTS);
+		if (guests != null)
+			remoteNames.addAll(guests);
+		if (guestMode || !remoteNames.isEmpty()) {
+			// The others wait for this phone, so it doesn't go to sleep
+			getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+			gt.setReplayAllowed(false);
+		}
+		if (guestMode) {
+			startGuest();
+			return;
+		}
+
+		if (!remoteNames.isEmpty() && NetPlay.host() == null) {
+			// Android has closed the app while it was hosting: the others have gone. Continue opens the lobby again.
+			finish();
+			return;
+		}
 
 		GameRecord.setFile(getSavedGame(this));
 		startServer();
@@ -454,7 +496,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	@Override
 	protected void onPause() {
 		super.onPause();
-		if (gameRunning && !restoring) {
+		if (gameRunning && !restoring && !guestMode) { // a guest has no game record, the host keeps it
 			gt.pauseGameTimer();
 			GameRecord record = GameRecord.getCurrent();
 			if (record != null)
@@ -513,12 +555,17 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	 * app goes to the background, which ended the game. A bound service lives as long as this activity.
 	 */
 	void startServer() {
-		bindService(new Intent(this, DominionServer.class), serverConnection, BIND_AUTO_CREATE);
+		serverBound = bindService(new Intent(this, DominionServer.class), serverConnection, BIND_AUTO_CREATE);
 	}
 
+	/** Only if bound: a guest has no engine, and a screen that closes at once never binds */
 	void stopServer() {
-		unbindService(serverConnection);
+		if (serverBound)
+			unbindService(serverConnection);
+		serverBound = false;
 	}
+
+	private boolean serverBound;
 
 	/** Connecting before the server is listening fails, so wait for it if necessary. */
 	private void startGameWhenServerReady(ArrayList<String> command) {
@@ -541,9 +588,11 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	@Override
 	public boolean onPrepareOptionsMenu(Menu menu) {
 		// Starting another game would replace the saved game
-		menu.findItem(R.id.startgame_menu).setVisible(!gameRunning && !restoring);
-		menu.findItem(R.id.restart_menu).setVisible(gameRunning && !restoring);
-		menu.findItem(R.id.undo_menu).setVisible(gameRunning && !restoring && GameRecord.canUndo());
+		// A network game can't start again, nor go back: the others' choices would be undone
+		boolean network = guestMode || !remoteNames.isEmpty();
+		menu.findItem(R.id.startgame_menu).setVisible(!gameRunning && !restoring && !network);
+		menu.findItem(R.id.restart_menu).setVisible(gameRunning && !restoring && !network);
+		menu.findItem(R.id.undo_menu).setVisible(gameRunning && !restoring && !network && GameRecord.canUndo());
 		return super.onPrepareOptionsMenu(menu);
 	}
 
@@ -600,6 +649,14 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		mHandler.removeCallbacksAndMessages(null);
 		disconnect();
 		stopServer();
+		if (isFinishing()) { // not when the screen is only built again
+			if (!remoteNames.isEmpty()) {
+				NetPlay.stopHosting(Frame.BYE_ENDED);
+				NetPlay.hostingDone(this);
+			}
+			if (guestMode)
+				NetPlay.leaveGuest();
+		}
 	}
 
 	public void addView(View v) {
@@ -820,6 +877,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	 */
 	private void setStatus(Event e, int seat) {
 		GameStatus gs = e.o.gs;
+		if (gs.isFinal && !e.isOld)
+			finalShown = true;
 		if (seat > 0 && e.isOld)
 			return; // only for the log
 		if (seat < seats.size() && gs.myHand != null && !gs.isFinal)
@@ -990,6 +1049,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	/** This should never happen, because the engine is a part of the app. But the game is saved, so just go on with it. */
 	private void lostConnection() {
+		if (guestMode) {
+			guestLost();
+			return;
+		}
 		disconnect();
 		long now = SystemClock.elapsedRealtime();
 		boolean again = lastLostConnection > 0 && now - lastLostConnection < 30000;
@@ -1024,12 +1087,23 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		final int generation = ++startGeneration;
 		ArrayList<String> people = getPeople(start.o.ss);
 		seats.clear();
-		for (int i = 0; i < people.size(); i++)
-			seats.add(new Seat(i, people.get(i), generation));
+		// In the order of the engine's seats: a Seat on this phone, or the name of a person on another phone
+		final ArrayList<Object> joining = new ArrayList<Object>();
+		for (String person : people) {
+			if (remoteNames.contains(person)) {
+				joining.add(person);
+			} else {
+				Seat seat = new Seat(seats.size(), person, generation);
+				seats.add(seat);
+				joining.add(seat);
+			}
+		}
+		rememberNetworkGame(start.o.ss);
+		if (!remoteNames.isEmpty())
+			setUpHost();
 		activeSeat = 0;
 		pendingQuestion = null;
 		passCover.setVisibility(View.GONE);
-		final ArrayList<Seat> joining = new ArrayList<Seat>(seats);
 		new Thread(() -> {
 			try {
 				takeSeats(start, joining, generation);
@@ -1040,17 +1114,199 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}, "TakeSeats").start();
 	}
 
+	/**
+	 * A new network game is remembered with the names of the people on other phones, so that Continue opens the lobby
+	 * for them; a game on this phone forgets it. A continued game keeps what it had.
+	 */
+	private void rememberNetworkGame(String[] command) {
+		if (command.length > 0 && command[0].equals(GameRecord.CONTINUE))
+			return;
+		SharedPreferences.Editor edit = PreferenceManager.getDefaultSharedPreferences(this).edit();
+		if (remoteNames.isEmpty())
+			edit.remove(PREF_NETWORK_GUESTS);
+		else
+			edit.putString(PREF_NETWORK_GUESTS, android.text.TextUtils.join("|", remoteNames));
+		edit.apply();
+	}
+
+	/** The names of the people on other phones of the saved game, or null if it is a game on this phone */
+	public static ArrayList<String> getSavedNetworkGuests(Context context) {
+		String names = PreferenceManager.getDefaultSharedPreferences(context).getString(PREF_NETWORK_GUESTS, "");
+		if (names.isEmpty())
+			return null;
+		return new ArrayList<String>(Arrays.asList(names.split("\\|")));
+	}
+
+	static final String PREF_NETWORK_GUESTS = "network_guests";
+
+	/** The host of a network game hears when the guests lose the connection, and finds their seats again */
+	private void setUpHost() {
+		HostSession host = NetPlay.host();
+		if (host == null)
+			return;
+		host.setListener(new HostSession.Listener() {
+			@Override
+			public void onLobbyChanged() {
+			}
+
+			@Override
+			public void onGuestLost(String name) {
+				runOnUiThread(() -> {
+					lostGuests.add(name);
+					showNetworkNotice();
+				});
+			}
+
+			@Override
+			public void onGuestBack(String name) {
+				runOnUiThread(() -> {
+					if (lostGuests.remove(name))
+						Toast.makeText(top, getString(R.string.network_guest_back, name), Toast.LENGTH_SHORT).show();
+					showNetworkNotice();
+				});
+			}
+		});
+		host.setSeatFinder(this::findSeatOf);
+	}
+
+	/**
+	 * @return the port of the seat that waits for this person on another phone, or 0. Straight from the engine: its
+	 *         server's connection serves one client at a time, and the seats are being taken through it.
+	 */
+	private int findSeatOf(String name) {
+		VDomServer server = VDomServer.me;
+		return server == null ? 0 : server.getOpenSeat(name);
+	}
+
+	/** Stays on the table while someone's connection is lost: a short message would be missed while waiting */
+	private void showNetworkNotice() {
+		TextView notice = (TextView) findViewById(R.id.networkNotice);
+		StringBuilder text = new StringBuilder();
+		if (linkLost)
+			text.append(getString(R.string.network_lost));
+		for (String name : lostGuests)
+			text.append(text.length() > 0 ? "\n" : "").append(getString(R.string.network_guest_lost, name));
+		notice.setText(text);
+		notice.setVisibility(text.length() > 0 && !stopped ? View.VISIBLE : View.GONE);
+	}
+
+	/** This phone is a guest: its one seat connects to GuestSession, which passes it on to the host's engine */
+	private void startGuest() {
+		GuestSession guest = NetPlay.guest();
+		if (guest == null || guest.isEnded()) {
+			finish();
+			return;
+		}
+		guest.setListener(guestListener);
+		// The engine's service does this on the host; a guest has none, and the table needs it for the card texts
+		Strings.initContext(getApplicationContext().createConfigurationContext(getResources().getConfiguration()));
+		((TextView) findViewById(R.id.splashText)).setText(R.string.join_connecting); // not how to start a game
+		gotQuit = false;
+		int generation = ++startGeneration;
+		seats.clear();
+		seats.add(new Seat(0, guest.getName(), generation));
+		activeSeat = 0;
+		connectGuest(generation);
+	}
+
+	/** Connects the guest's seat, again and again until it works or the network game is over */
+	private void connectGuest(final int generation) {
+		new Thread(() -> {
+			for (int attempt = 0; attempt < 600; attempt++) {
+				if (generation != startGeneration)
+					return;
+				GuestSession guest = NetPlay.guest();
+				if (guest == null || guest.isEnded())
+					return;
+				int port = guest.getLocalPort();
+				if (port > 0) {
+					try {
+						Seat seat = seats.get(0);
+						seat.comm = new Comms(seat, "localhost", port);
+						seat.comm.put_ts(new Event(EType.HELLO).setString(seat.name).setBoolean(seats.size() == 1)); // alone on this phone?
+						return;
+					} catch (IOException e) {
+						// try again
+					}
+				}
+				SystemClock.sleep(1000);
+			}
+		}, "Guest seat").start();
+	}
+
+	/** The guest's connection has ended: while the network game goes on, it connects again and gets the whole table */
+	private void guestLost() {
+		if (!seats.isEmpty() && seats.get(0).comm != null)
+			seats.get(0).comm.stop();
+		gameRunning = false;
+		GuestSession guest = NetPlay.guest();
+		if (guest == null) {
+			finish();
+			return;
+		}
+		if (!guest.isEnded()) // otherwise the listener says why, see onEnded()
+			connectGuest(startGeneration);
+	}
+
+	private final GuestSession.Listener guestListener = new GuestSession.Listener() {
+		@Override
+		public void onLobby(String hostName, String[] seats) {
+		}
+
+		@Override
+		public void onRefused(String reason) {
+		}
+
+		@Override
+		public void onGameStart() {
+		}
+
+		@Override
+		public void onLinkLost() {
+			runOnUiThread(() -> {
+				linkLost = true;
+				showNetworkNotice();
+			});
+		}
+
+		@Override
+		public void onLinkBack() {
+			runOnUiThread(() -> {
+				if (linkLost)
+					Toast.makeText(top, R.string.network_back, Toast.LENGTH_SHORT).show();
+				linkLost = false;
+				showNetworkNotice();
+			});
+		}
+
+		@Override
+		public void onEnded(String reason) {
+			runOnUiThread(() -> {
+				linkLost = false;
+				showNetworkNotice();
+				if (gotQuit || finalShown || isFinishing())
+					return; // the game is over anyway
+				gotQuit = true;
+				new AlertDialog.Builder(top)
+						.setMessage(GuestSession.ENDED_LOST.equals(reason) ? R.string.network_ended_lost : R.string.network_ended)
+						.setPositiveButton(android.R.string.ok, null)
+						.setOnDismissListener(dialog -> finish()).show();
+			});
+		}
+	};
+
 	/** Runs in its own thread, because the engine needs a moment for every seat. */
-	private void takeSeats(Event start, List<Seat> joining, int generation) throws IOException {
+	private void takeSeats(Event start, List<Object> joining, int generation) throws IOException {
 		Comms server = connectToServer();
 		serverComm = server;
 		try {
 			server.put_ts(start);
 			Event stats = server.doWait();
 			Set<Integer> taken = new HashSet<Integer>();
-			for (Seat seat : joining) {
-				// The next seat is made when the last one has been taken
-				long until = SystemClock.uptimeMillis() + 15000;
+			boolean afterRemote = false;
+			for (Object person : joining) {
+				// The next seat is made when the last one has been taken; someone on another phone can take a while
+				long until = SystemClock.uptimeMillis() + (afterRemote ? REMOTE_SEAT_MS : 15000);
 				int port;
 				while ((port = findOpenSeat(stats, taken)) == 0 && SystemClock.uptimeMillis() < until) {
 					if (generation != startGeneration)
@@ -1060,16 +1316,27 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 					stats = server.doWait();
 				}
 				if (port <= 0)
-					throw new IOException("No seat for " + seat.name);
+					throw new IOException("No seat for " + person);
 				taken.add(port);
 				if (generation != startGeneration)
 					return;
+				if (person instanceof String) {
+					// A person on another phone: HostSession connects their game screen to this seat
+					HostSession host = NetPlay.host();
+					if (host == null)
+						throw new IOException("The network game has ended");
+					host.offerSeat((String) person, port);
+					afterRemote = true;
+					continue;
+				}
+				afterRemote = false;
+				Seat seat = (Seat) person;
 				seat.comm = new Comms(seat, "localhost", port);
 				if (generation != startGeneration) {
 					seat.comm.stop(); // the player has left in the meantime
 					return;
 				}
-				seat.comm.put_ts(new Event(EType.HELLO).setString(seat.name));
+				seat.comm.put_ts(new Event(EType.HELLO).setString(seat.name).setBoolean(seats.size() == 1)); // alone on this phone?
 				try {
 					if (!seat.joined.await(15, TimeUnit.SECONDS))
 						throw new IOException("No answer for " + seat.name);

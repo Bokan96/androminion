@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Joining a network game: games found on this Wi-Fi, a code of the relay, or an address; see JoinActivity -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" >
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/page_side_padding"
+            android:paddingRight="@dimen/page_side_padding"
+            android:paddingTop="12dp" >
+
+            <!-- After joining: who is in the game, and what happens -->
+            <LinearLayout
+                android:id="@+id/joinStatus"
+                style="@style/Section"
+                android:visibility="gone" >
+
+                <TextView
+                    android:id="@+id/joinStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/tableTextColor"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:id="@+id/joinLobby"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/joinChoices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" >
+
+                <LinearLayout style="@style/Section" >
+
+                    <TextView
+                        style="@style/Section.Title"
+                        android:text="@string/join_name" />
+
+                    <EditText
+                        android:id="@+id/joinName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLength="16"
+                        android:singleLine="true" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Section" >
+
+                    <TextView
+                        style="@style/Section.Title"
+                        android:text="@string/join_found" />
+
+                    <TextView
+                        android:id="@+id/joinSearching"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/join_searching"
+                        android:textColor="?attr/tableMutedTextColor"
+                        android:textSize="14sp" />
+
+                    <!-- A row per game found, see JoinActivity.showGames() -->
+                    <LinearLayout
+                        android:id="@+id/joinFound"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/joinCodeSection"
+                    style="@style/Section" >
+
+                    <TextView
+                        style="@style/Section.Title"
+                        android:text="@string/join_code" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal" >
+
+                        <EditText
+                            android:id="@+id/joinCode"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/join_code_hint"
+                            android:importantForAutofill="no"
+                            android:inputType="textCapCharacters|textNoSuggestions"
+                            android:maxLength="7"
+                            android:singleLine="true" />
+
+                        <Button
+                            android:id="@+id/joinCodeButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="8dp"
+                            android:text="@string/join_button" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/Section" >
+
+                    <TextView
+                        style="@style/Section.Title"
+                        android:text="@string/join_address" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal" >
+
+                        <EditText
+                            android:id="@+id/joinAddress"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/join_address_hint"
+                            android:importantForAutofill="no"
+                            android:inputType="textUri"
+                            android:singleLine="true" />
+
+                        <Button
+                            android:id="@+id/joinAddressButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="8dp"
+                            android:text="@string/join_button" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/panelBackground"
+        android:orientation="horizontal"
+        android:paddingBottom="10dp"
+        android:paddingLeft="@dimen/page_side_padding"
+        android:paddingRight="@dimen/page_side_padding"
+        android:paddingTop="10dp" >
+
+        <Button
+            android:id="@+id/joinBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/back_button" />
+    </LinearLayout>
+
+</LinearLayout>

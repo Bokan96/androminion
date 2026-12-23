@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The host's lobby of a network game: how the others join, and who has joined, see HostLobbyActivity -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" >
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/page_side_padding"
+            android:paddingRight="@dimen/page_side_padding"
+            android:paddingTop="12dp" >
+
+            <LinearLayout style="@style/Section" >
+
+                <TextView
+                    style="@style/Section.Title"
+                    android:text="@string/lobby_how" />
+
+                <TextView
+                    android:id="@+id/lobbyWifi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/tableTextColor"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/lobbyAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="?attr/tableMutedTextColor"
+                    android:textIsSelectable="true"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/lobbyCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textColor="?attr/tableTextColor"
+                    android:textIsSelectable="true"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/lobbyShare"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/lobby_share"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Section" >
+
+                <TextView
+                    style="@style/Section.Title"
+                    android:text="@string/lobby_players" />
+
+                <!-- A row per seat, see HostLobbyActivity.showSeats() -->
+                <LinearLayout
+                    android:id="@+id/lobbySeats"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/panelBackground"
+        android:orientation="horizontal"
+        android:paddingBottom="10dp"
+        android:paddingLeft="@dimen/page_side_padding"
+        android:paddingRight="@dimen/page_side_padding"
+        android:paddingTop="10dp" >
+
+        <Button
+            android:id="@+id/lobbyCancel"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginRight="8dp"
+            android:layout_weight="1"
+            android:text="@android:string/cancel" />
+
+        <Button
+            android:id="@+id/lobbyStart"
+            style="@style/Widget.Tabletop.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:enabled="false"
+            android:text="@string/lobby_start"
+            android:textSize="17sp" />
+    </LinearLayout>
+
+</LinearLayout>

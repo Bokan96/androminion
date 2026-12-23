@@ -40,6 +40,7 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.Spinner;
+import android.widget.Toast;
 import android.widget.TextView;
 import android.widget.ToggleButton;
 import com.mehtank.androminion.util.ExpansionIcons;
@@ -55,6 +56,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.widget.ImageViewCompat;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.netplay.NetPlay;
 import com.mehtank.androminion.activities.GameActivity;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.ui.CardView;
@@ -230,8 +232,13 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		STYLE.put("Gus (AI)", R.string.ai_style_gus);
 	}
 
+	/** @return whether this is a computer player with stars, e.g. "Earl (AI)" */
+	public static boolean hasStrength(String player) {
+		return STRENGTH.containsKey(player);
+	}
+
 	/** @return e.g. "Earl ★★★★☆" for "Earl (AI)" */
-	static String getStrengthLabel(String player) {
+	public static String getStrengthLabel(String player) {
 		int stars = STRENGTH.get(player);
 		StringBuilder label = new StringBuilder(player.replace(" (AI)", "")).append("  ");
 		for (int i = 1; i <= 5; i++)
@@ -628,6 +635,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 		ArrayList<String> players = new ArrayList<String>(Arrays.asList(PLAYERTYPES));
 		players.add(HUMANPLAYER);
+		players.add(NetPlay.NETWORK_PLAYER);
 		players.add(getString(R.string.none_game_start));
 		ArrayAdapter<String> adapter = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, players) {
 			@Override
@@ -658,6 +666,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 					((TextView) view).setText(R.string.random_players);
 				else if (HUMANPLAYER.equals(item))
 					((TextView) view).setText(R.string.player_person);
+				else if (NetPlay.NETWORK_PLAYER.equals(item))
+					((TextView) view).setText(R.string.player_network_person);
 				else if (STRENGTH.containsKey(item))
 					((TextView) view).setText(getStrengthLabel(item));
 				return view;
@@ -1279,7 +1289,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			boolean person = !mRandomPlayersCheckbox.isChecked() && HUMANPLAYER.equals(mPlayerSpinners[i].getSelectedItem());
 			mPlayerNames[i].setVisibility(person ? View.VISIBLE : View.GONE);
 			mPlayerNames[i].setHint(getDefaultName(i + 2));
-			others |= person;
+			others |= person || isNetworkSeat(i);
 		}
 		((TextView) mView.findViewById(R.id.txtPlayer1Name)).setText(GameActivity.getOwnerName(getActivity(), others));
 	}
@@ -1304,10 +1314,17 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		ArrayList<String> taken = new ArrayList<String>();
 		for (String player : PLAYERTYPES)
 			taken.add(player.replace(" (AI)", "").toLowerCase(Locale.ROOT));
-		boolean others = false;
-		for (Spinner spinner : mPlayerSpinners)
-			others |= HUMANPLAYER.equals(spinner.getSelectedItem());
-		taken.add(GameActivity.getOwnerName(getActivity(), others).toLowerCase(Locale.ROOT));
+		boolean others = false, network = false;
+		for (int i = 0; i < mPlayerSpinners.length; i++) {
+			others |= HUMANPLAYER.equals(mPlayerSpinners[i].getSelectedItem());
+			network |= isNetworkSeat(i);
+		}
+		if (others && network) {
+			// One person per phone in a network game: the others would see each other's cards here
+			Toast.makeText(getActivity(), R.string.network_one_per_phone, Toast.LENGTH_LONG).show();
+			return false;
+		}
+		taken.add(GameActivity.getOwnerName(getActivity(), others || network).toLowerCase(Locale.ROOT));
 		for (int i = 0; i < mPlayerSpinners.length; i++) {
 			if (!HUMANPLAYER.equals(mPlayerSpinners[i].getSelectedItem()))
 				continue;
@@ -1320,6 +1337,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			taken.add(name);
 		}
 		return true;
+	}
+
+	/** @return whether player i + 2 is a person on another phone */
+	private boolean isNetworkSeat(int i) {
+		return !mRandomPlayersCheckbox.isChecked() && NetPlay.NETWORK_PLAYER.equals(mPlayerSpinners[i].getSelectedItem());
 	}
 
 	/** Adds player 2 to 6 to the start command, and keeps the choice for the next game. */

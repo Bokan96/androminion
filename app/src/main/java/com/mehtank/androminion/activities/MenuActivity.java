@@ -31,6 +31,7 @@ import com.mehtank.androminion.fragments.WhatsnewFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
 import com.mehtank.androminion.util.ThemeSetter;
 
+import com.mehtank.androminion.netplay.NetPlay;
 import com.vdom.core.GameRecord;
 
 /**
@@ -49,6 +50,11 @@ OnStartGameListener {
             result -> {
                 if (result.getResultCode() == Activity.RESULT_OK) {
                     Intent data = result.getData();
+                    ArrayList<String> command = data == null ? null : data.getStringArrayListExtra("command");
+                    if (command != null) {
+                        startActivity(NetPlay.startIntent(MenuActivity.this, command));
+                        return;
+                    }
                     Intent i = new Intent(MenuActivity.this, GameActivity.class);
                     i.putExtras(data);
                     startActivity(i);
@@ -160,7 +166,16 @@ OnStartGameListener {
     }
 
     public void onClickContinue(View view) {
-        startActivity(new Intent(this, GameActivity.class).putExtra(GameActivity.EXTRA_CONTINUE, true));
+        // A network game goes on once its people on other phones have joined again
+        ArrayList<String> guests = GameActivity.getSavedNetworkGuests(this);
+        if (guests != null)
+            startActivity(new Intent(this, HostLobbyActivity.class).putStringArrayListExtra(HostLobbyActivity.EXTRA_RESUME, guests));
+        else
+            startActivity(new Intent(this, GameActivity.class).putExtra(GameActivity.EXTRA_CONTINUE, true));
+    }
+
+    public void onClickJoin(View view) {
+        startActivity(new Intent(this, JoinActivity.class));
     }
 
     public void onClickGlossary(View view) {
@@ -186,9 +201,7 @@ OnStartGameListener {
 
     @Override
     public void onStartGameClick(ArrayList<String> values) {
-        Intent i = new Intent(this, GameActivity.class);
-        i.putStringArrayListExtra("command", values);
-        startActivity(i);
+        startActivity(NetPlay.startIntent(this, values));
     }
 
     @Override

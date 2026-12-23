@@ -39,7 +39,7 @@ public final class Frame {
     }
 
     public static final String REFUSED_VERSION = "version", REFUSED_FULL = "full", REFUSED_NAME = "name",
-            REFUSED_STARTED = "started";
+            REFUSED_STARTED = "started", REFUSED_NOT_IN_GAME = "notInGame";
     public static final String BYE_ENDED = "ended", BYE_LEFT = "left";
 
     /** Larger frames are a broken or hostile connection */

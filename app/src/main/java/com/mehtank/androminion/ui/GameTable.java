@@ -209,10 +209,30 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
     }
 
+    /** In a network game there is no Replay: the others would have to join again */
+    public void setReplayAllowed(boolean allowed) {
+        findViewById(R.id.replayButton).setVisibility(allowed ? VISIBLE : GONE);
+    }
+
     /** @param people the people who play on this device, the owner first */
     public void setPeople(List<String> people) {
         this.people = new ArrayList<String>(people);
-        viewer = 0;
+        viewer = Math.max(0, getLonePerson());
+        myTurn = playersTurn == viewer;
+    }
+
+    /**
+     * @return the player of the only person on this device, found by name: in a network game that need not be the
+     *         first player. -1 with several people, or if the name isn't found (then it is the first player).
+     */
+    private int getLonePerson() {
+        if (people.size() != 1)
+            return -1;
+        for (int i = 0; i < players.getCount(); i++) {
+            if (people.get(0).equals(getPlayerName(i)))
+                return i;
+        }
+        return -1;
     }
 
     /** Another person has the device. */
@@ -233,7 +253,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /** @return the names of the people on this device */
     private List<String> getPeople() {
-        if (people.size() > 1 || players.getCount() == 0)
+        if (people.size() > 1 || players.getCount() == 0 || getLonePerson() >= 0)
             return people;
         return Collections.singletonList(players.getItem(0).name);
     }
@@ -241,7 +261,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** @return whether the player with this index plays on this device */
     private boolean isPerson(int player) {
         if (people.size() <= 1)
-            return player == 0;
+            return player == Math.max(0, getLonePerson());
         return people.contains(getPlayerName(player));
     }
 

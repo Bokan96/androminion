@@ -10,6 +10,11 @@ if (localPropertiesFile.exists()) {
     localPropertiesFile.withReader('UTF-8') { localProperties.load(it) }
 }
 def cardImagesDir = localProperties.getProperty('cardImages.dir')
+// Optional: the address of the relay for network games over the internet (see relay/README.md). Without it the app
+// has no internet option, only games on the same network.
+def relayUrl = localProperties.getProperty('relay.url', '')
+// Debug builds can use another relay, such as `npx wrangler dev` on this PC (http://10.0.2.2:8787 from the emulator)
+def debugRelayUrl = localProperties.getProperty('relay.debug.url', relayUrl)
 
 // The key for release builds: from the file that signing.properties in local.properties names, kept outside the
 // repository, or else from the environment (SIGNING_STORE_PASSWORD and so on) with keystore.jks next to this file.
@@ -56,6 +61,11 @@ android {
         targetSdk 36
         versionCode versionCodeEnv
         versionName versionNameEnv
+        buildConfigField "String", "RELAY_URL", "\"${relayUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     lintOptions {
@@ -76,6 +86,9 @@ android {
         release {
             minifyEnabled false
             signingConfig signingConfigs.release
+        }
+        debug {
+            buildConfigField "String", "RELAY_URL", "\"${debugRelayUrl}\""
         }
         applicationVariants.all { variant ->
             variant.outputs.each { output->
