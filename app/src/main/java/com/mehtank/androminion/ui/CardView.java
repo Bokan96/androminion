@@ -85,7 +85,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private boolean pictureShown;
     /** A selected pile's picture pans slowly back and forth, see updatePan() */
     private ValueAnimator panAnimator, zoomAnimator;
-    private static final long PAN_MS = 4000, ZOOM_MS = 700;
+    private static final long PAN_MS = 6000, ZOOM_MS = 700;
     private int specialBorderColor;
     private Context top;
     private boolean hideCountLeft;

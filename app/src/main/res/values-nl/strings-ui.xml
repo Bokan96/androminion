@@ -195,6 +195,9 @@
     <string name="pile_discard">Aflegstapel (%1$s)</string>
     <string name="pile_trash">Vernietigde kaarten (%1$s)</string>
     <string name="pile_all">Al je kaarten (%1$s)</string>
+    <string name="pile_deck_discard">Trek- en aflegstapel (%1$s)</string>
+    <string name="pile_show_all">Alle kaarten</string>
+    <string name="pile_show_piles">Trek- en aflegstapel</string>
     <string name="pile_player">%1$s: alle kaarten (%2$s)</string>
     <string name="close_log">Log sluiten</string>
     <string name="tip_actions">Acties: hoeveel Actiekaarten je deze beurt nog kunt spelen</string>

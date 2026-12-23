@@ -105,12 +105,14 @@
 
         <Button
             android:id="@+id/but_exit"
-            style="@style/Widget.Tabletop.Button.Text"
+            style="@style/Widget.Tabletop.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:minWidth="140dp"
             android:onClick="onClickExit"
-            android:text="@string/exit_menu" />
+            android:text="@string/exit_menu"
+            android:textColor="?attr/tableMutedTextColor" />
     </LinearLayout>
 
 </ScrollView>

@@ -159,14 +159,6 @@
         <item name="autoSizeMaxTextSize">13sp</item>
     </style>
 
-    <!-- A quiet button without a frame, such as Exit in the main menu -->
-    <style name="Widget.Tabletop.Button.Text">
-        <item name="android:background">?attr/selectableItemBackground</item>
-        <item name="android:textColor">?attr/tableMutedTextColor</item>
-        <item name="android:paddingLeft">24dp</item>
-        <item name="android:paddingRight">24dp</item>
-    </style>
-
     <!-- A button that stays on, with a gold edge -->
     <style name="Widget.Tabletop.Toggle" parent="Widget.AppCompat.Button">
         <item name="android:background">@drawable/button_toggle</item>

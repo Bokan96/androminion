@@ -57,6 +57,7 @@ import androidx.core.widget.ImageViewCompat;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.netplay.NetPlay;
+import com.mehtank.androminion.ui.PlayerSpinner;
 import com.mehtank.androminion.activities.GameActivity;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.ui.CardView;
@@ -249,11 +250,44 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)",
 			"Bill (AI)", "Vera (AI)", "Otto (AI)", "Gus (AI)", Player.RANDOM_AI, };
 
-	/** The headings in the players' lists, see isGroup(): never chosen, never saved */
-	private static final String GROUP_COMPUTERS = "#computers", GROUP_PEOPLE = "#people";
+	/** The computer players in the players' picker, the hardest first: by stars, then by the win rates above */
+	private static final String[] BY_STRENGTH = { "Vera (AI)", "Otto (AI)", "Bill (AI)", "Drew (AI)", "Sarah (AI)",
+			"Earl (AI)", "Patrick (AI)", "Gus (AI)", "Chuck (AI)", "Mary (AI)" };
 
-	private static boolean isGroup(String item) {
-		return GROUP_COMPUTERS.equals(item) || GROUP_PEOPLE.equals(item);
+	/** @return how a player's choice is shown, e.g. "Earl ★★★☆☆" or "Person (local)" */
+	private String playerLabel(String item) {
+		if (Player.RANDOM_AI.equals(item))
+			return getString(R.string.random_players);
+		if (HUMANPLAYER.equals(item))
+			return getString(R.string.player_person);
+		if (NetPlay.NETWORK_PLAYER.equals(item))
+			return getString(R.string.player_network_person);
+		if (STRENGTH.containsKey(item))
+			return getStrengthLabel(item);
+		return item;
+	}
+
+	/** @return how a computer player plays, or null */
+	private String playerDescription(String item) {
+		Integer text = STYLE.get(item);
+		return text == null ? null : getString(text);
+	}
+
+	/** The choices of a player: the computer players in two columns, then the people, then nobody */
+	private void showPlayerPicker(PlayerSpinner spinner) {
+		ArrayList<String> computers = new ArrayList<String>(Arrays.asList(BY_STRENGTH));
+		computers.add(Player.RANDOM_AI);
+		PlayerPickerDialog.show(getActivity(), spinner, new PlayerPickerDialog.Choices() {
+			@Override
+			public String label(String item) {
+				return playerLabel(item);
+			}
+
+			@Override
+			public String description(String item) {
+				return playerDescription(item);
+			}
+		}, computers, Arrays.asList(HUMANPLAYER, NetPlay.NETWORK_PLAYER), getString(R.string.none_game_start));
 	}
 
 	/** Seats of other people on this device are HUMANPLAYER, this and their name */
@@ -640,63 +674,30 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		String player = getString(R.string.player);
 		((TextView) mView.findViewById(R.id.txtPlayer1)).setText(player + " 1");
 
-		// Two groups with a heading each: the computer players with Random, and the people; then None
-		ArrayList<String> players = new ArrayList<String>();
-		players.add(GROUP_COMPUTERS);
-		players.addAll(Arrays.asList(PLAYERTYPES));
-		players.add(GROUP_PEOPLE);
+		// The choices open in a picker of their own, see showPlayerPicker(); the field shows the chosen one
+		ArrayList<String> players = new ArrayList<String>(Arrays.asList(PLAYERTYPES));
 		players.add(HUMANPLAYER);
 		players.add(NetPlay.NETWORK_PLAYER);
 		players.add(getString(R.string.none_game_start));
 		ArrayAdapter<String> adapter = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, players) {
 			@Override
 			public View getView(int position, View convertView, ViewGroup parent) {
-				return translate(position, super.getView(position, convertView, parent));
-			}
-
-			@Override
-			public boolean areAllItemsEnabled() {
-				return false;
-			}
-
-			@Override
-			public boolean isEnabled(int position) {
-				return !isGroup(getItem(position));
+				// Two lines for a computer player: the name with the stars, and how it plays
+				View view = convertView != null && convertView.getId() == R.id.playerChoice ? convertView
+						: LayoutInflater.from(parent.getContext()).inflate(R.layout.view_player_choice, parent, false);
+				String item = getItem(position);
+				((TextView) view.findViewById(R.id.playerName)).setText(playerLabel(item));
+				TextView style = (TextView) view.findViewById(R.id.playerStyle);
+				String description = playerDescription(item);
+				style.setText(description);
+				style.setVisibility(description != null ? View.VISIBLE : View.GONE);
+				return view;
 			}
 
 			@Override
 			public View getDropDownView(int position, View convertView, ViewGroup parent) {
-				String item = getItem(position);
-				if (isGroup(item)) {
-					TextView group = convertView != null && convertView.getId() == R.id.playerGroup ? (TextView) convertView
-							: (TextView) LayoutInflater.from(parent.getContext()).inflate(R.layout.view_player_group, parent, false);
-					group.setText(GROUP_COMPUTERS.equals(item) ? R.string.win_loss_ai : R.string.player_group_people);
-					return group;
-				}
-				// Two lines: the name with the stars, and how a computer player plays
-				View view = convertView != null && convertView.getId() == R.id.playerChoice ? convertView
-						: LayoutInflater.from(parent.getContext()).inflate(R.layout.view_player_choice, parent, false);
-				TextView name = (TextView) view.findViewById(R.id.playerName);
-				name.setText(item);
-				translate(position, name);
-				TextView style = (TextView) view.findViewById(R.id.playerStyle);
-				Integer text = STYLE.get(item);
-				if (text != null)
-					style.setText(text);
-				style.setVisibility(text != null ? View.VISIBLE : View.GONE);
-				return view;
-			}
-
-			private View translate(int position, View view) {
-				String item = getItem(position);
-				if (Player.RANDOM_AI.equals(item))
-					((TextView) view).setText(R.string.random_players);
-				else if (HUMANPLAYER.equals(item))
-					((TextView) view).setText(R.string.player_person);
-				else if (NetPlay.NETWORK_PLAYER.equals(item))
-					((TextView) view).setText(R.string.player_network_person);
-				else if (STRENGTH.containsKey(item))
-					((TextView) view).setText(getStrengthLabel(item));
+				TextView view = (TextView) super.getDropDownView(position, convertView, parent);
+				view.setText(playerLabel(getItem(position)));
 				return view;
 			}
 		};
@@ -731,6 +732,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mPlayerNames = new EditText[mPlayerSpinners.length];
 		for (int i = 0; i < mPlayerSpinners.length; i++) {
 			mPlayerNames[i] = newNameField(mPlayersLayout.get(i + 1), i + 2);
+			((PlayerSpinner) mPlayerSpinners[i]).setPicker(this::showPlayerPicker);
 			mPlayerSpinners[i].setOnItemSelectedListener(new OnItemSelectedListener() {
 				@Override
 				public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {

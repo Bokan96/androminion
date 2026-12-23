@@ -19,12 +19,13 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - All new texts in nine languages.
 
 ### Changed
-- **The main menu is shorter:** the big buttons are only for playing (Continue, Start Game, Join a game). Glossary, Statistics, Settings and About are four tiles with an icon in one row below them, and Exit is a quiet text button at the bottom.
-- **The players' lists on the start screen have two groups:**
-  - Computer players: the ten, then Random.
-  - People: "Person (local)", formerly "Person", and "Person (online)" for someone on another phone.
-
-  None comes last.
+- **The main menu is shorter:** the big buttons are only for playing (Continue, Start Game, Join a game). Glossary, Statistics, Settings and About are four tiles with an icon in one row below them, and Exit is a smaller button at the bottom.
+- **Choosing players:** a player's choices open in a window.
+  - The computer players are in two columns, the hardest first: by stars, then by the tournament's win rates. Random comes after them.
+  - Then People: "Person (local)", formerly "Person", and "Person (online)" for someone on another phone. None comes last.
+  - The field of a chosen computer player shows how it plays, and a long press in the window shows it before choosing.
+- **One pile icon:** the deck and discard pile are one icon in the top bar, with the number of their cards together. A tap shows the deck and the discard pile one below the other, and "All cards" switches to all your cards (deck, discard pile, hand and in play).
+- In the Images style, a selected pile's picture comes less close (1.14 times instead of 1.25) and pans more slowly (6 seconds instead of 4).
 - In network games there is no Undo, Restart or Replay, which would undo the others' choices.
 - **Connections between the app and its engine only accept the game's own data:** anything else closes the connection.
 - With one person on a device, the log shows that person's drawn cards also when others play on other phones.

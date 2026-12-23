@@ -46,7 +46,9 @@
 		* A lost connection is made again by itself, and you can join a running game again. <br>
 		* The host can continue a network game later with the same people. <br>
 		* A shorter main menu: the buttons for playing, and a row of tiles for the rest. <br>
-		* The players\' lists are grouped: computer players, and people (local or online). <br>
+		* Choose players in a window: computer players in two columns, the hardest first. A long press shows how one plays. <br>
+		* Deck and discard pile are one icon. A tap shows both, or all your cards. <br>
+		* A selected pile\'s picture pans more calmly. <br>
 		<h3>Version 11.3b</h3>
 		* Four new computer players: Bill, Vera, Otto and Gus, and a line on how each one plays. <br>
 		* Player rows show cards in hand, all cards and points, lined up in columns. <br>
@@ -439,6 +441,9 @@
     <string name="pile_discard">Discard pile (%1$s)</string>
     <string name="pile_trash">Trash (%1$s)</string>
     <string name="pile_all">All your cards (%1$s)</string>
+    <string name="pile_deck_discard">Deck and discard pile (%1$s)</string>
+    <string name="pile_show_all">All cards</string>
+    <string name="pile_show_piles">Deck and discard pile</string>
     <string name="pile_player">%1$s: all cards (%2$s)</string>
     <string name="close_log">Close log</string>
     <string name="tip_actions">Actions: how many more Action cards you can play this turn</string>

@@ -23,7 +23,7 @@ class TileDrawable extends Drawable {
     private static final float SHADE_PART = 0.55f;
     private static final int SHADE_COLOR = 0xB0000000;
     /** How much of the picture's width a panning picture shows when it is fully closer, see setPan() */
-    private static final float PAN_ZOOM = 0.8f;
+    private static final float PAN_ZOOM = 0.88f; // 1.14 times as close: more is restless
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint artPaint = new Paint(Paint.FILTER_BITMAP_FLAG);

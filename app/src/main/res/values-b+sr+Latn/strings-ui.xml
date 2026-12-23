@@ -46,7 +46,9 @@
 		* Prekinuta veza se sama ponovo uspostavlja, a u partiju koja traje možete ponovo da se pridružite. <br>
 		* Domaćin može kasnije da nastavi mrežnu partiju sa istim igračima. <br>
 		* Kraći glavni meni: dugmad za igru, a ostalo u redu pločica. <br>
-		* Spiskovi igrača su grupisani: računarski igrači i osobe (lokalno ili onlajn). <br>
+		* Igrači se biraju u prozoru: računarski igrači u dve kolone, najjači prvi. Dugi pritisak pokazuje kako neko igra. <br>
+		* Špil i odbačene karte su jedna ikonica. Dodir pokazuje oba, ili sve vaše karte. <br>
+		* Slika izabrane gomile se pomera mirnije. <br>
 		<h3>Verzija 11.3b</h3>
 		* Četiri nova računarska igrača: Bill, Vera, Otto i Gus, i red o tome kako svako igra. <br>
 		* Redovi igrača pokazuju karte u ruci, sve karte i bodove, poravnate u kolonama. <br>
@@ -369,6 +371,9 @@
     <string name="pile_discard">Odbačene karte (%1$s)</string>
     <string name="pile_trash">Eliminisane karte (%1$s)</string>
     <string name="pile_all">Sve vaše karte (%1$s)</string>
+    <string name="pile_deck_discard">Špil i odbačene karte (%1$s)</string>
+    <string name="pile_show_all">Sve karte</string>
+    <string name="pile_show_piles">Špil i odbačene karte</string>
     <string name="pile_player">%1$s: sve karte (%2$s)</string>
     <string name="close_log">Zatvori dnevnik</string>
     <string name="tip_actions">Akcije: koliko još akcijskih karata možete da odigrate u ovom potezu</string>

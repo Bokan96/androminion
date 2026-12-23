@@ -87,7 +87,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private View turnBar;
     private View logButton;
     /** Your deck and discard pile in the top bar, and their cards from the last status */
-    private TextView deckButton, discardButton, trashButton;
+    private TextView deckButton, trashButton;
     private int[] myDeck = new int[0], myDiscard = new int[0], trashPile = new int[0];
     /** The empty supply piles and how many of them end the game, see getEndWarning() */
     private int[] emptyPiles = new int[0];
@@ -488,9 +488,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         logButton = findViewById(R.id.logButton);
         logButton.setOnClickListener(v -> logToggle());
         deckButton = (TextView) findViewById(R.id.myDeck);
-        deckButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_deck, myDeck.length), myDeck).show());
-        discardButton = (TextView) findViewById(R.id.myDiscard);
-        discardButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_discard, myDiscard.length), myDiscard).show());
+        deckButton.setOnClickListener(v -> showDeckAndDiscard());
         trashButton = (TextView) findViewById(R.id.trashPile);
         trashButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_trash, trashPile.length), trashPile).show());
         // A tap on a player's row shows all of their cards
@@ -776,19 +774,42 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** Shows a text in the top bar instead of what is left of the turn. */
     private void showTitle(String title) {
         ((TextView) turnBar.findViewById(R.id.turnTitle)).setText(title);
-        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.myDeck, R.id.myDiscard, R.id.trashPile })
+        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.myDeck, R.id.trashPile })
             turnBar.findViewById(id).setVisibility(GONE);
         findViewById(R.id.turnEffects).setVisibility(GONE);
     }
 
-    /** Shows how many cards your deck, your discard pile and the trash have. An empty one is greyed out and can't be opened. */
+    /**
+     * Shows how many cards your deck and discard pile have together, and the trash. An empty one is greyed out and
+     * can't be opened.
+     */
     private void setPiles(int[] deck, int[] discard, int[] trash) {
         myDeck = deck;
         myDiscard = discard;
         trashPile = trash;
-        showPile(deckButton, deck.length, R.string.pile_deck);
-        showPile(discardButton, discard.length, R.string.pile_discard);
+        showPile(deckButton, deck.length + discard.length, R.string.pile_deck_discard);
         showPile(trashButton, trash.length, R.string.pile_trash);
+    }
+
+    /** Your deck and your discard pile, each in its own part, and a button for all your cards, see the player rows */
+    private void showDeckAndDiscard() {
+        Context context = getContext();
+        List<PileDialog.Section> piles = new ArrayList<PileDialog.Section>();
+        if (myDeck.length > 0)
+            piles.add(new PileDialog.Section(context.getString(R.string.pile_deck, myDeck.length), myDeck));
+        if (myDiscard.length > 0)
+            piles.add(new PileDialog.Section(context.getString(R.string.pile_discard, myDiscard.length), myDiscard));
+        if (piles.isEmpty())
+            return;
+        int[] all = viewer < allCards.length ? allCards[viewer] : null;
+        if (all == null || all.length == 0) {
+            new PileDialog(top, piles, null, null, null).show();
+            return;
+        }
+        List<PileDialog.Section> everything = Collections.singletonList(
+                new PileDialog.Section(context.getString(R.string.pile_all, all.length), all));
+        new PileDialog(top, piles, context.getString(R.string.pile_show_all), everything,
+                context.getString(R.string.pile_show_piles)).show();
     }
 
     private void showPile(TextView button, int count, int description) {

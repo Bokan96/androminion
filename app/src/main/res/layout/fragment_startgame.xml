@@ -632,7 +632,7 @@
                             android:minWidth="76dp"
                             android:text="@string/player" />
 
-                        <Spinner
+                        <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer2"
                             style="@style/Option.Value" />
 
@@ -648,7 +648,7 @@
                             android:minWidth="76dp"
                             android:text="@string/player" />
 
-                        <Spinner
+                        <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer3"
                             style="@style/Option.Value" />
 
@@ -664,7 +664,7 @@
                             android:minWidth="76dp"
                             android:text="@string/player" />
 
-                        <Spinner
+                        <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer4"
                             style="@style/Option.Value" />
 
@@ -680,7 +680,7 @@
                             android:minWidth="76dp"
                             android:text="@string/player" />
 
-                        <Spinner
+                        <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer5"
                             style="@style/Option.Value" />
 
@@ -696,7 +696,7 @@
                             android:minWidth="76dp"
                             android:text="@string/player" />
 
-                        <Spinner
+                        <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer6"
                             style="@style/Option.Value" />
 

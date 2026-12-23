@@ -219,6 +219,9 @@
     <string name="pile_discard">弃牌堆（%1$s）</string>
     <string name="pile_trash">废弃堆 (%1$s)</string>
     <string name="pile_all">你的全部卡牌 (%1$s)</string>
+    <string name="pile_deck_discard">牌堆和弃牌堆（%1$s）</string>
+    <string name="pile_show_all">全部卡牌</string>
+    <string name="pile_show_piles">牌堆和弃牌堆</string>
     <string name="pile_player">%1$s：全部卡牌 (%2$s)</string>
     <string name="close_log">关闭日志</string>
     <string name="tip_actions">行动：本回合还能打出几张行动卡</string>
