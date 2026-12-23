@@ -230,7 +230,6 @@
     <string name="lobby_title">Сетевая игра</string>
     <string name="lobby_how">Как присоединятся другие</string>
     <string name="lobby_wifi">В той же сети Wi-Fi: в «Присоединиться к игре» игра %1$s появится сама.</string>
-    <string name="lobby_address">Или по адресу: %1$s</string>
     <string name="lobby_no_wifi">Этот телефон не подключён ни к Wi-Fi, ни к точке доступа.</string>
     <string name="lobby_code">Через интернет, по коду: %1$s</string>
     <string name="lobby_code_making">Получение кода для интернета…</string>
@@ -249,12 +248,9 @@
     <string name="join_searching">Поиск…</string>
     <string name="join_game_of">Игра: %1$s</string>
     <string name="join_code">По коду (через интернет)</string>
-    <string name="join_code_hint">Код, напр. KX4T9P</string>
-    <string name="join_address">По адресу</string>
-    <string name="join_address_hint">напр. 192.168.1.20</string>
+    <string name="join_code_hint">Код, напр. SUN</string>
     <string name="join_button">Присоединиться</string>
-    <string name="join_bad_code">Код состоит из 6 букв и цифр.</string>
-    <string name="join_bad_address">Этот адрес неверен.</string>
+    <string name="join_bad_code">Код — английское слово из 3 букв, напр. SUN.</string>
     <string name="join_name_needed">Введите своё имя.</string>
     <string name="join_connecting">Подключение…</string>
     <string name="join_waiting">Вы присоединились к игре: %1$s. Ожидание начала…</string>

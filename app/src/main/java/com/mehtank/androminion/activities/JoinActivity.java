@@ -21,7 +21,6 @@ import androidx.preference.PreferenceManager;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.netplay.Frame;
 import com.mehtank.androminion.netplay.GuestSession;
-import com.mehtank.androminion.netplay.LanServer;
 import com.mehtank.androminion.netplay.NetGames;
 import com.mehtank.androminion.netplay.NetPlay;
 import com.mehtank.androminion.netplay.Relay;
@@ -29,7 +28,7 @@ import com.mehtank.androminion.netplay.TcpLink;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /**
- * Joins a network game: one found on this Wi-Fi, one with the relay's code, or one at an address. Then it waits for
+ * Joins a network game: one found on this Wi-Fi, or one with the relay's code, a word of 3 letters. Then it waits for
  * the host to start and opens the table as a guest.
  */
 public class JoinActivity extends AppCompatActivity implements GuestSession.Listener, NetGames.Listener {
@@ -37,7 +36,7 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
 
     private NetGames.Discovery discovery;
     private final LinkedHashMap<String, NetGames.Game> games = new LinkedHashMap<String, NetGames.Game>();
-    private EditText name, code, address;
+    private EditText name, code;
     private TextView searching, statusText;
     private LinearLayout found, lobby;
     private View choices, status;
@@ -54,7 +53,6 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
 
         name = findViewById(R.id.joinName);
         code = findViewById(R.id.joinCode);
-        address = findViewById(R.id.joinAddress);
         searching = findViewById(R.id.joinSearching);
         statusText = findViewById(R.id.joinStatusText);
         found = findViewById(R.id.joinFound);
@@ -74,7 +72,6 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
         if (NetPlay.relayUrl().isEmpty())
             findViewById(R.id.joinCodeSection).setVisibility(View.GONE);
         findViewById(R.id.joinCodeButton).setOnClickListener(v -> joinWithCode());
-        findViewById(R.id.joinAddressButton).setOnClickListener(v -> joinAtAddress());
         findViewById(R.id.joinBack).setOnClickListener(v -> leave());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -142,30 +139,6 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
             return;
         }
         join(() -> Relay.join(NetPlay.relayUrl(), room));
-    }
-
-    /** An address with or without its port, e.g. 192.168.1.20 or 192.168.1.20:47610 */
-    private void joinAtAddress() {
-        String typed = address.getText().toString().trim();
-        if (typed.isEmpty()) {
-            address.setError(getString(R.string.join_bad_address));
-            return;
-        }
-        String host = typed;
-        int port = LanServer.PREFERRED_PORT;
-        int colon = typed.lastIndexOf(':');
-        if (colon > 0) {
-            try {
-                port = Integer.parseInt(typed.substring(colon + 1));
-                host = typed.substring(0, colon);
-            } catch (NumberFormatException e) {
-                address.setError(getString(R.string.join_bad_address));
-                return;
-            }
-        }
-        final String h = host;
-        final int p = port;
-        join(() -> TcpLink.connect(h, p));
     }
 
     private void join(GuestSession.Connector connector) {

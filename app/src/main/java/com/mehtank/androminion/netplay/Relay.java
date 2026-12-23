@@ -41,10 +41,10 @@ public final class Relay {
         }
     }
 
-    /** @return the code typed by a guest, cleaned up, or null if it can't be one */
+    /** @return the room's code as typed, in capitals and without spaces, if it can be one: a word of 3 letters */
     public static String cleanCode(String typed) {
-        String code = typed.trim().toUpperCase(java.util.Locale.ROOT).replace(" ", "").replace("-", "");
-        return code.matches("[A-Z2-9]{6}") ? code : null;
+        String code = typed.trim().toUpperCase(java.util.Locale.ROOT).replaceAll("[^A-Z]", "");
+        return code.matches("[A-Z]{3}") ? code : null;
     }
 
     /** Makes a room; blocks, so not on the main thread */

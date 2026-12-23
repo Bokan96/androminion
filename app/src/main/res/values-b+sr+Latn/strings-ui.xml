@@ -409,7 +409,6 @@
     <string name="lobby_title">Mrežna igra</string>
     <string name="lobby_how">Kako se drugi pridružuju</string>
     <string name="lobby_wifi">Na istom Wi-Fi-ju: pod „Pridruži se igri” partija igrača %1$s se pojavljuje sama.</string>
-    <string name="lobby_address">Ili preko adrese: %1$s</string>
     <string name="lobby_no_wifi">Ovaj telefon nije na Wi-Fi mreži ni hotspotu.</string>
     <string name="lobby_code">Preko interneta, sa kodom: %1$s</string>
     <string name="lobby_code_making">Pravi se kod za internet…</string>
@@ -428,12 +427,9 @@
     <string name="join_searching">Traži se…</string>
     <string name="join_game_of">Partija igrača %1$s</string>
     <string name="join_code">Sa kodom (preko interneta)</string>
-    <string name="join_code_hint">Kod, npr. KX4T9P</string>
-    <string name="join_address">Preko adrese</string>
-    <string name="join_address_hint">npr. 192.168.1.20</string>
+    <string name="join_code_hint">Kod, npr. SUN</string>
     <string name="join_button">Pridruži se</string>
-    <string name="join_bad_code">Kod ima 6 slova i cifara.</string>
-    <string name="join_bad_address">Ova adresa nije ispravna.</string>
+    <string name="join_bad_code">Kod je engleska reč od 3 slova, npr. SUN.</string>
     <string name="join_name_needed">Unesite svoje ime.</string>
     <string name="join_connecting">Povezivanje…</string>
     <string name="join_waiting">Pridružili ste se partiji igrača %1$s. Čeka se početak…</string>

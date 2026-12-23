@@ -415,7 +415,6 @@
     <string name="lobby_title">Partida en red</string>
     <string name="lobby_how">Cómo se unen los demás</string>
     <string name="lobby_wifi">En la misma Wi-Fi: en «Unirse a una partida» aparece sola la partida de %1$s.</string>
-    <string name="lobby_address">O por dirección: %1$s</string>
     <string name="lobby_no_wifi">Este móvil no está en una red Wi-Fi ni en un punto de acceso.</string>
     <string name="lobby_code">Por internet, con el código: %1$s</string>
     <string name="lobby_code_making">Obteniendo un código para internet…</string>
@@ -434,12 +433,9 @@
     <string name="join_searching">Buscando…</string>
     <string name="join_game_of">Partida de %1$s</string>
     <string name="join_code">Con un código (por internet)</string>
-    <string name="join_code_hint">Código, p. ej. KX4T9P</string>
-    <string name="join_address">Por dirección</string>
-    <string name="join_address_hint">p. ej. 192.168.1.20</string>
+    <string name="join_code_hint">Código, p. ej. SUN</string>
     <string name="join_button">Unirse</string>
-    <string name="join_bad_code">Un código tiene 6 letras y cifras.</string>
-    <string name="join_bad_address">Esa dirección no es válida.</string>
+    <string name="join_bad_code">Un código es una palabra inglesa de 3 letras, p. ej. SUN.</string>
     <string name="join_name_needed">Escribe tu nombre.</string>
     <string name="join_connecting">Conectando…</string>
     <string name="join_waiting">Te has unido a la partida de %1$s. Esperando el inicio…</string>

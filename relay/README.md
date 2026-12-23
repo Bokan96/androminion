@@ -6,11 +6,11 @@ It is a Cloudflare Worker with one Durable Object per room, on Cloudflare's free
 
 ## How it works
 
-- `POST /rooms` makes a room and returns `{ code, token }`: a 6-character code from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` (no 0/O, no 1/I) and a secret token for the host.
+- `POST /rooms` makes a room and returns `{ code, token }`: the code is a short English word of 3 letters, such as `SUN`, from the list in `src/index.ts` (187 words), and the token is the host's secret. A new room only gets a word that no other room has at the moment, since a room keeps its word while it lasts.
 - The host connects with a WebSocket to `/rooms/<code>/host?token=<token>`, each guest to `/rooms/<code>/join` (at most 8 guests).
 - Host to guest: `[int32 guest id][frame]`. Guest to host: the relay puts the guest's id in front. Guests joining and leaving are text messages to the host.
 - The Durable Object uses the WebSocket hibernation API, so a waiting room costs nothing.
-- When the host leaves, its guests are closed with code 4001. A room ends 10 minutes after its host has left, or 12 hours after it was made.
+- When the host leaves, its guests are closed with code 4001. A room ends 10 minutes after its host has left (or, if the host never connects, 10 minutes after it was made), or 12 hours after it was made.
 
 ## Free plan
 

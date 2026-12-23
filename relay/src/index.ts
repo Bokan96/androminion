@@ -1,9 +1,9 @@
 /**
  * The relay for Androminion's network games over the internet.
  *
- * The engine runs on the host's phone. The host makes a room (POST /rooms) and gets a 6-letter code and a secret token,
- * then keeps a WebSocket to /rooms/<code>/host?token=<token>. Guests type the code and connect to
- * /rooms/<code>/join. The relay only passes the frames on, without reading them:
+ * The engine runs on the host's phone. The host makes a room (POST /rooms) and gets a code, a short English word such
+ * as SUN, and a secret token, then keeps a WebSocket to /rooms/<code>/host?token=<token>. Guests type the code and
+ * connect to /rooms/<code>/join. The relay only passes the frames on, without reading them:
  *
  * - from a guest to the host: the guest's number (4 bytes) and the frame;
  * - from the host to a guest: the guest's number and the frame, which the guest gets without the number;
@@ -17,10 +17,31 @@ export interface Env {
   ROOMS: DurableObjectNamespace;
 }
 
-const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // without 0, O, 1 and I
+// The room codes: short English words that are easy to say and type. A room keeps its word while it lasts, see
+// alarm(), so a new room takes a word that no other room has.
+const WORDS = [
+  "ACE", "AIR", "ALE", "ANT", "APE", "ARC", "ARK", "ARM", "ART", "ASH", "AXE", "BAG", "BAT", "BAY", "BED", "BEE",
+  "BIB", "BOA", "BOW", "BOX", "BUD", "BUG", "BUN", "BUS", "CAB", "CAN", "CAP", "CAR", "CAT", "COB", "COD", "COG",
+  "COT", "COW", "CUB", "CUP", "DAM", "DAY", "DEN", "DEW", "DIG", "DOG", "DOT", "DUO", "EAR", "EEL", "EGG", "ELF",
+  "ELK", "ELM", "EMU", "END", "EYE", "FAN", "FAX", "FEZ", "FIG", "FIN", "FIR", "FLY", "FOG", "FOX", "FRY", "FUN",
+  "GAP", "GEM", "GIG", "GNU", "GUM", "HAM", "HAT", "HAY", "HEM", "HEN", "HOP", "HUB", "HUG", "HUT", "ICE", "INK",
+  "IVY", "JAM", "JAR", "JAY", "JET", "JIG", "JOG", "JOY", "JUG", "KEG", "KEY", "KID", "KIN", "KIT", "LAB", "LAP",
+  "LAW", "LEG", "LID", "LIP", "LOG", "LOT", "MAP", "MAT", "MIX", "MOP", "MUD", "MUG", "NAP", "NET", "NIB", "NOD",
+  "NUT", "OAK", "OAR", "OAT", "OIL", "ONE", "OWL", "PAD", "PAN", "PAW", "PEA", "PEG", "PEN", "PET", "PIE", "PIG",
+  "PIN", "PIT", "POD", "POP", "POT", "PRO", "PUN", "PUP", "RAM", "RAY", "RED", "RIB", "RIM", "ROD", "ROW", "RUG",
+  "RYE", "SAP", "SAW", "SEA", "SET", "SIX", "SKI", "SKY", "SOY", "SPA", "SPY", "SUN", "TAB", "TAG", "TAN", "TAP",
+  "TAR", "TEA", "TEN", "TIE", "TIN", "TIP", "TOE", "TON", "TOP", "TOY", "TUB", "TUG", "TWO", "URN", "VAN", "VAT",
+  "VET", "WAX", "WEB", "WIG", "WIN", "WOK", "YAK", "YAM", "YEW", "ZIP", "ZOO",
+];
 const MAX_GUESTS = 8; // the host refuses those it has no seat for
 const ROOM_HOURS = 12;
 const HOST_AWAY_MINUTES = 10;
+
+function randomIndex(count: number): number {
+  const value = new Uint32Array(1);
+  crypto.getRandomValues(value);
+  return value[0] % count;
+}
 
 function randomString(length: number, alphabet: string): string {
   const bytes = new Uint8Array(length);
@@ -34,9 +55,9 @@ export default {
     const parts = url.pathname.split("/").filter((p) => p.length > 0);
 
     if (request.method === "POST" && parts.length === 1 && parts[0] === "rooms") {
-      // A new room, under a code that isn't taken
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const code = randomString(6, ALPHABET);
+      // A new room, under a word that no other room has now
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const code = WORDS[randomIndex(WORDS.length)];
         const token = randomString(32, "0123456789abcdef");
         const room = env.ROOMS.get(env.ROOMS.idFromName(code));
         const made = await room.fetch("https://room/create", { method: "POST", body: token });
@@ -48,7 +69,7 @@ export default {
 
     if (parts.length === 3 && parts[0] === "rooms" && (parts[2] === "host" || parts[2] === "join")) {
       const code = parts[1].toUpperCase();
-      if (!/^[A-Z2-9]{6}$/.test(code))
+      if (!/^[A-Z]{3}$/.test(code))
         return new Response("No such room", { status: 404 });
       if (request.headers.get("Upgrade") !== "websocket")
         return new Response("A WebSocket is expected", { status: 426 });
@@ -72,6 +93,8 @@ export class Room {
       await storage.put("token", await request.text());
       await storage.put("next", 1);
       await storage.put("expires", Date.now() + ROOM_HOURS * 3600 * 1000);
+      // Until the host connects, as if it had gone: a room nobody uses gives its word back after 10 minutes
+      await storage.put("hostGone", Date.now());
       await this.armAlarm();
       return new Response("ok");
     }

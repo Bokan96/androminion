@@ -233,7 +233,6 @@
     <string name="lobby_title">Netwerkspel</string>
     <string name="lobby_how">Zo doen de anderen mee</string>
     <string name="lobby_wifi">Op dezelfde wifi: onder Meedoen met een spel verschijnt het spel van %1$s vanzelf.</string>
-    <string name="lobby_address">Of via adres: %1$s</string>
     <string name="lobby_no_wifi">Deze telefoon zit niet op een wifi-netwerk of hotspot.</string>
     <string name="lobby_code">Via internet, met de code: %1$s</string>
     <string name="lobby_code_making">Code voor internet ophalen…</string>
@@ -252,12 +251,9 @@
     <string name="join_searching">Zoeken…</string>
     <string name="join_game_of">Spel van %1$s</string>
     <string name="join_code">Met een code (via internet)</string>
-    <string name="join_code_hint">Code, bijv. KX4T9P</string>
-    <string name="join_address">Via adres</string>
-    <string name="join_address_hint">bijv. 192.168.1.20</string>
+    <string name="join_code_hint">Code, bijv. SUN</string>
     <string name="join_button">Meedoen</string>
-    <string name="join_bad_code">Een code heeft 6 letters en cijfers.</string>
-    <string name="join_bad_address">Dat adres is ongeldig.</string>
+    <string name="join_bad_code">Een code is een Engels woord van 3 letters, bijv. SUN.</string>
     <string name="join_name_needed">Vul je naam in.</string>
     <string name="join_connecting">Verbinden…</string>
     <string name="join_waiting">Je doet mee met het spel van %1$s. Wachten op de start…</string>

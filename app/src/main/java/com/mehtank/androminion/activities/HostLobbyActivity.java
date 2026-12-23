@@ -8,6 +8,7 @@ import java.util.List;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.TypedArray;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -78,10 +79,9 @@ public class HostLobbyActivity extends AppCompatActivity implements HostSession.
             session.setExpectedNames(resume);
         session.setListener(this);
 
-        ((TextView) findViewById(R.id.lobbyWifi)).setText(getString(R.string.lobby_wifi, hostName));
-        String address = NetPlay.localAddress();
-        ((TextView) findViewById(R.id.lobbyAddress)).setText(address == null ? getString(R.string.lobby_no_wifi)
-                : getString(R.string.lobby_address, address + (NetPlay.lanPort() == 47610 ? "" : ":" + NetPlay.lanPort())));
+        // On the same Wi-Fi the others' Join screen finds the game by itself; elsewhere they use the code
+        ((TextView) findViewById(R.id.lobbyWifi)).setText(NetPlay.localAddress() == null ? getString(R.string.lobby_no_wifi)
+                : getString(R.string.lobby_wifi, hostName));
         code = findViewById(R.id.lobbyCode);
         share = findViewById(R.id.lobbyShare);
         start = findViewById(R.id.lobbyStart);
@@ -176,8 +176,9 @@ public class HostLobbyActivity extends AppCompatActivity implements HostSession.
         row.setText(text);
         row.setTextSize(16);
         row.setPadding(0, dp(6), 0, dp(6));
-        TextView sample = findViewById(muted ? R.id.lobbyAddress : R.id.lobbyWifi);
-        row.setTextColor(sample.getCurrentTextColor());
+        TypedArray colors = obtainStyledAttributes(new int[] { muted ? R.attr.tableMutedTextColor : R.attr.tableTextColor });
+        row.setTextColor(colors.getColor(0, 0xFF888888));
+        colors.recycle();
         seatsView.addView(row);
     }
 

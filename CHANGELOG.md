@@ -8,8 +8,8 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - **Network games:** on the start screen, "Person on another phone" for players 2 to 6, together with computer players. Each person plays on their own phone, so a game has either people on this phone or people on other phones.
 - **The host's lobby**, after Start game: how the others join, the players (computer players included), and Start once everyone has joined.
   - On the same Wi-Fi, the others' Join screen finds the game by itself, also on a phone's hotspot without internet.
-  - Otherwise they join by address, or over the internet with a 6-letter code that Share sends.
-- **Join a game** in the main menu: games found on this Wi-Fi, a code, or an address.
+  - Elsewhere they join over the internet with a code, a short English word such as SUN, which Share sends. The relay gives each room a word that no other room has at the time.
+- **Join a game** in the main menu: games found on this Wi-Fi, or a code.
 - **Over the internet** through a small relay on Cloudflare's free plan (`relay/`, see its README). The host's phone runs the game; the relay only passes it on. The app gets the relay's address from `relay.url` in `local.properties`; without it, there is no internet option.
 - **Lost connections:**
   - A phone that loses its connection makes it again by itself, and the others see a notice saying whom they are waiting for.

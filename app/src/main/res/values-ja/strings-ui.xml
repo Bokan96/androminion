@@ -250,7 +250,6 @@
     <string name="lobby_title">ネットワーク対戦</string>
     <string name="lobby_how">他の人の参加方法</string>
     <string name="lobby_wifi">同じ Wi-Fi なら：「ゲームに参加」に %1$s のゲームが自動で表示されます。</string>
-    <string name="lobby_address">またはアドレスで：%1$s</string>
     <string name="lobby_no_wifi">このスマホは Wi-Fi にもテザリングにも接続していません。</string>
     <string name="lobby_code">インターネット経由のコード：%1$s</string>
     <string name="lobby_code_making">インターネット用のコードを取得中…</string>
@@ -269,12 +268,9 @@
     <string name="join_searching">検索中…</string>
     <string name="join_game_of">%1$s のゲーム</string>
     <string name="join_code">コードで参加（インターネット経由）</string>
-    <string name="join_code_hint">コード（例：KX4T9P）</string>
-    <string name="join_address">アドレスで参加</string>
-    <string name="join_address_hint">例：192.168.1.20</string>
+    <string name="join_code_hint">コード（例：SUN）</string>
     <string name="join_button">参加</string>
-    <string name="join_bad_code">コードは英数字 6 文字です。</string>
-    <string name="join_bad_address">このアドレスは正しくありません。</string>
+    <string name="join_bad_code">コードは英語の 3 文字の単語です（例：SUN）。</string>
     <string name="join_name_needed">名前を入力してください。</string>
     <string name="join_connecting">接続中…</string>
     <string name="join_waiting">%1$s のゲームに参加しました。開始を待っています…</string>

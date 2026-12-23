@@ -343,7 +343,6 @@
     <string name="lobby_title">Netzwerkspiel</string>
     <string name="lobby_how">So treten die anderen bei</string>
     <string name="lobby_wifi">Im selben WLAN: Unter „Spiel beitreten“ erscheint das Spiel von %1$s von selbst.</string>
-    <string name="lobby_address">Oder per Adresse: %1$s</string>
     <string name="lobby_no_wifi">Dieses Handy ist in keinem WLAN und keinem Hotspot.</string>
     <string name="lobby_code">Über das Internet, mit dem Code: %1$s</string>
     <string name="lobby_code_making">Code für das Internet wird geholt…</string>
@@ -362,12 +361,9 @@
     <string name="join_searching">Suche…</string>
     <string name="join_game_of">Spiel von %1$s</string>
     <string name="join_code">Mit Code (über das Internet)</string>
-    <string name="join_code_hint">Code, z. B. KX4T9P</string>
-    <string name="join_address">Per Adresse</string>
-    <string name="join_address_hint">z. B. 192.168.1.20</string>
+    <string name="join_code_hint">Code, z. B. SUN</string>
     <string name="join_button">Beitreten</string>
-    <string name="join_bad_code">Ein Code hat 6 Buchstaben und Ziffern.</string>
-    <string name="join_bad_address">Diese Adresse ist ungültig.</string>
+    <string name="join_bad_code">Ein Code ist ein englisches Wort mit 3 Buchstaben, z. B. SUN.</string>
     <string name="join_name_needed">Gib deinen Namen ein.</string>
     <string name="join_connecting">Verbinde…</string>
     <string name="join_waiting">Du bist dem Spiel von %1$s beigetreten. Warte auf den Start…</string>

@@ -479,7 +479,6 @@
     <string name="lobby_title">Network game</string>
     <string name="lobby_how">How the others join</string>
     <string name="lobby_wifi">On the same Wi-Fi: under Join a game, %1$s\'s game shows up by itself.</string>
-    <string name="lobby_address">Or join by address: %1$s</string>
     <string name="lobby_no_wifi">This phone isn\'t on a Wi-Fi network or hotspot.</string>
     <string name="lobby_code">Over the internet, with the code: %1$s</string>
     <string name="lobby_code_making">Getting a code for the internet…</string>
@@ -498,12 +497,9 @@
     <string name="join_searching">Searching…</string>
     <string name="join_game_of">%1$s\'s game</string>
     <string name="join_code">With a code (over the internet)</string>
-    <string name="join_code_hint">Code, e.g. KX4T9P</string>
-    <string name="join_address">By address</string>
-    <string name="join_address_hint">e.g. 192.168.1.20</string>
+    <string name="join_code_hint">Code, e.g. SUN</string>
     <string name="join_button">Join</string>
-    <string name="join_bad_code">A code has 6 letters and digits.</string>
-    <string name="join_bad_address">That address isn\'t valid.</string>
+    <string name="join_bad_code">A code is an English word of 3 letters, e.g. SUN.</string>
     <string name="join_name_needed">Enter your name.</string>
     <string name="join_connecting">Connecting…</string>
     <string name="join_waiting">You\'ve joined %1$s\'s game. Waiting for the start…</string>
