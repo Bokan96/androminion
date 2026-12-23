@@ -89,6 +89,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** Your deck and discard pile in the top bar, and their cards from the last status */
     private TextView deckButton, trashButton;
     private int[] myDeck = new int[0], myDiscard = new int[0], trashPile = new int[0];
+    /** The viewer's hand, for the list behind the pile icon */
+    private int[] myHandCards = new int[0];
+    /** The piles' numbers have been shown once since the start or Continue: from then on a lower one animates */
+    private boolean countsShown;
     /** The empty supply piles and how many of them end the game, see getEndWarning() */
     private int[] emptyPiles = new int[0];
     /** All cards of the player who has the device */
@@ -272,6 +276,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /** Shows everything from addOldEvent(). */
     public void finishRestoring() {
+        countsShown = false; // the numbers of the continued game come next, all at once
         showWhoPlays();
         for (int i = 0; i < oldGains.size(); i++) {
             for (MyCard card : oldGains.valueAt(i))
@@ -695,6 +700,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         island.clear();
         village.clear();
         trashPile = new int[0];
+        myHandCards = new int[0];
+        countsShown = false;
         emptyPiles = new int[0];
         allCards = new int[0][];
         blackMarket.clear();
@@ -788,19 +795,21 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         myDiscard = discard;
         trashPile = trash;
         showPile(deckButton, deck.length + discard.length, R.string.pile_deck_discard);
+        deckButton.setEnabled(deck.length + discard.length + myHandCards.length > 0); // the list also has the hand
         showPile(trashButton, trash.length, R.string.pile_trash);
     }
 
     /** Your deck and your discard pile, each in its own part, and a button for all your cards, see the player rows */
     private void showDeckAndDiscard() {
         Context context = getContext();
-        List<PileDialog.Section> piles = new ArrayList<PileDialog.Section>();
-        if (myDeck.length > 0)
-            piles.add(new PileDialog.Section(context.getString(R.string.pile_deck, myDeck.length), myDeck));
-        if (myDiscard.length > 0)
-            piles.add(new PileDialog.Section(context.getString(R.string.pile_discard, myDiscard.length), myDiscard));
-        if (piles.isEmpty())
+        if (myDeck.length + myDiscard.length + myHandCards.length == 0)
             return;
+        // Deck and discard pile always, an empty one with an empty row, so the list keeps its shape; then the hand
+        List<PileDialog.Section> piles = new ArrayList<PileDialog.Section>();
+        piles.add(new PileDialog.Section(context.getString(R.string.pile_deck, myDeck.length), myDeck));
+        piles.add(new PileDialog.Section(context.getString(R.string.pile_discard, myDiscard.length), myDiscard));
+        if (myHandCards.length > 0)
+            piles.add(new PileDialog.Section(context.getString(R.string.pile_hand, myHandCards.length), myHandCards));
         int[] all = viewer < allCards.length ? allCards[viewer] : null;
         if (all == null || all.length == 0) {
             new PileDialog(top, piles, null, null, null).show();
@@ -1412,12 +1421,42 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param tokens 
      */
     public void setSupplySizes(int[] supplySizes, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens) {
-        moneyPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
-        vpPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
-        supplyPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
-        prizePile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
-        nonSupplyPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
-        eventPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
+        setSupplySizes(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, false);
+    }
+
+    /** @param animate whether a pile whose number went down, e.g. after a buy, shows it with a short dip */
+    private void setSupplySizes(int[] supplySizes, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, boolean animate) {
+        moneyPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, animate);
+        vpPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, animate);
+        supplyPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, animate);
+        prizePile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, animate);
+        nonSupplyPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, animate);
+        eventPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, animate);
+        if (!animate)
+            return;
+        dipFewer(moneyPileGV, moneyPile);
+        dipFewer(vpPileGV, vpPile);
+        dipFewer(supplyPileGV, supplyPile);
+        dipFewer(prizePileGV, prizePile);
+        dipFewer(nonSupplyPileGV, nonSupplyPile);
+        dipFewer(eventPileGV, eventPile);
+    }
+
+    /** The piles whose number went down dip a little, after the grid has laid out its tiles anew */
+    private void dipFewer(final GridView grid, CardGroup group) {
+        final java.util.Set<Integer> cards = group.takeFewer();
+        if (cards.isEmpty() || grid == null)
+            return;
+        grid.post(() -> {
+            for (int i = 0; i < grid.getChildCount(); i++) {
+                View child = grid.getChildAt(i);
+                if (child instanceof CardView) {
+                    CardView tile = (CardView) child;
+                    if (tile.getState() != null && tile.getState().c != null && cards.contains(tile.getState().c.id))
+                        tile.dipAndPop();
+                }
+            }
+        });
     }
 
     /**
@@ -1647,6 +1686,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         showRequest("");
 
         GameTableViews.newCardGroup(hand, gs.myHand);
+        if (gs.myHand != null)
+            myHandCards = gs.myHand;
         GameTableViews.newCardGroup(played, gs.playedCards);
         setVisibleIfUsed(playedHeader, played);
         setVisibleIfUsed(playedGV, played);
@@ -1728,7 +1769,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             supplyPile.updateCardInfo(uci);
         }
 
-        setSupplySizes(gs.supplySizes, gs.embargos, gs.pileVpTokens, gs.pileDebtTokens, gs.pileTradeRouteTokens, gs.tokens, gs.perPlayerTokens);
+        setSupplySizes(gs.supplySizes, gs.embargos, gs.pileVpTokens, gs.pileDebtTokens, gs.pileTradeRouteTokens, gs.tokens, gs.perPlayerTokens, countsShown);
+        countsShown = true; // not the first numbers after the start or Continue, which come all at once
         setCardStates(top.findViewById(android.R.id.content));
     }
 

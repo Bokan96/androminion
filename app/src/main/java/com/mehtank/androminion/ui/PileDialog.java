@@ -11,6 +11,7 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -144,6 +145,10 @@ class PileDialog extends Dialog {
         int tileWidth = (width - (columns - 1) * gap) / columns;
 
         CardGroup group = new CardGroup(context, true).setLayout(CardView.getSmallPileLayout(context, false));
+        if (counts.isEmpty()) {
+            addEmptyRow(group, width, tileWidth); // e.g. an empty discard pile: its place stays
+            return;
+        }
         LinearLayout row = null;
         boolean first = true;
         for (Map.Entry<Integer, Integer> entry : counts.entrySet()) {
@@ -166,6 +171,39 @@ class PileDialog extends Dialog {
             lp.leftMargin = row.getChildCount() == 0 ? 0 : gap;
             row.addView(view, lp);
         }
+    }
+
+    /** A row as high as one of cards, without cards: an invisible card of the other lists keeps the height */
+    private void addEmptyRow(CardGroup group, int width, int tileWidth) {
+        LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowParams.topMargin = dp(16);
+        int sample = sampleCard();
+        if (sample < 0) {
+            rowParams.height = dp(96);
+            content.addView(new LinearLayout(context), rowParams);
+            return;
+        }
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_HORIZONTAL);
+        CardView view = new CardView(context, group, GameTableViews.intToMyCard(sample));
+        view.getState().onTable = true;
+        view.hideCost();
+        view.setVisibility(View.INVISIBLE);
+        row.addView(view, new LinearLayout.LayoutParams(tileWidth, ViewGroup.LayoutParams.WRAP_CONTENT));
+        content.addView(row, rowParams);
+    }
+
+    /** @return a card of any of the lists, or -1 */
+    private int sampleCard() {
+        for (List<Section> sections : java.util.Arrays.asList(shown, other)) {
+            if (sections == null)
+                continue;
+            for (Section section : sections) {
+                if (section.cards.length > 0)
+                    return section.cards[0];
+            }
+        }
+        return -1;
     }
 
     private int dp(int dp) {

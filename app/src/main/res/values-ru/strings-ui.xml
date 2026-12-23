@@ -194,7 +194,8 @@
     <string name="pile_all">Все ваши карты (%1$s)</string>
     <string name="pile_deck_discard">Колода и сброс (%1$s)</string>
     <string name="pile_show_all">Все карты</string>
-    <string name="pile_show_piles">Колода и сброс</string>
+    <string name="pile_show_piles">Колода, сброс и рука</string>
+    <string name="pile_hand">Рука (%1$s)</string>
     <string name="pile_player">%1$s: все карты (%2$s)</string>
     <string name="close_log">Закрыть лог</string>
     <string name="tip_actions">Действия: сколько ещё карт действий можно сыграть в этом ходу</string>

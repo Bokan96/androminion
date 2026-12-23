@@ -24,7 +24,8 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
   - The computer players are in two columns, the hardest first: by stars, then by the tournament's win rates. Random comes after them.
   - Then People: "Person (local)", formerly "Person", and "Person (online)" for someone on another phone. None comes last.
   - The field of a chosen computer player shows how it plays, and a long press in the window shows it before choosing.
-- **One pile icon:** the deck and discard pile are one icon in the top bar, with the number of their cards together. A tap shows the deck and the discard pile one below the other, and "All cards" switches to all your cards (deck, discard pile, hand and in play).
+- **One pile icon:** the deck and discard pile are one icon in the top bar, with the number of their cards together. A tap shows the deck, the discard pile and your hand one below the other. An empty deck or discard pile keeps its heading and an empty row, so the list keeps its shape. "All cards" switches to all your cards (deck, discard pile, hand and in play).
+- **A pile whose number goes down dips slightly, and its number pops**, when anyone buys or gains a card from it. Not when a saved game is continued, nor when the system turns animations off.
 - In the Images style, a selected pile's picture comes less close (1.14 times instead of 1.25) and pans more slowly (6 seconds instead of 4).
 - In network games there is no Undo, Restart or Replay, which would undo the others' choices.
 - **Connections between the app and its engine only accept the game's own data:** anything else closes the connection.

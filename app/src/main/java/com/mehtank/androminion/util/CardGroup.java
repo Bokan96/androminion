@@ -75,6 +75,9 @@ public class CardGroup extends BaseAdapter {
 
     // fix bug that lets item countLeft jump around
     int[] supplySizes = null;
+    /** The piles' numbers of the last update, and the cards whose number went down since the one before */
+    private int[] lastSizes;
+    private final java.util.Set<Integer> fewer = new java.util.HashSet<Integer>();
     int[] embargos = null;
     int[] pileVpTokens = null;
     int[] pileDebtTokens = null;
@@ -83,6 +86,19 @@ public class CardGroup extends BaseAdapter {
     int[][] perPlayerTokens = null;
 
     public void updateCounts(int[] supplySizes, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens) {
+        updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, false);
+    }
+
+    /** @param animate whether the cards whose number went down are noted for takeFewer() */
+    public void updateCounts(int[] supplySizes, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, boolean animate) {
+        fewer.clear();
+        if (animate && lastSizes != null && supplySizes != null) {
+            for (int i = 0; i < Math.min(lastSizes.length, supplySizes.length); i++) {
+                if (supplySizes[i] < lastSizes[i])
+                    fewer.add(i);
+            }
+        }
+        lastSizes = supplySizes == null ? null : supplySizes.clone();
         this.supplySizes = supplySizes;
         this.embargos = embargos;
         this.pileVpTokens = pileVpTokens;
@@ -91,6 +107,16 @@ public class CardGroup extends BaseAdapter {
         this.tokens = tokens;
         this.perPlayerTokens = perPlayerTokens;
         notifyDataSetChanged();
+    }
+
+    /**
+     * @return the cards whose pile has fewer cards since the update before the last, e.g. after a buy, once: the
+     *         grid shows their tiles' dip after it has laid them out, because it may rebind a tile to another pile
+     */
+    public java.util.Set<Integer> takeFewer() {
+        java.util.Set<Integer> cards = new java.util.HashSet<Integer>(fewer);
+        fewer.clear();
+        return cards;
     }
 
     public CardGroup(Context top, boolean onTable) {

@@ -547,6 +547,27 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             shade(false);
     }
 
+    private static final float DIP_SCALE = 0.96f, POP_SCALE = 1.3f;
+    private static final long DIP_MS = 110, RISE_MS = 150, POP_MS = 250;
+
+    /**
+     * A short, gentle dip of the pile, while its number grows a little and shrinks back to its size: someone has
+     * bought or gained a card from it, see GameTable.setSupplySizes(). Not when the system turns animations off.
+     */
+    public void dipAndPop() {
+        if (countLeft == null || !isShown() || !animationsOn())
+            return;
+        animate().cancel();
+        setScaleX(1);
+        setScaleY(1);
+        animate().scaleX(DIP_SCALE).scaleY(DIP_SCALE).setDuration(DIP_MS)
+                .withEndAction(() -> animate().scaleX(1).scaleY(1).setDuration(RISE_MS).start()).start();
+        countLeft.animate().cancel();
+        countLeft.setScaleX(POP_SCALE);
+        countLeft.setScaleY(POP_SCALE);
+        countLeft.animate().scaleX(1).scaleY(1).setDuration(POP_MS).start();
+    }
+
     private void updateCount() {
         if (countLeft == null)
             return; // not a pile
