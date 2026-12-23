@@ -215,5 +215,56 @@
     <string name="ai_style_vera">Сначала атаки, потом деньги</string>
     <string name="ai_style_otto">Строит движок: деревни, добор карт, +покупка</string>
     <string name="ai_style_gus">Рано идёт за очками: Сады, Граф, Герцогства</string>
+
+    <!-- Network play -->
+    <string name="join_menu">Присоединиться к игре</string>
+    <string name="player_network_person">Человек на другом телефоне</string>
+    <string name="network_one_per_phone">В сетевой игре каждый играет на своём телефоне. Выберите либо людей на этом телефоне, либо людей на других телефонах.</string>
+    <string name="network_hosting_channel">Сетевая игра</string>
+    <string name="network_hosting_title">Идёт сетевая игра</string>
+    <string name="network_hosting_text">Другие телефоны играют через этот. Не закрывайте Androminion до конца игры.</string>
+    <string name="lobby_title">Сетевая игра</string>
+    <string name="lobby_how">Как присоединятся другие</string>
+    <string name="lobby_wifi">В той же сети Wi-Fi: в «Присоединиться к игре» игра %1$s появится сама.</string>
+    <string name="lobby_address">Или по адресу: %1$s</string>
+    <string name="lobby_no_wifi">Этот телефон не подключён ни к Wi-Fi, ни к точке доступа.</string>
+    <string name="lobby_code">Через интернет, по коду: %1$s</string>
+    <string name="lobby_code_making">Получение кода для интернета…</string>
+    <string name="lobby_code_failed">Нет кода для интернета: сервер-ретранслятор недоступен.</string>
+    <string name="lobby_share">Поделиться кодом</string>
+    <string name="lobby_share_text">Присоединяйтесь к моей игре в Androminion: Присоединиться к игре › код %1$s</string>
+    <string name="lobby_players">Игроки</string>
+    <string name="lobby_seat">Игрок %1$d: %2$s</string>
+    <string name="lobby_waiting">ожидание…</string>
+    <string name="lobby_waiting_for">ожидание: %1$s…</string>
+    <string name="lobby_start">Начать</string>
+    <string name="lobby_failed">Не удаётся открыть сетевую игру: %1$s</string>
+    <string name="join_title">Присоединиться к игре</string>
+    <string name="join_name">Ваше имя</string>
+    <string name="join_found">Игры в этой сети Wi-Fi</string>
+    <string name="join_searching">Поиск…</string>
+    <string name="join_game_of">Игра: %1$s</string>
+    <string name="join_code">По коду (через интернет)</string>
+    <string name="join_code_hint">Код, напр. KX4T9P</string>
+    <string name="join_address">По адресу</string>
+    <string name="join_address_hint">напр. 192.168.1.20</string>
+    <string name="join_button">Присоединиться</string>
+    <string name="join_bad_code">Код состоит из 6 букв и цифр.</string>
+    <string name="join_bad_address">Этот адрес неверен.</string>
+    <string name="join_name_needed">Введите своё имя.</string>
+    <string name="join_connecting">Подключение…</string>
+    <string name="join_waiting">Вы присоединились к игре: %1$s. Ожидание начала…</string>
+    <string name="join_failed">Не удалось присоединиться: %1$s</string>
+    <string name="join_refused_version">У хоста другая версия Androminion. На обоих телефонах нужна одна и та же версия.</string>
+    <string name="join_refused_full">В этой игре нет свободных мест.</string>
+    <string name="join_refused_name">Это имя уже занято в игре. Выберите другое.</string>
+    <string name="join_refused_started">Эта игра уже началась.</string>
+    <string name="join_refused_not_in_game">Эта игра продолжается только с прежними игроками под теми же именами.</string>
+    <string name="network_lost">Соединение потеряно. Переподключение…</string>
+    <string name="network_back">Соединение восстановлено.</string>
+    <string name="network_guest_lost">Соединение с игроком %1$s потеряно. Ожидание переподключения…</string>
+    <string name="network_guest_back">%1$s снова в игре.</string>
+    <string name="network_ended">Хост завершил игру.</string>
+    <string name="network_ended_lost">Не удалось восстановить соединение с хостом. Для этого телефона игра окончена.</string>
 </resources>
 

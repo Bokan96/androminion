@@ -40,6 +40,11 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 11.4b</h3>
+		* Play with people on other phones: on the same Wi-Fi, or over the internet with a code. <br>
+		* Join a game from the main menu. <br>
+		* A lost connection is made again by itself, and you can join a running game again. <br>
+		* The host can continue a network game later with the same people. <br>
 		<h3>Version 11.3b</h3>
 		* Four new computer players: Bill, Vera, Otto and Gus, and a line on how each one plays. <br>
 		* Player rows show cards in hand, all cards and points, lined up in columns. <br>
@@ -455,4 +460,55 @@
     <string name="ai_style_vera">Attacks first, then money</string>
     <string name="ai_style_otto">Builds an engine: villages, card draw, +Buy</string>
     <string name="ai_style_gus">Goes for points early: Gardens, Duke, Duchies</string>
+
+    <!-- Network play -->
+    <string name="join_menu">Join a game</string>
+    <string name="player_network_person">Person on another phone</string>
+    <string name="network_one_per_phone">In a network game each person plays on their own phone. Choose either people on this phone or people on other phones.</string>
+    <string name="network_hosting_channel">Network game</string>
+    <string name="network_hosting_title">Network game in progress</string>
+    <string name="network_hosting_text">Other phones play on this one. Keep Androminion open until the game is over.</string>
+    <string name="lobby_title">Network game</string>
+    <string name="lobby_how">How the others join</string>
+    <string name="lobby_wifi">On the same Wi-Fi: under Join a game, %1$s\'s game shows up by itself.</string>
+    <string name="lobby_address">Or join by address: %1$s</string>
+    <string name="lobby_no_wifi">This phone isn\'t on a Wi-Fi network or hotspot.</string>
+    <string name="lobby_code">Over the internet, with the code: %1$s</string>
+    <string name="lobby_code_making">Getting a code for the internet…</string>
+    <string name="lobby_code_failed">No internet code: the relay can\'t be reached.</string>
+    <string name="lobby_share">Share the code</string>
+    <string name="lobby_share_text">Join my Androminion game: Join a game › code %1$s</string>
+    <string name="lobby_players">Players</string>
+    <string name="lobby_seat">Player %1$d: %2$s</string>
+    <string name="lobby_waiting">waiting…</string>
+    <string name="lobby_waiting_for">waiting for %1$s…</string>
+    <string name="lobby_start">Start</string>
+    <string name="lobby_failed">The network game can\'t be opened: %1$s</string>
+    <string name="join_title">Join a game</string>
+    <string name="join_name">Your name</string>
+    <string name="join_found">Games on this Wi-Fi</string>
+    <string name="join_searching">Searching…</string>
+    <string name="join_game_of">%1$s\'s game</string>
+    <string name="join_code">With a code (over the internet)</string>
+    <string name="join_code_hint">Code, e.g. KX4T9P</string>
+    <string name="join_address">By address</string>
+    <string name="join_address_hint">e.g. 192.168.1.20</string>
+    <string name="join_button">Join</string>
+    <string name="join_bad_code">A code has 6 letters and digits.</string>
+    <string name="join_bad_address">That address isn\'t valid.</string>
+    <string name="join_name_needed">Enter your name.</string>
+    <string name="join_connecting">Connecting…</string>
+    <string name="join_waiting">You\'ve joined %1$s\'s game. Waiting for the start…</string>
+    <string name="join_failed">Couldn\'t join: %1$s</string>
+    <string name="join_refused_version">The host has a different version of Androminion. Both phones need the same version.</string>
+    <string name="join_refused_full">This game has no free seat.</string>
+    <string name="join_refused_name">This name is already taken in the game. Choose another one.</string>
+    <string name="join_refused_started">This game has already started.</string>
+    <string name="join_refused_not_in_game">This game goes on only with its earlier players, under the same names.</string>
+    <string name="network_lost">Connection lost. Reconnecting…</string>
+    <string name="network_back">Connected again.</string>
+    <string name="network_guest_lost">%1$s has lost the connection. Waiting for them to reconnect…</string>
+    <string name="network_guest_back">%1$s is back.</string>
+    <string name="network_ended">The host has ended the game.</string>
+    <string name="network_ended_lost">The connection to the host couldn\'t be made again. The game is over for this phone.</string>
 </resources>

@@ -40,6 +40,11 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 11.4b</h3>
+		* Igrajte sa osobama na drugim telefonima: na istom Wi-Fi-ju ili preko interneta sa kodom. <br>
+		* „Pridruži se igri” u glavnom meniju. <br>
+		* Prekinuta veza se sama ponovo uspostavlja, a u partiju koja traje možete ponovo da se pridružite. <br>
+		* Domaćin može kasnije da nastavi mrežnu partiju sa istim igračima. <br>
 		<h3>Verzija 11.3b</h3>
 		* Četiri nova računarska igrača: Bill, Vera, Otto i Gus, i red o tome kako svako igra. <br>
 		* Redovi igrača pokazuju karte u ruci, sve karte i bodove, poravnate u kolonama. <br>
@@ -385,4 +390,55 @@
     <string name="ai_style_vera">Prvo napadi, zatim novac</string>
     <string name="ai_style_otto">Gradi mašinu: sela, vučenje karata, +kupovina</string>
     <string name="ai_style_gus">Rano ide na bodove: Vrtovi, Vojvoda, Vojvodstva</string>
+
+    <!-- Network play -->
+    <string name="join_menu">Pridruži se igri</string>
+    <string name="player_network_person">Osoba na drugom telefonu</string>
+    <string name="network_one_per_phone">U mrežnoj igri svaka osoba igra na svom telefonu. Izaberite ili osobe na ovom telefonu ili osobe na drugim telefonima.</string>
+    <string name="network_hosting_channel">Mrežna igra</string>
+    <string name="network_hosting_title">Mrežna igra je u toku</string>
+    <string name="network_hosting_text">Drugi telefoni igraju preko ovog. Ne zatvarajte Androminion dok se partija ne završi.</string>
+    <string name="lobby_title">Mrežna igra</string>
+    <string name="lobby_how">Kako se drugi pridružuju</string>
+    <string name="lobby_wifi">Na istom Wi-Fi-ju: pod „Pridruži se igri” partija igrača %1$s se pojavljuje sama.</string>
+    <string name="lobby_address">Ili preko adrese: %1$s</string>
+    <string name="lobby_no_wifi">Ovaj telefon nije na Wi-Fi mreži ni hotspotu.</string>
+    <string name="lobby_code">Preko interneta, sa kodom: %1$s</string>
+    <string name="lobby_code_making">Pravi se kod za internet…</string>
+    <string name="lobby_code_failed">Nema koda za internet: posrednički server nije dostupan.</string>
+    <string name="lobby_share">Podeli kod</string>
+    <string name="lobby_share_text">Pridruži se mojoj partiji Androminiona: Pridruži se igri › kod %1$s</string>
+    <string name="lobby_players">Igrači</string>
+    <string name="lobby_seat">Igrač %1$d: %2$s</string>
+    <string name="lobby_waiting">čeka se…</string>
+    <string name="lobby_waiting_for">čeka se %1$s…</string>
+    <string name="lobby_start">Počni</string>
+    <string name="lobby_failed">Mrežna igra ne može da se otvori: %1$s</string>
+    <string name="join_title">Pridruži se igri</string>
+    <string name="join_name">Vaše ime</string>
+    <string name="join_found">Partije na ovom Wi-Fi-ju</string>
+    <string name="join_searching">Traži se…</string>
+    <string name="join_game_of">Partija igrača %1$s</string>
+    <string name="join_code">Sa kodom (preko interneta)</string>
+    <string name="join_code_hint">Kod, npr. KX4T9P</string>
+    <string name="join_address">Preko adrese</string>
+    <string name="join_address_hint">npr. 192.168.1.20</string>
+    <string name="join_button">Pridruži se</string>
+    <string name="join_bad_code">Kod ima 6 slova i cifara.</string>
+    <string name="join_bad_address">Ova adresa nije ispravna.</string>
+    <string name="join_name_needed">Unesite svoje ime.</string>
+    <string name="join_connecting">Povezivanje…</string>
+    <string name="join_waiting">Pridružili ste se partiji igrača %1$s. Čeka se početak…</string>
+    <string name="join_failed">Pridruživanje nije uspelo: %1$s</string>
+    <string name="join_refused_version">Domaćin ima drugu verziju Androminiona. Oba telefona moraju imati istu verziju.</string>
+    <string name="join_refused_full">U ovoj partiji nema slobodnog mesta.</string>
+    <string name="join_refused_name">Ovo ime je već zauzeto u partiji. Izaberite drugo.</string>
+    <string name="join_refused_started">Ova partija je već počela.</string>
+    <string name="join_refused_not_in_game">Ova partija se nastavlja samo sa ranijim igračima, pod istim imenima.</string>
+    <string name="network_lost">Veza je prekinuta. Ponovno povezivanje…</string>
+    <string name="network_back">Veza je ponovo uspostavljena.</string>
+    <string name="network_guest_lost">Veza sa igračem %1$s je prekinuta. Čeka se ponovno povezivanje…</string>
+    <string name="network_guest_back">%1$s je ponovo u igri.</string>
+    <string name="network_ended">Domaćin je završio partiju.</string>
+    <string name="network_ended_lost">Veza sa domaćinom ne može ponovo da se uspostavi. Partija je završena za ovaj telefon.</string>
 </resources>
