@@ -17,19 +17,18 @@ export interface Env {
   ROOMS: DurableObjectNamespace;
 }
 
-// The room codes: 100 common English words that are easy to say and type, many of them from the game's world. A room
+// The room codes: 88 common English words that are easy to say and type, many of them from the game's world. A room
 // keeps its word while it lasts, see alarm(), so a new room takes a word that no other room has.
 const WORDS = [
   // animals
-  "ANT", "APE", "BAT", "BEE", "CAT", "COW", "CUB", "DOG", "EEL", "ELK", "EMU", "FOX", "HEN", "OWL", "PIG", "RAM",
-  "YAK",
+  "ANT", "APE", "BAT", "BEE", "CAT", "COW", "CUB", "DOG", "ELK", "EMU", "FOX", "HEN", "PIG", "RAM",
   // nature
-  "ASH", "BAY", "DEW", "ELM", "FIR", "FOG", "ICE", "IVY", "MUD", "OAK", "SEA", "SKY", "SUN",
+  "ASH", "BAY", "ELM", "FOG", "ICE", "IVY", "MUD", "OAK", "SEA", "SKY", "SUN",
   // the kingdom and its cards
-  "ACE", "ARK", "ARM", "AXE", "BOW", "BOX", "CUP", "DEN", "ELF", "GEM", "HAT", "HUT", "INK", "JAR", "JUG", "KEG",
-  "KEY", "LOG", "MAP", "MUG", "OAR", "PEN", "POT", "ROD", "RYE", "SAW", "SPY", "TIN", "TOY", "URN", "VAT", "WAX",
+  "ACE", "ARK", "ARM", "AXE", "BOW", "BOX", "CUP", "DEN", "ELF", "GEM", "HAT", "HUT", "INK", "JAR", "JUG", "KEY",
+  "LOG", "MAP", "MUG", "PEN", "POT", "ROD", "SAW", "SPY", "TIN", "TOY", "VAT", "WAX",
   // food
-  "BUN", "EGG", "FIG", "HAM", "JAM", "NUT", "OAT", "PEA", "PIE", "TEA", "YAM",
+  "BUN", "EGG", "HAM", "JAM", "NUT", "OAT", "PIE", "TEA",
   // things at home
   "BAG", "BED", "BUS", "CAP", "CAR", "FAN", "LID", "NET", "PAN", "PIN", "RUG", "TOP", "VAN", "WEB",
   // numbers and other common words
