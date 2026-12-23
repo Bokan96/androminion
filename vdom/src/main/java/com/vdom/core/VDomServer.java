@@ -194,6 +194,23 @@ public class VDomServer implements EventHandler {
     }
 
     /**
+     * @return the port of this person's seat if it waits for them, otherwise 0: for someone on another phone whose
+     *         seat has opened again after a lost connection. Asked in the app's own process, not through this server's
+     *         connection, which serves one client at a time.
+     */
+    public int getOpenSeat(String name) {
+        if (!isStarted || name == null)
+            return 0;
+        synchronized (remotePlayers) {
+            for (RemotePlayer rp : remotePlayers) {
+                if (name.equals(rp.getPlayerName()) && !rp.hasJoined() && rp.getPort() > 0)
+                    return rp.getPort();
+            }
+        }
+        return 0;
+    }
+
+    /**
      * returns game stats as an event
      * is sent as a reply to HELLO
      * @return

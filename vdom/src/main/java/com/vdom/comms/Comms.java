@@ -405,6 +405,9 @@ public class Comms {
                             oos.flush();
                     } catch (IOException e) {
                         if (!done) { // done is volatile, so this works
+                            // Whoever waits for an answer on this connection gets none: here, because the parent may
+                            // have opened another connection meanwhile, which must not get it
+                            injectNullReceived();
                             parent.sendErrorHandler(e);
                         }
                     }

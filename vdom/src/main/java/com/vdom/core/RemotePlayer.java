@@ -767,7 +767,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     @Override
     public void sendErrorHandler(Exception e) {
         e.printStackTrace();
-        comm.injectNullReceived(); // This causes sendWithAck to receive a null and therefore throw an error, which we want.
+        // The connection that failed has already told whoever waits on it, see Comms: sendWithAck gets a null and
+        // throws, which we want. Not comm.injectNullReceived(): that can be a new connection by now.
     }
 
     private void achievement(MoveContext context, String achievement) {
@@ -791,34 +792,50 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         if (restoring) {
             if (record.hasChoices())
                 return getRestoredChoice(checksum, resp);
-            finishRestoring();
+            finishRestoring(context);
             // With the options that were changed last. The checksum stays, it was made before that the first time, too.
             status = fullStatusPacket(context, null, false);
         }
         if (record != null)
             record.setTurn(getTurnCount());
-        for (int connections = 0; connections < NUM_RETRIES; connections++) {
-            try {
-                //sendWithAck(fullStatusPacket(context, null, false), EType.Success);
-                comm.put_ts(status);
-                reply = sendWithAck(tosend, resp);
-            } catch (IOException e) {
-                reply = null;
-            }
-            if (reply != null) {
-                if (record != null)
-                    record.addChoice(checksum, reply);
-                return reply;
-            }
+        synchronized (this) {
+            asking = true; // a lost connection is opened again here, not by handle()
+        }
+        try {
+            for (int connections = 0; connections < NUM_RETRIES; connections++) {
+                if (!hasJoined) {
+                    // The seat has opened again after a lost connection: the question waits for the person
+                    waitForJoin();
+                    stopIfKilled();
+                    if (!hasJoined) {
+                        quit("Response timed out");
+                        throw new ExitException();
+                    }
+                }
+                try {
+                    //sendWithAck(fullStatusPacket(context, null, false), EType.Success);
+                    comm.put_ts(status);
+                    reply = sendWithAck(tosend, resp);
+                } catch (IOException e) {
+                    reply = null;
+                }
+                if (reply != null) {
+                    if (record != null)
+                        record.addChoice(checksum, reply);
+                    return reply;
+                }
 
-            stopIfKilled();
-            reconnect("Could not complete query.");
-            waitForJoin();
-            stopIfKilled();
-            if (!hasJoined) {
-                quit("Response timed out");
-                throw new ExitException();
+                stopIfKilled();
+                reconnect("Could not complete query.");
+                waitForJoin();
+                stopIfKilled();
+                if (!hasJoined) {
+                    quit("Response timed out");
+                    throw new ExitException();
+                }
             }
+        } finally {
+            asking = false;
         }
         // Never continue the game without an answer, the cards don't expect that
         quit("Could not complete query.");
@@ -840,7 +857,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     }
 
     /** All saved choices have been made again, so from now on the player decides. */
-    private void finishRestoring() {
+    /** @param context where the game is now, for the others' tables; null at the end of the game */
+    private void finishRestoring(MoveContext context) {
         if (!restoring)
             return;
         record.applyLastOptions();
@@ -851,12 +869,20 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 person.restoring = false;
                 person.whenStarted = System.currentTimeMillis() - record.getPlayTime();
                 person.comm.put_ts(new Event(EType.CONTINUED).setBoolean(true));
+                // While restoring they only got the log; someone who isn't asked now would see an empty table
+                if (context != null && person != this)
+                    person.comm.put_ts(person.fullStatusPacket(context, null, false));
             }
         }
     }
 
+    /** The app has said that this person is the only one on their device (HELLO with true) */
+    private boolean ownScreen;
+
     /** @return whether several people play on this device. They all see the log, so nobody's secret cards are in it. */
     private boolean isSharedScreen() {
+        if (ownScreen)
+            return false; // a network game, where each person has their own phone
         int people = 0;
         for (Player player : Game.players)
             if (player instanceof RemotePlayer)
@@ -866,6 +892,9 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     /** While a game is being restored, the app only needs the events for its log. */
     private void sendEvent(Event e) {
+        // A seat that has opened again waits for its person, who gets the whole table on joining, see handle()
+        if (!hasJoined)
+            return;
         e.isOld = restoring;
         comm.put_ts(e);
     }
@@ -911,7 +940,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             notePoints(event.getPlayer());
 
         if (event.getType() == EventType.GameOver) {
-            finishRestoring();
+            finishRestoring(null);
             if (record != null)
                 record.delete();
             record = null;
@@ -1088,7 +1117,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                     if(sendEvent)
                         sendEvent(status);
             }
-            if (!restoring)
+            if (!restoring && hasJoined)
                 // What people do on this device needs no time to follow, they have just done it
                 comm.put_ts(new Event(EType.SLEEP).setInteger(event.getPlayer() instanceof RemotePlayer ? 100 : Game.pace));
         }
@@ -1329,6 +1358,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 //        }
         if (e.t == EType.HELLO) {
             name = (e.s == "" ? "Remote player" : e.s);
+            ownScreen = e.b;
             debug("Name set: " + name);
             String[] players = new String[allPlayers.size()];
             for (Player p : allPlayers)
@@ -1336,6 +1366,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
             //	try {
             comm.put_ts(new Event(EType.NEWGAME).setObject(new EventObject(new NewGame(myCardsInPlay, players, druidBoons, wayOfTheMouseCard))));
+            sendTableAfterJoin(); // before a question that waits for this join goes on, see query()
             playerJoined();
             //	} catch (Exception e1) {
             // TODO:Because put_ts is asynchronous, this will not work the way it was intended. Is that bad?
@@ -1345,11 +1376,22 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             //	}
             return true;
         }
-        //		if (e.t == EType.DISCONNECT) {
-        //			debug("Comms issued disconnect");
-        //			comm.doWait(); // clear notification
-        //			reconnect("Comms issued disconnect.");
-        //		}
+        if (e.t == EType.DISCONNECT && !asking) {
+            // Someone on another phone has lost the connection: the seat opens again at once, so that they can come
+            // back without waiting for the next event of the game, see reopenIfLost(). Once this connection has ended.
+            Thread reopen = new Thread(() -> {
+                try {
+                    Thread.sleep(200);
+                } catch (InterruptedException ignored) {
+                }
+                synchronized (RemotePlayer.this) { // not while query() starts asking
+                    if (!asking)
+                        reopenIfLost();
+                }
+            }, "Reopen seat");
+            reopen.setDaemon(true);
+            reopen.start();
+        }
         return false;
     }
 
@@ -1382,7 +1424,34 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
      * new port, so that they can come back and follow the game before their next question. Not while a saved game is
      * restored: that has no connection yet.
      */
-    private void reopenIfLost() {
+    /**
+     * Someone who joins a running game, such as again after losing the connection, sees the table at once, not only at
+     * the next event. Only while the game waits for a person's answer, so that nothing changes meanwhile; otherwise
+     * the next event comes right away.
+     */
+    private void sendTableAfterJoin() {
+        if (restoring || curContext == null || gameOver || !gameWaits())
+            return;
+        try {
+            comm.put_ts(fullStatusPacket(curContext, curPlayer, false));
+        } catch (RuntimeException e) {
+            debug("No table after joining: " + e);
+        }
+    }
+
+    /** @return whether the game waits for a person's answer, see query() */
+    private static boolean gameWaits() {
+        for (Player player : Game.players) {
+            if (player instanceof RemotePlayer && ((RemotePlayer) player).asking)
+                return true;
+        }
+        return false;
+    }
+
+    /** A question being asked, see query(): it opens a lost connection again itself */
+    private volatile boolean asking;
+
+    private synchronized void reopenIfLost() {
         if (restoring || killed || !hasJoined || comm == null || !comm.isDone())
             return;
         debug("Connection lost, opening the seat again");
