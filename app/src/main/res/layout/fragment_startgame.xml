@@ -632,9 +632,12 @@
                             android:minWidth="76dp"
                             android:text="@string/player" />
 
+                        <!-- As high as the chosen player needs: a computer player has a line on how it plays -->
                         <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer2"
-                            style="@style/Option.Value" />
+                            style="@style/Option.Value"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
 
                     </LinearLayout>
 
@@ -650,7 +653,9 @@
 
                         <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer3"
-                            style="@style/Option.Value" />
+                            style="@style/Option.Value"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
 
                     </LinearLayout>
 
@@ -666,7 +671,9 @@
 
                         <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer4"
-                            style="@style/Option.Value" />
+                            style="@style/Option.Value"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
 
                     </LinearLayout>
 
@@ -682,7 +689,9 @@
 
                         <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer5"
-                            style="@style/Option.Value" />
+                            style="@style/Option.Value"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
 
                     </LinearLayout>
 
@@ -698,7 +707,9 @@
 
                         <com.mehtank.androminion.ui.PlayerSpinner
                             android:id="@+id/spPlayer6"
-                            style="@style/Option.Value" />
+                            style="@style/Option.Value"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
 
                     </LinearLayout>
 
