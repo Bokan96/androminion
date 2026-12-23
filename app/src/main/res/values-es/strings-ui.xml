@@ -376,10 +376,8 @@
     <string name="pile_deck">Mazo (%1$s)</string>
     <string name="pile_discard">Pila de descartes (%1$s)</string>
     <string name="pile_trash">Eliminadas (%1$s)</string>
-    <string name="pile_all">Todas tus cartas (%1$s)</string>
+    <string name="pile_all">Todas las cartas (%1$s)</string>
     <string name="pile_deck_discard">Mazo y pila de descartes (%1$s)</string>
-    <string name="pile_show_all">Todas las cartas</string>
-    <string name="pile_show_piles">Mazo, descartes y mano</string>
     <string name="pile_hand">Mano (%1$s)</string>
     <string name="pile_player">%1$s: todas sus cartas (%2$s)</string>
     <string name="close_log">Cerrar registro</string>

@@ -304,10 +304,8 @@
     <string name="pile_deck">Nachziehstapel (%1$s)</string>
     <string name="pile_discard">Ablagestapel (%1$s)</string>
     <string name="pile_trash">Müll (%1$s)</string>
-    <string name="pile_all">Alle deine Karten (%1$s)</string>
+    <string name="pile_all">Alle Karten (%1$s)</string>
     <string name="pile_deck_discard">Nachzieh- und Ablagestapel (%1$s)</string>
-    <string name="pile_show_all">Alle Karten</string>
-    <string name="pile_show_piles">Nachzieh-, Ablagestapel und Hand</string>
     <string name="pile_hand">Hand (%1$s)</string>
     <string name="pile_player">%1$s: alle Karten (%2$s)</string>
     <string name="close_log">Logbuch schließen</string>

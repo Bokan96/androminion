@@ -211,10 +211,8 @@
     <string name="pile_deck">山札（%1$s）</string>
     <string name="pile_discard">捨て札（%1$s）</string>
     <string name="pile_trash">廃棄 (%1$s)</string>
-    <string name="pile_all">あなたの全カード (%1$s)</string>
+    <string name="pile_all">全カード（%1$s）</string>
     <string name="pile_deck_discard">山札と捨て札（%1$s）</string>
-    <string name="pile_show_all">全カード</string>
-    <string name="pile_show_piles">山札、捨て札、手札</string>
     <string name="pile_hand">手札（%1$s）</string>
     <string name="pile_player">%1$s：全カード (%2$s)</string>
     <string name="close_log">ログを閉じる</string>

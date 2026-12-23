@@ -496,14 +496,16 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         deckButton.setOnClickListener(v -> showDeckAndDiscard());
         trashButton = (TextView) findViewById(R.id.trashPile);
         trashButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_trash, trashPile.length), trashPile).show());
-        // A tap on a player's row shows all of their cards
+        // A tap on a player's row shows all of their cards; your own, as the pile icon does
         players.setOnRowClickListener(player -> {
             if (player >= allCards.length || allCards[player] == null || allCards[player].length == 0)
                 return;
+            if (player == viewer) {
+                showDeckAndDiscard();
+                return;
+            }
             int[] cards = allCards[player];
-            String title = player == viewer ? getContext().getString(R.string.pile_all, cards.length)
-                    : getContext().getString(R.string.pile_player, players.getItem(player).name, cards.length);
-            new PileDialog(top, title, cards).show();
+            new PileDialog(top, getContext().getString(R.string.pile_player, players.getItem(player).name, cards.length), cards).show();
         });
         for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins })
             turnBar.findViewById(id).setOnClickListener(this::showCounterTip);
@@ -799,26 +801,29 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         showPile(trashButton, trash.length, R.string.pile_trash);
     }
 
-    /** Your deck and your discard pile, each in its own part, and a button for all your cards, see the player rows */
+    /**
+     * All your cards under a framed title; a tap on it splits them into your deck, your discard pile and your hand,
+     * leaving out the empty ones, see PileDialog.splittable()
+     */
     private void showDeckAndDiscard() {
         Context context = getContext();
         if (myDeck.length + myDiscard.length + myHandCards.length == 0)
             return;
-        // Deck and discard pile always, an empty one with an empty row, so the list keeps its shape; then the hand
-        List<PileDialog.Section> piles = new ArrayList<PileDialog.Section>();
-        piles.add(new PileDialog.Section(context.getString(R.string.pile_deck, myDeck.length), myDeck));
-        piles.add(new PileDialog.Section(context.getString(R.string.pile_discard, myDiscard.length), myDiscard));
-        if (myHandCards.length > 0)
-            piles.add(new PileDialog.Section(context.getString(R.string.pile_hand, myHandCards.length), myHandCards));
+        List<PileDialog.Section> parts = new ArrayList<PileDialog.Section>();
+        parts.add(new PileDialog.Section(context.getString(R.string.pile_deck, myDeck.length), myDeck));
+        parts.add(new PileDialog.Section(context.getString(R.string.pile_discard, myDiscard.length), myDiscard));
+        parts.add(new PileDialog.Section(context.getString(R.string.pile_hand, myHandCards.length), myHandCards));
         int[] all = viewer < allCards.length ? allCards[viewer] : null;
         if (all == null || all.length == 0) {
-            new PileDialog(top, piles, null, null, null).show();
+            List<PileDialog.Section> shown = new ArrayList<PileDialog.Section>();
+            for (PileDialog.Section part : parts) {
+                if (part.cards.length > 0)
+                    shown.add(part);
+            }
+            new PileDialog(top, shown).show();
             return;
         }
-        List<PileDialog.Section> everything = Collections.singletonList(
-                new PileDialog.Section(context.getString(R.string.pile_all, all.length), all));
-        new PileDialog(top, piles, context.getString(R.string.pile_show_all), everything,
-                context.getString(R.string.pile_show_piles)).show();
+        PileDialog.splittable(top, context.getString(R.string.pile_all, all.length), all, parts).show();
     }
 
     private void showPile(TextView button, int count, int description) {

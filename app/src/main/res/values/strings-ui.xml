@@ -47,7 +47,7 @@
 		* The host can continue a network game later with the same people. <br>
 		* A shorter main menu: the buttons for playing, and a row of tiles for the rest. <br>
 		* Choose players in a window: computer players in two columns, the hardest first. A long press shows how one plays. <br>
-		* Deck and discard pile are one icon. A tap shows them with your hand, or all your cards. <br>
+		* Deck and discard pile are one icon. A tap shows all your cards; tap the title to split them into deck, discard pile and hand. <br>
 		* A pile dips slightly when someone buys from it. <br>
 		* A selected pile\'s picture pans more calmly. <br>
 		<h3>Version 11.3b</h3>
@@ -441,10 +441,8 @@
     <string name="pile_deck">Deck (%1$s)</string>
     <string name="pile_discard">Discard pile (%1$s)</string>
     <string name="pile_trash">Trash (%1$s)</string>
-    <string name="pile_all">All your cards (%1$s)</string>
+    <string name="pile_all">All cards (%1$s)</string>
     <string name="pile_deck_discard">Deck and discard pile (%1$s)</string>
-    <string name="pile_show_all">All cards</string>
-    <string name="pile_show_piles">Deck, discard pile and hand</string>
     <string name="pile_hand">Hand (%1$s)</string>
     <string name="pile_player">%1$s: all cards (%2$s)</string>
     <string name="close_log">Close log</string>
