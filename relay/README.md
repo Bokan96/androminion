@@ -1,0 +1,45 @@
+# Androminion relay
+
+Network games between phones on different networks go through this relay. The game runs on the host's phone; the relay only passes each game's frames on between the host and its guests, without reading them. On the same Wi-Fi, phones connect directly and don't use the relay.
+
+It is a Cloudflare Worker with one Durable Object per room, on Cloudflare's free plan.
+
+## How it works
+
+- `POST /rooms` makes a room and returns `{ code, token }`: a 6-character code from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` (no 0/O, no 1/I) and a secret token for the host.
+- The host connects with a WebSocket to `/rooms/<code>/host?token=<token>`, each guest to `/rooms/<code>/join` (at most 8 guests).
+- Host to guest: `[int32 guest id][frame]`. Guest to host: the relay puts the guest's id in front. Guests joining and leaving are text messages to the host.
+- The Durable Object uses the WebSocket hibernation API, so a waiting room costs nothing.
+- When the host leaves, its guests are closed with code 4001. A room ends 10 minutes after its host has left, or 12 hours after it was made.
+
+## Free plan
+
+The Workers Free plan includes SQLite-backed Durable Objects: 100,000 requests a day. Incoming WebSocket messages count as one request per 20 messages.
+
+Measured: one game of three people on three phones and one computer player, with random choices, sent at most about 10,600 messages into the relay. That is roughly 550 requests, so about 180 such games a day fit into the free plan. Connections and new rooms add a few requests per game. When the limit is reached, new rooms fail until the next day; games on the same Wi-Fi don't need the relay.
+
+## Deploy
+
+In this folder, once:
+
+```
+npm install
+npx wrangler login     # opens the browser: allow Wrangler to use your Cloudflare account
+npx wrangler deploy    # prints https://androminion-relay.<your subdomain>.workers.dev
+```
+
+Then put that address into `local.properties` at the top of the repository, and build the app again:
+
+```
+relay.url=https://androminion-relay.<your subdomain>.workers.dev
+```
+
+Without `relay.url` the app has no internet option, only games on the same network.
+
+## Testing on this PC
+
+```
+npx wrangler dev --port 8787 --ip 127.0.0.1
+```
+
+The emulator reaches it at `http://10.0.2.2:8787`: set `relay.debug.url=http://10.0.2.2:8787` in `local.properties`. Only debug builds may use plain HTTP to that address, see `app/src/debug`.

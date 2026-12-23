@@ -1,5 +1,34 @@
 # Changelog
 
+## 11.4b (2026-12-23)
+
+Network play: people on other phones, on the same Wi-Fi or over the internet, for free. Tested with 52 whole games through the network code (half of them with a connection cut in the middle, all ended), 4 through the live relay, two emulators, and 270 saved games continued identically.
+
+### Added
+- **Network games:** on the start screen, "Person on another phone" for players 2 to 6, together with computer players. Each person plays on their own phone, so a game has either people on this phone or people on other phones.
+- **The host's lobby**, after Start game: how the others join, the players (computer players included), and Start once everyone has joined.
+  - On the same Wi-Fi, the others' Join screen finds the game by itself, also on a phone's hotspot without internet.
+  - Otherwise they join by address, or over the internet with a 6-letter code that Share sends.
+- **Join a game** in the main menu: games found on this Wi-Fi, a code, or an address.
+- **Over the internet** through a small relay on Cloudflare's free plan (`relay/`, see its README). The host's phone runs the game; the relay only passes it on. The app gets the relay's address from `relay.url` in `local.properties`; without it, there is no internet option.
+- **Lost connections:**
+  - A phone that loses its connection makes it again by itself, and the others see a notice saying whom they are waiting for.
+  - Someone whose app was closed joins again under the same name and gets the table at once.
+- **When the host leaves**, the game ends for everyone with a message; after the final score, guests keep looking at it. The host can Continue the game later, and the lobby then waits for the same people.
+- While hosting, a notification keeps the game running when the host switches apps. In network games every phone keeps its screen on.
+- All new texts in nine languages.
+
+### Changed
+- In network games there is no Undo, Restart or Replay, which would undo the others' choices.
+- **Connections between the app and its engine only accept the game's own data:** anything else closes the connection.
+- With one person on a device, the log shows that person's drawn cards also when others play on other phones.
+
+### Fixed
+- **A seat whose connection was lost** opens again at once, not only at the next event of the game.
+  - A question now waits until its person is back.
+  - The error of an old connection no longer breaks the new one.
+- **After continuing a saved game**, the people who weren't being asked saw an empty table until the next event.
+
 ## 11.3b (2026-12-21)
 
 A bug hunt: 1,875 games between computer players in every expansion (0 crashes), 450 saved games continued in another process (all identical), and the newest features on the emulator.
