@@ -3,7 +3,6 @@ package com.mehtank.androminion.ui;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -23,8 +22,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.CardGroup;
-import com.vdom.comms.MyCard;
 
 /**
  * Cards over the darkened game, each card once with its number, in one or more sections such as a player's cards or
@@ -203,42 +200,9 @@ class PileDialog extends Dialog {
         }
 
         // The same card is shown once, in the order the engine sent them
-        Map<Integer, Integer> counts = new LinkedHashMap<Integer, Integer>();
-        for (int card : cards) {
-            Integer count = counts.get(card);
-            counts.put(card, count == null ? 1 : count + 1);
-        }
-
-        int columns = context.getResources().getInteger(R.integer.columns_squares);
         DisplayMetrics screen = context.getResources().getDisplayMetrics();
         int width = Math.min(screen.widthPixels - dp(32), dp(MAX_WIDTH_DP));
-        int gap = context.getResources().getDimensionPixelSize(R.dimen.margin_cards);
-        int tileWidth = (width - (columns - 1) * gap) / columns;
-
-        CardGroup group = new CardGroup(context, true).setLayout(CardView.getSmallPileLayout(context, false));
-        LinearLayout row = null;
-        boolean first = true;
-        for (Map.Entry<Integer, Integer> entry : counts.entrySet()) {
-            if (row == null || row.getChildCount() == columns) {
-                row = new LinearLayout(context);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                row.setGravity(Gravity.CENTER_HORIZONTAL);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.topMargin = first ? dp(16) : gap;
-                first = false;
-                content.addView(row, lp);
-            }
-            MyCard card = GameTableViews.intToMyCard(entry.getKey());
-            final CardView view = new CardView(context, group, card);
-            view.getState().onTable = true; // shows the number like on a pile
-            view.setCountLeft(entry.getValue());
-            view.hideCost();
-            view.setOnClickListener(v -> view.onLongClick(view)); // the details
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(tileWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = row.getChildCount() == 0 ? 0 : gap;
-            row.addView(view, lp);
-            tiles.add(view);
-        }
+        tiles.addAll(CardTiles.addRows(context, content, CardTiles.count(cards), width, dp(16)));
     }
 
     private boolean animationsOn() {

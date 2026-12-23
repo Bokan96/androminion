@@ -25,6 +25,12 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
   - Then People: "Person (local)", formerly "Person", and "Person (online)" for someone on another phone. None comes last.
   - The field of a chosen computer player shows how it plays, and a long press in the window shows it before choosing.
 - **One pile icon:** the deck and discard pile are one icon in the top bar, with the number of their cards together. A tap opens all your cards (deck, discard pile, hand and in play) under a framed title, "All cards". A tap on the title splits them into deck, discard pile and hand, leaving out the empty ones, and the cards slide to their places. Another tap puts them together again, and the title stays in the same place. A tap on your own player row opens the same list.
+- **Game over:** "Game over" is in the middle of the top bar. A tap anywhere in a player's box, or on Card counts, selects that player:
+  - the box opens with where the points come from and all the player's cards as small tiles;
+  - the board shows the player's numbers of each card;
+  - the other boxes close.
+
+  Another tap closes it again.
 - **A pile whose number goes down dips slightly, and its number pops**, when anyone buys or gains a card from it. Not when a saved game is continued, nor when the system turns animations off.
 - In the Images style, a selected pile's picture comes less close (1.14 times instead of 1.25) and pans more slowly (6 seconds instead of 4).
 - In network games there is no Undo, Restart or Replay, which would undo the others' choices.

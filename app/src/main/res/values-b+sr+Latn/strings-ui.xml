@@ -49,6 +49,7 @@
 		* Igrači se biraju u prozoru: računarski igrači u dve kolone, najjači prvi. Dugi pritisak pokazuje kako neko igra. <br>
 		* Špil i odbačene karte su jedna ikonica. Dodir pokazuje sve vaše karte; dodir na naslov ih deli na špil, odbačene karte i ruku. <br>
 		* Gomila se blago spusti kad neko kupi kartu iz nje. <br>
+		* Kraj igre: dodir na okvir igrača pokazuje bodove i sve karte tog igrača. <br>
 		* Slika izabrane gomile se pomera mirnije. <br>
 		<h3>Verzija 11.3b</h3>
 		* Četiri nova računarska igrača: Bill, Vera, Otto i Gus, i red o tome kako svako igra. <br>

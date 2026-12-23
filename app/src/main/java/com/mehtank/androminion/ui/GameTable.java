@@ -141,7 +141,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     Achievements achievements;
     CardAnimator animator;
 
-    ArrayList<ToggleButton> showCardsButtons = new ArrayList<ToggleButton>();
+    /** The players' boxes on the game-over screen, see selectFinal() */
+    private final ArrayList<FinalView> finalViews = new ArrayList<FinalView>();
     
     long gameTime = 0;
     long lastTimeClockStarted = 0;
@@ -451,7 +452,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         deckStatus.setEnabled(true);
 
         actionText = (TextView) findViewById(R.id.actionText);
-        showCardsButtons.clear();
+        finalViews.clear();
     }
 
     public GameTable(Context context) {
@@ -720,6 +721,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         closeLog();
         gameOver.setVisibility(GONE);
         gameOver.removeAllViews(); // FIX: After playing two games in a row, winners of both games are displayed without this fix.
+        finalViews.clear();
         gameOverScroll.setVisibility(GONE);
         gameOverShown = false;
         showBottomBar();
@@ -781,8 +783,25 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /** Shows a text in the top bar instead of what is left of the turn. */
+    /** Pads the title so that its text is in the middle of the screen: as much on one side as the other side takes */
+    private final View.OnLayoutChangeListener centerTitle = (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+        int[] place = new int[2];
+        v.getLocationOnScreen(place);
+        int screen = v.getRootView().getWidth();
+        int before = place[0], after = screen - place[0] - v.getWidth();
+        int padLeft = Math.max(0, after - before), padRight = Math.max(0, before - after);
+        if (v.getPaddingLeft() != padLeft || v.getPaddingRight() != padRight)
+            v.post(() -> v.setPadding(padLeft, 0, padRight, 0));
+    };
+
     private void showTitle(String title) {
-        ((TextView) turnBar.findViewById(R.id.turnTitle)).setText(title);
+        final TextView titleView = (TextView) turnBar.findViewById(R.id.turnTitle);
+        titleView.setText(title);
+        // In the middle of the screen, not of the space left of the log button and the menu: see centerTitle
+        titleView.setGravity(Gravity.CENTER);
+        titleView.removeOnLayoutChangeListener(centerTitle);
+        titleView.addOnLayoutChangeListener(centerTitle);
+        titleView.requestLayout();
         for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.myDeck, R.id.trashPile })
             turnBar.findViewById(id).setVisibility(GONE);
         findViewById(R.id.turnEffects).setVisibility(GONE);
@@ -1539,7 +1558,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                                      gs.handSizes[gs.whoseTurn], won, Strings.getPoints(extras));
         lp.bottomMargin = (int) (8 * getResources().getDisplayMetrics().density);
         fv.setLayoutParams(lp);
-        showCardsButtons.add(fv.showCards);
+        finalViews.add(fv);
         // Best player first
         int position = 0;
         while (position < gameOver.getChildCount() && !fv.isBetterThan((FinalView) gameOver.getChildAt(position)))
@@ -1572,10 +1591,19 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOverScroll.requestLayout();
     }
 
-    void uncheckAllShowCardsButtons() {
-        for (ToggleButton t : showCardsButtons)
-            t.setChecked(false);
-        setSupplySizes(this.lastSupplySizes, this.lastEmbargos, this.lastPileVpTokens, this.lastPileDebtTokens, this.lastPileTradeRouteTokens, this.lastTokens, this.lastPerPlayerTokens);
+    /**
+     * A player's box on the game-over screen was tapped: it opens with the player's points and cards, the board shows
+     * their numbers of each card, and the other boxes close. A second tap closes it, and the board shows the piles.
+     */
+    void selectFinal(FinalView chosen) {
+        boolean select = !chosen.isOpen();
+        for (FinalView fv : finalViews)
+            fv.setOpen(select && fv == chosen);
+        if (select)
+            chosen.showOnBoard();
+        else
+            setSupplySizes(this.lastSupplySizes, this.lastEmbargos, this.lastPileVpTokens, this.lastPileDebtTokens, this.lastPileTradeRouteTokens, this.lastTokens, this.lastPerPlayerTokens);
+        fitScores();
     }
 
     /**
