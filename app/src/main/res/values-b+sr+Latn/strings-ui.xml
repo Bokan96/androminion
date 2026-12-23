@@ -45,6 +45,8 @@
 		* „Pridruži se igri” u glavnom meniju. <br>
 		* Prekinuta veza se sama ponovo uspostavlja, a u partiju koja traje možete ponovo da se pridružite. <br>
 		* Domaćin može kasnije da nastavi mrežnu partiju sa istim igračima. <br>
+		* Kraći glavni meni: dugmad za igru, a ostalo u redu pločica. <br>
+		* Spiskovi igrača su grupisani: računarski igrači i osobe (lokalno ili onlajn). <br>
 		<h3>Verzija 11.3b</h3>
 		* Četiri nova računarska igrača: Bill, Vera, Otto i Gus, i red o tome kako svako igra. <br>
 		* Redovi igrača pokazuju karte u ruci, sve karte i bodove, poravnate u kolonama. <br>
@@ -161,7 +163,7 @@
     <string name="card_set_no_shelters">Bez Skloništa</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="none_game_start">Niko</string>
-    <string name="player_person">Osoba</string>
+    <string name="player_person">Osoba (lokalno)</string>
     <string name="name_taken">Ovo ime je već zauzeto.</string>
     <string name="pass_device">Uređaj preuzima %1$s</string>
     <string name="pass_device_tap">Dodirni da vidiš svoje karte</string>
@@ -393,7 +395,8 @@
 
     <!-- Network play -->
     <string name="join_menu">Pridruži se igri</string>
-    <string name="player_network_person">Osoba na drugom telefonu</string>
+    <string name="player_network_person">Osoba (onlajn)</string>
+    <string name="player_group_people">Osobe</string>
     <string name="network_one_per_phone">U mrežnoj igri svaka osoba igra na svom telefonu. Izaberite ili osobe na ovom telefonu ili osobe na drugim telefonima.</string>
     <string name="network_hosting_channel">Mrežna igra</string>
     <string name="network_hosting_title">Mrežna igra je u toku</string>

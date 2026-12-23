@@ -249,6 +249,13 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)",
 			"Bill (AI)", "Vera (AI)", "Otto (AI)", "Gus (AI)", Player.RANDOM_AI, };
 
+	/** The headings in the players' lists, see isGroup(): never chosen, never saved */
+	private static final String GROUP_COMPUTERS = "#computers", GROUP_PEOPLE = "#people";
+
+	private static boolean isGroup(String item) {
+		return GROUP_COMPUTERS.equals(item) || GROUP_PEOPLE.equals(item);
+	}
+
 	/** Seats of other people on this device are HUMANPLAYER, this and their name */
 	public static final String PERSON_PREFIX = HUMANPLAYER + ":";
 	private static final int MAX_NAME_LENGTH = 16;
@@ -633,7 +640,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		String player = getString(R.string.player);
 		((TextView) mView.findViewById(R.id.txtPlayer1)).setText(player + " 1");
 
-		ArrayList<String> players = new ArrayList<String>(Arrays.asList(PLAYERTYPES));
+		// Two groups with a heading each: the computer players with Random, and the people; then None
+		ArrayList<String> players = new ArrayList<String>();
+		players.add(GROUP_COMPUTERS);
+		players.addAll(Arrays.asList(PLAYERTYPES));
+		players.add(GROUP_PEOPLE);
 		players.add(HUMANPLAYER);
 		players.add(NetPlay.NETWORK_PLAYER);
 		players.add(getString(R.string.none_game_start));
@@ -644,11 +655,27 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			}
 
 			@Override
+			public boolean areAllItemsEnabled() {
+				return false;
+			}
+
+			@Override
+			public boolean isEnabled(int position) {
+				return !isGroup(getItem(position));
+			}
+
+			@Override
 			public View getDropDownView(int position, View convertView, ViewGroup parent) {
+				String item = getItem(position);
+				if (isGroup(item)) {
+					TextView group = convertView != null && convertView.getId() == R.id.playerGroup ? (TextView) convertView
+							: (TextView) LayoutInflater.from(parent.getContext()).inflate(R.layout.view_player_group, parent, false);
+					group.setText(GROUP_COMPUTERS.equals(item) ? R.string.win_loss_ai : R.string.player_group_people);
+					return group;
+				}
 				// Two lines: the name with the stars, and how a computer player plays
 				View view = convertView != null && convertView.getId() == R.id.playerChoice ? convertView
 						: LayoutInflater.from(parent.getContext()).inflate(R.layout.view_player_choice, parent, false);
-				String item = getItem(position);
 				TextView name = (TextView) view.findViewById(R.id.playerName);
 				name.setText(item);
 				translate(position, name);

@@ -49,7 +49,7 @@
         <string name="select_players">Выбор игроков</string>
         <string name="player">Игрок </string>
         <string name="none_game_start">Нет</string>
-        <string name="player_person">Человек</string>
+        <string name="player_person">Человек (локально)</string>
         <string name="name_taken">Это имя уже занято.</string>
         <string name="pass_device">Передайте устройство: %1$s</string>
         <string name="pass_device_tap">Нажмите, чтобы увидеть свои карты</string>
@@ -218,7 +218,8 @@
 
     <!-- Network play -->
     <string name="join_menu">Присоединиться к игре</string>
-    <string name="player_network_person">Человек на другом телефоне</string>
+    <string name="player_network_person">Человек (онлайн)</string>
+    <string name="player_group_people">Люди</string>
     <string name="network_one_per_phone">В сетевой игре каждый играет на своём телефоне. Выберите либо людей на этом телефоне, либо людей на других телефонах.</string>
     <string name="network_hosting_channel">Сетевая игра</string>
     <string name="network_hosting_title">Идёт сетевая игра</string>

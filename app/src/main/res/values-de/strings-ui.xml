@@ -162,7 +162,7 @@
 	<string name="card_set_shelters">Unterschlüpfe</string>
 	<string name="card_set_no_shelters">Keine Unterschlüpfe</string>
 	<string name="none_game_start">Keiner</string>
-	<string name="player_person">Person</string>
+	<string name="player_person">Person (lokal)</string>
 	<string name="name_taken">Dieser Name ist schon vergeben.</string>
 	<string name="pass_device">Gib das Gerät an %1$s weiter</string>
 	<string name="pass_device_tap">Tippen, um deine Karten zu zeigen</string>
@@ -331,7 +331,8 @@
 
     <!-- Network play -->
     <string name="join_menu">Spiel beitreten</string>
-    <string name="player_network_person">Person an einem anderen Handy</string>
+    <string name="player_network_person">Person (online)</string>
+    <string name="player_group_people">Personen</string>
     <string name="network_one_per_phone">Im Netzwerkspiel spielt jede Person an ihrem eigenen Handy. Wähle entweder Personen an diesem Handy oder an anderen Handys.</string>
     <string name="network_hosting_channel">Netzwerkspiel</string>
     <string name="network_hosting_title">Netzwerkspiel läuft</string>

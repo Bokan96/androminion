@@ -19,6 +19,12 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - All new texts in nine languages.
 
 ### Changed
+- **The main menu is shorter:** the big buttons are only for playing (Continue, Start Game, Join a game). Glossary, Statistics, Settings and About are four tiles with an icon in one row below them, and Exit is a quiet text button at the bottom.
+- **The players' lists on the start screen have two groups:**
+  - Computer players: the ten, then Random.
+  - People: "Person (local)", formerly "Person", and "Person (online)" for someone on another phone.
+
+  None comes last.
 - In network games there is no Undo, Restart or Replay, which would undo the others' choices.
 - **Connections between the app and its engine only accept the game's own data:** anything else closes the connection.
 - With one person on a device, the log shows that person's drawn cards also when others play on other phones.

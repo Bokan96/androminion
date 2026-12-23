@@ -173,7 +173,7 @@
     <string name="card_set_no_shelters">Sin Cobijos</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="none_game_start">Ninguno</string>
-    <string name="player_person">Persona</string>
+    <string name="player_person">Persona (local)</string>
     <string name="name_taken">Este nombre ya está en uso.</string>
     <string name="pass_device">Pasa el dispositivo a %1$s</string>
     <string name="pass_device_tap">Toca para ver tus cartas</string>
@@ -403,7 +403,8 @@
 
     <!-- Network play -->
     <string name="join_menu">Unirse a una partida</string>
-    <string name="player_network_person">Persona en otro móvil</string>
+    <string name="player_network_person">Persona (en línea)</string>
+    <string name="player_group_people">Personas</string>
     <string name="network_one_per_phone">En una partida en red, cada persona juega en su propio móvil. Elige personas en este móvil o personas en otros móviles.</string>
     <string name="network_hosting_channel">Partida en red</string>
     <string name="network_hosting_title">Partida en red en curso</string>

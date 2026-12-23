@@ -172,7 +172,7 @@
     <string name="card_set_no_shelters">Pas de Refuge</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="none_game_start">Aucun</string>
-    <string name="player_person">Personne</string>
+    <string name="player_person">Personne (locale)</string>
     <string name="name_taken">Ce nom est déjà pris.</string>
     <string name="pass_device">Passez l’appareil à %1$s</string>
     <string name="pass_device_tap">Touchez pour voir vos cartes</string>
@@ -400,7 +400,8 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
 
     <!-- Network play -->
     <string name="join_menu">Rejoindre une partie</string>
-    <string name="player_network_person">Personne sur un autre téléphone</string>
+    <string name="player_network_person">Personne (en ligne)</string>
+    <string name="player_group_people">Personnes</string>
     <string name="network_one_per_phone">Dans une partie en réseau, chaque personne joue sur son propre téléphone. Choisissez soit des personnes sur ce téléphone, soit des personnes sur d\'autres téléphones.</string>
     <string name="network_hosting_channel">Partie en réseau</string>
     <string name="network_hosting_title">Partie en réseau en cours</string>

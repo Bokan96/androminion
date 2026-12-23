@@ -45,6 +45,8 @@
 		* Join a game from the main menu. <br>
 		* A lost connection is made again by itself, and you can join a running game again. <br>
 		* The host can continue a network game later with the same people. <br>
+		* A shorter main menu: the buttons for playing, and a row of tiles for the rest. <br>
+		* The players\' lists are grouped: computer players, and people (local or online). <br>
 		<h3>Version 11.3b</h3>
 		* Four new computer players: Bill, Vera, Otto and Gus, and a line on how each one plays. <br>
 		* Player rows show cards in hand, all cards and points, lined up in columns. <br>
@@ -231,7 +233,7 @@
     <string name="card_set_no_shelters">No Shelters</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="none_game_start">None</string>
-    <string name="player_person">Person</string>
+    <string name="player_person">Person (local)</string>
     <string name="name_taken">This name is already taken.</string>
     <string name="pass_device">Pass the device to %1$s</string>
     <string name="pass_device_tap">Tap to show your cards</string>
@@ -463,7 +465,8 @@
 
     <!-- Network play -->
     <string name="join_menu">Join a game</string>
-    <string name="player_network_person">Person on another phone</string>
+    <string name="player_network_person">Person (online)</string>
+    <string name="player_group_people">People</string>
     <string name="network_one_per_phone">In a network game each person plays on their own phone. Choose either people on this phone or people on other phones.</string>
     <string name="network_hosting_channel">Network game</string>
     <string name="network_hosting_title">Network game in progress</string>

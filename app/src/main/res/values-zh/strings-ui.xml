@@ -85,7 +85,7 @@
     <string name="card_set_no_shelters">没有避难所</string>
     <string name="card_set_card_options">%1$s（%2$s）</string>
     <string name="none_game_start">不使用</string>
-    <string name="player_person">真人</string>
+    <string name="player_person">真人（本地）</string>
     <string name="name_taken">这个名字已被使用。</string>
     <string name="pass_device">请把设备交给 %1$s</string>
     <string name="pass_device_tap">点击查看你的牌</string>
@@ -245,7 +245,8 @@
 
     <!-- Network play -->
     <string name="join_menu">加入游戏</string>
-    <string name="player_network_person">另一部手机上的人</string>
+    <string name="player_network_person">真人（在线）</string>
+    <string name="player_group_people">真人</string>
     <string name="network_one_per_phone">在网络游戏中，每个人都用自己的手机玩。请选择本机上的人，或其他手机上的人。</string>
     <string name="network_hosting_channel">网络游戏</string>
     <string name="network_hosting_title">网络游戏进行中</string>

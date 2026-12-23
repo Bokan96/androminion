@@ -139,6 +139,34 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <!-- The main menu's tiles: an icon over a short label, four in a row. Long labels get smaller to fit. -->
+    <style name="Widget.Tabletop.MenuTile" parent="Widget.Tabletop.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginLeft">4dp</item>
+        <item name="android:layout_marginRight">4dp</item>
+        <item name="android:minHeight">76dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">13sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">9sp</item>
+        <item name="autoSizeMaxTextSize">13sp</item>
+    </style>
+
+    <!-- A quiet button without a frame, such as Exit in the main menu -->
+    <style name="Widget.Tabletop.Button.Text">
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:textColor">?attr/tableMutedTextColor</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+    </style>
+
     <!-- A button that stays on, with a gold edge -->
     <style name="Widget.Tabletop.Toggle" parent="Widget.AppCompat.Button">
         <item name="android:background">@drawable/button_toggle</item>

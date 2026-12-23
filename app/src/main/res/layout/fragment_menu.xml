@@ -66,43 +66,49 @@
             android:onClick="onClickJoin"
             android:text="@string/join_menu" />
 
-        <Button
-            android:id="@+id/but_glossary"
+        <!-- Everything that isn't playing: one row of tiles with an icon and a short label -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:onClick="onClickGlossary"
-            android:text="@string/glossary_menu" />
+            android:layout_marginTop="28dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal" >
 
-        <Button
-            android:id="@+id/but_stats"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:onClick="onClickStats"
-            android:text="@string/stats_menu" />
+            <Button
+                android:id="@+id/but_glossary"
+                style="@style/Widget.Tabletop.MenuTile"
+                android:drawableTop="@drawable/ic_menu_glossary"
+                android:onClick="onClickGlossary"
+                android:text="@string/glossary_menu" />
 
-        <Button
-            android:id="@+id/but_settings"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:onClick="onClickSettings"
-            android:text="@string/settings_menu" />
+            <Button
+                android:id="@+id/but_stats"
+                style="@style/Widget.Tabletop.MenuTile"
+                android:drawableTop="@drawable/ic_menu_stats"
+                android:onClick="onClickStats"
+                android:text="@string/stats_menu" />
 
-        <Button
-            android:id="@+id/but_about"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:onClick="onClickAbout"
-            android:text="@string/about_menu" />
+            <Button
+                android:id="@+id/but_settings"
+                style="@style/Widget.Tabletop.MenuTile"
+                android:drawableTop="@drawable/ic_menu_settings"
+                android:onClick="onClickSettings"
+                android:text="@string/settings_menu" />
+
+            <Button
+                android:id="@+id/but_about"
+                style="@style/Widget.Tabletop.MenuTile"
+                android:drawableTop="@drawable/ic_menu_about"
+                android:onClick="onClickAbout"
+                android:text="@string/about_menu" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/but_exit"
-            android:layout_width="match_parent"
+            style="@style/Widget.Tabletop.Button.Text"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="20dp"
             android:onClick="onClickExit"
             android:text="@string/exit_menu" />
     </LinearLayout>

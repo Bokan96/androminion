@@ -48,7 +48,7 @@
 	<string name="select_players">Aantal spelers</string>
 	<string name="player">Speler </string>
 	<string name="none_game_start">Geen</string>
-	<string name="player_person">Persoon</string>
+	<string name="player_person">Persoon (lokaal)</string>
 	<string name="name_taken">Deze naam is al in gebruik.</string>
 	<string name="pass_device">Geef het apparaat aan %1$s</string>
 	<string name="pass_device_tap">Tik om je kaarten te zien</string>
@@ -221,7 +221,8 @@
 
     <!-- Network play -->
     <string name="join_menu">Meedoen met een spel</string>
-    <string name="player_network_person">Persoon op een andere telefoon</string>
+    <string name="player_network_person">Persoon (online)</string>
+    <string name="player_group_people">Personen</string>
     <string name="network_one_per_phone">In een netwerkspel speelt iedereen op zijn eigen telefoon. Kies personen op deze telefoon of personen op andere telefoons.</string>
     <string name="network_hosting_channel">Netwerkspel</string>
     <string name="network_hosting_title">Netwerkspel bezig</string>
