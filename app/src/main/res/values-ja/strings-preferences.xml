@@ -67,4 +67,18 @@
     </string-array>
     <string name="old_rules_pref_title">カードの旧ルール</string>
     <string name="old_rules_pref_summary">初版のルール：仮面舞踏会、鉱山、金貸し、玉座の間、支配、シャッフル</string>
+    <!-- Options of the card styles, see settings.xml -->
+    <string name="settings_cards">カード</string>
+    <string name="style_options_title">%1$sのオプション</string>
+    <string name="minimal_icons_pref_title">カードのアイコン</string>
+    <string name="minimal_icons_pref_summary">各カードの効果をサプライにも表示</string>
+    <string name="one_line_names_pref_title">名前を1行で表示</string>
+    <string name="one_line_names_pref_summary">長い名前を2行にしない</string>
+    <string name="scroll_names_pref_title">名前のスクロール</string>
+    <string name="scroll_names_pref_on">長い名前がときどき動いて続きを表示</string>
+    <string name="scroll_names_pref_off">長い名前は…で省略</string>
+    <string name="pan_pictures_pref_title">画像の動き</string>
+    <string name="pan_pictures_pref_summary">選択した山の画像がゆっくり動く</string>
+    <string name="hand_icons_pref_title">手札のアイコン</string>
+    <string name="hand_icons_pref_summary">手札と場のカードに効果を表示</string>
 </resources>

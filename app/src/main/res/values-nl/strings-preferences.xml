@@ -34,4 +34,18 @@
     <string name="showenglishnames_pref_title">Toon Engelse namen</string>
     <string name="showenglishnames_pref_summary">Toon de Engelse naam van een kaart tussen haakjes (nutteloos bij Engelse taal)</string>
 
+    <!-- Options of the card styles, see settings.xml -->
+    <string name="settings_cards">Kaarten</string>
+    <string name="style_options_title">Opties voor %1$s</string>
+    <string name="minimal_icons_pref_title">Kaartpictogrammen</string>
+    <string name="minimal_icons_pref_summary">Wat elke kaart geeft, ook op de stapels</string>
+    <string name="one_line_names_pref_title">Namen op één regel</string>
+    <string name="one_line_names_pref_summary">Lange namen nemen geen tweede regel</string>
+    <string name="scroll_names_pref_title">Bewegende namen</string>
+    <string name="scroll_names_pref_on">Lange namen schuiven af en toe om de rest te tonen</string>
+    <string name="scroll_names_pref_off">Lange namen eindigen op …</string>
+    <string name="pan_pictures_pref_title">Bewegende afbeelding</string>
+    <string name="pan_pictures_pref_summary">De afbeelding van de gekozen stapel beweegt langzaam</string>
+    <string name="hand_icons_pref_title">Pictogrammen op je kaarten</string>
+    <string name="hand_icons_pref_summary">Wat een kaart geeft, op de kaarten in je hand en in het spel</string>
 </resources>

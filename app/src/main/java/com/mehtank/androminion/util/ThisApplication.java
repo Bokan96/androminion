@@ -27,7 +27,13 @@ public class ThisApplication extends Application
 		SharedPreferences.Editor edit = prefs.edit();
 		String style = prefs.getString("viewstyle", null);
 		if ("viewstyle-classic".equals(style) || "viewstyle-simple".equals(style))
-			edit.putString("viewstyle", CardImages.isAvailable(this) ? "viewstyle-images" : "viewstyle-condensed");
+			style = CardImages.isAvailable(this) ? "viewstyle-images" : "viewstyle-condensed";
+		if ("viewstyle-condensed".equals(style)) { // now Minimal with the card icons, see CardView.getStyle()
+			style = "viewstyle-minimal";
+			edit.putBoolean("minimal_icons", true);
+		}
+		if (style != null)
+			edit.putString("viewstyle", style);
 		if ("androminion-light-darkbar".equals(prefs.getString("theme", null)))
 			edit.putString("theme", "androminion-light");
 		if (prefs.getBoolean("quick_play", false))

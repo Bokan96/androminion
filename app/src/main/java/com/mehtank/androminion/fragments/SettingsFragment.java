@@ -34,6 +34,7 @@ import androidx.preference.PreferenceGroupAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.ui.CardStylePreference;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.GameOptions;
@@ -67,7 +68,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.settings, rootKey);
         removeIconSpace(getPreferenceScreen());
-        removeStyleWithoutImages();
+        adjustStyles();
 
         // The screen that is open has to change, too
         for (String key : new String[] { "theme", "userlang" }) {
@@ -133,20 +134,70 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         }
     }
 
-    /** The card images aren't part of the source code, so the app can be built without them. */
-    private void removeStyleWithoutImages() {
+    /**
+     * Condensed is no style of its own any more, but Minimal with the card icons, see CardView.getStyle(). The card
+     * images aren't part of the source code, so the app can be built without them, and then there is no Images style.
+     */
+    private void adjustStyles() {
         ListPreference styles = findPreference("viewstyle");
-        if (styles == null || CardImages.isAvailable(requireContext()))
+        if (styles == null)
             return;
+        boolean images = CardImages.isAvailable(requireContext());
         List<CharSequence> names = new ArrayList<>(Arrays.asList(styles.getEntries()));
         List<CharSequence> keys = new ArrayList<>(Arrays.asList(styles.getEntryValues()));
-        int images = keys.indexOf("viewstyle-images");
-        names.remove(images);
-        keys.remove(images);
+        for (String hidden : images ? new String[] { "viewstyle-condensed" } : new String[] { "viewstyle-condensed", "viewstyle-images" }) {
+            int index = keys.indexOf(hidden);
+            names.remove(index);
+            keys.remove(index);
+        }
         styles.setEntries(names.toArray(new CharSequence[0]));
         styles.setEntryValues(keys.toArray(new CharSequence[0]));
-        if ("viewstyle-images".equals(styles.getValue()))
-            styles.setValue("viewstyle-condensed"); // that's how the cards look without images
+        if (!keys.contains(styles.getValue())) { // that's how the cards look without images
+            getPreferences().edit().putBoolean("minimal_icons", true).apply();
+            styles.setValue("viewstyle-minimal");
+        }
+
+        showStyleOptions(styles, styles.getValue(), getPreferences().getBoolean("one_line_names", false));
+        styles.setOnPreferenceChangeListener((p, value) -> {
+            showStyleOptions(styles, value.toString(), getPreferences().getBoolean("one_line_names", false));
+            return true;
+        });
+        Preference oneLine = findPreference("one_line_names");
+        oneLine.setOnPreferenceChangeListener((p, value) -> {
+            showStyleOptions(styles, styles.getValue(), (Boolean) value);
+            showStyleExamples(styles);
+            return true;
+        });
+        for (String key : new String[] { "minimal_icons", "scroll_names" }) {
+            findPreference(key).setOnPreferenceChangeListener((p, value) -> {
+                showStyleExamples(styles);
+                return true;
+            });
+        }
+    }
+
+    /**
+     * Only the options of the chosen card style are shown, under its name, and Scrolling names only with names on one
+     * line. The style with the rules has none.
+     */
+    private void showStyleOptions(ListPreference styles, String style, boolean oneLine) {
+        boolean minimal = "viewstyle-minimal".equals(style);
+        boolean images = "viewstyle-images".equals(style);
+        Preference options = findPreference("style_options");
+        int index = styles.findIndexOfValue(style);
+        options.setVisible(minimal || images);
+        if (index >= 0)
+            options.setTitle(getString(R.string.style_options_title, styles.getEntries()[index]));
+        findPreference("minimal_icons").setVisible(minimal);
+        findPreference("one_line_names").setVisible(minimal);
+        findPreference("scroll_names").setVisible(minimal && oneLine);
+        findPreference("pan_pictures").setVisible(images);
+        findPreference("hand_icons").setVisible(images);
+    }
+
+    /** The examples of the styles show an option once it is saved, after its change listener */
+    private void showStyleExamples(ListPreference styles) {
+        getListView().post(() -> ((CardStylePreference) styles).refresh());
     }
 
     @Override

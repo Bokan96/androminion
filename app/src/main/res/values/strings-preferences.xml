@@ -109,4 +109,18 @@
 	<string name="disable_ai_pref_summary">AI players do nothing on their turns</string>
 	<string name="start_guilds_coin_tokens_pref_title">Coffers</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Start with 99 Coin tokens in your Coffers</string>
+	<!-- Options of the card styles, see settings.xml -->
+	<string name="settings_cards">Cards</string>
+	<string name="style_options_title">Options for %1$s</string>
+	<string name="minimal_icons_pref_title">Card icons</string>
+	<string name="minimal_icons_pref_summary">What each card gives, also on the piles</string>
+	<string name="one_line_names_pref_title">Names on one line</string>
+	<string name="one_line_names_pref_summary">Long names don\'t take a second line</string>
+	<string name="scroll_names_pref_title">Scrolling names</string>
+	<string name="scroll_names_pref_on">Long names slide now and then to show the rest</string>
+	<string name="scroll_names_pref_off">Long names end with …</string>
+	<string name="pan_pictures_pref_title">Moving picture</string>
+	<string name="pan_pictures_pref_summary">The picture of the selected pile pans slowly</string>
+	<string name="hand_icons_pref_title">Icons on your cards</string>
+	<string name="hand_icons_pref_summary">What a card gives, on the cards in hand and in play</string>
 </resources>

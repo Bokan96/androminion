@@ -42,6 +42,11 @@
             android:entries="@array/theme_names"
             android:entryValues="@array/theme_keys"
             android:defaultValue="@string/pref_theme_default" />
+        <SwitchPreferenceCompat
+            android:key="show_statusbar"
+            android:title="@string/show_statusbar_pref_title"
+            android:summary="@string/show_statusbar_pref_summary"
+            android:defaultValue="true" />
         <com.mehtank.androminion.ui.CardStylePreference
             android:key="viewstyle"
             android:layout="@layout/preference_card_style"
@@ -49,28 +54,59 @@
             android:entries="@array/viewstyle_names"
             android:entryValues="@array/viewstyle_keys"
             android:defaultValue="@string/pref_viewstyle_default" />
-        <ListPreference
-            android:key="showimages"
-            android:title="@string/showimages_pref_title"
-            android:summary="%s"
-            android:entries="@array/showimages_names"
-            android:entryValues="@array/showimages_keys"
-            android:defaultValue="@string/showimages_pref_default" />
-        <SwitchPreferenceCompat
-            android:key="wikilink"
-            android:title="@string/wikilink_pref_title"
-            android:summary="@string/wikilink_pref_summary"
-            android:defaultValue="false" />
-        <SwitchPreferenceCompat
-            android:key="sort_cards"
-            android:title="@string/sort_cards_pref_title"
-            android:summary="@string/sort_cards_pref_summary"
-            android:defaultValue="true" />
-        <SwitchPreferenceCompat
-            android:key="show_statusbar"
-            android:title="@string/show_statusbar_pref_title"
-            android:summary="@string/show_statusbar_pref_summary"
-            android:defaultValue="true" />
+        <!-- The options of the card styles: SettingsFragment.showStyleOptions() shows those of the chosen one.
+             Minimal with the card icons is the former Condensed style, see CardView.getStyle(). -->
+        <PreferenceCategory
+            android:key="style_options"
+            android:title="@string/style_options_title">
+            <SwitchPreferenceCompat
+                android:key="minimal_icons"
+                android:title="@string/minimal_icons_pref_title"
+                android:summary="@string/minimal_icons_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="one_line_names"
+                android:title="@string/one_line_names_pref_title"
+                android:summary="@string/one_line_names_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="scroll_names"
+                android:title="@string/scroll_names_pref_title"
+                android:summaryOn="@string/scroll_names_pref_on"
+                android:summaryOff="@string/scroll_names_pref_off"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="pan_pictures"
+                android:title="@string/pan_pictures_pref_title"
+                android:summary="@string/pan_pictures_pref_summary"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="hand_icons"
+                android:title="@string/hand_icons_pref_title"
+                android:summary="@string/hand_icons_pref_summary"
+                android:defaultValue="true" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:key="section_cards"
+            android:title="@string/settings_cards">
+            <ListPreference
+                android:key="showimages"
+                android:title="@string/showimages_pref_title"
+                android:summary="%s"
+                android:entries="@array/showimages_names"
+                android:entryValues="@array/showimages_keys"
+                android:defaultValue="@string/showimages_pref_default" />
+            <SwitchPreferenceCompat
+                android:key="wikilink"
+                android:title="@string/wikilink_pref_title"
+                android:summary="@string/wikilink_pref_summary"
+                android:defaultValue="false" />
+            <SwitchPreferenceCompat
+                android:key="sort_cards"
+                android:title="@string/sort_cards_pref_title"
+                android:summary="@string/sort_cards_pref_summary"
+                android:defaultValue="true" />
+        </PreferenceCategory>
         <PreferenceCategory
             android:title="@string/settings_players">
             <SwitchPreferenceCompat

@@ -34,4 +34,18 @@
     <string name="showenglishnames_pref_title">Английские названия</string>
     <string name="showenglishnames_pref_summary">Показывать английские названия карт с скобках (бессмысленно в английской локали)</string>
 
+    <!-- Options of the card styles, see settings.xml -->
+    <string name="settings_cards">Карты</string>
+    <string name="style_options_title">Настройки стиля «%1$s»</string>
+    <string name="minimal_icons_pref_title">Значки карт</string>
+    <string name="minimal_icons_pref_summary">Что даёт каждая карта, также на стопках</string>
+    <string name="one_line_names_pref_title">Названия в одну строку</string>
+    <string name="one_line_names_pref_summary">Длинные названия не переносятся на вторую строку</string>
+    <string name="scroll_names_pref_title">Бегущие названия</string>
+    <string name="scroll_names_pref_on">Длинные названия время от времени сдвигаются, показывая остальное</string>
+    <string name="scroll_names_pref_off">Длинные названия обрезаются многоточием</string>
+    <string name="pan_pictures_pref_title">Движущееся изображение</string>
+    <string name="pan_pictures_pref_summary">Изображение выбранной стопки медленно движется</string>
+    <string name="hand_icons_pref_title">Значки на ваших картах</string>
+    <string name="hand_icons_pref_summary">Что даёт карта, на картах в руке и в игре</string>
 </resources>

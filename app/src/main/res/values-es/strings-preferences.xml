@@ -109,4 +109,18 @@
 	<string name="disable_ai_pref_summary">Los jugadores de IA no hacen nada en sus turnos</string>
 	<string name="start_guilds_coin_tokens_pref_title">Cofres</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Empezar con 99 marcadores de Moneda en tus Cofres</string>
+	<!-- Options of the card styles, see settings.xml -->
+	<string name="settings_cards">Cartas</string>
+	<string name="style_options_title">Opciones de %1$s</string>
+	<string name="minimal_icons_pref_title">Iconos de las cartas</string>
+	<string name="minimal_icons_pref_summary">Lo que da cada carta, también en los montones</string>
+	<string name="one_line_names_pref_title">Nombres en una línea</string>
+	<string name="one_line_names_pref_summary">Los nombres largos no ocupan una segunda línea</string>
+	<string name="scroll_names_pref_title">Nombres que se desplazan</string>
+	<string name="scroll_names_pref_on">Los nombres largos se desplazan de vez en cuando para mostrar el resto</string>
+	<string name="scroll_names_pref_off">Los nombres largos terminan con …</string>
+	<string name="pan_pictures_pref_title">Imagen en movimiento</string>
+	<string name="pan_pictures_pref_summary">La imagen del montón elegido se desplaza despacio</string>
+	<string name="hand_icons_pref_title">Iconos en tus cartas</string>
+	<string name="hand_icons_pref_summary">Lo que da una carta, en las cartas de tu mano y en juego</string>
 </resources>

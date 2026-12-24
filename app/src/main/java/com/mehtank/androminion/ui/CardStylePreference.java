@@ -41,14 +41,18 @@ public class CardStylePreference extends ListPreference {
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         holder.itemView.setBackground(null); // the whole setting isn't a button, only the styles
+        // Made again each time, because the options of a style change its examples
         LinearLayout styles = (LinearLayout) holder.findViewById(R.id.styles);
-        if (styles.getChildCount() != getEntries().length) {
-            styles.removeAllViews();
-            for (int i = 0; i < getEntries().length; i++)
-                styles.addView(makeStyle(i));
-        }
+        styles.removeAllViews();
+        for (int i = 0; i < getEntries().length; i++)
+            styles.addView(makeStyle(i));
         for (int i = 0; i < styles.getChildCount(); i++)
             ((RadioButton) ((ViewGroup) styles.getChildAt(i)).getChildAt(0)).setChecked(getEntryValues()[i].equals(getValue()));
+    }
+
+    /** Shows the examples again, after an option of a style was changed */
+    public void refresh() {
+        notifyChanged();
     }
 
     private View makeStyle(int index) {
@@ -83,12 +87,15 @@ public class CardStylePreference extends ListPreference {
         Context context = getContext();
         Resources resources = context.getResources();
         boolean rules = style.equals("viewstyle-descriptive");
+        // Throne Room shows how a long name looks with the options of the names
         Card[] samples = rules ? new Card[] { Cards.village, Cards.militia, Cards.market, Cards.moat }
-                : new Card[] { Cards.moat, Cards.village, Cards.militia, Cards.smithy, Cards.market, Cards.witch, Cards.festival, Cards.laboratory };
+                : new Card[] { Cards.moat, Cards.village, Cards.militia, Cards.smithy, Cards.throneRoom, Cards.witch, Cards.festival, Cards.laboratory };
         int columnsOnBoard = resources.getInteger(rules ? R.integer.columns_kingdom : R.integer.columns_squares);
         int screen = resources.getConfiguration().screenWidthDp;
         int columns = Math.round(Math.min(MAX_WIDTH_DP, screen) * columnsOnBoard / (float) screen);
 
+        if (style.equals(CardView.STYLE_MINIMAL))
+            style = CardView.getStyle(context, style); // with or without the card icons
         CardGroup group = new CardGroup(context, true).setLayout(rules ? CardGroup.Layout.RULES
                 : CardView.getSmallPileLayout(style, true, false));
         LinearLayout row = new LinearLayout(context);

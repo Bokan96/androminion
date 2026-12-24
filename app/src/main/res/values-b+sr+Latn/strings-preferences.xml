@@ -109,4 +109,18 @@
 	<string name="disable_ai_pref_summary">Računarski igrači u svom potezu ne rade ništa</string>
 	<string name="start_guilds_coin_tokens_pref_title">Škrinja</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Počnite sa 99 žetona u Škrinji</string>
+	<!-- Options of the card styles, see settings.xml -->
+	<string name="settings_cards">Karte</string>
+	<string name="style_options_title">Opcije stila „%1$s”</string>
+	<string name="minimal_icons_pref_title">Ikonice na kartama</string>
+	<string name="minimal_icons_pref_summary">Šta svaka karta daje, i na gomilama</string>
+	<string name="one_line_names_pref_title">Imena u jednom redu</string>
+	<string name="one_line_names_pref_summary">Duga imena ne prelaze u drugi red</string>
+	<string name="scroll_names_pref_title">Imena koja klize</string>
+	<string name="scroll_names_pref_on">Duga imena povremeno kliznu da pokažu ostatak</string>
+	<string name="scroll_names_pref_off">Duga imena se završavaju sa …</string>
+	<string name="pan_pictures_pref_title">Pokretna slika</string>
+	<string name="pan_pictures_pref_summary">Slika izabrane gomile se polako pomera</string>
+	<string name="hand_icons_pref_title">Ikonice na vašim kartama</string>
+	<string name="hand_icons_pref_summary">Šta karta daje, na kartama u ruci i u igri</string>
 </resources>

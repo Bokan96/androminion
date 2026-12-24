@@ -109,4 +109,18 @@
 	<string name="disable_ai_pref_summary">Les joueurs IA ne font rien pendant leurs tours</string>
 	<string name="start_guilds_coin_tokens_pref_title">Jetons Pièce</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Démarrer avec 99 Jetons Pièce</string>
+	<!-- Options of the card styles, see settings.xml -->
+	<string name="settings_cards">Cartes</string>
+	<string name="style_options_title">Options pour %1$s</string>
+	<string name="minimal_icons_pref_title">Icônes des cartes</string>
+	<string name="minimal_icons_pref_summary">Ce que donne chaque carte, aussi sur les piles</string>
+	<string name="one_line_names_pref_title">Noms sur une ligne</string>
+	<string name="one_line_names_pref_summary">Les noms longs ne prennent pas de deuxième ligne</string>
+	<string name="scroll_names_pref_title">Noms défilants</string>
+	<string name="scroll_names_pref_on">Les noms longs défilent de temps en temps pour montrer la suite</string>
+	<string name="scroll_names_pref_off">Les noms longs se terminent par …</string>
+	<string name="pan_pictures_pref_title">Image animée</string>
+	<string name="pan_pictures_pref_summary">L\'image de la pile choisie se déplace lentement</string>
+	<string name="hand_icons_pref_title">Icônes sur vos cartes</string>
+	<string name="hand_icons_pref_summary">Ce que donne une carte, sur les cartes en main et en jeu</string>
 </resources>

@@ -86,6 +86,13 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     /** A selected pile's picture pans slowly back and forth, see updatePan() */
     private ValueAnimator panAnimator, zoomAnimator;
     private static final long PAN_MS = 6000, ZOOM_MS = 700;
+    /** Options of the Images style: the selected pile's picture pans, and the cards in hand show what they give */
+    private boolean panPictures = true, handIcons = true;
+    /** A Minimal tile is lower with the name on one line, by about one line of its text, see setUpName() */
+    private static final float ONE_LINE_SAVED = 1.3f;
+
+    /** The keys of two card styles in the settings, see getStyle() */
+    public static final String STYLE_MINIMAL = "viewstyle-minimal", STYLE_CONDENSED = "viewstyle-condensed";
     private int specialBorderColor;
     private Context top;
     private boolean hideCountLeft;
@@ -172,7 +179,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
         if (cardDesc != null)
             cardDesc.setVisibility(layout == CardGroup.Layout.RULES ? VISIBLE : GONE);
-        cardBox.getLayoutParams().height = getTileHeight(getResources(), layout.height);
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        panPictures = prefs.getBoolean("pan_pictures", true);
+        handIcons = prefs.getBoolean("hand_icons", true);
+        boolean oneLine = setUpName(context, prefs);
+        cardBox.getLayoutParams().height = getTileHeight(getResources(),
+                layout.height - (oneLine && layout == CardGroup.Layout.MINI ? ONE_LINE_SAVED : 0));
         tile = new TileDrawable(getResources().getDisplayMetrics().density);
         cardBox.setBackground(tile);
         if (layout == CardGroup.Layout.PICTURE) {
@@ -191,6 +203,22 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         if (c != null) {
             setCard(c);
         }
+    }
+
+    /**
+     * In the Minimal style, names can stay on one line, see FittingTextView.setOneLine(): on the board, in the hand and
+     * wherever else the cards are tiles of this style.
+     * @return whether the name is on one line
+     */
+    private boolean setUpName(Context context, SharedPreferences prefs) {
+        String style = getStyle(context);
+        boolean minimal = STYLE_MINIMAL.equals(style) || STYLE_CONDENSED.equals(style);
+        boolean tile = layout == CardGroup.Layout.MINI || layout == CardGroup.Layout.SQUARE || layout == CardGroup.Layout.SQUARE_LOW
+                || layout == CardGroup.Layout.HAND || layout == CardGroup.Layout.MAT || layout == CardGroup.Layout.COMPACT;
+        if (!minimal || !tile || !prefs.getBoolean("one_line_names", false) || !(name instanceof FittingTextView))
+            return false;
+        ((FittingTextView) name).setOneLine(prefs.getBoolean("scroll_names", true));
+        return true;
     }
 
     public MyCard getCard() {
@@ -254,8 +282,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             countLeft.setBackgroundResource(hasPicture ? R.drawable.count_badge_picture : R.drawable.count_badge);
             countLeft.setTextColor(hasPicture ? Color.WHITE : getThemeColor(R.attr.tableTextColor));
         } else if (layout == CardGroup.Layout.HAND_PICTURE) {
-            // What the card gives stays visible on the picture, because it matters when playing
-            tile.setArt(CardImages.getArt(getContext(), c), name.getLayoutParams().height, true);
+            // What the card gives stays visible on the picture, because it matters when playing, unless it is turned
+            // off in the settings; a card without a picture always shows it
+            CardImages.Art art = CardImages.getArt(getContext(), c);
+            hasPicture = art != null && !handIcons;
+            tile.setArt(art, name.getLayoutParams().height, !hasPicture);
         }
         if (symbols != null) {
             symbols.setCard(layout.showsSymbols && !hasPicture ? Cards.cardNameToCard.get(c.originalSafeName) : null);
@@ -279,9 +310,23 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return state.c.name.equals(other.state.c.name) && state.shade == other.state.shade;
     }
 
-    /** @return the key of the card style in the settings */
+    /** @return the key of the card style in the settings: Minimal with the card icons is Condensed */
     public static String getStyle(Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context).getString("viewstyle", context.getString(R.string.pref_viewstyle_default));
+        return getStyle(context, PreferenceManager.getDefaultSharedPreferences(context).getString("viewstyle", context.getString(R.string.pref_viewstyle_default)));
+    }
+
+    /** @return the style with this key, which is Condensed for Minimal with the card icons */
+    public static String getStyle(Context context, String style) {
+        if (STYLE_MINIMAL.equals(style) && PreferenceManager.getDefaultSharedPreferences(context).getBoolean("minimal_icons", false))
+            return STYLE_CONDENSED;
+        return style;
+    }
+
+    /** @return the card style with all its options: when this changes, the tiles have to be made again */
+    public static String getStyleWithOptions(Context context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        return getStyle(context) + prefs.getBoolean("one_line_names", false) + prefs.getBoolean("scroll_names", true)
+                + prefs.getBoolean("pan_pictures", true) + prefs.getBoolean("hand_icons", true);
     }
 
     /** @return whether the piles are small squares, with symbols or with pictures, and not wide tiles with the rules */
@@ -347,10 +392,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
     /**
      * In the Images style, the picture of a selected pile on the table, e.g. the one to buy, pans slowly back and forth:
-     * it comes a little closer and moves across, see TileDrawable.setPan(). Not when the system turns animations off.
+     * it comes a little closer and moves across, see TileDrawable.setPan(). Not when the system turns animations off,
+     * nor when the player turns it off in the settings.
      */
     private void updatePan() {
-        boolean on = pictureShown && state.opened && state.onTable && isAttachedToWindow() && animationsOn();
+        boolean on = panPictures && pictureShown && state.opened && state.onTable && isAttachedToWindow() && animationsOn();
         if (on == (panAnimator != null))
             return;
         if (!on) {
@@ -389,7 +435,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     }
 
     private boolean animationsOn() {
-        return Settings.Global.getFloat(getContext().getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1) > 0;
+        return animationsOn(getContext());
+    }
+
+    /** @return whether the system plays animations; they can be turned off in the developer options */
+    static boolean animationsOn(Context context) {
+        return Settings.Global.getFloat(context.getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1) > 0;
     }
 
     @Override

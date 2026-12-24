@@ -355,7 +355,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     public void applyCardStyle() {
         boolean small = CardView.hasSmallTiles(top);
         boolean pictures = CardView.hasPictures(top);
-        cardStyle = CardView.getStyle(top);
+        cardStyle = CardView.getStyleWithOptions(top);
 
         supplyPile.setLayout(!small ? CardGroup.Layout.RULES : CardView.getSmallPileLayout(top, false));
         eventPile.setLayout(!small ? CardGroup.Layout.RULES : CardView.getSmallPileLayout(top, true));
@@ -385,9 +385,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         return CardView.hasPictures(top) ? CardGroup.Layout.HAND_PICTURE : CardGroup.Layout.HAND;
     }
 
-    /** @return whether the card style in the settings is another one than on the board */
+    /** @return whether the card style in the settings, or one of its options, is another one than on the board */
     public boolean isCardStyleOutdated() {
-        return !CardView.getStyle(top).equals(cardStyle);
+        return !CardView.getStyleWithOptions(top).equals(cardStyle);
     }
 
     /**

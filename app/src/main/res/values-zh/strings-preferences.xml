@@ -107,4 +107,18 @@
 	<string name="disable_ai_pref_summary">AI玩家什么都不做</string>
 	<string name="start_guilds_coin_tokens_pref_title">资金</string>
 	<string name="start_guilds_coin_tokens_pref_summary">开始时 +99 资金</string>
+	<!-- Options of the card styles, see settings.xml -->
+	<string name="settings_cards">卡牌</string>
+	<string name="style_options_title">%1$s选项</string>
+	<string name="minimal_icons_pref_title">卡牌图标</string>
+	<string name="minimal_icons_pref_summary">在牌堆上也显示每张卡的效果</string>
+	<string name="one_line_names_pref_title">名称单行显示</string>
+	<string name="one_line_names_pref_summary">长名称不换行</string>
+	<string name="scroll_names_pref_title">滚动名称</string>
+	<string name="scroll_names_pref_on">长名称会不时滑动以显示全部</string>
+	<string name="scroll_names_pref_off">长名称以…结尾</string>
+	<string name="pan_pictures_pref_title">动态图片</string>
+	<string name="pan_pictures_pref_summary">所选牌堆的图片缓慢移动</string>
+	<string name="hand_icons_pref_title">手牌图标</string>
+	<string name="hand_icons_pref_summary">在手牌和已打出的卡上显示效果</string>
 </resources>
