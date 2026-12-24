@@ -23,6 +23,19 @@ The relay also keeps the app's releases, privately, so that the app can update i
 
 A new release: build it with `.\dev.ps1 release <version>`, then run `python tools/upload_release.py` at the top of the repository. It uploads the APK, makes it the newest, and deletes all but the last 3 releases. The version code is the build's date and hour (`yyMMddHH`); to release again within the same hour, set `VERSION_CODE` to a higher number before building. The app looks once a day, and on the About page when asked; a newer version code is an update.
 
+### The first download
+
+The app updates itself, but someone without it needs the APK once. `GET /get/<key>` sends the newest one, without the header, so it works as a plain link in any browser:
+
+```
+https://androminion-relay.<your subdomain>.workers.dev/get/<key>
+```
+
+- The key is the Worker's secret `DOWNLOAD_KEY`, not the app's `UPDATE_KEY`. `download.key` in `local.properties` keeps it for you; the app doesn't contain it, and it isn't in the repository.
+- Give the link only to the people who may have the app. Everyone who has it can download, and can pass it on.
+- With any other key the answer is the same as for an address that doesn't exist. Search engines are told not to list the link.
+- To end a link, choose a new key: put it in `local.properties` and run `npx wrangler secret put DOWNLOAD_KEY` here. The old link stops working at once; the app's own updates go on.
+
 KV's free plan: 1 GB, 100,000 reads and 1,000 writes a day. An update check is 1 read, a download 3, an upload about 4 writes.
 
 ## Free plan

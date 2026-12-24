@@ -15,12 +15,17 @@
  * The app's updates: GET /app/latest says which version is the newest, GET /app/apk/<versionCode> sends its APK.
  * Both only for the app, which sends the key UPDATE_KEY (a secret of this Worker) in X-App-Key. The APKs are in KV,
  * in parts of at most 20 MiB because a value can't be larger than 25 MiB; tools/upload_release.py puts them there.
+ *
+ * The first download, for people without the app: GET /get/<DOWNLOAD_KEY> sends the newest APK. The key is another
+ * secret of this Worker, and the link is only for those who are given it: with any other key, the answer is the same
+ * as for an address that doesn't exist, and search engines are told not to list it.
  */
 
 export interface Env {
   ROOMS: DurableObjectNamespace;
   UPDATES: KVNamespace;
   UPDATE_KEY: string;
+  DOWNLOAD_KEY?: string;
 }
 
 /** A release in KV: "release:<versionCode>", and the newest one also as "latest" */
@@ -71,28 +76,49 @@ async function updates(request: Request, env: Env, ctx: ExecutionContext, parts:
     const release = await env.UPDATES.get<Release>("release:" + parts[2], "json");
     if (!release)
       return new Response("No such version", { status: 404 });
-    // The parts one after the other, with the whole length, so that the app can show how far the download is
-    const { readable, writable } = new FixedLengthStream(release.size);
-    ctx.waitUntil((async () => {
-      for (let i = 0; i < release.parts; i++) {
-        const part = await env.UPDATES.get("apk:" + release.versionCode + ":" + i, "stream");
-        if (!part) {
-          await writable.abort("A part of the APK is missing");
-          return;
-        }
-        await part.pipeTo(writable, { preventClose: true });
-      }
-      await writable.close();
-    })());
-    return new Response(readable, {
-      headers: {
-        "Content-Type": "application/vnd.android.package-archive",
-        "Content-Disposition": `attachment; filename="Androminion_${release.versionName}.apk"`,
-        "Cache-Control": "no-store",
-      },
-    });
+    return sendApk(release, env, ctx);
   }
   return new Response("Not found", { status: 404 });
+}
+
+/** The parts of the APK one after the other, with the whole length, so that the app can show how far the download is */
+function sendApk(release: Release, env: Env, ctx: ExecutionContext): Response {
+  const { readable, writable } = new FixedLengthStream(release.size);
+  ctx.waitUntil((async () => {
+    for (let i = 0; i < release.parts; i++) {
+      const part = await env.UPDATES.get("apk:" + release.versionCode + ":" + i, "stream");
+      if (!part) {
+        await writable.abort("A part of the APK is missing");
+        return;
+      }
+      await part.pipeTo(writable, { preventClose: true });
+    }
+    await writable.close();
+  })());
+  return new Response(readable, { headers: apkHeaders(release) });
+}
+
+function apkHeaders(release: Release): Record<string, string> {
+  return {
+    "Content-Type": "application/vnd.android.package-archive",
+    "Content-Disposition": `attachment; filename="Androminion_${release.versionName}.apk"`,
+    "Cache-Control": "no-store",
+    "X-Robots-Tag": "noindex, nofollow",
+  };
+}
+
+/** The private download link, see the comment at the top; null for a wrong key, as for any unknown address */
+async function download(request: Request, env: Env, ctx: ExecutionContext, key: string): Promise<Response | null> {
+  if (!env.DOWNLOAD_KEY || key !== env.DOWNLOAD_KEY)
+    return null;
+  if (request.method !== "GET" && request.method !== "HEAD")
+    return new Response("Not allowed", { status: 405 });
+  const release = await env.UPDATES.get<Release>("latest", "json");
+  if (!release)
+    return new Response("There is no version to download yet", { status: 404 });
+  if (request.method === "HEAD") // a browser or a chat app that only asks what is behind the link
+    return new Response(null, { headers: { ...apkHeaders(release), "Content-Length": String(release.size) } });
+  return sendApk(release, env, ctx);
 }
 
 function randomIndex(count: number): number {
@@ -114,6 +140,12 @@ export default {
 
     if (parts[0] === "app")
       return updates(request, env, ctx, parts);
+
+    if (parts.length === 2 && parts[0] === "get") {
+      const apk = await download(request, env, ctx, parts[1]);
+      if (apk)
+        return apk;
+    }
 
     if (request.method === "POST" && parts.length === 1 && parts[0] === "rooms") {
       // A new room, under a word that no other room has now
