@@ -63,6 +63,7 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - **The end warning is shorter**: "3 Provinces left · 2/3 piles empty", without "Game can end soon" and without the names of the empty piles.
 - **Potions have their own counter**, a light blue flask with the number next to the coin, which now shows only coins. It appears only when there are potions to spend this turn; a tap explains it.
 - **Start Game:** the game type "Last played" is gone; Replay, in the game's menu and after a game, does the same. A saved choice of it opens Preset.
+- **The graph after a game** draws itself: the lines grow from the first turn to the last one, and the number of the turn counts up and moves along below them. It takes 1 to 3.5 seconds, longer for a longer game, and starts when the graph is in sight. When the system turns animations off, the whole graph shows at once.
 - **Golem** shows both Action cards it found, with what they give, in two places: "First" and "Then". Dragging one to the other place swaps them, and holding one shows its details, as with Sentry. Before, there were two buttons with only the names. Games saved with the old question continue as before.
 - **Glossary:** the search field just says "Search".
 

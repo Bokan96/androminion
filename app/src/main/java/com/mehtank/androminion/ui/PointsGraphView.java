@@ -1,19 +1,26 @@
 package com.mehtank.androminion.ui;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Rect;
 import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.AccelerateDecelerateInterpolator;
 
 import com.mehtank.androminion.R;
 
 /**
  * Every player's victory points after each of their turns, as a line in the player's colour, with the names below.
- * Shows when the game turned.
+ * Shows when the game turned. The lines grow from the first turn to the last one, once the graph is in sight, and the
+ * number of the turn moves along below them.
  */
-public class PointsGraphView extends View {
+public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawListener {
     private static final int GRAPH_DP = 140;
+    /** A longer game takes longer to draw, up to a limit */
+    private static final long GROW_MS = 1000, GROW_MS_PER_TURN = 90, MAX_GROW_MS = 3500, WAIT_MS = 350;
 
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -23,6 +30,12 @@ public class PointsGraphView extends View {
     private int[][] points = new int[0][];
     private String[] names = new String[0];
     private int legendLines = 1;
+    /** The number of turns of the longest line, and how far the lines are drawn: 0 is the first turn */
+    private int turns = 1;
+    private float progress;
+    /** Draws the lines, null before it starts and when nothing has to grow */
+    private ValueAnimator grow;
+    private boolean waiting;
 
     public PointsGraphView(Context context) {
         super(context);
@@ -44,8 +57,50 @@ public class PointsGraphView extends View {
     public void setPoints(int[][] points, String[] names) {
         this.points = points;
         this.names = names;
+        turns = 1;
+        for (int[] player : points)
+            turns = Math.max(turns, player.length);
+        waiting = turns > 1 && CardView.animationsOn(getContext());
+        progress = waiting ? 0 : turns - 1;
         requestLayout();
         invalidate();
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (waiting)
+            getViewTreeObserver().addOnPreDrawListener(this);
+    }
+
+    /** With many players, the graph is further down in the list: the lines wait until at least half of it is in sight */
+    @Override
+    public boolean onPreDraw() {
+        Rect visible = new Rect();
+        if (waiting && isShown() && getGlobalVisibleRect(visible) && visible.height() >= dp(GRAPH_DP) / 2) {
+            waiting = false;
+            getViewTreeObserver().removeOnPreDrawListener(this);
+            grow = ValueAnimator.ofFloat(0, turns - 1);
+            grow.setStartDelay(WAIT_MS);
+            grow.setDuration(Math.min(MAX_GROW_MS, GROW_MS + turns * GROW_MS_PER_TURN));
+            grow.setInterpolator(new AccelerateDecelerateInterpolator());
+            grow.addUpdateListener(animator -> {
+                progress = (float) animator.getAnimatedValue();
+                invalidate();
+            });
+            grow.start();
+        }
+        return true;
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this);
+        if (grow != null)
+            grow.cancel();
+        waiting = false;
+        progress = turns - 1; // if it is ever shown again, it is complete
+        super.onDetachedFromWindow();
     }
 
     @Override
@@ -62,9 +117,8 @@ public class PointsGraphView extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        int turns = 1, max = 1, min = 0;
+        int max = 1, min = 0;
         for (int[] player : points) {
-            turns = Math.max(turns, player.length);
             for (int p : player) {
                 max = Math.max(max, p);
                 min = Math.min(min, p);
@@ -76,7 +130,7 @@ public class PointsGraphView extends View {
         float top = dp(8);
         float bottom = dp(GRAPH_DP) - lineHeight();
 
-        // The lines for the highest points and for 0, and the numbers of the first and the last turn
+        // The lines for the highest points and for 0
         canvas.drawLine(left, top, right, top, grid);
         float zero = y(0, min, max, top, bottom);
         canvas.drawLine(left, zero, right, zero, grid);
@@ -88,27 +142,40 @@ public class PointsGraphView extends View {
         if (min < 0)
             canvas.drawText(String.valueOf(min), left - dp(4), bottom + text.getTextSize() / 3, text);
         float labels = bottom + lineHeight();
+        // The turn that the lines have reached, below their ends; the 1 at the start shows when there is space for it
+        int reached = (int) progress + 1;
+        String label = getResources().getQuantityString(R.plurals.final_turns, reached, reached);
+        float width = text.measureText(label);
+        float labelLeft = Math.max(left, Math.min(right - width, x(progress, turns, left, right) - width / 2));
         text.setTextAlign(Paint.Align.LEFT);
-        canvas.drawText("1", left, labels, text);
-        text.setTextAlign(Paint.Align.RIGHT);
-        canvas.drawText(getResources().getQuantityString(R.plurals.final_turns, turns, turns), right, labels, text);
+        canvas.drawText(label, labelLeft, labels, text);
+        if (labelLeft > left + text.measureText("1") + dp(8))
+            canvas.drawText("1", left, labels, text);
 
         for (int i = 0; i < points.length; i++) {
             if (points[i].length == 0)
                 continue;
             line.setColor(GameTable.getPlayerColor(getResources(), i));
             path.reset();
-            for (int turn = 0; turn < points[i].length; turn++) {
+            // Up to the last whole turn, then a part of the way to the next one; a player with fewer turns stops there
+            float end = Math.min(progress, points[i].length - 1);
+            int whole = (int) end;
+            for (int turn = 0; turn <= whole; turn++) {
                 float x = x(turn, turns, left, right), y = y(points[i][turn], min, max, top, bottom);
                 if (turn == 0)
                     path.moveTo(x, y);
                 else
                     path.lineTo(x, y);
             }
+            float endPoints = points[i][whole];
+            if (end > whole)
+                endPoints += (points[i][whole + 1] - points[i][whole]) * (end - whole);
+            float endX = x(end, turns, left, right), endY = y(endPoints, min, max, top, bottom);
+            if (end > whole)
+                path.lineTo(endX, endY);
             canvas.drawPath(path, line);
             line.setStyle(Paint.Style.FILL);
-            int last = points[i].length - 1;
-            canvas.drawCircle(x(last, turns, left, right), y(points[i][last], min, max, top, bottom), 3.5f * density, line);
+            canvas.drawCircle(endX, endY, 3.5f * density, line);
             line.setStyle(Paint.Style.STROKE);
         }
 
@@ -118,12 +185,12 @@ public class PointsGraphView extends View {
         canvas.restore();
     }
 
-    private static float x(int turn, int turns, float left, float right) {
+    private static float x(float turn, int turns, float left, float right) {
         return turns <= 1 ? left : left + (right - left) * turn / (turns - 1);
     }
 
-    private static float y(int points, int min, int max, float top, float bottom) {
-        return bottom - (bottom - top) * (points - min) / (float) (max - min);
+    private static float y(float points, int min, int max, float top, float bottom) {
+        return bottom - (bottom - top) * (points - min) / (max - min);
     }
 
     /**
