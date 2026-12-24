@@ -1660,6 +1660,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         lp.bottomMargin = (int) (8 * getResources().getDisplayMetrics().density);
         fv.setLayoutParams(lp);
         finalViews.add(fv);
+        boolean counts = gs.pointsHistory != null && PointsGraphView.grows(top, gs.pointsHistory);
+        if (counts && gs.whoseTurn < gs.pointsHistory.length)
+            fv.countFrom(gs.pointsHistory[gs.whoseTurn]);
         // Best player first
         int position = 0;
         while (position < gameOver.getChildCount() && !fv.isBetterThan((FinalView) gameOver.getChildAt(position)))
@@ -1670,6 +1673,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         	if (gs.pointsHistory != null) {
         		PointsGraphView graph = new PointsGraphView(top);
         		graph.setPoints(gs.pointsHistory, gs.realNames);
+        		graph.setCounter(turn -> {
+        			for (FinalView player : finalViews)
+        				player.showPointsAt(turn);
+        		});
         		LinearLayout.LayoutParams graphLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         		graphLp.topMargin = (int) (4 * getResources().getDisplayMetrics().density);
         		gameOver.addView(graph, graphLp);

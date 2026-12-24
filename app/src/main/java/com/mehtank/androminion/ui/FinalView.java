@@ -26,7 +26,8 @@ import com.vdom.core.RemotePlayer;
 /**
  * A player's box on the game-over screen: the name, the points with their symbol and the number of cards. A tap
  * selects the player, see GameTable.selectFinal(): the box gets the gold edge and the board shows how many of each
- * card the player has. A tap on the selected box opens or closes where the points come from.
+ * card the player has. A tap on the selected box opens or closes where the points come from. The points count up along
+ * with the graph below the boxes, see countFrom().
  */
 public class FinalView extends LinearLayout {
 	private static final String TAG = "FinalView";
@@ -41,7 +42,9 @@ public class FinalView extends LinearLayout {
 	/** The player's place in the game status, as GameTable.viewer */
 	final int player;
 	private final ViewGroup pointsView;
-	private final TextView details;
+	private final TextView details, total;
+	/** The player's points after each of their turns, while they are counted; or null */
+	private int[] history;
 	private final String summary;
 	private boolean open, chosen;
 
@@ -70,7 +73,7 @@ public class FinalView extends LinearLayout {
 		// The name, below it the number of cards, and on the right the points with the symbol of the players' rows
 		Resources resources = context.getResources();
 		name.setText(nameStr);
-		TextView total = (TextView) findViewById(R.id.total);
+		total = (TextView) findViewById(R.id.total);
 		total.setText(String.valueOf(vp));
 		total.setContentDescription(resources.getQuantityString(R.plurals.final_points, vp, nameStr, vp));
 		Drawable shield = ContextCompat.getDrawable(context, R.drawable.symbol_vp);
@@ -92,6 +95,32 @@ public class FinalView extends LinearLayout {
 			name.setTextColor(accent.data);
 			total.setTextColor(accent.data);
 		}
+	}
+
+	/**
+	 * The points start with those after the first turn and follow showPointsAt() to the final ones.
+	 * @param history the player's points after each of their turns
+	 */
+	void countFrom(int[] history) {
+		if (history.length == 0)
+			return;
+		this.history = history;
+		// As wide as the widest number on the way, so that the symbol stays where it is
+		float widest = total.getPaint().measureText(String.valueOf(vp));
+		for (int points : history)
+			widest = Math.max(widest, total.getPaint().measureText(String.valueOf(points)));
+		total.setMinWidth((int) Math.ceil(widest) + total.getCompoundPaddingLeft() + total.getCompoundPaddingRight());
+		showPointsAt(0);
+	}
+
+	/** @param turn 0 for the first turn, also between two turns; after the player's last turn, the final points */
+	void showPointsAt(float turn) {
+		if (history == null)
+			return;
+		int before = (int) turn;
+		float points = before >= history.length - 1 ? vp
+				: history[before] + (history[before + 1] - history[before]) * (turn - before);
+		total.setText(String.valueOf(Math.round(points)));
 	}
 
 	boolean isOpen() {

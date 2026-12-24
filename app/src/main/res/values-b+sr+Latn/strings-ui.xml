@@ -55,7 +55,7 @@
 		* Prazne gomile imaju bledi crveni krst, a upozorenje o kraju igre je kraće, npr. „još 3 Provincije · prazne gomile: 2/3”. <br>
 		* Napici imaju svoju bočicu pored novčića, samo kad ih imate. <br>
 		* Golem pokazuje obe karte akcije, a vi ih prevlačite u redosled kojim se igraju. <br>
-		* Grafikon posle partije se iscrtava potez po potez. <br>
+		* Grafikon posle partije se iscrtava potez po potez, a bodovi igrača rastu zajedno sa njim. <br>
 		* Gomila se blago spusti kad neko kupi kartu iz nje. <br>
 		* Kraj igre: na početku ste izabrani vi, sa zlatnim okvirom, a tabla pokazuje vaše karte. Dodir bira igrača, a još jedan dodir pokazuje odakle su mu bodovi. <br>
 		* Šta je novo: dodir na verziju je otvara ili zatvara. <br>

@@ -36,6 +36,34 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     /** Draws the lines, null before it starts and when nothing has to grow */
     private ValueAnimator grow;
     private boolean waiting;
+    /** Counts the points in the players' boxes, see setCounter() */
+    private ValueAnimator count;
+    private Counter counter;
+
+    /** Is told how far the game has gone while the points are counted: 0 is the first turn */
+    interface Counter {
+        void show(float turn);
+    }
+
+    /** @return whether the lines grow; not after a single turn, nor when the system turns animations off */
+    static boolean grows(Context context, int[][] points) {
+        return countTurns(points) > 1 && CardView.animationsOn(context);
+    }
+
+    private static int countTurns(int[][] points) {
+        int turns = 1;
+        for (int[] player : points)
+            turns = Math.max(turns, player.length);
+        return turns;
+    }
+
+    /**
+     * Counts together with the lines. If the graph isn't in sight at first, the counter doesn't wait for it, so that
+     * the players' boxes above it soon have the final points.
+     */
+    void setCounter(Counter counter) {
+        this.counter = counter;
+    }
 
     public PointsGraphView(Context context) {
         super(context);
@@ -57,10 +85,8 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     public void setPoints(int[][] points, String[] names) {
         this.points = points;
         this.names = names;
-        turns = 1;
-        for (int[] player : points)
-            turns = Math.max(turns, player.length);
-        waiting = turns > 1 && CardView.animationsOn(getContext());
+        turns = countTurns(points);
+        waiting = grows(getContext(), points);
         progress = waiting ? 0 : turns - 1;
         requestLayout();
         invalidate();
@@ -76,21 +102,31 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     /** With many players, the graph is further down in the list: the lines wait until at least half of it is in sight */
     @Override
     public boolean onPreDraw() {
+        if (!waiting || !isShown())
+            return true;
+        if (counter != null && count == null)
+            count = play(turn -> counter.show(turn));
         Rect visible = new Rect();
-        if (waiting && isShown() && getGlobalVisibleRect(visible) && visible.height() >= dp(GRAPH_DP) / 2) {
+        if (getGlobalVisibleRect(visible) && visible.height() >= dp(GRAPH_DP) / 2) {
             waiting = false;
             getViewTreeObserver().removeOnPreDrawListener(this);
-            grow = ValueAnimator.ofFloat(0, turns - 1);
-            grow.setStartDelay(WAIT_MS);
-            grow.setDuration(Math.min(MAX_GROW_MS, GROW_MS + turns * GROW_MS_PER_TURN));
-            grow.setInterpolator(new AccelerateDecelerateInterpolator());
-            grow.addUpdateListener(animator -> {
-                progress = (float) animator.getAnimatedValue();
+            grow = play(turn -> {
+                progress = turn;
                 invalidate();
             });
-            grow.start();
         }
         return true;
+    }
+
+    /** Goes through the turns, from the first to the last. Two of them that start together stay together. */
+    private ValueAnimator play(Counter show) {
+        ValueAnimator animator = ValueAnimator.ofFloat(0, turns - 1);
+        animator.setStartDelay(WAIT_MS);
+        animator.setDuration(Math.min(MAX_GROW_MS, GROW_MS + turns * GROW_MS_PER_TURN));
+        animator.setInterpolator(new AccelerateDecelerateInterpolator());
+        animator.addUpdateListener(a -> show.show((float) a.getAnimatedValue()));
+        animator.start();
+        return animator;
     }
 
     @Override
@@ -98,6 +134,10 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         getViewTreeObserver().removeOnPreDrawListener(this);
         if (grow != null)
             grow.cancel();
+        if (count != null)
+            count.cancel();
+        if (counter != null)
+            counter.show(turns - 1);
         waiting = false;
         progress = turns - 1; // if it is ever shown again, it is complete
         super.onDetachedFromWindow();

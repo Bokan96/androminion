@@ -55,7 +55,7 @@
 		* Empty piles have a dim red cross, and the end warning is shorter, e.g. \"3 Provinces left · 2/3 piles empty\". <br>
 		* Potions have their own flask next to the coin, only when you have some. <br>
 		* Golem shows both Action cards, and you drag them into the order to play them. <br>
-		* The graph after a game draws itself turn by turn. <br>
+		* The graph after a game draws itself turn by turn, and the players\' points count along. <br>
 		* A pile dips slightly when someone buys from it. <br>
 		* Game over: you are selected at first, with a gold frame, and the board shows your cards. Tap a player to select them, and tap again to see where their points come from. <br>
 		* What\'s new: tap a version to open or close it. <br>
