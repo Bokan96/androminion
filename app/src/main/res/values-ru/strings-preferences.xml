@@ -35,6 +35,14 @@
     <string name="showenglishnames_pref_summary">Показывать английские названия карт с скобках (бессмысленно в английской локали)</string>
 
     <!-- Options of the card styles, see settings.xml -->
+    <string name="table_background_pref_title">Стол</string>
+    <string-array name="table_background_names">
+        <item>Простой</item>
+        <item>Сукно</item>
+        <item>Дерево</item>
+    </string-array>
+    <string name="type_strip_pref_title">Цветная полоса</string>
+    <string name="type_strip_pref_summary">Цвет типа карты слева на каждой плитке</string>
     <string name="settings_cards">Карты</string>
     <string name="style_options_title">Настройки стиля «%1$s»</string>
     <string name="minimal_icons_pref_title">Значки карт</string>

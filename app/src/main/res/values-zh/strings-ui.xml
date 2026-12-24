@@ -212,6 +212,10 @@
     <string name="glossary_cost_debt">含负债</string>
     <string name="glossary_no_results">未找到卡片</string>
     <string name="glossary_filters">筛选</string>
+    <string name="glossary_sort_name">名称</string>
+    <string name="glossary_sort_type">类型</string>
+    <string name="glossary_sort_cost">费用</string>
+    <string name="glossary_sort">排序：%1$s</string>
     <string name="glossary_expansions">扩展</string>
     <string name="glossary_types_hint">具有所有所选类型的卡牌</string>
     <string name="glossary_reset">重置</string>

@@ -53,6 +53,8 @@
 		* Game over: tap a player to select them. They get a gold frame, and the board shows their cards. Another tap opens or closes where their points come from. <br>
 		* What\'s new: tap a version to open or close it. <br>
 		* Card styles: Condensed is now Minimal with card icons. Minimal can put names on one line, which slide now and then or end with \"…\". Images can turn off the moving picture and the icons on your cards. <br>
+		* A table of felt or wood, and tiles without the color strip, in the Appearance settings. <br>
+		* Sort the Glossary by name, type or cost with the button next to Filters. <br>
 		* A selected pile\'s picture pans more calmly. <br>
 		<h3>Version 11.3b</h3>
 		* Four new computer players: Bill, Vera, Otto and Gus, and a line on how each one plays. <br>
@@ -438,6 +440,10 @@
     <string name="glossary_cost_debt">With Debt</string>
     <string name="glossary_no_results">No cards found</string>
     <string name="glossary_filters">Filters</string>
+    <string name="glossary_sort_name">Name</string>
+    <string name="glossary_sort_type">Type</string>
+    <string name="glossary_sort_cost">Cost</string>
+    <string name="glossary_sort">Sorted by: %1$s</string>
     <string name="glossary_expansions">Expansions</string>
     <string name="glossary_types_hint">Cards with all chosen types</string>
     <string name="glossary_reset">Reset</string>

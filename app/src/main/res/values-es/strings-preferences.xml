@@ -110,6 +110,14 @@
 	<string name="start_guilds_coin_tokens_pref_title">Cofres</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Empezar con 99 marcadores de Moneda en tus Cofres</string>
 	<!-- Options of the card styles, see settings.xml -->
+	<string name="table_background_pref_title">Mesa</string>
+	<string-array name="table_background_names">
+	    <item>Lisa</item>
+	    <item>Fieltro</item>
+	    <item>Madera</item>
+	</string-array>
+	<string name="type_strip_pref_title">Franja de color</string>
+	<string name="type_strip_pref_summary">El color del tipo de carta, a la izquierda de cada casilla</string>
 	<string name="settings_cards">Cartas</string>
 	<string name="style_options_title">Opciones de %1$s</string>
 	<string name="minimal_icons_pref_title">Iconos de las cartas</string>

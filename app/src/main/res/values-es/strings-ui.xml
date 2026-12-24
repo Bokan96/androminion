@@ -369,6 +369,10 @@
     <string name="glossary_cost_debt">Con Deuda</string>
     <string name="glossary_no_results">No se encontraron cartas</string>
     <string name="glossary_filters">Filtros</string>
+    <string name="glossary_sort_name">Nombre</string>
+    <string name="glossary_sort_type">Tipo</string>
+    <string name="glossary_sort_cost">Coste</string>
+    <string name="glossary_sort">Ordenado por: %1$s</string>
     <string name="glossary_expansions">Expansiones</string>
     <string name="glossary_types_hint">Cartas con todos los tipos elegidos</string>
     <string name="glossary_reset">Restablecer</string>

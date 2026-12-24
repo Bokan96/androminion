@@ -16,9 +16,10 @@ import com.mehtank.androminion.util.CardImages;
 /**
  * Background of a card: a rounded tile, slightly tinted in the colour of the card type, with a stripe in that
  * colour on the left. Cards with two types get a stripe in two colours. The tile can also show the picture of the card.
+ * The stripe can be turned off in the settings; the tile is then tinted a little more, see setStripe().
  */
 class TileDrawable extends Drawable {
-    private static final float TINT = 0.14f;
+    private static final float TINT = 0.14f, TINT_WITHOUT_STRIPE = 0.22f;
     /** How much of the picture gets darker towards the bottom, and how dark it gets there */
     private static final float SHADE_PART = 0.55f;
     private static final int SHADE_COLOR = 0xB0000000;
@@ -34,7 +35,8 @@ class TileDrawable extends Drawable {
     private final Rect artPart = new Rect();
     private final float density;
 
-    private int fillColor, borderColor, typeColor, secondTypeColor;
+    private int tileColor, fillColor, borderColor, typeColor, secondTypeColor;
+    private boolean stripe = true;
     private float borderWidth;
     private CardImages.Art art;
     private int artTop;
@@ -48,10 +50,17 @@ class TileDrawable extends Drawable {
 
     /** @param secondTypeColor same as typeColor for cards with a single type */
     void setCard(int tileColor, int typeColor, int secondTypeColor) {
-        this.fillColor = mix(tileColor, typeColor, TINT);
+        this.tileColor = tileColor;
         this.typeColor = typeColor;
         this.secondTypeColor = secondTypeColor;
+        this.fillColor = mix(tileColor, typeColor, stripe ? TINT : TINT_WITHOUT_STRIPE);
         invalidateSelf();
+    }
+
+    /** Whether the tile has the stripe in the colour of the card type on its left */
+    void setStripe(boolean stripe) {
+        this.stripe = stripe;
+        setCard(tileColor, typeColor, secondTypeColor);
     }
 
     /**
@@ -85,7 +94,7 @@ class TileDrawable extends Drawable {
     @Override
     public void draw(Canvas canvas) {
         float radius = 4 * density;
-        float stripe = 5 * density;
+        float stripe = this.stripe ? 5 * density : 0;
         rect.set(getBounds());
 
         canvas.save();
@@ -97,7 +106,7 @@ class TileDrawable extends Drawable {
         canvas.drawRect(rect, paint);
         paint.setColor(typeColor);
         canvas.drawRect(rect.left, rect.top, rect.left + stripe, rect.bottom, paint);
-        if (secondTypeColor != typeColor) {
+        if (secondTypeColor != typeColor && stripe > 0) {
             paint.setColor(secondTypeColor);
             canvas.drawRect(rect.left, rect.centerY(), rect.left + stripe, rect.bottom, paint);
         }

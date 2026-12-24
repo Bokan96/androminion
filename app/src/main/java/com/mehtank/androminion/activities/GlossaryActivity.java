@@ -71,7 +71,9 @@ public class GlossaryActivity extends AppCompatActivity {
     private List<String> titles;
 
     private EditText search;
-    private TextView filterButton;
+    private TextView filterButton, sortButton;
+    /** How the cards are sorted, see setUpSort() */
+    private GlossaryList.Sort sort;
     private View clear, tabs, pager, results, noResults;
     private RecyclerView resultList;
 
@@ -134,6 +136,7 @@ public class GlossaryActivity extends AppCompatActivity {
         noResults = findViewById(R.id.noResults);
         setUpSearch();
         setUpFilters();
+        setUpSort();
         getOnBackPressedDispatcher().addCallback(this, clearOnBack);
     }
 
@@ -190,6 +193,46 @@ public class GlossaryActivity extends AppCompatActivity {
         filterButton = findViewById(R.id.filterButton);
         filterButton.setOnClickListener(v -> showFilters());
         showFilterButton();
+    }
+
+    /**
+     * The cards are sorted by name, by type or by cost; a tap on the button goes on to the next, in the tabs and in
+     * the results of a search. The glossary remembers it.
+     */
+    private void setUpSort() {
+        sort = GlossaryList.getSort(this);
+        sortButton = findViewById(R.id.sortButton);
+        TextViewCompat.setCompoundDrawableTintList(sortButton, ColorStateList.valueOf(getThemeColor(R.attr.tableTextColor)));
+        // As wide as the longest name, so that the search field doesn't change its width
+        float widest = 0;
+        for (int name : SORT_NAMES)
+            widest = Math.max(widest, sortButton.getPaint().measureText(getString(name)));
+        Drawable icon = sortButton.getCompoundDrawables()[0];
+        sortButton.setMinWidth((int) Math.ceil(widest) + sortButton.getPaddingLeft() + sortButton.getPaddingRight()
+                + sortButton.getCompoundDrawablePadding() + (icon != null ? icon.getIntrinsicWidth() : 0));
+        showSortButton();
+        sortButton.setOnClickListener(v -> {
+            sort = sort.next();
+            GlossaryList.setSort(this, sort);
+            showSortButton();
+            if (allItems != null) {
+                for (List<GlossaryList.Item> items : allItems)
+                    GlossaryList.sort(items, sort);
+            }
+            for (Fragment fragment : getSupportFragmentManager().getFragments()) {
+                if (fragment instanceof GlossaryFragment)
+                    ((GlossaryFragment) fragment).sort(sort);
+            }
+            update();
+        });
+    }
+
+    private static final int[] SORT_NAMES = { R.string.glossary_sort_name, R.string.glossary_sort_type, R.string.glossary_sort_cost };
+
+    private void showSortButton() {
+        String name = getString(SORT_NAMES[sort.ordinal()]);
+        sortButton.setText(name);
+        sortButton.setContentDescription(getString(R.string.glossary_sort, name));
     }
 
     /** The button says how many filters are set, in the accent colour */

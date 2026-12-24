@@ -42,6 +42,14 @@
             android:entries="@array/theme_names"
             android:entryValues="@array/theme_keys"
             android:defaultValue="@string/pref_theme_default" />
+        <!-- See util/TableBackground.java -->
+        <ListPreference
+            android:key="table_background"
+            android:title="@string/table_background_pref_title"
+            android:summary="%s"
+            android:entries="@array/table_background_names"
+            android:entryValues="@array/table_background_keys"
+            android:defaultValue="plain" />
         <SwitchPreferenceCompat
             android:key="show_statusbar"
             android:title="@string/show_statusbar_pref_title"
@@ -105,6 +113,11 @@
                 android:key="sort_cards"
                 android:title="@string/sort_cards_pref_title"
                 android:summary="@string/sort_cards_pref_summary"
+                android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="type_strip"
+                android:title="@string/type_strip_pref_title"
+                android:summary="@string/type_strip_pref_summary"
                 android:defaultValue="true" />
         </PreferenceCategory>
         <PreferenceCategory

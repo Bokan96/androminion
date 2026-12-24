@@ -297,6 +297,10 @@
     <string name="glossary_cost_debt">Mit Schulden</string>
     <string name="glossary_no_results">Keine Karten gefunden</string>
     <string name="glossary_filters">Filter</string>
+    <string name="glossary_sort_name">Name</string>
+    <string name="glossary_sort_type">Typ</string>
+    <string name="glossary_sort_cost">Kosten</string>
+    <string name="glossary_sort">Sortiert nach: %1$s</string>
     <string name="glossary_expansions">Erweiterungen</string>
     <string name="glossary_types_hint">Karten mit allen gewählten Typen</string>
     <string name="glossary_reset">Zurücksetzen</string>

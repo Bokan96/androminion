@@ -200,6 +200,10 @@
     <string name="glossary_cost_debt">負債付き</string>
     <string name="glossary_no_results">カードが見つかりません</string>
     <string name="glossary_filters">フィルター</string>
+    <string name="glossary_sort_name">名前</string>
+    <string name="glossary_sort_type">種類</string>
+    <string name="glossary_sort_cost">コスト</string>
+    <string name="glossary_sort">並べ替え：%1$s</string>
     <string name="glossary_expansions">拡張</string>
     <string name="glossary_types_hint">選んだ種類をすべて持つカード</string>
     <string name="glossary_reset">リセット</string>

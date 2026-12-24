@@ -110,6 +110,14 @@
 	<string name="start_guilds_coin_tokens_pref_title">Geldmünzen</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Starte mit 99 Geldmünzen</string>
 	<!-- Options of the card styles, see settings.xml -->
+	<string name="table_background_pref_title">Tisch</string>
+	<string-array name="table_background_names">
+	    <item>Schlicht</item>
+	    <item>Filz</item>
+	    <item>Holz</item>
+	</string-array>
+	<string name="type_strip_pref_title">Farbstreifen</string>
+	<string name="type_strip_pref_summary">Die Farbe des Kartentyps, links auf jeder Kachel</string>
 	<string name="settings_cards">Karten</string>
 	<string name="style_options_title">Optionen für %1$s</string>
 	<string name="minimal_icons_pref_title">Kartensymbole</string>

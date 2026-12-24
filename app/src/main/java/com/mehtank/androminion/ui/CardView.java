@@ -301,6 +301,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         int typeColor = colors.getColor(R.styleable.CardTile_cardColor, 0);
         int secondTypeColor = colors.getColor(R.styleable.CardTile_cardSecondColor, typeColor);
         colors.recycle();
+        tile.setStripe(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("type_strip", true));
         tile.setCard(getThemeColor(context, R.attr.tileColor), typeColor, secondTypeColor);
         tile.setBorder(getThemeColor(context, R.attr.tileBorderColor), 1);
     }
@@ -326,7 +327,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     public static String getStyleWithOptions(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         return getStyle(context) + prefs.getBoolean("one_line_names", false) + prefs.getBoolean("scroll_names", true)
-                + prefs.getBoolean("pan_pictures", true) + prefs.getBoolean("hand_icons", true);
+                + prefs.getBoolean("pan_pictures", true) + prefs.getBoolean("hand_icons", true) + prefs.getBoolean("type_strip", true);
     }
 
     /** @return whether the piles are small squares, with symbols or with pictures, and not wide tiles with the rules */

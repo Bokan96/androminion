@@ -23,6 +23,10 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - While hosting, a notification keeps the game running when the host switches apps. In network games every phone keeps its screen on.
 - All new texts in nine languages.
 
+- **Table** in the Appearance settings, next to Theme: Plain (the theme's colours, as before), Felt or Wood. The textures are made by the app (`util/TableBackground.java`): only light and shadow on the theme's colours, so they suit every theme, and they repeat without a seam. Only the game table has them.
+- **Color strip** under Cards in the Appearance settings: turned off, the tiles have no strip in the colour of the card type on their left and are tinted a little more in that colour instead.
+- **Sorting in the Glossary:** a small button next to Filters goes from Name to Type to Cost, in the tabs and in the results of a search, and the Glossary remembers it. By type: Actions, Night cards, Treasures, Victory cards, Curses and the rest, each by their other types, then by cost and name. Under each heading, wide cards such as Events stay after the others.
+
 ### Changed
 - **The main menu is shorter:** the big buttons are only for playing (Continue, Start Game, Join a game). Glossary, Statistics, Settings and About are four tiles with an icon in one row below them, and Exit is a smaller button at the bottom.
 - **Choosing players:** a player's choices open in a window.

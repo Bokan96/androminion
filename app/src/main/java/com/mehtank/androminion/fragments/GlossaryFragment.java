@@ -1,5 +1,7 @@
 package com.mehtank.androminion.fragments;
 
+import java.util.List;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,6 +21,9 @@ import com.vdom.core.Expansion;
 public class GlossaryFragment extends Fragment {
     private static final String EXPANSION = "expansion";
 
+    private List<GlossaryList.Item> items;
+    private RecyclerView list;
+
     /** @param expansion null for the basic cards */
     public static GlossaryFragment create(Expansion expansion) {
         GlossaryFragment fragment = new GlossaryFragment();
@@ -31,8 +36,24 @@ public class GlossaryFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         String name = requireArguments().getString(EXPANSION);
-        RecyclerView list = (RecyclerView) inflater.inflate(R.layout.fragment_glossary, container, false);
-        GlossaryList.show(list, GlossaryList.getItems(requireContext(), name == null ? null : Expansion.valueOf(name)));
+        list = (RecyclerView) inflater.inflate(R.layout.fragment_glossary, container, false);
+        items = GlossaryList.getItems(requireContext(), name == null ? null : Expansion.valueOf(name));
+        GlossaryList.show(list, items);
         return list;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        list = null;
+    }
+
+    /** Shows the cards in another order, see GlossaryActivity.setUpSort() */
+    public void sort(GlossaryList.Sort sort) {
+        if (items == null || list == null || list.getAdapter() == null)
+            return;
+        GlossaryList.sort(items, sort);
+        list.getAdapter().notifyDataSetChanged();
+        list.scrollToPosition(0);
     }
 }

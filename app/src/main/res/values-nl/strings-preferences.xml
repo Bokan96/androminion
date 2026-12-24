@@ -35,6 +35,14 @@
     <string name="showenglishnames_pref_summary">Toon de Engelse naam van een kaart tussen haakjes (nutteloos bij Engelse taal)</string>
 
     <!-- Options of the card styles, see settings.xml -->
+    <string name="table_background_pref_title">Tafel</string>
+    <string-array name="table_background_names">
+        <item>Effen</item>
+        <item>Vilt</item>
+        <item>Hout</item>
+    </string-array>
+    <string name="type_strip_pref_title">Kleurstrook</string>
+    <string name="type_strip_pref_summary">De kleur van het kaarttype, links op elke tegel</string>
     <string name="settings_cards">Kaarten</string>
     <string name="style_options_title">Opties voor %1$s</string>
     <string name="minimal_icons_pref_title">Kaartpictogrammen</string>

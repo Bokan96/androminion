@@ -110,6 +110,14 @@
 	<string name="start_guilds_coin_tokens_pref_title">Škrinja</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Počnite sa 99 žetona u Škrinji</string>
 	<!-- Options of the card styles, see settings.xml -->
+	<string name="table_background_pref_title">Sto</string>
+	<string-array name="table_background_names">
+	    <item>Običan</item>
+	    <item>Čoja</item>
+	    <item>Drvo</item>
+	</string-array>
+	<string name="type_strip_pref_title">Traka u boji</string>
+	<string name="type_strip_pref_summary">Boja vrste karte, levo na svakoj pločici</string>
 	<string name="settings_cards">Karte</string>
 	<string name="style_options_title">Opcije stila „%1$s”</string>
 	<string name="minimal_icons_pref_title">Ikonice na kartama</string>

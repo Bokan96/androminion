@@ -68,6 +68,14 @@
     <string name="old_rules_pref_title">カードの旧ルール</string>
     <string name="old_rules_pref_summary">初版のルール：仮面舞踏会、鉱山、金貸し、玉座の間、支配、シャッフル</string>
     <!-- Options of the card styles, see settings.xml -->
+    <string name="table_background_pref_title">テーブル</string>
+    <string-array name="table_background_names">
+        <item>無地</item>
+        <item>フェルト</item>
+        <item>木目</item>
+    </string-array>
+    <string name="type_strip_pref_title">カラーストライプ</string>
+    <string name="type_strip_pref_summary">各タイルの左側にカードの種類の色を表示</string>
     <string name="settings_cards">カード</string>
     <string name="style_options_title">%1$sのオプション</string>
     <string name="minimal_icons_pref_title">カードのアイコン</string>

@@ -81,6 +81,24 @@
             android:text="@string/glossary_filters"
             android:textColor="?attr/tableTextColor"
             android:textSize="15sp" />
+
+        <!-- By name, type or cost: a tap goes on to the next, see GlossaryActivity.setUpSort() -->
+        <TextView
+            android:id="@+id/sortButton"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="8dp"
+            android:background="@drawable/search_field"
+            android:clickable="true"
+            android:drawableLeft="@drawable/ic_sort"
+            android:drawablePadding="4dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="10dp"
+            android:paddingRight="12dp"
+            android:singleLine="true"
+            android:textColor="?attr/tableTextColor"
+            android:textSize="15sp" />
     </LinearLayout>
 
     <com.google.android.material.tabs.TabLayout

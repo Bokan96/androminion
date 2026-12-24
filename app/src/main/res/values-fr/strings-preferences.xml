@@ -110,6 +110,14 @@
 	<string name="start_guilds_coin_tokens_pref_title">Jetons Pièce</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Démarrer avec 99 Jetons Pièce</string>
 	<!-- Options of the card styles, see settings.xml -->
+	<string name="table_background_pref_title">Table</string>
+	<string-array name="table_background_names">
+	    <item>Unie</item>
+	    <item>Feutre</item>
+	    <item>Bois</item>
+	</string-array>
+	<string name="type_strip_pref_title">Bande de couleur</string>
+	<string name="type_strip_pref_summary">La couleur du type de carte, à gauche de chaque tuile</string>
 	<string name="settings_cards">Cartes</string>
 	<string name="style_options_title">Options pour %1$s</string>
 	<string name="minimal_icons_pref_title">Icônes des cartes</string>

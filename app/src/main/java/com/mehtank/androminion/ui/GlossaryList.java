@@ -4,6 +4,7 @@ import java.text.Collator;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -24,6 +25,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -56,6 +58,30 @@ public class GlossaryList {
         String image;
         /** Name, English name and rules text, see simplify() */
         private String text;
+        /** See typeKey() */
+        private String typeKey;
+    }
+
+    /** How the cards under each heading are sorted, see sort(). The button in the glossary goes from one to the next. */
+    public enum Sort {
+        NAME, TYPE, COST;
+
+        public Sort next() {
+            return values()[(ordinal() + 1) % values().length];
+        }
+    }
+
+    /** @return how the player last sorted the glossary */
+    public static Sort getSort(Context context) {
+        try {
+            return Sort.valueOf(PreferenceManager.getDefaultSharedPreferences(context).getString("glossary_sort", Sort.NAME.name()));
+        } catch (IllegalArgumentException e) {
+            return Sort.NAME;
+        }
+    }
+
+    public static void setSort(Context context, Sort sort) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putString("glossary_sort", sort.name()).apply();
     }
 
     /** Which cards to show. A filter at its defaults shows all cards. */
@@ -150,7 +176,6 @@ public class GlossaryList {
                 wide.add(c);
         }
 
-        final Collator collator = Collator.getInstance();
         List<Item> items = new ArrayList<Item>();
         int used = 0;
         for (List<MyCard> group : groups)
@@ -161,12 +186,6 @@ public class GlossaryList {
                 continue;
             if (used > 1)
                 items.add(newHeading(context.getString(headings[i])));
-            if (expansion == null)
-                Collections.sort(group, (a, b) -> a.isTreasure != b.isTreasure ? (a.isTreasure ? -1 : 1)
-                        : a.isCurse != b.isCurse ? (b.isCurse ? -1 : 1) : a.cost - b.cost);
-            else
-                Collections.sort(group, (a, b) -> wide.contains(a) != wide.contains(b) ? (wide.contains(a) ? 1 : -1)
-                        : collator.compare(a.name, b.name));
             for (MyCard card : group) {
                 Item item = new Item();
                 item.card = card;
@@ -175,7 +194,64 @@ public class GlossaryList {
                 items.add(item);
             }
         }
+        sort(items, getSort(context));
         return items;
+    }
+
+    /**
+     * Sorts the cards under each heading, which stay where they are: by name, by type and then cost, or by cost. Wide
+     * cards, such as Events, stay after the others, so that the rows of the list don't get gaps.
+     */
+    public static void sort(List<Item> items, Sort sort) {
+        final Collator collator = Collator.getInstance();
+        Comparator<Item> order = (a, b) -> {
+            int result = Boolean.compare(isWide(a), isWide(b));
+            if (result == 0 && sort == Sort.TYPE)
+                result = typeKey(a).compareTo(typeKey(b));
+            if (result == 0 && sort != Sort.NAME)
+                result = Integer.compare(costKey(a.card), costKey(b.card));
+            return result != 0 ? result : collator.compare(a.card.name, b.card.name);
+        };
+        int start = 0;
+        for (int i = 0; i <= items.size(); i++) {
+            if (i == items.size() || items.get(i).kind == HEADING) {
+                Collections.sort(items.subList(start, i), order);
+                start = i + 1;
+            }
+        }
+    }
+
+    private static boolean isWide(Item item) {
+        Card card = Cards.cardNameToCard.get(item.card.originalSafeName);
+        return card != null && isWide(card);
+    }
+
+    /** Coins first, then a potion, then debt: 3 before 3 and a potion, both before 4 */
+    private static int costKey(MyCard card) {
+        return card.cost * 100 + (card.costPotion ? 50 : 0) + card.debtCost;
+    }
+
+    /**
+     * @return the card's types in a fixed order, so that cards of the same types are together: Actions first, then
+     * Night cards, Treasures, Victory cards, Curses and the rest, each of them with their other types after them
+     */
+    private static String typeKey(Item item) {
+        if (item.typeKey == null) {
+            Card card = Cards.cardNameToCard.get(item.card.originalSafeName);
+            StringBuilder key = new StringBuilder();
+            if (card == null) {
+                key.append(9);
+            } else {
+                key.append(card.is(Type.Action) ? 0 : card.is(Type.Night) ? 1 : card.is(Type.Treasure) ? 2
+                        : card.is(Type.Victory) ? 3 : card.is(Type.Curse) ? 4 : 5);
+                for (Type type : Type.values()) {
+                    if (card.is(type))
+                        key.append(',').append(type.name());
+                }
+            }
+            item.typeKey = key.toString();
+        }
+        return item.typeKey;
     }
 
     /**

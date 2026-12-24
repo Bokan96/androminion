@@ -108,6 +108,14 @@
 	<string name="start_guilds_coin_tokens_pref_title">资金</string>
 	<string name="start_guilds_coin_tokens_pref_summary">开始时 +99 资金</string>
 	<!-- Options of the card styles, see settings.xml -->
+	<string name="table_background_pref_title">桌面</string>
+	<string-array name="table_background_names">
+	    <item>纯色</item>
+	    <item>毛毡</item>
+	    <item>木纹</item>
+	</string-array>
+	<string name="type_strip_pref_title">颜色条</string>
+	<string name="type_strip_pref_summary">每张卡片左侧显示卡牌类型的颜色</string>
 	<string name="settings_cards">卡牌</string>
 	<string name="style_options_title">%1$s选项</string>
 	<string name="minimal_icons_pref_title">卡牌图标</string>

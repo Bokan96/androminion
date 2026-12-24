@@ -168,7 +168,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             showStyleExamples(styles);
             return true;
         });
-        for (String key : new String[] { "minimal_icons", "scroll_names" }) {
+        for (String key : new String[] { "minimal_icons", "scroll_names", "type_strip" }) {
             findPreference(key).setOnPreferenceChangeListener((p, value) -> {
                 showStyleExamples(styles);
                 return true;

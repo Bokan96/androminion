@@ -182,6 +182,10 @@
     <string name="glossary_cost_debt">С долгом</string>
     <string name="glossary_no_results">Карты не найдены</string>
     <string name="glossary_filters">Фильтры</string>
+    <string name="glossary_sort_name">Название</string>
+    <string name="glossary_sort_type">Тип</string>
+    <string name="glossary_sort_cost">Стоимость</string>
+    <string name="glossary_sort">Сортировка: %1$s</string>
     <string name="glossary_expansions">Дополнения</string>
     <string name="glossary_types_hint">Карты со всеми выбранными типами</string>
     <string name="glossary_reset">Сбросить</string>

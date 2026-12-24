@@ -53,6 +53,8 @@
 		* Kraj igre: dodir bira igrača. Dobija zlatni okvir, a tabla pokazuje njegove karte. Još jedan dodir otvara ili zatvara odakle su mu bodovi. <br>
 		* Šta je novo: dodir na verziju je otvara ili zatvara. <br>
 		* Stilovi karata: Sažeto je sada Minimalno sa ikonicama karata. Minimalno može da drži imena u jednom redu, koja povremeno kliznu ili se završavaju sa „…”. U stilu Slike mogu da se isključe pokretna slika i ikonice na vašim kartama. <br>
+		* Sto od čoje ili drveta i pločice bez trake u boji, u podešavanjima izgleda. <br>
+		* Karte se ređaju po imenu, vrsti ili ceni dugmetom pored Filtera. <br>
 		* Slika izabrane gomile se pomera mirnije. <br>
 		<h3>Verzija 11.3b</h3>
 		* Četiri nova računarska igrača: Bill, Vera, Otto i Gus, i red o tome kako svako igra. <br>
@@ -370,6 +372,10 @@
     <string name="glossary_cost_debt">Sa dugom</string>
     <string name="glossary_no_results">Nema pronađenih karata</string>
     <string name="glossary_filters">Filteri</string>
+    <string name="glossary_sort_name">Ime</string>
+    <string name="glossary_sort_type">Vrsta</string>
+    <string name="glossary_sort_cost">Cena</string>
+    <string name="glossary_sort">Redosled: %1$s</string>
     <string name="glossary_expansions">Proširenja</string>
     <string name="glossary_types_hint">Karte sa svim izabranim tipovima</string>
     <string name="glossary_reset">Poništi</string>

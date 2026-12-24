@@ -15,6 +15,11 @@
         <item>Image</item>
         <item>Both</item>
     </string-array>
+    <string-array name="table_background_keys" tools:ignore="MissingTranslation">
+        <item>plain</item>
+        <item>felt</item>
+        <item>wood</item>
+    </string-array>
     <string-array name="ai_speed_keys" tools:ignore="MissingTranslation">
         <item>slow</item>
         <item>normal</item>

@@ -110,6 +110,14 @@
 	<string name="start_guilds_coin_tokens_pref_title">Coffers</string>
 	<string name="start_guilds_coin_tokens_pref_summary">Start with 99 Coin tokens in your Coffers</string>
 	<!-- Options of the card styles, see settings.xml -->
+	<string name="table_background_pref_title">Table</string>
+	<string-array name="table_background_names">
+	    <item>Plain</item>
+	    <item>Felt</item>
+	    <item>Wood</item>
+	</string-array>
+	<string name="type_strip_pref_title">Color strip</string>
+	<string name="type_strip_pref_summary">The color of the card type, on the left of each tile</string>
 	<string name="settings_cards">Cards</string>
 	<string name="style_options_title">Options for %1$s</string>
 	<string name="minimal_icons_pref_title">Card icons</string>

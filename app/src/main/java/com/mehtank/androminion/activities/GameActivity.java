@@ -60,6 +60,7 @@ import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.SoundEffects;
+import com.mehtank.androminion.util.TableBackground;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
 import com.vdom.comms.Comms;
@@ -386,6 +387,13 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		startGameWhenServerReady(command);
 	}
 
+	/** The table as the settings say: plain, felt or wood, see TableBackground. Also behind a pass of the device. */
+	private void showTableBackground() {
+		getWindow().setBackgroundDrawable(TableBackground.get(this));
+		passCover.setBackground(TableBackground.get(this));
+		splash.setBackground(TableBackground.get(this));
+	}
+
 	private String getAppearance() {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
 		return ThemeSetter.getAppearance(this)
@@ -524,6 +532,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 		if (gt.isCardStyleOutdated())
 			gt.applyCardStyle();
+		showTableBackground();
 		if (restartForAppearance())
 			return;
 		if (gameRunning && !restoring) {
