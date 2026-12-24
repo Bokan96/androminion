@@ -297,5 +297,6 @@
     <string name="update_downloading">バージョン %1$s をダウンロード中…</string>
     <string name="update_download_failed">ダウンロードに失敗しました：%1$s</string>
     <string name="update_damaged">ダウンロードしたファイルが破損しています。もう一度お試しください。</string>
-    <string name="update_allow">更新するには、次の画面で Androminion にアプリのインストールを許可してから、もう一度「更新」をタップしてください。</string>
+    <string name="update_allow">更新するには、次の画面で Androminion にアプリのインストールを許可して戻ってください。ダウンロードが自動的に始まります。</string>
+    <string name="update_not_allowed">アプリのインストールを許可しないと、Androminion は自動で更新できません。</string>
 </resources>

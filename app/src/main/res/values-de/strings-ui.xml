@@ -394,5 +394,6 @@
     <string name="update_downloading">Version %1$s wird geladen…</string>
     <string name="update_download_failed">Der Download ist fehlgeschlagen: %1$s</string>
     <string name="update_damaged">Die geladene Datei ist beschädigt. Bitte versuche es noch einmal.</string>
-    <string name="update_allow">Erlaube Androminion auf dem nächsten Bildschirm, Apps zu installieren, und tippe dann noch einmal auf Aktualisieren.</string>
+    <string name="update_allow">Erlaube Androminion auf dem nächsten Bildschirm, Apps zu installieren, und komm zurück. Der Download startet dann von selbst.</string>
+    <string name="update_not_allowed">Androminion kann sich nur mit der Erlaubnis, Apps zu installieren, selbst aktualisieren.</string>
 </resources>

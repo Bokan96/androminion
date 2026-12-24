@@ -309,5 +309,6 @@
     <string name="update_downloading">正在下载版本 %1$s…</string>
     <string name="update_download_failed">下载失败：%1$s</string>
     <string name="update_damaged">下载的文件已损坏。请重试。</string>
-    <string name="update_allow">要更新，请在下一个屏幕上允许 Androminion 安装应用，然后再次点按“更新”。</string>
+    <string name="update_allow">要更新，请在下一个屏幕上允许 Androminion 安装应用，然后返回。下载会自动开始。</string>
+    <string name="update_not_allowed">只有允许安装应用，Androminion 才能自行更新。</string>
 </resources>

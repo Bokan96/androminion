@@ -12,7 +12,7 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - **Join a game** in the main menu: games found on this Wi-Fi, or a code.
 - **Updates:** once a day the app asks the relay whether there is a newer version, and then the main menu shows "Version … is available · Update". About has "Check for updates".
   - Update downloads the new version, checks it against its SHA-256 and opens Android's installer. Saved games and settings stay.
-  - Android asks once to allow installs from Androminion.
+  - Android's permission to install apps is asked for before the first download, not after it: coming back from that setting with the permission, the download starts by itself and the installer opens as soon as it is done. Without the permission, a note says why nothing happens.
   - The releases are kept privately in the relay's Cloudflare storage. `tools/upload_release.py` puts them there, see `relay/README.md`.
   - The version code is now the build's date and hour.
 - **Over the internet** through a small relay on Cloudflare's free plan (`relay/`, see its README). The host's phone runs the game; the relay only passes it on. The app gets the relay's address from `relay.url` in `local.properties`; without it, there is no internet option.

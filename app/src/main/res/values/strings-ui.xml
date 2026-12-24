@@ -537,5 +537,6 @@
     <string name="update_downloading">Downloading version %1$s…</string>
     <string name="update_download_failed">The download failed: %1$s</string>
     <string name="update_damaged">The downloaded file is damaged. Please try again.</string>
-    <string name="update_allow">To update, allow Androminion to install apps on the next screen, then tap Update again.</string>
+    <string name="update_allow">To update, allow Androminion to install apps on the next screen and come back. The download then starts by itself.</string>
+    <string name="update_not_allowed">Androminion can only update itself with the permission to install apps.</string>
 </resources>

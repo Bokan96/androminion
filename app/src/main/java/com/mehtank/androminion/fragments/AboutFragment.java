@@ -57,4 +57,10 @@ public class AboutFragment extends Fragment {
 		return scrollView;
 
 	}
+
+	@Override
+	public void onResume() {
+		super.onResume();
+		Updates.resume(requireActivity()); // back from allowing the app to install the update
+	}
 }

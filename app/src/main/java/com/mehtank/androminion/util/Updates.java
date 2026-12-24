@@ -42,7 +42,8 @@ import okhttp3.ResponseBody;
  * Keeps the app up to date without an app store: the relay (see relay/README.md) knows the newest release and sends
  * its APK, but only to the app, which sends the key UPDATE_KEY. The app looks once a day, and on request on the About
  * page; a newer version is downloaded, checked against its SHA-256 and handed to Android's installer. It is signed with
- * the same key, so the saved game and the settings stay.
+ * the same key, so the saved game and the settings stay. From Android 8 on, the app asks for the permission to install
+ * apps before the download, see start(), so that the new version is installed as soon as it is there.
  */
 public final class Updates {
     /** A release that the relay has */
@@ -70,6 +71,9 @@ public final class Updates {
     }
 
     private static final long DAY_MS = 24 * 60 * 60 * 1000L;
+    /** The release waiting for the permission to install apps, and since when, see start() and resume() */
+    private static final String PREF_PENDING = "update_pending", PREF_PENDING_SINCE = "update_pending_since";
+    private static final long PENDING_MS = 10 * 60 * 1000L;
     private static final String PREF_CHECKED = "update_checked", PREF_NAME = "update_name", PREF_CODE = "update_code",
             PREF_SIZE = "update_size", PREF_SHA = "update_sha256";
     private static final OkHttpClient HTTP = new OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS)
@@ -158,15 +162,67 @@ public final class Updates {
     public static void offer(Activity activity, Release release) {
         new AlertDialog.Builder(activity)
                 .setMessage(activity.getString(R.string.update_available_size, release.name, Math.max(1, Math.round(release.size / 1e6))))
-                .setPositiveButton(R.string.update_install, (dialog, which) -> download(activity, release))
+                .setPositiveButton(R.string.update_install, (dialog, which) -> start(activity, release))
                 .setNegativeButton(R.string.update_later, null).show();
+    }
+
+    /**
+     * Downloads and installs the release. Without the permission to install apps, Android's settings for it open
+     * first, and when the player comes back with it, resume() starts the download.
+     */
+    public static void start(Activity activity, Release release) {
+        if (mayInstall(activity))
+            download(activity, release);
+        else
+            askToInstall(activity, release);
+    }
+
+    /** @return whether Android lets the app open its installer; before Android 8 the installer itself asks */
+    private static boolean mayInstall(Activity activity) {
+        return Build.VERSION.SDK_INT < 26 || activity.getPackageManager().canRequestPackageInstalls();
+    }
+
+    /** Says why, then opens the setting. The release waits there, also if Android restarts the app meanwhile. */
+    private static void askToInstall(Activity activity, Release release) {
+        new AlertDialog.Builder(activity).setMessage(R.string.update_allow)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
+                    prefs.edit().putInt(PREF_PENDING, release.code).putLong(PREF_PENDING_SINCE, System.currentTimeMillis()).apply();
+                    try {
+                        activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:" + activity.getPackageName())));
+                    } catch (ActivityNotFoundException e) {
+                        prefs.edit().remove(PREF_PENDING).apply();
+                        Toast.makeText(activity, R.string.update_not_allowed, Toast.LENGTH_LONG).show();
+                    }
+                }).setNegativeButton(android.R.string.cancel, null).show();
+    }
+
+    /**
+     * For the pages that offer updates, when they show again: coming back from the setting with the permission, the
+     * download of the waiting release starts, without asking again. Without it, a note says why nothing happens.
+     */
+    public static void resume(Activity activity) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
+        int code = prefs.getInt(PREF_PENDING, 0);
+        if (code == 0)
+            return;
+        long since = prefs.getLong(PREF_PENDING_SINCE, 0);
+        prefs.edit().remove(PREF_PENDING).remove(PREF_PENDING_SINCE).apply();
+        Release release = known(prefs);
+        if (release == null || release.code != code || System.currentTimeMillis() - since > PENDING_MS)
+            return;
+        if (mayInstall(activity))
+            download(activity, release);
+        else
+            Toast.makeText(activity, R.string.update_not_allowed, Toast.LENGTH_LONG).show();
     }
 
     /** Downloads the release while a bar shows how far it is, then installs it */
     public static void download(final Activity activity, final Release release) {
         final File file = new File(new File(activity.getCacheDir(), "updates"), "Androminion_" + release.code + ".apk");
         if (file.isFile() && file.length() == release.size && sha256(file).equalsIgnoreCase(release.sha256)) {
-            install(activity, file);
+            install(activity, file, release);
             return;
         }
         LinearLayout box = new LinearLayout(activity);
@@ -223,25 +279,20 @@ public final class Updates {
                     return;
                 progress.dismiss();
                 if (problem == null)
-                    install(activity, file);
+                    install(activity, file, release);
                 else if (!problem.isEmpty())
                     Toast.makeText(activity, problem, Toast.LENGTH_LONG).show();
             });
         }, "Update download").start();
     }
 
-    /** Android's installer replaces the app; from Android 8 on it needs the permission to install apps first */
-    private static void install(Activity activity, File file) {
-        if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
-            new AlertDialog.Builder(activity).setMessage(R.string.update_allow)
-                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                        try {
-                            activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                                    Uri.parse("package:" + activity.getPackageName())));
-                        } catch (ActivityNotFoundException e) {
-                            Toast.makeText(activity, R.string.update_allow, Toast.LENGTH_LONG).show();
-                        }
-                    }).setNegativeButton(android.R.string.cancel, null).show();
+    /**
+     * Android's installer replaces the app. The permission was asked for before the download; if it was taken back
+     * meanwhile, it is asked for again, and the downloaded file is installed when the player comes back.
+     */
+    private static void install(Activity activity, File file, Release release) {
+        if (!mayInstall(activity)) {
+            askToInstall(activity, release);
             return;
         }
         Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".updates", file);

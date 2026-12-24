@@ -238,6 +238,7 @@ OnStartGameListener {
         }
         updateContinueButton();
         checkForUpdate();
+        Updates.resume(this); // back from allowing the app to install the update
         Fragment page = getSupportFragmentManager().findFragmentById(R.id.fragment_content);
         if (mTwoColums && page instanceof StartGameFragment && ((StartGameFragment) page).isOutdated())
             getSupportFragmentManager().beginTransaction().replace(R.id.fragment_content, createStartGameFragment()).commit();

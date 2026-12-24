@@ -279,6 +279,7 @@
     <string name="update_downloading">Загрузка версии %1$s…</string>
     <string name="update_download_failed">Загрузка не удалась: %1$s</string>
     <string name="update_damaged">Загруженный файл повреждён. Попробуйте ещё раз.</string>
-    <string name="update_allow">Чтобы обновить, разрешите Androminion устанавливать приложения на следующем экране, затем снова нажмите «Обновить».</string>
+    <string name="update_allow">Чтобы обновить, разрешите Androminion устанавливать приложения на следующем экране и вернитесь. Загрузка начнётся сама.</string>
+    <string name="update_not_allowed">Androminion может обновиться только с разрешением на установку приложений.</string>
 </resources>
 

@@ -466,5 +466,6 @@
     <string name="update_downloading">Descargando la versión %1$s…</string>
     <string name="update_download_failed">La descarga falló: %1$s</string>
     <string name="update_damaged">El archivo descargado está dañado. Inténtalo de nuevo.</string>
-    <string name="update_allow">Para actualizar, permite que Androminion instale aplicaciones en la siguiente pantalla y vuelve a tocar Actualizar.</string>
+    <string name="update_allow">Para actualizar, permite que Androminion instale aplicaciones en la siguiente pantalla y vuelve. La descarga empezará sola.</string>
+    <string name="update_not_allowed">Androminion solo puede actualizarse con el permiso para instalar aplicaciones.</string>
 </resources>

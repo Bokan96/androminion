@@ -463,5 +463,6 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="update_downloading">Téléchargement de la version %1$s…</string>
     <string name="update_download_failed">Le téléchargement a échoué : %1$s</string>
     <string name="update_damaged">Le fichier téléchargé est endommagé. Veuillez réessayer.</string>
-    <string name="update_allow">Pour mettre à jour, autorisez Androminion à installer des applications sur l\'écran suivant, puis touchez à nouveau Mettre à jour.</string>
+    <string name="update_allow">Pour mettre à jour, autorisez Androminion à installer des applications sur l\'écran suivant, puis revenez. Le téléchargement démarre alors tout seul.</string>
+    <string name="update_not_allowed">Androminion ne peut se mettre à jour qu\'avec l\'autorisation d\'installer des applications.</string>
 </resources>

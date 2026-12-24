@@ -282,5 +282,6 @@
     <string name="update_downloading">Versie %1$s downloaden…</string>
     <string name="update_download_failed">Downloaden mislukt: %1$s</string>
     <string name="update_damaged">Het gedownloade bestand is beschadigd. Probeer het opnieuw.</string>
-    <string name="update_allow">Sta Androminion op het volgende scherm toe apps te installeren en tik dan opnieuw op Bijwerken.</string>
+    <string name="update_allow">Sta Androminion op het volgende scherm toe apps te installeren en kom terug. De download begint dan vanzelf.</string>
+    <string name="update_not_allowed">Androminion kan zichzelf alleen bijwerken met toestemming om apps te installeren.</string>
 </resources>

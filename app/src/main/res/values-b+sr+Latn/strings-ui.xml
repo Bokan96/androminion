@@ -469,5 +469,6 @@
     <string name="update_downloading">Preuzimanje verzije %1$s…</string>
     <string name="update_download_failed">Preuzimanje nije uspelo: %1$s</string>
     <string name="update_damaged">Preuzeta datoteka je oštećena. Pokušajte ponovo.</string>
-    <string name="update_allow">Za ažuriranje dozvolite Androminionu da instalira aplikacije na sledećem ekranu, pa ponovo dodirnite Ažuriraj.</string>
+    <string name="update_allow">Za ažuriranje dozvolite Androminionu da instalira aplikacije na sledećem ekranu i vratite se. Preuzimanje tada počinje samo.</string>
+    <string name="update_not_allowed">Androminion može sam da se ažurira samo uz dozvolu da instalira aplikacije.</string>
 </resources>
