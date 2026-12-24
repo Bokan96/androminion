@@ -28,6 +28,7 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.fragments.WhatsnewFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
+import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.Updates;
 
@@ -230,6 +231,7 @@ OnStartGameListener {
     @Override
     public void onResume() {
         super.onResume();
+        CardImages.refresh(this); // the player may have copied some into the folder
         ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
         if (!ThemeSetter.getAppearance(this).equals(appearance)) {

@@ -1,9 +1,12 @@
 package com.mehtank.androminion.util;
 
+import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -19,15 +22,25 @@ import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
 
 /**
- * Finds the images that were bundled with the app, see cardImages.dir in app/build.gradle.
+ * Finds the images of the cards: those in the player's folder, see getFolder(), and those that were bundled with the
+ * app, see cardImages.dir in app/build.gradle.
  */
 public class CardImages {
+    /** The pictures can be WebP, e.g. made sharper with tools/upscale_card_images.py, or JPEG. WebP is preferred. */
+    static final String[] TYPES = { ".webp", ".jpg" };
+
     /** The images of split piles are smaller than this, and too blurry for a tile. For pictures 200 pixels wide. */
     private static final int MIN_ART_SIZE = 150;
     /** The width of the pictures compared to the 200 pixels of the originals, see getScale() */
     private static float scale = 0;
 
-    private static Set<String> names;
+    /** The files in the player's folder, and those bundled with the app */
+    private static Set<String> ownNames, bundledNames;
+    /** When the player's folder had changed last when it was read, see refresh() */
+    private static long folderChanged;
+    /** Goes up whenever the pictures have changed, see getVersion() */
+    private static int version = 0;
+    private static Context english;
     /** Safe name of a card -> name of its image, or null if it has none */
     private static final Map<String, String> found = new HashMap<String, String>();
 
@@ -82,23 +95,103 @@ public class CardImages {
         }
     }
 
-    /** @return false if this version of the app was built without images */
-    public static boolean isAvailable(Context context) {
-        return !getNames(context).isEmpty();
+    /** @return false if there are no images, neither in the player's folder nor in this version of the app */
+    public static synchronized boolean isAvailable(Context context) {
+        readNames(context);
+        return !ownNames.isEmpty() || !bundledNames.isEmpty();
     }
 
-    private static synchronized Set<String> getNames(Context context) {
-        if (names == null) {
+    /**
+     * The folder for the player's own pictures: Android/data/com.mehtank.androminion/files/cards. The settings import
+     * them from a zip, and they can also be copied there from a PC. They need the names from getFileNames().
+     * @return null if the storage isn't there at the moment
+     */
+    public static File getFolder(Context context) {
+        File files = context.getExternalFilesDir(null);
+        File folder = files == null ? null : new File(files, "cards");
+        return folder != null && (folder.isDirectory() || folder.mkdirs()) ? folder : null;
+    }
+
+    /** @return whether there are pictures in the player's folder */
+    public static synchronized boolean hasOwn(Context context) {
+        readNames(context);
+        return !ownNames.isEmpty();
+    }
+
+    /** Looks for the pictures again, after they have changed */
+    public static synchronized void reload() {
+        version++;
+        ownNames = null;
+        found.clear();
+        images.evictAll();
+        scale = 0;
+    }
+
+    /** @return another number than before if the pictures have changed since then */
+    public static synchronized int getVersion() {
+        return version;
+    }
+
+    /** Looks for the pictures again if files were added to the player's folder or removed from it, e.g. from a PC */
+    public static synchronized void refresh(Context context) {
+        File folder = getFolder(context);
+        if (ownNames != null && folderChanged != (folder == null ? 0 : folder.lastModified()))
+            reload();
+    }
+
+    private static void readNames(Context context) {
+        if (bundledNames == null) {
+            bundledNames = new HashSet<String>();
             try {
-                names = new HashSet<String>(Arrays.asList(context.getAssets().list("cards")));
+                bundledNames.addAll(Arrays.asList(context.getAssets().list("cards")));
             } catch (IOException e) {
-                names = new HashSet<String>();
+                // then there are none
             }
         }
+        if (ownNames == null) {
+            ownNames = new HashSet<String>();
+            File folder = getFolder(context);
+            folderChanged = folder == null ? 0 : folder.lastModified();
+            String[] files = folder == null ? null : folder.list();
+            if (files != null) {
+                for (String file : files) {
+                    for (String type : TYPES) {
+                        if (file.endsWith(type))
+                            ownNames.add(file);
+                    }
+                }
+            }
+        }
+    }
+
+    /** @return the names of the pictures of all cards, without the type of the file, such as "abandonedmine" */
+    public static Set<String> getFileNames(Context context) {
+        Set<String> names = new HashSet<String>();
+        for (Card card : getCards())
+            names.add(getFileName(context, card.getSafeName()));
         return names;
     }
 
-    /** @return the name of the bundled image, or null if there is none */
+    /** @return how many cards have a picture, and how many there are */
+    public static int[] count(Context context) {
+        int count = 0;
+        List<Card> cards = getCards();
+        for (Card card : cards) {
+            if (find(context, card.getSafeName()) != null)
+                count++;
+        }
+        return new int[] { count, cards.size() };
+    }
+
+    /** @return the cards that can have a picture. The engine has two more that nobody can hold, see GlossaryList. */
+    private static List<Card> getCards() {
+        List<Card> cards = new ArrayList<Card>(Cards.cardNameToCard.values());
+        cards.remove(Cards.virtualRuins);
+        cards.remove(Cards.victoryTokens);
+        return cards;
+    }
+
+    /** @return the name of the image, or null if there is none */
     public static String find(Context context, MyCard card) {
         return find(context, card.originalSafeName);
     }
@@ -109,26 +202,36 @@ public class CardImages {
         return found.get(safeName);
     }
 
-    /** The pictures can be WebP, e.g. made sharper with tools/upscale_card_images.py, or JPEG */
-    private static String withType(Set<String> names, String name) {
-        if (names.contains(name + ".webp"))
-            return name + ".webp";
-        return names.contains(name + ".jpg") ? name + ".jpg" : null;
+    /** The player's own pictures come before those bundled with the app */
+    private static String withType(String name) {
+        for (Set<String> names : Arrays.asList(ownNames, bundledNames)) {
+            for (String type : TYPES) {
+                if (names.contains(name + type))
+                    return name + type;
+            }
+        }
+        return null;
     }
 
     private static String search(Context context, String safeName) {
-        Set<String> names = getNames(context);
-        String name = withType(names, safeName.toLowerCase(Locale.US).replace(" ", ""));
-        if (name != null)
-            return name;
-
-        // Some piles are named differently inside the game, e.g. "VirtualKnight" for Knights
-        int id = context.getResources().getIdentifier(safeName + "_name", "string", context.getPackageName());
-        if (names.isEmpty() || id == 0)
+        if (!isAvailable(context))
             return null;
-        Configuration english = new Configuration(context.getResources().getConfiguration());
-        english.setLocale(Locale.ENGLISH);
-        return withType(names, context.createConfigurationContext(english).getString(id).toLowerCase(Locale.US).replaceAll("[^a-z0-9]", ""));
+        String name = withType(safeName.toLowerCase(Locale.US).replace(" ", ""));
+        return name != null ? name : withType(getFileName(context, safeName));
+    }
+
+    /**
+     * @return the card's English name in small letters, without spaces and punctuation. Some piles are named
+     * differently inside the game, e.g. "VirtualKnight" for Knights.
+     */
+    private static synchronized String getFileName(Context context, String safeName) {
+        int id = context.getResources().getIdentifier(safeName + "_name", "string", context.getPackageName());
+        if (english == null) {
+            Configuration configuration = new Configuration(context.getResources().getConfiguration());
+            configuration.setLocale(Locale.ENGLISH);
+            english = context.getApplicationContext().createConfigurationContext(configuration);
+        }
+        return (id == 0 ? safeName : english.getString(id)).toLowerCase(Locale.US).replaceAll("[^a-z0-9]", "");
     }
 
     /** @return the image if it has been loaded before, otherwise null */
@@ -140,9 +243,12 @@ public class CardImages {
     public static Bitmap load(Context context, String name) {
         Bitmap image = images.get(name);
         if (image == null) {
-            image = FileManager.getBundledCardImage(context, name);
-            if (image != null)
-                images.put(name, image);
+            int before = getVersion();
+            image = FileManager.getCardImage(context, name);
+            synchronized (CardImages.class) {
+                if (image != null && version == before) // otherwise it can be the old picture
+                    images.put(name, image);
+            }
         }
         return image;
     }
@@ -152,7 +258,8 @@ public class CardImages {
         Bitmap image = getImage(context, card.originalSafeName);
         if (image != null && Math.min(image.getWidth(), image.getHeight()) < MIN_ART_SIZE * getScale(context)) {
             Card first = getFirstOfPile(Cards.cardNameToCard.get(card.originalSafeName));
-            image = first == null ? null : getImage(context, first.getSafeName());
+            if (first != null) // a player's own picture of a single card can be small, too, but it is all there is
+                image = getImage(context, first.getSafeName());
         }
         return image == null ? null : new Art(image, PARTS_WITHOUT_NUMBERS.get(card.originalSafeName));
     }

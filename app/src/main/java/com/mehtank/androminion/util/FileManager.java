@@ -8,15 +8,21 @@ import android.net.Uri;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.preference.PreferenceManager;
 
+import java.io.File;
 import java.io.IOException;
 
 public class FileManager {
 
     /**
-     * Returns a card image that was bundled with the app (see cardImages.dir in app/build.gradle),
-     * or null if there is none.
+     * Returns a card image from the player's folder (see CardImages.getFolder()), or else one that was bundled with
+     * the app (see cardImages.dir in app/build.gradle), or null if there is none.
      */
-    public static Bitmap getBundledCardImage(Context context, String fileName) {
+    public static Bitmap getCardImage(Context context, String fileName) {
+        File folder = CardImages.getFolder(context);
+        File file = folder == null ? null : new File(folder, fileName);
+        Bitmap image = file != null && file.isFile() ? BitmapFactory.decodeFile(file.getPath()) : null;
+        if (image != null)
+            return image;
         try (var in = context.getAssets().open("cards/" + fileName)) {
             return BitmapFactory.decodeStream(in);
         } catch (IOException e) {

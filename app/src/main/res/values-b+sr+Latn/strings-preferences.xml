@@ -133,4 +133,12 @@
 	<string name="pan_pictures_pref_summary">Slika izabrane gomile se polako pomera</string>
 	<string name="hand_icons_pref_title">Ikonice na vašim kartama</string>
 	<string name="hand_icons_pref_summary">Šta karta daje, na kartama u ruci i u igri</string>
+	<string name="import_card_images_title">Uvezi slike karata</string>
+	<string name="import_card_images_summary">Iz zip datoteke. Karte sa slikom: %1$d od %2$d.</string>
+	<string name="import_card_images_progress">Uvoz u toku… slika do sada: %1$d</string>
+	<string name="import_card_images_done">Uvezeno slika: %1$d</string>
+	<string name="import_card_images_none">U ovoj datoteci nema slika karata sa ispravnim imenima</string>
+	<string name="import_card_images_failed">Uvoz je prekinut: datoteka je oštećena ili nema više prostora.</string>
+	<string name="remove_card_images_title">Ukloni slike karata</string>
+	<string name="remove_card_images_question">Ukloniti sve uvezene slike karata sa ovog uređaja?</string>
 </resources>

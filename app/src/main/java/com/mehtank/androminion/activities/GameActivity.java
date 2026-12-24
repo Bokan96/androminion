@@ -58,6 +58,8 @@ import com.mehtank.androminion.ui.BottomInputView;
 import com.mehtank.androminion.ui.GameTable;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.fragments.StartGameFragment;
+import com.mehtank.androminion.util.CardImageImport;
+import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.TableBackground;
@@ -504,6 +506,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	@Override
 	protected void onPause() {
 		super.onPause();
+		CardImageImport.setWhenDone(null);
 		if (gameRunning && !restoring && !guestMode) { // a guest has no game record, the host keeps it
 			gt.pauseGameTimer();
 			GameRecord record = GameRecord.getCurrent();
@@ -512,6 +515,11 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 		if (isFinishing())
 			stopGame(); // onDestroy can come a lot later, when the next game has already started
+	}
+
+	private void updateCardStyle() {
+		if (gt.isCardStyleOutdated())
+			gt.applyCardStyle();
 	}
 
 	@Override
@@ -530,8 +538,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				insetsController.show(WindowInsetsCompat.Type.statusBars());
 			}
 		}
-		if (gt.isCardStyleOutdated())
-			gt.applyCardStyle();
+		CardImages.refresh(this); // the player may have copied some into the folder
+		updateCardStyle();
+		CardImageImport.setWhenDone(this::updateCardStyle); // the settings can be closed before it is done
 		showTableBackground();
 		if (restartForAppearance())
 			return;
