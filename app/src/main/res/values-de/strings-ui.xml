@@ -39,8 +39,6 @@
 	<string name="whatsnew_title">Was ist neu: </string>
 	<string name="whatsnew">
 		<![CDATA[
-		<h3>Bitte lesen!</h3>
-		Rio Grande Games, der Herausgeber von Dominion, hat uns aufgefordert, die Verbreitung von Androminion im Play Store, da sie eine offizielle digitale Version ihres Spiels herausbringen. Bitte veröffentliche Anrdominion in keinem öffentlichen AppStore.<br><br>
 		<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
 		<h3>Version 9.06</h3>
@@ -110,6 +108,7 @@
 	<string name="contrib_menu">Credits </string>
 	<string name="contrib_title">Mitwirkende: </string>
 	<string name="cocreator">Mitentwickler: Bojan Bozovic (2026). Fehlerbehebungen und verbessertes Aussehen und Bedienung.</string>
+	<string name="store_note">Auf Wunsch von Rio Grande Games bitte diese App in keinem öffentlichen App-Store veröffentlichen.</string>
 
 	<!-- StartGame Activity -->
 	<string name="startgameactivity_title">Spiel starten</string>

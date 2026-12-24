@@ -1592,13 +1592,22 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /**
-     * A player's box on the game-over screen was tapped: it opens with the player's points and cards, the board shows
-     * their numbers of each card, and the other boxes close. A second tap closes it, and the board shows the piles.
+     * A player's box on the game-over screen, or its Card counts, was tapped. Another player is selected: their box
+     * gets the gold edge and opens with where the points come from, the board shows their numbers of each card, and
+     * the other boxes close. A tap on the selected player's box closes or opens it again; their Card counts unselects
+     * them, and the board shows the piles again.
      */
-    void selectFinal(FinalView chosen) {
-        boolean select = !chosen.isOpen();
-        for (FinalView fv : finalViews)
+    void selectFinal(FinalView chosen, boolean cardCounts) {
+        if (chosen.isChosen() && !cardCounts) {
+            chosen.setOpen(!chosen.isOpen());
+            fitScores();
+            return;
+        }
+        boolean select = !chosen.isChosen();
+        for (FinalView fv : finalViews) {
+            fv.setChosen(select && fv == chosen);
             fv.setOpen(select && fv == chosen);
+        }
         if (select)
             chosen.showOnBoard();
         else

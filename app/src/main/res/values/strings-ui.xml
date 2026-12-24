@@ -50,7 +50,8 @@
 		* Choose players in a window: computer players in two columns, the hardest first. A long press shows how one plays. <br>
 		* Deck and discard pile are one icon. A tap shows all your cards; tap the title to split them into deck, discard pile and hand. <br>
 		* A pile dips slightly when someone buys from it. <br>
-		* Game over: tap a player\'s box to see their points and all their cards. <br>
+		* Game over: tap a player to select them. They get a gold frame, and the board shows their cards. Another tap opens or closes where their points come from. <br>
+		* What\'s new: tap a version to open or close it. <br>
 		* A selected pile\'s picture pans more calmly. <br>
 		<h3>Version 11.3b</h3>
 		* Four new computer players: Bill, Vera, Otto and Gus, and a line on how each one plays. <br>
@@ -107,8 +108,6 @@
     </string>
     <string name="whatsnew">
 <![CDATA[
-		<h3>Please Read!</h3>
-		By request of Rio Grande Games, the publisher of Dominion, we have removed Androminion from the Play Store. Please do not publish it in any public app store as there will be an official Dominion app.<br><br>
 		<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
 		<h3>Version 9.06</h3>
@@ -179,6 +178,7 @@
     <string name="contrib_menu">Credits </string>
     <string name="contrib_title">Contributors: </string>
     <string name="cocreator">Co-creator: Bojan Bozovic (2026). Bug fixes and the improved look and interface.</string>
+    <string name="store_note">At the request of Rio Grande Games, please don\'t publish this app in any public app store.</string>
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Start Game</string>

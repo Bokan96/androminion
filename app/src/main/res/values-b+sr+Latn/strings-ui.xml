@@ -50,7 +50,8 @@
 		* Igrači se biraju u prozoru: računarski igrači u dve kolone, najjači prvi. Dugi pritisak pokazuje kako neko igra. <br>
 		* Špil i odbačene karte su jedna ikonica. Dodir pokazuje sve vaše karte; dodir na naslov ih deli na špil, odbačene karte i ruku. <br>
 		* Gomila se blago spusti kad neko kupi kartu iz nje. <br>
-		* Kraj igre: dodir na okvir igrača pokazuje bodove i sve karte tog igrača. <br>
+		* Kraj igre: dodir bira igrača. Dobija zlatni okvir, a tabla pokazuje njegove karte. Još jedan dodir otvara ili zatvara odakle su mu bodovi. <br>
+		* Šta je novo: dodir na verziju je otvara ili zatvara. <br>
 		* Slika izabrane gomile se pomera mirnije. <br>
 		<h3>Verzija 11.3b</h3>
 		* Četiri nova računarska igrača: Bill, Vera, Otto i Gus, i red o tome kako svako igra. <br>
@@ -109,6 +110,7 @@
     <string name="contrib_menu">Zasluge </string>
     <string name="contrib_title">Saradnici: </string>
     <string name="cocreator">Koautor: Bojan Bozovic (2026). Ispravke grešaka i poboljšan izgled i interfejs.</string>
+    <string name="store_note">Na zahtev izdavača Rio Grande Games, ne objavljujte ovu aplikaciju ni u jednoj javnoj prodavnici aplikacija.</string>
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Nova igra</string>

@@ -8,18 +8,11 @@
     android:paddingRight="@dimen/page_side_padding"
     android:paddingTop="12dp" >
 
+    <!-- One version below the other, see WhatsnewFragment.addVersions() -->
     <LinearLayout
+        android:id="@+id/whatsnew"
         style="@style/Section"
-        android:paddingBottom="16dp" >
-
-        <TextView
-            android:id="@+id/whatsnew"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="0dp"
-            android:textColor="?attr/tableTextColor"
-            android:textSize="15sp" />
-
-    </LinearLayout>
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp" />
 
 </ScrollView>

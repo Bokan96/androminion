@@ -42,8 +42,6 @@
     <string name="whatsnew_title">Novedades: </string>
     <string name="whatsnew">
 <![CDATA[
-		<h3>¡Lee por favor!</h3>
-		Por la petición de Rio Grande Games, el Editor de Dominion, hemos sacado Androminion del Play Store. Por favor, no la publiques en cualquier tienda de apliciaciones pública ya que habrá una aplicación oficial de Dominion.<br><br>
 		<h3>Version 10.0</h3>
 		* ¡Expansión de Casa de Fieras! <br>
 		<h3>Version 9.06</h3>
@@ -114,6 +112,7 @@
     <string name="contrib_menu">Creditos </string>
     <string name="contrib_title">Colaboradores: </string>
     <string name="cocreator">Cocreador: Bojan Bozovic (2026). Corrección de errores y mejoras del aspecto y la interfaz.</string>
+    <string name="store_note">A petición de Rio Grande Games, no publiques esta aplicación en ninguna tienda de aplicaciones pública.</string>
     
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Iniciar Juego</string>

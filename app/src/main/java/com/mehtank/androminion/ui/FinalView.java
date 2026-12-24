@@ -22,12 +22,9 @@ import com.vdom.comms.MyCard;
 import com.vdom.core.RemotePlayer;
 
 /**
- * The score of a player at the end of the game. A tap shows where the points come from.
- */
-/**
  * A player's box on the game-over screen. A tap anywhere in it, or on Card counts, selects the player, see
- * GameTable.selectFinal(): the box opens with where the points come from and all the player's cards, and the board
- * shows how many of each card the player has.
+ * GameTable.selectFinal(): the box gets the gold edge and opens with where the points come from, and the board shows
+ * how many of each card the player has. Another tap on the box closes or opens it again.
  */
 public class FinalView extends LinearLayout {
 	private static final String TAG = "FinalView";
@@ -43,9 +40,7 @@ public class FinalView extends LinearLayout {
 	private final ViewGroup pointsView;
 	private final TextView details;
 	private final String summary;
-	private boolean open;
-	/** The player's cards, made when the box opens the first time */
-	private LinearLayout cards;
+	private boolean open, chosen;
 
 	public FinalView(Context context, GameTable gt, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner, List<Strings.Points> points) {
 		super(context);
@@ -80,68 +75,43 @@ public class FinalView extends LinearLayout {
 		for (Strings.Points p : points)
 			addPoints(pointsView, p, pictures);
 		details.setText(summary + CLOSED);
-		setOnClickListener(v -> gt.selectFinal(this));
+		setOnClickListener(v -> gt.selectFinal(this, false));
 		if (winner) {
-			setActivated(true); // gold edge, see score_row.xml
+			// The winner's name is gold; the gold edge is for the selected player, see score_row.xml
 			TypedValue accent = new TypedValue();
 			context.getTheme().resolveAttribute(R.attr.accentColor, accent, true);
 			name.setTextColor(accent.data);
 		}
 		
 		showCards = (ToggleButton) findViewById(R.id.showCards);
-		showCards.setOnClickListener(v -> gt.selectFinal(this));
+		showCards.setOnClickListener(v -> gt.selectFinal(this, true));
 	}
 
 	boolean isOpen() {
 		return open;
 	}
 
-	/** Opens the box with the points and the cards and marks Card counts, or closes it */
+	/** Opens the box with where the points come from, or closes it */
 	void setOpen(boolean open) {
 		this.open = open;
 		pointsView.setVisibility(open ? VISIBLE : GONE);
 		details.setText(summary + (open ? OPEN : CLOSED));
-		showCards.setChecked(open);
-		if (open && cards == null)
-			addCards();
-		if (cards != null)
-			cards.setVisibility(open ? VISIBLE : GONE);
+	}
+
+	boolean isChosen() {
+		return chosen;
+	}
+
+	/** The selected player gets the gold edge, and Card counts is marked: the board shows their cards */
+	void setChosen(boolean chosen) {
+		this.chosen = chosen;
+		setActivated(chosen);
+		showCards.setChecked(chosen);
 	}
 
 	/** The board shows how many of each card this player has */
 	void showOnBoard() {
 		gt.setSupplySizes(cardCounts, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
-	}
-
-	/** All the player's cards, the most expensive first, as small tiles below the points */
-	private void addCards() {
-		java.util.List<MyCard> owned = new java.util.ArrayList<MyCard>();
-		for (int id = 0; id < cardCounts.length; id++) {
-			if (cardCounts[id] > 0)
-				owned.add(GameTableViews.intToMyCard(id));
-		}
-		java.util.Collections.sort(owned, java.util.Collections.reverseOrder(new MyCard.CardCostNameComparator()));
-		java.util.Map<Integer, Integer> counts = new java.util.LinkedHashMap<Integer, Integer>();
-		for (MyCard card : owned)
-			counts.put(card.id, cardCounts[card.id]);
-
-		cards = new LinearLayout(getContext());
-		cards.setOrientation(VERTICAL);
-		TextView heading = new TextView(getContext());
-		heading.setText(getContext().getString(R.string.pile_all, numCards));
-		heading.setTextColor(details.getCurrentTextColor());
-		heading.setTextSize(14);
-		heading.setPadding(0, dp(10), 0, 0);
-		cards.addView(heading);
-		int width = getWidth() - getPaddingLeft() - getPaddingRight();
-		if (width <= 0)
-			width = getResources().getDisplayMetrics().widthPixels - dp(48);
-		CardTiles.addRows(getContext(), cards, counts, width, dp(8));
-		addView(cards);
-	}
-
-	private int dp(int dp) {
-		return Math.round(dp * getResources().getDisplayMetrics().density);
 	}
 
 	/** A row: the picture of the card in the Images style, its name, "2 × 3" points and the total */

@@ -11,13 +11,12 @@ import android.content.res.TypedArray;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
-import android.text.method.LinkMovementMethod;
 import android.text.style.RelativeSizeSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
-import android.widget.TextView;
+import android.widget.LinearLayout;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -114,11 +113,8 @@ OnStartGameListener {
             edit.putString("LastVersion", getString(R.string.version));
             edit.commit();
 
-            LayoutInflater inflator = LayoutInflater.from(getApplicationContext());
-            View v = inflator.inflate(R.layout.fragment_whatsnew, null);
-            TextView tv = (TextView) v.findViewById(R.id.whatsnew);
-            tv.setText(WhatsnewFragment.getText(this));
-            tv.setMovementMethod(LinkMovementMethod.getInstance());
+            View v = LayoutInflater.from(this).inflate(R.layout.fragment_whatsnew, null);
+            WhatsnewFragment.addVersions(this, (LinearLayout) v.findViewById(R.id.whatsnew));
 
             new AlertDialog.Builder(this)
                     .setView(v)

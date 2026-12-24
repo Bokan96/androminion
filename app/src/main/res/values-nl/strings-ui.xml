@@ -80,10 +80,6 @@
 	<string name="whatsnew_menu">Wat is nieuw </string>
 	<string name="whatsnew_title">Wat is nieuw: </string>
 	<string name="whatsnew"> <![CDATA[
-		<h3>Please Read!</h3>
-		Rio Grande Games, the publisher of Dominion, has asked us to discontinue Androminion as they launch their official digital version of the game.  As such, this will be the last major revision; Androminion will be removed from the market at the end of the month.  Thanks to all of you who have contributed to the project, submitted bug reports, or spread the word -- without you Androminion would not be as polished and popular as it is today.  <br><br>
-		On behalf of the Androminion team, it has been fun.<br>
-		-:ankur
 		<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
 		<h3>Version 9.06</h3>
@@ -153,6 +149,7 @@
 	<string name="contrib_menu">Credits </string>
 	<string name="contrib_title">Bijgedragen door: </string>
 	<string name="cocreator">Medemaker: Bojan Bozovic (2026). Bugfixes en een verbeterd uiterlijk en bediening.</string>
+	<string name="store_note">Op verzoek van Rio Grande Games: publiceer deze app niet in een openbare app-store.</string>
 	<string name="logging_pref_title">Spel Logs</string>
 	<string name="game_type_random">Willekeurig</string>
 	<string name="game_type_preset">Voorgedefinieerd</string>

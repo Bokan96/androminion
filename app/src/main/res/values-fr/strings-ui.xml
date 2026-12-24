@@ -40,8 +40,6 @@
     <string name="whatsnew_title">Nouveautés: </string>
     <string name="whatsnew">
         <![CDATA[
-		<h3>Lisez SVP!</h3>
-		 À la demande de Rio Grande Games, l\'éditeur de Dominion, nous avons retiré Androminion du Play Store. S\'il vous plaît, ne le publiez dans aucun store public d\'applications car il y a déjà une application officielle.<br><br>
 		<h3>Version 10.0</h3>
 		* Extension Ménagerie! <br>
 		* Les images et logs sont maintenant enregistrés dans le dossier sélectionné (Paramètres, onglet Interface Utilisateur)<br>
@@ -113,6 +111,7 @@
     <string name="contrib_menu">Crédits </string>
     <string name="contrib_title">Contributeurs: </string>
     <string name="cocreator">Cocréateur : Bojan Bozovic (2026). Corrections de bugs et amélioration de l\'apparence et de l\'interface.</string>
+    <string name="store_note">À la demande de Rio Grande Games, merci de ne publier cette application dans aucun magasin d\'applications public.</string>
 
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Paramètres de la partie</string>

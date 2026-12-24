@@ -73,6 +73,15 @@
             android:textColor="?attr/tableMutedTextColor"
             android:textSize="14sp" />
 
+        <!-- Was the "Please read!" note at the top of What's new -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/store_note"
+            android:textColor="?attr/tableMutedTextColor"
+            android:textSize="14sp" />
+
     </LinearLayout>
 
 </ScrollView>
