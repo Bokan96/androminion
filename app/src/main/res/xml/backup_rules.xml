@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For Android 11 and older. The card pictures would take more than the 25 MB that an app may back up, and then
+     Android doesn't back up the settings either. -->
+<full-backup-content>
+    <exclude domain="external" path="cards" />
+</full-backup-content>

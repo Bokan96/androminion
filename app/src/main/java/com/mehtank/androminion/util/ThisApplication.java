@@ -49,6 +49,7 @@ public class ThisApplication extends Application
 	private final Thread.UncaughtExceptionHandler defaultUncaughtHandler = Thread.getDefaultUncaughtExceptionHandler();
 	public void onCreate() {
 		super.onCreate();
+		CardImages.getFolder(this); // so that there is a folder to copy pictures into
 		replaceOldSettings();
 		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);

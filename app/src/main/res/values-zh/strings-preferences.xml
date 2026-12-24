@@ -131,4 +131,12 @@
 	<string name="pan_pictures_pref_summary">所选牌堆的图片缓慢移动</string>
 	<string name="hand_icons_pref_title">手牌图标</string>
 	<string name="hand_icons_pref_summary">在手牌和已打出的卡上显示效果</string>
+	<string name="import_card_images_title">导入卡牌图片</string>
+	<string name="import_card_images_summary">从 zip 文件导入。%2$d 张卡牌中有 %1$d 张有图片。</string>
+	<string name="import_card_images_progress">正在导入… 已导入 %1$d 张图片</string>
+	<string name="import_card_images_done">已导入图片:%1$d</string>
+	<string name="import_card_images_none">此文件中没有名称正确的卡牌图片</string>
+	<string name="import_card_images_failed">导入已中止:文件已损坏或空间不足。</string>
+	<string name="remove_card_images_title">删除卡牌图片</string>
+	<string name="remove_card_images_question">从此设备删除所有导入的卡牌图片?</string>
 </resources>

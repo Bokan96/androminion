@@ -104,6 +104,15 @@
                 android:entries="@array/showimages_names"
                 android:entryValues="@array/showimages_keys"
                 android:defaultValue="@string/showimages_pref_default" />
+            <!-- See util/CardImageImport.java -->
+            <Preference
+                android:key="import_card_images"
+                android:title="@string/import_card_images_title"
+                android:persistent="false" />
+            <Preference
+                android:key="remove_card_images"
+                android:title="@string/remove_card_images_title"
+                android:persistent="false" />
             <SwitchPreferenceCompat
                 android:key="wikilink"
                 android:title="@string/wikilink_pref_title"

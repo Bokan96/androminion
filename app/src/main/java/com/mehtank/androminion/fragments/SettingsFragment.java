@@ -23,6 +23,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
@@ -36,6 +37,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.ui.CardStylePreference;
 import com.mehtank.androminion.util.Achievements;
+import com.mehtank.androminion.util.CardImageImport;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.SoundEffects;
@@ -44,7 +46,7 @@ import com.mehtank.androminion.util.SoundEffects;
  * One page of the settings: the list of all sections, or the settings of one section. All of them are in
  * res/xml/settings.xml.
  */
-public class SettingsFragment extends PreferenceFragmentCompat {
+public class SettingsFragment extends PreferenceFragmentCompat implements CardImageImport.Listener {
     private static final String FOLDER = "pref_game_directory";
     private static final int MAX_WIDTH_DP = 640;
 
@@ -53,6 +55,14 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             result -> {
                 Intent data = result.getData();
                 setFolder(result.getResultCode() == Activity.RESULT_OK && data != null ? data.getData() : null);
+            });
+
+    private final ActivityResultLauncher<String[]> zipChooser = registerForActivityResult(
+            new ActivityResultContracts.OpenDocument(),
+            zip -> {
+                if (zip != null)
+                    CardImageImport.start(requireContext(), zip);
+                showCardImages();
             });
 
     /** @param section key of the section, or null for the list of all sections */
@@ -109,6 +119,23 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             }
         }
 
+        Preference importImages = findPreference("import_card_images");
+        if (importImages != null) {
+            importImages.setOnPreferenceClickListener(p -> {
+                // Some apps don't know that a zip is one
+                zipChooser.launch(new String[] { "application/zip", "application/x-zip-compressed", "application/octet-stream" });
+                return true;
+            });
+            findPreference("remove_card_images").setOnPreferenceClickListener(p -> {
+                new AlertDialog.Builder(requireContext()).setMessage(R.string.remove_card_images_question)
+                        .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                            CardImageImport.removeAll(requireContext());
+                            showCardImages();
+                        }).setNegativeButton(android.R.string.cancel, null).show();
+                return true;
+            });
+        }
+
         Preference folder = findPreference(FOLDER);
         if (folder != null) {
             showFolder();
@@ -136,7 +163,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     /**
      * Condensed is no style of its own any more, but Minimal with the card icons, see CardView.getStyle(). The card
-     * images aren't part of the source code, so the app can be built without them, and then there is no Images style.
+     * images aren't part of the source code. Without imported or bundled ones there is no Images style.
      */
     private void adjustStyles() {
         ListPreference styles = findPreference("viewstyle");
@@ -206,13 +233,60 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         requireActivity().setTitle(getPreferenceScreen().getTitle());
         if (getPreferenceScreen().getKey() == null) // only the sections have one
             showSummaries();
+        if (findPreference("import_card_images") != null && getPreferenceScreen().getKey() != null) {
+            CardImageImport.setListener(this);
+            showCardImages();
+        }
         SoundEffects.open(requireContext());
     }
 
     @Override
     public void onStop() {
         super.onStop();
+        if (findPreference("import_card_images") != null && getPreferenceScreen().getKey() != null)
+            CardImageImport.setListener(null);
         SoundEffects.close();
+    }
+
+    // ------------------------------------------------------------------ the pictures of the cards
+
+    /** Says how many cards have a picture, or how far the import is */
+    private void showCardImages() {
+        Preference importImages = findPreference("import_card_images");
+        Preference remove = findPreference("remove_card_images");
+        boolean running = CardImageImport.isRunning();
+        importImages.setEnabled(!running);
+        remove.setEnabled(!running);
+        remove.setVisible(running || CardImages.hasOwn(requireContext()));
+        if (running) {
+            onProgress(CardImageImport.getProgress());
+        } else {
+            int[] count = CardImages.count(requireContext());
+            importImages.setSummary(getString(R.string.import_card_images_summary, count[0], count[1]));
+        }
+    }
+
+    @Override
+    public void onProgress(int count) {
+        findPreference("import_card_images").setSummary(getString(R.string.import_card_images_progress, count));
+    }
+
+    @Override
+    public void onImported(int count, boolean failed) {
+        String text = count > 0 ? getString(R.string.import_card_images_done, count) : failed ? "" : getString(R.string.import_card_images_none);
+        if (failed)
+            text = (text + "\n" + getString(R.string.import_card_images_failed)).trim();
+        Toast.makeText(requireContext(), text, Toast.LENGTH_LONG).show();
+        if (count > 0) {
+            requireActivity().recreate(); // the Images style has been chosen, and may be new in the list
+        } else {
+            showCardImages();
+        }
+    }
+
+    @Override
+    public void onRemoved() {
+        requireActivity().recreate(); // without pictures there is no Images style, see adjustStyles()
     }
 
     // ------------------------------------------------------------------ the list of sections

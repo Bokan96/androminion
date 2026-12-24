@@ -133,4 +133,13 @@
 	<string name="pan_pictures_pref_summary">The picture of the selected pile pans slowly</string>
 	<string name="hand_icons_pref_title">Icons on your cards</string>
 	<string name="hand_icons_pref_summary">What a card gives, on the cards in hand and in play</string>
+	<!-- See util/CardImageImport.java -->
+	<string name="import_card_images_title">Import card pictures</string>
+	<string name="import_card_images_summary">From a zip file. %1$d of %2$d cards have a picture.</string>
+	<string name="import_card_images_progress">Importing… %1$d pictures so far</string>
+	<string name="import_card_images_done">Pictures imported: %1$d</string>
+	<string name="import_card_images_none">There are no card pictures with the right names in this file</string>
+	<string name="import_card_images_failed">The import stopped: the file is damaged, or there is no space left.</string>
+	<string name="remove_card_images_title">Remove card pictures</string>
+	<string name="remove_card_images_question">Remove all imported card pictures from this device?</string>
 </resources>

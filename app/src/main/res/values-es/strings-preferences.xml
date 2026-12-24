@@ -133,4 +133,12 @@
 	<string name="pan_pictures_pref_summary">La imagen del montón elegido se desplaza despacio</string>
 	<string name="hand_icons_pref_title">Iconos en tus cartas</string>
 	<string name="hand_icons_pref_summary">Lo que da una carta, en las cartas de tu mano y en juego</string>
+	<string name="import_card_images_title">Importar imágenes de cartas</string>
+	<string name="import_card_images_summary">Desde un archivo zip. %1$d de %2$d cartas tienen imagen.</string>
+	<string name="import_card_images_progress">Importando… %1$d imágenes hasta ahora</string>
+	<string name="import_card_images_done">Imágenes importadas: %1$d</string>
+	<string name="import_card_images_none">Este archivo no contiene imágenes de cartas con los nombres correctos</string>
+	<string name="import_card_images_failed">La importación se detuvo: el archivo está dañado o no queda espacio.</string>
+	<string name="remove_card_images_title">Quitar imágenes de cartas</string>
+	<string name="remove_card_images_question">¿Quitar de este dispositivo todas las imágenes de cartas importadas?</string>
 </resources>

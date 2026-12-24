@@ -5,14 +5,15 @@ copyright), so that only the card itself is left. The pictures keep their size.
     python tools/transparent_card_edges.py <source folder> <target folder> [names...]
 
 The source and the target may be the same folder. Pictures already made transparent are skipped, and pictures
-without black around them are copied as they are. Without names, every .webp picture is done. Needs Pillow, numpy
-and scipy. To redo the pictures, run it from a copy of the untouched ones.
+without black around them are copied as they are. Without names, every .jpg and .webp picture is done; the
+results are .webp. Needs Pillow, numpy and scipy (tools/requirements.txt). To redo the pictures, run it from a copy of the untouched ones.
 
 How it works, for each picture:
 1. The text at the bottom. On an upright card it is in the black strip below the frame: the rows from the bottom up
    that have some black in them. Their grey and white pixels become black, coloured ones (the wooden posts, a coin)
    stay. On a wide card (Events and the like) the text is inside the frame, in a dark bar above its bottom line:
-   that bar is filled with its own colour.
+   that bar is filled with its own colour. Some pictures of wide cards have black below the frame too, such as those
+   from saved wiki pages: there that black goes, and the bar keeps its text.
 2. Dark pixels that are connected to the border of the picture, but only within a narrow band along the border,
    are the black around the card. The band keeps the dark frames of Night cards from being taken as well. Dark
    pixels that are warm (clearly more red than blue) are the wooden posts at the sides and stay, unless they are
@@ -26,6 +27,7 @@ import argparse
 import os
 import shutil
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from PIL import Image
@@ -55,8 +57,16 @@ def bottom_strip(brightness, h, w):
     return y + 1
 
 
+def black_below(brightness, h, w):
+    """@return the first of the black rows below the frame of a wide card, or h if there are none"""
+    y = h
+    while y > h * (1 - BOTTOM) and (brightness[y - 1, int(w * 0.08):int(w * 0.92)] < DARK).mean() >= 0.98:
+        y -= 1
+    return y if h - y >= 2 else h
+
+
 def hide_text(rgb):
-    """Step 1, see above. @return the first row of the strip of an upright card, or the height of a wide one"""
+    """Step 1, see above. @return the first row of the black strip at the bottom, or the height if there is none"""
     h, w = rgb.shape[:2]
     brightness = rgb.max(axis=2)
     neutral = (rgb.max(axis=2) - rgb.min(axis=2)) < 45
@@ -65,6 +75,9 @@ def hide_text(rgb):
         light = neutral[strip:] & (brightness[strip:] >= DARK)
         rgb[strip:][light] = 0
         return strip
+    below = black_below(brightness, h, w)
+    if below < h:
+        return below
     left, right = int(w * 0.08), int(w * 0.92)
     # In the lowest rows, those with some dark pixels (but not the black around the card) are the bar with the text
     low = range(int(h * 0.945), h)
@@ -119,7 +132,7 @@ def transparent(image):
     brightness = rgb.max(axis=2)
     warm = (rgb[..., 0] - rgb[..., 2]) >= WARM
     dark = (brightness < BLACK) | ((brightness < DARK) & ~warm)
-    dark[strip:] = ((brightness < BLACK) | ((brightness < STRIP_DARK) & ~warm))[strip:]
+    dark[strip:] = ((brightness < BLACK) | ((brightness < STRIP_DARK) & (~warm | (w > h))))[strip:]
 
     # 2. The black connected to the border, within the band
     labels, count = ndimage.label(dark & band)
@@ -134,6 +147,20 @@ def transparent(image):
     return Image.fromarray(np.dstack([rgb.astype(np.uint8), alpha]), "RGBA")
 
 
+def convert(name, source, target, quality):
+    """One picture. @return whether it was made transparent"""
+    with Image.open(os.path.join(source, name)) as image:
+        if image.mode == "RGBA" and np.asarray(image)[..., 3].min() < 255:
+            return False  # already done
+        result = transparent(image)
+    if result is None:
+        if os.path.abspath(source) != os.path.abspath(target):
+            shutil.copyfile(os.path.join(source, name), os.path.join(target, name))  # as it is
+        return False
+    result.save(os.path.join(target, os.path.splitext(name)[0] + ".webp"), "WEBP", quality=quality, alpha_quality=90, method=6)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("source")
@@ -142,25 +169,18 @@ def main():
     parser.add_argument("--quality", type=int, default=82)
     args = parser.parse_args()
     os.makedirs(args.target, exist_ok=True)
-    files = sorted(f for f in os.listdir(args.source) if f.lower().endswith(".webp"))
+    files = sorted(f for f in os.listdir(args.source) if f.lower().endswith((".jpg", ".webp")))
+    # Of a card with both, the .webp is taken: when source and target are the same folder, it was made from the .jpg
+    done = {os.path.splitext(f)[0].lower() for f in files if f.lower().endswith(".webp")}
+    files = [f for f in files if f.lower().endswith(".webp") or os.path.splitext(f)[0].lower() not in done]
     if args.names:
         wanted = {n.lower() for n in args.names}
         files = [f for f in files if os.path.splitext(f)[0].lower() in wanted]
-    done = skipped = 0
-    for name in files:
-        image = Image.open(os.path.join(args.source, name))
-        if image.mode == "RGBA" and np.asarray(image)[..., 3].min() < 255:
-            skipped += 1  # already done
-            continue
-        result = transparent(image)
-        if result is None:
-            skipped += 1
-            if os.path.abspath(args.source) != os.path.abspath(args.target):
-                shutil.copyfile(os.path.join(args.source, name), os.path.join(args.target, name))  # as it is
-            continue
-        result.save(os.path.join(args.target, name), "WEBP", quality=args.quality, alpha_quality=90, method=6)
-        done += 1
-    print("done", done, "skipped", skipped)
+    count = len(files)
+    with ProcessPoolExecutor(max(1, min(6, (os.cpu_count() or 2) // 2))) as pool:
+        results = list(pool.map(convert, files, [args.source] * count, [args.target] * count, [args.quality] * count,
+                                chunksize=8))
+    print("done", sum(results), "skipped", count - sum(results))
 
 
 if __name__ == "__main__":

@@ -133,4 +133,12 @@
 	<string name="pan_pictures_pref_summary">L\'image de la pile choisie se déplace lentement</string>
 	<string name="hand_icons_pref_title">Icônes sur vos cartes</string>
 	<string name="hand_icons_pref_summary">Ce que donne une carte, sur les cartes en main et en jeu</string>
+	<string name="import_card_images_title">Importer des images de cartes</string>
+	<string name="import_card_images_summary">Depuis un fichier zip. %1$d cartes sur %2$d ont une image.</string>
+	<string name="import_card_images_progress">Importation… %1$d images pour l\'instant</string>
+	<string name="import_card_images_done">Images importées : %1$d</string>
+	<string name="import_card_images_none">Ce fichier ne contient pas d\'images de cartes avec les bons noms</string>
+	<string name="import_card_images_failed">L\'importation s\'est arrêtée : le fichier est endommagé ou il n\'y a plus de place.</string>
+	<string name="remove_card_images_title">Supprimer les images de cartes</string>
+	<string name="remove_card_images_question">Supprimer de cet appareil toutes les images de cartes importées ?</string>
 </resources>

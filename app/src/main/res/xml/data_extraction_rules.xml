@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For Android 12 and newer, see backup_rules.xml. The pictures still move along to a new phone. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="external" path="cards" />
+    </cloud-backup>
+</data-extraction-rules>

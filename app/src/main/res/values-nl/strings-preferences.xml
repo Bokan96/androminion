@@ -58,4 +58,12 @@
     <string name="pan_pictures_pref_summary">De afbeelding van de gekozen stapel beweegt langzaam</string>
     <string name="hand_icons_pref_title">Pictogrammen op je kaarten</string>
     <string name="hand_icons_pref_summary">Wat een kaart geeft, op de kaarten in je hand en in het spel</string>
+	<string name="import_card_images_title">Kaartafbeeldingen importeren</string>
+	<string name="import_card_images_summary">Uit een zipbestand. %1$d van %2$d kaarten hebben een afbeelding.</string>
+	<string name="import_card_images_progress">Importeren… %1$d afbeeldingen tot nu toe</string>
+	<string name="import_card_images_done">Geïmporteerde afbeeldingen: %1$d</string>
+	<string name="import_card_images_none">Dit bestand bevat geen kaartafbeeldingen met de juiste namen</string>
+	<string name="import_card_images_failed">Het importeren is gestopt: het bestand is beschadigd of er is geen ruimte meer.</string>
+	<string name="remove_card_images_title">Kaartafbeeldingen verwijderen</string>
+	<string name="remove_card_images_question">Alle geïmporteerde kaartafbeeldingen van dit apparaat verwijderen?</string>
 </resources>

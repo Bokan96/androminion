@@ -91,4 +91,12 @@
     <string name="pan_pictures_pref_summary">選択した山の画像がゆっくり動く</string>
     <string name="hand_icons_pref_title">手札のアイコン</string>
     <string name="hand_icons_pref_summary">手札と場のカードに効果を表示</string>
+	<string name="import_card_images_title">カード画像を取り込む</string>
+	<string name="import_card_images_summary">ZIPファイルから取り込みます。画像のあるカード: %1$d / %2$d</string>
+	<string name="import_card_images_progress">取り込み中… %1$d 枚</string>
+	<string name="import_card_images_done">取り込んだ画像: %1$d 枚</string>
+	<string name="import_card_images_none">このファイルには正しい名前のカード画像がありません</string>
+	<string name="import_card_images_failed">取り込みが中断されました。ファイルが壊れているか、空き容量がありません。</string>
+	<string name="remove_card_images_title">カード画像を削除</string>
+	<string name="remove_card_images_question">取り込んだカード画像をこの端末からすべて削除しますか?</string>
 </resources>

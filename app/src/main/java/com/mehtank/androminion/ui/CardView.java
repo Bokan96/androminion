@@ -326,7 +326,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     /** @return the card style with all its options: when this changes, the tiles have to be made again */
     public static String getStyleWithOptions(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        return getStyle(context) + prefs.getBoolean("one_line_names", false) + prefs.getBoolean("scroll_names", true)
+        return getStyle(context) + CardImages.getVersion() + prefs.getBoolean("one_line_names", false) + prefs.getBoolean("scroll_names", true)
                 + prefs.getBoolean("pan_pictures", true) + prefs.getBoolean("hand_icons", true) + prefs.getBoolean("type_strip", true);
     }
 
@@ -855,12 +855,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     }
 
     /**
-     * Finds the image for a card: first the images bundled with the app, then the ones in the game directory.
+     * Finds the image for a card: first the imported ones and those bundled with the app, then the ones in the game directory.
      * Returns null if there is no image.
      */
     private Drawable loadCardImage(MyCard card) {
-        String bundled = CardImages.find(getContext(), card);
-        Bitmap bitmap = bundled == null ? null : FileManager.getBundledCardImage(getContext(), bundled);
+        String name = CardImages.find(getContext(), card);
+        Bitmap bitmap = name == null ? null : FileManager.getCardImage(getContext(), name);
         if (bitmap != null)
             return new BitmapDrawable(getResources(), bitmap);
 

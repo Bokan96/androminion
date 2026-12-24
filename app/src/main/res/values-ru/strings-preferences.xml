@@ -58,4 +58,12 @@
     <string name="pan_pictures_pref_summary">Изображение выбранной стопки медленно движется</string>
     <string name="hand_icons_pref_title">Значки на ваших картах</string>
     <string name="hand_icons_pref_summary">Что даёт карта, на картах в руке и в игре</string>
+	<string name="import_card_images_title">Импортировать изображения карт</string>
+	<string name="import_card_images_summary">Из zip-файла. Карт с изображением: %1$d из %2$d.</string>
+	<string name="import_card_images_progress">Импорт… изображений: %1$d</string>
+	<string name="import_card_images_done">Импортировано изображений: %1$d</string>
+	<string name="import_card_images_none">В этом файле нет изображений карт с правильными именами</string>
+	<string name="import_card_images_failed">Импорт прерван: файл повреждён или закончилось место.</string>
+	<string name="remove_card_images_title">Удалить изображения карт</string>
+	<string name="remove_card_images_question">Удалить с этого устройства все импортированные изображения карт?</string>
 </resources>

@@ -133,4 +133,12 @@
 	<string name="pan_pictures_pref_summary">Das Bild des gewählten Stapels schwenkt langsam</string>
 	<string name="hand_icons_pref_title">Symbole auf deinen Karten</string>
 	<string name="hand_icons_pref_summary">Was eine Karte bringt, auf den Karten in der Hand und im Spiel</string>
+	<string name="import_card_images_title">Kartenbilder importieren</string>
+	<string name="import_card_images_summary">Aus einer Zip-Datei. %1$d von %2$d Karten haben ein Bild.</string>
+	<string name="import_card_images_progress">Import läuft… bisher %1$d Bilder</string>
+	<string name="import_card_images_done">Importierte Bilder: %1$d</string>
+	<string name="import_card_images_none">In dieser Datei sind keine Kartenbilder mit den richtigen Namen</string>
+	<string name="import_card_images_failed">Der Import wurde abgebrochen: Die Datei ist beschädigt, oder der Speicher ist voll.</string>
+	<string name="remove_card_images_title">Kartenbilder entfernen</string>
+	<string name="remove_card_images_question">Alle importierten Kartenbilder von diesem Gerät entfernen?</string>
 </resources>

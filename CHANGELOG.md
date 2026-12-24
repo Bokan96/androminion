@@ -24,6 +24,9 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - While hosting, a notification keeps the game running when the host switches apps. In network games every phone keeps its screen on.
 - All new texts in nine languages.
 
+- **Import card pictures** in the Appearance settings: takes the pictures from a zip file, so the app doesn't have to be built with them (`util/CardImageImport.java`). They are in `Android/data/com.mehtank.androminion/files/cards` and can also be copied there from a PC. Android's backup leaves them out, because it has room for 25 MB only. See the README for the names of the files.
+- The [card importer](https://github.com/VE7OGQ/androminion-card-importer), a project of its own, leads through saving the wiki's pages in a browser and makes the zip from them, or copies the pictures to the phone. `transparent_card_edges.py` now also reads .jpg files, works on several pictures at once, and removes the black below sideways cards.
+
 - **Table** in the Appearance settings, next to Theme: Plain (the theme's colours, as before), Felt or Wood. The textures are made by the app (`util/TableBackground.java`): only light and shadow on the theme's colours, so they suit every theme, and they repeat without a seam. Only the game table has them.
 - **Color strip** under Cards in the Appearance settings: turned off, the tiles have no strip in the colour of the card type on their left and are tinted a little more in that colour instead.
 - **Sorting in the Glossary:** a small button next to Filters goes from Name to Type to Cost, in the tabs and in the results of a search, and the Glossary remembers it. By type: Actions, Night cards, Treasures, Victory cards, Curses and the rest, each by their other types, then by cost and name. Under each heading, wide cards such as Events stay after the others.
