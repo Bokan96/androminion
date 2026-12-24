@@ -288,7 +288,7 @@
     <string name="glossary_boons">Gaben</string>
     <string name="glossary_hexes">Plagen</string>
     <string name="glossary_other">Weitere Karten</string>
-    <string name="glossary_search_hint">Name oder Text suchen</string>
+    <string name="glossary_search_hint">Suchen</string>
     <string name="glossary_clear">Suche löschen</string>
     <string name="glossary_cost">Kosten</string>
     <string name="glossary_type">Typ</string>

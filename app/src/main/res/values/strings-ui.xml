@@ -436,7 +436,7 @@
     <string name="glossary_boons">Boons</string>
     <string name="glossary_hexes">Hexes</string>
     <string name="glossary_other">Other cards</string>
-    <string name="glossary_search_hint">Search name or text</string>
+    <string name="glossary_search_hint">Search</string>
     <string name="glossary_clear">Clear search</string>
     <string name="glossary_cost">Cost</string>
     <string name="glossary_type">Type</string>

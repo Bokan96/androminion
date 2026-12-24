@@ -195,8 +195,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	// Options & Co
 	SharedPreferences mPrefs;
 	private String mBasis;
-	String[] mLastCards;
-	String[] mDruidBoons;
 	String[] mCardsPassOnStartup;
 
 	// TODO: find a better solution for these
@@ -295,7 +293,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private static final int MAX_NAME_LENGTH = 16;
 
 	enum TypeOptions {
-		RANDOM, PRESET, LAST, SPECIFIED
+		RANDOM, PRESET, /** no longer offered, but it can be in the settings of an older version */ LAST, SPECIFIED
 	};
 
 	TypeOptions mGameType;
@@ -447,22 +445,20 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mPresetExtrasGrid = mView.findViewById(R.id.presetExtras);
 
 		mBasis = getBasis();
-		getLastCards();
-		getLastDruidBoons();
 
 		// Fill cardset spinner with values
 		ArrayList<String> cardspinnerlist = new ArrayList<String>();
 		cardspinnerlist.add(getResources().getString(R.string.game_type_random));
 		cardspinnerlist.add(getResources().getString(R.string.game_type_preset));
-		if (mLastCards != null) {
-			cardspinnerlist.add(getResources().getString(R.string.game_type_last));
-		}
 		if (getArguments() != null && getArguments().containsKey("cards")) {
 			cardspinnerlist.add(getResources().getString(R.string.game_type_specified));
 			mCardsPassOnStartup = getArguments().getStringArray("cards");
 			mGameType = TypeOptions.SPECIFIED;
 		} else {
 			mGameType = TypeOptions.valueOf(mPrefs.getString("gameType", TypeOptions.PRESET.name()));
+			// "Last played" is no longer a game type: Replay, in the game's menu and after a game, does the same
+			if (mGameType == TypeOptions.LAST)
+				mGameType = TypeOptions.PRESET;
 		}
 
 		ArrayAdapter<String> cardsetAdapter = createArrayAdapter(cardspinnerlist);
@@ -475,9 +471,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			break;
 		case PRESET:
 			mCardsetSpinner.setSelection(cardspinnerlist.indexOf(getResources().getString(R.string.game_type_preset)));
-			break;
-		case LAST:
-			mCardsetSpinner.setSelection(cardspinnerlist.indexOf(getResources().getString(R.string.game_type_last)));
 			break;
 		case SPECIFIED:
 			mCardsetSpinner.setSelection(cardspinnerlist.indexOf(getResources().getString(R.string.game_type_specified)));
@@ -1380,25 +1373,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		command.add(HUMANPLAYER.equals(player) ? PERSON_PREFIX + getPersonName(i) : player);
 	}
 
-	private void getLastCards() {
-		int count = mPrefs.getInt("LastCardCount", 0);
-		if (count > 0) {
-			mLastCards = new String[count];
-			for (int i = 0; i < count; i++) {
-				mLastCards[i] = mPrefs.getString("LastCard" + i, null);
-			}
-		}
-	}
-
-	private void getLastDruidBoons() {
-		int count = mPrefs.getInt("LastDruidBoonCount", 0);
-		if (count > 0) {
-			mDruidBoons = new String[count];
-			for (int i = 0; i < count; i++) {
-				mDruidBoons[i] = mPrefs.getString("LastDruidBoon" + i, null);
-			}
-		}
-	}
 
 	/**
 	 * Adds the arguments of a random game, as the options on the page are set.
@@ -1583,13 +1557,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			edit.putString("presetPref", g.toString());
 			edit.putString("presetGroup", mPresetGroup);
 			break;
-		case LAST:
-			edit.putString("gameType", TypeOptions.LAST.name());
-
-			cardsSpecified = mLastCards;
-			druidBoonsSpecified = mDruidBoons;
-			strs.add("Random");
-			break;
 		case SPECIFIED:
 			cardsSpecified = mCardsPassOnStartup;
 			druidBoonsSpecified = null;
@@ -1684,8 +1651,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			mGameType = TypeOptions.RANDOM;
 		} else if (parent.getItemAtPosition(pos) == getResources().getString(R.string.game_type_preset)) {
 			mGameType = TypeOptions.PRESET;
-		} else if (parent.getItemAtPosition(pos) == getResources().getString(R.string.game_type_last)) {
-			mGameType = TypeOptions.LAST;
 		} else if (parent.getItemAtPosition(pos) == getResources().getString(R.string.game_type_specified)) {
 			mGameType = TypeOptions.SPECIFIED;
 		}

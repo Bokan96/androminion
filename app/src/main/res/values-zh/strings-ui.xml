@@ -203,7 +203,7 @@
     <string name="glossary_boons">祝福</string>
     <string name="glossary_hexes">厄运</string>
     <string name="glossary_other">其他卡片</string>
-    <string name="glossary_search_hint">搜索名称或文字</string>
+    <string name="glossary_search_hint">搜索</string>
     <string name="glossary_clear">清除搜索</string>
     <string name="glossary_cost">费用</string>
     <string name="glossary_type">类型</string>

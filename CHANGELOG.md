@@ -61,6 +61,8 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - **An empty pile has a red cross**, in a muted red and dimmed with the pile. Not at game over, where a 0 is a card that a player doesn't have.
 - **The end warning is shorter**: "3 Provinces left · 2/3 piles empty", without "Game can end soon" and without the names of the empty piles.
 - **Potions have their own counter**, a light blue flask with the number next to the coin, which now shows only coins. It appears only when there are potions to spend this turn; a tap explains it.
+- **Start Game:** the game type "Last played" is gone; Replay, in the game's menu and after a game, does the same. A saved choice of it opens Preset.
+- **Glossary:** the search field just says "Search".
 
 ### Fixed
 - **A seat whose connection was lost** opens again at once, not only at the next event of the game.

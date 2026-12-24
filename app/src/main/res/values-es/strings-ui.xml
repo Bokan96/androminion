@@ -360,7 +360,7 @@
     <string name="glossary_boons">Bendiciones</string>
     <string name="glossary_hexes">Maleficios</string>
     <string name="glossary_other">Otras cartas</string>
-    <string name="glossary_search_hint">Buscar nombre o texto</string>
+    <string name="glossary_search_hint">Buscar</string>
     <string name="glossary_clear">Borrar búsqueda</string>
     <string name="glossary_cost">Coste</string>
     <string name="glossary_type">Tipo</string>

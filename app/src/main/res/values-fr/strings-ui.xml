@@ -357,7 +357,7 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_boons">Aubaines</string>
     <string name="glossary_hexes">Sortilèges</string>
     <string name="glossary_other">Autres cartes</string>
-    <string name="glossary_search_hint">Chercher un nom ou un texte</string>
+    <string name="glossary_search_hint">Rechercher</string>
     <string name="glossary_clear">Effacer la recherche</string>
     <string name="glossary_cost">Coût</string>
     <string name="glossary_type">Type</string>

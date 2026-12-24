@@ -173,7 +173,7 @@
     <string name="glossary_boons">Дары</string>
     <string name="glossary_hexes">Проклятия</string>
     <string name="glossary_other">Другие карты</string>
-    <string name="glossary_search_hint">Поиск по названию или тексту</string>
+    <string name="glossary_search_hint">Поиск</string>
     <string name="glossary_clear">Очистить поиск</string>
     <string name="glossary_cost">Стоимость</string>
     <string name="glossary_type">Тип</string>

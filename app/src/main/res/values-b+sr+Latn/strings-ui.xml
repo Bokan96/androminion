@@ -368,7 +368,7 @@
     <string name="glossary_boons">Blagodeti</string>
     <string name="glossary_hexes">Uroci</string>
     <string name="glossary_other">Ostale karte</string>
-    <string name="glossary_search_hint">Traži po imenu ili tekstu</string>
+    <string name="glossary_search_hint">Traži</string>
     <string name="glossary_clear">Obriši pretragu</string>
     <string name="glossary_cost">Cena</string>
     <string name="glossary_type">Tip</string>

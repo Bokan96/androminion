@@ -176,7 +176,7 @@
     <string name="glossary_boons">Zegeningen</string>
     <string name="glossary_hexes">Vervloekingen</string>
     <string name="glossary_other">Andere kaarten</string>
-    <string name="glossary_search_hint">Zoek op naam of tekst</string>
+    <string name="glossary_search_hint">Zoeken</string>
     <string name="glossary_clear">Zoekopdracht wissen</string>
     <string name="glossary_cost">Kosten</string>
     <string name="glossary_type">Type</string>
