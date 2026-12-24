@@ -15,7 +15,8 @@ import com.vdom.comms.Event.EventObject;
 
 /**
  * Lets the player decide which cards to discard, to trash and to put back on the deck: for Sentry, Lookout and
- * Cartographer. Cartographer can't trash, and Lookout trashes exactly one card and discards exactly one.
+ * Cartographer. Cartographer can't trash, and Lookout trashes exactly one card and discards exactly one. For Golem, the
+ * player puts the two Actions it found into the order in which they are played.
  */
 public class ArrangeCardsView extends BottomInputView {
     private static final String TAG = "ArrangeCardsView";
@@ -36,6 +37,9 @@ public class ArrangeCardsView extends BottomInputView {
         } else if (card.equals(Cards.cartographer)) {
             summary.setText(R.string.arrange_cartographer_summary);
             area.setWithoutTrash();
+        } else if (card.equals(Cards.golem)) {
+            summary.setText(R.string.arrange_golem_summary);
+            area.setPlayOrder();
         }
         for (int c : cards)
             area.addCard(GameTableViews.intToMyCard(c));

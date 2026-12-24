@@ -55,7 +55,8 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
     /**
      * The player decides which cards to trash, to discard and to put back on the deck.
      * @return the positions in cards[] to trash, then NEXT_PLACE, those to discard, NEXT_PLACE, and those to put back,
-     * with the top card first. Or null if the player has to be asked about every card.
+     * with the top card first. Golem only has an order: all its cards are in the last place, the one to play first
+     * comes first. Or null if the player has to be asked about every card.
      */
     abstract protected int[] arrangeCards(MoveContext context, Card cardResponsible, int[] cards);
     public static final int NEXT_PLACE = -1;
@@ -1445,6 +1446,16 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return cards;
         }
 
+        // Both cards at once, in the order in which they will be played
+        int[] positions = arrangeCards(context, Cards.golem, cardArrToIntArr(cards));
+        if (positions != null) {
+            Card[] order = toArrangement(cards, positions).deck.toArray(new Card[0]);
+            if (sameCards(order, cards)) {
+                return order;
+            }
+        }
+
+        // The old way, e.g. when a game saved before is continued
         int o = selectOption(context, Cards.golem, cards);
         if (o == 0) {
             return cards;

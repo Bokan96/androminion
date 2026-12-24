@@ -229,6 +229,9 @@
     <string name="arrange_cards_summary">Arrastra las cartas para cambiar su orden, descartarlas o eliminarlas.</string>
     <string name="arrange_lookout_summary">Arrastra una carta a eliminadas y otra a descartes. La última vuelve a tu mazo.</string>
     <string name="arrange_cartographer_summary">Arrastra las cartas que quieras descartar. Ordena las demás, la de arriba primero.</string>
+    <string name="arrange_golem_summary">Arrastra las cartas al orden en que quieres jugarlas.</string>
+    <string name="play_first">Primero</string>
+    <string name="play_then">Después</string>
     <string name="discard_notice">%1$s: descarta</string>
     <string name="trash_notice">%1$s: elimina</string>
     <string name="blackMarket_header">M. Negro:</string>

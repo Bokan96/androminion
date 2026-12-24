@@ -139,6 +139,9 @@
     <string name="arrange_cards_summary">拖动卡片以调整顺序、丢弃或废弃。</string>
     <string name="arrange_lookout_summary">把一张牌拖到废弃区，一张拖到弃牌堆。最后一张放回牌库顶。</string>
     <string name="arrange_cartographer_summary">拖动要弃掉的牌。其余的牌按顺序排列，最上面的在前。</string>
+    <string name="arrange_golem_summary">将卡牌拖动到你想要的打出顺序。</string>
+    <string name="play_first">先打出</string>
+    <string name="play_then">再打出</string>
     <string name="discard_notice">%1$s：弃牌</string>
     <string name="trash_notice">%1$s：废弃</string>
     <string name="blackMarket_header"> 黑市牌堆：</string>

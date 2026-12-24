@@ -54,6 +54,7 @@
 		* Red odigranih karata se pomera do najnovije, a odigrana akcija se jednom zanjiše (Podešavanja, Izgled, Karte). <br>
 		* Prazne gomile imaju bledi crveni krst, a upozorenje o kraju igre je kraće, npr. „još 3 Provincije · prazne gomile: 2/3”. <br>
 		* Napici imaju svoju bočicu pored novčića, samo kad ih imate. <br>
+		* Golem pokazuje obe karte akcije, a vi ih prevlačite u redosled kojim se igraju. <br>
 		* Gomila se blago spusti kad neko kupi kartu iz nje. <br>
 		* Kraj igre: na početku ste izabrani vi, sa zlatnim okvirom, a tabla pokazuje vaše karte. Dodir bira igrača, a još jedan dodir pokazuje odakle su mu bodovi. <br>
 		* Šta je novo: dodir na verziju je otvara ili zatvara. <br>
@@ -235,6 +236,9 @@
     <string name="arrange_cards_summary">Prevucite karte da biste promenili redosled, odbacili ih ili eliminisali.</string>
     <string name="arrange_lookout_summary">Prevucite jednu kartu u eliminisane i jednu u odbačene. Poslednja se vraća na vaš špil.</string>
     <string name="arrange_cartographer_summary">Prevucite karte koje želite da odbacite. Ostale poređajte, gornja karta prva.</string>
+    <string name="arrange_golem_summary">Prevucite karte u redosled kojim želite da ih odigrate.</string>
+    <string name="play_first">Prvo</string>
+    <string name="play_then">Zatim</string>
     <string name="discard_notice">%1$s: odbacuje</string>
     <string name="trash_notice">%1$s: eliminiše</string>
     <string name="blackMarket_header">Crna berza:</string>

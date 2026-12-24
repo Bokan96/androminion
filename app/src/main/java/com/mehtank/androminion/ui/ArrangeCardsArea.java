@@ -1,6 +1,7 @@
 package com.mehtank.androminion.ui;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import android.content.Context;
@@ -26,12 +27,15 @@ import com.vdom.core.IndirectPlayer;
 /**
  * Three places for cards next to each other: to discard, to put back on the deck, and to trash, or only the first two.
  * All cards start on the deck, and the player drags them around. Holding a card without moving it shows its details.
+ * For Golem, there are two places with one card each, to play first and then: see setPlayOrder().
  */
 public class ArrangeCardsArea extends ViewGroup {
     /** The places from left to right */
     private static final int DISCARD = 0, DECK = 1, TRASH = 2;
     /** The number of places: 3, or 2 without the trash */
     private int placeCount = 3;
+    /** Whether the places are the order of two cards, see setPlayOrder() */
+    private boolean playOrder;
     /** How many cards have to be trashed and discarded, or -1 for any number */
     private int toTrash = -1, toDiscard = -1;
     private Runnable onChange;
@@ -100,6 +104,17 @@ public class ArrangeCardsArea extends ViewGroup {
         removeView(titles[TRASH]);
     }
 
+    /**
+     * For Golem: two places with one card each, the one to play first on the left. A card that is dragged to the other
+     * place changes places with the card there. Call this before adding the two cards.
+     */
+    public void setPlayOrder() {
+        setWithoutTrash();
+        playOrder = true;
+        titles[0].setText(R.string.play_first);
+        titles[1].setText(R.string.play_then);
+    }
+
     /** For cards that trash and discard a certain number of cards, e.g. Lookout */
     public void setLimits(int toTrash, int toDiscard) {
         this.toTrash = toTrash;
@@ -116,16 +131,19 @@ public class ArrangeCardsArea extends ViewGroup {
         return (toTrash < 0 || places.get(TRASH).size() == toTrash) && (toDiscard < 0 || places.get(DISCARD).size() == toDiscard);
     }
 
-    /** The first card is the top card of the deck. */
+    /** The first card is the top card of the deck, or the one to play first. */
     public void addCard(MyCard card) {
         CardView view = new CardView(getContext(), group, card);
+        places.get(playOrder ? cards.size() : DECK).add(view);
         cards.add(view);
-        places.get(DECK).add(view);
         addView(view);
     }
 
     /** @return see IndirectPlayer.arrangeCards() */
     public int[] getArrangement() {
+        if (playOrder)
+            return new int[] { IndirectPlayer.NEXT_PLACE, IndirectPlayer.NEXT_PLACE,
+                    cards.indexOf(places.get(0).get(0)), cards.indexOf(places.get(1).get(0)) };
         int[] result = new int[cards.size() + 2];
         int i = 0;
         for (int place : new int[] { TRASH, DISCARD, DECK }) {
@@ -158,7 +176,7 @@ public class ArrangeCardsArea extends ViewGroup {
             card.measure(MeasureSpec.makeMeasureSpec(cardWidth, MeasureSpec.EXACTLY), unlimited);
             cardHeight = Math.max(cardHeight, card.getMeasuredHeight());
         }
-        setMeasuredDimension(available, getTop(cards.size()) + gap / 2);
+        setMeasuredDimension(available, getTop(playOrder ? 1 : cards.size()) + gap / 2);
     }
 
     private int getLeft(int place) {
@@ -275,6 +293,13 @@ public class ArrangeCardsArea extends ViewGroup {
 
         float middleX = touched.getTranslationX() + cardWidth / 2f, middleY = touched.getTranslationY() + cardHeight / 2f;
         int place = Math.max(0, Math.min(placeCount - 1, (int) Math.floor((middleX - left + gap / 2f) / (placeWidth + gap))));
+        if (playOrder) {
+            if (!places.get(place).contains(touched)) {
+                Collections.swap(places, 0, 1);
+                moveCards(true);
+            }
+            return;
+        }
         for (List<CardView> list : places)
             list.remove(touched);
         List<CardView> target = places.get(place);

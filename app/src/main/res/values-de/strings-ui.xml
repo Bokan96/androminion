@@ -216,6 +216,9 @@
 	<string name="arrange_cards_summary">Ziehe die Karten, um ihre Reihenfolge zu ändern, sie abzuwerfen oder zu entsorgen.</string>
 	<string name="arrange_lookout_summary">Ziehe eine Karte in den Müll und eine auf den Ablagestapel. Die letzte kommt zurück auf dein Deck.</string>
 	<string name="arrange_cartographer_summary">Ziehe die Karten, die du ablegen willst. Ordne die anderen, die oberste zuerst.</string>
+	<string name="arrange_golem_summary">Ziehe die Karten in die Reihenfolge, in der du sie spielen willst.</string>
+	<string name="play_first">Zuerst</string>
+	<string name="play_then">Danach</string>
 	<string name="discard_notice">%1$s: abgeworfen</string>
 	<string name="trash_notice">%1$s: entsorgt</string>
 	<string name="blackMarket_header">Schwarzmarkt:</string>

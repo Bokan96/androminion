@@ -76,6 +76,9 @@
         <string name="arrange_cards_summary">Перетащите карты, чтобы изменить порядок, сбросить их или выкинуть.</string>
         <string name="arrange_lookout_summary">Перетащите одну карту на свалку и одну в сброс. Последняя вернётся на колоду.</string>
         <string name="arrange_cartographer_summary">Перетащите карты, которые хотите сбросить. Остальные расположите по порядку, верхняя первой.</string>
+        <string name="arrange_golem_summary">Перетащите карты в том порядке, в котором хотите их сыграть.</string>
+        <string name="play_first">Сначала</string>
+        <string name="play_then">Затем</string>
         <string name="discard_notice">%1$s: сброс</string>
         <string name="trash_notice">%1$s: выкинуто</string>
 	
