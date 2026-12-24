@@ -50,6 +50,7 @@ final class CardTiles {
                 row = new LinearLayout(context);
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_HORIZONTAL);
+                row.setClipChildren(false); // a card can move in from outside the row, see PileDialog.moveFrom()
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT);
                 lp.topMargin = tiles.isEmpty() ? topMargin : gap;
                 parent.addView(row, lp);

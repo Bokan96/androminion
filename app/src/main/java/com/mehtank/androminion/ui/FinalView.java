@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,7 +14,8 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.ToggleButton;
+
+import androidx.core.content.ContextCompat;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardImages;
@@ -22,9 +24,9 @@ import com.vdom.comms.MyCard;
 import com.vdom.core.RemotePlayer;
 
 /**
- * A player's box on the game-over screen. A tap anywhere in it, or on Card counts, selects the player, see
- * GameTable.selectFinal(): the box gets the gold edge and opens with where the points come from, and the board shows
- * how many of each card the player has. Another tap on the box closes or opens it again.
+ * A player's box on the game-over screen: the name, the points with their symbol and the number of cards. A tap
+ * selects the player, see GameTable.selectFinal(): the box gets the gold edge and the board shows how many of each
+ * card the player has. A tap on the selected box opens or closes where the points come from.
  */
 public class FinalView extends LinearLayout {
 	private static final String TAG = "FinalView";
@@ -36,13 +38,14 @@ public class FinalView extends LinearLayout {
 	private int[][] perPlayerTokens;
 
 	private final int vp, numTurns, numCards;
-	public ToggleButton showCards;
+	/** The player's place in the game status, as GameTable.viewer */
+	final int player;
 	private final ViewGroup pointsView;
 	private final TextView details;
 	private final String summary;
 	private boolean open, chosen;
 
-	public FinalView(Context context, GameTable gt, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner, List<Strings.Points> points) {
+	public FinalView(Context context, GameTable gt, int player, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner, List<Strings.Points> points) {
 		super(context);
 		setOrientation(VERTICAL);
 		setBackgroundResource(R.drawable.score_row);
@@ -50,6 +53,7 @@ public class FinalView extends LinearLayout {
 		setPadding(padding + padding / 2, padding, padding, padding);
 
 		this.gt = gt;
+		this.player = player;
 		this.embargos = embargos;
 		this.pileVpTokens = pileVpTokens;
 		this.pileDebtTokens = pileDebtTokens;
@@ -63,28 +67,31 @@ public class FinalView extends LinearLayout {
 
 		LayoutInflater.from(context).inflate(R.layout.view_final, this, true);
 		TextView name = (TextView) findViewById(R.id.name);
-		// The name and the points, below them the turns and cards, each in the form its number needs
+		// The name, below it the number of cards, and on the right the points with the symbol of the players' rows
 		Resources resources = context.getResources();
-		name.setText(resources.getQuantityString(R.plurals.final_points, vp, nameStr, vp));
+		name.setText(nameStr);
+		TextView total = (TextView) findViewById(R.id.total);
+		total.setText(String.valueOf(vp));
+		total.setContentDescription(resources.getQuantityString(R.plurals.final_points, vp, nameStr, vp));
+		Drawable shield = ContextCompat.getDrawable(context, R.drawable.symbol_vp);
+		int size = Math.round(24 * resources.getDisplayMetrics().density);
+		shield.setBounds(0, 0, size, size);
+		total.setCompoundDrawables(shield, null, null, null);
 		details = (TextView) findViewById(R.id.details);
-		summary = context.getString(R.string.final_details,
-				resources.getQuantityString(R.plurals.final_turns, numTurns, numTurns),
-				resources.getQuantityString(R.plurals.final_cards, numCards, numCards));
+		summary = resources.getQuantityString(R.plurals.final_cards, numCards, numCards);
 		pointsView = (ViewGroup) findViewById(R.id.points);
 		boolean pictures = CardView.hasPictures(context);
 		for (Strings.Points p : points)
 			addPoints(pointsView, p, pictures);
 		details.setText(summary + CLOSED);
-		setOnClickListener(v -> gt.selectFinal(this, false));
+		setOnClickListener(v -> gt.selectFinal(this));
 		if (winner) {
-			// The winner's name is gold; the gold edge is for the selected player, see score_row.xml
+			// The winner's name and points are gold; the gold edge is for the selected player, see score_row.xml
 			TypedValue accent = new TypedValue();
 			context.getTheme().resolveAttribute(R.attr.accentColor, accent, true);
 			name.setTextColor(accent.data);
+			total.setTextColor(accent.data);
 		}
-		
-		showCards = (ToggleButton) findViewById(R.id.showCards);
-		showCards.setOnClickListener(v -> gt.selectFinal(this, true));
 	}
 
 	boolean isOpen() {
@@ -102,11 +109,10 @@ public class FinalView extends LinearLayout {
 		return chosen;
 	}
 
-	/** The selected player gets the gold edge, and Card counts is marked: the board shows their cards */
+	/** The selected player gets the gold edge; the board shows their cards, see showOnBoard() */
 	void setChosen(boolean chosen) {
 		this.chosen = chosen;
 		setActivated(chosen);
-		showCards.setChecked(chosen);
 	}
 
 	/** The board shows how many of each card this player has */

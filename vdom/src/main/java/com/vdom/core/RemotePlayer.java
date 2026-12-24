@@ -462,6 +462,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
         int numCards[] = new int[numPlayers];
         int allCards[][] = new int[numPlayers][];
+        int islands[][] = new int[numPlayers][];
         int vp[] = new int[numPlayers];
         int turnCounts[] = new int[numPlayers];
         int deckSizes[] = new int[numPlayers];
@@ -502,6 +503,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             discardSizes[i] = p.getDiscardSize();
             numCards[i] = p.getAllCards().size();
             allCards[i] = cardArrToIntArr(getSortedCards(p));
+            islands[i] = cardArrToIntArr(p.getIsland().toArray()); // face up, so every player sees them
             vp[i] = Game.vpCounter ? p.getVPs() : 0;
             pirates[i] = p.getPirateShipTreasure();
             victoryTokens[i] = p.getVictoryTokens();
@@ -639,7 +641,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 // Always the human player's own piles, also during the turns of others. Sorted copies, the piles stay as they are.
                 .setMyDeck(cardArrToIntArr(deck.sort(new Util.CardHandComparator())))
                 .setMyDiscard(cardArrToIntArr(discard.sort(new Util.CardHandComparator())))
-                .setAllCards(allCards);
+                .setAllCards(allCards)
+                .setIslands(islands);
         if (isFinal)
             gs.setPointsHistory(getPointsHistory());
 

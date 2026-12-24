@@ -382,6 +382,7 @@
     <string name="pile_all">Todas las cartas (%1$s)</string>
     <string name="pile_deck_discard">Mazo y pila de descartes (%1$s)</string>
     <string name="pile_hand">Mano (%1$s)</string>
+    <string name="pile_island">Isla (%1$s)</string>
     <string name="pile_player">%1$s: todas sus cartas (%2$s)</string>
     <string name="close_log">Cerrar registro</string>
     <string name="tip_actions">Acciones: cuántas cartas de Acción puedes jugar aún en este turno</string>

@@ -15,7 +15,10 @@ import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
+import android.view.ViewGroupOverlay;
+import android.view.ViewTreeObserver;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -26,15 +29,18 @@ import com.mehtank.androminion.R;
 /**
  * Cards over the darkened game, each card once with its number, in one or more sections such as a player's cards or
  * the trash. Your own cards open all together under a framed title; a tap on it splits them into your deck, your
- * discard pile and your hand, and another tap puts them together again, each time with the cards sliding to their
- * place. A tap on a card shows its details, a tap anywhere else closes the list.
+ * discard pile, your hand and your Island mat, and another tap puts them together again. Each time every card moves
+ * between its place among all the cards and its place in the parts, see moveFrom(). A tap on a card shows its
+ * details, a tap anywhere else closes the list.
  */
 class PileDialog extends Dialog {
     /** On the darkened screen, the text is light in every theme, see CardPreview */
     private static final int LIGHT_TEXT = 0xFFF3EADB;
     private static final float DIM = 0.85f;
     private static final int MAX_WIDTH_DP = 560;
-    private static final long SLIDE_MS = 320;
+    private static final long MOVE_MS = 380;
+    /** Fast at first, slow at the end, as Material moves things */
+    private static final Interpolator EASE = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
     /** Where the framed title is: below the status bar and the game's top bar */
     private static final int TOP_DP = 96;
 
@@ -56,7 +62,7 @@ class PileDialog extends Dialog {
     private final String allTitle;
     private final int[] all;
     private boolean split;
-    private LinearLayout content;
+    private LinearLayout page, content;
     /** The cards' tiles and the headings now shown, to slide them when the view changes */
     private final List<CardView> tiles = new ArrayList<CardView>();
     private final List<View> headings = new ArrayList<View>();
@@ -91,13 +97,16 @@ class PileDialog extends Dialog {
         super.onCreate(savedInstanceState);
         getWindow().setDimAmount(DIM);
 
-        LinearLayout page = new LinearLayout(context);
+        page = new LinearLayout(context);
         page.setOrientation(LinearLayout.VERTICAL);
         // A framed title stays where it is when the cards split below it, so the list starts at the same height,
         // below the status bar and the game's top bar; a list without one is centred
         page.setGravity(allTitle != null ? Gravity.CENTER_HORIZONTAL : Gravity.CENTER);
         page.setPadding(dp(16), allTitle != null ? dp(TOP_DP) : dp(24), dp(16), dp(24));
         page.setOnClickListener(v -> dismiss());
+        // Cards move between the rows and the parts, so nothing may cut them off on the way
+        page.setClipChildren(false);
+        page.setClipToPadding(false);
 
         if (allTitle != null) {
             // In the same place in both views, so that it can be tapped again without looking for it
@@ -110,6 +119,7 @@ class PileDialog extends Dialog {
         content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setGravity(Gravity.CENTER_HORIZONTAL);
+        content.setClipChildren(false);
         page.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         show(false);
 
@@ -127,9 +137,20 @@ class PileDialog extends Dialog {
         show(animationsOn());
     }
 
-    /** @param slide whether the cards slide from where the same cards were in the last view */
-    private void show(boolean slide) {
-        Map<Integer, int[]> before = slide ? positions() : null;
+    /** @param move whether the cards move from where the same cards were in the last view, see moveFrom() */
+    private void show(boolean move) {
+        // What is shown now, and where on the screen, also while it is still moving
+        Map<View, int[]> before = new HashMap<View, int[]>();
+        List<CardView> oldTiles = new ArrayList<CardView>(tiles);
+        List<View> oldHeadings = new ArrayList<View>(headings);
+        page.getOverlay().clear();
+        for (CardView tile : oldTiles)
+            before.put(tile, placeOf(tile));
+        for (View heading : oldHeadings)
+            before.put(heading, placeOf(heading));
+        for (View view : before.keySet())
+            view.animate().cancel();
+
         content.removeAllViews();
         tiles.clear();
         headings.clear();
@@ -144,44 +165,99 @@ class PileDialog extends Dialog {
                     addSection(section.title, section.cards);
             }
         }
-        if (before != null)
-            content.post(() -> slideFrom(before));
+        if (!move || before.isEmpty())
+            return;
+        // After the new layout, before it is drawn, so that no card shows at its new place first
+        content.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                content.getViewTreeObserver().removeOnPreDrawListener(this);
+                moveFrom(oldTiles, oldHeadings, before);
+                return true;
+            }
+        });
     }
 
-    /** @return where each card's tile is on the screen; a card in several parts, the first */
-    private Map<Integer, int[]> positions() {
-        Map<Integer, int[]> places = new HashMap<Integer, int[]>();
-        for (CardView tile : tiles) {
-            int card = tile.getState().c.id;
-            if (!places.containsKey(card)) {
-                int[] place = new int[2];
-                tile.getLocationOnScreen(place);
-                places.put(card, place);
+    private static int[] placeOf(View view) {
+        int[] place = new int[2];
+        view.getLocationOnScreen(place);
+        return place;
+    }
+
+    /**
+     * Every card moves between the two views. Splitting, each card's tiles in the parts come out of its tile among all
+     * the cards; putting them together, the tile among all the cards comes from the first of them, and the others
+     * move into it and fade. Headings fade out and in. A card that wasn't there before grows in its place.
+     */
+    private void moveFrom(List<CardView> oldTiles, List<View> oldHeadings, Map<View, int[]> before) {
+        Map<Integer, List<CardView>> oldByCard = byCard(oldTiles), newByCard = byCard(tiles);
+        for (Map.Entry<Integer, List<CardView>> entry : newByCard.entrySet()) {
+            List<CardView> olds = oldByCard.get(entry.getKey());
+            List<CardView> news = entry.getValue();
+            for (int i = 0; i < news.size(); i++) {
+                CardView tile = news.get(i);
+                if (olds == null) {
+                    tile.setAlpha(0);
+                    tile.setScaleX(0.85f);
+                    tile.setScaleY(0.85f);
+                    tile.animate().alpha(1).scaleX(1).scaleY(1).setDuration(MOVE_MS).setInterpolator(EASE).start();
+                    continue;
+                }
+                int[] from = before.get(olds.get(Math.min(i, olds.size() - 1)));
+                int[] to = placeOf(tile);
+                tile.setTranslationX(from[0] - to[0]);
+                tile.setTranslationY(from[1] - to[1]);
+                tile.animate().translationX(0).translationY(0).setDuration(MOVE_MS).setInterpolator(EASE).start();
             }
         }
-        return places;
-    }
 
-    /** Every tile slides from where its card was to its new place; the headings come in slowly */
-    private void slideFrom(Map<Integer, int[]> before) {
-        DecelerateInterpolator ease = new DecelerateInterpolator();
-        for (CardView tile : tiles) {
-            int[] from = before.get(tile.getState().c.id);
-            if (from == null) {
-                tile.setAlpha(0);
-                tile.animate().alpha(1).setDuration(SLIDE_MS).start();
-                continue;
+        // The old tiles that no new tile came from move into their card's new tile and fade, above the list
+        int[] origin = placeOf(page);
+        ViewGroupOverlay overlay = page.getOverlay();
+        for (Map.Entry<Integer, List<CardView>> entry : oldByCard.entrySet()) {
+            List<CardView> news = newByCard.get(entry.getKey());
+            List<CardView> olds = entry.getValue();
+            for (int i = news == null ? 0 : news.size(); i < olds.size(); i++) {
+                CardView ghost = olds.get(i);
+                int[] from = before.get(ghost);
+                int[] to = news == null ? from : placeOf(news.get(news.size() - 1));
+                fadeAbove(overlay, ghost, from[0] - origin[0], from[1] - origin[1]);
+                ghost.animate().translationX(to[0] - from[0]).translationY(to[1] - from[1]).alpha(0)
+                        .setDuration(MOVE_MS).setInterpolator(EASE).withEndAction(() -> overlay.remove(ghost)).start();
             }
-            int[] now = new int[2];
-            tile.getLocationOnScreen(now);
-            tile.setTranslationX(from[0] - now[0]);
-            tile.setTranslationY(from[1] - now[1]);
-            tile.animate().translationX(0).translationY(0).setDuration(SLIDE_MS).setInterpolator(ease).start();
+        }
+        for (View heading : oldHeadings) {
+            int[] from = before.get(heading);
+            fadeAbove(overlay, heading, from[0] - origin[0], from[1] - origin[1]);
+            // Its animator still has the delay with which it came in
+            heading.animate().alpha(0).setStartDelay(0).setDuration(MOVE_MS / 2).withEndAction(() -> overlay.remove(heading)).start();
         }
         for (View heading : headings) {
             heading.setAlpha(0);
-            heading.animate().alpha(1).setDuration(SLIDE_MS).start();
+            heading.animate().alpha(1).setStartDelay(MOVE_MS / 3).setDuration(MOVE_MS).start();
         }
+    }
+
+    /** Shows a view that is no longer in the list where it was, above the list, so that it can move and fade there */
+    private static void fadeAbove(ViewGroupOverlay overlay, View view, int left, int top) {
+        int width = view.getWidth(), height = view.getHeight();
+        overlay.add(view);
+        view.setTranslationX(0);
+        view.setTranslationY(0);
+        view.layout(left, top, left + width, top + height);
+    }
+
+    /** @return the tiles of each card, in their order */
+    private static Map<Integer, List<CardView>> byCard(List<CardView> tiles) {
+        Map<Integer, List<CardView>> cards = new HashMap<Integer, List<CardView>>();
+        for (CardView tile : tiles) {
+            int card = tile.getState().c.id;
+            List<CardView> list = cards.get(card);
+            if (list == null)
+                cards.put(card, list = new ArrayList<CardView>());
+            list.add(tile);
+        }
+        return cards;
     }
 
     /** @param title the section's heading, or null for none */

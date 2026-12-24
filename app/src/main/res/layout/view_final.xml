@@ -28,13 +28,17 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
-        <ToggleButton
-            android:id="@+id/showCards"
+        <!-- The points, with the symbol of victory points as in the players' rows, see FinalView -->
+        <TextView
+            android:id="@+id/total"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
-            android:textOff="@string/final_view_card_counts"
-            android:textOn="@string/final_view_card_counts" />
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:textColor="?attr/tableTextColor"
+            android:textSize="24sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <!-- Where the points come from, see view_final_points.xml -->

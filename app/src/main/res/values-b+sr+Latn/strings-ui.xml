@@ -48,9 +48,10 @@
 		* Domaćin može kasnije da nastavi mrežnu partiju sa istim igračima. <br>
 		* Kraći glavni meni: dugmad za igru, a ostalo u redu pločica. <br>
 		* Igrači se biraju u prozoru: računarski igrači u dve kolone, najjači prvi. Dugi pritisak pokazuje kako neko igra. <br>
-		* Špil i odbačene karte su jedna ikonica. Dodir pokazuje sve vaše karte; dodir na naslov ih deli na špil, odbačene karte i ruku. <br>
+		* Špil i odbačene karte su jedna ikonica. Dodir pokazuje sve vaše karte; dodir na naslov ih deli na špil, odbačene karte, ruku i Ostrvo, a karte se pomeraju na svoja mesta. <br>
+		* Ostrvo više nije na stolu, već u spiskovima karata igrača, i kod ostalih igrača. <br>
 		* Gomila se blago spusti kad neko kupi kartu iz nje. <br>
-		* Kraj igre: dodir bira igrača. Dobija zlatni okvir, a tabla pokazuje njegove karte. Još jedan dodir otvara ili zatvara odakle su mu bodovi. <br>
+		* Kraj igre: na početku ste izabrani vi, sa zlatnim okvirom, a tabla pokazuje vaše karte. Dodir bira igrača, a još jedan dodir pokazuje odakle su mu bodovi. <br>
 		* Šta je novo: dodir na verziju je otvara ili zatvara. <br>
 		* Stilovi karata: Sažeto je sada Minimalno sa ikonicama karata. Minimalno može da drži imena u jednom redu, koja povremeno kliznu ili se završavaju sa „…”. U stilu Slike mogu da se isključe pokretna slika i ikonice na vašim kartama. <br>
 		* Sto od čoje ili drveta i pločice bez trake u boji, u podešavanjima izgleda. <br>
@@ -385,6 +386,7 @@
     <string name="pile_all">Sve karte (%1$s)</string>
     <string name="pile_deck_discard">Špil i odbačene karte (%1$s)</string>
     <string name="pile_hand">Ruka (%1$s)</string>
+    <string name="pile_island">Ostrvo (%1$s)</string>
     <string name="pile_player">%1$s: sve karte (%2$s)</string>
     <string name="close_log">Zatvori dnevnik</string>
     <string name="tip_actions">Akcije: koliko još akcijskih karata možete da odigrate u ovom potezu</string>

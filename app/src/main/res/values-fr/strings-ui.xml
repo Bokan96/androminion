@@ -379,6 +379,7 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="pile_all">Toutes les cartes (%1$s)</string>
     <string name="pile_deck_discard">Deck et défausse (%1$s)</string>
     <string name="pile_hand">Main (%1$s)</string>
+    <string name="pile_island">Île (%1$s)</string>
     <string name="pile_player">%1$s : toutes ses cartes (%2$s)</string>
     <string name="close_log">Fermer le journal</string>
     <string name="tip_actions">Actions : combien de cartes Action vous pouvez encore jouer ce tour-ci</string>
