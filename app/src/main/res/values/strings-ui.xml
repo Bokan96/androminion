@@ -50,6 +50,10 @@
 		* Choose players in a window: computer players in two columns, the hardest first. A long press shows how one plays. <br>
 		* Deck and discard pile are one icon. A tap shows all your cards; tap the title to split them into deck, discard pile, hand and Island mat, and the cards move to their places. <br>
 		* The Island mat is no longer on the table but in the players\' card lists, also in those of the other players. <br>
+		* The pile icon counts all your cards, and its list also has your cards in play and those set aside. The trash pops when a card goes in or out. <br>
+		* The row of played cards scrolls to the newest one, and a played Action wiggles once (Settings, Appearance, Cards). <br>
+		* Empty piles have a dim red cross, and the end warning is shorter, e.g. \"3 Provinces left · 2/3 piles empty\". <br>
+		* Potions have their own flask next to the coin, only when you have some. <br>
 		* A pile dips slightly when someone buys from it. <br>
 		* Game over: you are selected at first, with a gold frame, and the board shows your cards. Tap a player to select them, and tap again to see where their points come from. <br>
 		* What\'s new: tap a version to open or close it. <br>
@@ -455,6 +459,9 @@
     <string name="pile_deck_discard">Deck and discard pile (%1$s)</string>
     <string name="pile_hand">Hand (%1$s)</string>
     <string name="pile_island">Island (%1$s)</string>
+    <string name="pile_all_description">All your cards: %1$s</string>
+    <string name="pile_played">Played (%1$s)</string>
+    <string name="pile_set_aside">Set aside (%1$s)</string>
     <string name="pile_player">%1$s: all cards (%2$s)</string>
     <string name="close_log">Close log</string>
     <string name="tip_actions">Actions: how many more Action cards you can play this turn</string>
@@ -462,7 +469,9 @@
     <string name="tip_coins">Coins: what you can spend on cards this turn</string>
     <string name="tip_potions">%1$s: Potions you can spend</string>
     <string name="end_warning">Game can end soon: %1$s</string>
-    <string name="end_piles">%1$d of %2$d piles empty (%3$s)</string>
+    <string name="end_piles">%1$d/%2$d piles empty</string>
+    <string name="tip_potion">Potions you can spend this turn</string>
+    <string name="potions_description">Potions: %1$d</string>
     <string name="replay">Replay</string>
     <string name="restart_menu">Restart Game</string>
     <string name="restart_confirm">Start this game again with the same cards and players? The current game ends.</string>

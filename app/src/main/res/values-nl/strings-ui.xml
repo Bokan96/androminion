@@ -199,6 +199,9 @@
     <string name="pile_deck_discard">Trek- en aflegstapel (%1$s)</string>
     <string name="pile_hand">Hand (%1$s)</string>
     <string name="pile_island">Eiland (%1$s)</string>
+    <string name="pile_all_description">Al je kaarten: %1$s</string>
+    <string name="pile_played">Gespeeld (%1$s)</string>
+    <string name="pile_set_aside">Apart gelegd (%1$s)</string>
     <string name="pile_player">%1$s: alle kaarten (%2$s)</string>
     <string name="close_log">Log sluiten</string>
     <string name="tip_actions">Acties: hoeveel Actiekaarten je deze beurt nog kunt spelen</string>
@@ -206,7 +209,9 @@
     <string name="tip_coins">Munten: wat je deze beurt aan kaarten kunt uitgeven</string>
     <string name="tip_potions">%1$s: Toverdranken die je kunt uitgeven</string>
     <string name="end_warning">Het spel kan bijna eindigen: %1$s</string>
-    <string name="end_piles">%1$d van %2$d stapels leeg (%3$s)</string>
+    <string name="end_piles">%1$d/%2$d stapels leeg</string>
+    <string name="tip_potion">Toverdranken die je deze beurt kunt uitgeven</string>
+    <string name="potions_description">Toverdranken: %1$d</string>
     <string name="replay">Opnieuw spelen</string>
     <string name="restart_menu">Spel opnieuw starten</string>
     <string name="restart_confirm">Dit spel opnieuw beginnen met dezelfde kaarten en spelers? Het huidige spel eindigt.</string>

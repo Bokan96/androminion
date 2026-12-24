@@ -226,6 +226,9 @@
     <string name="pile_deck_discard">牌堆和弃牌堆（%1$s）</string>
     <string name="pile_hand">手牌（%1$s）</string>
     <string name="pile_island">孤岛（%1$s）</string>
+    <string name="pile_all_description">你的全部卡牌：%1$s</string>
+    <string name="pile_played">已打出（%1$s）</string>
+    <string name="pile_set_aside">放置一旁（%1$s）</string>
     <string name="pile_player">%1$s：全部卡牌 (%2$s)</string>
     <string name="close_log">关闭日志</string>
     <string name="tip_actions">行动：本回合还能打出几张行动卡</string>
@@ -233,7 +236,9 @@
     <string name="tip_coins">金币：本回合可用于购买卡牌的钱</string>
     <string name="tip_potions">%1$s：可使用的药水</string>
     <string name="end_warning">游戏可能即将结束：%1$s</string>
-    <string name="end_piles">已空牌堆 %1$d/%2$d（%3$s）</string>
+    <string name="end_piles">已空牌堆 %1$d/%2$d</string>
+    <string name="tip_potion">本回合可使用的药剂</string>
+    <string name="potions_description">药剂：%1$d</string>
     <string name="replay">再玩一次</string>
     <string name="restart_menu">重新开始游戏</string>
     <string name="restart_confirm">用相同的卡片和玩家重新开始这局游戏？当前游戏将结束。</string>

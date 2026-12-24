@@ -584,6 +584,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     }
 
     /** For a list of cards someone has, where the cost doesn't matter, e.g. the cards in your deck */
+    /** An empty pile gets a dim red cross over its tile, see TileDrawable.setCrossed(); not a card that isn't a pile */
+    public void setEmptyCross(boolean cross) {
+        tile.setCrossed(cross && !hideCountLeft);
+    }
+
     public void hideCost() {
         cost.setVisibility(GONE);
         debtCost.setVisibility(GONE);

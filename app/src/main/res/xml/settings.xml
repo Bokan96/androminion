@@ -119,6 +119,11 @@
                 android:title="@string/type_strip_pref_title"
                 android:summary="@string/type_strip_pref_summary"
                 android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="wiggle_actions"
+                android:title="@string/wiggle_actions_pref_title"
+                android:summary="@string/wiggle_actions_pref_summary"
+                android:defaultValue="true" />
         </PreferenceCategory>
         <PreferenceCategory
             android:title="@string/settings_players">

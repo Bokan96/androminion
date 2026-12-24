@@ -84,6 +84,16 @@ public class CardGroup extends BaseAdapter {
     int[] pileTradeRouteTokens = null;
     int[][][] tokens = null;
     int[][] perPlayerTokens = null;
+    /** Whether a pile without cards gets the red cross; not where a 0 means that a player has none of the card */
+    private boolean markEmpty = true;
+
+    /** See markEmpty; the tiles show it again */
+    public void setMarkEmpty(boolean mark) {
+        if (markEmpty == mark)
+            return;
+        markEmpty = mark;
+        notifyDataSetChanged();
+    }
 
     public void updateCounts(int[] supplySizes, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens) {
         updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, false);
@@ -198,8 +208,10 @@ public class CardGroup extends BaseAdapter {
         }
         cv.setState(cs);
         try {
-            if (supplySizes != null)
+            if (supplySizes != null) {
                 cv.setCountLeft(supplySizes[cs.c.id]);
+                cv.setEmptyCross(markEmpty && supplySizes[cs.c.id] == 0);
+            }
             if (embargos != null)
                 cv.setEmbargos(embargos[cs.c.id]);
             if (pileVpTokens != null)

@@ -118,6 +118,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">Franja de color</string>
 	<string name="type_strip_pref_summary">El color del tipo de carta, a la izquierda de cada casilla</string>
+	<string name="wiggle_actions_pref_title">Acciones que se balancean</string>
+	<string name="wiggle_actions_pref_summary">Un breve balanceo al jugar una carta de Acción</string>
 	<string name="settings_cards">Cartas</string>
 	<string name="style_options_title">Opciones de %1$s</string>
 	<string name="minimal_icons_pref_title">Iconos de las cartas</string>

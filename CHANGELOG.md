@@ -54,6 +54,13 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - In network games there is no Undo, Restart or Replay, which would undo the others' choices.
 - **Connections between the app and its engine only accept the game's own data:** anything else closes the connection.
 - With one person on a device, the log shows that person's drawn cards also when others play on other phones.
+- **The pile icon counts all your cards**, wherever they are, like the "All cards" title of its list. Split, the list has two more parts, so that the parts add up to that number: **Played**, your cards in play during your turn, Durations included, and **Set aside**, the rest, e.g. on the Tavern mat, Native Village or Exile. Both are what is left of all your cards after the other parts.
+- **The trash pops** (1.2 times and back) when a card goes into it or comes out of it, but not with the first numbers of a new or continued game.
+- **The row of played cards follows the newest card** when they don't fit, also when identical cards lie together and the newest one isn't the last on the right.
+- **A played Action card wiggles once**, slowly and only a few degrees, also those of the other players. "Wiggling Actions" under Cards in the Appearance settings turns it off; not in a continued game, nor when the system turns animations off. The game status tells which cards were just played: the row of played cards is hidden while it is empty and uses its tiles again.
+- **An empty pile has a red cross**, in a muted red and dimmed with the pile. Not at game over, where a 0 is a card that a player doesn't have.
+- **The end warning is shorter**: "3 Provinces left · 2/3 piles empty", without "Game can end soon" and without the names of the empty piles.
+- **Potions have their own counter**, a light blue flask with the number next to the coin, which now shows only coins. It appears only when there are potions to spend this turn; a tap explains it.
 
 ### Fixed
 - **A seat whose connection was lost** opens again at once, not only at the next event of the game.

@@ -196,6 +196,9 @@
     <string name="pile_deck_discard">Колода и сброс (%1$s)</string>
     <string name="pile_hand">Рука (%1$s)</string>
     <string name="pile_island">Остров (%1$s)</string>
+    <string name="pile_all_description">Все ваши карты: %1$s</string>
+    <string name="pile_played">Сыграно (%1$s)</string>
+    <string name="pile_set_aside">Отложено (%1$s)</string>
     <string name="pile_player">%1$s: все карты (%2$s)</string>
     <string name="close_log">Закрыть лог</string>
     <string name="tip_actions">Действия: сколько ещё карт действий можно сыграть в этом ходу</string>
@@ -203,7 +206,9 @@
     <string name="tip_coins">Монеты: сколько можно потратить на карты в этом ходу</string>
     <string name="tip_potions">%1$s: зелья, которые можно потратить</string>
     <string name="end_warning">Игра может скоро закончиться: %1$s</string>
-    <string name="end_piles">пустых стопок: %1$d из %2$d (%3$s)</string>
+    <string name="end_piles">пустых стопок: %1$d/%2$d</string>
+    <string name="tip_potion">Зелья, которые можно потратить в этот ход</string>
+    <string name="potions_description">Зелья: %1$d</string>
     <string name="replay">Сыграть ещё раз</string>
     <string name="restart_menu">Начать заново</string>
     <string name="restart_confirm">Начать эту партию заново с теми же картами и игроками? Текущая партия закончится.</string>

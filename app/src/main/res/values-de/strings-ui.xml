@@ -311,6 +311,9 @@
     <string name="pile_deck_discard">Nachzieh- und Ablagestapel (%1$s)</string>
     <string name="pile_hand">Hand (%1$s)</string>
     <string name="pile_island">Insel (%1$s)</string>
+    <string name="pile_all_description">Alle deine Karten: %1$s</string>
+    <string name="pile_played">Gespielt (%1$s)</string>
+    <string name="pile_set_aside">Beiseitegelegt (%1$s)</string>
     <string name="pile_player">%1$s: alle Karten (%2$s)</string>
     <string name="close_log">Logbuch schließen</string>
     <string name="tip_actions">Aktionen: wie viele Aktionskarten du in diesem Zug noch spielen kannst</string>
@@ -318,7 +321,9 @@
     <string name="tip_coins">Geld: was du in diesem Zug für Karten ausgeben kannst</string>
     <string name="tip_potions">%1$s: Tränke, die du ausgeben kannst</string>
     <string name="end_warning">Das Spiel kann bald enden: %1$s</string>
-    <string name="end_piles">%1$d von %2$d Stapeln leer (%3$s)</string>
+    <string name="end_piles">%1$d/%2$d Stapel leer</string>
+    <string name="tip_potion">Tränke, die du in diesem Zug ausgeben kannst</string>
+    <string name="potions_description">Tränke: %1$d</string>
     <string name="replay">Nochmal spielen</string>
     <string name="restart_menu">Spiel neu starten</string>
     <string name="restart_confirm">Dieses Spiel mit denselben Karten und Spielern neu beginnen? Das laufende Spiel endet.</string>

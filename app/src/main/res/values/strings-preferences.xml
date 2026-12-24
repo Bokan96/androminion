@@ -118,6 +118,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">Color strip</string>
 	<string name="type_strip_pref_summary">The color of the card type, on the left of each tile</string>
+	<string name="wiggle_actions_pref_title">Wiggling Actions</string>
+	<string name="wiggle_actions_pref_summary">A short wiggle when an Action card is played</string>
 	<string name="settings_cards">Cards</string>
 	<string name="style_options_title">Options for %1$s</string>
 	<string name="minimal_icons_pref_title">Card icons</string>

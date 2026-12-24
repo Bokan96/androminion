@@ -118,6 +118,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">Farbstreifen</string>
 	<string name="type_strip_pref_summary">Die Farbe des Kartentyps, links auf jeder Kachel</string>
+	<string name="wiggle_actions_pref_title">Wackelnde Aktionen</string>
+	<string name="wiggle_actions_pref_summary">Ein kurzes Wackeln, wenn eine Aktionskarte gespielt wird</string>
 	<string name="settings_cards">Karten</string>
 	<string name="style_options_title">Optionen für %1$s</string>
 	<string name="minimal_icons_pref_title">Kartensymbole</string>

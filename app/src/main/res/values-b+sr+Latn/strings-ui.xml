@@ -50,6 +50,10 @@
 		* Igrači se biraju u prozoru: računarski igrači u dve kolone, najjači prvi. Dugi pritisak pokazuje kako neko igra. <br>
 		* Špil i odbačene karte su jedna ikonica. Dodir pokazuje sve vaše karte; dodir na naslov ih deli na špil, odbačene karte, ruku i Ostrvo, a karte se pomeraju na svoja mesta. <br>
 		* Ostrvo više nije na stolu, već u spiskovima karata igrača, i kod ostalih igrača. <br>
+		* Ikonica gomile broji sve vaše karte, a njen spisak ima i karte u igri i one sa strane. Eliminisane karte poskoče kad karta uđe ili izađe. <br>
+		* Red odigranih karata se pomera do najnovije, a odigrana akcija se jednom zanjiše (Podešavanja, Izgled, Karte). <br>
+		* Prazne gomile imaju bledi crveni krst, a upozorenje o kraju igre je kraće, npr. „još 3 Provincije · prazne gomile: 2/3”. <br>
+		* Napici imaju svoju bočicu pored novčića, samo kad ih imate. <br>
 		* Gomila se blago spusti kad neko kupi kartu iz nje. <br>
 		* Kraj igre: na početku ste izabrani vi, sa zlatnim okvirom, a tabla pokazuje vaše karte. Dodir bira igrača, a još jedan dodir pokazuje odakle su mu bodovi. <br>
 		* Šta je novo: dodir na verziju je otvara ili zatvara. <br>
@@ -387,6 +391,9 @@
     <string name="pile_deck_discard">Špil i odbačene karte (%1$s)</string>
     <string name="pile_hand">Ruka (%1$s)</string>
     <string name="pile_island">Ostrvo (%1$s)</string>
+    <string name="pile_all_description">Sve vaše karte: %1$s</string>
+    <string name="pile_played">U igri (%1$s)</string>
+    <string name="pile_set_aside">Sa strane (%1$s)</string>
     <string name="pile_player">%1$s: sve karte (%2$s)</string>
     <string name="close_log">Zatvori dnevnik</string>
     <string name="tip_actions">Akcije: koliko još akcijskih karata možete da odigrate u ovom potezu</string>
@@ -394,7 +401,9 @@
     <string name="tip_coins">Novčići: koliko možete da potrošite na karte u ovom potezu</string>
     <string name="tip_potions">%1$s: napici koje možete da potrošite</string>
     <string name="end_warning">Igra uskoro može da se završi: %1$s</string>
-    <string name="end_piles">prazne gomile: %1$d od %2$d (%3$s)</string>
+    <string name="end_piles">prazne gomile: %1$d/%2$d</string>
+    <string name="tip_potion">Napici koje možete da potrošite u ovom potezu</string>
+    <string name="potions_description">Napici: %1$d</string>
     <string name="replay">Igraj ponovo</string>
     <string name="restart_menu">Počni ispočetka</string>
     <string name="restart_confirm">Početi ovu partiju ponovo sa istim kartama i igračima? Trenutna partija se završava.</string>

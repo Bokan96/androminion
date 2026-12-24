@@ -383,6 +383,9 @@
     <string name="pile_deck_discard">Mazo y pila de descartes (%1$s)</string>
     <string name="pile_hand">Mano (%1$s)</string>
     <string name="pile_island">Isla (%1$s)</string>
+    <string name="pile_all_description">Todas tus cartas: %1$s</string>
+    <string name="pile_played">Jugadas (%1$s)</string>
+    <string name="pile_set_aside">Apartadas (%1$s)</string>
     <string name="pile_player">%1$s: todas sus cartas (%2$s)</string>
     <string name="close_log">Cerrar registro</string>
     <string name="tip_actions">Acciones: cuántas cartas de Acción puedes jugar aún en este turno</string>
@@ -390,7 +393,9 @@
     <string name="tip_coins">Monedas: lo que puedes gastar en cartas en este turno</string>
     <string name="tip_potions">%1$s: Pociones que puedes gastar</string>
     <string name="end_warning">La partida puede terminar pronto: %1$s</string>
-    <string name="end_piles">%1$d de %2$d montones vacíos (%3$s)</string>
+    <string name="end_piles">%1$d/%2$d montones vacíos</string>
+    <string name="tip_potion">Pociones que puedes gastar en este turno</string>
+    <string name="potions_description">Pociones: %1$d</string>
     <string name="replay">Jugar de nuevo</string>
     <string name="restart_menu">Reiniciar partida</string>
     <string name="restart_confirm">¿Empezar de nuevo esta partida con las mismas cartas y jugadores? La partida actual termina.</string>

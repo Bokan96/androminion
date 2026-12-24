@@ -981,12 +981,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			else
 				buys = top.getString(Strings.forNumber(gs.turnStatus[1], R.string.buy_multiple, R.string.buy_many), "" + gs.turnStatus[1]);
 
+			// Only the coins; the potions have their own counter, see GameTable.setTurnInfo()
 			String coinStr = "" + gs.turnStatus[2];
-			if (gs.potions == 1) {
-				coinStr += top.getString(R.string.potion_cost_initial); // "p"
-			} else if (gs.potions > 1) {
-				coinStr += top.getString(R.string.potion_cost_initial) + gs.potions;
-			}
 
 			List<String> durationAttacks = new ArrayList<String>();
 			List<String> attackStates = new ArrayList<String>();
@@ -1016,7 +1012,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				hintStringParts.add(TextUtils.join(", ", durationAttacks));
 			if (!attackStates.isEmpty())
 				hintStringParts.add(TextUtils.join(", ", attackStates));
-			gt.setTurnInfo(gs.turnStatus[0], actions, gs.turnStatus[1], buys, coinStr, TextUtils.join("\n", hintStringParts));
+			gt.setTurnInfo(gs.turnStatus[0], actions, gs.turnStatus[1], buys, coinStr, gs.potions, TextUtils.join("\n", hintStringParts));
 		}
 
 	private void saveLastCards(MyCard[] cards, List<Card> druidBoons) {

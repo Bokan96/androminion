@@ -214,6 +214,9 @@
     <string name="pile_deck_discard">山札と捨て札（%1$s）</string>
     <string name="pile_hand">手札（%1$s）</string>
     <string name="pile_island">島（%1$s）</string>
+    <string name="pile_all_description">すべてのカード：%1$s</string>
+    <string name="pile_played">プレイ済み（%1$s）</string>
+    <string name="pile_set_aside">脇に置いたカード（%1$s）</string>
     <string name="pile_player">%1$s：全カード (%2$s)</string>
     <string name="close_log">ログを閉じる</string>
     <string name="tip_actions">アクション：このターンにあと何枚アクションカードを使えるか</string>
@@ -221,7 +224,9 @@
     <string name="tip_coins">コイン：このターンにカードに使える金額</string>
     <string name="tip_potions">%1$s：使えるポーション</string>
     <string name="end_warning">まもなくゲーム終了の可能性: %1$s</string>
-    <string name="end_piles">空の山 %1$d/%2$d (%3$s)</string>
+    <string name="end_piles">空の山 %1$d/%2$d</string>
+    <string name="tip_potion">このターンに使えるポーション</string>
+    <string name="potions_description">ポーション：%1$d</string>
     <string name="replay">もう一度プレイ</string>
     <string name="restart_menu">ゲームをやり直す</string>
     <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>

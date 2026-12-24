@@ -29,6 +29,16 @@
         style="@style/TurnNumber"
         android:background="@drawable/coin" />
 
+    <!-- Potions to spend this turn, only when there are any, see GameTable.setTurnInfo(). The number is on the flask's
+         round body, below its neck. -->
+    <TextView
+        android:id="@+id/turnPotions"
+        style="@style/TurnNumber"
+        android:layout_width="36dp"
+        android:background="@drawable/symbol_potion"
+        android:paddingTop="11dp"
+        android:textColor="#0D3B4F" />
+
     <!-- The name of the app before a game, "Game over" after it. Fills the space in between. -->
 
     <TextView

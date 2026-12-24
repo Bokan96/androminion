@@ -76,6 +76,8 @@
     </string-array>
     <string name="type_strip_pref_title">カラーストライプ</string>
     <string name="type_strip_pref_summary">各タイルの左側にカードの種類の色を表示</string>
+    <string name="wiggle_actions_pref_title">アクションの揺れ</string>
+    <string name="wiggle_actions_pref_summary">アクションカードをプレイしたときに少し揺れる</string>
     <string name="settings_cards">カード</string>
     <string name="style_options_title">%1$sのオプション</string>
     <string name="minimal_icons_pref_title">カードのアイコン</string>

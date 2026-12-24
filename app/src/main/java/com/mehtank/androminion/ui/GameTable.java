@@ -11,6 +11,7 @@ import android.widget.PopupWindow;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -39,6 +40,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ToggleButton;
 
+
+import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
@@ -91,6 +94,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private int[] myDeck = new int[0], myDiscard = new int[0], trashPile = new int[0];
     /** The viewer's hand, for the list behind the pile icon */
     private int[] myHandCards = new int[0];
+    /** Your cards in play during your own turn, for the list of all your cards, see showDeckAndDiscard() */
+    private int[] myPlayedCards = new int[0];
+    /** The cards in play of the last status, to see which ones have just been played, see markPlayed() */
+    private int[] lastPlayed = new int[0];
+    /** The number of cards in the trash that the top bar shows, -1 before the first status; see setPiles() */
+    private int trashShown = -1;
     /** The piles' numbers have been shown once since the start or Continue: from then on a lower one animates */
     private boolean countsShown;
     /** The empty supply piles and how many of them end the game, see getEndWarning() */
@@ -280,6 +289,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** Shows everything from addOldEvent(). */
     public void finishRestoring() {
         countsShown = false; // the numbers of the continued game come next, all at once
+        trashShown = -1;
         showWhoPlays();
         for (int i = 0; i < oldGains.size(); i++) {
             for (MyCard card : oldGains.valueAt(i))
@@ -401,6 +411,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         ((CardRowView) findViewById(R.id.handGV)).keepHeight();
         played = newCardRow(R.id.playedGV, getHandLayout(), true);
         playedGV = (CardRowView) findViewById(R.id.playedGV);
+        playedGV.setFollowNewest(true); // the card just played stays in sight
 
         tavern = newCardRow(R.id.tavernGV, CardGroup.Layout.MAT, false);
         tavernColumn = findViewById(R.id.tavernColumn);
@@ -515,7 +526,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 sections.add(new PileDialog.Section(getContext().getString(R.string.pile_island, island.length), island));
             new PileDialog(top, sections).show();
         });
-        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins })
+        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.turnPotions })
             turnBar.findViewById(id).setOnClickListener(this::showCounterTip);
         initHand();
         initTurnPanel();
@@ -653,12 +664,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             text = context.getString(R.string.tip_actions);
         else if (counter.getId() == R.id.turnBuys)
             text = context.getString(R.string.tip_buys);
-        else {
+        else if (counter.getId() == R.id.turnPotions)
+            text = context.getString(R.string.tip_potion);
+        else
             text = context.getString(R.string.tip_coins);
-            String coins = ((TextView) counter).getText().toString();
-            if (!coins.matches("\\d*")) // e.g. "3p" with a Potion
-                text += "\n" + context.getString(R.string.tip_potions, context.getString(R.string.potion_cost_initial));
-        }
         TextView view = (TextView) LayoutInflater.from(context).inflate(R.layout.view_tip, null);
         view.setText(text);
         final PopupWindow shown = new PopupWindow(view, LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
@@ -710,7 +719,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         village.clear();
         trashPile = new int[0];
         myHandCards = new int[0];
+        myPlayedCards = new int[0];
+        lastPlayed = new int[0];
         countsShown = false;
+        trashShown = -1;
+        setMarkEmpty(true);
         emptyPiles = new int[0];
         allCards = new int[0][];
         islands = new int[0][];
@@ -809,22 +822,62 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         titleView.removeOnLayoutChangeListener(centerTitle);
         titleView.addOnLayoutChangeListener(centerTitle);
         titleView.requestLayout();
-        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.myDeck, R.id.trashPile })
+        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.turnPotions, R.id.myDeck, R.id.trashPile })
             turnBar.findViewById(id).setVisibility(GONE);
         findViewById(R.id.turnEffects).setVisibility(GONE);
     }
 
     /**
-     * Shows how many cards your deck and discard pile have together, and the trash. An empty one is greyed out and
-     * can't be opened.
+     * Shows how many cards you have, see showDeckTotal(), and the trash. An empty one is greyed out and can't be
+     * opened. The trash pops when a card goes in or comes out, but not with the first numbers of a game.
      */
     private void setPiles(int[] deck, int[] discard, int[] trash) {
         myDeck = deck;
         myDiscard = discard;
         trashPile = trash;
-        showPile(deckButton, deck.length + discard.length, R.string.pile_deck_discard);
-        deckButton.setEnabled(deck.length + discard.length + myHandCards.length > 0); // the list also has the hand
+        showDeckTotal();
         showPile(trashButton, trash.length, R.string.pile_trash);
+        if (countsShown && trashShown >= 0 && trash.length != trashShown)
+            pop(trashButton);
+        trashShown = trash.length;
+    }
+
+    /** The pile icon shows all your cards, wherever they are, as the list it opens; see showDeckAndDiscard() */
+    private void showDeckTotal() {
+        int[] all = viewer >= 0 && viewer < allCards.length ? allCards[viewer] : null;
+        int total = all != null && all.length > 0 ? all.length : myDeck.length + myDiscard.length + myHandCards.length;
+        showPile(deckButton, total, R.string.pile_all_description);
+    }
+
+    private static final float POP_SCALE = 1.22f;
+    private static final long POP_UP_MS = 120, POP_DOWN_MS = 200;
+
+    /** A short pop of an icon in the top bar. Not when the system turns animations off. */
+    private static void pop(View view) {
+        if (!CardView.animationsOn(view.getContext()) || !view.isShown())
+            return;
+        view.animate().cancel();
+        view.animate().scaleX(POP_SCALE).scaleY(POP_SCALE).setDuration(POP_UP_MS)
+                .withEndAction(() -> view.animate().scaleX(1).scaleY(1).setDuration(POP_DOWN_MS).start()).start();
+    }
+
+    /** @return the cards that the counts still had, which are taken out of them */
+    private static int[] take(Map<Integer, Integer> counts, int[] cards) {
+        List<Integer> taken = new ArrayList<Integer>();
+        for (int card : cards) {
+            Integer count = counts.get(card);
+            if (count == null || count == 0)
+                continue;
+            if (count == 1)
+                counts.remove(card);
+            else
+                counts.put(card, count - 1);
+            taken.add(card);
+        }
+        int[] result = new int[taken.size()];
+        for (int i = 0; i < result.length; i++)
+            result[i] = taken.get(i);
+        return result;
     }
 
     /** @return the cards on this player's Island mat */
@@ -833,20 +886,37 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /**
-     * All your cards under a framed title; a tap on it splits them into your deck, your discard pile, your hand and
-     * your Island mat, leaving out the empty ones, see PileDialog.splittable()
+     * All your cards under a framed title; a tap on it splits them into your deck, your discard pile, your hand, your
+     * Island mat, your cards in play and those set aside elsewhere, leaving out the empty ones, see
+     * PileDialog.splittable(). The last two are what is left of all your cards, so that the parts add up to them.
      */
     private void showDeckAndDiscard() {
         Context context = getContext();
         int[] island = getIsland(viewer);
-        if (myDeck.length + myDiscard.length + myHandCards.length + island.length == 0)
+        int[] all = viewer < allCards.length ? allCards[viewer] : null;
+        if (myDeck.length + myDiscard.length + myHandCards.length + island.length == 0 && (all == null || all.length == 0))
             return;
         List<PileDialog.Section> parts = new ArrayList<PileDialog.Section>();
         parts.add(new PileDialog.Section(context.getString(R.string.pile_deck, myDeck.length), myDeck));
         parts.add(new PileDialog.Section(context.getString(R.string.pile_discard, myDiscard.length), myDiscard));
         parts.add(new PileDialog.Section(context.getString(R.string.pile_hand, myHandCards.length), myHandCards));
         parts.add(new PileDialog.Section(context.getString(R.string.pile_island, island.length), island));
-        int[] all = viewer < allCards.length ? allCards[viewer] : null;
+        if (all != null) {
+            Map<Integer, Integer> rest = CardTiles.count(all);
+            for (int[] part : new int[][] { myDeck, myDiscard, myHandCards, island })
+                take(rest, part);
+            int[] inPlay = take(rest, myPlayedCards);
+            List<Integer> aside = new ArrayList<Integer>();
+            for (Map.Entry<Integer, Integer> entry : rest.entrySet()) {
+                for (int i = 0; i < entry.getValue(); i++)
+                    aside.add(entry.getKey());
+            }
+            int[] setAside = new int[aside.size()];
+            for (int i = 0; i < setAside.length; i++)
+                setAside[i] = aside.get(i);
+            parts.add(new PileDialog.Section(context.getString(R.string.pile_played, inPlay.length), inPlay));
+            parts.add(new PileDialog.Section(context.getString(R.string.pile_set_aside, setAside.length), setAside));
+        }
         if (all == null || all.length == 0) {
             List<PileDialog.Section> shown = new ArrayList<PileDialog.Section>();
             for (PileDialog.Section part : parts) {
@@ -872,7 +942,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param actions the number of actions
      * @param actionsText the same in words, for the screen reader
      */
-    public void setTurnInfo(int actions, String actionsText, int buys, String buysText, String coins, String effects) {
+    public void setTurnInfo(int actions, String actionsText, int buys, String buysText, String coins, int potions, String effects) {
         ((TextView) turnBar.findViewById(R.id.turnTitle)).setText("");
         TextView actionsView = (TextView) turnBar.findViewById(R.id.turnActions);
         setTextOrHide(actionsView, "" + actions);
@@ -881,6 +951,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setTextOrHide(buysView, "" + buys);
         buysView.setContentDescription(buysText);
         setTextOrHide((TextView) turnBar.findViewById(R.id.turnCoins), coins);
+        // The flask only when there are potions to spend this turn
+        TextView potionsView = (TextView) turnBar.findViewById(R.id.turnPotions);
+        setTextOrHide(potionsView, potions > 0 ? String.valueOf(potions) : "");
+        potionsView.setContentDescription(getContext().getString(R.string.potions_description, potions));
         String warning = getEndWarning();
         setTextOrHide((TextView) findViewById(R.id.turnEffects), effects.isEmpty() || warning.isEmpty() ? effects + warning : effects + "\n" + warning);
     }
@@ -889,8 +963,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private static final int FEW_LEFT = 3;
 
     /**
-     * @return a warning that the game can end soon, or "": when few Provinces or Colonies are left, or one more empty
-     *         pile would end it
+     * @return why the game can end soon, e.g. "3 Provinces left · 2/3 piles empty", or "": when few Provinces or
+     *         Colonies are left, or one more empty pile would end it
      */
     private String getEndWarning() {
         ArrayList<String> reasons = new ArrayList<String>();
@@ -902,20 +976,33 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             if (left > 0 && left <= FEW_LEFT)
                 reasons.add(getResources().getQuantityString(province ? R.plurals.end_provinces : R.plurals.end_colonies, left, left));
         }
-        if (emptyPiles.length > 0 && emptyPiles.length >= pilesToEnd - 1) {
-            ArrayList<String> names = new ArrayList<String>();
-            for (int pile : emptyPiles) {
-                if (pile >= 0 && pile < GameTableViews.cardsInPlay.size())
-                    names.add(GameTableViews.cardsInPlay.get(pile).name);
-            }
-            reasons.add(top.getString(R.string.end_piles, emptyPiles.length, pilesToEnd, TextUtils.join(", ", names)));
-        }
-        return reasons.isEmpty() ? "" : top.getString(R.string.end_warning, TextUtils.join(" \u00b7 ", reasons));
+        if (emptyPiles.length > 0 && emptyPiles.length >= pilesToEnd - 1)
+            reasons.add(top.getString(R.string.end_piles, emptyPiles.length, pilesToEnd));
+        return TextUtils.join(" \u00b7 ", reasons);
     }
 
     private static void setTextOrHide(TextView view, String text) {
         view.setText(text);
         view.setVisibility(text.isEmpty() ? GONE : VISIBLE);
+    }
+
+    /**
+     * Tells the row of the cards in play which of them have just been played: those after the ones it had before, if
+     * they are still the same. A card that stays in play from an earlier turn, such as a Duration, comes with a
+     * negative number and isn't new.
+     */
+    private void markPlayed(int[] now) {
+        int same = 0;
+        while (same < lastPlayed.length && same < now.length && Math.abs(lastPlayed[same]) == Math.abs(now[same]))
+            same++;
+        if (same < lastPlayed.length)
+            playedGV.clearNew(); // a new turn, or a card has left play
+        int first = same;
+        while (first < now.length && now[first] < 0)
+            first++;
+        if (first < now.length)
+            playedGV.markNew(first);
+        lastPlayed = now.clone();
     }
 
     /** Scrolls the board to the cards in play when one was added out of sight, and back when a new turn starts. */
@@ -1620,9 +1707,18 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 if (fv != chosen)
                     fv.setOpen(false);
             }
+            setMarkEmpty(false); // a 0 is a card the player doesn't have, not an empty pile
             chosen.showOnBoard();
         }
         fitScores();
+    }
+
+    /** Whether the board's empty piles get the red cross, see CardGroup.setMarkEmpty() */
+    private void setMarkEmpty(boolean mark) {
+        for (CardGroup group : new CardGroup[] { moneyPile, vpPile, supplyPile, eventPile, nonSupplyPile, prizePile }) {
+            if (group != null)
+                group.setMarkEmpty(mark);
+        }
     }
 
     /** At first the player on this device is selected, or the best one if nobody plays on it */
@@ -1755,6 +1851,16 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         GameTableViews.newCardGroup(hand, gs.myHand);
         if (gs.myHand != null)
             myHandCards = gs.myHand;
+        if (gs.playedCards != null) {
+            myPlayedCards = new int[gs.whoseTurn == viewer ? gs.playedCards.length : 0];
+            for (int i = 0; i < myPlayedCards.length; i++)
+                myPlayedCards[i] = Math.abs(gs.playedCards[i]); // negative: played in an earlier turn
+        }
+        showDeckTotal();
+        // Actions played from now on wiggle once, but not the cards of a game that is continued, see CardRowView
+        playedGV.setWiggleNew(countsShown && PreferenceManager.getDefaultSharedPreferences(top).getBoolean("wiggle_actions", true));
+        if (gs.playedCards != null)
+            markPlayed(gs.playedCards);
         GameTableViews.newCardGroup(played, gs.playedCards);
         setVisibleIfUsed(playedHeader, played);
         setVisibleIfUsed(playedGV, played);

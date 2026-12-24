@@ -16,7 +16,8 @@ import com.mehtank.androminion.util.CardImages;
 /**
  * Background of a card: a rounded tile, slightly tinted in the colour of the card type, with a stripe in that
  * colour on the left. Cards with two types get a stripe in two colours. The tile can also show the picture of the card.
- * The stripe can be turned off in the settings; the tile is then tinted a little more, see setStripe().
+ * The stripe can be turned off in the settings; the tile is then tinted a little more, see setStripe(). An empty
+ * pile gets a red cross, see setCrossed().
  */
 class TileDrawable extends Drawable {
     private static final float TINT = 0.14f, TINT_WITHOUT_STRIPE = 0.22f;
@@ -37,6 +38,12 @@ class TileDrawable extends Drawable {
 
     private int tileColor, fillColor, borderColor, typeColor, secondTypeColor;
     private boolean stripe = true;
+    /** See setCrossed() */
+    private boolean crossed;
+    private final Paint crossPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** A muted red, as the tile of an empty pile is dim; the view makes it dimmer still */
+    private static final int CROSS_COLOR = 0xBFB5524B;
+    private static final float CROSS_INSET = 0.18f, CROSS_WIDTH_DP = 3;
     private float borderWidth;
     private CardImages.Art art;
     private int artTop;
@@ -54,6 +61,14 @@ class TileDrawable extends Drawable {
         this.typeColor = typeColor;
         this.secondTypeColor = secondTypeColor;
         this.fillColor = mix(tileColor, typeColor, stripe ? TINT : TINT_WITHOUT_STRIPE);
+        invalidateSelf();
+    }
+
+    /** Whether the tile has a red cross from corner to corner: the pile is empty */
+    void setCrossed(boolean crossed) {
+        if (this.crossed == crossed)
+            return;
+        this.crossed = crossed;
         invalidateSelf();
     }
 
@@ -113,6 +128,15 @@ class TileDrawable extends Drawable {
         if (art != null) {
             artRect.set(rect.left + stripe, rect.top + artTop, rect.right, rect.bottom);
             drawArt(canvas);
+        }
+        if (crossed) {
+            float inset = Math.min(rect.width(), rect.height()) * CROSS_INSET;
+            crossPaint.setStyle(Paint.Style.STROKE);
+            crossPaint.setStrokeCap(Paint.Cap.ROUND);
+            crossPaint.setStrokeWidth(CROSS_WIDTH_DP * density);
+            crossPaint.setColor(CROSS_COLOR);
+            canvas.drawLine(rect.left + inset, rect.top + inset, rect.right - inset, rect.bottom - inset, crossPaint);
+            canvas.drawLine(rect.right - inset, rect.top + inset, rect.left + inset, rect.bottom - inset, crossPaint);
         }
         canvas.restore();
 

@@ -43,6 +43,8 @@
     </string-array>
     <string name="type_strip_pref_title">Kleurstrook</string>
     <string name="type_strip_pref_summary">De kleur van het kaarttype, links op elke tegel</string>
+    <string name="wiggle_actions_pref_title">Wiebelende acties</string>
+    <string name="wiggle_actions_pref_summary">Een kort gewiebel als een actiekaart gespeeld wordt</string>
     <string name="settings_cards">Kaarten</string>
     <string name="style_options_title">Opties voor %1$s</string>
     <string name="minimal_icons_pref_title">Kaartpictogrammen</string>

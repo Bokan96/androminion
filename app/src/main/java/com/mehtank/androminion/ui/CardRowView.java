@@ -1,5 +1,6 @@
 package com.mehtank.androminion.ui;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.database.DataSetObserver;
@@ -7,6 +8,7 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.HorizontalScrollView;
 
 import com.mehtank.androminion.util.CardGroup;
@@ -34,6 +36,13 @@ public class CardRowView extends HorizontalScrollView {
     private OnCardClickListener listener;
     private boolean changed;
     private final CardHold hold;
+    /** See setFollowNewest() and setWiggleNew() */
+    private boolean followNewest, wiggleNew;
+    /** The cards from this position on are new since the row was last shown, see markNew() */
+    private int newFrom = Integer.MAX_VALUE;
+    /** A slow, small wiggle in degrees, see wiggle() */
+    private static final float[] WIGGLE = { 0, -3, 3, -2, 1, 0 };
+    private static final long WIGGLE_MS = 1000;
 
     public CardRowView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -63,6 +72,30 @@ public class CardRowView extends HorizontalScrollView {
                 requestLayout();
             }
         });
+    }
+
+    /** When a card is added and the row is too long for the screen, it scrolls until the newest card is in sight */
+    public void setFollowNewest(boolean follow) {
+        followNewest = follow;
+    }
+
+    /** Whether the new Action cards wiggle once, see markNew() and wiggle() */
+    public void setWiggleNew(boolean wiggle) {
+        wiggleNew = wiggle;
+    }
+
+    /**
+     * The cards from this position on have just been added, e.g. played: the next time the row is shown, they wiggle
+     * if they are Actions, and the row scrolls to the newest one. The row can't tell this from its tiles, which it
+     * uses again for other cards, also after being hidden.
+     */
+    public void markNew(int from) {
+        newFrom = Math.min(newFrom, from);
+    }
+
+    /** The cards that were marked as new are no longer there, e.g. at the start of a turn */
+    public void clearNew() {
+        newFrom = Integer.MAX_VALUE;
     }
 
     /** Keeps the height of a card even if there are none, so that nothing jumps. */
@@ -99,6 +132,8 @@ public class CardRowView extends HorizontalScrollView {
         for (int i = 0; i < cards.getCount(); i++) {
             View old = row.getChildAt(i);
             final CardView card = (CardView) cards.getView(i, old, row);
+            if (i >= newFrom && wiggleNew && card.getCard() != null && card.getCard().isAction && CardView.animationsOn(getContext()))
+                post(() -> wiggle(card)); // after the layout, when the card has its size
             if (old == null) {
                 row.addView(card);
                 card.setOnLongClickListener(card); // for screen readers, see CardHold
@@ -109,7 +144,33 @@ public class CardRowView extends HorizontalScrollView {
                 }
             }
         }
+        if (newFrom < cards.getCount() && followNewest)
+            post(this::showNewest); // after the layout, when the new card has its place
+        newFrom = Integer.MAX_VALUE;
         row.requestLayout();
+    }
+
+    /** Scrolls until the newest card, the last one, is in sight; with identical cards together it can be in the middle */
+    private void showNewest() {
+        View newest = row.getChildAt(row.getChildCount() - 1);
+        if (newest == null)
+            return;
+        int left = row.getLeft() + Math.round(newest.getX()), right = left + newest.getWidth();
+        int width = getWidth() - getPaddingLeft() - getPaddingRight();
+        if (right > getScrollX() + width)
+            smoothScrollTo(right - width, 0);
+        else if (left < getScrollX())
+            smoothScrollTo(left, 0);
+    }
+
+    /** A card that was just played rocks a little from side to side, once, around the middle of its bottom edge */
+    private static void wiggle(View card) {
+        card.setPivotX(card.getWidth() / 2f);
+        card.setPivotY(card.getHeight());
+        ObjectAnimator rock = ObjectAnimator.ofFloat(card, View.ROTATION, WIGGLE);
+        rock.setDuration(WIGGLE_MS);
+        rock.setInterpolator(new AccelerateDecelerateInterpolator());
+        rock.start();
     }
 
     private static class Row extends ViewGroup {

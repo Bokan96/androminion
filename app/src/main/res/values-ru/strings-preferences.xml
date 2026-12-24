@@ -43,6 +43,8 @@
     </string-array>
     <string name="type_strip_pref_title">Цветная полоса</string>
     <string name="type_strip_pref_summary">Цвет типа карты слева на каждой плитке</string>
+    <string name="wiggle_actions_pref_title">Покачивание действий</string>
+    <string name="wiggle_actions_pref_summary">Лёгкое покачивание при розыгрыше карты действия</string>
     <string name="settings_cards">Карты</string>
     <string name="style_options_title">Настройки стиля «%1$s»</string>
     <string name="minimal_icons_pref_title">Значки карт</string>
