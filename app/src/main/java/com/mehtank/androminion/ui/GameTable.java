@@ -28,6 +28,7 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.AdapterView.OnItemLongClickListener;
@@ -1171,6 +1172,65 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private int[][][] lastTokens;
     private int[][] lastPerPlayerTokens;
 
+    private static final long PANEL_MS = 160;
+    private int boardPadding = -1;
+    /** Where the board was scrolled to before a panel came, or -1 */
+    private int scrollBeforePanel = -1;
+
+    /**
+     * A panel with a question comes, changes its height or goes. The board gets as much space at its bottom as the
+     * panel covers, so that the cards in play, which are often what the question is about, stay in sight above it.
+     * @param topEdge where the panel begins, in the window, or 0 when there is none
+     */
+    public void setPanel(int topEdge) {
+        if (boardPadding < 0)
+            boardPadding = board.getPaddingBottom();
+        int[] at = new int[2];
+        boardScroll.getLocationInWindow(at);
+        int covered = topEdge == 0 ? 0 : Math.max(0, at[1] + boardScroll.getHeight() - topEdge);
+        if (board.getPaddingBottom() == boardPadding + covered)
+            return;
+        final int before = getPlayedTop();
+        final boolean opens = covered > 0;
+        if (opens)
+            turnBanner.hide(); // it would be half behind the panel
+        if (opens && scrollBeforePanel < 0)
+            scrollBeforePanel = boardScroll.getScrollY();
+        board.setPadding(board.getPaddingLeft(), board.getPaddingTop(), board.getPaddingRight(), boardPadding + covered);
+        boardScroll.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                boardScroll.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (opens && playedGV.getVisibility() == VISIBLE)
+                    jumpTo(board.getHeight());
+                else if (!opens && scrollBeforePanel >= 0)
+                    jumpTo(scrollBeforePanel);
+                if (!opens)
+                    scrollBeforePanel = -1;
+                int distance = before - getPlayedTop();
+                if (distance != 0 && CardView.animationsOn(top)) {
+                    for (View view : new View[] { playedHeader, playedGV }) {
+                        view.setTranslationY(distance);
+                        view.animate().translationY(0).setDuration(PANEL_MS).start();
+                    }
+                }
+                return true;
+            }
+        });
+    }
+
+    /** Scrolls the board at once, and ends a smooth scroll that would otherwise go on to its own place. */
+    private void jumpTo(int y) {
+        boardScroll.scrollTo(0, y);
+        boardScroll.smoothScrollBy(0, 0);
+    }
+
+    private int getPlayedTop() {
+        int[] at = new int[2];
+        playedGV.getLocationInWindow(at);
+        return at[1];
+    }
+
     /** The text above the buttons. It takes up no space when it is empty. */
     private void showRequest(String text) {
         setTextOrHide(actionText, text);
@@ -1307,7 +1367,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             top.handle(new Event(Event.EType.OPTION).setObject(new EventObject(is)));
         }
         else {
-        	selectString(Strings.getSelectOptionHeader(e.c, e.o.os), options, Event.EType.OPTION);
+        	String header = Strings.getSelectOptionHeader(e.c, e.o.os);
+        	selectString(header, options, Strings.getRevealedCards(e.c, e.o.os, header), Event.EType.OPTION);
         }
     }
 
@@ -1322,8 +1383,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      *
      * @param title Message to the user about what to choose
      * @param options Options that the user has
+     * @param cards the cards that the question is about
      */
-    public void selectString(String title, String[] options, Event.EType eventType) {
+    public void selectString(String title, String[] options, List<Card> cards, Event.EType eventType) {
         /*
          * TODO(matt): Because we got rid of the STRING event, we need to handle this differently
          * for each eventType we're passed in (it could be OPTION or BOOLEAN).  But I think all of
@@ -1336,7 +1398,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         */
         HapticFeedback.vibrate(getContext(),AlertType.SELECT);
-        new SelectStringView(top, title, options, eventType);
+        new SelectStringView(top, title, options, cards, eventType);
     }
 
     /**
@@ -1356,7 +1418,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         String[] options = new String[2];
         options[0] = strings[1];
         options[1] = strings[2];
-        selectString(header, options, Event.EType.BOOLEAN);
+        selectString(header, options, Strings.getRevealedCards(cardResponsible, extras, strings), Event.EType.BOOLEAN);
     }
 
     /**

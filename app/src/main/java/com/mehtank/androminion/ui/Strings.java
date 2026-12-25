@@ -1714,6 +1714,28 @@ public class Strings {
         return combineCardNames(cards, 0);
     }
 
+    /**
+     * The cards that a question is about, so that they can be shown and not only named: those that its header names, or
+     * the answers of a yes or no question. Not the card that asks, unless it has revealed another one like itself.
+     * @param extras what came with the question
+     * @param texts the header, and the answers if they can name a card
+     */
+    public static List<Card> getRevealedCards(Card responsible, Object[] extras, String... texts) {
+        List<Card> cards = new ArrayList<Card>();
+        String text = TextUtils.join("\n", texts);
+        for (int i = 0; extras != null && i < extras.length; i++) {
+            if (!(extras[i] instanceof Card))
+                continue;
+            String name = getCardName((Card) extras[i]);
+            int at = text.indexOf(name);
+            if (at >= 0 && responsible != null && name.equals(getCardName(responsible)))
+                at = text.indexOf(name, at + name.length());
+            if (at >= 0)
+                cards.add((Card) extras[i]);
+        }
+        return cards;
+    }
+
     public static String getCardRevealedHeader(Object[] extras) {
         return getCardRevealedHeader((Card) extras[0], (Card) extras[1]);
     }

@@ -1,57 +1,138 @@
 package com.mehtank.androminion.ui;
 
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.FrameLayout;
-import android.widget.ListView;
-import android.widget.TextView;
-
-import java.util.Arrays;
 import java.util.List;
+
+import android.os.SystemClock;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
+import com.mehtank.androminion.util.CardGroup;
+import com.vdom.api.Card;
 import com.vdom.comms.Event;
+import com.vdom.comms.MyCard;
+import com.vdom.core.RemotePlayer;
 
-public class SelectStringView extends BottomInputView implements AdapterView.OnItemClickListener {
-    private static final String TAG = "SelectStringView";
+/**
+ * A question with a few answers, one button for each: next to each other if there are two short ones, otherwise below
+ * each other. If the question is about a card that was just revealed, that card is there too; holding it shows its
+ * details, as everywhere.
+ */
+public class SelectStringView extends BottomInputView {
+    /** The panel can come up under a finger that is tapping something else, e.g. the pile it buys from */
+    private static final long IGNORE_MS = 300;
+    /** Many answers scroll, so that the panel leaves the upper half of the screen to the table */
+    private static final float MAX_HEIGHT = 0.42f;
 
-    ListView lv;
-    private Event.EType returnType;
-    private List<String> options;
+    private LinearLayout page;
+    private boolean answered;
 
-    public SelectStringView(GameActivity top,
-                            String header,
-                            String[] options,
-                            Event.EType returnType) {
-        super(top, header);
-        this.returnType = returnType;
-        this.options = Arrays.asList(options);
-        lv.setAdapter(new ArrayAdapter<String>(top, R.layout.view_selectstring, options));
+    /** @param cards the cards that the question is about, see Strings.getRevealedCards() */
+    public SelectStringView(GameActivity top, String header, String[] options, List<Card> cards, Event.EType returnType) {
+        super(top, header); // calls makeContentView
+        int width = getResources().getDisplayMetrics().widthPixels - 2 * px(SIDE_DP);
+        if (cards.isEmpty()) {
+            page.addView(makeAnswers(options, returnType, width));
+            return;
+        }
+        CardRowView row = makeCards(cards);
+        // One card is next to the buttons, more of them are above
+        boolean one = cards.size() == 1;
+        if (one) {
+            row.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+            width -= row.getMeasuredWidth() + px(12);
+        }
+        LinearLayout answers = makeAnswers(options, returnType, width);
+        LinearLayout both = new LinearLayout(top);
+        both.setOrientation(one ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        both.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams rowSize = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowSize.rightMargin = one ? px(12) : 0;
+        rowSize.bottomMargin = one ? 0 : px(8);
+        both.addView(row, rowSize);
+        both.addView(answers, new LinearLayout.LayoutParams(one ? 0 : ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, one ? 1 : 0));
+        page.addView(both);
     }
 
-    @Override
-    public void onItemClick(AdapterView<?> parent, View v, int pos, long id) {
-        if (v instanceof TextView) {
-            ((FrameLayout) this.getParent()).removeView(this);
-            String s = (((TextView) v).getText().toString());
-            if (returnType == Event.EType.OPTION) {
-                top.handle(new Event(Event.EType.OPTION).setInteger(options.indexOf(s)));
-            } else if (returnType == Event.EType.BOOLEAN) {
-                // "True" event is always first.
-                top.handle(new Event(Event.EType.BOOLEAN).setBoolean(options.indexOf(s) == 0));
-            } else {
-                throw new RuntimeException("Got an event type I don't know how to handle!");
-            }
+    private CardRowView makeCards(List<Card> cards) {
+        CardGroup group = new CardGroup(top, false).setLayout(CardView.hasPictures(top) ? CardGroup.Layout.HAND_PICTURE : CardGroup.Layout.MAT);
+        CardRowView row = new CardRowView(top, null);
+        row.setCards(group, null);
+        for (Card card : cards) {
+            MyCard c = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, false, false, false, false, true);
+            Strings.localizeMyCard(c);
+            group.addCard(c);
         }
+        return row;
+    }
+
+    /** @param width the space for the buttons: two of them are next to each other when both texts fit on one line */
+    private LinearLayout makeAnswers(String[] options, Event.EType returnType, int width) {
+        final long shown = SystemClock.uptimeMillis();
+        LinearLayout answers = new LinearLayout(top);
+        Button[] buttons = new Button[options.length];
+        float half = (width - px(GAP_DP)) / 2f - 2 * px(16); // without the padding of the button
+        boolean across = options.length == 2;
+        for (int i = 0; i < options.length; i++) {
+            final int position = i;
+            Button button = buttons[i] = new Button(top);
+            button.setText(options[i]);
+            button.setOnClickListener(v -> {
+                if (answered || SystemClock.uptimeMillis() - shown < IGNORE_MS)
+                    return;
+                answered = true;
+                answer(position, returnType);
+            });
+            across = across && button.getPaint().measureText(options[i]) <= half;
+        }
+        answers.setOrientation(across ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        for (int i = 0; i < buttons.length; i++) {
+            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(across ? 0 : ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, across ? 1 : 0);
+            if (i > 0 && across)
+                size.leftMargin = px(GAP_DP);
+            else if (i > 0)
+                size.topMargin = px(GAP_DP);
+            answers.addView(buttons[i], size);
+        }
+        return answers;
+    }
+
+    private void answer(int position, Event.EType returnType) {
+        ((ViewGroup) getParent()).removeView(this);
+        if (returnType == Event.EType.OPTION)
+            top.handle(new Event(Event.EType.OPTION).setInteger(position));
+        else if (returnType == Event.EType.BOOLEAN)
+            top.handle(new Event(Event.EType.BOOLEAN).setBoolean(position == 0)); // "true" is always the first one
+        else
+            throw new RuntimeException("Got an event type I don't know how to handle!");
+    }
+
+    private static final int SIDE_DP = 16, GAP_DP = 8;
+
+    private int px(int dp) {
+        return Math.round(dp * getResources().getDisplayMetrics().density);
     }
 
     @Override
     protected View makeContentView(GameActivity activity) {
-        lv = new ListView(top);
-        lv.setOnItemClickListener(this);
-
-        return lv;
+        page = new LinearLayout(activity);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(px(SIDE_DP), px(2), px(SIDE_DP), px(12));
+        final int maxHeight = Math.round(getResources().getDisplayMetrics().heightPixels * MAX_HEIGHT);
+        ScrollView scroll = new ScrollView(activity) {
+            @Override
+            protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(MeasureSpec.getMode(heightMeasureSpec) == MeasureSpec.UNSPECIFIED
+                        ? maxHeight : Math.min(maxHeight, MeasureSpec.getSize(heightMeasureSpec)), MeasureSpec.AT_MOST));
+            }
+        };
+        scroll.setScrollbarFadingEnabled(false); // it shows that there is more
+        scroll.addView(page);
+        return scroll;
     }
 }

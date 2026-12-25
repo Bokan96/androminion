@@ -672,6 +672,12 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		topView.addView(v);
 	}
 
+	/** @param topEdge where a panel with a question begins, in the window, or 0 when there is none, see GameTable.setPanel() */
+	public void showPanel(int topEdge) {
+		if (gt != null)
+			gt.setPanel(topEdge);
+	}
+
 	/** Closes panels like Lookout's: after Undo, Restart or Replay their question no longer exists. */
 	private void closeQuestionPanels() {
 		for (int i = topView.getChildCount() - 1; i >= 0; i--) {
