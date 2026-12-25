@@ -210,6 +210,10 @@
     <string name="glossary_sort_type">種類</string>
     <string name="glossary_sort_cost">コスト</string>
     <string name="glossary_sort">並べ替え：%1$s</string>
+    <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="picture_new">画像：新（%1$s）</string>
+    <string name="picture_old">画像：旧</string>
+    <string name="picture_upscaled">画像：旧、AIで高解像度化</string>
     <string name="glossary_expansions">拡張</string>
     <string name="glossary_types_hint">選んだ種類をすべて持つカード</string>
     <string name="glossary_reset">リセット</string>

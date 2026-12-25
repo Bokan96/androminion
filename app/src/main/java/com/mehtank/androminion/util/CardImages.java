@@ -1,6 +1,9 @@
 package com.mehtank.androminion.util;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -14,6 +17,7 @@ import android.graphics.Bitmap;
 import android.graphics.Rect;
 import android.util.LruCache;
 
+import com.mehtank.androminion.R;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
@@ -30,6 +34,9 @@ public class CardImages {
     private static Set<String> names;
     /** Safe name of a card -> name of its image, or null if it has none */
     private static final Map<String, String> found = new HashMap<String, String>();
+
+    /** Name of an image without its ending -> where it is from, see getSource() */
+    private static Map<String, String[]> sources;
 
     private static final LruCache<String, Bitmap> images = new LruCache<String, Bitmap>(
             (int) Math.min(48 << 20, Runtime.getRuntime().maxMemory() / 8)) {
@@ -129,6 +136,42 @@ public class CardImages {
         Configuration english = new Configuration(context.getResources().getConfiguration());
         english.setLocale(Locale.ENGLISH);
         return withType(names, context.createConfigurationContext(english).getString(id).toLowerCase(Locale.US).replaceAll("[^a-z0-9]", ""));
+    }
+
+    /**
+     * Each line of the list has the name of an image, its kind (new, old or upscaled) and for new ones the sheet that
+     * it was cut from, with tabs between them.
+     *
+     * @param name see find()
+     * @return a line of text saying where the image is from, or null if the app was built without a list of that
+     */
+    public static synchronized String getSource(Context context, String name) {
+        if (sources == null) {
+            sources = new HashMap<String, String[]>();
+            try (BufferedReader in = new BufferedReader(new InputStreamReader(
+                    context.getAssets().open("cardinfo/picture-sources.txt"), StandardCharsets.UTF_8))) {
+                for (String line = in.readLine(); line != null; line = in.readLine()) {
+                    String[] parts = line.split("\t");
+                    if (parts.length > 1)
+                        sources.put(parts[0], parts);
+                }
+            } catch (IOException e) {
+                // built without the list
+            }
+        }
+        String[] source = sources.get(name.substring(0, name.lastIndexOf('.')));
+        if (source == null)
+            return null;
+        switch (source[1]) {
+            case "new":
+                return context.getString(R.string.picture_new, source.length > 2 ? source[2] : "?");
+            case "old":
+                return context.getString(R.string.picture_old);
+            case "upscaled":
+                return context.getString(R.string.picture_upscaled);
+            default:
+                return null;
+        }
     }
 
     /** @return the image if it has been loaded before, otherwise null */

@@ -40,7 +40,7 @@ class CardPreview extends Dialog {
     private final Context context;
     private final MyCard card;
     private final Drawable image;
-    private final String name, type, text, link;
+    private final String name, type, text, link, source;
     private ScrollView scroll;
 
     /**
@@ -49,8 +49,10 @@ class CardPreview extends Dialog {
      * @param type the types and the expansion, or null
      * @param text may be empty
      * @param link address with more information, or null
+     * @param source where the picture is from, or null
      */
-    CardPreview(Context context, MyCard card, Drawable image, String name, String type, String text, String link) {
+    CardPreview(Context context, MyCard card, Drawable image, String name, String type, String text, String link,
+            String source) {
         super(context, R.style.CardPreview);
         this.context = context; // has the colours of the theme
         this.card = card;
@@ -59,6 +61,7 @@ class CardPreview extends Dialog {
         this.type = type;
         this.text = text;
         this.link = link;
+        this.source = source;
     }
 
     @Override
@@ -79,7 +82,7 @@ class CardPreview extends Dialog {
     }
 
     private boolean hasText() {
-        return name != null || type != null || !text.isEmpty() || link != null;
+        return name != null || type != null || !text.isEmpty() || link != null || source != null;
     }
 
     private void build() {
@@ -113,6 +116,7 @@ class CardPreview extends Dialog {
             view.setPadding(image != null ? dp(16) : 0, dp(12), dp(16), dp(12)); // easier to hit
             view.setOnClickListener(v -> openLink());
         }
+        addText(texts, source, 14, mutedColor, false);
 
         scroll.removeAllViews();
         scroll.addView(page, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

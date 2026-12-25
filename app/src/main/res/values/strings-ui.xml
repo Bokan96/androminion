@@ -422,6 +422,10 @@
     <string name="glossary_sort_type">Type</string>
     <string name="glossary_sort_cost">Cost</string>
     <string name="glossary_sort">Sorted by: %1$s</string>
+    <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="picture_new">Picture: new art (%1$s)</string>
+    <string name="picture_old">Picture: old art</string>
+    <string name="picture_upscaled">Picture: old art, AI-upscaled</string>
     <string name="glossary_expansions">Expansions</string>
     <string name="glossary_types_hint">Cards with all chosen types</string>
     <string name="glossary_reset">Reset</string>

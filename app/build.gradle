@@ -39,6 +39,11 @@ def bundleCardImages = tasks.register('bundleCardImages', Sync) {
                 it.substring(0, dot).toLowerCase(Locale.ROOT).replaceAll('[^a-z0-9]', '') + it.substring(dot).toLowerCase(Locale.ROOT)
             }
         }
+        // Where each picture is from, for the glossary, see CardImages.getSource()
+        from(cardImagesDir) {
+            include 'picture-sources.txt'
+            into 'cardinfo'
+        }
         // The symbols of the expansions, e.g. "Seaside.png" -> "seaside.png", see ExpansionIcons
         from("${cardImagesDir}/expansions") {
             include '*.png', '*.webp'

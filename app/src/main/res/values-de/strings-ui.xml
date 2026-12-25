@@ -307,6 +307,10 @@
     <string name="glossary_sort_type">Typ</string>
     <string name="glossary_sort_cost">Kosten</string>
     <string name="glossary_sort">Sortiert nach: %1$s</string>
+    <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="picture_new">Bild: neu (%1$s)</string>
+    <string name="picture_old">Bild: alt</string>
+    <string name="picture_upscaled">Bild: alt, mit KI hochskaliert</string>
     <string name="glossary_expansions">Erweiterungen</string>
     <string name="glossary_types_hint">Karten mit allen gewählten Typen</string>
     <string name="glossary_reset">Zurücksetzen</string>

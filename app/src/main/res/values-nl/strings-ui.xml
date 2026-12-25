@@ -195,6 +195,10 @@
     <string name="glossary_sort_type">Type</string>
     <string name="glossary_sort_cost">Kosten</string>
     <string name="glossary_sort">Gesorteerd op: %1$s</string>
+    <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="picture_new">Afbeelding: nieuw (%1$s)</string>
+    <string name="picture_old">Afbeelding: oud</string>
+    <string name="picture_upscaled">Afbeelding: oud, met AI vergroot</string>
     <string name="glossary_expansions">Uitbreidingen</string>
     <string name="glossary_types_hint">Kaarten met alle gekozen types</string>
     <string name="glossary_reset">Wissen</string>

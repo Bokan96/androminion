@@ -222,6 +222,10 @@
     <string name="glossary_sort_type">类型</string>
     <string name="glossary_sort_cost">费用</string>
     <string name="glossary_sort">排序：%1$s</string>
+    <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="picture_new">图片：新（%1$s）</string>
+    <string name="picture_old">图片：旧</string>
+    <string name="picture_upscaled">图片：旧，经AI放大</string>
     <string name="glossary_expansions">扩展</string>
     <string name="glossary_types_hint">具有所有所选类型的卡牌</string>
     <string name="glossary_reset">重置</string>

@@ -428,7 +428,7 @@ public class GlossaryList {
             if (kind != HEADING) {
                 view.setOnClickListener(v -> {
                     CardView card = new CardView(context, null, holder.item.card);
-                    card.onLongClick(card); // shows the details
+                    card.showDetails(true);
                 });
             }
             return holder;

@@ -29,6 +29,7 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - **"Your turn"** shows for a second over the board when your turn begins; not on an extra turn, nor when several people share the phone.
 - **Color strip** under Cards in the Appearance settings: turned off, the tiles have no strip in the colour of the card type on their left and are tinted a little more in that colour instead.
 - **Sorting in the Glossary:** a small button next to Filters goes from Name to Type to Cost, in the tabs and in the results of a search, and the Glossary remembers it. By type: Actions, Night cards, Treasures, Victory cards, Curses and the rest, each by their other types, then by cost and name. Under each heading, wide cards such as Events stay after the others.
+- **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
 ### Changed
 - **The main menu is shorter:** the big buttons are only for playing (Continue, Start Game, Join a game). Glossary, Statistics, Settings and About are four tiles with an icon in one row below them, and Exit is a smaller button at the bottom.

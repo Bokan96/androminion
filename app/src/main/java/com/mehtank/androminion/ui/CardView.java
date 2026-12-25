@@ -859,12 +859,21 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
     @Override
     public boolean onLongClick(View view) {
-        CardView cardView = (CardView) view;
-        if (cardView.getCard() == null) {
+        return ((CardView) view).showDetails(false);
+    }
+
+    /**
+     * Shows the card in the middle of the screen.
+     *
+     * @param withSource also say where the picture is from, see CardImages.getSource()
+     * @return false if there is no card
+     */
+    public boolean showDetails(boolean withSource) {
+        MyCard card = getCard();
+        if (card == null) {
             return false;
         }
 
-        MyCard card = cardView.getCard();
         boolean isEnglish = "en".equals(getResources().getConfiguration().locale.getLanguage());
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
         String details = prefs.getString("showimages", getContext().getString(R.string.showimages_pref_default)); // see showimages_keys
@@ -892,7 +901,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             text += (text.isEmpty() ? "" : "\n\n") + extra;
 
         String link = wikilink ? "http://wiki.dominionstrategy.com/index.php/" + englishName.replace(" ", "_") : null;
-        new CardPreview(view.getContext(), card, image, name, type, text, link).show();
+        String bundled = withSource && image != null ? CardImages.find(getContext(), card) : null;
+        String source = bundled == null ? null : CardImages.getSource(getContext(), bundled);
+        new CardPreview(getContext(), card, image, name, type, text, link, source).show();
         return true;
     }
 

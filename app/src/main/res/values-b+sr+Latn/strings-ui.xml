@@ -353,6 +353,10 @@
     <string name="glossary_sort_type">Vrsta</string>
     <string name="glossary_sort_cost">Cena</string>
     <string name="glossary_sort">Redosled: %1$s</string>
+    <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="picture_new">Slika: nova (%1$s)</string>
+    <string name="picture_old">Slika: stara</string>
+    <string name="picture_upscaled">Slika: stara, uvećana veštačkom inteligencijom</string>
     <string name="glossary_expansions">Proširenja</string>
     <string name="glossary_types_hint">Karte sa svim izabranim tipovima</string>
     <string name="glossary_reset">Poništi</string>

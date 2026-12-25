@@ -192,6 +192,10 @@
     <string name="glossary_sort_type">Тип</string>
     <string name="glossary_sort_cost">Стоимость</string>
     <string name="glossary_sort">Сортировка: %1$s</string>
+    <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="picture_new">Изображение: новое (%1$s)</string>
+    <string name="picture_old">Изображение: старое</string>
+    <string name="picture_upscaled">Изображение: старое, увеличено с помощью ИИ</string>
     <string name="glossary_expansions">Дополнения</string>
     <string name="glossary_types_hint">Карты со всеми выбранными типами</string>
     <string name="glossary_reset">Сбросить</string>
