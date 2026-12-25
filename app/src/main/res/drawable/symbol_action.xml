@@ -8,10 +8,10 @@
 
     <path
         android:fillColor="@color/symbolAction"
-        android:pathData="M7.71,1.84Q8,1.1 8.8,1.1L17.8,1.1Q18.6,1.1 18.32,1.85L17.21,4.84Q17,5.4 17.6,5.4L22,5.4Q22.9,5.4 22.49,6.2L19.77,11.53Q18.4,14.2 16.3,16.35L10.22,22.57Q9.8,23 9.92,22.41L10.68,18.79Q10.8,18.2 10.2,18.2L2.2,18.2Q1.3,18.2 1.63,17.36z"
+        android:pathData="M9.29,2.23Q9.60,1.60 10.30,1.60L18.70,1.60Q19.40,1.60 19.10,2.23L16.70,7.27Q16.40,7.90 17.10,7.90L22.10,7.90Q22.80,7.90 22.31,8.40L8.19,22.80Q7.70,23.30 8.00,22.67L9.90,18.63Q10.20,18.00 9.50,18.00L2.20,18.00Q1.50,18.00 1.81,17.37z"
         android:strokeColor="@color/symbolActionEdge"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="1.6" />
+        android:strokeWidth="1.4" />
 
 </vector>

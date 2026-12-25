@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A potion: a round-bottomed flask with a cork, light blue like the potion part of a card's cost (coinpotion.xml).
-     The top bar writes the number of potions on its body, see view_turnbar.xml. -->
+     The top bar writes the number of potions on its body, in line with the other numbers. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -9,20 +9,20 @@
     <!-- The cork -->
     <path
         android:fillColor="#A0703E"
-        android:pathData="M10,1.2h4a0.8,0.8 0,0 1,0.8 0.8v1.6h-5.6v-1.6a0.8,0.8 0,0 1,0.8 -0.8z" />
+        android:pathData="M10,0.6h4a0.8,0.8 0,0 1,0.8 0.8v1.5h-5.6v-1.5a0.8,0.8 0,0 1,0.8 -0.8z" />
     <!-- The glass -->
     <path
         android:fillColor="#D6F2FB"
         android:strokeColor="#1D6F8C"
         android:strokeWidth="1.2"
-        android:pathData="M9.8,3.4L14.2,3.4L14.2,8.95A7,7 0,1 1,9.8 8.95Z" />
+        android:pathData="M9.6,2.8L14.4,2.8L14.4,5.36A8.4,8.4 0,1 1,9.6 5.36Z" />
     <!-- The potion in it -->
     <path
         android:fillColor="#5CC4E8"
-        android:pathData="M5.7,15.6a6.3,6.3 0,1 0,12.6 0a6.3,6.3 0,1 0,-12.6 0z" />
+        android:pathData="M4.3,13.4a7.7,7.7 0,1 0,15.4 0a7.7,7.7 0,1 0,-15.4 0z" />
     <!-- A gleam -->
     <path
         android:fillAlpha="0.55"
         android:fillColor="#FFFFFF"
-        android:pathData="M7.6,13.4a1,1.6 0,1 0,2 0a1,1.6 0,1 0,-2 0z" />
+        android:pathData="M6.4,10a1,1.6 0,1 0,2 0a1,1.6 0,1 0,-2 0z" />
 </vector>

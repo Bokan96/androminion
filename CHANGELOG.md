@@ -70,6 +70,7 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - **Golem** shows both Action cards it found, with what they give, in two places: "First" and "Then". Dragging one to the other place swaps them, and holding one shows its details, as with Sentry. Before, there were two buttons with only the names. Games saved with the old question continue as before.
 - **Glossary:** the search field just says "Search".
 - **Actions have a new symbol**, lightning instead of an arrow, in the top bar and on the cards. It is thick in the middle, so that the number fits on it.
+- **All numbers in the top bar are in one line**, in the middle of their icons, and so are the numbers of the symbols on a card. The bag for Buys and the potion flask are drawn a little higher for that.
 
 ### Fixed
 - **A seat whose connection was lost** opens again at once, not only at the next event of the game.

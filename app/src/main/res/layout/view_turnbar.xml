@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The actions, buys and coins that are left, your deck and discard pile, and the button for the log.
+     All numbers are in one line, in the middle of their icons, and the icons are drawn for that.
      It is in the app bar if there is one. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/turnBar"
@@ -16,28 +17,24 @@
         android:id="@+id/turnActions"
         style="@style/TurnNumber"
         android:background="@drawable/symbol_action"
-        android:paddingBottom="1dp"
         android:paddingRight="6dp" />
 
     <com.mehtank.androminion.ui.NumberView
         android:id="@+id/turnBuys"
         style="@style/TurnNumber"
-        android:background="@drawable/symbol_buy"
-        android:paddingTop="8dp" />
+        android:background="@drawable/symbol_buy" />
 
     <com.mehtank.androminion.ui.NumberView
         android:id="@+id/turnCoins"
         style="@style/TurnNumber"
         android:background="@drawable/coin" />
 
-    <!-- Potions to spend this turn, only when there are any, see GameTable.setTurnInfo(). The number is on the flask's
-         round body, below its neck. -->
+    <!-- Potions to spend this turn, only when there are any, see GameTable.setTurnInfo() -->
     <com.mehtank.androminion.ui.NumberView
         android:id="@+id/turnPotions"
         style="@style/TurnNumber"
         android:layout_width="36dp"
         android:background="@drawable/symbol_potion"
-        android:paddingTop="11dp"
         android:textColor="#0D3B4F" />
 
     <!-- The name of the app before a game, "Game over" after it. Fills the space in between. -->
@@ -68,7 +65,6 @@
         style="@style/PileNumber"
         android:layout_marginRight="2dp"
         android:background="@drawable/ic_pile_trash"
-        android:paddingTop="8dp"
         android:textColor="@color/coinText" />
 
     <ImageButton
