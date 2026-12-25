@@ -770,7 +770,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         }
 
         float dp = getResources().getDisplayMetrics().density;
-        TextView token = new TextView(getContext());
+        TextView token = new NumberView(getContext());
         if (player >= 0) {
             GradientDrawable background = (GradientDrawable) getResources().getDrawable(backgroundId).mutate();
             background.setColor(getPlayerColor(player));

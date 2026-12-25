@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Plus actions: an arrow, play another card -->
+<!-- Plus actions: lightning, thick in the middle so that a number fits on it (SymbolsView, view_turnbar.xml) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="18dp"
     android:height="18dp"
@@ -8,7 +8,7 @@
 
     <path
         android:fillColor="@color/symbolAction"
-        android:pathData="M3.5,3h10.2a2,2 0 0 1 1.5,0.7l7,7.3a1.5,1.5 0 0 1 0,2l-7,7.3a2,2 0 0 1 -1.5,0.7h-10.2a2,2 0 0 1 -2,-2v-14a2,2 0 0 1 2,-2z"
+        android:pathData="M7.71,1.84Q8,1.1 8.8,1.1L17.8,1.1Q18.6,1.1 18.32,1.85L17.21,4.84Q17,5.4 17.6,5.4L22,5.4Q22.9,5.4 22.49,6.2L19.77,11.53Q18.4,14.2 16.3,16.35L10.22,22.57Q9.8,23 9.92,22.41L10.68,18.79Q10.8,18.2 10.2,18.2L2.2,18.2Q1.3,18.2 1.63,17.36z"
         android:strokeColor="@color/symbolActionEdge"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"

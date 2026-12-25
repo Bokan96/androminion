@@ -69,12 +69,14 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
   - The points in the players' boxes count along with the lines, from those after the first turn to the final ones. They don't wait for a graph that is out of sight.
 - **Golem** shows both Action cards it found, with what they give, in two places: "First" and "Then". Dragging one to the other place swaps them, and holding one shows its details, as with Sentry. Before, there were two buttons with only the names. Games saved with the old question continue as before.
 - **Glossary:** the search field just says "Search".
+- **Actions have a new symbol**, lightning instead of an arrow, in the top bar and on the cards. It is thick in the middle, so that the number fits on it.
 
 ### Fixed
 - **A seat whose connection was lost** opens again at once, not only at the next event of the game.
   - A question now waits until its person is back.
   - The error of an old connection no longer breaks the new one.
 - **After continuing a saved game**, the people who weren't being asked saw an empty table until the next event.
+- **The numbers on coins and other symbols** were too low with the fonts of some phones, because Android centres the height of the font. Now the digits themselves are in the middle, with any font (`NumberView`).
 
 ## 11.3b (2026-12-21)
 

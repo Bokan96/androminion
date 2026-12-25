@@ -12,26 +12,27 @@
     android:orientation="horizontal"
     android:paddingLeft="@dimen/margin_supply" >
 
-    <TextView
+    <com.mehtank.androminion.ui.NumberView
         android:id="@+id/turnActions"
         style="@style/TurnNumber"
         android:background="@drawable/symbol_action"
-        android:paddingRight="9dp" />
+        android:paddingBottom="1dp"
+        android:paddingRight="6dp" />
 
-    <TextView
+    <com.mehtank.androminion.ui.NumberView
         android:id="@+id/turnBuys"
         style="@style/TurnNumber"
         android:background="@drawable/symbol_buy"
         android:paddingTop="8dp" />
 
-    <TextView
+    <com.mehtank.androminion.ui.NumberView
         android:id="@+id/turnCoins"
         style="@style/TurnNumber"
         android:background="@drawable/coin" />
 
     <!-- Potions to spend this turn, only when there are any, see GameTable.setTurnInfo(). The number is on the flask's
          round body, below its neck. -->
-    <TextView
+    <com.mehtank.androminion.ui.NumberView
         android:id="@+id/turnPotions"
         style="@style/TurnNumber"
         android:layout_width="36dp"
@@ -55,14 +56,14 @@
     <!-- Your deck and discard pile together, and the trash, with their number of cards. A tap shows their cards, see
          GameTable.setPiles(). -->
 
-    <TextView
+    <com.mehtank.androminion.ui.NumberView
         android:id="@+id/myDeck"
         style="@style/PileNumber"
         android:background="@drawable/ic_pile_deck"
         android:paddingRight="2dp"
         android:textColor="@color/symbolVpLight" />
 
-    <TextView
+    <com.mehtank.androminion.ui.NumberView
         android:id="@+id/trashPile"
         style="@style/PileNumber"
         android:layout_marginRight="2dp"

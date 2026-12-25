@@ -45,7 +45,7 @@
             android:layout_marginLeft="3dp"
             android:orientation="horizontal" />
 
-        <TextView
+        <com.mehtank.androminion.ui.NumberView
             android:id="@+id/pileTradeRouteTokens"
             style="@style/style_cardview_cost"
             android:layout_width="wrap_content"
@@ -58,7 +58,7 @@
             android:textColor="@color/coinText"
             android:visibility="gone" />
 
-        <TextView
+        <com.mehtank.androminion.ui.NumberView
             android:id="@+id/embargos"
             style="@style/style_cardview_cost"
             android:layout_width="wrap_content"
@@ -71,7 +71,7 @@
             android:textColor="@android:color/white"
             android:visibility="gone" />
 
-        <TextView
+        <com.mehtank.androminion.ui.NumberView
             android:id="@+id/pileDebtTokens"
             style="@style/style_cardview_cost"
             android:layout_width="wrap_content"
@@ -84,7 +84,7 @@
             android:textColor="@android:color/white"
             android:visibility="gone" />
 
-        <TextView
+        <com.mehtank.androminion.ui.NumberView
             android:id="@+id/pileVpTokens"
             style="@style/style_cardview_cost"
             android:layout_width="wrap_content"
@@ -104,7 +104,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal" >
 
-        <TextView
+        <com.mehtank.androminion.ui.NumberView
             android:id="@+id/cost"
             style="@style/style_cardview_cost"
             android:layout_width="wrap_content"
@@ -115,7 +115,7 @@
             android:paddingRight="3dp"
             android:textColor="@color/coinText" />
 
-        <TextView
+        <com.mehtank.androminion.ui.NumberView
             android:id="@+id/debtCost"
             style="@style/style_cardview_cost"
             android:layout_width="wrap_content"
@@ -132,7 +132,7 @@
             android:layout_height="1dp"
             android:layout_weight="1" />
 
-        <TextView
+        <com.mehtank.androminion.ui.NumberView
             android:id="@+id/countLeft"
             style="@style/style_cardview_count"
             android:layout_width="wrap_content"
@@ -143,7 +143,7 @@
             android:paddingRight="4dp"
             android:visibility="gone" />
 
-        <TextView
+        <com.mehtank.androminion.ui.NumberView
             android:id="@+id/checked"
             style="@style/style_cardview_cost"
             android:layout_width="20sp"

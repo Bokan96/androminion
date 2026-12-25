@@ -225,7 +225,7 @@ public class GameLogView extends ListView {
             card.setOnClickListener(v -> card.onLongClick(card)); // the details
             frame.addView(card, new FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
             if (entry.getValue() > 1) {
-                TextView count = new TextView(context);
+                TextView count = new NumberView(context);
                 count.setText("\u00d7" + entry.getValue());
                 count.setTextColor(Color.WHITE);
                 count.setTextSize(12);

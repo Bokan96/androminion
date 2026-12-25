@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal" >
 
-            <TextView
+            <com.mehtank.androminion.ui.NumberView
                 android:id="@+id/cost"
                 style="@style/style_cardview_cost"
                 android:layout_width="wrap_content"
@@ -46,7 +46,7 @@
                 android:paddingRight="3dp"
                 android:textColor="@color/coinText" />
 
-            <TextView
+            <com.mehtank.androminion.ui.NumberView
                 android:id="@+id/debtCost"
                 style="@style/style_cardview_cost"
                 android:layout_width="wrap_content"
@@ -60,7 +60,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <TextView
+    <com.mehtank.androminion.ui.NumberView
         android:id="@+id/checked"
         style="@style/style_cardview_cost"
         android:layout_width="20sp"

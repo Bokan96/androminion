@@ -27,9 +27,9 @@ public class SymbolsView extends View {
             R.string.card_buys_multiple, R.string.card_coin_multiple };
     private static final int[] DESCRIPTIONS_MANY = { R.string.card_cards_many, R.string.card_actions_many,
             R.string.card_buys_many, R.string.card_coin_multiple };
-    /** Where the middle of the number is, because it looks off-centre in an arrow or a bag otherwise */
-    private static final float[] TEXT_X = { 0.5f, 0.42f, 0.5f, 0.5f, 0.5f };
-    private static final float[] TEXT_Y = { 0.5f, 0.5f, 0.63f, 0.5f, 0.5f };
+    /** Where the middle of the number is, because it looks off-centre in lightning or a bag otherwise */
+    private static final float[] TEXT_X = { 0.5f, 0.49f, 0.5f, 0.5f, 0.5f };
+    private static final float[] TEXT_Y = { 0.5f, 0.485f, 0.63f, 0.5f, 0.5f };
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final int gap;
@@ -98,7 +98,7 @@ public class SymbolsView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         paint.setTextSize(size * 0.62f);
-        float baseline = -(paint.ascent() + paint.descent()) / 2;
+        float baseline = NumberView.getBaselineBelowMiddle(paint);
         int position = 0;
         for (int i = 0; i < amounts.length; i++) {
             if (amounts[i] <= 0)

@@ -8,7 +8,7 @@
     android:paddingBottom="6dp"
     android:paddingTop="6dp" >
 
-    <TextView
+    <com.mehtank.androminion.ui.NumberView
         android:id="@+id/done"
         style="@style/style_cardview_cost"
         android:layout_width="22dp"
