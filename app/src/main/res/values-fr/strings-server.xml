@@ -228,7 +228,7 @@
 	<string name="action_buys_coin">%1$s/%2$s/%3$s</string>
 	<string name="game_over_status">Fin de partie — </string>
 	<string name="end_turn">Fin du tour</string>
-	<string name="replace">Remplacer</string>
+	<string name="replace">Placer sur le deck</string>
 	
 	<string name="trash_card_from_hand">Écartez une carte de votre main</string>
 	<string name="gain_silver">Recevoir une carte Argent</string>

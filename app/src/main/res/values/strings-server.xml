@@ -228,7 +228,7 @@
 	<string name="action_buys_coin">%1$s/%2$s/(%3$s)</string>
 	<string name="game_over_status">Game Over — </string>
 	<string name="end_turn">End turn</string>
-	<string name="replace">Replace</string>
+	<string name="replace">Put on top of the deck</string>
 	
 	<string name="trash_card_from_hand">Trash card from hand</string>
 	<string name="gain_silver">Gain a Silver</string>

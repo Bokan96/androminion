@@ -41,79 +41,40 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Version 11.4b</h3>
-		* Play with people on other phones: on the same Wi-Fi, or over the internet with a code. <br>
-		* Join a game from the main menu. <br>
-		* The app tells you when a new version is available, and updates itself. <br>
-		* A lost connection is made again by itself, and you can join a running game again. <br>
-		* The host can continue a network game later with the same people. <br>
-		* A shorter main menu: the buttons for playing, and a row of tiles for the rest. <br>
-		* Choose players in a window: computer players in two columns, the hardest first. A long press shows how one plays. <br>
-		* Deck and discard pile are one icon. A tap shows all your cards; tap the title to split them into deck, discard pile, hand and Island mat, and the cards move to their places. <br>
-		* The Island mat is no longer on the table but in the players\' card lists, also in those of the other players. <br>
-		* The pile icon counts all your cards, and its list also has your cards in play and those set aside. The trash pops when a card goes in or out. <br>
-		* The row of played cards scrolls to the newest one, and a played Action wiggles once (Settings, Appearance, Cards). <br>
-		* Empty piles have a dim red cross, and the end warning is shorter, e.g. \"3 Provinces left · 2/3 piles empty\". <br>
-		* Potions have their own flask next to the coin, only when you have some. <br>
-		* Golem shows both Action cards, and you drag them into the order to play them. <br>
-		* The graph after a game draws itself turn by turn, and the players\' points count along. <br>
-		* A pile dips slightly when someone buys from it. <br>
-		* Game over: you are selected at first, with a gold frame, and the board shows your cards. Tap a player to select them, and tap again to see where their points come from. <br>
-		* What\'s new: tap a version to open or close it. <br>
-		* Card styles: Condensed is now Minimal with card icons. Minimal can put names on one line, which slide now and then or end with \"…\". Images can turn off the moving picture and the icons on your cards. <br>
-		* A table of felt or wood, and tiles without the color strip, in the Appearance settings. <br>
-		* Sort the Glossary by name, type or cost with the button next to Filters. <br>
-		* A selected pile\'s picture pans more calmly. <br>
+		<b>Online</b> <br>
+		* Play with people on other phones, on the same Wi-Fi or with a 3-letter code <br>
+		* Lost connections come back by themselves <br>
+		<b>Game</b> <br>
+		* The pile icon counts and shows all your cards <br>
+		* Drag Golem\'s two Actions into order <br>
+		* A flask for Potions, a cross on empty piles <br>
+		* After a game, the graph and the points count up <br>
+		<b>Look</b> <br>
+		* New main menu and player picker <br>
+		* More options for the cards and the table, in Settings <br>
+		* Glossary sorted by name, type or cost <br>
+		<b>Updates</b> <br>
+		* The app updates itself: see Check for updates in About <br>
 		<h3>Version 11.3b</h3>
-		* Four new computer players: Bill, Vera, Otto and Gus, and a line on how each one plays. <br>
-		* Player rows show cards in hand, all cards and points, lined up in columns. <br>
-		* In the Images style, a selected pile\'s picture pans slowly. <br>
-		* The points after a game show card pictures and \"2 × 3\". <br>
-		* Card pictures without black edges and the small text at the bottom. <br>
-		* A sound for buying a card. <br>
-		* A Midnight theme in deep navy. <br>
-		* A Minimal card style: short tiles with only the name, cost and pile count. <br>
-		* Double-tap a pile to buy it. <br>
-		* Selected cards have a thick gold frame in every theme and rise above the others. <br>
-		* Expansion symbols in the Glossary and on the start screen. <br>
-		* A second tap closes the explanation of Actions, Buys or Coins. <br>
-		* Random games with all expansions and Proportional allocation always have 10 cards. <br>
-		* Computer players make fewer mistakes with Ambassador, Vault, Gear, Harbinger and Cathedral. <br>
+		* Four new computer players: Bill, Vera, Otto and Gus <br>
+		* Midnight theme and Minimal card style <br>
+		* Double-tap a pile to buy from it <br>
+		* Smarter computer players <br>
 		<h3>Version 11.2b</h3>
-		* Presets are sorted by expansion, and a star keeps your favorites at the top. <br>
-		* Random games show their cards before the start. Draw new ones or swap single cards. <br>
-		* A warning when the game can end soon. <br>
-		* Tap a player\'s row to see all of their cards. <br>
-		* Lookout and Cartographer show all their cards at once, like Sentry. <br>
-		* Sharper card pictures. <br>
-		* The Glossary has the cards of Allies. They can\'t be played yet. <br>
-		* Filters in the Glossary: cost range, types and expansions. <br>
-		* Tap Actions, Buys or Coins in the top bar for a short explanation. <br>
-		* The open log has its own Close button. <br>
-		* Exit in the main menu, and less rounded card corners. <br>
+		* Presets sorted by expansion, with favorites <br>
+		* See and change the cards of a random game before it starts <br>
+		* Tap a player to see all their cards <br>
+		* Glossary filters, and the cards of Allies <br>
 		<h3>Version 11.1b</h3>
-		* Play with friends on one device: a player can be a Person with a name. The device is passed on whenever someone else has to choose. <br>
-		* Undo in the game menu takes back your last choice. <br>
-		* A graph of all players\' points after the game. <br>
-		* Stars show how strong each computer player is. <br>
-		* Mary no longer trashes her whole deck. <br>
-		* Victory cards are always last in your hand. <br>
-		* The trash is in the top bar, next to your deck and discard pile. <br>
-		* Discarded and trashed cards are shown below the piles, with their pictures in the Images style. <br>
-		* Card details show the image only, and the point counter is on. <br>
+		* Several people on one device <br>
+		* Undo your last choice <br>
+		* A graph of everyone\'s points after a game <br>
+		* Stars show how strong a computer player is <br>
 		<h3>Version 11.0b</h3>
-		* The whole app has a new look, with card pictures, sounds and three card styles. <br>
-		* Continue an unfinished game from the main menu, also after closing the app. <br>
-		* All cards are in the glossary, with a search and filters for cost and type. <br>
-		* Sentry shows both cards at once, and you drag them where they should go. <br>
-		* Discarded and trashed cards are shown for a few seconds. <br>
-		* Hold a card to see it in full size. A tap closes it. <br>
-		* Your deck and discard pile are in the top bar. A tap shows their cards. <br>
-		* Replay a game with the same cards and players, also during a game. <br>
-		* The score shows where the points come from, and the game log is easier to read. <br>
-		* The computer players make fewer mistakes, and you can choose their speed. <br>
-		* Plain Treasures can be played automatically. <br>
-		* Fewer and clearer settings, and Serbian as a new language. <br>
-		* Many fixes for crashes and card rules. <br>
+		* New look with card pictures, sounds and themes <br>
+		* Continue or replay a game <br>
+		* All cards in the Glossary <br>
+		* Clearer settings, Serbian, and many fixes <br>
 ]]>
     </string>
     <string name="whatsnew">

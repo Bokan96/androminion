@@ -228,7 +228,7 @@
 	<string name="action_buys_coin">%1$s/%2$s/(%3$s)</string>
 	<string name="game_over_status">Kraj partije — </string>
 	<string name="end_turn">Kraj poteza</string>
-	<string name="replace">Zamenite</string>
+	<string name="replace">Stavite na vrh špila</string>
 	
 	<string name="trash_card_from_hand">Eliminišite kartu iz ruke</string>
 	<string name="gain_silver">Uzmite Srebrnjak</string>

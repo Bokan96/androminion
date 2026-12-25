@@ -41,80 +41,40 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Verzija 11.4b</h3>
-		* Igrajte sa osobama na drugim telefonima: na istom Wi-Fi-ju ili preko interneta sa kodom. <br>
-		* „Pridruži se igri” u glavnom meniju. <br>
-		* Aplikacija javlja kada je dostupna nova verzija i sama se ažurira. <br>
-		* Prekinuta veza se sama ponovo uspostavlja, a u partiju koja traje možete ponovo da se pridružite. <br>
-		* Domaćin može kasnije da nastavi mrežnu partiju sa istim igračima. <br>
-		* Kraći glavni meni: dugmad za igru, a ostalo u redu pločica. <br>
-		* Igrači se biraju u prozoru: računarski igrači u dve kolone, najjači prvi. Dugi pritisak pokazuje kako neko igra. <br>
-		* Špil i odbačene karte su jedna ikonica. Dodir pokazuje sve vaše karte; dodir na naslov ih deli na špil, odbačene karte, ruku i Ostrvo, a karte se pomeraju na svoja mesta. <br>
-		* Ostrvo više nije na stolu, već u spiskovima karata igrača, i kod ostalih igrača. <br>
-		* Ikonica gomile broji sve vaše karte, a njen spisak ima i karte u igri i one sa strane. Eliminisane karte poskoče kad karta uđe ili izađe. <br>
-		* Red odigranih karata se pomera do najnovije, a odigrana akcija se jednom zanjiše (Podešavanja, Izgled, Karte). <br>
-		* Prazne gomile imaju bledi crveni krst, a upozorenje o kraju igre je kraće, npr. „još 3 Provincije · prazne gomile: 2/3”. <br>
-		* Napici imaju svoju bočicu pored novčića, samo kad ih imate. <br>
-		* Golem pokazuje obe karte akcije, a vi ih prevlačite u redosled kojim se igraju. <br>
-		* Grafikon posle partije se iscrtava potez po potez, a bodovi igrača rastu zajedno sa njim. <br>
-		* Gomila se blago spusti kad neko kupi kartu iz nje. <br>
-		* Kraj igre: na početku ste izabrani vi, sa zlatnim okvirom, a tabla pokazuje vaše karte. Dodir bira igrača, a još jedan dodir pokazuje odakle su mu bodovi. <br>
-		* Šta je novo: dodir na verziju je otvara ili zatvara. <br>
-		* Stilovi karata: Sažeto je sada Minimalno sa ikonicama karata. Minimalno može da drži imena u jednom redu, koja povremeno kliznu ili se završavaju sa „…”. U stilu Slike mogu da se isključe pokretna slika i ikonice na vašim kartama. <br>
-		* Sto od čoje ili drveta i pločice bez trake u boji, u podešavanjima izgleda. <br>
-		* Karte se ređaju po imenu, vrsti ili ceni dugmetom pored Filtera. <br>
-		* Slika izabrane gomile se pomera mirnije. <br>
+		<b>Onlajn</b> <br>
+		* Igrajte sa osobama na drugim telefonima, na istom Wi-Fi-ju ili sa kodom od 3 slova <br>
+		* Prekinuta veza se sama vraća <br>
+		<b>Igra</b> <br>
+		* Ikonica gomile broji i pokazuje sve vaše karte <br>
+		* Prevucite Golemove dve akcije u redosled <br>
+		* Bočica za Napitke, krst na praznim gomilama <br>
+		* Posle partije rastu grafikon i bodovi <br>
+		<b>Izgled</b> <br>
+		* Novi glavni meni i izbor igrača <br>
+		* Više opcija za karte i sto, u Podešavanjima <br>
+		* Pregled karata po imenu, vrsti ili ceni <br>
+		<b>Ažuriranje</b> <br>
+		* Aplikacija se sama ažurira: dugme je na strani O aplikaciji <br>
 		<h3>Verzija 11.3b</h3>
-		* Četiri nova računarska igrača: Bill, Vera, Otto i Gus, i red o tome kako svako igra. <br>
-		* Redovi igrača pokazuju karte u ruci, sve karte i bodove, poravnate u kolonama. <br>
-		* U stilu Slike, slika izabrane gomile se polako pomera. <br>
-		* Bodovi posle partije prikazuju slike karata i „2 × 3“. <br>
-		* Slike karata bez crnih ivica i sitnog teksta na dnu. <br>
-		* Zvuk za kupovinu karte. <br>
-		* Tema Ponoćna, u tamnoplavoj boji. <br>
-		* Stil karata Minimalno: niske pločice samo sa imenom, cenom i brojem karata. <br>
-		* Dvostruki dodir na gomilu je kupuje. <br>
-		* Izabrane karte imaju debeo zlatni okvir u svakoj temi i izdižu se iznad ostalih. <br>
-		* Proširenje Saveznici je prevedeno na srpski. <br>
-		* Simboli proširenja u meniju Karte i na početnom ekranu. <br>
-		* Drugi dodir zatvara objašnjenje akcija, kupovina ili novčića. <br>
-		* Nasumične partije sa svim proširenjima i srazmernom raspodelom uvek imaju 10 karata. <br>
-		* Računarski igrači manje greše sa kartama Ambasador, Trezor, Naoružanje, Glasnik i Katedrala. <br>
+		* Četiri nova računarska igrača: Bill, Vera, Otto i Gus <br>
+		* Tema Ponoćna i stil karata Minimalno <br>
+		* Dvostruki dodir na gomilu kupuje kartu <br>
+		* Pametniji računarski igrači <br>
 		<h3>Verzija 11.2b</h3>
-		* Gotovi setovi su razvrstani po proširenjima, a zvezdica drži omiljene na vrhu. <br>
-		* Nasumične partije pokazuju karte pre početka. Izvucite nove ili zamenite pojedinačne karte. <br>
-		* Upozorenje kada igra uskoro može da se završi. <br>
-		* Dodirnite red igrača da vidite sve njegove karte. <br>
-		* Osmatrač i Kartograf pokazuju sve karte odjednom, kao Straža. <br>
-		* Oštrije slike karata. <br>
-		* U meniju Karte je i proširenje Allies. Njegovim kartama se za sada ne može igrati. <br>
-		* Filteri u meniju Karte: raspon cene, tipovi i proširenja. <br>
-		* Dodirnite akcije, kupovine ili novčiće na gornjoj traci za kratko objašnjenje. <br>
-		* Otvoren dnevnik ima svoje dugme za zatvaranje. <br>
-		* Izađi u glavnom meniju, i manje zaobljeni uglovi karata. <br>
+		* Gotovi setovi po proširenjima, uz omiljene <br>
+		* Karte nasumične partije vidite i menjate pre početka <br>
+		* Dodir na igrača pokazuje sve njegove karte <br>
+		* Filteri u pregledu karata, i karte Saveznika <br>
 		<h3>Verzija 11.1b</h3>
-		* Igrajte sa prijateljima na jednom uređaju: igrač može da bude Osoba sa imenom. Uređaj se predaje kad god neko drugi bira. <br>
-		* Poništi potez u meniju igre vraća vaš poslednji izbor. <br>
-		* Posle igre, grafikon bodova svih igrača. <br>
-		* Zvezdice pokazuju koliko je jak svaki računarski igrač. <br>
-		* Mary više ne eliminiše ceo svoj špil. <br>
-		* Pobedonosne karte su uvek poslednje u ruci. <br>
-		* Eliminisane karte su na gornjoj traci, pored špila i odbačenih karata. <br>
-		* Odbačene i eliminisane karte se vide ispod gomila, u prikazu Slike sa slikom. <br>
-		* Detalji karte pokazuju samo sliku, a brojač bodova je uključen. <br>
+		* Više osoba na jednom uređaju <br>
+		* Poništite poslednji izbor <br>
+		* Grafikon bodova svih igrača posle partije <br>
+		* Zvezdice pokazuju koliko je jak računarski igrač <br>
 		<h3>Verzija 11.0b</h3>
-		* Cela aplikacija ima novi izgled, sa slikama karata, zvukovima i tri prikaza karata. <br>
-		* Nezavršenu partiju možete da nastavite iz glavnog menija, i kada ste zatvorili aplikaciju. <br>
-		* Sve karte su u pregledu karata, uz pretragu i filtere za cenu i tip. <br>
-		* Straža pokazuje obe karte odjednom, a vi ih prevučete gde treba. <br>
-		* Odbačene i eliminisane karte se vide nekoliko sekundi. <br>
-		* Zadržite prst na karti da biste je videli uvećanu. Dodir je zatvara. <br>
-		* Vaš špil i odbačene karte su na gornjoj traci. Dodir pokazuje njihove karte. <br>
-		* Partiju možete da ponovite sa istim kartama i igračima, i dok traje. <br>
-		* Rezultat pokazuje odakle su bodovi, a dnevnik igre je pregledniji. <br>
-		* Računarski igrači manje greše, a možete da izaberete njihovu brzinu. <br>
-		* Obična Blaga mogu da se odigraju automatski. <br>
-		* Manje podešavanja i jasnija su, a srpski je novi jezik. <br>
-		* Mnogo ispravki grešaka i pravila karata. <br>
+		* Novi izgled, sa slikama karata, zvukovima i temama <br>
+		* Nastavite ili ponovite partiju <br>
+		* Sve karte u pregledu karata <br>
+		* Jasnija podešavanja, srpski jezik i mnogo ispravki <br>
 ]]>
     </string>
     <string name="contrib_menu">Zasluge </string>

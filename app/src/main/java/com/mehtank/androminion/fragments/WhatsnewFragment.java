@@ -7,7 +7,12 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Html;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
+import android.text.style.AbsoluteSizeSpan;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.TabStopSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -80,7 +85,7 @@ public class WhatsnewFragment extends Fragment {
 		list.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
 		final TextView text = new TextView(context);
-		text.setText(trim(Html.fromHtml(news)));
+		text.setText(format(news, dp));
 		text.setTextColor(color(context, R.attr.tableTextColor));
 		text.setTextSize(15);
 		text.setMovementMethod(LinkMovementMethod.getInstance());
@@ -100,6 +105,36 @@ public class WhatsnewFragment extends Fragment {
 		TypedValue value = new TypedValue();
 		context.getTheme().resolveAttribute(attr, value, true);
 		return value.data;
+	}
+
+	/**
+	 * @param news lines that end with a br tag: one that starts with * is a point, one in b tags a heading for the
+	 * points below it
+	 * @return the lines with a little space between them; a point has a bullet, and its text is indented
+	 */
+	private static CharSequence format(String news, float dp) {
+		SpannableStringBuilder text = new SpannableStringBuilder();
+		int indent = Math.round(14 * dp);
+		for (String line : news.split("<br\\s*/?>")) {
+			CharSequence content = trim(Html.fromHtml(line));
+			if (content.length() == 0)
+				continue;
+			boolean heading = line.trim().startsWith("<b>") && line.trim().endsWith("</b>");
+			if (text.length() > 0) {
+				// An empty line, as high as the space should be
+				text.append("\n\n");
+				text.setSpan(new AbsoluteSizeSpan(Math.round((heading ? 10 : 4) * dp)), text.length() - 1, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+			}
+			int start = text.length();
+			if (content.charAt(0) == '*') {
+				text.append("\u2022\t").append(trim(content.subSequence(1, content.length())));
+				text.setSpan(new LeadingMarginSpan.Standard(0, indent), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+				text.setSpan(new TabStopSpan.Standard(indent), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+			} else {
+				text.append(content);
+			}
+		}
+		return text;
 	}
 
 	/** @return the text without the spaces and line breaks around it, which Html.fromHtml() leaves */

@@ -227,7 +227,7 @@
 	<string name="action_buys_coin">%1$s/%2$s/%3$s</string>
 	<string name="game_over_status">Fin del juego — </string>
 	<string name="end_turn">Fin del turno</string>
-	<string name="replace">Devolver</string>
+	<string name="replace">Poner encima del mazo</string>
 	
 	<string name="trash_card_from_hand">Eliminar una carta de tu mano</string>
 	<string name="gain_silver">Ganar una carta de Plata</string>

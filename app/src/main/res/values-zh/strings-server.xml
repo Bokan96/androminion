@@ -208,7 +208,7 @@
 	<string name="action_buys_coin">%1$s/%2$s/%3$s</string>
 	<string name="game_over_status">游戏结束 —</string>
 	<string name="end_turn">结束回合</string>
-	<string name="replace">放回</string>
+	<string name="replace">放在牌堆顶</string>
 	
 	<string name="trash_card_from_hand">废弃手牌</string>
 	<string name="gain_silver">获取一张&lt;银币&gt;</string>

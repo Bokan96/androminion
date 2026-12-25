@@ -49,6 +49,8 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
   - The style examples show Throne Room, so that a long name shows the options. Changing an option during a game redraws the table when you come back to it.
 - **Appearance settings:** Status bar is next to Theme; Card details, Link to the Dominion wiki and Sort cards in hand are under "Cards".
 - **What's new** lists the versions one below the other; a tap on a version opens or closes it, and the newest is open.
+  - The news of 11.0b to 11.4b are much shorter, with headings in 11.4b, bullets and more space. The full lists are in [docs/whatsnew-11-full.md](docs/whatsnew-11-full.md).
+- **Scrying Pool, Spy and Zombie Spy** ask "Discard" or "Put on top of the deck", instead of "Replace".
 - **The note from Rio Grande Games** is shorter and on the About page instead of at the top of What's new: please don't publish this app in any public app store.
 - **A pile whose number goes down dips slightly, and its number pops**, when anyone buys or gains a card from it. Not when a saved game is continued, nor when the system turns animations off.
 - In the Images style, a selected pile's picture comes less close (1.14 times instead of 1.25) and pans more slowly (6 seconds instead of 4).

@@ -206,7 +206,7 @@
 	<string name="action_buys_coin">%1$s/%2$s/%3$s</string>
 	<string name="game_over_status">Spiel - </string>
 	<string name="end_turn">Zugende</string>
-	<string name="replace">Zurücklegen</string>
+	<string name="replace">Auf den Nachziehstapel legen</string>
 	
 	<string name="trash_card_from_hand">Entsorge eine Handkarte</string>
 	<string name="gain_silver">Nimm dir ein Silber</string>

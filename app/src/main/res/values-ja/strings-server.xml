@@ -109,7 +109,7 @@
 	<string name="action_buys_coin">%1$s/%2$s/%3$s</string>
 	<string name="game_over_status">ゲームオーバー ? </string>
 	<string name="end_turn">ターン終了</string>
-	<string name="replace">そのまま戻す</string>
+	<string name="replace">山札の一番上に置く</string>
 
 	<string name="secretchamber_part">山札に戻す [秘密の部屋]</string>
 
