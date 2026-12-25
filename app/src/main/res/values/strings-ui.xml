@@ -46,11 +46,14 @@
 		* Lost connections come back by themselves <br>
 		<b>Game</b> <br>
 		* The pile icon counts and shows all your cards <br>
+		* Cards glide to where they go, and you see when it\'s your turn <br>
+		* Questions show the card they are about <br>
 		* Drag Golem\'s two Actions into order <br>
 		* A flask for Potions, a cross on empty piles <br>
 		* After a game, the graph and the points count up <br>
 		<b>Look</b> <br>
 		* New main menu and player picker <br>
+		* Sharper pictures of the basic cards, Base, Intrigue and Alchemy <br>
 		* Lightning is the new symbol for Actions <br>
 		* More options for the cards and the table, in Settings <br>
 		* Glossary sorted by name, type or cost <br>

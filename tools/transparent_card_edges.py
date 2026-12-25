@@ -55,16 +55,20 @@ def bottom_strip(brightness, h, w):
     return y + 1
 
 
-def hide_text(rgb):
-    """Step 1, see above. @return the first row of the strip of an upright card, or the height of a wide one"""
+def hide_text(rgb, no_text=False):
+    """Step 1, see above. @param no_text only find the strip, @return the first row of the strip of an upright card, or the height of a wide one"""
     h, w = rgb.shape[:2]
     brightness = rgb.max(axis=2)
     neutral = (rgb.max(axis=2) - rgb.min(axis=2)) < 45
     if h > w:
         strip = bottom_strip(brightness, h, w)
+        if no_text:
+            return strip
         light = neutral[strip:] & (brightness[strip:] >= DARK)
         rgb[strip:][light] = 0
         return strip
+    if no_text:
+        return h
     left, right = int(w * 0.08), int(w * 0.92)
     # In the lowest rows, those with some dark pixels (but not the black around the card) are the bar with the text
     low = range(int(h * 0.945), h)
@@ -106,11 +110,11 @@ def smooth(rgb, card, band, margin, notches, rounding):
     return np.clip(alpha, 0, 255).astype(np.uint8)
 
 
-def transparent(image):
+def transparent(image, no_text=False):
     """@return the picture with transparency, or None if it doesn't have the black around it"""
     rgb = np.asarray(image.convert("RGB")).astype(np.int16).copy()
     h, w = rgb.shape[:2]
-    strip = hide_text(rgb)
+    strip = hide_text(rgb, no_text)
     side, top = int(w * SIDE * (0.6 if w > h else 1)), int(h * TOP)
     band = np.zeros((h, w), bool)
     band[:, :side] = band[:, w - side:] = True
@@ -140,6 +144,7 @@ def main():
     parser.add_argument("target")
     parser.add_argument("names", nargs="*", help="only these pictures, e.g. Village")
     parser.add_argument("--quality", type=int, default=82)
+    parser.add_argument("--no-text", action="store_true", help="the pictures have no text at the bottom, skip step 1")
     args = parser.parse_args()
     os.makedirs(args.target, exist_ok=True)
     files = sorted(f for f in os.listdir(args.source) if f.lower().endswith(".webp"))
@@ -152,7 +157,7 @@ def main():
         if image.mode == "RGBA" and np.asarray(image)[..., 3].min() < 255:
             skipped += 1  # already done
             continue
-        result = transparent(image)
+        result = transparent(image, args.no_text)
         if result is None:
             skipped += 1
             if os.path.abspath(args.source) != os.path.abspath(args.target):

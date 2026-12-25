@@ -323,4 +323,4 @@
     <string name="update_damaged">下载的文件已损坏。请重试。</string>
     <string name="update_allow">要更新，请在下一个屏幕上允许 Androminion 安装应用，然后返回。下载会自动开始。</string>
     <string name="update_not_allowed">只有允许安装应用，Androminion 才能自行更新。</string>
-</resources>
+</resources>
