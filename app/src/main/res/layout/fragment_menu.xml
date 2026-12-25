@@ -5,125 +5,138 @@
     android:layout_height="match_parent"
     android:fillViewport="true" >
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingBottom="24dp"
-        android:paddingLeft="@dimen/menu_side_padding"
-        android:paddingRight="@dimen/menu_side_padding"
-        android:paddingTop="24dp" >
+        android:layout_height="wrap_content" >
 
-        <ImageView
-            android:id="@+id/icon"
-            android:layout_width="112dp"
-            android:layout_height="112dp"
-            android:src="@drawable/bigicon"
-            tools:ignore="ContentDescription" />
-
-        <TextView
-            android:id="@+id/logo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            android:layout_marginTop="12dp"
-            android:fontFamily="serif"
-            android:maxLines="1"
-            android:text="@string/app_name"
-            android:textColor="?attr/accentColor"
-            android:textSize="@dimen/menu_title" />
-
-        <!-- Only shown when the relay has a newer version, see util/Updates.java -->
-
-        <Button
-            android:id="@+id/but_update"
-            style="@style/Widget.Tabletop.Button"
+        <com.mehtank.androminion.ui.MenuArtView
+            android:id="@+id/menuArt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:onClick="onClickUpdate"
-            android:textColor="?attr/accentColor"
-            android:visibility="gone" />
+            android:importantForAccessibility="no" />
 
-        <!-- Only shown while there is an unfinished game. Then the start button isn't the main button. -->
-
-        <Button
-            android:id="@+id/but_continue"
-            style="@style/Widget.Tabletop.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:minHeight="64dp"
-            android:onClick="onClickContinue"
-            android:textSize="18sp"
-            android:visibility="gone" />
-
-        <Button
-            android:id="@+id/but_start"
-            style="@style/Widget.Tabletop.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="60dp"
-            android:layout_marginTop="12dp"
-            android:onClick="onClickStartGame"
-            android:text="@string/start_game_menu"
-            android:textSize="18sp" />
-
-        <Button
-            android:id="@+id/but_join"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:onClick="onClickJoin"
-            android:text="@string/join_menu" />
-
-        <!-- Everything that isn't playing: one row of tiles with an icon and a short label -->
         <LinearLayout
+            android:id="@+id/menuContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:baselineAligned="false"
-            android:orientation="horizontal" >
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:paddingLeft="@dimen/menu_side_padding"
+            android:paddingRight="@dimen/menu_side_padding"
+            android:paddingTop="24dp" >
+
+            <ImageView
+                android:id="@+id/icon"
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:src="@drawable/logo_shield"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/logo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:layout_marginTop="12dp"
+                android:fontFamily="serif"
+                android:maxLines="1"
+                android:text="@string/app_name"
+                android:textColor="?attr/accentColor"
+                android:textSize="@dimen/menu_title" />
+
+            <!-- Only shown when the relay has a newer version, see util/Updates.java -->
 
             <Button
-                android:id="@+id/but_glossary"
-                style="@style/Widget.Tabletop.MenuTile"
-                android:drawableTop="@drawable/ic_menu_glossary"
-                android:onClick="onClickGlossary"
-                android:text="@string/glossary_menu" />
+                android:id="@+id/but_update"
+                style="@style/Widget.Tabletop.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="onClickUpdate"
+                android:textColor="?attr/accentColor"
+                android:visibility="gone" />
+
+            <!-- Only shown while there is an unfinished game. Then the start button isn't the main button. -->
 
             <Button
-                android:id="@+id/but_stats"
-                style="@style/Widget.Tabletop.MenuTile"
-                android:drawableTop="@drawable/ic_menu_stats"
-                android:onClick="onClickStats"
-                android:text="@string/stats_menu" />
+                android:id="@+id/but_continue"
+                style="@style/Widget.Tabletop.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:minHeight="64dp"
+                android:onClick="onClickContinue"
+                android:textSize="18sp"
+                android:visibility="gone" />
 
             <Button
-                android:id="@+id/but_settings"
-                style="@style/Widget.Tabletop.MenuTile"
-                android:drawableTop="@drawable/ic_menu_settings"
-                android:onClick="onClickSettings"
-                android:text="@string/settings_menu" />
+                android:id="@+id/but_start"
+                style="@style/Widget.Tabletop.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="60dp"
+                android:layout_marginTop="12dp"
+                android:onClick="onClickStartGame"
+                android:text="@string/start_game_menu"
+                android:textSize="18sp" />
 
             <Button
-                android:id="@+id/but_about"
-                style="@style/Widget.Tabletop.MenuTile"
-                android:drawableTop="@drawable/ic_menu_about"
-                android:onClick="onClickAbout"
-                android:text="@string/about_menu" />
+                android:id="@+id/but_join"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:onClick="onClickJoin"
+                android:text="@string/join_menu" />
+
+            <!-- Everything that isn't playing: one row of tiles with an icon and a short label -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal" >
+
+                <Button
+                    android:id="@+id/but_glossary"
+                    style="@style/Widget.Tabletop.MenuTile"
+                    android:drawableTop="@drawable/ic_menu_glossary"
+                    android:onClick="onClickGlossary"
+                    android:text="@string/glossary_menu" />
+
+                <Button
+                    android:id="@+id/but_stats"
+                    style="@style/Widget.Tabletop.MenuTile"
+                    android:drawableTop="@drawable/ic_menu_stats"
+                    android:onClick="onClickStats"
+                    android:text="@string/stats_menu" />
+
+                <Button
+                    android:id="@+id/but_settings"
+                    style="@style/Widget.Tabletop.MenuTile"
+                    android:drawableTop="@drawable/ic_menu_settings"
+                    android:onClick="onClickSettings"
+                    android:text="@string/settings_menu" />
+
+                <Button
+                    android:id="@+id/but_about"
+                    style="@style/Widget.Tabletop.MenuTile"
+                    android:drawableTop="@drawable/ic_menu_about"
+                    android:onClick="onClickAbout"
+                    android:text="@string/about_menu" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/but_exit"
+                style="@style/Widget.Tabletop.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:minWidth="140dp"
+                android:onClick="onClickExit"
+                android:text="@string/exit_menu"
+                android:textColor="?attr/tableMutedTextColor" />
         </LinearLayout>
-
-        <Button
-            android:id="@+id/but_exit"
-            style="@style/Widget.Tabletop.Button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:minWidth="140dp"
-            android:onClick="onClickExit"
-            android:text="@string/exit_menu"
-            android:textColor="?attr/tableMutedTextColor" />
-    </LinearLayout>
+    </FrameLayout>
 
 </ScrollView>

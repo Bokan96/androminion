@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/fragment_menu"
-        android:layout_width="200dp"
+        android:layout_width="320dp"
         android:layout_height="fill_parent"
         class="com.mehtank.androminion.fragments.MenuFragment"
         tools:layout="@layout/fragment_menu" >

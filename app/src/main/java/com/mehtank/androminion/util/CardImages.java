@@ -46,16 +46,16 @@ public class CardImages {
      */
     private static final Map<String, int[]> PARTS_WITHOUT_NUMBERS = new HashMap<String, int[]>();
     static {
-        addPart(Cards.copper, 7, 43, 93, 84); // the coins below the big coin
-        addPart(Cards.silver, 7, 43, 93, 84);
-        addPart(Cards.gold, 7, 43, 93, 84);
-        addPart(Cards.platinum, 7, 42, 93, 84);
-        addPart(Cards.potion, 7, 30, 93, 84); // no number, but the bottle is in the lower half
-        addPart(Cards.curse, 7, 15, 93, 56); // the crow above the "-1"
-        addPart(Cards.estate, 7, 36, 93, 84); // the house below the number
-        addPart(Cards.duchy, 7, 36, 93, 64); // the castle
-        addPart(Cards.province, 7, 38, 93, 86); // the flag and the ruins
-        addPart(Cards.colony, 7, 38, 93, 64); // the city
+        addPart(Cards.copper, 8, 43, 91, 84); // the coins below the big coin
+        addPart(Cards.silver, 8, 43, 91, 84);
+        addPart(Cards.gold, 8, 43, 91, 84);
+        addPart(Cards.platinum, 8, 43, 91, 84);
+        addPart(Cards.potion, 7, 30, 92, 84); // no number, but the bottle is in the lower half
+        addPart(Cards.curse, 7, 16, 93, 57); // the crow above the "-1"
+        addPart(Cards.estate, 7, 40, 93, 86); // the house below the number
+        addPart(Cards.duchy, 7, 40, 93, 67); // the castle
+        addPart(Cards.province, 7, 40, 93, 86); // the flag and the ruins
+        addPart(Cards.colony, 7, 40, 93, 66); // the city
     }
 
     private static void addPart(Card card, int left, int top, int right, int bottom) {
@@ -155,6 +155,12 @@ public class CardImages {
             image = first == null ? null : getImage(context, first.getSafeName());
         }
         return image == null ? null : new Art(image, PARTS_WITHOUT_NUMBERS.get(card.originalSafeName));
+    }
+
+    /** @return the picture on a card that isn't one of the basic cards, or null if there is none */
+    public static Art getArt(Context context, Card card) {
+        Bitmap image = getImage(context, card.getSafeName());
+        return image == null ? null : new Art(image, null);
     }
 
     /** @return 2 if the pictures were made twice the size of the originals, from the width of the picture of Copper */

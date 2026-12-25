@@ -18,7 +18,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="8dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/bigicon" />
+            android:src="@drawable/logo_shield" />
 
         <TextView
             android:layout_width="match_parent"

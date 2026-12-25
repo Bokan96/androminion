@@ -19,6 +19,11 @@ public class MenuFragment extends Fragment {
         ScrollView scrollView = (ScrollView) inflater.inflate(
                 R.layout.fragment_menu, container);
 
+        // The picture is behind the logo, also on large screens where the menu begins further down
+        final View art = scrollView.findViewById(R.id.menuArt), content = scrollView.findViewById(R.id.menuContent), logo = scrollView.findViewById(R.id.icon);
+        content.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+                art.setTranslationY(Math.max(0, top + (logo.getTop() + logo.getBottom()) / 2f - art.getHeight() * 0.6f)));
+
         return scrollView;
     }
 }
