@@ -40,20 +40,26 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 11.5b</h3>
+		<b>Igra</b> <br>
+		* Karte klize na svoje mesto <br>
+		* Vidite kada je vaš potez <br>
+		* Pitanja imaju jasnu dugmad i pokazuju kartu o kojoj se radi <br>
+		* Poteze računarskih igrača je lakše pratiti <br>
+		<b>Izgled</b> <br>
+		* Slike karata i oštar logo u glavnom meniju <br>
+		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige i Alhemije <br>
 		<h3>Verzija 11.4b</h3>
 		<b>Onlajn</b> <br>
 		* Igrajte sa osobama na drugim telefonima, na istom Wi-Fi-ju ili sa kodom od 3 slova <br>
 		* Prekinuta veza se sama vraća <br>
 		<b>Igra</b> <br>
 		* Ikonica gomile broji i pokazuje sve vaše karte <br>
-		* Karte klize na svoje mesto, a vidite i kada je vaš potez <br>
-		* Pitanja pokazuju kartu o kojoj se radi <br>
 		* Prevucite Golemove dve akcije u redosled <br>
 		* Bočica za Napitke, krst na praznim gomilama <br>
 		* Posle partije rastu grafikon i bodovi <br>
 		<b>Izgled</b> <br>
 		* Novi glavni meni i izbor igrača <br>
-		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige i Alhemije <br>
 		* Munja je novi simbol za akcije <br>
 		* Više opcija za karte i sto, u Podešavanjima <br>
 		* Pregled karata po imenu, vrsti ili ceni <br>

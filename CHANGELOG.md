@@ -1,5 +1,27 @@
 # Changelog
 
+## 11.5b (2026-12-25)
+
+Cards that move, clearer questions and sharper pictures.
+
+### Added
+- **Cards that move:** a card glides from your hand to the cards in play, from its pile to your deck icon when you buy or gain it, to the trash icon when it is trashed, and from the deck into your hand; other players' cards come from and go to their row. It takes about 0.2 s and never delays the game: a tap goes through, and cards still on their way follow a changed hand. "Moving cards" under Cards in the Appearance settings turns it off.
+- **"Your turn"** shows for a second over the board when your turn begins; not on an extra turn, nor when several people share the phone.
+- **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
+
+### Changed
+- **Questions:** each answer is a button of its own, two short ones next to each other, and a long list scrolls.
+  - The card that a question is about, e.g. the one Library or Scrying Pool revealed, is shown next to the answers; holding it shows its details.
+  - The cards in play stay in sight above the question.
+  - Taps in the first 0.3 s don't count, as the question can open under a finger that is still tapping.
+- **The button names the card:** "Buy Village" or "Play Smithy" when one card is picked.
+- **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
+- **Vibration** is short and soft, with the effects of the system, and on at first for new installations.
+- **Computer players at Normal speed** take 0.25 s for each step instead of 0.1 s, and their cards stay on the table for half a second at the end of their turn. Slow and Fast are as before.
+- **The main menu has a picture of a card behind the logo**, which fades into the background and slowly changes to another one (`ui/MenuArtView.java`); without bundled pictures the menu is as before. The shield is now a drawing (`logo_shield.xml`) and sharp at every size, also at the start and in About. On large screens the menu's column is wider.
+- **Sharper pictures** of the basic cards, Base, Intrigue and Alchemy: 86 cards cut from larger sheets instead of the old pictures made larger by AI. The pictures are not in this repository.
+- **The small pictures of the basic cards** show a slightly lower part of the card, so that the number stays out of them also on newer pictures. `tools/transparent_card_edges.py --no-text` is for pictures without a text at the bottom.
+
 ## 11.4b (2026-12-23)
 
 Network play: people on other phones, on the same Wi-Fi or over the internet, for free. Tested with 52 whole games through the network code (half of them with a connection cut in the middle, all ended), 4 through the live relay, two emulators, and 270 saved games continued identically.
@@ -25,11 +47,8 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
 - All new texts in nine languages.
 
 - **Table** in the Appearance settings, next to Theme: Plain (the theme's colours, as before), Felt or Wood. The textures are made by the app (`util/TableBackground.java`): only light and shadow on the theme's colours, so they suit every theme, and they repeat without a seam. Only the game table has them.
-- **Cards that move:** a card glides from your hand to the cards in play, from its pile to your deck icon when you buy or gain it, to the trash icon when it is trashed, and from the deck into your hand; other players' cards come from and go to their row. It takes about 0.2 s and never delays the game: a tap goes through, and cards still on their way follow a changed hand. "Moving cards" under Cards in the Appearance settings turns it off.
-- **"Your turn"** shows for a second over the board when your turn begins; not on an extra turn, nor when several people share the phone.
 - **Color strip** under Cards in the Appearance settings: turned off, the tiles have no strip in the colour of the card type on their left and are tinted a little more in that colour instead.
 - **Sorting in the Glossary:** a small button next to Filters goes from Name to Type to Cost, in the tabs and in the results of a search, and the Glossary remembers it. By type: Actions, Night cards, Treasures, Victory cards, Curses and the rest, each by their other types, then by cost and name. Under each heading, wide cards such as Events stay after the others.
-- **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
 ### Changed
 - **The main menu is shorter:** the big buttons are only for playing (Continue, Start Game, Join a game). Glossary, Statistics, Settings and About are four tiles with an icon in one row below them, and Exit is a smaller button at the bottom.
@@ -37,16 +56,6 @@ Network play: people on other phones, on the same Wi-Fi or over the internet, fo
   - The computer players are in two columns, the hardest first: by stars, then by the tournament's win rates. Random comes after them.
   - Then People: "Person (local)", formerly "Person", and "Person (online)" for someone on another phone. None comes last.
   - The field of a chosen computer player shows how it plays, and a long press in the window shows it before choosing.
-- **The main menu has a picture of a card behind the logo**, which fades into the background and slowly changes to another one (`ui/MenuArtView.java`); without bundled pictures the menu is as before. The shield is now a drawing (`logo_shield.xml`) and sharp at every size, also at the start and in About. On large screens the menu's column is wider.
-- **Questions:** each answer is a button of its own, two short ones next to each other, and a long list scrolls.
-  - The card that a question is about, e.g. the one Library or Scrying Pool revealed, is shown next to the answers; holding it shows its details.
-  - The cards in play stay in sight above the question.
-  - Taps in the first 0.3 s don't count, as the question can open under a finger that is still tapping.
-- **The button names the card:** "Buy Village" or "Play Smithy" when one card is picked.
-- **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
-- **Vibration** is short and soft, with the effects of the system, and on at first for new installations.
-- **Computer players at Normal speed** take 0.25 s for each step instead of 0.1 s, and their cards stay on the table for half a second at the end of their turn. Slow and Fast are as before.
-- **The small pictures of the basic cards** show a slightly lower part of the card, so that the number stays out of them also on newer pictures. `tools/transparent_card_edges.py --no-text` is for pictures without a text at the bottom.
 - **One pile icon:** the deck and discard pile are one icon in the top bar, with the number of their cards together. A tap opens all your cards (deck, discard pile, hand and in play) under a framed title, "All cards". A tap on the title splits them into deck, discard pile, hand and Island mat, leaving out the empty ones. Another tap puts them together again, and the title stays in the same place. A tap on your own player row opens the same list.
   - Each card moves between its place among all the cards and its places in the parts: splitting, a card's tiles come out of its tile among all the cards; putting them together, they move into it and fade. Nothing cuts the cards off on the way, and no card shows at its new place before it moves.
 - **The Island mat** is no longer on the table, where it showed the mat of the player whose turn it was. It is a part of your card list, and below another player's cards when you tap their row, since everyone may see it. The game status now has every player's Island mat.

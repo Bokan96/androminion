@@ -40,20 +40,26 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 11.5b</h3>
+		<b>Game</b> <br>
+		* Cards glide to where they go <br>
+		* You see when it\'s your turn <br>
+		* Questions have clear buttons and show the card they are about <br>
+		* The turns of computer players are easier to follow <br>
+		<b>Look</b> <br>
+		* Card pictures and a sharp logo in the main menu <br>
+		* Sharper pictures of the basic cards, Base, Intrigue and Alchemy <br>
 		<h3>Version 11.4b</h3>
 		<b>Online</b> <br>
 		* Play with people on other phones, on the same Wi-Fi or with a 3-letter code <br>
 		* Lost connections come back by themselves <br>
 		<b>Game</b> <br>
 		* The pile icon counts and shows all your cards <br>
-		* Cards glide to where they go, and you see when it\'s your turn <br>
-		* Questions show the card they are about <br>
 		* Drag Golem\'s two Actions into order <br>
 		* A flask for Potions, a cross on empty piles <br>
 		* After a game, the graph and the points count up <br>
 		<b>Look</b> <br>
 		* New main menu and player picker <br>
-		* Sharper pictures of the basic cards, Base, Intrigue and Alchemy <br>
 		* Lightning is the new symbol for Actions <br>
 		* More options for the cards and the table, in Settings <br>
 		* Glossary sorted by name, type or cost <br>
