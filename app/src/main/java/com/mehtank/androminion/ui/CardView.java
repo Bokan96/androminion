@@ -36,8 +36,6 @@ import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.CheckableEx;
 import com.mehtank.androminion.util.FileManager;
-import com.mehtank.androminion.util.HapticFeedback;
-import com.mehtank.androminion.util.HapticFeedback.AlertType;
 import com.mehtank.androminion.util.PlayerAdapter;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
@@ -383,12 +381,50 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         } else {
             tile.setBorder(getThemeColor(R.attr.tileBorderColor), 1);
         }
-        // A selected card rises above the others, in the hand and on the table
-        float density = getResources().getDisplayMetrics().density;
-        setTranslationY(state.opened ? -(layout.isHand() ? SELECTED_OFFSET_DP : TABLE_OFFSET_DP) * density : 0);
-        setTranslationZ(state.opened ? SELECTED_SHADOW_DP * density : 0);
+        updateLift();
         cardBox.setAlpha(shaded ? 0.4f : state.choice == Choice.NOT_ALLOWED && !state.opened ? 0.65f : 1);
         updatePan();
+    }
+
+    /**
+     * A selected card rises above the others, in the hand and on the table: smoothly when it is tapped, at once when
+     * the tile gets another card. A tile is filled again after every tap, so it only moves if that changes anything.
+     */
+    private void updateLift() {
+        float target = state.opened ? 1 : 0;
+        boolean sameCard = liftedCard == state.c;
+        liftedCard = state.c;
+        if (target == liftTarget && sameCard)
+            return;
+        liftTarget = target;
+        if (liftAnimator != null)
+            liftAnimator.cancel();
+        if (!sameCard || !isShown() || !animationsOn()) {
+            setLift(target);
+            return;
+        }
+        liftAnimator = ValueAnimator.ofFloat(lift, target);
+        liftAnimator.setDuration(LIFT_MS);
+        liftAnimator.setInterpolator(new DecelerateInterpolator());
+        liftAnimator.addUpdateListener(animator -> setLift((float) animator.getAnimatedValue()));
+        liftAnimator.start();
+    }
+
+    /** @param part 0 in its place, 1 raised */
+    private void setLift(float part) {
+        lift = part;
+        float density = getResources().getDisplayMetrics().density;
+        setTranslationY(-(layout.isHand() ? SELECTED_OFFSET_DP : TABLE_OFFSET_DP) * density * part);
+        setTranslationZ(SELECTED_SHADOW_DP * density * part);
+    }
+
+    /** The tile gives way a little under the finger. Scale is also what dipAndPop() uses; the later one wins. */
+    @Override
+    public void setPressed(boolean pressed) {
+        boolean changes = pressed != isPressed();
+        super.setPressed(pressed);
+        if (changes && isShown() && animationsOn())
+            animate().scaleX(pressed ? PRESSED_SCALE : 1).scaleY(pressed ? PRESSED_SCALE : 1).setDuration(pressed ? PRESS_MS : RELEASE_MS).start();
     }
 
     /**
@@ -583,12 +619,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         updateTile();
     }
 
-    /** For a list of cards someone has, where the cost doesn't matter, e.g. the cards in your deck */
     /** An empty pile gets a dim red cross over its tile, see TileDrawable.setCrossed(); not a card that isn't a pile */
     public void setEmptyCross(boolean cross) {
         tile.setCrossed(cross && !hideCountLeft);
     }
 
+    /** For a list of cards someone has, where the cost doesn't matter, e.g. the cards in your deck */
     public void hideCost() {
         cost.setVisibility(GONE);
         debtCost.setVisibility(GONE);
@@ -603,6 +639,13 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         else
             shade(false);
     }
+
+    private static final float PRESSED_SCALE = 0.97f;
+    private static final long PRESS_MS = 60, RELEASE_MS = 120, LIFT_MS = 120;
+    private float lift, liftTarget;
+    /** The card that the tile had when it was last raised or lowered */
+    private MyCard liftedCard;
+    private ValueAnimator liftAnimator;
 
     private static final float DIP_SCALE = 0.96f, POP_SCALE = 1.3f;
     private static final long DIP_MS = 110, RISE_MS = 150, POP_MS = 250;
@@ -820,7 +863,6 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         if (cardView.getCard() == null) {
             return false;
         }
-        HapticFeedback.vibrate(getContext(), AlertType.LONGCLICK);
 
         MyCard card = cardView.getCard();
         boolean isEnglish = "en".equals(getResources().getConfiguration().locale.getLanguage());

@@ -117,6 +117,8 @@ public class Game {
     public static boolean autoTreasures = false;
     /** How long the app shows every step of the other players, in milliseconds */
     public static int pace = 100;
+    /** How long the cards of a computer player stay on the table when the turn is over, in milliseconds */
+    public static int turnPause = 0;
     public static boolean errataMoneylenderForced = false; //Errata introduced Oct 2016 - true enables old behavior
     public static PossessionPossessorTokens errataPossession = PossessionPossessorTokens.DEBT; 
     public static boolean errataThroneRoomForced = false; //Errata introduced Oct 2016 - true enables old behavior
@@ -2153,6 +2155,7 @@ public class Game {
         quickPlay = false;
         autoTreasures = false;
         pace = 100;
+        turnPause = 0;
         sortCards = false;
         maskPlayerNames = false;
         vpCounter = false;
@@ -2179,6 +2182,7 @@ public class Game {
         String quickPlayArg = "-quickplay";
         String autoTreasuresArg = "-autotreasures";
         String paceArg = "-pace";
+        String turnPauseArg = "-turnpause";
         String maskPlayerNamesArg = "-masknames";
         String vpCounterArg = "-vpcounter";
         String sortCardsArg = "-sortcards";
@@ -2219,6 +2223,8 @@ public class Game {
                     autoTreasures = true;
                 } else if (arg.toLowerCase().startsWith(paceArg)) {
                     pace = Integer.parseInt(arg.substring(paceArg.length()));
+                } else if (arg.toLowerCase().startsWith(turnPauseArg)) {
+                    turnPause = Integer.parseInt(arg.substring(turnPauseArg.length()));
                 } else if (arg.toLowerCase().equals(sortCardsArg)) {
                     sortCards = true;
                 } else if (arg.toLowerCase().equals(maskPlayerNamesArg)) {

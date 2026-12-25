@@ -190,6 +190,9 @@
     <string name="confirmation">Êtes-vous sûr?</string>
     <string name="confirm_no">Non</string>
     <string name="select_button">Choisir</string>
+    <string name="your_turn">À vous de jouer</string>
+    <!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->
+    <string name="button_with_card">%1$s : %2$s</string>
     <string name="buy_button">\ \ Achat\ \ </string>
     <string name="play_button">\ Jouer\ </string>
     <string name="discard_button">Défausser</string>

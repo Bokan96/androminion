@@ -160,6 +160,9 @@
     <string name="confirmation">Da li ste sigurni?</string>
     <string name="confirm_no">Ne</string>
     <string name="select_button">Izaberi</string>
+    <string name="your_turn">Vaš potez</string>
+    <!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->
+    <string name="button_with_card">%1$s: %2$s</string>
     <string name="buy_button">\ \ Kupi\ \ </string>
     <string name="play_button">\ Odigraj\ </string>
     <string name="discard_button">Odbaci</string>

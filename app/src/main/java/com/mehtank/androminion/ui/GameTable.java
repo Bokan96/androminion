@@ -17,6 +17,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.res.Resources;
 import android.text.Html;
+import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.text.method.LinkMovementMethod;
@@ -144,6 +145,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Button that are pressed to confirm or decline an option
      */
     Button select, pass;
+    private float selectTextSize;
+    private TurnBanner turnBanner;
     String indicator;
     private GameLogView gameLog;
     TextView latestTurn;
@@ -184,6 +187,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     int minOpened = 0;
     boolean myTurn;
     private int playersTurn;
+    /** Whose turn began last, or -1 before the first turn */
+    private int lastTurn = -1;
+    /** From the start of a turn until its player draws the next hand */
+    private boolean turnRuns;
+    /** The numbers in the top bar during this turn, or null before the first ones, see setTurnInfo() */
+    private String[] turnNumbers;
     /** The people who play on this device, the owner first */
     private List<String> people = new ArrayList<String>();
     /** The index of the player whose cards are shown */
@@ -224,6 +233,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             myTurn = gs.whoseTurn == viewer;
             playersTurn = gs.whoseTurn;
             oldGains.remove(gs.whoseTurn);
+            lastTurn = gs.whoseTurn;
         }
     }
 
@@ -453,6 +463,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         choice = findViewById(R.id.choice);
 
         select = (Button) findViewById(R.id.select);
+        selectTextSize = select.getTextSize();
+        turnBanner = (TurnBanner) findViewById(R.id.turnBanner);
         setSelectText(SelectCardOptions.PickType.SELECT);
         select.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { cardSelected((Button) v); }
@@ -730,6 +742,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         lastPlayed = new int[0];
         countsShown = false;
         trashShown = -1;
+        lastTurn = -1;
+        turnRuns = false;
         setMarkEmpty(true);
         emptyPiles = new int[0];
         allCards = new int[0][];
@@ -859,14 +873,20 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     private static final float POP_SCALE = 1.22f;
+    /** For the numbers of a turn, which change often */
+    private static final float SMALL_POP_SCALE = 1.14f;
     private static final long POP_UP_MS = 120, POP_DOWN_MS = 200;
 
-    /** A short pop of an icon in the top bar. Not when the system turns animations off. */
     private static void pop(View view) {
+        pop(view, POP_SCALE);
+    }
+
+    /** A short pop of an icon in the top bar. Not when the system turns animations off. */
+    private static void pop(View view, float scale) {
         if (!CardView.animationsOn(view.getContext()) || !view.isShown())
             return;
         view.animate().cancel();
-        view.animate().scaleX(POP_SCALE).scaleY(POP_SCALE).setDuration(POP_UP_MS)
+        view.animate().scaleX(scale).scaleY(scale).setDuration(POP_UP_MS)
                 .withEndAction(() -> view.animate().scaleX(1).scaleY(1).setDuration(POP_DOWN_MS).start()).start();
     }
 
@@ -947,7 +967,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /**
-     * Shows what the current player has left this turn.
+     * Shows what the current player has left this turn. A number that changes during the turn pops.
      * @param actions the number of actions
      * @param actionsText the same in words, for the screen reader
      */
@@ -959,11 +979,19 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         TextView buysView = (TextView) turnBar.findViewById(R.id.turnBuys);
         setTextOrHide(buysView, "" + buys);
         buysView.setContentDescription(buysText);
-        setTextOrHide((TextView) turnBar.findViewById(R.id.turnCoins), coins);
+        TextView coinsView = (TextView) turnBar.findViewById(R.id.turnCoins);
+        setTextOrHide(coinsView, coins);
         // The flask only when there are potions to spend this turn
         TextView potionsView = (TextView) turnBar.findViewById(R.id.turnPotions);
         setTextOrHide(potionsView, potions > 0 ? String.valueOf(potions) : "");
         potionsView.setContentDescription(getContext().getString(R.string.potions_description, potions));
+        TextView[] views = { actionsView, buysView, coinsView, potionsView };
+        String[] numbers = { "" + actions, "" + buys, coins, "" + potions };
+        for (int i = 0; turnRuns && turnNumbers != null && i < views.length; i++) {
+            if (!numbers[i].equals(turnNumbers[i]))
+                pop(views[i], SMALL_POP_SCALE);
+        }
+        turnNumbers = numbers;
         String warning = getEndWarning();
         setTextOrHide((TextView) findViewById(R.id.turnEffects), effects.isEmpty() || warning.isEmpty() ? effects + warning : effects + "\n" + warning);
     }
@@ -1160,7 +1188,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * Something was declined and we ask if the user is really, really sure
      */
     void passButtons() {
-        select.setText(pass.getText() + "!");
+        setButtonText(pass.getText() + "!");
         pass.setText(R.string.confirm_no);
         showRequest(top.getString(R.string.confirmation));
 
@@ -1372,7 +1400,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         	}
         }
 
-        HapticFeedback.vibrate(getContext(),AlertType.SELECT);
+        if (!usualStep)
+            HapticFeedback.vibrate(getContext(),AlertType.SELECT);
         select.setVisibility(VISIBLE);
         if (sco.isPassable()) {
             pass.setVisibility(VISIBLE);
@@ -1456,7 +1485,25 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             cannotSelect();
         } else {
             canSelect();
+            if (openedCards.size() == 1)
+                setButtonText(top.getString(R.string.button_with_card, select.getText().toString().trim(), openedCards.get(0).cs.c.name));
         }
+    }
+
+    private static final float SMALLEST_BUTTON_SP = 11;
+
+    /** The text of the button on the left, in one line: a long one, e.g. with the name of a card, gets smaller */
+    private void setButtonText(CharSequence text) {
+        select.setText(text);
+        float size = selectTextSize;
+        int width = select.getWidth() - select.getPaddingLeft() - select.getPaddingRight();
+        if (width > 0) {
+            TextPaint paint = new TextPaint(select.getPaint());
+            float step = getResources().getDisplayMetrics().scaledDensity / 2;
+            for (paint.setTextSize(size); size > SMALLEST_BUTTON_SP * step * 2 && paint.measureText(text.toString()) > width; paint.setTextSize(size))
+                size -= step;
+        }
+        select.setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
     }
 
     /**
@@ -1510,7 +1557,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 text = "";
                 break;
         }
-        select.setText(text);
+        setButtonText(text);
     }
 
     /**
@@ -1832,7 +1879,18 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             }
             animator.clear(deckStatus.getChildAt(gs.whoseTurn));
             showWhoPlays();
+            // With several people on this device, the screen for passing it on says whose turn it is. An extra turn,
+            // right after one's own, needs no banner either.
+            if (people.size() == 1 && myTurn && lastTurn != viewer)
+                turnBanner.show();
+            else
+                turnBanner.hide();
+            lastTurn = gs.whoseTurn;
+            turnRuns = true;
+            turnNumbers = null;
         }
+        if (event.gameEventType == EventType.NewHand)
+            turnRuns = false; // the numbers in the top bar are already those for the next turn
         if (gs.realNames != null)
             realNames = gs.realNames;
     }

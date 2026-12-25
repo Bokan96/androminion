@@ -173,7 +173,7 @@
                 android:key="allvibeson"
                 android:title="@string/settings_vibration_on"
                 android:summary="@string/settings_vibration_summary"
-                android:defaultValue="false" />
+                android:defaultValue="true" />
         </PreferenceCategory>
     </PreferenceScreen>
 

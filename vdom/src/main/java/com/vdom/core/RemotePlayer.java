@@ -1098,6 +1098,10 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
         // Now we actually send the event.
         if (event.getPlayer() != null) {
+            boolean isPerson = event.getPlayer() instanceof RemotePlayer;
+            // The next hand means that the turn is over: the cards in play are greyed out and then go
+            if (event.getType() == EventType.NewHand && !isPerson && Game.turnPause > 0 && !restoring && hasJoined)
+                comm.put_ts(new Event(EType.SLEEP).setInteger(Game.turnPause));
             switch (event.getType()) {
                 case CardObtained:
                     sendEvent(status.setType(EType.CARDOBTAINED).setString(playerInt).setInteger(cardToInt(event.getCard())));
@@ -1122,7 +1126,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             }
             if (!restoring && hasJoined)
                 // What people do on this device needs no time to follow, they have just done it
-                comm.put_ts(new Event(EType.SLEEP).setInteger(event.getPlayer() instanceof RemotePlayer ? 100 : Game.pace));
+                comm.put_ts(new Event(EType.SLEEP).setInteger(isPerson ? 100 : Game.pace));
         }
     }
 

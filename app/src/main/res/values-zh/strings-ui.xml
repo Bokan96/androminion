@@ -104,6 +104,9 @@
     <string name="confirmation">确定？</string>
     <string name="confirm_no">算了</string>
     <string name="select_button">选择</string>
+    <string name="your_turn">您的回合</string>
+    <!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->
+    <string name="button_with_card">%1$s：%2$s</string>
     <string name="buy_button">\ \ 购买\ \</string>
     <string name="play_button">\ 打出\</string>
     <string name="discard_button">丢弃</string>
@@ -320,4 +323,4 @@
     <string name="update_damaged">下载的文件已损坏。请重试。</string>
     <string name="update_allow">要更新，请在下一个屏幕上允许 Androminion 安装应用，然后返回。下载会自动开始。</string>
     <string name="update_not_allowed">只有允许安装应用，Androminion 才能自行更新。</string>
-</resources>
+</resources>

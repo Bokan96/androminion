@@ -14,6 +14,9 @@
         <string name="confirmation">Вы уверены?</string>
         <string name="confirm_no">Нет</string>
         <string name="select_button">Выберите</string>
+        <string name="your_turn">Ваш ход</string>
+        <!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->
+        <string name="button_with_card">%1$s: %2$s</string>
         <string name="buy_button">\ \ Купить\ \ </string>
         <string name="play_button">\ Играть\ </string>
         <string name="discard_button">Сбросить</string>

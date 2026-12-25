@@ -38,6 +38,7 @@ import com.mehtank.androminion.ui.CardStylePreference;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.GameOptions;
+import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.SoundEffects;
 
 /**
@@ -224,7 +225,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         setSummary("section_appearance", join(getEntry("theme"), getEntry("viewstyle")));
         setSummary("section_sound", join(
                 prefs.getBoolean("sound_effects", true) ? getString(R.string.settings_sound_on, prefs.getInt("sound_volume", 70)) : getString(R.string.settings_sound_off),
-                getString(prefs.getBoolean("allvibeson", false) ? R.string.settings_vibration_is_on : R.string.settings_vibration_is_off)));
+                getString(HapticFeedback.isOn(requireContext()) ? R.string.settings_vibration_is_on : R.string.settings_vibration_is_off)));
 
         setSummary("section_advanced", getString(GameOptions.isTesting(requireContext()) ? R.string.settings_test_on : R.string.settings_advanced_summary));
     }

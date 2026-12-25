@@ -229,6 +229,9 @@
     <string name="confirmation">Are you sure?</string>
     <string name="confirm_no">No</string>
     <string name="select_button">Select</string>
+    <string name="your_turn">Your turn</string>
+    <!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->
+    <string name="button_with_card">%1$s %2$s</string>
     <string name="buy_button">\ \ Buy\ \ </string>
     <string name="play_button">\ Play\ </string>
     <string name="discard_button">Discard</string>

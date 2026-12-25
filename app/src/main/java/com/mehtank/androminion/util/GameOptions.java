@@ -32,7 +32,10 @@ public class GameOptions {
         List<String> options = new ArrayList<String>();
         options.add("-suppressredundantreactions");
         options.add("-blackmarketcount" + prefs.getString("black_market_count", "25"));
-        options.add("-pace" + getPace(prefs.getString("ai_speed", "normal")));
+        String speed = prefs.getString("ai_speed", "normal");
+        options.add("-pace" + getPace(speed));
+        if (speed.equals("normal"))
+            options.add("-turnpause500"); // the cards of a computer player stay a little before the turn ends
         if (prefs.getBoolean("auto_treasures", false))
             options.add("-autotreasures");
         if (prefs.getBoolean("sort_cards", true))
@@ -54,7 +57,7 @@ public class GameOptions {
 
     /** @return how long every step of a computer player is shown, in milliseconds */
     private static int getPace(String speed) {
-        return speed.equals("slow") ? 400 : speed.equals("fast") ? 10 : 100;
+        return speed.equals("slow") ? 400 : speed.equals("fast") ? 10 : 250;
     }
 
     /** @return whether an option is on that makes games very different from normal ones */

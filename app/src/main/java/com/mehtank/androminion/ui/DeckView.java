@@ -19,8 +19,6 @@ import android.widget.TextView;
 import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.HapticFeedback;
-import com.mehtank.androminion.util.HapticFeedback.AlertType;
 import com.vdom.comms.GameStatus.JourneyTokenState;
 
 public class DeckView extends RelativeLayout implements OnLongClickListener {
@@ -361,7 +359,6 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 
 	@Override
 	public boolean onLongClick(View view) {
-		HapticFeedback.vibrate(getContext(),AlertType.LONGCLICK);
 		
 		TextView textView = new TextView(view.getContext());
 		textView.setPadding(15, 0, 15, 5);
