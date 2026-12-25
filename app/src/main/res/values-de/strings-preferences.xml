@@ -118,6 +118,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">Farbstreifen</string>
 	<string name="type_strip_pref_summary">Die Farbe des Kartentyps, links auf jeder Kachel</string>
+	<string name="moving_cards_pref_title">Karten in Bewegung</string>
+	<string name="moving_cards_pref_summary">Karten gleiten zwischen Hand, Tisch, Nachziehstapel und Müll</string>
 	<string name="wiggle_actions_pref_title">Wackelnde Aktionen</string>
 	<string name="wiggle_actions_pref_summary">Ein kurzes Wackeln, wenn eine Aktionskarte gespielt wird</string>
 	<string name="settings_cards">Karten</string>

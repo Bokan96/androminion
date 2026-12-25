@@ -1,0 +1,632 @@
+package com.mehtank.androminion.ui;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
+import android.widget.GridView;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+
+import com.mehtank.androminion.R;
+import com.vdom.comms.GameStatus;
+
+/**
+ * Cards that glide from where they were to where they are now, when the table shows a new status: from the hand to the
+ * cards in play, from a pile to the player who gained it, to the trash, from the deck into the hand and so on. The game
+ * never waits for them: the table shows the new status at once, only a card that is still on its way is hidden at its
+ * place until it arrives. What glides is a picture of the tile above the whole window, so taps go through it.
+ *
+ * For each status, GameTable calls before(), then changes the table, then after(). That compares the cards that are
+ * still on the screen with the new ones. The cards start with the next frame, when the new ones have their places.
+ */
+class CardFlights {
+    private static final long FLY_MS = 240, SHIFT_MS = 200;
+    /** Between the cards of one hand: those that come, and those that go, which are quicker */
+    private static final long COME_MS = 40, GO_MS = 15, NEW_HAND_MS = 110;
+    /** More cards at once are only confusing: the others are simply there */
+    private static final int MAX_FLIGHTS = 10;
+    /** Computer players at the highest speed: with less time between two steps, their cards don't glide */
+    private static final long TOO_FAST_MS = 60;
+    /** The size of a card in an icon of the top bar or in a player's row, compared to the tile */
+    private static final float SMALL = 0.3f;
+    private static final Interpolator EASE = new PathInterpolator(0.3f, 0f, 0.2f, 1f);
+
+    /** A place in the window, asked for again in every frame, because rows and board can scroll in the meantime */
+    private interface Place {
+        /** @return null if it can't be seen */
+        Rect get();
+    }
+
+    /** A card on the screen before the status changed */
+    private static class Old {
+        final int id;
+        final CardView tile;
+        final Rect place;
+        Bitmap picture;
+
+        Old(CardView tile) {
+            this.tile = tile;
+            this.id = tile.getCard().id;
+            this.place = placeOf(tile);
+            place.offset(Math.round(tile.getTranslationX()), Math.round(tile.getTranslationY()));
+        }
+
+        /** Only as long as the tile still shows the old card, which is until the next layout */
+        Old takePicture() {
+            if (picture == null)
+                picture = pictureOf(tile);
+            return this;
+        }
+    }
+
+    /** A card that will glide */
+    private class Flight {
+        /** The card's picture, or null to take it from the tile at its new place */
+        Bitmap picture;
+        CardView pictureFrom;
+        Place from, to;
+        boolean small, startsSmall;
+        long delay;
+        /** The card's new place: it is hidden there until the card arrives. Null if it doesn't have one. */
+        CardRowView row;
+        int position;
+        Runnable landed;
+
+        private ImageView ghost;
+        private ValueAnimator animator;
+
+        /** The card glides to this place in the row, or to another one if the row changes, see redirect() */
+        Flight into(CardRowView row, int position) {
+            this.row = row;
+            this.position = position;
+            to = () -> {
+                CardView tile = row.getTile(this.position);
+                return tile == null || !row.isShown() ? null : placeOf(tile);
+            };
+            return this;
+        }
+
+        void start() {
+            Rect start = from.get(), end = to.get();
+            CardView tile = row == null ? null : row.getTile(position);
+            if (picture == null && pictureFrom == null)
+                pictureFrom = tile;
+            if (picture == null && pictureFrom != null)
+                picture = pictureOf(pictureFrom);
+            if (start == null || end == null || picture == null) {
+                land();
+                return;
+            }
+            if (row != null)
+                row.hide(position);
+            ghost = new ImageView(top);
+            ghost.setScaleType(ImageView.ScaleType.FIT_XY);
+            ghost.setImageBitmap(picture);
+            ghost.layout(0, 0, picture.getWidth(), picture.getHeight());
+            ghost.setPivotX(0);
+            ghost.setPivotY(0);
+            ghost.setAlpha(0f); // not 0, which would mean ImageView.setAlpha(int)
+            getSky().getOverlay().add(ghost);
+            running.add(this);
+
+            animator = ValueAnimator.ofFloat(0, 1);
+            animator.setDuration(FLY_MS);
+            animator.setStartDelay(delay);
+            animator.setInterpolator(EASE);
+            animator.addUpdateListener(a -> show(start, (Float) a.getAnimatedValue()));
+            animator.addListener(new AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    end();
+                }
+            });
+            if (delay == 0)
+                show(start, 0);
+            animator.start();
+        }
+
+        private void show(Rect start, float part) {
+            Rect end = to.get();
+            if (end == null)
+                end = start;
+            float startWidth = start.width() * (startsSmall ? SMALL : 1), endWidth = end.width() * (small ? SMALL : 1);
+            float width = startWidth + (endWidth - startWidth) * part;
+            float scale = width / picture.getWidth();
+            float x = start.exactCenterX() + (end.exactCenterX() - start.exactCenterX()) * part;
+            float y = start.exactCenterY() + (end.exactCenterY() - start.exactCenterY()) * part;
+            ghost.setScaleX(scale);
+            ghost.setScaleY(scale);
+            ghost.setTranslationX(x - width / 2);
+            ghost.setTranslationY(y - picture.getHeight() * scale / 2);
+            // Out of an icon and into one, the card fades
+            float alpha = 1;
+            if (startsSmall)
+                alpha = Math.min(1, 0.2f + part * 3);
+            if (small)
+                alpha = Math.min(alpha, (1 - part) * 3);
+            ghost.setAlpha(alpha);
+        }
+
+        private void end() {
+            if (!running.remove(this))
+                return;
+            land();
+            getSky().getOverlay().remove(ghost);
+        }
+
+        private void land() {
+            if (row != null)
+                row.reveal(position);
+            if (landed != null)
+                landed.run();
+        }
+    }
+
+    private final Activity top;
+    private final View table;
+    private final CardRowView handRow, playedRow;
+    private final View deck, trash;
+    private final LinearLayout players;
+    private final GridView[] piles;
+    private final Runnable popTrash;
+
+    private final List<Flight> running = new ArrayList<Flight>();
+    /** The cards that glide from the next frame on, with the cards of the hand that move aside for them */
+    private final List<Flight> waiting = new ArrayList<Flight>();
+    private final Map<Integer, Rect> shifts = new HashMap<Integer, Rect>();
+    private long waitingSince;
+
+    /** What was on the screen before the status that comes next, or null if nothing has to glide */
+    private List<Old> oldHand, oldPlayed;
+    private int[] oldOwned, oldTrash;
+    /** The cards that the rows show since the last status, and whose cards are in play */
+    private int[] lastHand = {}, lastPlayed = {};
+    /** The cards of oldPlayed */
+    private int[] shownPlayed = {};
+    private int playedBy;
+    /** Cards in play that went to the trash; they stay in the row, greyed out, until the end of the turn */
+    private final List<Integer> trashedInPlay = new ArrayList<Integer>();
+    private long lastStatus;
+    private boolean quiet;
+
+    /** What players have gained and trashed since the last status: card and player */
+    private final List<int[]> gained = new ArrayList<int[]>(), trashed = new ArrayList<int[]>();
+
+    /**
+     * @param players the rows of the players, in their order
+     * @param piles where the piles are
+     * @param popTrash is called when a card has arrived in the trash
+     */
+    CardFlights(Activity top, View table, CardRowView handRow, CardRowView playedRow, View deck, View trash, LinearLayout players, GridView[] piles, Runnable popTrash) {
+        this.top = top;
+        this.table = table;
+        this.handRow = handRow;
+        this.playedRow = playedRow;
+        this.deck = deck;
+        this.trash = trash;
+        this.players = players;
+        this.piles = piles;
+        this.popTrash = popTrash;
+    }
+
+    /** A player has gained a card; its status comes next */
+    void noteGained(int card, int player) {
+        gained.add(new int[] { card, player });
+    }
+
+    /** A player has trashed a card; its status comes next */
+    void noteTrashed(int card, int player) {
+        trashed.add(new int[] { card, player });
+    }
+
+    /** @return whether a card is about to glide into the trash, which calls popTrash */
+    boolean bringsTrash() {
+        return oldHand != null && !trashed.isEmpty();
+    }
+
+    /** The next status is another person's, or of another game: nothing glides, and what does now stops */
+    void beQuiet() {
+        quiet = true;
+        finish(null);
+    }
+
+    /** Something else comes in front of the table, above which no card may glide */
+    void stop() {
+        waiting.clear();
+        shifts.clear();
+        finish(null);
+    }
+
+    /**
+     * Before the table shows another status
+     * @param on whether cards glide at all
+     * @param owned all cards of the person who looks at the table
+     */
+    void before(boolean on, int[] owned, int[] trashPile) {
+        if (!on || quiet) {
+            finish(null);
+            oldHand = oldPlayed = null;
+            return;
+        }
+        if (oldHand != null && waitingSince != 0)
+            return; // two at once: the screen still shows what was there before the first one
+        oldHand = getOld(handRow);
+        oldPlayed = getOld(playedRow);
+        shownPlayed = new int[oldPlayed.size()];
+        for (int i = 0; i < shownPlayed.length; i++)
+            shownPlayed[i] = oldPlayed.get(i).id;
+        oldOwned = owned;
+        oldTrash = trashPile;
+    }
+
+    private static List<Old> getOld(CardRowView row) {
+        List<Old> old = new ArrayList<Old>();
+        if (row.isShown()) { // a hidden row keeps the tiles of the cards it had
+            for (CardView tile : row.getTiles())
+                old.add(new Old(tile));
+        }
+        return old;
+    }
+
+    /**
+     * After the table has got another status, but before its layout
+     * @param newHand whether the player has discarded the whole hand and drawn another one
+     * @param owned all cards of the person who looks at the table, who is the viewer
+     */
+    void after(GameStatus gs, boolean newHand, int viewer, int[] owned) {
+        int[] hand = plain(gs.myHand), played = plain(gs.playedCards);
+        boolean mine = gs.whoseTurn == viewer;
+        boolean added = startsWith(played, lastPlayed);
+        long now = SystemClock.uptimeMillis();
+        boolean tooFast = !mine && now - lastStatus < TOO_FAST_MS;
+        lastStatus = now;
+        // Cards that glide to a place where there is another card now
+        if (newHand && mine)
+            finish(handRow);
+        else if (!Arrays.equals(hand, lastHand))
+            redirect(lastHand, hand);
+        if (!added)
+            finish(playedRow);
+
+        boolean on = oldHand != null;
+        waiting.clear();
+        shifts.clear();
+        if (on && !tooFast) {
+            plan(gs, hand, played, startsWith(played, shownPlayed), newHand && mine, mine, viewer, owned);
+        } else if (on) {
+            finish(null);
+            if (!trashed.isEmpty())
+                popTrash.run();
+        }
+        if (!waiting.isEmpty() || !shifts.isEmpty())
+            startWithNextFrame(); // the notes are kept until then, for a status that may still come before it
+        else
+            forget();
+        if (!added)
+            trashedInPlay.clear();
+        if (played.length > 0)
+            playedBy = gs.whoseTurn;
+        lastHand = hand;
+        lastPlayed = played;
+        quiet = false;
+    }
+
+    private void forget() {
+        oldHand = oldPlayed = null;
+        gained.clear();
+        trashed.clear();
+    }
+
+    /** The hand has changed while cards were on their way there: they fly on to their new places */
+    private void redirect(int[] before, int[] now) {
+        int[] places = new int[before.length];
+        Arrays.fill(places, -1);
+        for (int i = 0; i < now.length; i++) {
+            for (int j = 0; j < before.length; j++) {
+                if (places[j] < 0 && before[j] == now[i]) {
+                    places[j] = i;
+                    break;
+                }
+            }
+        }
+        Set<Integer> hidden = new HashSet<Integer>();
+        for (Flight flight : new ArrayList<Flight>(running)) {
+            if (flight.row != handRow)
+                continue;
+            int place = flight.position < places.length ? places[flight.position] : -1;
+            if (place < 0) {
+                flight.animator.cancel(); // no longer in the hand
+                continue;
+            }
+            flight.position = place;
+            hidden.add(place);
+        }
+        handRow.hideOnly(hidden);
+    }
+
+    private void plan(GameStatus gs, int[] hand, int[] played, boolean added, boolean newHand, boolean mine, int viewer, int[] owned) {
+        // The cards that have left the hand, and the places of those that have come into it
+        List<Old> gone = new ArrayList<Old>(oldHand);
+        List<Integer> come = new ArrayList<Integer>();
+        boolean moves = hand.length != oldHand.size();
+        for (int i = 0; i < hand.length; i++) {
+            moves = moves || oldHand.get(i).id != hand[i];
+            Old stays = newHand ? null : take(gone, hand[i]);
+            if (stays == null)
+                come.add(i);
+            else
+                shifts.put(i, stays.place);
+        }
+        if (!moves)
+            shifts.clear();
+
+        // Cards that have just been played. A negative number is a card that was already in play, or is played again.
+        List<Old> before = new ArrayList<Old>(oldPlayed);
+        for (int i = 0; i < played.length; i++) {
+            boolean isNew = added ? i >= shownPlayed.length : take(before, played[i]) == null;
+            if (!isNew || gs.playedCards[i] < 0)
+                continue;
+            Old fromHand = mine ? take(gone, played[i]) : null;
+            Flight flight = add(fromHand != null ? at(fromHand.place) : mine ? icon(deck) : player(gs.whoseTurn), null).into(playedRow, i);
+            flight.picture = fromHand == null ? null : fromHand.takePicture().picture;
+            flight.startsSmall = fromHand == null;
+        }
+
+        for (int[] note : trashed) {
+            Old source = note[1] == viewer ? take(gone, note[0]) : null;
+            if (source == null && note[1] == gs.whoseTurn) {
+                source = find(oldPlayed, note[0]);
+                if (source != null)
+                    trashedInPlay.add(note[0]);
+            }
+            Flight flight = add(source != null ? at(source.place) : note[1] == viewer ? icon(deck) : player(note[1]), icon(trash));
+            if (source != null)
+                flight.picture = source.takePicture().picture;
+            else
+                flight.pictureFrom = findPile(note[0]);
+            flight.startsSmall = source == null;
+            flight.small = true;
+            flight.landed = popTrash;
+        }
+
+        for (int[] note : gained) {
+            CardView pile = findPile(note[0]);
+            boolean fromTrash = count(oldTrash, note[0]) > count(gs.trashPile, note[0]);
+            Integer place = null;
+            for (Integer i : come) {
+                if (note[1] == viewer && hand[i] == note[0])
+                    place = i;
+            }
+            come.remove(place);
+            Flight flight = add(fromTrash ? icon(trash) : onBoard(pile), note[1] == viewer ? icon(deck) : player(note[1]));
+            flight.pictureFrom = pile;
+            flight.startsSmall = fromTrash;
+            flight.small = place == null;
+            if (place != null)
+                flight.into(handRow, place);
+        }
+
+        // Discarded cards go to the deck's icon, which stands for all the player's cards. Not a card that was given
+        // away, e.g. with Masquerade.
+        int number = 0;
+        for (Old card : gone) {
+            if (count(owned, card.id) < count(oldOwned, card.id))
+                continue;
+            Flight flight = add(at(card.place), icon(deck));
+            flight.picture = card.takePicture().picture;
+            flight.small = true;
+            flight.delay = GO_MS * number++;
+        }
+        // At the end of the turn, the cards in play go to the player who had it
+        if (!added) {
+            for (Old card : before) {
+                if (trashedInPlay.remove((Integer) card.id))
+                    continue;
+                Flight flight = add(at(card.place), playedBy == viewer ? icon(deck) : player(playedBy));
+                flight.picture = card.takePicture().picture;
+                flight.small = true;
+                flight.delay = GO_MS * number++;
+            }
+        }
+
+        number = 0;
+        for (int i : come) {
+            if (!newHand && count(owned, hand[i]) > count(oldOwned, hand[i]))
+                continue; // from another player
+            Flight flight = add(icon(deck), null).into(handRow, i);
+            flight.startsSmall = true;
+            flight.delay = COME_MS * number++ + (newHand ? NEW_HAND_MS : 0);
+        }
+    }
+
+    private Flight add(Place from, Place to) {
+        Flight flight = new Flight();
+        flight.from = from;
+        flight.to = to;
+        waiting.add(flight);
+        return flight;
+    }
+
+    private void startWithNextFrame() {
+        if (waitingSince != 0)
+            return;
+        waitingSince = SystemClock.uptimeMillis();
+        table.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                table.getViewTreeObserver().removeOnPreDrawListener(this);
+                startWaiting();
+                return true;
+            }
+        });
+        table.invalidate();
+    }
+
+    /** The table has its new layout, but it hasn't been drawn yet */
+    private void startWaiting() {
+        // The app was in the background: that is old news
+        boolean late = SystemClock.uptimeMillis() - waitingSince > 500;
+        List<Flight> flights = new ArrayList<Flight>(waiting);
+        waiting.clear();
+        waitingSince = 0;
+        forget();
+        for (Flight flight : flights) {
+            if (late || running.size() >= MAX_FLIGHTS)
+                flight.land();
+            else
+                flight.start();
+        }
+        for (int i = 0; !shifts.isEmpty() && i < handRow.getTiles().size(); i++) {
+            CardView tile = handRow.getTile(i);
+            Rect old = late || handRow.isHidden(i) ? null : shifts.get(i);
+            int distance = old == null ? 0 : old.left - placeOf(tile).left;
+            if (distance == 0 && tile.getTranslationX() == 0)
+                continue;
+            tile.setTranslationX(distance);
+            tile.animate().translationX(0).setDuration(distance == 0 ? 0 : SHIFT_MS).setInterpolator(EASE).start();
+        }
+        shifts.clear();
+    }
+
+    /** Cards on their way to this row, or all with null, are there at once */
+    void finish(CardRowView row) {
+        for (Flight flight : new ArrayList<Flight>(running)) {
+            if (row == null || flight.row == row)
+                flight.animator.cancel(); // which ends it, see end()
+        }
+    }
+
+    // ------------------------------------------------------------------ places
+
+    /** @return the view above which the cards glide: the whole window, with the top bar */
+    private ViewGroup getSky() {
+        return (ViewGroup) top.getWindow().getDecorView();
+    }
+
+    private static Place at(Rect place) {
+        return () -> place;
+    }
+
+    private static Place onBoard(CardView pile) {
+        return () -> {
+            Rect visible = new Rect();
+            if (pile == null || !pile.isShown() || !pile.getGlobalVisibleRect(visible) || visible.height() < pile.getHeight() / 2)
+                return null; // scrolled out of sight
+            return placeOf(pile);
+        };
+    }
+
+    /** In the middle of an icon, as wide as a card in the hand, see SMALL */
+    private Place icon(View icon) {
+        return () -> icon.isShown() ? around(icon, 0.5f) : null;
+    }
+
+    /** At the end of what a player's row says about them, where the names of the gained cards are */
+    private Place player(int player) {
+        return () -> {
+            View row = players.getChildAt(player);
+            View labels = row == null || !row.isShown() ? null : row.findViewById(R.id.labels);
+            if (labels == null)
+                return null;
+            return labels.getWidth() > 0 ? around(labels, 0.5f) : around(row.findViewById(R.id.name), 1);
+        };
+    }
+
+    /** @param part 0 is the left edge of the view, 1 its right edge */
+    private Rect around(View view, float part) {
+        int[] corner = new int[2];
+        view.getLocationInWindow(corner);
+        int width = handRow.getTileWidth();
+        int x = corner[0] + Math.round(view.getWidth() * part), y = corner[1] + view.getHeight() / 2;
+        return new Rect(x - width / 2, y - width / 2, x - width / 2 + width, y - width / 2 + width);
+    }
+
+    /** @return where the tile belongs, also while it is raised or moves aside */
+    private static Rect placeOf(View tile) {
+        int[] corner = new int[2];
+        tile.getLocationInWindow(corner);
+        int left = corner[0] - Math.round(tile.getTranslationX()), top = corner[1] - Math.round(tile.getTranslationY());
+        return new Rect(left, top, left + tile.getWidth(), top + tile.getHeight());
+    }
+
+    private static Bitmap pictureOf(View tile) {
+        if (tile.getWidth() == 0 || tile.getHeight() == 0)
+            return null;
+        Bitmap picture = Bitmap.createBitmap(tile.getWidth(), tile.getHeight(), Bitmap.Config.ARGB_8888);
+        tile.draw(new Canvas(picture));
+        return picture;
+    }
+
+    private CardView findPile(int card) {
+        for (GridView grid : piles) {
+            for (int i = 0; grid.getVisibility() == View.VISIBLE && i < grid.getChildCount(); i++) {
+                View child = grid.getChildAt(i);
+                if (child instanceof CardView && ((CardView) child).getCard() != null && ((CardView) child).getCard().id == card)
+                    return (CardView) child;
+            }
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------ cards
+
+    /** @return the numbers of the cards; a negative one is a card that is greyed out */
+    private static int[] plain(int[] cards) {
+        int[] plain = cards == null ? new int[0] : cards.clone();
+        for (int i = 0; i < plain.length; i++)
+            plain[i] = Math.abs(plain[i]);
+        return plain;
+    }
+
+    private static boolean startsWith(int[] cards, int[] start) {
+        for (int i = 0; i < start.length; i++) {
+            if (i >= cards.length || cards[i] != start[i])
+                return false;
+        }
+        return true;
+    }
+
+    private static int count(int[] cards, int card) {
+        int count = 0;
+        for (int i = 0; cards != null && i < cards.length; i++) {
+            if (cards[i] == card)
+                count++;
+        }
+        return count;
+    }
+
+    private static Old find(List<Old> cards, int card) {
+        for (int i = cards.size() - 1; i >= 0; i--) {
+            if (cards.get(i).id == card)
+                return cards.get(i);
+        }
+        return null;
+    }
+
+    /** @return the first of these cards, which is taken out of the list, or null if there is none */
+    private static Old take(List<Old> cards, int card) {
+        for (int i = 0; i < cards.size(); i++) {
+            if (cards.get(i).id == card)
+                return cards.remove(i);
+        }
+        return null;
+    }
+}

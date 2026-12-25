@@ -118,6 +118,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">Traka u boji</string>
 	<string name="type_strip_pref_summary">Boja vrste karte, levo na svakoj pločici</string>
+	<string name="moving_cards_pref_title">Karte koje se kreću</string>
+	<string name="moving_cards_pref_summary">Karte klize između ruke, stola, špila i otpada</string>
 	<string name="wiggle_actions_pref_title">Akcije koje se njišu</string>
 	<string name="wiggle_actions_pref_summary">Kratko njihanje kada se odigra karta akcije</string>
 	<string name="settings_cards">Karte</string>

@@ -119,6 +119,12 @@
                 android:title="@string/type_strip_pref_title"
                 android:summary="@string/type_strip_pref_summary"
                 android:defaultValue="true" />
+            <!-- See ui/CardFlights.java -->
+            <SwitchPreferenceCompat
+                android:key="moving_cards"
+                android:title="@string/moving_cards_pref_title"
+                android:summary="@string/moving_cards_pref_summary"
+                android:defaultValue="true" />
             <SwitchPreferenceCompat
                 android:key="wiggle_actions"
                 android:title="@string/wiggle_actions_pref_title"

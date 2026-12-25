@@ -11,6 +11,11 @@ import android.view.ViewGroup;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.HorizontalScrollView;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import com.mehtank.androminion.util.CardGroup;
 
 /**
@@ -40,6 +45,8 @@ public class CardRowView extends HorizontalScrollView {
     private boolean followNewest, wiggleNew;
     /** The cards from this position on are new since the row was last shown, see markNew() */
     private int newFrom = Integer.MAX_VALUE;
+    /** The places of cards that are still on their way here, see CardFlights, and of those that will wiggle */
+    private final Set<Integer> hidden = new HashSet<Integer>(), wiggling = new HashSet<Integer>();
     /** A slow, small wiggle in degrees, see wiggle() */
     private static final float[] WIGGLE = { 0, -3, 3, -2, 1, 0 };
     private static final long WIGGLE_MS = 1000;
@@ -98,6 +105,49 @@ public class CardRowView extends HorizontalScrollView {
         newFrom = Integer.MAX_VALUE;
     }
 
+    /** @return the tiles now on the screen, one for each card in the order of the group, not as they lie in the row */
+    List<CardView> getTiles() {
+        List<CardView> tiles = new ArrayList<CardView>();
+        for (int i = 0; i < row.getChildCount(); i++)
+            tiles.add((CardView) row.getChildAt(i));
+        return tiles;
+    }
+
+    /** @return the tile of the card at this position, or null */
+    CardView getTile(int position) {
+        return (CardView) row.getChildAt(position);
+    }
+
+    int getTileWidth() {
+        return row.tile;
+    }
+
+    /** The card at this position is still on its way: its place stays empty until reveal() */
+    void hide(int position) {
+        hidden.add(position);
+        if (getTile(position) != null)
+            getTile(position).setAlpha(0);
+    }
+
+    boolean isHidden(int position) {
+        return hidden.contains(position);
+    }
+
+    /** The row will get other cards, and those that are still on their way are at these positions then */
+    void hideOnly(Set<Integer> positions) {
+        hidden.clear();
+        hidden.addAll(positions);
+    }
+
+    /** The card has arrived. If it is to wiggle, it does so now. */
+    void reveal(int position) {
+        if (!hidden.remove(position) || getTile(position) == null)
+            return;
+        getTile(position).setAlpha(1);
+        if (wiggling.remove(position))
+            wiggle(getTile(position));
+    }
+
     /** Keeps the height of a card even if there are none, so that nothing jumps. */
     public void keepHeight() {
         row.setMinimumHeight(CardView.getTileHeight(getResources(), cards.getLayout().height));
@@ -132,8 +182,9 @@ public class CardRowView extends HorizontalScrollView {
         for (int i = 0; i < cards.getCount(); i++) {
             View old = row.getChildAt(i);
             final CardView card = (CardView) cards.getView(i, old, row);
+            card.setAlpha(hidden.contains(i) ? 0 : 1);
             if (i >= newFrom && wiggleNew && card.getCard() != null && card.getCard().isAction && CardView.animationsOn(getContext()))
-                post(() -> wiggle(card)); // after the layout, when the card has its size
+                wiggling.add(i);
             if (old == null) {
                 row.addView(card);
                 card.setOnLongClickListener(card); // for screen readers, see CardHold
@@ -147,7 +198,20 @@ public class CardRowView extends HorizontalScrollView {
         if (newFrom < cards.getCount() && followNewest)
             post(this::showNewest); // after the layout, when the new card has its place
         newFrom = Integer.MAX_VALUE;
+        if (!wiggling.isEmpty())
+            post(this::wiggleArrived); // after the layout, when the cards have their size
         row.requestLayout();
+    }
+
+    /** The new Actions wiggle, but those that are still on their way only when they arrive, see reveal() */
+    private void wiggleArrived() {
+        for (int position : new ArrayList<Integer>(wiggling)) {
+            if (hidden.contains(position))
+                continue;
+            wiggling.remove(position);
+            if (getTile(position) != null)
+                wiggle(getTile(position));
+        }
     }
 
     /** Scrolls until the newest card, the last one, is in sight; with identical cards together it can be in the middle */

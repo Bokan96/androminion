@@ -43,6 +43,8 @@
     </string-array>
     <string name="type_strip_pref_title">Kleurstrook</string>
     <string name="type_strip_pref_summary">De kleur van het kaarttype, links op elke tegel</string>
+    <string name="moving_cards_pref_title">Bewegende kaarten</string>
+    <string name="moving_cards_pref_summary">Kaarten glijden tussen je hand, de tafel, je trekstapel en het afval</string>
     <string name="wiggle_actions_pref_title">Wiebelende acties</string>
     <string name="wiggle_actions_pref_summary">Een kort gewiebel als een actiekaart gespeeld wordt</string>
     <string name="settings_cards">Kaarten</string>

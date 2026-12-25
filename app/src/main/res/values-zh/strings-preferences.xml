@@ -116,6 +116,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">颜色条</string>
 	<string name="type_strip_pref_summary">每张卡片左侧显示卡牌类型的颜色</string>
+	<string name="moving_cards_pref_title">卡牌移动</string>
+	<string name="moving_cards_pref_summary">卡牌在手牌、桌面、牌库和废牌堆之间滑动</string>
 	<string name="wiggle_actions_pref_title">行动卡晃动</string>
 	<string name="wiggle_actions_pref_summary">打出行动卡时轻微晃动一下</string>
 	<string name="settings_cards">卡牌</string>

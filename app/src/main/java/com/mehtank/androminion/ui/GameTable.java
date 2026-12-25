@@ -151,6 +151,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     Achievements achievements;
     CardAnimator animator;
+    /** Cards that glide to their new places, see showStatus() */
+    private CardFlights flights;
 
     /** The players' boxes on the game-over screen, see selectFinal() */
     private final ArrayList<FinalView> finalViews = new ArrayList<FinalView>();
@@ -233,6 +235,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** @param people the people who play on this device, the owner first */
     public void setPeople(List<String> people) {
         this.people = new ArrayList<String>(people);
+        flights.beQuiet();
         viewer = Math.max(0, getLonePerson());
         myTurn = playersTurn == viewer;
     }
@@ -253,6 +256,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /** Another person has the device. */
     public void setViewer(String name) {
+        flights.beQuiet(); // nobody may see the last person's cards leave
         for (int i = 0; i < players.getCount(); i++) {
             if (name.equals(getPlayerName(i)))
                 viewer = i;
@@ -539,6 +543,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         closeLogBar = findViewById(R.id.closeLogBar);
         findViewById(R.id.closeLogButton).setOnClickListener(v -> closeLog());
         cardNotice = (CardNotice) findViewById(R.id.cardNotice);
+        flights = new CardFlights(top, this, (CardRowView) findViewById(R.id.handGV), playedGV, deckButton, trashButton, deckStatus,
+                new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV }, () -> pop(trashButton));
 
         arrangeForWidth();
     }
@@ -633,6 +639,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      */
     public void logToggle() {
         boolean open = gameLog.getVisibility() != VISIBLE;
+        flights.stop();
         gameLog.setVisibility(open ? VISIBLE : GONE);
         logButton.setActivated(open);
         if (open)
@@ -733,6 +740,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         for (int i = 0; i < deckStatus.getChildCount(); i++)
             animator.clear(deckStatus.getChildAt(i));
         oldGains.clear();
+        flights.beQuiet();
         this.players.clear();
 
         showRequest("");
@@ -829,7 +837,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /**
      * Shows how many cards you have, see showDeckTotal(), and the trash. An empty one is greyed out and can't be
-     * opened. The trash pops when a card goes in or comes out, but not with the first numbers of a game.
+     * opened. The trash pops when a card goes in or comes out, but not with the first numbers of a game. If the card
+     * glides there, it pops when the card arrives.
      */
     private void setPiles(int[] deck, int[] discard, int[] trash) {
         myDeck = deck;
@@ -837,7 +846,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         trashPile = trash;
         showDeckTotal();
         showPile(trashButton, trash.length, R.string.pile_trash);
-        if (countsShown && trashShown >= 0 && trash.length != trashShown)
+        if (countsShown && trashShown >= 0 && trash.length != trashShown && !flights.bringsTrash())
             pop(trashButton);
         trashShown = trash.length;
     }
@@ -1644,6 +1653,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 won = true;
 
         gameOverShown = true;
+        flights.beQuiet();
         deckStatus.setVisibility(GONE); // the scores are a list of the players, too
         showTitle(top.getString(R.string.GameOver));
         gameOver.setVisibility(VISIBLE);
@@ -1775,7 +1785,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             logStatus(gs, objects, event);
         if (!board || event.isOld || gs.isFinal)
             return;
-        showStatus(gs);
+        showStatus(gs, event.gameEventType == EventType.NewHand);
     }
 
     private void logStatus(GameStatus gs, Object[] objects, Event event) {
@@ -1827,8 +1837,27 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             realNames = gs.realNames;
     }
 
-    /** Shows the cards and the players' counts of a status. */
-    private void showStatus(GameStatus gs) {
+    /** @return whether cards glide to their new places: not while something else is in front of the table */
+    private boolean cardsMove() {
+        return countsShown && CardView.animationsOn(top) && gameLog.getVisibility() != VISIBLE && !top.isCovered() && isShown()
+                && PreferenceManager.getDefaultSharedPreferences(top).getBoolean("moving_cards", true);
+    }
+
+    /** The table gets covered, see GameActivity.ask() */
+    public void stopMovingCards() {
+        flights.stop();
+    }
+
+    private int[] getAllCards(int player) {
+        return player >= 0 && player < allCards.length && allCards[player] != null ? allCards[player] : new int[0];
+    }
+
+    /**
+     * Shows the cards and the players' counts of a status.
+     * @param newHand whether the player has just drawn the hand for the next turn
+     */
+    private void showStatus(GameStatus gs, boolean newHand) {
+        flights.before(cardsMove(), getAllCards(viewer), trashPile);
         for (int i=0; i<players.getCount(); i++) {
         	int color = GameTable.getPlayerTextBackgroundColor(getContext(), i);
         	boolean showColor = hasTokens(i, gs.tokens);
@@ -1945,6 +1974,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setSupplySizes(gs.supplySizes, gs.embargos, gs.pileVpTokens, gs.pileDebtTokens, gs.pileTradeRouteTokens, gs.tokens, gs.perPlayerTokens, countsShown);
         countsShown = true; // not the first numbers after the start or Continue, which come all at once
         setCardStates(top.findViewById(android.R.id.content));
+        flights.after(gs, newHand, viewer, getAllCards(viewer));
     }
 
     /** Plays the sound for something that the player does, or that happens to them. Other players' turns are silent. */
@@ -2066,11 +2096,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 oldGains.get(player).add(c);
             }
         } else if (type == CardAnimator.ShowCardType.TRASHED) {
+            flights.noteTrashed(card, player);
             cardNotice.showTrashed(players.getItem(player).name, c);
             if (isPerson(player))
                 SoundEffects.play(top, SoundEffects.Sound.TRASH);
         } else if (anchor != null) {
             animator.showCard(anchor, c, type, false);
+            if (type == CardAnimator.ShowCardType.OBTAINED && !c.isEvent && !c.isProject)
+                flights.noteGained(card, player);
             if (isPerson(player) && type == CardAnimator.ShowCardType.OBTAINED) {
                 if (c.originalSafeName.equals(boughtCard))
                     boughtCard = null; // the buy had its own sound

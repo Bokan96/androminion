@@ -43,6 +43,8 @@
     </string-array>
     <string name="type_strip_pref_title">Цветная полоса</string>
     <string name="type_strip_pref_summary">Цвет типа карты слева на каждой плитке</string>
+    <string name="moving_cards_pref_title">Движение карт</string>
+    <string name="moving_cards_pref_summary">Карты скользят между рукой, столом, колодой и свалкой</string>
     <string name="wiggle_actions_pref_title">Покачивание действий</string>
     <string name="wiggle_actions_pref_summary">Лёгкое покачивание при розыгрыше карты действия</string>
     <string name="settings_cards">Карты</string>

@@ -118,6 +118,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">Bande de couleur</string>
 	<string name="type_strip_pref_summary">La couleur du type de carte, à gauche de chaque tuile</string>
+	<string name="moving_cards_pref_title">Cartes en mouvement</string>
+	<string name="moving_cards_pref_summary">Les cartes glissent entre votre main, la table, votre deck et le rebut</string>
 	<string name="wiggle_actions_pref_title">Actions qui oscillent</string>
 	<string name="wiggle_actions_pref_summary">Une petite oscillation quand une carte Action est jouée</string>
 	<string name="settings_cards">Cartes</string>

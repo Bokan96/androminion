@@ -118,6 +118,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">Franja de color</string>
 	<string name="type_strip_pref_summary">El color del tipo de carta, a la izquierda de cada casilla</string>
+	<string name="moving_cards_pref_title">Cartas en movimiento</string>
+	<string name="moving_cards_pref_summary">Las cartas se deslizan entre tu mano, la mesa, tu mazo y el desecho</string>
 	<string name="wiggle_actions_pref_title">Acciones que se balancean</string>
 	<string name="wiggle_actions_pref_summary">Un breve balanceo al jugar una carta de Acción</string>
 	<string name="settings_cards">Cartas</string>

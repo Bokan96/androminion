@@ -904,11 +904,17 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			pendingQuestion = question;
 			pendingSeat = seat;
 			((TextView) findViewById(R.id.passDeviceText)).setText(getString(R.string.pass_device, seats.get(seat).name));
+			gt.stopMovingCards();
 			passCover.setVisibility(View.VISIBLE);
 			passCoverShown = SystemClock.uptimeMillis();
 			return;
 		}
 		showQuestion(question);
+	}
+
+	/** @return whether something hides the table: the device goes to another person, or the game is still loading */
+	public boolean isCovered() {
+		return passCover.getVisibility() == View.VISIBLE || splash != null && splash.getVisibility() == View.VISIBLE;
 	}
 
 	private void showQuestion(Event e) {

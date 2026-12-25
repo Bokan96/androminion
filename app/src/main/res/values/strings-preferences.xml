@@ -118,6 +118,8 @@
 	</string-array>
 	<string name="type_strip_pref_title">Color strip</string>
 	<string name="type_strip_pref_summary">The color of the card type, on the left of each tile</string>
+	<string name="moving_cards_pref_title">Moving cards</string>
+	<string name="moving_cards_pref_summary">Cards glide between your hand, the table, your deck and the trash</string>
 	<string name="wiggle_actions_pref_title">Wiggling Actions</string>
 	<string name="wiggle_actions_pref_summary">A short wiggle when an Action card is played</string>
 	<string name="settings_cards">Cards</string>
