@@ -4,6 +4,8 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
@@ -83,6 +85,11 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	private int accentColor;
 	private int stashColor;
 
+	/** The tint of a row: strong enough to tell the players apart, light enough for the text on it */
+	private static final int TINT_ALPHA = 0x30;
+	private static final int TINT_CORNER_DP = 5, TINT_GAP_DP = 1, TINT_PADDING_DP = 6;
+	private int tint = Color.TRANSPARENT;
+
 	private boolean showCardCounts = true;
 	private boolean showVp = false;
 
@@ -147,6 +154,20 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		this.ownRow = own;
 	}
 
+	/** @param color the player's colour, of which the row gets a light tint */
+	public void setTint(int color) {
+		if (color == tint)
+			return;
+		tint = color;
+		float density = getResources().getDisplayMetrics().density;
+		GradientDrawable background = new GradientDrawable();
+		background.setColor(Color.argb(TINT_ALPHA, Color.red(color), Color.green(color), Color.blue(color)));
+		background.setCornerRadius(TINT_CORNER_DP * density);
+		int gap = Math.round(TINT_GAP_DP * density), padding = Math.round(TINT_PADDING_DP * density);
+		setBackground(new InsetDrawable(background, 0, gap, 0, gap));
+		setPadding(padding, gap, padding, gap); // the background has set its own
+	}
+
 	public void set(String nameStr, int turns, int deckSize, boolean stashOnDeck, int handSize, int stashesInHand, int numCards, int vp, 
 			int pt, int vt, int dt, int gct, int villagers,
 			boolean minusOneCoinTokenOn, boolean minusOneCardTokenOn, JourneyTokenState journeyTokenState, 
@@ -180,8 +201,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		this.numCoinTokens = gct;
 		this.numVillagerTokens = villagers;
 		this.isCurrentTurn = highlight;
-		String txt = nameStr + getContext().getString(R.string.turn_header) + turns;
-		name.setText(txt);
+		name.setText(nameStr);
 		name.setTypeface(highlight ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
 		name.setTextColor(highlight && !showColor ? accentColor : textColor);
 		if (showColor) {

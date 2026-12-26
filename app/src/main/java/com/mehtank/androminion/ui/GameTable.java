@@ -102,6 +102,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private int[] lastPlayed = new int[0];
     /** The number of cards in the trash that the top bar shows, -1 before the first status; see setPiles() */
     private int trashShown = -1;
+    /** The player whose deck and discard pile were shown last: another person's numbers are no reason for a pop */
+    private int pilesOf = -1;
     /** The piles' numbers have been shown once since the start or Continue: from then on a lower one animates */
     private boolean countsShown;
     /** The empty supply piles and how many of them end the game, see getEndWarning() */
@@ -557,7 +559,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         findViewById(R.id.closeLogButton).setOnClickListener(v -> closeLog());
         cardNotice = (CardNotice) findViewById(R.id.cardNotice);
         flights = new CardFlights(top, this, (CardRowView) findViewById(R.id.handGV), playedGV, deckButton, trashButton, deckStatus,
-                new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV }, () -> pop(trashButton));
+                new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV },
+                () -> pop(deckButton), () -> pop(trashButton));
 
         arrangeForWidth();
     }
@@ -852,10 +855,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /**
      * Shows how many cards you have, see showDeckTotal(), and the trash. An empty one is greyed out and can't be
-     * opened. The trash pops when a card goes in or comes out, but not with the first numbers of a game. If the card
-     * glides there, it pops when the card arrives.
+     * opened. The trash pops when a card goes in or comes out, and your cards when you draw, discard or gain some, but
+     * not with the first numbers of a game. If the card glides there, the icon pops when the card arrives.
      */
     private void setPiles(int[] deck, int[] discard, int[] trash) {
+        boolean moved = deck.length != myDeck.length || discard.length != myDiscard.length;
+        if (countsShown && moved && pilesOf == viewer && !flights.bringsGain(viewer))
+            pop(deckButton);
+        pilesOf = viewer;
         myDeck = deck;
         myDiscard = discard;
         trashPile = trash;

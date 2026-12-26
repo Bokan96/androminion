@@ -5,7 +5,7 @@
 Cards that move, clearer questions and sharper pictures.
 
 ### Added
-- **Cards that move:** a card glides from your hand to the cards in play, from its pile to your deck icon when you buy or gain it, to the trash icon when it is trashed, and from the deck into your hand; other players' cards come from and go to their row. It takes about 0.2 s and never delays the game: a tap goes through, and cards still on their way follow a changed hand. "Moving cards" under Cards in the Appearance settings turns it off.
+- **Cards that move:** a card glides from your hand to the cards in play, from its pile to your deck icon when you buy or gain it, and to the trash icon when it is trashed; other players' cards come from and go to their row. Cards you draw come into your hand from the right side of the screen, and cards you discard leave to the left; the deck icon only pops. It takes about 0.2 s and never delays the game: a tap goes through, and cards still on their way follow a changed hand. "Moving cards" under Cards in the Appearance settings turns it off.
 - **"Your turn"** shows for a second over the board when your turn begins; not on an extra turn, nor when several people share the phone.
 - **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
@@ -14,6 +14,7 @@ Cards that move, clearer questions and sharper pictures.
   - The card that a question is about, e.g. the one Library or Scrying Pool revealed, is shown next to the answers; holding it shows its details.
   - The cards in play stay in sight above the question.
   - Taps in the first 0.3 s don't count, as the question can open under a finger that is still tapping.
+- **Each player has a colour:** a light tint of their row, the same colour as in the log and in the graph after a game. The row no longer says which turn it is; holding it does, and so does the log.
 - **The button names the card:** "Buy Village" or "Play Smithy" when one card is picked.
 - **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
 - **Vibration** is short and soft, with the effects of the system, and on at first for new installations.

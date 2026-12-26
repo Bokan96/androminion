@@ -5,7 +5,7 @@
 
     <include layout="@layout/view_turnbar" />
 
-    <!-- One row per player, see view_deck.xml -->
+    <!-- One row per player, see view_deck.xml. With a row's own padding, its text is at margin_supply. -->
 
     <LinearLayout
         android:id="@+id/deckStatus"
@@ -14,8 +14,8 @@
         android:background="?attr/panelColor"
         android:orientation="vertical"
         android:paddingBottom="6dp"
-        android:paddingLeft="@dimen/margin_supply"
-        android:paddingRight="@dimen/margin_supply"
+        android:paddingLeft="2dp"
+        android:paddingRight="2dp"
         android:paddingTop="2dp" />
 
     <!-- Attacks and states that matter this turn -->

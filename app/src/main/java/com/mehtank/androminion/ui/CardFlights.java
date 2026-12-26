@@ -2,6 +2,7 @@ package com.mehtank.androminion.ui;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -30,7 +31,8 @@ import com.vdom.comms.GameStatus;
 
 /**
  * Cards that glide from where they were to where they are now, when the table shows a new status: from the hand to the
- * cards in play, from a pile to the player who gained it, to the trash, from the deck into the hand and so on. The game
+ * cards in play, from a pile to the player who gained it, to the trash and so on. Drawn cards come into the hand from the
+ * right side of the screen, and discarded ones leave to the left; the deck's icon only pops, see GameTable. The game
  * never waits for them: the table shows the new status at once, only a card that is still on its way is hidden at its
  * place until it arrives. What glides is a picture of the tile above the whole window, so taps go through it.
  *
@@ -42,7 +44,7 @@ class CardFlights {
     /** Between the cards of one hand: those that come, and those that go, which are quicker */
     private static final long COME_MS = 40, GO_MS = 15, NEW_HAND_MS = 110;
     /** More cards at once are only confusing: the others are simply there */
-    private static final int MAX_FLIGHTS = 10;
+    private static final int MAX_FLIGHTS = 16;
     /** Computer players at the highest speed: with less time between two steps, their cards don't glide */
     private static final long TOO_FAST_MS = 60;
     /** The size of a card in an icon of the top bar or in a player's row, compared to the tile */
@@ -186,7 +188,7 @@ class CardFlights {
     private final View deck, trash;
     private final LinearLayout players;
     private final GridView[] piles;
-    private final Runnable popTrash;
+    private final Runnable popDeck, popTrash;
 
     private final List<Flight> running = new ArrayList<Flight>();
     /** The cards that glide from the next frame on, with the cards of the hand that move aside for them */
@@ -213,9 +215,11 @@ class CardFlights {
     /**
      * @param players the rows of the players, in their order
      * @param piles where the piles are
+     * @param popDeck is called when a gained card has arrived at the deck's icon
      * @param popTrash is called when a card has arrived in the trash
      */
-    CardFlights(Activity top, View table, CardRowView handRow, CardRowView playedRow, View deck, View trash, LinearLayout players, GridView[] piles, Runnable popTrash) {
+    CardFlights(Activity top, View table, CardRowView handRow, CardRowView playedRow, View deck, View trash, LinearLayout players, GridView[] piles,
+            Runnable popDeck, Runnable popTrash) {
         this.top = top;
         this.table = table;
         this.handRow = handRow;
@@ -224,6 +228,7 @@ class CardFlights {
         this.trash = trash;
         this.players = players;
         this.piles = piles;
+        this.popDeck = popDeck;
         this.popTrash = popTrash;
     }
 
@@ -240,6 +245,19 @@ class CardFlights {
     /** @return whether a card is about to glide into the trash, which calls popTrash */
     boolean bringsTrash() {
         return oldHand != null && !trashed.isEmpty();
+    }
+
+    /** @return whether a card that this player has gained will arrive at the deck's icon, which calls popDeck */
+    boolean bringsGain(int player) {
+        for (Flight flight : running) {
+            if (flight.landed == popDeck)
+                return true;
+        }
+        for (int[] note : gained) {
+            if (oldHand != null && note[1] == player)
+                return true;
+        }
+        return false;
     }
 
     /** The next status is another person's, or of another game: nothing glides, and what does now stops */
@@ -315,6 +333,8 @@ class CardFlights {
             finish(null);
             if (!trashed.isEmpty())
                 popTrash.run();
+            if (bringsGain(viewer))
+                popDeck.run();
         }
         if (!waiting.isEmpty() || !shifts.isEmpty())
             startWithNextFrame(); // the notes are kept until then, for a status that may still come before it
@@ -385,9 +405,13 @@ class CardFlights {
             if (!isNew || gs.playedCards[i] < 0)
                 continue;
             Old fromHand = mine ? take(gone, played[i]) : null;
-            Flight flight = add(fromHand != null ? at(fromHand.place) : mine ? icon(deck) : player(gs.whoseTurn), null).into(playedRow, i);
-            flight.picture = fromHand == null ? null : fromHand.takePicture().picture;
-            flight.startsSmall = fromHand == null;
+            Flight flight = add(fromHand != null ? at(fromHand.place) : player(gs.whoseTurn), null).into(playedRow, i);
+            if (fromHand != null)
+                flight.picture = fromHand.takePicture().picture;
+            else if (mine)
+                flight.from = beside(flight.to, true); // e.g. from the deck
+            else
+                flight.startsSmall = true;
         }
 
         for (int[] note : trashed) {
@@ -422,27 +446,27 @@ class CardFlights {
             flight.small = place == null;
             if (place != null)
                 flight.into(handRow, place);
+            else if (note[1] == viewer)
+                flight.landed = popDeck;
         }
 
-        // Discarded cards go to the deck's icon, which stands for all the player's cards. Not a card that was given
-        // away, e.g. with Masquerade.
+        // Discarded cards leave the screen. Not a card that was given away, e.g. with Masquerade.
         int number = 0;
         for (Old card : gone) {
             if (count(owned, card.id) < count(oldOwned, card.id))
                 continue;
-            Flight flight = add(at(card.place), icon(deck));
+            Flight flight = add(at(card.place), beside(at(card.place), false));
             flight.picture = card.takePicture().picture;
-            flight.small = true;
             flight.delay = GO_MS * number++;
         }
-        // At the end of the turn, the cards in play go to the player who had it
+        // At the end of the turn, so do the cards in play, but another player's go to that player's row
         if (!added) {
             for (Old card : before) {
                 if (trashedInPlay.remove((Integer) card.id))
                     continue;
-                Flight flight = add(at(card.place), playedBy == viewer ? icon(deck) : player(playedBy));
+                Flight flight = add(at(card.place), playedBy == viewer ? beside(at(card.place), false) : player(playedBy));
                 flight.picture = card.takePicture().picture;
-                flight.small = true;
+                flight.small = playedBy != viewer;
                 flight.delay = GO_MS * number++;
             }
         }
@@ -451,10 +475,11 @@ class CardFlights {
         for (int i : come) {
             if (!newHand && count(owned, hand[i]) > count(oldOwned, hand[i]))
                 continue; // from another player
-            Flight flight = add(icon(deck), null).into(handRow, i);
-            flight.startsSmall = true;
+            Flight flight = add(null, null).into(handRow, i);
+            flight.from = beside(flight.to, true);
             flight.delay = COME_MS * number++ + (newHand ? NEW_HAND_MS : 0);
         }
+        Collections.rotate(waiting, number); // these first, because only MAX_FLIGHTS cards glide at once
     }
 
     private Flight add(Place from, Place to) {
@@ -531,6 +556,18 @@ class CardFlights {
             if (pile == null || !pile.isShown() || !pile.getGlobalVisibleRect(visible) || visible.height() < pile.getHeight() / 2)
                 return null; // scrolled out of sight
             return placeOf(pile);
+        };
+    }
+
+    /** Just outside the screen, at the height of another place */
+    private Place beside(Place place, boolean right) {
+        return () -> {
+            Rect there = place.get();
+            if (there == null)
+                return null;
+            Rect outside = new Rect(there);
+            outside.offsetTo(right ? getSky().getWidth() : -there.width(), there.top);
+            return outside;
         };
     }
 

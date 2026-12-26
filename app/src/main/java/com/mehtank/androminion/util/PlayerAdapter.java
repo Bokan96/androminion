@@ -10,6 +10,7 @@ import android.widget.ArrayAdapter;
 import android.widget.LinearLayout;
 
 import com.mehtank.androminion.ui.DeckView;
+import com.mehtank.androminion.ui.GameTable;
 
 public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 	private static final String TAG = "PlayerAdapter";
@@ -63,6 +64,7 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 				rowClickListener.onRowClick(player);
 		});
 		dv.setRow(ps.isViewer);
+		dv.setTint(GameTable.getPlayerColor(getContext().getResources(), pos));
 		dv.set(ps.name, ps.turns, ps.deckSize, ps.stashOnDeck, ps.handSize, ps.stashesInHand, ps.numCards, ps.vp, ps.pt, ps.vt, ps.dt, ps.gct, ps.villagers, 
 				ps.minusOneCoinTokenOn, ps.minusOneCardTokenOn, ps.journeyToken,
 				ps.hasDeluded, ps.hasEnvious, ps.hasLostInTheWoods, ps.hasMiserable, ps.hasTwiceMiserable,
