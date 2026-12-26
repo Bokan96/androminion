@@ -239,13 +239,9 @@ public class CardImplSeaside extends CardImpl {
                         }
                     }
                     
-                    GameEvent event = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
-                    event.setPlayer(player);
-                    
                     for (int i = cards.length - 1; i >= 0; i--) {
                         cards[i] = player.hand.take(cards[i]);
-                        player.putOnTopOfDeck(cards[i]);
-                        context.game.broadcastEvent(event);
+                        player.putOnTopOfDeckSecretly(cards[i], context);
                     }
                 }
             }
@@ -360,6 +356,11 @@ public class CardImplSeaside extends CardImpl {
             Card draw = game.draw(context, Cards.nativeVillage, 1);
             if (draw != null) {
                 currentPlayer.nativeVillage.add(draw);
+                GameEvent event = new GameEvent(GameEvent.EventType.CardSetAsidePrivate, context);
+                event.card = draw;
+                event.responsible = this;
+                event.setPrivate(true);
+                game.broadcastEvent(event);
                 Util.sensitiveDebug(currentPlayer, "Added to Native Village:" + draw.getName(), true);
             }
         }

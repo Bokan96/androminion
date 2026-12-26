@@ -626,12 +626,7 @@ public class CardImplNocturne extends CardImpl {
 			Util.playerError(player, "Haunting put back card error, putting back first card");
 			card = player.hand.get(0);
 		}
-		player.putOnTopOfDeck(player.hand.removeCard(card));
-		GameEvent topDeckEvent = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
-		topDeckEvent.card = card;
-		topDeckEvent.setPlayer(player);
-		topDeckEvent.setPrivate(true);
-		game.broadcastEvent(topDeckEvent);		
+		player.putOnTopOfDeckSecretly(player.hand.removeCard(card), context);
     }
 	
 	private void idol(Game game, MoveContext context, Player currentPlayer) {
@@ -1164,9 +1159,7 @@ public class CardImplNocturne extends CardImpl {
         	int idx = player.discard.indexOf(card);
             if (idx >= 0) {
             	card = player.discard.remove(idx);
-            	player.putOnTopOfDeck(card);
-            	GameEvent event = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
-                game.broadcastEvent(event);
+            	player.putOnTopOfDeckSecretly(card, context);
             } else {
             	Util.playerError(player, "The Moon's Gift card not in discard, ignoring.");
             }
@@ -1481,7 +1474,7 @@ public class CardImplNocturne extends CardImpl {
         if (discard) {
             player.discard(card, this, context);
         } else {
-            player.putOnTopOfDeck(card, context, true);
+            player.putOnTopOfDeckSecretly(card, context); // the player has only looked at it
         }
 	}
 }

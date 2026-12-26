@@ -393,6 +393,12 @@ public class Strings {
             return statusText;
         }
 
+        // A card that one player passed to another: no line where several people see the log, see RemotePlayer.isSharedScreen()
+        if (event.gameEventType == GameEvent.EventType.CardPassed || event.gameEventType == GameEvent.EventType.CardObtained) {
+            return event.c == null ? null : statusText + format(event.gameEventType == GameEvent.EventType.CardPassed
+                    ? R.string.card_passed_to : R.string.card_gained_from, getCardName(event.c), extras[3]);
+        }
+
         // The first part of the text tells us what kind of event we're dealing with.
         if (event.gameEventType == GameEvent.EventType.BuyingCard) {
             statusText += format(R.string.BuyingCard, getCardName(event.c));
@@ -447,7 +453,9 @@ public class Strings {
         	statusText += format(R.string.CardSetAside, getCardName(event.c), cardResponsible);
         } else if (event.gameEventType == GameEvent.EventType.CardSetAsidePrivate) {
         	String cardResponsible = getCardName((Card)extras[3]); // card doing the setting aside
-            statusText += format(R.string.CardSetAsidePrivate, cardResponsible);
+            // Only the player who set it aside knows which card it is
+            statusText += event.c != null ? format(R.string.CardSetAside, getCardName(event.c), cardResponsible)
+                    : format(R.string.CardSetAsidePrivate, cardResponsible);
         } else if (event.gameEventType == GameEvent.EventType.CardSetAsideOnTavernMat) {
             statusText += getString(R.string.CardSetAsideOnTavernMat);
         } else if (event.gameEventType == GameEvent.EventType.CallingCard) {

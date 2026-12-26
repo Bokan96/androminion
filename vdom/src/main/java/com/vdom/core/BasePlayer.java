@@ -232,7 +232,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
                    }
                }
                if (card.getKind() == Cards.Kind.PhilosophersStone) {
-                   coin += (context.player.getDeckSize() + context.player.getDiscardSize()) / 5;
+                   coin += context.player.getPhilosophersStoneCoins();
                }
                if (card.getKind() == Cards.Kind.Bank) {
                    bankcount++;

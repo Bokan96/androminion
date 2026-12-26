@@ -23,6 +23,9 @@ Cards that move, clearer questions and sharper pictures.
   - Taps in the first 0.3 s don't count, as the question can open under a finger that is still tapping.
 - **Each player has a colour:** a light tint of their row, the same colour as in the log and in the graph after a game. The row no longer says which turn it is; holding it does, and so does the log.
 - **The button names the card:** "Buy Village" or "Play Smithy" when one card is picked.
+- **The log says who passed a card:** with Masquerade, "Estate gained from Drew" and "Copper passed to Drew", only on the phones of the two players who know the card.
+- **Secret cards in the log:** a card that goes onto the deck or aside unseen is named only for the player who moved it, e.g. with Courtyard, Haven or Native Village; the others only read that it happened. Several of these had no line before, or none with a name. On a phone that several people share, no such card is named.
+- **Philosopher's Stone** shows on its coin how much it gives now in your hand, and what it gave when it was played.
 - **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
 - **Vibration** is short and soft, with the effects of the system, and on at first for new installations.
 - **Computer players at Normal speed** take 0.25 s for each step instead of 0.1 s, and their cards stay on the table for half a second at the end of their turn. Slow and Fast are as before.
@@ -31,6 +34,9 @@ Cards that move, clearer questions and sharper pictures.
 - **The main menu has a picture of a card behind the logo**, which moves very slowly and fades into another one from time to time (`ui/MenuArtView.java`); without bundled pictures the menu is as before. The shield is now a drawing (`logo_shield.xml`) and sharp at every size, also at the start and in About. On large screens the menu's column is wider.
 - **Sharper pictures** of the basic cards, Base, Intrigue and Alchemy: 86 cards cut from larger sheets instead of the old pictures made larger by AI. The pictures are not in this repository.
 - **The small pictures of the basic cards** show a slightly lower part of the card, so that the number stays out of them also on newer pictures. `tools/transparent_card_edges.py --no-text` is for pictures without a text at the bottom.
+
+### Fixed
+- **Cards that the others shouldn't see:** the log named the card that Zombie Spy and Mandarin put onto the deck to everyone, and in a network game the cards set aside with Archive were shown on the other phones during that player's turn.
 
 ## 11.4b (2026-12-23)
 

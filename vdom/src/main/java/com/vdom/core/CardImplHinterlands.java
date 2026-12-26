@@ -496,9 +496,8 @@ public class CardImplHinterlands extends CardImpl {
                 toTopOfDeck = Util.randomCard(currentPlayer.hand);
             }
 
-            currentPlayer.reveal(toTopOfDeck, this, context);
             toTopOfDeck = currentPlayer.hand.take(toTopOfDeck);
-            currentPlayer.putOnTopOfDeck(toTopOfDeck);
+            currentPlayer.putOnTopOfDeckSecretly(toTopOfDeck, context);
         }
     }
 

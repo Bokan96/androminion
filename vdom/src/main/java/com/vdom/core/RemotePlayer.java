@@ -53,6 +53,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     private ArrayList<Card> playedCardsUi = new ArrayList<Card>();
     private ArrayList<Boolean> playedCardsUiNew = new ArrayList<Boolean>();
+    /** See GameStatus.playedCoins */
+    private ArrayList<Integer> playedCardsUiCoins = new ArrayList<Integer>();
 
     private boolean hasJoined = false;
     private Object hasJoinedMonitor;
@@ -407,6 +409,11 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         return result;
     }
 
+    /** @return the coins that this card gives if the player plays it now, or -1 if it always gives the same, see GameStatus.handCoins */
+    private static int getCoinsNow(Card card, Player player) {
+        return card != null && card.equals(Cards.philosophersStone) ? player.getPhilosophersStoneCoins() : -1;
+    }
+
     public Event fullStatusPacket(MoveContext context, Player player, boolean isFinal) {
         if (player == null)
             player = context.getPlayer();
@@ -450,7 +457,12 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         }
 
         // show opponent hand if possessed
-        CardList shownHand = (player.isPossessed() || player.isControlled()) ? player.getHand() : getHand();
+        Player shownPlayer = (player.isPossessed() || player.isControlled()) ? player : this;
+        CardList shownHand = shownPlayer.getHand();
+        Card[] handCards = Game.sortCards ? shownHand.sort(new Util.CardHandComparator()) : shownHand.toArray();
+        int[] handCoins = new int[handCards.length];
+        for (int i = 0; i < handCards.length; i++)
+            handCoins[i] = getCoinsNow(handCards[i], shownPlayer);
 
         // ArrayList<Card> playedCards = context.getPlayedCards();
 
@@ -564,10 +576,12 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         matchToCardsInPlay(context, playedCardsUi, playedCardsUiNew);
 
         int[] playedArray = new int[playedCardsUi.size()];
+        int[] playedCoins = new int[playedCardsUi.size()];
         for (int i = 0; i < playedCardsUi.size(); i++) {
             Card c = playedCardsUi.get(i);
             boolean newcard = playedCardsUiNew.get(i).booleanValue();
             playedArray[i] = (cardToInt(c) * (newcard ? 1 : -1));
+            playedCoins[i] = playedCardsUiCoins.get(i);
         }
         
         ArrayList<Card> princeStuff = new ArrayList<Card>();
@@ -590,8 +604,10 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setTokens(tokens)
                 .setPerPlayerTokens(perPlayerTokens)
                 .setCosts(costs)
-                .setHand(cardArrToIntArr(Game.sortCards ? shownHand.sort(new Util.CardHandComparator()) : shownHand.toArray()))
+                .setHand(cardArrToIntArr(handCards))
+                .setHandCoins(handCoins)
                 .setPlayedCards(playedArray)
+                .setPlayedCoins(playedCoins)
                 .setCurPlayer(curPlayerIndex)
                 .setCurName(player.getPlayerName(!isFinal && Game.maskPlayerNames))
                 .setRealNames(realNames)
@@ -633,7 +649,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setIsland(cardArrToIntArr(player.getIsland().toArray()))
                 .setVillage(player.equals(this) ? cardArrToIntArr(player.getNativeVillage().toArray()) : new int[0]/*show empty Village*/)
                 .setInheritance(player.inheritance == null ? -1 : cardToInt(player.inheritance))
-                .setArchive(getSetAsideColumnCardInts(player.archive, Cards.archive))
+                .setArchive(player.equals(this) ? getSetAsideColumnCardInts(player.archive, Cards.archive) : new int[0]/*face down*/)
                 .setCrypt(getSetAsideColumnCardInts(player.crypt, Cards.crypt))
                 .setBlackMarket(arrayListToIntArr(player.game.GetBlackMarketPile()))
                 .setTrash(arrayListToIntArr(player.game.GetTrashPile()))
@@ -997,7 +1013,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                     quit("Join timed out");
             }
             whenStarted = System.currentTimeMillis();
-            playedCardsUi.clear();
+            clearPlayedCards();
             gameOver = false;
 
             // Only send the event if its the first game starting, which doesn't include the player
@@ -1010,14 +1026,12 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             curPlayer = event.getPlayer();
             curContext = context;
             newTurn = true;
-            playedCardsUi.clear();
-            playedCardsUiNew.clear();
+            clearPlayedCards();
             extras.add(game.swampHagAttacks(event.getPlayer()));
             extras.add(game.hauntedWoodsAttacks(event.getPlayer()));
             extras.add(game.enchantressAttacks(event.getPlayer()));
         } else if (event.getType() == EventType.TurnEnd) {
-            playedCardsUi.clear();
-            playedCardsUiNew.clear();
+            clearPlayedCards();
             
             int islandSize = event.player.island.size();
             extras.add(islandSize);
@@ -1030,6 +1044,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 event.getType() == EventType.UsedWay) {
             playedCardsUi.add(event.getCard());
             playedCardsUiNew.add(event.newCard);
+            playedCardsUiCoins.add(getCoinsNow(event.getCard(), event.getPlayer()));
         } else if (event.getType() == EventType.GameOver) {
             curPlayer = event.getPlayer();
             curContext = context;
@@ -1069,6 +1084,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         		event.getType() == EventType.CardExiled || 
         		event.getType() == EventType.CardSetAsidePrivate) {
             extras.add(event.responsible);
+        } else if (event.otherPlayer != null) {
+            extras.add(event.otherPlayer.getPlayerName());
         } else if (event.getType() == EventType.MountainPassWinner) {
         	extras.add(event.getAmount());
         	if (event.getPlayer() != null) {
@@ -1084,7 +1101,9 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             extras.add(coin);
         }
         
-        boolean sendCard = (event.isCardPrivate() && event.getPlayer() != null && event.getPlayer() == this && !isSharedScreen()) || !event.isCardPrivate();
+        // During Possession, whoever plays the turn for a player knows what that player knows
+        boolean sendCard = !event.isCardPrivate()
+                || event.getPlayer() != null && (event.getPlayer() == this || event.getPlayer().controlPlayer == this) && !isSharedScreen();
         // We need to wait until this point to actually create the event, because the logic above
         // modified some of these variables.
         MoveContext statusContext = curContext == null ? context : curContext;
@@ -1104,6 +1123,10 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 comm.put_ts(new Event(EType.SLEEP).setInteger(Game.turnPause));
             switch (event.getType()) {
                 case CardObtained:
+                    if (event.otherPlayer != null) {
+                        sendEvent(status); // passed from hand to hand, not gained
+                        break;
+                    }
                     sendEvent(status.setType(EType.CARDOBTAINED).setString(playerInt).setInteger(cardToInt(event.getCard())));
 
                     break;
@@ -1128,6 +1151,12 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 // What people do on this device needs no time to follow, they have just done it
                 comm.put_ts(new Event(EType.SLEEP).setInteger(isPerson ? 100 : Game.pace));
         }
+    }
+
+    private void clearPlayedCards() {
+        playedCardsUi.clear();
+        playedCardsUiNew.clear();
+        playedCardsUiCoins.clear();
     }
 
     private boolean isPlayersTurn(GameEvent event) {

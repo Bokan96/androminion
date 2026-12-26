@@ -9,6 +9,8 @@
 	
 	<!-- Game table -->
 	<string name="obtained">%1$s gepakt</string>
+	<string name="card_gained_from">%1$s gekregen van %2$s</string>
+	<string name="card_passed_to">%1$s doorgegeven aan %2$s</string>
 	<string name="trashed">%1$s vernietigd</string>
 	<string name="revealed">%1$s getoond</string>
 	<string name="confirmation">Weet je het zeker?</string>

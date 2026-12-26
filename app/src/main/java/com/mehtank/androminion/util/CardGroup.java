@@ -154,7 +154,13 @@ public class CardGroup extends BaseAdapter {
     }
 
     public void addCard(MyCard c, boolean state) {
+        addCard(c, state, -1);
+    }
+
+    /** @param coins what the card gives now, see CardState.coins */
+    public void addCard(MyCard c, boolean state, int coins) {
         CardState ci = new CardState(c, false, "", -1, !state);
+        ci.coins = coins;
         ci.onTable = onTable;
         if (onTable || sorted) { // sort cards that are on the table
             int i = 0;

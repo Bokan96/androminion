@@ -47,6 +47,8 @@
 		* Each player has a color <br>
 		* Questions have clear buttons and show the card they are about <br>
 		* The turns of computer players are easier to follow <br>
+		* The log tells you, and only you, who passed you a card <br>
+		* Philosopher\'s Stone shows how many coins it gives <br>
 		<b>Look</b> <br>
 		* Card pictures and a sharp logo in the main menu <br>
 		* Sharper pictures of the basic cards, Base, Intrigue and Alchemy <br>
@@ -236,6 +238,8 @@
     <string name="toast_mountainPassWinner">Mountain Pass: Highest bid is %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Mountain Pass: No bids</string>
     <string name="obtained">%1$s gained</string>
+    <string name="card_gained_from">%1$s gained from %2$s</string>
+    <string name="card_passed_to">%1$s passed to %2$s</string>
     <string name="eventBought">%1$s bought</string>
     <string name="trashed">%1$s trashed</string>
     <string name="revealed">%1$s revealed</string>

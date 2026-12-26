@@ -31,7 +31,7 @@ public class CardImplAlchemy extends CardImpl {
             golem(game, context, currentPlayer);
             break;
         case PhilosophersStone:
-        	context.addCoins((currentPlayer.getDeckSize() + currentPlayer.getDiscardSize()) / 5);
+        	context.addCoins(currentPlayer.getPhilosophersStoneCoins());
         	break;
         case Possession:
             possession(context);

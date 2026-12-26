@@ -397,7 +397,7 @@ public class CardImplDarkAges extends CardImpl {
                         }
 
                         card = currentPlayer.hand.take(card);
-                        currentPlayer.putOnTopOfDeck(card);
+                        currentPlayer.putOnTopOfDeckSecretly(card, context);
                     }
                     break;
                 case GainCopper:
@@ -1002,10 +1002,7 @@ public class CardImplDarkAges extends CardImpl {
             if (card != null)
             {
                 card = currentPlayer.discard.take(card);
-                currentPlayer.putOnTopOfDeck(card);
-                
-                GameEvent event = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
-                game.broadcastEvent(event);
+                currentPlayer.putOnTopOfDeckSecretly(card, context);
             }
         }
     }

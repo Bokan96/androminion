@@ -193,12 +193,7 @@ public class CardImplRenaissance extends CardImpl {
 			Util.playerError(player, "City Gate put back card error, putting back first card");
 			card = player.hand.get(0);
 		}
-		player.putOnTopOfDeck(player.hand.removeCard(card));
-		GameEvent topDeckEvent = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
-		topDeckEvent.card = card;
-		topDeckEvent.setPlayer(player);
-		topDeckEvent.setPrivate(true);
-		game.broadcastEvent(topDeckEvent);
+		player.putOnTopOfDeckSecretly(player.hand.removeCard(card), context);
 	}
 	
 	private void cropRotation(Game game, MoveContext context, Player player) {

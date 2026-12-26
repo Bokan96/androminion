@@ -353,7 +353,7 @@ public class Util {
 
                 for (int i = cards.length - 1; i >= 0; i--) {
                     cards[i] = player.hand.take(cards[i]);
-                    player.putOnTopOfDeck(cards[i]);
+                    player.putOnTopOfDeckSecretly(cards[i], context);
                 }
             }
         }

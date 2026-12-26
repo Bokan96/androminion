@@ -137,6 +137,8 @@
     <!-- Game Activity: Ingame -->
     <string name="toast_quitconfirm">もう一度クリックすると終了.</string>
     <string name="obtained">%1$s を獲得した</string>
+    <string name="card_gained_from">%2$s から %1$s を受け取った</string>
+    <string name="card_passed_to">%2$s に %1$s を渡した</string>
     <string name="trashed">%1$s を廃棄した</string>
     <string name="revealed">%1$s を公開した</string>
     <string name="confirmation">本当にいいですね?</string>

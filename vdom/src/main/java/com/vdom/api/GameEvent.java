@@ -33,6 +33,7 @@ public class GameEvent {
         PlayerDefended, // Player defended an attack
         CardOnTopOfDeck, // Card was placed on top of deck
         CardObtained, // Card was obtained by a player through an effect of an action
+        CardPassed, // Card was passed to another player's hand, see otherPlayer; only told to the one who passed it
         CardTrashed, // Card removed from the game
         CardRevealed, // Card revealed by an action
         CardRevealedFromHand, // Card revealed from the hand by an action
@@ -93,6 +94,8 @@ public class GameEvent {
     private boolean cardPrivate;
     public Card responsible;
     public Player attackedPlayer;
+    /** Who passed the card or gets it, e.g. with Masquerade. Null when a card is gained from anywhere else. */
+    public Player otherPlayer;
     public boolean newCard;
     private String comment;
     private int amount;

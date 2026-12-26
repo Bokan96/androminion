@@ -4694,12 +4694,9 @@ public class Game {
                                     cards[0] = targetPlayer.hand.get(0);
                                     cards[1] = targetPlayer.hand.get(1);
                                 }                                
-                                GameEvent topDeckEvent = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, playerContext);
-                                topDeckEvent.setPlayer(targetPlayer);
                                 for (int i = cards.length - 1; i >= 0; i--) {
                                 	cards[i] = targetPlayer.hand.take(cards[i]);
-                                	targetPlayer.putOnTopOfDeck(cards[i]);
-                                	playerContext.game.broadcastEvent(topDeckEvent);
+                                	targetPlayer.putOnTopOfDeckSecretly(cards[i], playerContext);
                                 }
                             }
                     	}

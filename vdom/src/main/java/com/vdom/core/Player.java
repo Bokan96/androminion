@@ -1474,6 +1474,24 @@ public abstract class Player {
         deck.add(0, card);
     }
 
+    /**
+     * For a card that only this player knows, e.g. from the hand, or one that they have only looked at: the others are
+     * told that a card goes onto the deck, but not which one.
+     */
+    public void putOnTopOfDeckSecretly(Card card, MoveContext context) {
+        putOnTopOfDeck(card);
+        GameEvent event = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
+        event.card = card;
+        event.setPlayer(this);
+        event.setPrivate(true);
+        context.game.broadcastEvent(event);
+    }
+
+    /** @return the coins that a Philosopher's Stone gives this player now */
+    public int getPhilosophersStoneCoins() {
+        return (getDeckSize() + getDiscardSize()) / 5;
+    }
+
     public void replenishDeck(MoveContext context, Card responsible, int cardsLeftToDraw) {
         shuffleCount++;
         shuffleIntoDeck(context, responsible, discard, cardsLeftToDraw);
@@ -1721,6 +1739,7 @@ public abstract class Player {
                     	GameEvent event = new GameEvent(GameEvent.EventType.CardSetAsidePrivate, context);
             	        event.card = card;
             	        event.responsible = Cards.faithfulHound;
+            	        event.setPlayer(this);
             	        event.setPrivate(true);
             	        context.game.broadcastEvent(event);
                     }

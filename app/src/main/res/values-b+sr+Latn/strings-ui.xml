@@ -47,6 +47,8 @@
 		* Svaki igrač ima svoju boju <br>
 		* Pitanja imaju jasnu dugmad i pokazuju kartu o kojoj se radi <br>
 		* Poteze računarskih igrača je lakše pratiti <br>
+		* Dnevnik samo vama kaže ko vam je dao kartu <br>
+		* Kamen mudrosti pokazuje koliko novčića daje <br>
 		<b>Izgled</b> <br>
 		* Slike karata i oštar logo u glavnom meniju <br>
 		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige i Alhemije <br>
@@ -167,6 +169,8 @@
     <string name="toast_mountainPassWinner">Planinski prevoj: najviša ponuda je %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Planinski prevoj: nema ponuda</string>
     <string name="obtained">%1$s - uzeta karta</string>
+    <string name="card_gained_from">%1$s - dobijena karta od igrača %2$s</string>
+    <string name="card_passed_to">%1$s - data karta igraču %2$s</string>
     <string name="eventBought">%1$s - kupljeno</string>
     <string name="trashed">%1$s - eliminisana karta</string>
     <string name="revealed">%1$s - otkrivena karta</string>

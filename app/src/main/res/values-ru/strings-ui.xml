@@ -9,6 +9,8 @@
        
         <!-- Game table -->
         <string name="obtained">%1$s получено</string>
+        <string name="card_gained_from">%1$s получено от игрока %2$s</string>
+        <string name="card_passed_to">%1$s передано игроку %2$s</string>
         <string name="trashed">%1$s выброшено</string>
         <string name="revealed">%1$s открыто</string>
         <string name="confirmation">Вы уверены?</string>

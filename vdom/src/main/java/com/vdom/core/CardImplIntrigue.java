@@ -198,7 +198,7 @@ public class CardImplIntrigue extends CardImpl {
                 card = Util.randomCard(currentPlayer.hand);
             }
 
-            currentPlayer.putOnTopOfDeck(currentPlayer.hand.remove(currentPlayer.hand.indexOf(card)));
+            currentPlayer.putOnTopOfDeckSecretly(currentPlayer.hand.remove(currentPlayer.hand.indexOf(card)), context);
         }
     }
 
@@ -283,6 +283,11 @@ public class CardImplIntrigue extends CardImpl {
                 card = player.hand.take(card);
                 passedCards[i] = card;
 	        }
+
+	        for (int i = 0; i < passingPlayers.size(); i++) {
+	            if (passedCards[i] != null)
+	                tellAboutPassedCard(GameEvent.EventType.CardPassed, passedCards[i], passingPlayers.get(i), passingPlayers.get((i + 1) % passingPlayers.size()), context);
+	        }
 	
 	        for (int i = 0; i < passingPlayers.size(); i++) {
 	            int next = i + 1;
@@ -295,13 +300,7 @@ public class CardImplIntrigue extends CardImpl {
 	            Card card = passedCards[i];
 	            if (card != null) {
 	                nextPlayer.hand.add(card);
-	                if (nextPlayer instanceof GameEventListener) {
-	                    GameEvent event = new GameEvent(GameEvent.EventType.CardObtained, new MoveContext(context, game, nextPlayer));
-	                    event.card = card;
-	                    event.responsible = this;
-	                    event.newCard = false;
-	                    ((GameEventListener) nextPlayer).gameEvent(event);
-	                }
+	                tellAboutPassedCard(GameEvent.EventType.CardObtained, card, nextPlayer, passingPlayers.get(i), context);
 	            }
 	        }
     	}
@@ -316,6 +315,21 @@ public class CardImplIntrigue extends CardImpl {
 	            }
 	        }
     	}
+    }
+
+    /** Only the player who passed the card and the one who gets it know which card it is, so only they are told */
+    private void tellAboutPassedCard(GameEvent.EventType type, Card card, Player player, Player otherPlayer, MoveContext context) {
+        GameEvent event = new GameEvent(type, new MoveContext(context, context.game, player));
+        event.card = card;
+        event.responsible = this;
+        event.otherPlayer = otherPlayer;
+        event.newCard = false;
+        event.setPrivate(true);
+        if (player instanceof GameEventListener)
+            ((GameEventListener) player).gameEvent(event);
+        // Possession: the one who plays this turn for the player sees these cards too
+        if (player.controlPlayer != player && player.controlPlayer instanceof GameEventListener)
+            ((GameEventListener) player.controlPlayer).gameEvent(event);
     }
 
     private void mill(Game game, MoveContext context, Player currentPlayer, PlayContext playContext) {

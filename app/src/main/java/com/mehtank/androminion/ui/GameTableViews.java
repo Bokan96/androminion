@@ -43,9 +43,15 @@ public class GameTableViews {
 	 * @param cards Array of Card-IDs
 	 */
 	public static void newCardGroup(CardGroup cg, int[] cards) {
+		newCardGroup(cg, cards, null);
+	}
+
+	/** @param coins see GameStatus.handCoins; may be null */
+	public static void newCardGroup(CardGroup cg, int[] cards, int[] coins) {
 		cg.clear();
-		for (int c : cards) {
-			cg.addCard(cardsInPlay.get(Math.abs(c)), Math.signum(c) >= 0);
+		for (int i = 0; i < cards.length; i++) {
+			int c = cards[i];
+			cg.addCard(cardsInPlay.get(Math.abs(c)), Math.signum(c) >= 0, coins != null && i < coins.length ? coins[i] : -1);
 		}
 	}
 	

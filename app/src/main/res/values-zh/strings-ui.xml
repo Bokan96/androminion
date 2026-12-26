@@ -98,6 +98,8 @@
     <string name="toast_mountainPassWinner">山口：最高出价%1$s（%2$s）</string>
     <string name="toast_mountainPassNoBid">山口：没有出价</string>
     <string name="obtained">获取 %1$s</string>
+    <string name="card_gained_from">从 %2$s 获得 %1$s</string>
+    <string name="card_passed_to">将 %1$s 传给 %2$s</string>
     <string name="eventBought">购买 %1$s</string>
     <string name="trashed">废弃 %1$s</string>
     <string name="revealed">展示 %1$s</string>

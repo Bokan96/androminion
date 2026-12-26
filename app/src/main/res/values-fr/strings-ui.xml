@@ -184,6 +184,8 @@
     <string name="toast_mountainPassWinner">Col: la plus haute enchère est %1$s (%2$s)</string>
     <string name="toast_mountainPassNoBid">Col: pas d\'enchère</string>
     <string name="obtained">%1$s, carte reçue</string>
+    <string name="card_gained_from">%1$s, carte reçue de %2$s</string>
+    <string name="card_passed_to">%1$s, carte donnée à %2$s</string>
     <string name="eventBought">%1$s, carte achetée</string>
     <string name="trashed">%1$s, carte écartée</string>
     <string name="revealed">%1$s, carte révélée</string>

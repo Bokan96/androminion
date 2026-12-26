@@ -115,6 +115,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         public String indicator;
         public int order;
         public boolean shade;
+        /** The coins that the card gives now if that isn't always the same, or -1, see GameStatus.handCoins */
+        public int coins = -1;
         public Choice choice = Choice.NONE;
 
         public CardState(MyCard c) {
@@ -284,7 +286,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             tile.setArt(art, name.getLayoutParams().height, !hasPicture);
         }
         if (symbols != null) {
-            symbols.setCard(layout.showsSymbols && !hasPicture ? Cards.cardNameToCard.get(c.originalSafeName) : null);
+            symbols.setCard(layout.showsSymbols && !hasPicture ? Cards.cardNameToCard.get(c.originalSafeName) : null, state.coins);
         }
 
         setTileColors(getContext(), tile, c);
@@ -303,7 +305,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
     /** @return whether the other card is the same one, in the same state */
     boolean looksLike(CardView other) {
-        return state.c.name.equals(other.state.c.name) && state.shade == other.state.shade;
+        return state.c.name.equals(other.state.c.name) && state.shade == other.state.shade && state.coins == other.state.coins;
     }
 
     /** @return the key of the card style in the settings: Minimal with the card icons is Condensed */

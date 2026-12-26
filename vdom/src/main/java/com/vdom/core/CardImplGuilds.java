@@ -246,7 +246,7 @@ public class CardImplGuilds extends CardImpl {
 
                     if (cardToTopDeck != null) {
                         cardToTopDeck = currentPlayer.discard.take(cardToTopDeck);
-                        currentPlayer.putOnTopOfDeck(cardToTopDeck);
+                        currentPlayer.putOnTopOfDeckSecretly(cardToTopDeck, context);
                     }
                 }
             }

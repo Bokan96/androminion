@@ -2011,7 +2011,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         showRequest("");
 
-        GameTableViews.newCardGroup(hand, gs.myHand);
+        GameTableViews.newCardGroup(hand, gs.myHand, gs.handCoins);
         if (gs.myHand != null)
             myHandCards = gs.myHand;
         if (gs.playedCards != null) {
@@ -2024,7 +2024,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         playedGV.setWiggleNew(countsShown && PreferenceManager.getDefaultSharedPreferences(top).getBoolean("wiggle_actions", true));
         if (gs.playedCards != null)
             markPlayed(gs.playedCards);
-        GameTableViews.newCardGroup(played, gs.playedCards);
+        GameTableViews.newCardGroup(played, gs.playedCards, gs.playedCoins);
         setVisibleIfUsed(playedHeader, played);
         setVisibleIfUsed(playedGV, played);
         showPlayedCards();
@@ -2126,6 +2126,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                     SoundEffects.play(top, SoundEffects.Sound.BUY);
                     boughtCard = event.c.getName(); // its gain follows, without the sound for gaining
                 }
+                break;
+            case CardObtained: // a gained card has its sound in showCard(), this one was passed by another player
+                if (isPlayer && event.t == Event.EType.STATUS)
+                    SoundEffects.play(top, SoundEffects.Sound.GAIN);
                 break;
             case PlayerAttacking:
                 if (!isPlayer && objects != null && objects.length > 1 && people.contains(objects[1]))

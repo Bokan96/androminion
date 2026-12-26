@@ -40,6 +40,12 @@ public class GameStatus implements Serializable {
     public int[] turnCounts;
     public int[] myHand;
     public int[] playedCards;
+    /**
+     * What each card of myHand gives now and what each of the playedCards gave when it was played, for cards whose
+     * coins aren't always the same, such as Philosopher's Stone. -1 for all others.
+     */
+    public int[] handCoins;
+    public int[] playedCoins;
     public int[] myTavern;
     public int[] myExile;
     public int[] myPrince;
@@ -116,6 +122,8 @@ public class GameStatus implements Serializable {
     public GameStatus setCurName(String s) {name = s; return this;}
     public GameStatus setHand(int[] is) {myHand = is; return this;};
     public GameStatus setPlayedCards(int[] is) {playedCards = is; return this;};
+    public GameStatus setHandCoins(int[] is) {handCoins = is; return this;};
+    public GameStatus setPlayedCoins(int[] is) {playedCoins = is; return this;};
     public GameStatus setTavern(int[] is) {myTavern = is; return this;};
     public GameStatus setExile(int[] is) {myExile = is; return this;};
     public GameStatus setPrince(int[] is) {myPrince = is; return this;};

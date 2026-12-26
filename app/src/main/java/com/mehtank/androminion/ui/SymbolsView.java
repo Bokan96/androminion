@@ -23,6 +23,7 @@ import com.vdom.api.Card;
 public class SymbolsView extends View {
     private static final int[] SYMBOLS = { R.drawable.symbol_card, R.drawable.symbol_action, R.drawable.symbol_buy,
             R.drawable.coin, R.drawable.coinpotion };
+    private static final int COINS = 3;
     private static final int[] DESCRIPTIONS = { R.string.card_cards_multiple, R.string.card_actions_multiple,
             R.string.card_buys_multiple, R.string.card_coin_multiple };
     private static final int[] DESCRIPTIONS_MANY = { R.string.card_cards_many, R.string.card_actions_many,
@@ -37,6 +38,8 @@ public class SymbolsView extends View {
     private final int maxRows;
 
     private final int[] amounts = new int[SYMBOLS.length];
+    /** Whether the card doesn't always give the same coins: the coin always has its number then, also 0 and 1 */
+    private boolean coinsChange;
     private int count;
     private int columns;
     private int size;
@@ -53,18 +56,24 @@ public class SymbolsView extends View {
         paint.setColor(getResources().getColor(R.color.coinText));
     }
 
-    /** @param card may be null, e.g. for a placeholder that isn't a real card */
-    public void setCard(Card card) {
+    /**
+     * @param card may be null, e.g. for a placeholder that isn't a real card
+     * @param coins what the card gives now if that isn't always the same, also 0, or -1 for what is printed on it
+     */
+    public void setCard(Card card, int coins) {
         amounts[0] = card == null ? 0 : card.getAddCards();
         amounts[1] = card == null ? 0 : card.getAddActions();
         amounts[2] = card == null ? 0 : card.getAddBuys();
-        amounts[3] = card == null ? 0 : card.getAddGold();
+        amounts[COINS] = card == null ? 0 : card.getAddGold();
         amounts[4] = card != null && card.providePotion() ? 1 : 0;
+        coinsChange = card != null && coins >= 0;
+        if (coinsChange)
+            amounts[COINS] = coins;
 
         count = 0;
         ArrayList<String> description = new ArrayList<String>();
         for (int i = 0; i < amounts.length; i++) {
-            if (amounts[i] > 0) {
+            if (isShown(i)) {
                 count++;
                 if (i < DESCRIPTIONS.length)
                     description.add(getContext().getString(Strings.forNumber(amounts[i], DESCRIPTIONS[i], DESCRIPTIONS_MANY[i]), "" + amounts[i]));
@@ -73,6 +82,10 @@ public class SymbolsView extends View {
         setContentDescription(TextUtils.join(", ", description));
         requestLayout();
         invalidate();
+    }
+
+    private boolean isShown(int symbol) {
+        return amounts[symbol] > 0 || symbol == COINS && coinsChange;
     }
 
     @Override
@@ -99,14 +112,14 @@ public class SymbolsView extends View {
     protected void onDraw(Canvas canvas) {
         int position = 0;
         for (int i = 0; i < amounts.length; i++) {
-            if (amounts[i] <= 0)
+            if (!isShown(i))
                 continue;
             int x = position % columns * (size + gap);
             int y = position / columns * (size + gap);
             Drawable symbol = getResources().getDrawable(SYMBOLS[i]);
             symbol.setBounds(x, y, x + size, y + size);
             symbol.draw(canvas);
-            if (amounts[i] > 1) {
+            if (amounts[i] != 1 || i == COINS && coinsChange) {
                 paint.setTextSize(size * TEXT_SIZE[i]);
                 canvas.drawText(String.valueOf(amounts[i]), x + size * TEXT_X[i],
                         y + size / 2f + NumberView.getBaselineBelowMiddle(paint), paint);

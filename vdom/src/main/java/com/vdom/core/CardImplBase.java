@@ -139,9 +139,7 @@ public class CardImplBase extends CardImpl {
             	Card c = hand.get(i);
             	if (c.equals(toTopOfDeck)) {
             		hand.remove(i);
-            		currentPlayer.putOnTopOfDeck(c);
-            		GameEvent event = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
-                    game.broadcastEvent(event);
+            		currentPlayer.putOnTopOfDeckSecretly(c, context);
             		break;
             	}
             }
@@ -327,9 +325,7 @@ public class CardImplBase extends CardImpl {
             	int idx = currentPlayer.discard.indexOf(card);
                 if (idx >= 0) {
                 	card = currentPlayer.discard.remove(idx);
-                	currentPlayer.putOnTopOfDeck(card);
-                	GameEvent event = new GameEvent(GameEvent.EventType.CardOnTopOfDeck, context);
-                    game.broadcastEvent(event);
+                	currentPlayer.putOnTopOfDeckSecretly(card, context);
                 } else {
                 	Util.playerError(currentPlayer, "Harbinger card not in discard, ignoring.");
                 }
