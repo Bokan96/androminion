@@ -1118,6 +1118,10 @@ public abstract class Player {
         return new HashSet<Card>(getAllCards());
     }
 
+    public Set<Card> getDistinctCardsInDeck() {
+        return new HashSet<Card>(deck.toArrayList());
+    }
+
     public Map<Object, Integer> getVictoryCardCounts() {
         final HashSet<String> distinctCards = new HashSet<String>();
         final Map<Object, Integer> allCardCounts = new HashMap<Object, Integer>();

@@ -38,7 +38,7 @@ public class CardNotice extends LinearLayout {
 
             TextView title = new TextView(context);
             title.setTextAppearance(context, R.style.style_cardview_name);
-            title.setText(text);
+            title.setText(playerNames.colorOnPanel(text));
             float density = getResources().getDisplayMetrics().density;
             title.setPadding(0, Math.round(6 * density), 0, Math.round(5 * density));
             view.addView(title);
@@ -52,6 +52,7 @@ public class CardNotice extends LinearLayout {
     }
 
     private final Map<String, Row> rows = new HashMap<String, Row>();
+    private PlayerNames playerNames;
     private boolean fadingOut;
     private final Runnable fadeOut = () -> {
         fadingOut = true;
@@ -61,6 +62,10 @@ public class CardNotice extends LinearLayout {
     public CardNotice(Context context, AttributeSet attrs) {
         super(context, attrs);
         setOnClickListener(v -> clear());
+    }
+
+    public void setPlayerNames(PlayerNames playerNames) {
+        this.playerNames = playerNames;
     }
 
     @Override

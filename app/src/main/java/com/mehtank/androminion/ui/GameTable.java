@@ -136,6 +136,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private View gameOverButtons;
     /** The players' names from the last status, see GameActivity.replay() */
     private String[] realNames;
+    private final PlayerNames playerNames = new PlayerNames(getContext(), this::getPlayerNames);
 
     View supply;
     private View choice;
@@ -282,6 +283,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         if (realNames != null && player < realNames.length)
             return realNames[player];
         return player < players.getCount() ? players.getItem(player).name : null;
+    }
+
+    private String[] getPlayerNames() {
+        String[] names = new String[players.getCount()];
+        for (int i = 0; i < names.length; i++)
+            names[i] = getPlayerName(i);
+        return names;
     }
 
     /** @return the names of the people on this device */
@@ -555,9 +563,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         findViewById(R.id.replayButton).setOnClickListener(v -> top.replay());
         findViewById(R.id.mainMenuButton).setOnClickListener(v -> top.goToMainMenu());
         gameLog = (GameLogView) findViewById(R.id.gameLog);
+        gameLog.setPlayerNames(playerNames);
         closeLogBar = findViewById(R.id.closeLogBar);
         findViewById(R.id.closeLogButton).setOnClickListener(v -> closeLog());
         cardNotice = (CardNotice) findViewById(R.id.cardNotice);
+        cardNotice.setPlayerNames(playerNames);
         flights = new CardFlights(top, this, (CardRowView) findViewById(R.id.handGV), playedGV, deckButton, trashButton, deckStatus,
                 new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV },
                 () -> pop(deckButton), () -> pop(trashButton));
@@ -1405,7 +1415,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         */
         HapticFeedback.vibrate(getContext(),AlertType.SELECT);
-        new SelectStringView(top, title, options, cards, eventType);
+        CharSequence[] answers = new CharSequence[options.length];
+        for (int i = 0; i < options.length; i++)
+            answers[i] = playerNames.colorOnPanel(options[i]);
+        new SelectStringView(top, playerNames.colorOnPanel(title), answers, cards, eventType);
     }
 
     /**

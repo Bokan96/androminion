@@ -69,6 +69,7 @@ public class GameLogView extends ListView {
 
     private final List<Turn> turns = new ArrayList<Turn>();
     private String boughtCard; // It is gained right after that
+    private PlayerNames playerNames;
     private final Adapter adapter = new Adapter();
 
     public GameLogView(Context context, AttributeSet attrs) {
@@ -77,6 +78,10 @@ public class GameLogView extends ListView {
         setDividerHeight(Math.round(6 * getResources().getDisplayMetrics().density));
         setSelector(android.R.color.transparent);
         setAdapter(adapter);
+    }
+
+    public void setPlayerNames(PlayerNames playerNames) {
+        this.playerNames = playerNames;
     }
 
     public void clear() {
@@ -184,7 +189,7 @@ public class GameLogView extends ListView {
             int highlight = CardView.getThemeColor(context, R.attr.tableTextColor);
             for (Line line : turn.lines) {
                 int start = text.length() + (text.length() > 0 ? 1 : 0);
-                text.append(text.length() > 0 ? "\n" : "").append(line.text);
+                text.append(text.length() > 0 ? "\n" : "").append(playerNames.color(line.text, tile.getFillColor(), line.card));
                 int card = line.card == null ? -1 : line.text.indexOf(line.card);
                 if (card >= 0)
                     text.setSpan(new ForegroundColorSpan(highlight), start + card, start + card + line.card.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

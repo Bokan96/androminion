@@ -22,6 +22,8 @@ Cards that move, clearer questions and sharper pictures.
   - The cards in play stay in sight above the question.
   - Taps in the first 0.3 s don't count, as the question can open under a finger that is still tapping.
 - **Each player has a colour:** a light tint of their row, the same colour as in the log and in the graph after a game. The row no longer says which turn it is; holding it does, and so does the log.
+  - Where the effect of a card names a player, in questions, in the notes about discarded and trashed cards and in the log, the name has the colour of that player, made lighter or darker where it would be hard to read (`ui/PlayerNames.java`).
+- **Wishing Well** lists only the cards that are in your deck, as only those can be on top of it. If the deck is empty, it lists all your cards, as before.
 - **The button names the card:** "Buy Village" or "Play Smithy" when one card is picked.
 - **The log says who passed a card:** with Masquerade, "Estate gained from Drew" and "Copper passed to Drew", only on the phones of the two players who know the card.
 - **Secret cards in the log:** a card that goes onto the deck or aside unseen is named only for the player who moved it, e.g. with Courtyard, Haven or Native Village; the others only read that it happened. Several of these had no line before, or none with a name. On a phone that several people share, no such card is named.

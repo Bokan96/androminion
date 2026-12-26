@@ -33,7 +33,7 @@ public class SelectStringView extends BottomInputView {
     private boolean answered;
 
     /** @param cards the cards that the question is about, see Strings.getRevealedCards() */
-    public SelectStringView(GameActivity top, String header, String[] options, List<Card> cards, Event.EType returnType) {
+    public SelectStringView(GameActivity top, CharSequence header, CharSequence[] options, List<Card> cards, Event.EType returnType) {
         super(top, header); // calls makeContentView
         int width = getResources().getDisplayMetrics().widthPixels - 2 * px(SIDE_DP);
         if (cards.isEmpty()) {
@@ -72,7 +72,7 @@ public class SelectStringView extends BottomInputView {
     }
 
     /** @param width the space for the buttons: two of them are next to each other when both texts fit on one line */
-    private LinearLayout makeAnswers(String[] options, Event.EType returnType, int width) {
+    private LinearLayout makeAnswers(CharSequence[] options, Event.EType returnType, int width) {
         final long shown = SystemClock.uptimeMillis();
         LinearLayout answers = new LinearLayout(top);
         Button[] buttons = new Button[options.length];
@@ -88,7 +88,7 @@ public class SelectStringView extends BottomInputView {
                 answered = true;
                 answer(position, returnType);
             });
-            across = across && button.getPaint().measureText(options[i]) <= half;
+            across = across && button.getPaint().measureText(options[i], 0, options[i].length()) <= half;
         }
         answers.setOrientation(across ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         for (int i = 0; i < buttons.length; i++) {

@@ -55,6 +55,11 @@ class TileDrawable extends Drawable {
         this.density = density;
     }
 
+    /** @return the colour of the tile with its tint */
+    int getFillColor() {
+        return fillColor;
+    }
+
     /** @param secondTypeColor same as typeColor for cards with a single type */
     void setCard(int tileColor, int typeColor, int secondTypeColor) {
         this.tileColor = tileColor;

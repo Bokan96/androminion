@@ -31,7 +31,7 @@ public abstract class BottomInputView extends RelativeLayout implements OnClickL
 	private View content;
 	private boolean hidden = false;
 
-	public BottomInputView(GameActivity top, String header) {
+	public BottomInputView(GameActivity top, CharSequence header) {
 		super(top);
 		this.top = top;
 
