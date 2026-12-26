@@ -40,6 +40,8 @@
         <item>Effen</item>
         <item>Vilt</item>
         <item>Hout</item>
+        <item>Steen</item>
+        <item>Damast</item>
     </string-array>
     <string name="type_strip_pref_title">Kleurstrook</string>
     <string name="type_strip_pref_summary">De kleur van het kaarttype, links op elke tegel</string>

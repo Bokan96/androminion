@@ -43,7 +43,8 @@
             android:entryValues="@array/theme_keys"
             android:defaultValue="@string/pref_theme_default" />
         <!-- See util/TableBackground.java -->
-        <ListPreference
+        <com.mehtank.androminion.ui.TablePreference
+            android:widgetLayout="@layout/preference_table_preview"
             android:key="table_background"
             android:title="@string/table_background_pref_title"
             android:summary="%s"
@@ -109,11 +110,6 @@
                 android:title="@string/wikilink_pref_title"
                 android:summary="@string/wikilink_pref_summary"
                 android:defaultValue="false" />
-            <SwitchPreferenceCompat
-                android:key="sort_cards"
-                android:title="@string/sort_cards_pref_title"
-                android:summary="@string/sort_cards_pref_summary"
-                android:defaultValue="true" />
             <SwitchPreferenceCompat
                 android:key="type_strip"
                 android:title="@string/type_strip_pref_title"

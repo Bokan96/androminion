@@ -19,6 +19,8 @@
         <item>plain</item>
         <item>felt</item>
         <item>wood</item>
+        <item>stone</item>
+        <item>damask</item>
     </string-array>
     <string-array name="ai_speed_keys" tools:ignore="MissingTranslation">
         <item>slow</item>

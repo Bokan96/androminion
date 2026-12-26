@@ -38,8 +38,7 @@ public class GameOptions {
             options.add("-turnpause500"); // the cards of a computer player stay a little before the turn ends
         if (prefs.getBoolean("auto_treasures", false))
             options.add("-autotreasures");
-        if (prefs.getBoolean("sort_cards", true))
-            options.add("-sortcards");
+        options.add("-sortcards"); // the hand: by type
         if (prefs.getBoolean("vp_counter", true))
             options.add("-vpcounter");
         if (prefs.getBoolean("equal_start_hands", false))

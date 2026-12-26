@@ -44,6 +44,7 @@ import android.widget.Toast;
 import android.widget.TextView;
 import android.widget.ToggleButton;
 import com.mehtank.androminion.util.ExpansionIcons;
+import com.mehtank.androminion.util.ExpansionTexts;
 import androidx.core.widget.TextViewCompat;
 import android.graphics.drawable.Drawable;
 import android.widget.AdapterView.OnItemClickListener;
@@ -127,6 +128,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	LinearLayout mNonKingdomCardOptionsLayout;
 	CheckBox mCombineMaxSidewaysCardsCheckbox;
 	TextView mGameCards;
+	/** What the expansion of the preset is about, with its name above it */
+	private View mPresetExpansion;
+	private TextView mPresetExpansionName, mPresetExpansionText;
 	/** The cards of a random game, shown before it starts, or null */
 	private RandomKingdom mRandomKingdom;
 	/** The arguments mRandomKingdom was drawn with */
@@ -363,6 +367,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mRandomExpansionsAllocationSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomExpansionsAllocation);
 		
 		mGameCards = (TextView) mView.findViewById(R.id.gameCards);
+		mPresetExpansion = mView.findViewById(R.id.presetExpansion);
+		mPresetExpansionName = (TextView) mView.findViewById(R.id.presetExpansionName);
+		mPresetExpansionText = (TextView) mView.findViewById(R.id.presetExpansionText);
 		mRandomPreviewButtons = mView.findViewById(R.id.randomPreviewButtons);
 		mView.findViewById(R.id.butNewCards).setOnClickListener(v -> {
 			if (mRandomKingdom != null) {
@@ -1030,6 +1037,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		GameType preset = getSelectedPreset();
 		if (preset == null)
 			return;
+		showExpansionText(Expansion.valueOf(FAVORITES.equals(mPresetGroup) ? getMainGroup(preset) : mPresetGroup));
 		showPresetCards(CardSet.getCardSetMap().get(preset));
 		boolean favorite = getFavorites().contains(preset.name());
 		mFavoriteButton.setImageResource(favorite ? R.drawable.ic_star : R.drawable.ic_star_outline);
@@ -1061,6 +1069,15 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		if (!mPresetGroups.contains(group) || !getPresetsOf(group).contains(preset))
 			group = getMainGroup(preset);
 		selectPresetGroup(group, preset);
+	}
+
+	/** What the expansion of the preset is about: the chosen one, or the newest one of a favourite */
+	private void showExpansionText(Expansion expansion) {
+		String text = ExpansionTexts.get(requireContext(), expansion);
+		mPresetExpansionText.setText(text);
+		mPresetExpansionName.setText(Strings.getExpansionName(expansion));
+		mPresetExpansionName.setCompoundDrawables(ExpansionIcons.get(requireContext(), expansion, 16), null, null, null);
+		TextViewCompat.setCompoundDrawableTintList(mPresetExpansionName, ColorStateList.valueOf(getThemeColor(R.attr.accentColor)));
 	}
 
 	private void showPresetCards(CardSet cardSet) {
@@ -1259,6 +1276,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mPresetCardsGrid.setVisibility(previewVisibility);
 		mPresetExtrasGrid.setVisibility(mPresetExtras.getCount() > 0 ? previewVisibility : View.GONE);
 		mGameCards.setVisibility(mGameCards.length() > 0 ? previewVisibility : View.GONE);
+		mPresetExpansion.setVisibility(mGameType == TypeOptions.PRESET && mPresetExpansionText.length() > 0 ? View.VISIBLE : View.GONE);
 		mRandomPreviewButtons.setVisibility(random ? View.VISIBLE : View.GONE);
 		refreshRandomPreview();
 

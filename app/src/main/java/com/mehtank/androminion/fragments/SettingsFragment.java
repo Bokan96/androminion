@@ -35,6 +35,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.ui.CardStylePreference;
+import com.mehtank.androminion.ui.TablePreference;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.GameOptions;
@@ -70,6 +71,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         setPreferencesFromResource(R.xml.settings, rootKey);
         removeIconSpace(getPreferenceScreen());
         adjustStyles();
+        addFlags();
 
         // The screen that is open has to change, too
         for (String key : new String[] { "theme", "userlang" }) {
@@ -118,6 +120,26 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 return true;
             });
         }
+    }
+
+    /** A small flag in front of each language */
+    private void addFlags() {
+        ListPreference languages = findPreference("userlang");
+        if (languages == null)
+            return;
+        CharSequence[] names = languages.getEntries().clone();
+        String[] flags = getResources().getStringArray(R.array.userlang_flags);
+        for (int i = 0; i < names.length; i++)
+            names[i] = flags[i] + "\u2002" + names[i];
+        languages.setEntries(names);
+    }
+
+    @Override
+    public void onDisplayPreferenceDialog(@NonNull Preference preference) {
+        if (preference instanceof TablePreference)
+            ((TablePreference) preference).showChoice();
+        else
+            super.onDisplayPreferenceDialog(preference);
     }
 
     private SharedPreferences getPreferences() {
@@ -190,8 +212,8 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         if (index >= 0)
             options.setTitle(getString(R.string.style_options_title, styles.getEntries()[index]));
         findPreference("minimal_icons").setVisible(minimal);
-        findPreference("one_line_names").setVisible(minimal);
-        findPreference("scroll_names").setVisible(minimal && oneLine);
+        findPreference("one_line_names").setVisible(minimal || images);
+        findPreference("scroll_names").setVisible((minimal || images) && oneLine);
         findPreference("pan_pictures").setVisible(images);
         findPreference("hand_icons").setVisible(images);
     }

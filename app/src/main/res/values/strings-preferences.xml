@@ -92,8 +92,6 @@
 	<string name="card_counts_pref_summary">Other players\' cards in hand and in all</string>
 	<string name="vp_counter_pref_title">Victory point counter</string>
 	<string name="vp_counter_pref_summary">Victory points of every player during the game</string>
-	<string name="sort_cards_pref_title">Sort cards in hand</string>
-	<string name="sort_cards_pref_summary">By type: Action, Treasure, Curse, Victory</string>
 
 	<string name="logging_pref_title">Game log</string>
 	<string name="testing_pref_title">Test options</string>
@@ -115,6 +113,8 @@
 	    <item>Plain</item>
 	    <item>Felt</item>
 	    <item>Wood</item>
+	    <item>Stone</item>
+	    <item>Damask</item>
 	</string-array>
 	<string name="type_strip_pref_title">Color strip</string>
 	<string name="type_strip_pref_summary">The color of the card type, on the left of each tile</string>

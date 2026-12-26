@@ -4,7 +4,10 @@ import java.util.Random;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -19,30 +22,53 @@ import com.mehtank.androminion.R;
 
 /**
  * The background of the game table, in the setting "Table": the colours of the theme, plain or with a subtle texture
- * of felt or wood on them. The textures are only light and shadow, so they take the colours of every theme. They are
+ * of felt, wood, stone or damask on them. The textures are only light and shadow, so they take the colours of every theme. They are
  * made here, always the same, and repeat without a visible seam.
  */
 public final class TableBackground {
-    public static final String PLAIN = "plain", FELT = "felt", WOOD = "wood";
+    public static final String PLAIN = "plain", FELT = "felt", WOOD = "wood", STONE = "stone", DAMASK = "damask";
 
     /** Made the first time they are needed; they don't depend on the theme */
-    private static Bitmap felt, wood;
+    private static Bitmap felt, wood, stone, damask;
 
     private TableBackground() {
     }
 
     /** @return the background of the table, as the settings say */
     public static Drawable get(Context context) {
+        return get(context, PreferenceManager.getDefaultSharedPreferences(context).getString("table_background", PLAIN), 1);
+    }
+
+    /**
+     * @param style one of the values of the setting
+     * @param scale 1 as on the table, less for a preview, which shows more of the pattern
+     */
+    public static Drawable get(Context context, String style, float scale) {
         TypedValue value = new TypedValue();
         context.getTheme().resolveAttribute(R.attr.tableBackground, value, true);
         Drawable colours = ContextCompat.getDrawable(context, value.resourceId);
-        String style = PreferenceManager.getDefaultSharedPreferences(context).getString("table_background", PLAIN);
-        Bitmap texture = FELT.equals(style) ? getFelt() : WOOD.equals(style) ? getWood() : null;
+        Bitmap texture = getTexture(style);
         if (texture == null)
             return colours;
         BitmapDrawable tiles = new BitmapDrawable(context.getResources(), texture);
+        tiles.setTargetDensity(Math.round(context.getResources().getDisplayMetrics().densityDpi * scale));
         tiles.setTileModeXY(Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
         return new LayerDrawable(new Drawable[] { colours, tiles });
+    }
+
+    private static Bitmap getTexture(String style) {
+        switch (style) {
+            case FELT:
+                return getFelt();
+            case WOOD:
+                return getWood();
+            case STONE:
+                return getStone();
+            case DAMASK:
+                return getDamask();
+            default:
+                return null;
+        }
     }
 
     // ------------------------------------------------------------------ felt
@@ -121,6 +147,144 @@ public final class TableBackground {
         // Larger than the screen's pixels, so that the planks are a few centimetres wide
         wood = makeBitmap(pixels, width, height, DisplayMetrics.DENSITY_MEDIUM);
         return wood;
+    }
+
+    // ------------------------------------------------------------------ stone
+
+    private static final int STONE_WIDTH = 384, COURSE = 56, COURSES = 4;
+
+    /** Hewn blocks like in the wall of a castle, each with its own tone, light at the top left and dark at the bottom right */
+    private static synchronized Bitmap getStone() {
+        if (stone != null)
+            return stone;
+        Random random = new Random(5);
+        int width = STONE_WIDTH, height = COURSE * COURSES;
+        int[] pixels = new int[width * height];
+        float[] fine = blur(white(width, height, random), width, height);
+        float[] rough = noise(width, height, 12, 8, random), stains = noise(width, height, 48, 28, random);
+        float[] edges = noise(width, height, 16, 8, random);
+        for (int c = 0; c < COURSES; c++) {
+            // The joints of this course, not above those of the one below it, and the tone of each block
+            int blocks = 4, step = width / blocks, shift = c % 2 == 0 ? 0 : step / 2;
+            int[] joints = new int[blocks];
+            float[] tones = new float[blocks];
+            for (int b = 0; b < blocks; b++) {
+                joints[b] = shift + b * step + random.nextInt(step / 3) - step / 6;
+                tones[b] = (random.nextFloat() - 0.5f) * 0.8f;
+            }
+            for (int x = 0; x < width; x++) {
+                int block = 0, left = width, right = width;
+                for (int b = 0; b < blocks; b++) {
+                    int distance = wrap(x - joints[b], width);
+                    if (distance < left) {
+                        left = distance;
+                        block = b;
+                    }
+                    right = Math.min(right, wrap(joints[b] - x, width));
+                }
+                for (int y = 0; y < COURSE; y++) {
+                    int i = (c * COURSE + y) * width + x;
+                    float uneven = 1.2f * edges[i];
+                    float toLight = Math.min(left, y) + uneven, toDark = Math.min(right, COURSE - y) + uneven;
+                    float corner = (float) Math.hypot(Math.max(0, 7 - Math.min(left, right)), Math.max(0, 7 - Math.min(y, COURSE - y)));
+                    float v = tones[block] + 0.35f * rough[i] + 0.35f * stains[i] + 0.5f * fine[i];
+                    if (Math.min(toLight, toDark) < 1.6f || corner > 7.5f)
+                        v = -1.7f + 0.3f * fine[i]; // the mortar
+                    else if (toLight < 3.6f)
+                        v += 0.55f;
+                    else if (toDark < 4.2f)
+                        v -= 0.55f;
+                    pixels[i] = shade(v, 30);
+                }
+            }
+        }
+        stone = makeBitmap(pixels, width, height, DisplayMetrics.DENSITY_MEDIUM);
+        return stone;
+    }
+
+    // ------------------------------------------------------------------ damask
+
+    private static final int DAMASK_WIDTH = 220, DAMASK_HEIGHT = 320;
+
+    /** A woven cloth with a pattern in its own colour: a net of pointed ovals, with a lily in each of them */
+    private static synchronized Bitmap getDamask() {
+        if (damask != null)
+            return damask;
+        int width = DAMASK_WIDTH, height = DAMASK_HEIGHT;
+        Bitmap pattern = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(pattern);
+        // One in the middle and one at each corner, which are halves and quarters of the same
+        float[][] centers = { { 0.5f, 0.5f }, { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } };
+        for (float[] center : centers) {
+            canvas.save();
+            canvas.translate(center[0] * width, center[1] * height);
+            drawOrnament(canvas, width, height);
+            canvas.restore();
+        }
+        int[] pixels = new int[width * height];
+        pattern.getPixels(pixels, 0, width, 0, 0, width, height);
+        float[] fine = blur(white(width, height, new Random(3)), width, height);
+        for (int i = 0; i < pixels.length; i++) {
+            float shape = Color.alpha(pixels[i]) / 255f;
+            // The threads lie across in the pattern and upright around it, so they catch the light differently
+            float thread = (shape > 0.5f ? i / width : i % width) % 2 == 0 ? 0.12f : -0.12f;
+            pixels[i] = shade(-0.35f + 1.05f * shape + thread + 0.3f * fine[i], 26);
+        }
+        damask = makeBitmap(pixels, width, height, DisplayMetrics.DENSITY_MEDIUM * 2);
+        return damask;
+    }
+
+    /** One pointed oval as large as the bitmap, around the point (0, 0) */
+    private static void drawOrnament(Canvas canvas, float width, float height) {
+        float w = width / 2, h = height / 2;
+        Paint line = new Paint(Paint.ANTI_ALIAS_FLAG), fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        line.setStyle(Paint.Style.STROKE);
+        line.setStrokeCap(Paint.Cap.ROUND);
+        line.setColor(Color.WHITE);
+        fill.setColor(Color.WHITE);
+        for (int side = -1; side <= 1; side += 2) {
+            canvas.save();
+            canvas.scale(side, 1);
+            // The net: a wide band with a thin line inside it
+            line.setStrokeWidth(7);
+            canvas.drawPath(oval(w, h), line);
+            line.setStrokeWidth(2);
+            canvas.drawPath(oval(w * 0.84f, h * 0.84f), line);
+            // The lily: half of the middle leaf, a leaf that curls outwards, and one that hangs down
+            Path leaf = new Path();
+            leaf.moveTo(0, -0.62f * h);
+            leaf.cubicTo(0.06f * w, -0.46f * h, 0.26f * w, -0.34f * h, 0.2f * w, -0.16f * h);
+            leaf.cubicTo(0.16f * w, -0.04f * h, 0.07f * w, 0, 0.06f * w, 0.08f * h);
+            leaf.lineTo(0, 0.08f * h);
+            leaf.close();
+            canvas.drawPath(leaf, fill);
+            Path curl = new Path();
+            curl.moveTo(0.1f * w, 0.08f * h);
+            curl.cubicTo(0.14f * w, -0.08f * h, 0.34f * w, -0.3f * h, 0.52f * w, -0.2f * h);
+            curl.cubicTo(0.66f * w, -0.12f * h, 0.6f * w, 0.02f * h, 0.47f * w, 0);
+            curl.cubicTo(0.53f * w, -0.05f * h, 0.5f * w, -0.12f * h, 0.42f * w, -0.1f * h);
+            curl.cubicTo(0.3f * w, -0.07f * h, 0.24f * w, 0, 0.2f * w, 0.08f * h);
+            curl.close();
+            canvas.drawPath(curl, fill);
+            Path foot = new Path();
+            foot.moveTo(0.05f * w, 0.2f * h);
+            foot.cubicTo(0.16f * w, 0.18f * h, 0.36f * w, 0.24f * h, 0.36f * w, 0.36f * h);
+            foot.cubicTo(0.26f * w, 0.28f * h, 0.14f * w, 0.3f * h, 0, 0.58f * h);
+            foot.lineTo(0, 0.2f * h);
+            foot.close();
+            canvas.drawPath(foot, fill);
+            canvas.drawRect(0, 0.115f * h, 0.24f * w, 0.165f * h, fill);
+            canvas.restore();
+        }
+    }
+
+    /** @return the right half of a pointed oval, from its top to its bottom; several of them next to each other touch */
+    private static Path oval(float w, float h) {
+        Path path = new Path();
+        path.moveTo(0, -h);
+        path.cubicTo(0, -0.62f * h, w, -0.42f * h, w, 0);
+        path.cubicTo(w, 0.42f * h, 0, 0.62f * h, 0, h);
+        return path;
     }
 
     // ------------------------------------------------------------------ helpers

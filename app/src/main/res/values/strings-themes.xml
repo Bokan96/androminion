@@ -19,6 +19,19 @@
         <item>Nederlands</item>
         <item>Русский</item>
     </string-array>
+    <!-- In the same order; the globe is for the language of the phone. See SettingsFragment.addFlags(). -->
+    <string-array name="userlang_flags" tools:ignore="MissingTranslation">
+        <item>🌐</item>
+        <item>🇬🇧</item>
+        <item>🇩🇪</item>
+        <item>🇪🇸</item>
+        <item>🇫🇷</item>
+        <item>🇷🇸</item>
+        <item>🇨🇳</item>
+        <item>🇯🇵</item>
+        <item>🇳🇱</item>
+        <item>🇷🇺</item>
+    </string-array>
     <string-array name="userlang_keys" tools:ignore="MissingTranslation">
         <item>default</item>
         <item>en</item>

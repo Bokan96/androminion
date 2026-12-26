@@ -90,8 +90,6 @@
 	<string name="next_game_pref_title">游戏内选项（在之后的游戏中生效）</string>
 	<string name="card_counts_pref_title">查看卡组</string>
 	<string name="card_counts_pref_summary">其他玩家的手牌数和总卡数</string>
-	<string name="sort_cards_pref_title">手牌自动排序</string>
-	<string name="sort_cards_pref_summary">按照卡片类型排序：【动作~Action】，【宝藏~Treasure】，【诅咒~Curse】，【分数~Victory】</string>
 
 	<string name="logging_pref_title">游戏日志</string>
 	<string name="testing_pref_title">调试</string>
@@ -113,6 +111,8 @@
 	    <item>纯色</item>
 	    <item>毛毡</item>
 	    <item>木纹</item>
+	    <item>石头</item>
+	    <item>锦缎</item>
 	</string-array>
 	<string name="type_strip_pref_title">颜色条</string>
 	<string name="type_strip_pref_summary">每张卡片左侧显示卡牌类型的颜色</string>

@@ -42,6 +42,8 @@ def bundleCardImages = tasks.register('bundleCardImages', Sync) {
         // Where each picture is from, for the glossary, see CardImages.getSource()
         from(cardImagesDir) {
             include 'picture-sources.txt'
+            // A few sentences about each expansion, for the presets, see ExpansionTexts
+            include 'expansion-texts*.txt'
             into 'cardinfo'
         }
         // The symbols of the expansions, e.g. "Seaside.png" -> "seaside.png", see ExpansionIcons

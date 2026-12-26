@@ -92,8 +92,6 @@
 	<string name="card_counts_pref_summary">Cartes des autres joueurs en main et au total</string>
 	<string name="vp_counter_pref_title">Compteur de points Victoire</string>
 	<string name="vp_counter_pref_summary">Afficher les PVs du joueur pendant la partie</string>
-	<string name="sort_cards_pref_title">Tri des cartes en main</string>
-	<string name="sort_cards_pref_summary">Par type: Action, Trésor, Malédiction, Victoire</string>
 
 	<string name="logging_pref_title">Logs du jeu</string>
 	<string name="testing_pref_title">Débogage</string>
@@ -115,6 +113,8 @@
 	    <item>Unie</item>
 	    <item>Feutre</item>
 	    <item>Bois</item>
+	    <item>Pierre</item>
+	    <item>Damas</item>
 	</string-array>
 	<string name="type_strip_pref_title">Bande de couleur</string>
 	<string name="type_strip_pref_summary">La couleur du type de carte, à gauche de chaque tuile</string>

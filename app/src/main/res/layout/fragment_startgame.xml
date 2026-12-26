@@ -129,6 +129,37 @@
                         android:textSize="14sp"
                         android:visibility="gone" />
 
+                    <!-- What the expansion of a preset is about, see ExpansionTexts -->
+
+                    <LinearLayout
+                        android:id="@+id/presetExpansion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingBottom="4dp"
+                        android:paddingTop="10dp"
+                        android:visibility="gone" >
+
+                        <TextView
+                            android:id="@+id/presetExpansionName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="4dp"
+                            android:gravity="center_vertical"
+                            android:textColor="?attr/accentColor"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/presetExpansionText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:lineSpacingMultiplier="1.1"
+                            android:textColor="?attr/tableTextColor"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
                 </LinearLayout>
 
                 <LinearLayout

@@ -10,6 +10,7 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
+import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -21,8 +22,9 @@ import java.util.Random;
 
 /**
  * The picture of a card behind the top of the main menu. It is half transparent and fades out at the top and the bottom, so
- * it takes the colours of every theme, and from time to time it changes to another one. Without bundled pictures, as
- * in a version built from the public code, it takes up no space and the menu looks as it does without it.
+ * it takes the colours of every theme. It moves very slowly to one side, and from time to time it fades into another
+ * one. Without bundled pictures, as in a version built from the public code, it takes up no space and the menu looks as
+ * it does without it.
  */
 public class MenuArtView extends View {
     /** Landscapes and towns, without big faces behind the logo */
@@ -30,7 +32,13 @@ public class MenuArtView extends View {
             Cards.borderVillage, Cards.inn, Cards.moat, Cards.palace, Cards.distantLands, Cards.port, Cards.fortress,
             Cards.walledVillage, Cards.oasis, Cards.hamlet, Cards.merchantShip, Cards.pirateShip, Cards.temple,
             Cards.watchTower, Cards.farmland };
-    private static final long SHOWN_MS = 12000, FADE_MS = 1800;
+    private static final long SHOWN_MS = 12000, FADE_MS = 2500;
+    /** A picture moves from the moment it starts to fade in until it has faded out again, and a bit longer if the next one is late */
+    private static final long PAN_MS = SHOWN_MS + 2 * FADE_MS + 1000;
+    /** The pictures are this much larger than the view, so that they have room to move */
+    private static final float ZOOM = 1.18f;
+    /** Slow movements don't need more frames than this */
+    private static final long FRAME_MS = 33;
     /** How much of the picture shows through at the top, of 255 */
     private static final int STRENGTH = 140;
 
@@ -41,10 +49,34 @@ public class MenuArtView extends View {
     private final Paint picture = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
     private final Paint mask = new Paint();
     private final RectF place = new RectF();
-    private CardImages.Art art, previous;
-    private long fadeStart;
+    private Shown current, previous;
     private boolean visible, loading;
+    /** When the menu was last hidden, during which the picture stays where it is */
+    private long hiddenSince;
     private final Runnable next = this::loadNext;
+
+    /** A picture, and how it moves */
+    private static class Shown {
+        final CardImages.Art art;
+        long start = SystemClock.uptimeMillis();
+        /** To the left or right, and up or down: from -1 to 1 or the other way round */
+        final int x = random.nextBoolean() ? 1 : -1, y = random.nextBoolean() ? 1 : -1;
+
+        Shown(CardImages.Art art) {
+            this.art = art;
+        }
+
+        /** @return from 0, just coming, to 1, there */
+        float getFade() {
+            float t = Math.min(1, (SystemClock.uptimeMillis() - start) / (float) FADE_MS);
+            return t * t * (3 - 2 * t);
+        }
+
+        /** @return from -1 to 1 */
+        float getPan() {
+            return Math.min(1, (SystemClock.uptimeMillis() - start) / (float) PAN_MS) * 2 - 1;
+        }
+    }
 
     public MenuArtView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -68,14 +100,23 @@ public class MenuArtView extends View {
     @Override
     protected void onWindowVisibilityChanged(int visibility) {
         super.onWindowVisibilityChanged(visibility);
+        boolean before = visible;
         visible = visibility == VISIBLE && getVisibility() == VISIBLE;
         removeCallbacks(next);
-        if (!visible)
+        if (!visible) {
+            if (before)
+                hiddenSince = SystemClock.uptimeMillis();
             return;
-        if (art == null)
+        }
+        if (current == null) {
             loadNext();
-        else
-            scheduleNext();
+            return;
+        }
+        if (!before)
+            current.start += SystemClock.uptimeMillis() - hiddenSince;
+        previous = null;
+        invalidate();
+        scheduleNext();
     }
 
     private void scheduleNext() {
@@ -103,9 +144,8 @@ public class MenuArtView extends View {
     private void show(CardImages.Art loaded) {
         loading = false;
         if (loaded != null) {
-            previous = art;
-            art = loaded;
-            fadeStart = getDrawingTime();
+            previous = current;
+            current = new Shown(loaded);
             invalidate();
         }
         scheduleNext();
@@ -113,30 +153,34 @@ public class MenuArtView extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
-        if (art == null)
+        if (current == null)
             return;
-        float shown = CardView.animationsOn(getContext()) ? Math.min(1, Math.max(0, getDrawingTime() - fadeStart) / (float) FADE_MS) : 1;
+        boolean moves = CardView.animationsOn(getContext());
+        float fade = moves ? current.getFade() : 1;
         canvas.saveLayer(0, 0, getWidth(), getHeight(), null);
         // The new picture comes over the old one, which stays as it is below it. Only then is everything made transparent.
-        if (previous != null && shown < 1)
-            draw(canvas, previous, 1);
-        draw(canvas, art, shown);
+        if (previous != null && fade < 1)
+            draw(canvas, previous, 1, moves);
+        draw(canvas, current, fade, moves);
         mask.setAlpha(STRENGTH);
         canvas.drawRect(0, 0, getWidth(), getHeight(), mask);
         canvas.restore();
-        if (shown < 1)
-            postInvalidateOnAnimation();
-        else
+        if (fade == 1)
             previous = null;
+        if (moves && visible)
+            postInvalidateDelayed(FRAME_MS);
     }
 
     /** Fills the view with the picture, and cuts off what is too much at the top and the bottom or at the sides. */
-    private void draw(Canvas canvas, CardImages.Art art, float alpha) {
-        Bitmap image = art.image;
-        Rect part = art.part;
-        float scale = Math.max(getWidth() / (float) part.width(), getHeight() / (float) part.height());
+    private void draw(Canvas canvas, Shown shown, float alpha, boolean moves) {
+        Bitmap image = shown.art.image;
+        Rect part = shown.art.part;
+        float scale = ZOOM * Math.max(getWidth() / (float) part.width(), getHeight() / (float) part.height());
         float w = part.width() * scale, h = part.height() * scale;
-        place.set((getWidth() - w) / 2, (getHeight() - h) / 2, (getWidth() + w) / 2, (getHeight() + h) / 2);
+        // The same way for all pictures, also for one with more to spare on one side
+        float room = (ZOOM - 1) / 2, pan = moves ? shown.getPan() : 0;
+        float x = getWidth() / 2f + shown.x * pan * room * getWidth(), y = getHeight() / 2f + shown.y * pan * room * getHeight();
+        place.set(x - w / 2, y - h / 2, x + w / 2, y + h / 2);
         picture.setAlpha(Math.round(255 * alpha));
         canvas.drawBitmap(image, part, place, picture);
     }

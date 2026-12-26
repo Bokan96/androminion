@@ -11,6 +11,9 @@ Cards that move, clearer questions and sharper pictures.
   - The types are sorted by how many cards have them, so Action is first. Types with one or two cards are left out, and those with fewer than ten show after a tap on "More types".
   - A filter for cards that only one expansion has, such as those with a Potion in their cost, shows the symbol of that expansion.
   - "Group by expansion", in the filters and above the cards that were found, switches between a heading for each expansion and all cards together, sorted by name, type or cost.
+- **Two more tables:** Stone, the blocks of a castle wall, and Damask, a cloth with lilies woven into it. The setting shows a small preview of the table at its right, and so does each table in its list (`ui/TablePreference.java`).
+- **What an expansion is about:** choosing a preset shows a few sentences about its expansion below the cards, in English and Serbian. The texts, `expansion-texts*.txt` in `cardImages.dir`, are not in this repository; without them the presets look as before (`util/ExpansionTexts.java`).
+- **A flag** in front of each language in the settings.
 - **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
 ### Changed
@@ -23,7 +26,9 @@ Cards that move, clearer questions and sharper pictures.
 - **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
 - **Vibration** is short and soft, with the effects of the system, and on at first for new installations.
 - **Computer players at Normal speed** take 0.25 s for each step instead of 0.1 s, and their cards stay on the table for half a second at the end of their turn. Slow and Fast are as before.
-- **The main menu has a picture of a card behind the logo**, which fades into the background and slowly changes to another one (`ui/MenuArtView.java`); without bundled pictures the menu is as before. The shield is now a drawing (`logo_shield.xml`) and sharp at every size, also at the start and in About. On large screens the menu's column is wider.
+- **Names on one line** is an option of the card style Images too, not only of Minimal, and leaves more room for the pictures.
+- **The hand is always sorted** by type; the setting for that is gone.
+- **The main menu has a picture of a card behind the logo**, which moves very slowly and fades into another one from time to time (`ui/MenuArtView.java`); without bundled pictures the menu is as before. The shield is now a drawing (`logo_shield.xml`) and sharp at every size, also at the start and in About. On large screens the menu's column is wider.
 - **Sharper pictures** of the basic cards, Base, Intrigue and Alchemy: 86 cards cut from larger sheets instead of the old pictures made larger by AI. The pictures are not in this repository.
 - **The small pictures of the basic cards** show a slightly lower part of the card, so that the number stays out of them also on newer pictures. `tools/transparent_card_edges.py --no-text` is for pictures without a text at the bottom.
 

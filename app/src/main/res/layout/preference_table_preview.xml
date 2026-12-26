@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- At the right of the setting for the table, see TablePreference -->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tablePreview"
+    android:layout_width="84dp"
+    android:layout_height="48dp"
+    android:foreground="@drawable/table_preview_frame"
+    android:importantForAccessibility="no" />

@@ -53,8 +53,6 @@
     </string-array>
     <string name="showenglishnames_pref_title">英語名の表示</string>
     <string name="showenglishnames_pref_summary">カッコ内に英語名を表示する</string>
-    <string name="sort_cards_pref_title">カードのソート</string>
-    <string name="sort_cards_pref_summary">手札のカードを種類(アクション-財宝-呪い-勝利点の順)別にソートする</string>
 
     <string name="logging_pref_title">ゲームログ</string>
     <string name="auto_treasures_pref_title">財宝を自動的にプレイ</string>
@@ -73,6 +71,8 @@
         <item>無地</item>
         <item>フェルト</item>
         <item>木目</item>
+        <item>石</item>
+        <item>ダマスク</item>
     </string-array>
     <string name="type_strip_pref_title">カラーストライプ</string>
     <string name="type_strip_pref_summary">各タイルの左側にカードの種類の色を表示</string>

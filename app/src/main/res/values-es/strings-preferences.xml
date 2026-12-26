@@ -92,8 +92,6 @@
 	<string name="card_counts_pref_summary">Cartas de los demás jugadores en la mano y en total</string>
 	<string name="vp_counter_pref_title">Contador de Puntos de Victoria</string>
 	<string name="vp_counter_pref_summary">Mostrar PV de los jugadores durante el juego</string>
-	<string name="sort_cards_pref_title">Ordenar cartas en la mano</string>
-	<string name="sort_cards_pref_summary">Por tipo: Acción, Tesoro, Maldición, Victoria</string>
 
 	<string name="logging_pref_title">Registros del juego</string>
 	<string name="testing_pref_title">Depuración</string>
@@ -115,6 +113,8 @@
 	    <item>Lisa</item>
 	    <item>Fieltro</item>
 	    <item>Madera</item>
+	    <item>Piedra</item>
+	    <item>Damasco</item>
 	</string-array>
 	<string name="type_strip_pref_title">Franja de color</string>
 	<string name="type_strip_pref_summary">El color del tipo de carta, a la izquierda de cada casilla</string>

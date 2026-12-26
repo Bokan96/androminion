@@ -86,7 +86,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private static final long PAN_MS = 6000, ZOOM_MS = 700;
     /** Options of the Images style: the selected pile's picture pans, and the cards in hand show what they give */
     private boolean panPictures = true, handIcons = true;
-    /** A Minimal tile is lower with the name on one line, by about one line of its text, see setUpName() */
+    /** A Minimal tile, or the space above a picture, is lower with the name on one line, by about one line, see setUpName() */
     private static final float ONE_LINE_SAVED = 1.3f;
 
     /** The keys of two card styles in the settings, see getStyle() */
@@ -186,9 +186,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         tile = new TileDrawable(getResources().getDisplayMetrics().density);
         cardBox.setBackground(tile);
         if (layout == CardGroup.Layout.PICTURE) {
-            name.getLayoutParams().height = getTileHeight(getResources(), NAME_HEIGHT);
+            name.getLayoutParams().height = getTileHeight(getResources(), NAME_HEIGHT - (oneLine ? ONE_LINE_SAVED : 0));
         } else if (layout == CardGroup.Layout.HAND_PICTURE) {
-            name.getLayoutParams().height = getTileHeight(getResources(), HAND_NAME_HEIGHT);
+            name.getLayoutParams().height = getTileHeight(getResources(), HAND_NAME_HEIGHT - (oneLine ? ONE_LINE_SAVED : 0));
         } else if (layout == CardGroup.Layout.PICTURE_WIDE) {
             name.getLayoutParams().height = getTileHeight(getResources(), WIDE_NAME_HEIGHT);
         }
@@ -204,16 +204,13 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     }
 
     /**
-     * In the Minimal style, names can stay on one line, see FittingTextView.setOneLine(): on the board, in the hand and
-     * wherever else the cards are tiles of this style.
+     * In the styles Minimal and Images, names can stay on one line, see FittingTextView.setOneLine(): on the board, in
+     * the hand and wherever else the cards are tiles of these styles. That leaves more room for the pictures.
      * @return whether the name is on one line
      */
     private boolean setUpName(Context context, SharedPreferences prefs) {
-        String style = getStyle(context);
-        boolean minimal = STYLE_MINIMAL.equals(style) || STYLE_CONDENSED.equals(style);
-        boolean tile = layout == CardGroup.Layout.MINI || layout == CardGroup.Layout.SQUARE || layout == CardGroup.Layout.SQUARE_LOW
-                || layout == CardGroup.Layout.HAND || layout == CardGroup.Layout.MAT || layout == CardGroup.Layout.COMPACT;
-        if (!minimal || !tile || !prefs.getBoolean("one_line_names", false) || !(name instanceof FittingTextView))
+        boolean tile = layout != CardGroup.Layout.WIDE && layout != CardGroup.Layout.RULES;
+        if (!hasSmallTiles(context) || !tile || !prefs.getBoolean("one_line_names", false) || !(name instanceof FittingTextView))
             return false;
         ((FittingTextView) name).setOneLine(prefs.getBoolean("scroll_names", true));
         return true;
