@@ -314,6 +314,12 @@
     <string name="glossary_expansions">Erweiterungen</string>
     <string name="glossary_types_hint">Karten mit allen gewählten Typen</string>
     <string name="glossary_reset">Zurücksetzen</string>
+    <string name="glossary_group">Nach Erweiterung gruppieren</string>
+    <string name="glossary_more_types">Weitere Typen (%1$d)</string>
+    <string name="glossary_art">Bilder</string>
+    <string name="glossary_art_new">Neu</string>
+    <string name="glossary_art_old">Alt</string>
+    <string name="glossary_art_upscaled">Alt, mit KI hochskaliert</string>
     <string name="pile_deck">Nachziehstapel (%1$s)</string>
     <string name="pile_discard">Ablagestapel (%1$s)</string>
     <string name="pile_trash">Müll (%1$s)</string>

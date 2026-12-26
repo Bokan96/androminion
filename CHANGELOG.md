@@ -5,8 +5,12 @@
 Cards that move, clearer questions and sharper pictures.
 
 ### Added
-- **Cards that move:** a card glides from your hand to the cards in play, from its pile to your deck icon when you buy or gain it, and to the trash icon when it is trashed; other players' cards come from and go to their row. Cards you draw come into your hand from the right side of the screen, and cards you discard leave to the left; the deck icon only pops. It takes about 0.2 s and never delays the game: a tap goes through, and cards still on their way follow a changed hand. "Moving cards" under Cards in the Appearance settings turns it off.
+- **Cards that move:** a card glides from your hand to the cards in play, from its pile to your deck icon when you buy or gain it, and to the trash icon when it is trashed; other players' cards come from and go to their row. Cards you draw come into your hand from the right side of the screen, and cards you discard leave to the left; the deck icon only pops. It takes about 0.2 s and never delays the game: a tap goes through, and cards still on their way follow a changed hand. When several cards are played one after the other, such as all Treasures, each one leaves from its own place, and the hand closes up after the last one. "Moving cards" under Cards in the Appearance settings turns it off.
 - **"Your turn"** shows for a second over the board when your turn begins; not on an extra turn, nor when several people share the phone.
+- **More filters in the Glossary:** by the art of the cards (new, old, or old and made larger by AI), from the same list as below.
+  - The types are sorted by how many cards have them, so Action is first. Types with one or two cards are left out, and those with fewer than ten show after a tap on "More types".
+  - A filter for cards that only one expansion has, such as those with a Potion in their cost, shows the symbol of that expansion.
+  - "Group by expansion", in the filters and above the cards that were found, switches between a heading for each expansion and all cards together, sorted by name, type or cost.
 - **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
 ### Changed

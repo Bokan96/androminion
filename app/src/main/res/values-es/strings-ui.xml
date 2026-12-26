@@ -386,6 +386,12 @@
     <string name="glossary_expansions">Expansiones</string>
     <string name="glossary_types_hint">Cartas con todos los tipos elegidos</string>
     <string name="glossary_reset">Restablecer</string>
+    <string name="glossary_group">Agrupar por expansión</string>
+    <string name="glossary_more_types">Más tipos (%1$d)</string>
+    <string name="glossary_art">Imágenes</string>
+    <string name="glossary_art_new">Nuevas</string>
+    <string name="glossary_art_old">Antiguas</string>
+    <string name="glossary_art_upscaled">Antiguas, ampliadas con IA</string>
     <string name="pile_deck">Mazo (%1$s)</string>
     <string name="pile_discard">Pila de descartes (%1$s)</string>
     <string name="pile_trash">Eliminadas (%1$s)</string>

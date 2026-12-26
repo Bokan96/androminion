@@ -2,10 +2,11 @@ package com.mehtank.androminion.activities;
 
 import java.text.Collator;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.EnumSet;
+import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import android.content.Context;
@@ -29,6 +30,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.Fragment;
@@ -46,6 +48,7 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.GlossaryFragment;
 import com.mehtank.androminion.ui.GlossaryList;
 import com.mehtank.androminion.ui.Strings;
+import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.ExpansionIcons;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
@@ -54,27 +57,32 @@ import com.vdom.core.Expansion;
 import com.vdom.core.Type;
 
 /**
- * Shows all cards of the game, with a tab for each expansion. A search, or the filters for cost, type and expansion,
- * show the matching cards of all expansions instead.
+ * Shows all cards of the game, with a tab for each expansion. A search, or the filters for cost, type, pictures and
+ * expansion, show the matching cards of all expansions instead.
  */
 public class GlossaryActivity extends AppCompatActivity {
-    /** The types in the filters: the usual ones first, the others follow in alphabetical order */
-    private static final List<Type> COMMON_TYPES = Arrays.asList(Type.Action, Type.Attack, Type.Reaction, Type.Treasure,
-            Type.Victory, Type.Curse, Type.Duration, Type.Night, Type.Reserve, Type.Command);
+    /** The filters have no type with fewer cards than MIN_CARDS, and those with fewer than MANY_CARDS only after a tap */
+    private static final int MIN_CARDS = 3, MANY_CARDS = 10;
     private static final int MAX_COST = GlossaryList.Filter.MAX_COST;
 
     private final List<Expansion> expansions = new ArrayList<Expansion>();
+    /** The types in the filters, those that most cards have first, and how many of them always show */
     private final List<Type> types = new ArrayList<Type>();
+    private int commonTypes;
+    /** The expansions of the cards of each type, and of those that cost a Potion or debt; null is a basic card */
+    private final Map<Type, Set<Expansion>> typeExpansions = new EnumMap<Type, Set<Expansion>>(Type.class);
+    private final Set<Expansion> potionExpansions = new HashSet<Expansion>(), debtExpansions = new HashSet<Expansion>();
     private final GlossaryList.Filter filter = new GlossaryList.Filter();
     /** The cards of all expansions, made when they are first searched */
     private List<List<GlossaryList.Item>> allItems;
     private List<String> titles;
 
     private EditText search;
-    private TextView filterButton, sortButton;
+    private TextView filterButton, sortButton, resultCount;
+    private SwitchCompat groupResults;
     /** How the cards are sorted, see setUpSort() */
     private GlossaryList.Sort sort;
-    private View clear, tabs, pager, results, noResults;
+    private View clear, tabs, pager, results, resultBar, noResults;
     private RecyclerView resultList;
 
     private final OnBackPressedCallback clearOnBack = new OnBackPressedCallback(false) {
@@ -134,6 +142,14 @@ public class GlossaryActivity extends AppCompatActivity {
         results = findViewById(R.id.results);
         resultList = findViewById(R.id.resultList);
         noResults = findViewById(R.id.noResults);
+        resultBar = findViewById(R.id.resultBar);
+        resultCount = findViewById(R.id.resultCount);
+        groupResults = findViewById(R.id.groupResults);
+        groupResults.setChecked(GlossaryList.isGrouped(this));
+        groupResults.setOnCheckedChangeListener((b, checked) -> {
+            GlossaryList.setGrouped(this, checked);
+            update();
+        });
         setUpSearch();
         setUpFilters();
         setUpSort();
@@ -172,23 +188,36 @@ public class GlossaryActivity extends AppCompatActivity {
     }
 
     private void setUpFilters() {
-        // Only the types that some cards have
-        Set<Type> used = EnumSet.noneOf(Type.class);
+        final Map<Type, Integer> numbers = new EnumMap<Type, Integer>(Type.class);
+        Set<String> names = new HashSet<String>();
         for (Card card : Cards.cardNameToCard.values()) {
+            if (!GlossaryList.isReal(card) || !names.add(card.getName()))
+                continue;
             for (Type type : Type.values()) {
-                if (card.is(type))
-                    used.add(type);
+                if (!card.is(type))
+                    continue;
+                Integer number = numbers.get(type);
+                numbers.put(type, number == null ? 1 : number + 1);
+                if (number == null)
+                    typeExpansions.put(type, new HashSet<Expansion>());
+                typeExpansions.get(type).add(card.getExpansion());
             }
+            if (card.costPotion())
+                potionExpansions.add(card.getExpansion());
+            if (card.getDebtCost(null) > 0)
+                debtExpansions.add(card.getExpansion());
         }
-        types.addAll(COMMON_TYPES);
-        List<Type> others = new ArrayList<Type>();
-        for (Type type : Type.values()) {
-            if (!COMMON_TYPES.contains(type) && used.contains(type))
-                others.add(type);
+        for (Type type : numbers.keySet()) {
+            if (numbers.get(type) >= MIN_CARDS)
+                types.add(type);
+            if (numbers.get(type) >= MANY_CARDS)
+                commonTypes++;
         }
         final Collator collator = Collator.getInstance();
-        Collections.sort(others, (a, b) -> collator.compare(Strings.getTypeName(a), Strings.getTypeName(b)));
-        types.addAll(others);
+        Collections.sort(types, (a, b) -> {
+            int result = numbers.get(b).compareTo(numbers.get(a));
+            return result != 0 ? result : collator.compare(Strings.getTypeName(a), Strings.getTypeName(b));
+        });
 
         filterButton = findViewById(R.id.filterButton);
         filterButton.setOnClickListener(v -> showFilters());
@@ -245,7 +274,7 @@ public class GlossaryActivity extends AppCompatActivity {
         TextViewCompat.setCompoundDrawableTintList(filterButton, ColorStateList.valueOf(color));
     }
 
-    /** The filters for cost, type and expansion. They only change the glossary when they are confirmed. */
+    /** The filters for cost, type, pictures and expansion. They only change the glossary when they are confirmed. */
     private void showFilters() {
         hideKeyboard();
         final GlossaryList.Filter edit = filter.copy();
@@ -253,8 +282,11 @@ public class GlossaryActivity extends AppCompatActivity {
         final TextView costValue = view.findViewById(R.id.costValue);
         final RangeSlider slider = view.findViewById(R.id.costSlider);
         ChipGroup costChips = view.findViewById(R.id.costChips);
-        ChipGroup typeChips = view.findViewById(R.id.typeChips);
+        final ChipGroup typeChips = view.findViewById(R.id.typeChips);
+        ChipGroup artChips = view.findViewById(R.id.artChips);
         ChipGroup expansionChips = view.findViewById(R.id.expansionChips);
+        final SwitchCompat group = view.findViewById(R.id.groupSwitch);
+        group.setChecked(groupResults.isChecked());
         final List<Chip> chips = new ArrayList<Chip>();
 
         final AlertDialog dialog = new AlertDialog.Builder(this)
@@ -263,6 +295,7 @@ public class GlossaryActivity extends AppCompatActivity {
                 .setPositiveButton(" ", (d, which) -> {
                     filter.setFilters(edit);
                     showFilterButton();
+                    groupResults.setChecked(group.isChecked());
                     update();
                 })
                 .setNeutralButton(R.string.glossary_reset, null)
@@ -271,6 +304,7 @@ public class GlossaryActivity extends AppCompatActivity {
         final Runnable refresh = () -> {
             costValue.setText(edit.minCost == 0 && edit.maxCost == MAX_COST ? getString(R.string.glossary_any_cost)
                     : edit.minCost == edit.maxCost ? costLabel(edit.minCost) : costLabel(edit.minCost) + " – " + costLabel(edit.maxCost));
+            group.setEnabled(!edit.isEmpty());
             Button show = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
             if (show != null) {
                 int count = countMatches(edit);
@@ -287,25 +321,61 @@ public class GlossaryActivity extends AppCompatActivity {
             edit.maxCost = Math.round(values.get(1));
             refresh.run();
         });
-        chips.add(addChip(costChips, getString(R.string.glossary_cost_potion), edit.potion, (b, checked) -> {
+        Chip potion = addChip(costChips, getString(R.string.glossary_cost_potion), edit.potion, (b, checked) -> {
             edit.potion = checked;
             refresh.run();
-        }));
-        chips.add(addChip(costChips, getString(R.string.glossary_cost_debt), edit.debt, (b, checked) -> {
+        });
+        showOnlyExpansion(potion, potionExpansions);
+        chips.add(potion);
+        Chip debt = addChip(costChips, getString(R.string.glossary_cost_debt), edit.debt, (b, checked) -> {
             edit.debt = checked;
             refresh.run();
-        }));
+        });
+        showOnlyExpansion(debt, debtExpansions);
+        chips.add(debt);
+        final List<Chip> rareTypes = new ArrayList<Chip>();
+        boolean showRare = false;
         for (final Type type : types) {
-            chips.add(addChip(typeChips, Strings.getTypeName(type), edit.types.contains(type), (b, checked) -> {
+            Chip chip = addChip(typeChips, Strings.getTypeName(type), edit.types.contains(type), (b, checked) -> {
                 if (checked)
                     edit.types.add(type);
                 else
                     edit.types.remove(type);
                 refresh.run();
+            });
+            showOnlyExpansion(chip, typeExpansions.get(type));
+            chips.add(chip);
+            if (chips.size() - 2 > commonTypes) { // after the two for the cost
+                rareTypes.add(chip);
+                showRare |= chip.isChecked();
+            }
+        }
+        if (!showRare && !rareTypes.isEmpty()) {
+            for (Chip chip : rareTypes)
+                chip.setVisibility(View.GONE);
+            final Chip more = addChip(typeChips, getString(R.string.glossary_more_types, rareTypes.size()), false, null);
+            more.setCheckable(false);
+            more.setChipStrokeWidth(0);
+            more.setTextColor(getThemeColor(R.attr.accentColor));
+            more.setOnClickListener(v -> {
+                typeChips.removeView(more);
+                for (Chip chip : rareTypes)
+                    chip.setVisibility(View.VISIBLE);
+            });
+        }
+        makeAllItems();
+        Set<CardImages.Kind> kinds = GlossaryList.getArtKinds(allItems);
+        for (final CardImages.Kind art : kinds) {
+            chips.add(addChip(artChips, getString(ART_NAMES[art.ordinal()]), edit.art.contains(art), (b, checked) -> {
+                if (checked)
+                    edit.art.add(art);
+                else
+                    edit.art.remove(art);
+                refresh.run();
             }));
         }
-        int[][] states = { { android.R.attr.state_checked }, {} };
-        ColorStateList iconColors = new ColorStateList(states, new int[] { onColor(getThemeColor(R.attr.accentColor)), getThemeColor(R.attr.tableTextColor) });
+        if (kinds.isEmpty())
+            view.findViewById(R.id.artHeading).setVisibility(View.GONE);
         for (final Expansion expansion : expansions) {
             Chip chip = addChip(expansionChips, getTitle(expansion), edit.expansions.contains(expansion), (b, checked) -> {
                 if (checked)
@@ -314,13 +384,7 @@ public class GlossaryActivity extends AppCompatActivity {
                     edit.expansions.remove(expansion);
                 refresh.run();
             });
-            Drawable icon = getIcon(expansion, 16);
-            if (icon != null) {
-                chip.setChipIcon(icon);
-                chip.setChipIconTint(iconColors);
-                chip.setChipIconSize(icon.getIntrinsicHeight());
-                chip.setChipIconVisible(true);
-            }
+            showIcon(chip, expansion);
             chips.add(chip);
         }
 
@@ -338,6 +402,26 @@ public class GlossaryActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    private static final int[] ART_NAMES = { R.string.glossary_art_new, R.string.glossary_art_old, R.string.glossary_art_upscaled };
+
+    /** The symbol of an expansion in front of the name of a filter */
+    private void showIcon(Chip chip, Expansion expansion) {
+        Drawable icon = getIcon(expansion, 16);
+        if (icon == null)
+            return;
+        int[][] states = { { android.R.attr.state_checked }, {} };
+        chip.setChipIcon(icon);
+        chip.setChipIconTint(new ColorStateList(states, new int[] { onColor(getThemeColor(R.attr.accentColor)), getThemeColor(R.attr.tableTextColor) }));
+        chip.setChipIconSize(icon.getIntrinsicHeight());
+        chip.setChipIconVisible(true);
+    }
+
+    /** A filter for cards that only one expansion has gets its symbol */
+    private void showOnlyExpansion(Chip chip, Set<Expansion> expansions) {
+        if (expansions.size() == 1)
+            showIcon(chip, expansions.iterator().next());
+    }
+
     /** @return the symbol of an expansion: the second edition for Base and Intrigue, whose tabs hold both editions */
     private Drawable getIcon(Expansion expansion, float heightDp) {
         Expansion shown = expansion == Expansion.Base ? Expansion.Base2E : expansion == Expansion.Intrigue ? Expansion.Intrigue2E : expansion;
@@ -351,7 +435,7 @@ public class GlossaryActivity extends AppCompatActivity {
     /** @return how many cards a filter finds, together with the text of the search */
     private int countMatches(GlossaryList.Filter f) {
         makeAllItems();
-        return GlossaryList.countCards(GlossaryList.search(allItems, titles, expansions, f));
+        return GlossaryList.countCards(GlossaryList.search(allItems, titles, expansions, f, null));
     }
 
     private Chip addChip(ChipGroup group, String text, boolean checked, CompoundButton.OnCheckedChangeListener listener) {
@@ -417,8 +501,12 @@ public class GlossaryActivity extends AppCompatActivity {
             return;
 
         makeAllItems();
-        List<GlossaryList.Item> found = GlossaryList.search(allItems, titles, expansions, filter);
+        List<GlossaryList.Item> found = GlossaryList.search(allItems, titles, expansions, filter, groupResults.isChecked() ? null : sort);
         GlossaryList.show(resultList, found);
+        int count = GlossaryList.countCards(found);
+        resultCount.setText(getResources().getQuantityString(R.plurals.glossary_cards, count, count));
+        resultBar.setVisibility(found.isEmpty() ? View.GONE : View.VISIBLE);
+        resultList.setVisibility(found.isEmpty() ? View.GONE : View.VISIBLE);
         noResults.setVisibility(found.isEmpty() ? View.VISIBLE : View.GONE);
     }
 

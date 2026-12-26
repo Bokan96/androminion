@@ -199,6 +199,12 @@
     <string name="glossary_expansions">Дополнения</string>
     <string name="glossary_types_hint">Карты со всеми выбранными типами</string>
     <string name="glossary_reset">Сбросить</string>
+    <string name="glossary_group">Группировать по дополнениям</string>
+    <string name="glossary_more_types">Другие типы (%1$d)</string>
+    <string name="glossary_art">Изображения</string>
+    <string name="glossary_art_new">Новые</string>
+    <string name="glossary_art_old">Старые</string>
+    <string name="glossary_art_upscaled">Старые, увеличены ИИ</string>
     <string name="pile_deck">Колода (%1$s)</string>
     <string name="pile_discard">Сброс (%1$s)</string>
     <string name="pile_trash">Свалка (%1$s)</string>

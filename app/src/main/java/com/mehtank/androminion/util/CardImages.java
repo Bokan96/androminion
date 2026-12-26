@@ -35,7 +35,10 @@ public class CardImages {
     /** Safe name of a card -> name of its image, or null if it has none */
     private static final Map<String, String> found = new HashMap<String, String>();
 
-    /** Name of an image without its ending -> where it is from, see getSource() */
+    /** The kinds of pictures, see findSource(): the old ones that were made larger by AI are UPSCALED */
+    public enum Kind { NEW, OLD, UPSCALED }
+
+    /** Name of an image without its ending -> where it is from, see findSource() */
     private static Map<String, String[]> sources;
 
     private static final LruCache<String, Bitmap> images = new LruCache<String, Bitmap>(
@@ -143,9 +146,9 @@ public class CardImages {
      * it was cut from, with tabs between them.
      *
      * @param name see find()
-     * @return a line of text saying where the image is from, or null if the app was built without a list of that
+     * @return the parts of the line, or null if the app was built without a list of that
      */
-    public static synchronized String getSource(Context context, String name) {
+    private static synchronized String[] findSource(Context context, String name) {
         if (sources == null) {
             sources = new HashMap<String, String[]>();
             try (BufferedReader in = new BufferedReader(new InputStreamReader(
@@ -159,18 +162,38 @@ public class CardImages {
                 // built without the list
             }
         }
-        String[] source = sources.get(name.substring(0, name.lastIndexOf('.')));
-        if (source == null)
+        return sources.get(name.substring(0, name.lastIndexOf('.')));
+    }
+
+    /**
+     * @param name see find()
+     * @return what kind of picture it is, or null if the app was built without a list of that
+     */
+    public static Kind getKind(Context context, String name) {
+        String[] source = findSource(context, name);
+        for (Kind kind : Kind.values()) {
+            if (source != null && source[1].equals(kind.name().toLowerCase(Locale.US)))
+                return kind;
+        }
+        return null;
+    }
+
+    /**
+     * @param name see find()
+     * @return a line of text saying where the image is from, or null if the app was built without a list of that
+     */
+    public static String getSource(Context context, String name) {
+        Kind kind = getKind(context, name);
+        if (kind == null)
             return null;
-        switch (source[1]) {
-            case "new":
+        switch (kind) {
+            case NEW:
+                String[] source = findSource(context, name);
                 return context.getString(R.string.picture_new, source.length > 2 ? source[2] : "?");
-            case "old":
+            case OLD:
                 return context.getString(R.string.picture_old);
-            case "upscaled":
-                return context.getString(R.string.picture_upscaled);
             default:
-                return null;
+                return context.getString(R.string.picture_upscaled);
         }
     }
 

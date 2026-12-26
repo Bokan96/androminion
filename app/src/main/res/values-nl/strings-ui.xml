@@ -202,6 +202,12 @@
     <string name="glossary_expansions">Uitbreidingen</string>
     <string name="glossary_types_hint">Kaarten met alle gekozen types</string>
     <string name="glossary_reset">Wissen</string>
+    <string name="glossary_group">Groeperen per uitbreiding</string>
+    <string name="glossary_more_types">Meer types (%1$d)</string>
+    <string name="glossary_art">Afbeeldingen</string>
+    <string name="glossary_art_new">Nieuw</string>
+    <string name="glossary_art_old">Oud</string>
+    <string name="glossary_art_upscaled">Oud, met AI vergroot</string>
     <string name="pile_deck">Trekstapel (%1$s)</string>
     <string name="pile_discard">Aflegstapel (%1$s)</string>
     <string name="pile_trash">Vernietigde kaarten (%1$s)</string>

@@ -63,7 +63,7 @@
                 app:tint="?attr/tableMutedTextColor" />
         </FrameLayout>
 
-        <!-- Cost, type and expansion, see GlossaryActivity.showFilters() -->
+        <!-- Cost, type, pictures and expansion, see GlossaryActivity.showFilters() -->
         <TextView
             android:id="@+id/filterButton"
             android:layout_width="wrap_content"
@@ -114,12 +114,42 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <FrameLayout
+    <LinearLayout
         android:id="@+id/results"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:orientation="vertical"
         android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/resultBar"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/resultCount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:singleLine="true"
+                android:textColor="?attr/tableMutedTextColor"
+                android:textSize="15sp" />
+
+            <!-- A heading for each expansion, or all the cards together -->
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/groupResults"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="@string/glossary_group"
+                android:textColor="?attr/tableTextColor"
+                android:textSize="15sp"
+                app:switchPadding="8dp" />
+        </LinearLayout>
 
         <include
             android:id="@+id/resultList"
@@ -135,6 +165,6 @@
             android:textColor="?attr/tableMutedTextColor"
             android:textSize="16sp"
             android:visibility="gone" />
-    </FrameLayout>
+    </LinearLayout>
 
 </LinearLayout>

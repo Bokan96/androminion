@@ -50,6 +50,7 @@
 		<b>Look</b> <br>
 		* Card pictures and a sharp logo in the main menu <br>
 		* Sharper pictures of the basic cards, Base, Intrigue and Alchemy <br>
+		* Glossary: filter by art, group by expansion <br>
 		<h3>Version 11.4b</h3>
 		<b>Online</b> <br>
 		* Play with people on other phones, on the same Wi-Fi or with a 3-letter code <br>
@@ -436,6 +437,12 @@
     <string name="glossary_expansions">Expansions</string>
     <string name="glossary_types_hint">Cards with all chosen types</string>
     <string name="glossary_reset">Reset</string>
+    <string name="glossary_group">Group by expansion</string>
+    <string name="glossary_more_types">More types (%1$d)</string>
+    <string name="glossary_art">Art</string>
+    <string name="glossary_art_new">New art</string>
+    <string name="glossary_art_old">Old art</string>
+    <string name="glossary_art_upscaled">Old art, AI-upscaled</string>
     <string name="pile_deck">Deck (%1$s)</string>
     <string name="pile_discard">Discard pile (%1$s)</string>
     <string name="pile_trash">Trash (%1$s)</string>

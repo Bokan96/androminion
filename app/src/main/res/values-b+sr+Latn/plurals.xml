@@ -28,6 +28,11 @@
         <item quantity="few">još %d Kolonije</item>
         <item quantity="other">još %d Kolonija</item>
     </plurals>
+    <plurals name="glossary_cards">
+        <item quantity="one">%d karta</item>
+        <item quantity="few">%d karte</item>
+        <item quantity="other">%d karata</item>
+    </plurals>
     <plurals name="glossary_show_cards">
         <item quantity="one">Prikaži %d kartu</item>
         <item quantity="few">Prikaži %d karte</item>

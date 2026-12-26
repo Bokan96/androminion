@@ -5,6 +5,7 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -56,6 +57,8 @@ public class GlossaryList {
         String heading;
         MyCard card;
         String image;
+        /** What kind of picture the image is, or null if that isn't known */
+        CardImages.Kind art;
         /** Name, English name and rules text, see simplify() */
         private String text;
         /** See typeKey() */
@@ -84,6 +87,15 @@ public class GlossaryList {
         PreferenceManager.getDefaultSharedPreferences(context).edit().putString("glossary_sort", sort.name()).apply();
     }
 
+    /** @return whether the cards that were found are under a heading for each expansion, or all together */
+    public static boolean isGrouped(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getBoolean("glossary_grouped", true);
+    }
+
+    public static void setGrouped(Context context, boolean grouped) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putBoolean("glossary_grouped", grouped).apply();
+    }
+
     /** Which cards to show. A filter at its defaults shows all cards. */
     public static class Filter {
         /** The highest cost on the scale of the filter: it stands for this cost or more */
@@ -97,6 +109,8 @@ public class GlossaryList {
         public boolean potion, debt;
         /** The cards must have all of these types */
         public final Set<Type> types = new HashSet<Type>();
+        /** The kinds of pictures to show. Empty for all of them. */
+        public final Set<CardImages.Kind> art = EnumSet.noneOf(CardImages.Kind.class);
         /** The expansions to show, null for the basic cards. Empty for all of them. */
         public final Set<Expansion> expansions = new HashSet<Expansion>();
 
@@ -104,16 +118,16 @@ public class GlossaryList {
             return query.trim().isEmpty() && countFilters() == 0;
         }
 
-        /** @return how many filters are set: for the cost, for the types and for the expansions */
+        /** @return how many filters are set: for the cost, for the types, for the pictures and for the expansions */
         public int countFilters() {
-            return (hasCost() ? 1 : 0) + (types.isEmpty() ? 0 : 1) + (expansions.isEmpty() ? 0 : 1);
+            return (hasCost() ? 1 : 0) + (types.isEmpty() ? 0 : 1) + (art.isEmpty() ? 0 : 1) + (expansions.isEmpty() ? 0 : 1);
         }
 
         private boolean hasCost() {
             return minCost > 0 || maxCost < MAX_COST || potion || debt;
         }
 
-        /** Takes the cost, the types and the expansions of another filter, but not its text. */
+        /** Takes everything of another filter but its text. */
         public void setFilters(Filter other) {
             minCost = other.minCost;
             maxCost = other.maxCost;
@@ -121,6 +135,8 @@ public class GlossaryList {
             debt = other.debt;
             types.clear();
             types.addAll(other.types);
+            art.clear();
+            art.addAll(other.art);
             expansions.clear();
             expansions.addAll(other.expansions);
         }
@@ -165,9 +181,7 @@ public class GlossaryList {
         Set<MyCard> wide = new HashSet<MyCard>();
         Set<String> names = new HashSet<String>();
         for (Card card : Cards.cardNameToCard.values()) {
-            // The engine has a few more "cards" that nobody can hold, such as the pile of Ruins
-            boolean isReal = !card.equals(Cards.virtualRuins) && !card.equals(Cards.victoryTokens);
-            if (card.getExpansion() != expansion || !isReal || !names.add(card.getName()))
+            if (card.getExpansion() != expansion || !isReal(card) || !names.add(card.getName()))
                 continue;
             MyCard c = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, false, false, false, false, true);
             Strings.localizeMyCard(c);
@@ -190,12 +204,30 @@ public class GlossaryList {
                 Item item = new Item();
                 item.card = card;
                 item.image = CardImages.find(context, card);
+                item.art = item.image == null ? null : CardImages.getKind(context, item.image);
                 item.kind = item.image == null ? TILE : wide.contains(card) ? WIDE_IMAGE : IMAGE;
                 items.add(item);
             }
         }
         sort(items, getSort(context));
         return items;
+    }
+
+    /** The engine has a few more "cards" that nobody can hold, such as the pile of Ruins */
+    public static boolean isReal(Card card) {
+        return !card.equals(Cards.virtualRuins) && !card.equals(Cards.victoryTokens);
+    }
+
+    /** @return the kinds of pictures that these cards have, none if the app was built without a list of that */
+    public static Set<CardImages.Kind> getArtKinds(List<List<Item>> lists) {
+        Set<CardImages.Kind> kinds = EnumSet.noneOf(CardImages.Kind.class);
+        for (List<Item> items : lists) {
+            for (Item item : items) {
+                if (item.art != null)
+                    kinds.add(item.art);
+            }
+        }
+        return kinds;
     }
 
     /**
@@ -258,9 +290,10 @@ public class GlossaryList {
      * @param lists the items of each expansion, see getItems()
      * @param titles the heading for each of them
      * @param expansions the expansion of each of them, null for the basic cards
-     * @return the cards that match, with a heading for each expansion that has some
+     * @param together how to sort all the cards together, or null for a heading for each expansion that has some
+     * @return the cards that match
      */
-    public static List<Item> search(List<List<Item>> lists, List<String> titles, List<Expansion> expansions, Filter filter) {
+    public static List<Item> search(List<List<Item>> lists, List<String> titles, List<Expansion> expansions, Filter filter, Sort together) {
         // The words in this order, so that "+2 Actions" doesn't find a card with "+2 Cards" and "Action"
         String text = simplify(filter.query).trim();
         List<Item> results = new ArrayList<Item>();
@@ -271,12 +304,14 @@ public class GlossaryList {
             for (Item item : lists.get(i)) {
                 if (item.kind == HEADING || !matches(item, text, filter))
                     continue;
-                if (first)
+                if (first && together == null)
                     results.add(newHeading(titles.get(i)));
                 first = false;
                 results.add(item);
             }
         }
+        if (together != null)
+            sort(results, together);
         return results;
     }
 
@@ -290,7 +325,7 @@ public class GlossaryList {
 
     private static boolean matches(Item item, String text, Filter filter) {
         Card card = Cards.cardNameToCard.get(item.card.originalSafeName);
-        if (card == null || !filter.matchesCost(item.card, card))
+        if (card == null || !filter.matchesCost(item.card, card) || !filter.art.isEmpty() && !filter.art.contains(item.art))
             return false;
         for (Type type : filter.types) {
             if (!card.is(type))

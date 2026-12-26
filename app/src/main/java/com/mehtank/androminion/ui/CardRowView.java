@@ -148,6 +148,26 @@ public class CardRowView extends HorizontalScrollView {
             wiggle(getTile(position));
     }
 
+    /**
+     * The cards stay where they are although others have left the row, instead of closing up, until release().
+     * @param places the left edge of each card in the row
+     */
+    void holdPlaces(int[] places) {
+        row.held = places;
+        row.requestLayout();
+    }
+
+    boolean isHeld() {
+        return row.held != null;
+    }
+
+    void release() {
+        if (row.held == null)
+            return;
+        row.held = null;
+        row.requestLayout();
+    }
+
     /** Keeps the height of a card even if there are none, so that nothing jumps. */
     public void keepHeight() {
         row.setMinimumHeight(CardView.getTileHeight(getResources(), cards.getLayout().height));
@@ -246,6 +266,8 @@ public class CardRowView extends HorizontalScrollView {
         /** Whether the next card lies on top of this one */
         private boolean[] covered = {};
         private int tile, edge;
+        /** See holdPlaces() */
+        private int[] held;
 
         Row(Context context) {
             super(context);
@@ -278,10 +300,13 @@ public class CardRowView extends HorizontalScrollView {
             int count = getChildCount();
             int stacks = sortIntoStacks();
             int duplicates = count - stacks;
+            boolean stay = isHolding();
 
-            tile = Math.min(maxTile, (available - (FULL_WIDTH_CARDS - 1) * gap) / FULL_WIDTH_CARDS);
-            edge = tile + gap;
-            if (count * (tile + gap) - gap > available) {
+            if (!stay) {
+                tile = Math.min(maxTile, (available - (FULL_WIDTH_CARDS - 1) * gap) / FULL_WIDTH_CARDS);
+                edge = tile + gap;
+            }
+            if (!stay && count * (tile + gap) - gap > available) {
                 int room = available - (stacks - 1) * gap;
                 if (duplicates > 0)
                     edge = Math.min(edge, (room - stacks * tile) / duplicates);
@@ -297,7 +322,11 @@ public class CardRowView extends HorizontalScrollView {
                         MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
                 height = Math.max(height, getChildAt(i).getMeasuredHeight());
             }
-            setMeasuredDimension(stacks * (tile + gap) - gap + duplicates * edge, height);
+            setMeasuredDimension(stay ? getMeasuredWidth() : stacks * (tile + gap) - gap + duplicates * edge, height);
+        }
+
+        private boolean isHolding() {
+            return held != null && held.length == getChildCount();
         }
 
         /** @return the number of different cards */
@@ -331,6 +360,8 @@ public class CardRowView extends HorizontalScrollView {
             int x = 0;
             for (int i : order) {
                 View card = getChildAt(i);
+                if (isHolding())
+                    x = held[i];
                 card.layout(x, 0, x + card.getMeasuredWidth(), card.getMeasuredHeight());
                 x += covered[i] ? edge : tile + gap;
             }

@@ -50,6 +50,7 @@
 		<b>Izgled</b> <br>
 		* Slike karata i oštar logo u glavnom meniju <br>
 		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige i Alhemije <br>
+		* Karte: filter po slikama, grupisanje po proširenjima <br>
 		<h3>Verzija 11.4b</h3>
 		<b>Onlajn</b> <br>
 		* Igrajte sa osobama na drugim telefonima, na istom Wi-Fi-ju ili sa kodom od 3 slova <br>
@@ -367,6 +368,12 @@
     <string name="glossary_expansions">Proširenja</string>
     <string name="glossary_types_hint">Karte sa svim izabranim tipovima</string>
     <string name="glossary_reset">Poništi</string>
+    <string name="glossary_group">Grupiši po proširenjima</string>
+    <string name="glossary_more_types">Još tipova (%1$d)</string>
+    <string name="glossary_art">Slike</string>
+    <string name="glossary_art_new">Nove</string>
+    <string name="glossary_art_old">Stare</string>
+    <string name="glossary_art_upscaled">Stare, uvećane (AI)</string>
     <string name="pile_deck">Špil (%1$s)</string>
     <string name="pile_discard">Odbačene karte (%1$s)</string>
     <string name="pile_trash">Eliminisane karte (%1$s)</string>
