@@ -1285,6 +1285,26 @@
     <string name="SeaWitch_name">Sea Witch</string>
     <string name="SeaWitch_desc">Each other player gains a Curse. At the start of your next turn, discard 2 cards after drawing.</string>
 
+    <!-- Prosperity, second edition: only in the glossary so far -->
+    <string name="Anvil_name">Anvil</string>
+    <string name="Anvil_desc">You may discard a Treasure to gain a card costing up to $4.</string>
+    <string name="Clerk_name">Clerk</string>
+    <string name="Clerk_desc">Each other player with 5 or more cards in hand puts one onto their deck.\n—\nAt the start of your turn, you may play this from your hand.</string>
+    <string name="Investment_name">Investment</string>
+    <string name="Investment_desc">Trash a card from your hand. Choose one: +$1; or trash this to reveal your hand for +1 Victory token per differently named Treasure there.</string>
+    <string name="Tiara_name">Tiara</string>
+    <string name="Tiara_desc">This turn, when you gain a card, you may put it onto your deck. You may play a Treasure from your hand twice.</string>
+    <string name="Charlatan_name">Charlatan</string>
+    <string name="Charlatan_desc">Each other player gains a Curse.\n—\nIn games using this, Curse is also a Treasure worth $1.</string>
+    <string name="Collection_name">Collection</string>
+    <string name="Collection_desc">This turn, when you gain an Action card, +1 Victory token.</string>
+    <string name="CrystalBall_name">Crystal Ball</string>
+    <string name="CrystalBall_desc">Look at the top card of your deck. You may trash it, discard it, or, if it\'s an Action or Treasure, play it.</string>
+    <string name="Magnate_name">Magnate</string>
+    <string name="Magnate_desc">Reveal your hand. +1 Card per Treasure in it.</string>
+    <string name="WarChest_name">War Chest</string>
+    <string name="WarChest_desc">The player to your left names a card. Gain a card costing up to $5 that hasn\'t been named for War Chests this turn.</string>
+
     <!-- Allies: only in the glossary so far -->
     <string name="Bauble_name">Bauble</string>
     <string name="Bauble_desc">Choose two different options: +1 Buy; +$1; +1 Favor; this turn, when you gain a card, you may put it onto your deck.</string>

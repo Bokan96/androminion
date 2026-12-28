@@ -377,7 +377,7 @@ public class GlossaryList {
             return 6;
         if (card.is(Type.Ally))
             return 7;
-        if (Cards.seasideGlossaryCards.contains(card))
+        if (Cards.secondEditionCards.contains(card))
             return 8;
         boolean isKingdom = Cards.actionCards.contains(card) || Cards.alliesCards.contains(card) && !Cards.alliesPileCards.contains(card);
         return expansion == null || isKingdom ? 0 : 9;

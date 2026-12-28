@@ -40,7 +40,7 @@ public enum CardStatus {
     /** @return null for a card without a status */
     public static CardStatus of(Card card) {
         Expansion expansion = card.getExpansion();
-        if (Cards.seasideGlossaryCards.contains(card) || expansion != null && !expansion.isPlayable())
+        if (Cards.secondEditionCards.contains(card) || expansion != null && !expansion.isPlayable())
             return NOT_PLAYABLE;
         return REMOVED_CARDS.contains(card.getKind()) ? REMOVED : null;
     }

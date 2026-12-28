@@ -19,7 +19,7 @@ Cards that move, clearer questions and sharper pictures.
   - A tap on a game opens its graph, which can be held as after a game, the kingdom cards with Events, Projects, Landmarks and Ways, the number of turns and the playing time. Tapping a card's name shows the card.
   - The last 200 games are kept, in a file on the phone (`util/GameHistory.java`). Games that ended before this version weren't recorded. "Reset Statistics" can also reset the history.
 - **42 more achievements**, three for each expansion that can be played, e.g. winning with Gardens worth 4 or more VP each. The checks are in `core/AchievementChecks.java`.
-- **The 9 new cards of Seaside's second edition** (Astrolabe, Monkey, Sea Chart, Blockade, Sailor, Tide Pools, Corsair, Pirate and Sea Witch) are in the Glossary, under "Not playable yet", in English and Serbian.
+- **The 18 new cards of the second editions of Seaside** (Astrolabe, Monkey, Sea Chart, Blockade, Sailor, Tide Pools, Corsair, Pirate and Sea Witch) **and Prosperity** (Anvil, Clerk, Investment, Tiara, Charlatan, Collection, Crystal Ball, Magnate and War Chest) are in the Glossary, under "Not playable yet", in English and Serbian.
 - **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
 ### Changed
@@ -52,7 +52,7 @@ Cards that move, clearer questions and sharper pictures.
 - **Names on one line** is an option of the card style Images too, not only of Minimal, and leaves more room for the pictures.
 - **The hand is always sorted** by type; the setting for that is gone.
 - **The main menu has a picture of a card behind the logo**, which moves very slowly and fades into another one from time to time (`ui/MenuArtView.java`); without bundled pictures the menu is as before. The shield is now a drawing (`logo_shield.xml`) and sharp at every size, also at the start and in About. On large screens the menu's column is wider.
-- **Sharper pictures** of the basic cards, Base, Intrigue, Seaside and Alchemy: 121 cards cut from larger sheets instead of the old pictures made larger by AI. The pictures are not in this repository.
+- **Sharper pictures** of the basic cards, Base, Intrigue, Seaside, Alchemy and Prosperity: 155 cards cut from larger sheets instead of the old pictures made larger by AI. The pictures are not in this repository.
 - **The small pictures of the basic cards** show a slightly lower part of the card, so that the number stays out of them also on newer pictures. `tools/transparent_card_edges.py --no-text` is for pictures without a text at the bottom.
 
 ### Fixed

@@ -1285,6 +1285,26 @@
     <string name="SeaWitch_name">Veštica pučine</string>
     <string name="SeaWitch_desc">Svi drugi igrači uzimaju Kletvu. Na početku sledećeg poteza, posle vučenja, odbacite 2 karte.</string>
 
+    <!-- Prosperitet (Prosperity), drugo izdanje: za sada samo u meniju Karte -->
+    <string name="Anvil_name">Nakovanj</string>
+    <string name="Anvil_desc">Možete da odbacite Blago da biste uzeli kartu koja košta do $4.</string>
+    <string name="Clerk_name">Činovnik</string>
+    <string name="Clerk_desc">Svi drugi igrači sa 5 ili više karata u ruci stavljaju jednu od njih na svoj špil.\n—\nNa početku svog poteza možete da odigrate ovu kartu iz ruke.</string>
+    <string name="Investment_name">Investicija</string>
+    <string name="Investment_desc">Eliminišite kartu iz ruke. Izaberite jedno: +$1; ili eliminišite ovu kartu i otkrijte ruku, pa +1 pobedonosni žeton za svako Blago različitog naziva u njoj.</string>
+    <string name="Tiara_name">Tijara</string>
+    <string name="Tiara_desc">U ovom potezu, kada uzmete kartu, možete da je stavite na svoj špil. Možete dvaput da odigrate Blago iz ruke.</string>
+    <string name="Charlatan_name">Nadrilekar</string>
+    <string name="Charlatan_desc">Svi drugi igrači uzimaju Kletvu.\n—\nU igrama sa ovom kartom Kletva je i Blago koje vredi $1.</string>
+    <string name="Collection_name">Zbirka</string>
+    <string name="Collection_desc">U ovom potezu, kada uzmete kartu Akcije, +1 pobedonosni žeton.</string>
+    <string name="CrystalBall_name">Kristalna kugla</string>
+    <string name="CrystalBall_desc">Pogledajte gornju kartu svog špila. Možete da je eliminišete, odbacite ili, ako je Akcija ili Blago, odigrate.</string>
+    <string name="Magnate_name">Magnat</string>
+    <string name="Magnate_desc">Otkrijte svoju ruku. +1 Karta za svako Blago u njoj.</string>
+    <string name="WarChest_name">Ratna blagajna</string>
+    <string name="WarChest_desc">Igrač levo od vas imenuje kartu. Uzmite kartu koja košta do $5, a nije imenovana za Ratnu blagajnu u ovom potezu.</string>
+
     <!-- Saveznici (Allies): za sada samo u meniju Karte; Favor = Naklonost -->
     <string name="Bauble_name">Đinđuva</string>
     <string name="Bauble_desc">Izaberite dve različite mogućnosti: +1 Kupovina; +$1; +1 Naklonost; u ovom potezu, kada uzmete kartu, možete da je stavite na svoj špil.</string>
