@@ -42,6 +42,7 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
         final TextView result, date, points, length;
         final ViewGroup details, graph;
         final LinearLayout cards;
+        final View playAgain;
 
         Row(View view) {
             super(view);
@@ -52,14 +53,22 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
             graph = view.findViewById(R.id.graph);
             cards = view.findViewById(R.id.cards);
             length = view.findViewById(R.id.length);
+            playAgain = view.findViewById(R.id.playAgain);
         }
     }
 
+    public interface OnPlayAgainListener {
+        /** The player wants a new game with the cards of this one */
+        void onPlayAgain(GameHistory.Game game);
+    }
+
     private final List<GameHistory.Game> games;
+    private final OnPlayAgainListener listener;
     private final Set<GameHistory.Game> open = new HashSet<GameHistory.Game>();
 
-    public HistoryList(List<GameHistory.Game> games) {
+    public HistoryList(List<GameHistory.Game> games, OnPlayAgainListener listener) {
         this.games = games;
+        this.listener = listener;
     }
 
     @Override
@@ -86,6 +95,7 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
         row.graph.removeAllViews();
         if (isOpen)
             showDetails(row, game);
+        row.playAgain.setOnClickListener(v -> listener.onPlayAgain(game));
         row.itemView.setOnClickListener(v -> {
             if (!open.remove(game))
                 open.add(game);

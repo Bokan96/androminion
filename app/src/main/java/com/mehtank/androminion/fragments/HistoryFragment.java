@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.activities.StatisticsActivity;
 import com.mehtank.androminion.ui.HistoryList;
 import com.mehtank.androminion.util.Fonts;
 import com.mehtank.androminion.util.GameHistory;
@@ -31,7 +32,7 @@ public class HistoryFragment extends Fragment {
         empty.setTypeface(Fonts.getText(requireContext(), true)); // a sentence, not a heading
         RecyclerView list = page.findViewById(R.id.games);
         list.setLayoutManager(new LinearLayoutManager(requireContext()));
-        list.setAdapter(new HistoryList(games));
+        list.setAdapter(new HistoryList(games, game -> ((StatisticsActivity) requireActivity()).playAgain(game)));
         return page;
     }
 }

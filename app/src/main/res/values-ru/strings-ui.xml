@@ -180,6 +180,7 @@
         <string name="start_choose_expansion">Выберите хотя бы одно дополнение</string>
         <string name="game_type_last">Последняя сыгранная</string>
         <string name="game_type_specified">Указать карты</string>
+        <string name="game_type_past">Карты прошлой игры</string>
         <string name="favorite_presets">Избранное</string>
         <string name="favorite_add">Добавить в избранное</string>
         <string name="favorite_remove">Убрать из избранного</string>
@@ -266,6 +267,7 @@
     <string name="restart_menu">Начать заново</string>
     <string name="restart_confirm">Начать эту партию заново с теми же картами и игроками? Текущая партия закончится.</string>
     <string name="undo_menu">Отменить ход</string>
+    <string name="history_play_again">Сыграть ещё раз с этими картами</string>
     <string name="error_report_title">Androminion закрылся из-за ошибки</string>
     <string name="error_report_text">Вы можете поделиться отчётом о том, что пошло не так. В нём ошибка, версия приложения и модель телефона; само ничего не отправляется.</string>
     <string name="error_report_share">Поделиться отчётом</string>

@@ -2,12 +2,15 @@ package com.mehtank.androminion.activities;
 
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.widget.Button;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,6 +24,8 @@ import com.mehtank.androminion.fragments.HistoryFragment;
 import com.mehtank.androminion.fragments.WinlossFragment;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.Achievements;
+import com.mehtank.androminion.fragments.StartGameFragment;
+import com.mehtank.androminion.netplay.NetPlay;
 import com.mehtank.androminion.util.GameHistory;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.compat.TabInfo;
@@ -35,6 +40,24 @@ import java.util.ArrayList;
  * to API8).
  */
 public class StatisticsActivity extends AppCompatActivity {
+    /** The start page for a new game with the cards of a past one. The game then opens above the main menu. */
+    private final ActivityResultLauncher<Intent> startPage = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                ArrayList<String> command = result.getResultCode() != RESULT_OK || result.getData() == null ? null
+                        : result.getData().getStringArrayListExtra("command");
+                if (command == null)
+                    return;
+                Intent menu = new Intent(this, MenuActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivities(new Intent[] { menu, NetPlay.startIntent(this, command) });
+            });
+
+    /** Opens the start page with the cards of a past game; the players are chosen there. */
+    public void playAgain(GameHistory.Game game) {
+        startPage.launch(new Intent(this, StartGameActivity.class)
+                .putExtra(StartGameFragment.EXTRA_CARDS, (game.setup.isEmpty() ? game.cards : game.setup).toArray(new String[0]))
+                .putExtra(StartGameFragment.EXTRA_SHOWN, game.cards.toArray(new String[0])));
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeSetter.setTheme(this);

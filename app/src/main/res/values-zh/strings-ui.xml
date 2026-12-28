@@ -76,6 +76,7 @@
     <string name="start_choose_expansion">请至少选择一个扩展</string>
     <string name="game_type_last">重复上一次游玩</string>
     <string name="game_type_specified">指定要玩的卡</string>
+    <string name="game_type_past">过去对局的卡牌</string>
     <string name="favorite_presets">收藏</string>
     <string name="favorite_add">加入收藏</string>
     <string name="favorite_remove">取消收藏</string>
@@ -285,6 +286,7 @@
     <string name="restart_menu">重新开始游戏</string>
     <string name="restart_confirm">用相同的卡片和玩家重新开始这局游戏？当前游戏将结束。</string>
     <string name="undo_menu">撤销</string>
+    <string name="history_play_again">用这些卡牌再玩一次</string>
     <string name="error_report_title">Androminion 因错误而关闭</string>
     <string name="error_report_text">您可以分享错误报告，其中包含错误信息、应用版本和手机型号，不会自动发送任何内容。</string>
     <string name="error_report_share">分享报告</string>

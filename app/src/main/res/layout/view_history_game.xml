@@ -67,6 +67,13 @@
             android:layout_marginTop="8dp"
             android:textColor="?attr/tableMutedTextColor"
             android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/playAgain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/history_play_again" />
     </LinearLayout>
 
 </LinearLayout>

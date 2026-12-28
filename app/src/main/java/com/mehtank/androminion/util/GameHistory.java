@@ -50,6 +50,11 @@ public class GameHistory {
         public int[][] points = new int[0][];
         /** The names that the engine has for the kingdom cards, and for the Events and the like after them */
         public final List<String> cards = new ArrayList<String>();
+        /**
+         * The cards with which the game started as its start command had them, e.g. also Platinum and which card was the
+         * Bane, see GameActivity.getLastCards(). Empty for games before 11.6b.
+         */
+        public final List<String> setup = new ArrayList<String>();
 
         public Game(long ended, long playTime) {
             this.ended = ended;
@@ -131,7 +136,7 @@ public class GameHistory {
             points.put(turns);
         }
         return new JSONObject().put("ended", game.ended).put("time", game.playTime).put("players", players)
-                .put("points", points).put("cards", new JSONArray(game.cards)).toString();
+                .put("points", points).put("cards", new JSONArray(game.cards)).put("setup", new JSONArray(game.setup)).toString();
     }
 
     private static Game read(String line) throws JSONException {
@@ -156,6 +161,9 @@ public class GameHistory {
         JSONArray cards = json.getJSONArray("cards");
         for (int i = 0; i < cards.length(); i++)
             game.cards.add(cards.getString(i));
+        JSONArray setup = json.optJSONArray("setup");
+        for (int i = 0; setup != null && i < setup.length(); i++)
+            game.setup.add(setup.getString(i));
         return game;
     }
 }

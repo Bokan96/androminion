@@ -144,6 +144,7 @@
     <string name="start_choose_expansion">Izaberite bar jednu ekspanziju</string>
     <string name="game_type_last">Poslednji set</string>
     <string name="game_type_specified">Zadate karte</string>
+    <string name="game_type_past">Karte prethodne partije</string>
     <string name="favorite_presets">Omiljene</string>
     <string name="favorite_add">Dodaj u omiljene</string>
     <string name="favorite_remove">Ukloni iz omiljenih</string>
@@ -425,6 +426,7 @@
     <string name="restart_menu">Počni ispočetka</string>
     <string name="restart_confirm">Početi ovu partiju ponovo sa istim kartama i igračima? Trenutna partija se završava.</string>
     <string name="undo_menu">Poništi potez</string>
+    <string name="history_play_again">Igraj ponovo s ovim kartama</string>
     <string name="error_report_title">Greška je zatvorila Androminion</string>
     <string name="error_report_text">Možete da podelite izveštaj o tome šta je pošlo naopako. U njemu su greška, verzija aplikacije i model telefona, a ništa se ne šalje samo od sebe.</string>
     <string name="error_report_share">Podeli izveštaj</string>

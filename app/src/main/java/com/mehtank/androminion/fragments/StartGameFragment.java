@@ -158,7 +158,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	// Options & Co
 	SharedPreferences mPrefs;
 	private String mBasis;
+	/** The cards for the game, as the start command has them, and those of them to show, e.g. for a past game of the history */
+	public static final String EXTRA_CARDS = "cards", EXTRA_SHOWN = "shownCards";
 	String[] mCardsPassOnStartup;
+	private final List<Card> mGivenCards = new ArrayList<Card>();
+	private String mGivenCardsName;
 
 	// TODO: find a better solution for these
 	public static final String HUMANPLAYER = "Human Player";
@@ -400,9 +404,16 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		ArrayList<String> cardspinnerlist = new ArrayList<String>();
 		cardspinnerlist.add(getResources().getString(R.string.game_type_random));
 		cardspinnerlist.add(getResources().getString(R.string.game_type_preset));
-		if (getArguments() != null && getArguments().containsKey("cards")) {
-			cardspinnerlist.add(getResources().getString(R.string.game_type_specified));
-			mCardsPassOnStartup = getArguments().getStringArray("cards");
+		if (getArguments() != null && getArguments().containsKey(EXTRA_CARDS)) {
+			mCardsPassOnStartup = getArguments().getStringArray(EXTRA_CARDS);
+			String[] shown = getArguments().getStringArray(EXTRA_SHOWN);
+			mGivenCardsName = getString(shown != null ? R.string.game_type_past : R.string.game_type_specified);
+			cardspinnerlist.add(mGivenCardsName);
+			mGivenCards.clear();
+			for (String name : shown != null ? shown : new String[0]) {
+				if (Cards.cardNameToCard.containsKey(name))
+					mGivenCards.add(Cards.cardNameToCard.get(name));
+			}
 			mGameType = TypeOptions.SPECIFIED;
 		} else {
 			mGameType = TypeOptions.valueOf(mPrefs.getString("gameType", TypeOptions.PRESET.name()));
@@ -423,7 +434,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			mCardsetSpinner.setSelection(cardspinnerlist.indexOf(getResources().getString(R.string.game_type_preset)));
 			break;
 		case SPECIFIED:
-			mCardsetSpinner.setSelection(cardspinnerlist.indexOf(getResources().getString(R.string.game_type_specified)));
+			mCardsetSpinner.setSelection(cardspinnerlist.indexOf(mGivenCardsName));
 			break;
 		}
 
@@ -882,16 +893,21 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	}
 
 	private void showPresetCards(CardSet cardSet) {
+		showPreviewCards(cardSet.getCards(), cardSet.getBaneCard(), Strings.getCardSetNotes(cardSet));
+	}
+
+	/** @param bane may be null */
+	private void showPreviewCards(List<Card> all, Card bane, CharSequence notes) {
 		ArrayList<MyCard> cards = new ArrayList<MyCard>();
 		ArrayList<MyCard> extras = new ArrayList<MyCard>();
-		for (Card c : cardSet.getCards()) {
+		for (Card c : all) {
 			if (c.equals(Cards.potion))
 				continue; // some presets list it, but it isn't a Kingdom card
 			boolean isExtra = c.is(Type.Event) || c.is(Type.Project) || c.is(Type.Landmark) || c.is(Type.Way);
 			(isExtra ? extras : cards).add(makePreviewCard(c, false));
 		}
-		if (cardSet.getBaneCard() != null)
-			extras.add(makePreviewCard(cardSet.getBaneCard(), true));
+		if (bane != null)
+			extras.add(makePreviewCard(bane, true));
 		Collections.sort(cards, new MyCard.CardCostNameComparator());
 
 		mPresetCards.clear();
@@ -900,7 +916,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mPresetExtras.clear();
 		for (MyCard c : extras)
 			mPresetExtras.addCard(c);
-		mGameCards.setText(Strings.getCardSetNotes(cardSet));
+		mGameCards.setText(notes);
 		updateVisibility();
 	}
 
@@ -1013,9 +1029,10 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		int randomVisibility = mGameType == TypeOptions.RANDOM ? View.VISIBLE : View.GONE;
 		mRandomOptionsLayout.setVisibility(randomVisibility);
 		mPresetChoice.setVisibility(mGameType == TypeOptions.PRESET ? View.VISIBLE : View.GONE);
-		// The cards of a preset, or of a custom game before it starts
+		// The cards of a preset, of a custom game before it starts, or of a past game
 		boolean random = mGameType == TypeOptions.RANDOM && mRandomKingdom != null;
-		int previewVisibility = mGameType == TypeOptions.PRESET || random ? View.VISIBLE : View.GONE;
+		boolean given = mGameType == TypeOptions.SPECIFIED && !mGivenCards.isEmpty();
+		int previewVisibility = mGameType == TypeOptions.PRESET || random || given ? View.VISIBLE : View.GONE;
 		mPresetCardsGrid.setVisibility(previewVisibility);
 		mPresetExtrasGrid.setVisibility(mPresetExtras.getCount() > 0 ? previewVisibility : View.GONE);
 		mGameCards.setVisibility(mGameCards.length() > 0 ? previewVisibility : View.GONE);
@@ -1328,7 +1345,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			mGameType = TypeOptions.RANDOM;
 		} else if (parent.getItemAtPosition(pos) == getResources().getString(R.string.game_type_preset)) {
 			mGameType = TypeOptions.PRESET;
-		} else if (parent.getItemAtPosition(pos) == getResources().getString(R.string.game_type_specified)) {
+		} else if (parent.getItemAtPosition(pos).equals(mGivenCardsName)) {
 			mGameType = TypeOptions.SPECIFIED;
 		}
 		// The same grids show the cards of a preset or of a custom game
@@ -1336,6 +1353,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			showPreset();
 		else if (mGameType == TypeOptions.RANDOM)
 			showRandomPreview();
+		else if (mGameType == TypeOptions.SPECIFIED)
+			showPreviewCards(mGivenCards, null, "");
 		updateVisibility();
 	}
 

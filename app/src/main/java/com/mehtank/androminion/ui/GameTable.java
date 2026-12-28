@@ -96,6 +96,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private ViewGroup board;
     private View turnBar;
     private View logButton;
+    /** Next to the piles, when there is a choice to take back and enough space, see showUndo() */
+    private View undoButton;
     /** Your deck and discard pile in the top bar, and their cards from the last status */
     private TextView deckButton, trashButton;
     private PileIcon deckIcon, trashIcon;
@@ -572,6 +574,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         turnBar = findViewById(R.id.turnBar);
         logButton = findViewById(R.id.logButton);
         logButton.setOnClickListener(v -> logToggle());
+        undoButton = findViewById(R.id.undoButton);
+        undoButton.setOnClickListener(v -> top.undo());
+        turnBar.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> v.post(this::showUndo));
         deckButton = (TextView) findViewById(R.id.myDeck);
         deckButton.setOnClickListener(v -> showDeckAndDiscard());
         deckIcon = new PileIcon(deckButton);
@@ -651,11 +656,35 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         turnBar.setBackground(null);
         ((TextView) turnBar.findViewById(R.id.turnTitle)).setTextColor(textColor);
         ((ImageView) logButton).setColorFilter(textColor);
+        ((ImageView) undoButton).setColorFilter(textColor);
         return turnBar;
     }
 
     public boolean hasCardsInHand() {
         return hand.getCount() > 0;
+    }
+
+    /** @return whether the button for Undo is in the top bar. Otherwise it is in the menu. */
+    public boolean hasUndoButton() {
+        return undoButton.getVisibility() == VISIBLE;
+    }
+
+    /** Shows the button for Undo while there is a choice to take back, if everything else in the top bar leaves room for it. */
+    private void showUndo() {
+        int free = turnBar.getWidth() - turnBar.getPaddingLeft() - turnBar.getPaddingRight();
+        ViewGroup bar = (ViewGroup) turnBar;
+        for (int i = 0; i < bar.getChildCount(); i++) {
+            View view = bar.getChildAt(i);
+            if (view == undoButton || view.getId() == R.id.turnTitle || view.getVisibility() == GONE)
+                continue;
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) view.getLayoutParams();
+            free -= view.getWidth() + lp.leftMargin + lp.rightMargin;
+        }
+        // Not next to "Game over", see showTitle()
+        boolean playing = turnBar.findViewById(R.id.turnActions).getVisibility() == VISIBLE;
+        int visibility = playing && top.canUndo() && free >= undoButton.getLayoutParams().width ? VISIBLE : GONE;
+        if (undoButton.getVisibility() != visibility)
+            undoButton.setVisibility(visibility);
     }
 
     public void showRules() {
@@ -1070,6 +1099,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         turnNumbers = numbers;
         String warning = getEndWarning();
         setTextOrHide((TextView) findViewById(R.id.turnEffects), effects.isEmpty() || warning.isEmpty() ? effects + warning : effects + "\n" + warning);
+        turnBar.post(this::showUndo); // when the numbers have their new width
     }
 
     /** Provinces or Colonies that are left with this many cards, or fewer, bring the end of the game near */
@@ -2145,6 +2175,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         if (gs.pointsHistory != null)
             game.points = gs.pointsHistory;
         game.cards.addAll(kingdom);
+        game.setup.addAll(GameActivity.getLastCards(top));
         GameHistory.add(top, game);
     }
 

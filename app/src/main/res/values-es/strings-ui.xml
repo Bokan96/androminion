@@ -143,6 +143,7 @@
     <string name="start_choose_expansion">Elige al menos una expansión</string>
     <string name="game_type_last">Último jugado</string>
     <string name="game_type_specified">Cartas Seleccionadas</string>
+    <string name="game_type_past">Cartas de una partida anterior</string>
     <string name="favorite_presets">Favoritos</string>
     <string name="favorite_add">Añadir a favoritos</string>
     <string name="favorite_remove">Quitar de favoritos</string>
@@ -422,6 +423,7 @@
     <string name="restart_menu">Reiniciar partida</string>
     <string name="restart_confirm">¿Empezar de nuevo esta partida con las mismas cartas y jugadores? La partida actual termina.</string>
     <string name="undo_menu">Deshacer</string>
+    <string name="history_play_again">Jugar de nuevo con estas cartas</string>
     <string name="error_report_title">Un error cerró Androminion</string>
     <string name="error_report_text">Puedes compartir un informe sobre lo que falló. Contiene el error, la versión de la aplicación y el modelo del teléfono; nada se envía por sí solo.</string>
     <string name="error_report_share">Compartir informe</string>

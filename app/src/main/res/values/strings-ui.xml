@@ -213,6 +213,7 @@
     <string name="start_choose_expansion">Choose at least one expansion</string>
     <string name="game_type_last">Last played</string>
     <string name="game_type_specified">Specified cards</string>
+    <string name="game_type_past">Cards of a past game</string>
     <string name="favorite_presets">Favorites</string>
     <string name="favorite_add">Add to favorites</string>
     <string name="favorite_remove">Remove from favorites</string>
@@ -494,6 +495,7 @@
     <string name="restart_menu">Restart Game</string>
     <string name="restart_confirm">Start this game again with the same cards and players? The current game ends.</string>
     <string name="undo_menu">Undo</string>
+    <string name="history_play_again">Play again with these cards</string>
     <string name="error_report_title">Androminion was closed by an error</string>
     <string name="error_report_text">You can share a report about what went wrong. It has the error, the version of the app and the model of your phone, and nothing is sent by itself.</string>
     <string name="error_report_share">Share report</string>

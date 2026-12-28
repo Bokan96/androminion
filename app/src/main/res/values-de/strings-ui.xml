@@ -139,6 +139,7 @@
 	<string name="start_choose_expansion">Wähle mindestens eine Erweiterung</string>
 	<string name="game_type_last">Zuletzt gespielt</string>
 	<string name="game_type_specified">Ausgewählte Karten</string>
+	<string name="game_type_past">Karten eines früheren Spiels</string>
 	<string name="favorite_presets">Favoriten</string>
 	<string name="favorite_add">Zu Favoriten hinzufügen</string>
 	<string name="favorite_remove">Aus Favoriten entfernen</string>
@@ -353,6 +354,7 @@
     <string name="restart_menu">Spiel neu starten</string>
     <string name="restart_confirm">Dieses Spiel mit denselben Karten und Spielern neu beginnen? Das laufende Spiel endet.</string>
     <string name="undo_menu">Rückgängig</string>
+    <string name="history_play_again">Nochmal mit diesen Karten spielen</string>
     <string name="error_report_title">Androminion wurde durch einen Fehler beendet</string>
     <string name="error_report_text">Du kannst einen Bericht darüber teilen, was schiefging. Er enthält den Fehler, die App-Version und das Telefonmodell; nichts wird von selbst gesendet.</string>
     <string name="error_report_share">Bericht teilen</string>

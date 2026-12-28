@@ -370,8 +370,13 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		return new File(context.getFilesDir(), "unfinished_game.txt");
 	}
 
+	/** @return whether there is a choice to take back. Not in a network game: the others' choices would be undone, too. */
+	public boolean canUndo() {
+		return gameRunning && !restoring && !guestMode && remoteNames.isEmpty() && GameRecord.canUndo();
+	}
+
 	/** Takes back the last choice: the game is replayed without it, see GameRecord.undoLastChoice(). */
-	private void undo() {
+	public void undo() {
 		if (GameRecord.undoLastChoice())
 			continueGame();
 	}
@@ -470,14 +475,19 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 		command.addAll(GameOptions.get(this));
 
-		StringBuilder cards = new StringBuilder("-cards=");
-		for (int i = 0; i < cardCount; i++)
-			cards.append(i == 0 ? "" : "-").append(prefs.getString("LastCard" + i, ""));
-		int boonCount = prefs.getInt("LastDruidBoonCount", 0);
-		for (int i = 0; i < boonCount; i++)
-			cards.append("-").append(prefs.getString("LastDruidBoon" + i, ""));
-		command.add(cards.toString());
+		command.add("-cards=" + TextUtils.join("-", getLastCards(this)));
 		return command;
+	}
+
+	/** @return the cards of the current or the last game, as the start command has them, see saveLastCards() */
+	public static List<String> getLastCards(Context context) {
+		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+		List<String> cards = new ArrayList<String>();
+		for (int i = 0; i < prefs.getInt("LastCardCount", 0); i++)
+			cards.add(prefs.getString("LastCard" + i, ""));
+		for (int i = 0; i < prefs.getInt("LastDruidBoonCount", 0); i++)
+			cards.add(prefs.getString("LastDruidBoon" + i, ""));
+		return cards;
 	}
 
 	/** The game is saved and can be continued from there. The menu is usually below the game, but not always. */
@@ -589,7 +599,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		boolean network = guestMode || !remoteNames.isEmpty();
 		menu.findItem(R.id.startgame_menu).setVisible(!gameRunning && !restoring && !network);
 		menu.findItem(R.id.restart_menu).setVisible(gameRunning && !restoring && !network);
-		menu.findItem(R.id.undo_menu).setVisible(gameRunning && !restoring && !network && GameRecord.canUndo());
+		menu.findItem(R.id.undo_menu).setVisible(canUndo() && !gt.hasUndoButton());
 		return super.onPrepareOptionsMenu(menu);
 	}
 

@@ -138,6 +138,7 @@
     <string name="start_choose_expansion">拡張を1つ以上選んでください</string>
     <string name="game_type_last">最後のゲーム</string>
     <string name="game_type_specified">カードの指定</string>
+    <string name="game_type_past">過去のゲームのカード</string>
     <string name="favorite_presets">お気に入り</string>
     <string name="favorite_add">お気に入りに追加</string>
     <string name="favorite_remove">お気に入りから削除</string>
@@ -285,6 +286,7 @@
     <string name="restart_menu">ゲームをやり直す</string>
     <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>
     <string name="undo_menu">元に戻す</string>
+    <string name="history_play_again">このカードでもう一度プレイ</string>
     <string name="error_report_title">エラーでAndrominionが終了しました</string>
     <string name="error_report_text">問題のレポートを共有できます。内容はエラー、アプリのバージョン、端末の機種です。自動では何も送信されません。</string>
     <string name="error_report_share">レポートを共有</string>
