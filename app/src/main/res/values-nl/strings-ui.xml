@@ -34,7 +34,6 @@
 	<string name="back_button">Terug</string>
 	<string name="played_header">Gespeeld:</string>
 	<string name="island_header">Eiland:</string>
-	<string name="village_header">Dorp:</string>
 
 	<string name="action_zero">%1$s acties</string>
 	<string name="action_single">%1$s actie</string>

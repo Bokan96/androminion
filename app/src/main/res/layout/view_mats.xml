@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Set-aside cards. Each area is only shown while there are cards in it. The trash is in the top bar. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mats"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical" >
+
+    <!-- Native Village and Island: a single tile for each, a tap on it shows the cards -->
+
+    <com.mehtank.androminion.ui.MatTiles
+        android:id="@+id/matTiles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/princeColumn"
@@ -105,27 +116,6 @@
 
         <com.mehtank.androminion.ui.CardRowView
             android:id="@+id/cryptGV"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/villageColumn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="vertical"
-        android:visibility="gone" >
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/village_header"
-            android:textAppearance="@style/TextAppearance.Tabletop.Header" />
-
-        <com.mehtank.androminion.ui.CardRowView
-            android:id="@+id/villageGV"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp" />

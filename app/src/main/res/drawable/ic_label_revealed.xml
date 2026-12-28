@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In front of a card that a player reveals: an eye, see CardAnimator -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="12dp"
+    android:height="12dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24" >
+
+    <path
+        android:pathData="M2,12c2.6,-4.8 6,-7.2 10,-7.2s7.4,2.4 10,7.2c-2.6,4.8 -6,7.2 -10,7.2s-7.4,-2.4 -10,-7.2z"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,8.4a3.6,3.6 0 1,0 0,7.2a3.6,3.6 0 1,0 0,-7.2z" />
+
+</vector>

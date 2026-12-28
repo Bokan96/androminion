@@ -1,35 +1,52 @@
 package com.mehtank.androminion.ui;
 
+import java.util.Arrays;
+
+import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
+import android.graphics.Typeface;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewTreeObserver;
 import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+
+import androidx.core.graphics.ColorUtils;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.HapticFeedback;
+import com.mehtank.androminion.util.HapticFeedback.AlertType;
 
 /**
- * Every player's victory points after each of their turns, as a line in the player's colour, with the names below.
- * Shows when the game turned. The lines grow from the first turn to the last one, once the graph is in sight, and the
- * number of the turn moves along below them.
+ * Every player's victory points after each of their turns, as a line in the player's colour, which their box above the
+ * graph has, too. Shows when the game turned. The lines grow from the first turn to the last one, once the graph is in
+ * sight, and the number of the turn moves along below them. While a finger holds a turn, the lines go back to it and
+ * show the points that everyone had then.
  */
 public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawListener {
-    private static final int GRAPH_DP = 140;
+    /** The graph takes the space that is left, but not less than this, see GameTable.fitScores() */
+    static final int LOWEST_DP = 112;
     /** A longer game takes longer to draw, up to a limit */
     private static final long GROW_MS = 1000, GROW_MS_PER_TURN = 90, MAX_GROW_MS = 3500, WAIT_MS = 350;
+    /** How long a finger has to rest before it holds a turn: a swipe scrolls the list; and how long the lines take */
+    private static final long HOLD_MS = 120, TO_TURN_MS = 180, BACK_MS = 400;
 
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
     private final float density;
+    private final int mutedColor, accentColor, panelColor;
     private int[][] points = new int[0][];
-    private String[] names = new String[0];
-    private int legendLines = 1;
+    /** The most and the fewest points of all players, and the space for them on the left */
+    private int max = 1, min = 0;
+    private float left;
     /** The number of turns of the longest line, and how far the lines are drawn: 0 is the first turn */
     private int turns = 1;
     private float progress;
@@ -39,6 +56,11 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     /** Counts the points in the players' boxes, see setCounter() */
     private ValueAnimator count;
     private Counter counter;
+    /** The turn that a finger holds, or -1; and the lines on their way there or back */
+    private int held = -1;
+    private ValueAnimator toTurn;
+    private float downX, downY, lastX;
+    private final Runnable startHolding = () -> hold(lastX);
 
     /** Is told how far the game has gone while the points are counted: 0 is the first turn */
     interface Counter {
@@ -58,8 +80,8 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     }
 
     /**
-     * Counts together with the lines. If the graph isn't in sight at first, the counter doesn't wait for it, so that
-     * the players' boxes above it soon have the final points.
+     * Counts together with the lines, and goes back to a held turn with them. If the graph isn't in sight at first, the
+     * counter doesn't wait for it, so that the players' boxes above it soon have the final points.
      */
     void setCounter(Counter counter) {
         this.counter = counter;
@@ -68,27 +90,27 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     public PointsGraphView(Context context) {
         super(context);
         density = getResources().getDisplayMetrics().density;
-        line.setStyle(Paint.Style.STROKE);
-        line.setStrokeWidth(2.5f * density);
+        mutedColor = CardView.getThemeColor(context, R.attr.tableMutedTextColor);
+        accentColor = CardView.getThemeColor(context, R.attr.accentColor);
+        panelColor = CardView.getThemeColor(context, R.attr.panelColor);
         line.setStrokeJoin(Paint.Join.ROUND);
         line.setStrokeCap(Paint.Cap.ROUND);
-        grid.setStrokeWidth(density);
-        grid.setColor(CardView.getThemeColor(context, R.attr.tileBorderColor));
-        text.setColor(CardView.getThemeColor(context, R.attr.tableMutedTextColor));
         text.setTextSize(12 * getResources().getDisplayMetrics().scaledDensity);
     }
 
-    /**
-     * @param points the points of each player after each of their turns
-     * @param names the players in the same order, which is also the order of their colours
-     */
-    public void setPoints(int[][] points, String[] names) {
+    /** @param points the points of each player after each of their turns, in the order of the players' colours */
+    public void setPoints(int[][] points) {
         this.points = points;
-        this.names = names;
         turns = countTurns(points);
+        for (int[] player : points) {
+            for (int p : player) {
+                max = Math.max(max, p);
+                min = Math.min(min, p);
+            }
+        }
+        left = Math.max(text.measureText(String.valueOf(max)), text.measureText(String.valueOf(min))) + dp(6);
         waiting = grows(getContext(), points);
         progress = waiting ? 0 : turns - 1;
-        requestLayout();
         invalidate();
     }
 
@@ -107,9 +129,8 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         if (counter != null && count == null)
             count = play(turn -> counter.show(turn));
         Rect visible = new Rect();
-        if (getGlobalVisibleRect(visible) && visible.height() >= dp(GRAPH_DP) / 2) {
-            waiting = false;
-            getViewTreeObserver().removeOnPreDrawListener(this);
+        if (getGlobalVisibleRect(visible) && visible.height() >= getHeight() / 2) {
+            stopWaiting();
             grow = play(turn -> {
                 progress = turn;
                 invalidate();
@@ -118,90 +139,163 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         return true;
     }
 
+    private void stopWaiting() {
+        waiting = false;
+        getViewTreeObserver().removeOnPreDrawListener(this);
+    }
+
     /** Goes through the turns, from the first to the last. Two of them that start together stay together. */
     private ValueAnimator play(Counter show) {
-        ValueAnimator animator = ValueAnimator.ofFloat(0, turns - 1);
+        ValueAnimator animator = animate(0, turns - 1, Math.min(MAX_GROW_MS, GROW_MS + turns * GROW_MS_PER_TURN),
+                new AccelerateDecelerateInterpolator(), show);
         animator.setStartDelay(WAIT_MS);
-        animator.setDuration(Math.min(MAX_GROW_MS, GROW_MS + turns * GROW_MS_PER_TURN));
-        animator.setInterpolator(new AccelerateDecelerateInterpolator());
-        animator.addUpdateListener(a -> show.show((float) a.getAnimatedValue()));
         animator.start();
         return animator;
     }
 
+    private static ValueAnimator animate(float from, float to, long duration, TimeInterpolator interpolator, Counter show) {
+        ValueAnimator animator = ValueAnimator.ofFloat(from, to);
+        animator.setDuration(duration);
+        animator.setInterpolator(interpolator);
+        animator.addUpdateListener(a -> show.show((float) a.getAnimatedValue()));
+        return animator;
+    }
+
+    private void stopAnimators() {
+        for (ValueAnimator animator : new ValueAnimator[] { grow, count, toTurn }) {
+            if (animator != null)
+                animator.cancel();
+        }
+    }
+
     @Override
     protected void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this);
-        if (grow != null)
-            grow.cancel();
-        if (count != null)
-            count.cancel();
-        if (counter != null)
-            counter.show(turns - 1);
-        waiting = false;
-        progress = turns - 1; // if it is ever shown again, it is complete
+        stopWaiting();
+        removeCallbacks(startHolding);
+        stopAnimators();
+        held = -1;
+        show(turns - 1); // if it is ever shown again, it is complete
         super.onDetachedFromWindow();
+    }
+
+    /** The lines and the players' boxes show the points at this turn, or on the way from one turn to the next */
+    private void show(float turn) {
+        progress = turn;
+        if (counter != null)
+            counter.show(turn);
+        invalidate();
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        if (turns <= 1)
+            return false;
+        lastX = event.getX();
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                downX = lastX;
+                downY = event.getY();
+                postDelayed(startHolding, HOLD_MS);
+                break;
+            case MotionEvent.ACTION_MOVE:
+                // Sideways it can't be a scroll, so there is no need to wait
+                float across = Math.abs(lastX - downX);
+                boolean sideways = across > ViewConfiguration.get(getContext()).getScaledTouchSlop() && across > Math.abs(event.getY() - downY);
+                if (held >= 0 || sideways)
+                    hold(lastX);
+                break;
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                removeCallbacks(startHolding);
+                if (held >= 0) {
+                    held = -1;
+                    go(turns - 1, BACK_MS);
+                }
+                break;
+            default:
+                break;
+        }
+        return true;
+    }
+
+    /** The lines go back, or on, to the turn at this place */
+    private void hold(float x) {
+        int turn = Math.round((x - left) / (getRightEdge() - left) * (turns - 1));
+        turn = Math.max(0, Math.min(turns - 1, turn));
+        if (turn == held)
+            return;
+        if (held < 0) {
+            removeCallbacks(startHolding);
+            getParent().requestDisallowInterceptTouchEvent(true); // from now on nothing scrolls
+            stopWaiting();
+        }
+        held = turn;
+        HapticFeedback.vibrate(getContext(), AlertType.CLICK);
+        go(turn, TO_TURN_MS);
+    }
+
+    private void go(int turn, long duration) {
+        stopAnimators();
+        if (!CardView.animationsOn(getContext())) {
+            show(turn);
+            return;
+        }
+        toTurn = animate(progress, turn, duration, new DecelerateInterpolator(), this::show);
+        toTurn.start();
     }
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        int width = MeasureSpec.getSize(widthMeasureSpec);
-        legendLines = layoutLegend(width, null);
-        int height = dp(GRAPH_DP) + legendLines * lineHeight() + dp(6);
-        setMeasuredDimension(width, height);
+        setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), resolveSize(dp(LOWEST_DP), heightMeasureSpec));
     }
 
     private int lineHeight() {
         return Math.round(text.getTextSize() * 1.6f);
     }
 
+    private float getRightEdge() {
+        return getWidth() - dp(6);
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
-        int max = 1, min = 0;
-        for (int[] player : points) {
-            for (int p : player) {
-                max = Math.max(max, p);
-                min = Math.min(min, p);
-            }
-        }
-        String maxLabel = String.valueOf(max);
-        float left = text.measureText(maxLabel.length() > String.valueOf(min).length() ? maxLabel : String.valueOf(min)) + dp(6);
-        float right = getWidth() - dp(6);
+        float right = getRightEdge();
         float top = dp(8);
-        float bottom = dp(GRAPH_DP) - lineHeight();
+        float bottom = getHeight() - lineHeight() - dp(2);
 
         // The lines for the highest points and for 0
+        grid.setStrokeWidth(density);
+        grid.setColor(CardView.getThemeColor(getContext(), R.attr.tileBorderColor));
+        text.setColor(mutedColor);
         canvas.drawLine(left, top, right, top, grid);
-        float zero = y(0, min, max, top, bottom);
+        float zero = y(0, top, bottom);
         canvas.drawLine(left, zero, right, zero, grid);
         if (min < 0)
             canvas.drawLine(left, bottom, right, bottom, grid);
         text.setTextAlign(Paint.Align.RIGHT);
-        canvas.drawText(maxLabel, left - dp(4), top + text.getTextSize() / 3, text);
+        canvas.drawText(String.valueOf(max), left - dp(4), top + text.getTextSize() / 3, text);
         canvas.drawText("0", left - dp(4), zero + text.getTextSize() / 3, text);
         if (min < 0)
             canvas.drawText(String.valueOf(min), left - dp(4), bottom + text.getTextSize() / 3, text);
-        float labels = bottom + lineHeight();
-        // The turn that the lines have reached, below their ends; the 1 at the start shows when there is space for it
-        int reached = (int) progress + 1;
-        String label = getResources().getQuantityString(R.plurals.final_turns, reached, reached);
-        float width = text.measureText(label);
-        float labelLeft = Math.max(left, Math.min(right - width, x(progress, turns, left, right) - width / 2));
-        text.setTextAlign(Paint.Align.LEFT);
-        canvas.drawText(label, labelLeft, labels, text);
-        if (labelLeft > left + text.measureText("1") + dp(8))
-            canvas.drawText("1", left, labels, text);
+        if (held >= 0) {
+            grid.setColor(accentColor);
+            canvas.drawLine(x(held, right), top, x(held, right), bottom, grid);
+        }
+        drawTurn(canvas, right, bottom + lineHeight());
 
+        float[] ends = new float[points.length];
         for (int i = 0; i < points.length; i++) {
             if (points[i].length == 0)
                 continue;
             line.setColor(GameTable.getPlayerColor(getResources(), i));
+            line.setStyle(Paint.Style.STROKE);
+            line.setStrokeWidth(2.5f * density);
             path.reset();
             // Up to the last whole turn, then a part of the way to the next one; a player with fewer turns stops there
             float end = Math.min(progress, points[i].length - 1);
             int whole = (int) end;
             for (int turn = 0; turn <= whole; turn++) {
-                float x = x(turn, turns, left, right), y = y(points[i][turn], min, max, top, bottom);
+                float x = x(turn, right), y = y(points[i][turn], top, bottom);
                 if (turn == 0)
                     path.moveTo(x, y);
                 else
@@ -210,55 +304,82 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
             float endPoints = points[i][whole];
             if (end > whole)
                 endPoints += (points[i][whole + 1] - points[i][whole]) * (end - whole);
-            float endX = x(end, turns, left, right), endY = y(endPoints, min, max, top, bottom);
+            float endX = x(end, right);
+            ends[i] = y(endPoints, top, bottom);
             if (end > whole)
-                path.lineTo(endX, endY);
+                path.lineTo(endX, ends[i]);
             canvas.drawPath(path, line);
             line.setStyle(Paint.Style.FILL);
-            canvas.drawCircle(endX, endY, 3.5f * density, line);
-            line.setStyle(Paint.Style.STROKE);
+            canvas.drawCircle(endX, ends[i], 3.5f * density, line);
         }
-
-        canvas.save();
-        canvas.translate(0, dp(GRAPH_DP));
-        layoutLegend(getWidth(), canvas);
-        canvas.restore();
+        if (held >= 0)
+            drawPoints(canvas, right, top, bottom, ends);
     }
 
-    private static float x(float turn, int turns, float left, float right) {
-        return turns <= 1 ? left : left + (right - left) * turn / (turns - 1);
-    }
-
-    private static float y(float points, int min, int max, float top, float bottom) {
-        return bottom - (bottom - top) * (points - min) / (max - min);
+    /** The turn that the lines have reached, below their ends; the 1 at the start shows when there is space for it */
+    private void drawTurn(Canvas canvas, float right, float baseline) {
+        int reached = (held >= 0 ? held : (int) progress) + 1;
+        String label = held >= 0 ? getContext().getString(R.string.continue_turn, String.valueOf(reached))
+                : getResources().getQuantityString(R.plurals.final_turns, reached, reached);
+        if (held >= 0) {
+            text.setColor(accentColor);
+            text.setTypeface(Typeface.DEFAULT_BOLD);
+        }
+        float width = text.measureText(label);
+        float labelLeft = Math.max(left, Math.min(right - width, x(held >= 0 ? held : progress, right) - width / 2));
+        text.setTextAlign(Paint.Align.LEFT);
+        canvas.drawText(label, labelLeft, baseline, text);
+        text.setColor(mutedColor);
+        text.setTypeface(Typeface.DEFAULT);
+        if (labelLeft > left + text.measureText("1") + dp(8))
+            canvas.drawText("1", left, baseline, text);
     }
 
     /**
-     * A dot in each player's colour and the name, as many in a line as fit.
-     * @param canvas null to only count the lines
-     * @return the number of lines
+     * Everyone's points at the held turn, next to the ends of the lines, on the side where the lines have gone back. They
+     * move apart where they would lie on each other.
      */
-    private int layoutLegend(int width, Canvas canvas) {
-        float x = dp(6), y = text.getTextSize();
-        int lines = 1;
-        text.setTextAlign(Paint.Align.LEFT);
-        for (int i = 0; i < names.length; i++) {
-            float item = dp(14) + text.measureText(names[i]) + dp(16);
-            if (x > dp(6) && x + item > width) {
-                x = dp(6);
-                y += lineHeight();
-                lines++;
-            }
-            if (canvas != null) {
-                line.setColor(GameTable.getPlayerColor(getResources(), i));
-                line.setStyle(Paint.Style.FILL);
-                canvas.drawCircle(x + dp(4), y - text.getTextSize() / 3, 4.5f * density, line);
-                line.setStyle(Paint.Style.STROKE);
-                canvas.drawText(names[i], x + dp(14), y, text);
-            }
-            x += item;
+    private void drawPoints(Canvas canvas, float right, float top, float bottom, float[] ends) {
+        Integer[] order = new Integer[points.length];
+        for (int i = 0; i < order.length; i++)
+            order[i] = i;
+        Arrays.sort(order, (a, b) -> Float.compare(ends[a], ends[b]));
+        float size = text.getTextSize();
+        text.setTextSize(size * 1.15f);
+        text.setTypeface(Typeface.DEFAULT_BOLD);
+        float widest = Math.max(text.measureText(String.valueOf(max)), text.measureText(String.valueOf(min)));
+        float step = Math.min(text.getTextSize() * 1.3f, (bottom - top) / Math.max(1, order.length - 1));
+        float[] places = new float[order.length];
+        for (int i = 0; i < order.length; i++)
+            places[i] = i == 0 ? Math.max(top, ends[order[0]]) : Math.max(ends[order[i]], places[i - 1] + step);
+        for (int i = order.length - 1; i >= 0; i--)
+            places[i] = Math.min(places[i], i == order.length - 1 ? bottom : places[i + 1] - step);
+
+        boolean after = x(held, right) + dp(16) + widest < right;
+        float edge = x(held, right) + (after ? dp(10) : -dp(10));
+        text.setTextAlign(after ? Paint.Align.LEFT : Paint.Align.RIGHT);
+        line.setStyle(Paint.Style.FILL);
+        line.setColor(ColorUtils.setAlphaComponent(panelColor, 0xD0));
+        for (int i = 0; i < order.length; i++) {
+            int[] player = points[order[i]];
+            if (player.length == 0)
+                continue;
+            String number = String.valueOf(player[Math.min(held, player.length - 1)]);
+            float width = text.measureText(number), from = after ? edge : edge - width, half = text.getTextSize() * 0.62f;
+            canvas.drawRoundRect(from - dp(4), places[i] - half, from + width + dp(4), places[i] + half, dp(4), dp(4), line);
+            text.setColor(PlayerNames.getReadable(GameTable.getPlayerColor(getResources(), order[i]), panelColor));
+            canvas.drawText(number, edge, places[i] + text.getTextSize() / 3, text);
         }
-        return lines;
+        text.setTextSize(size);
+        text.setTypeface(Typeface.DEFAULT);
+    }
+
+    private float x(float turn, float right) {
+        return turns <= 1 ? left : left + (right - left) * turn / (turns - 1);
+    }
+
+    private float y(float points, float top, float bottom) {
+        return bottom - (bottom - top) * (points - min) / (max - min);
     }
 
     private int dp(int dp) {

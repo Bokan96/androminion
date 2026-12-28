@@ -658,7 +658,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setExile(cardArrToIntArr(player.getExile().sort(new Util.CardExileComparator())))
                 .setPrince(cardArrToIntArr(princeStuff.toArray(new Card[princeStuff.size()])))
                 .setIsland(cardArrToIntArr(player.getIsland().toArray()))
-                .setVillage(player.equals(this) ? cardArrToIntArr(player.getNativeVillage().toArray()) : new int[0]/*show empty Village*/)
+                // Always this player's own mat, also during the turns of others, as with their deck. It is face down.
+                .setVillage(cardArrToIntArr(getNativeVillage().toArray()))
                 .setInheritance(player.inheritance == null ? -1 : cardToInt(player.inheritance))
                 .setArchive(player.equals(this) ? getSetAsideColumnCardInts(player.archive, Cards.archive) : new int[0]/*face down*/)
                 .setCrypt(getSetAsideColumnCardInts(player.crypt, Cards.crypt))
@@ -1120,6 +1121,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         MoveContext statusContext = curContext == null ? context : curContext;
         Event status = (restoring ? logPacket(statusContext, curPlayer) : fullStatusPacket(statusContext, curPlayer, isFinal))
                 .setGameEventType(event.getType())
+                .setInteger(allPlayers.indexOf(event.getPlayer()))
                 .setString(playerName)
                 .setCard(sendCard ? event.getCard() : null)
                 .setBoolean(newTurn);

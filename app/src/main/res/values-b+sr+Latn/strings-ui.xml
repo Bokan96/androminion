@@ -49,7 +49,11 @@
 		* Pitanja imaju jasnu dugmad i pokazuju kartu o kojoj se radi <br>
 		* Poteze računarskih igrača je lakše pratiti <br>
 		* Dnevnik samo vama kaže ko vam je dao kartu <br>
+		* Dodirnite ime karte u dnevniku da vidite kartu <br>
+		* Ikonice pored igrača pokazuju šta se desilo sa kartom <br>
+		* Domorodačko selo i Ostrvo zauzimaju samo po jednu pločicu <br>
 		* Kamen mudrosti, Banka i Budalino zlato pokazuju koliko novčića daju <br>
+		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez <br>
 		<b>Izgled</b> <br>
 		* Slike karata i oštar logo u glavnom meniju <br>
 		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige i Alhemije <br>
@@ -201,7 +205,6 @@
     <string name="archive_header">Arhiva:</string>
     <string name="crypt_header">Kripta:</string>
     <string name="island_header">Ostrvo:</string>
-    <string name="village_header">Selo:</string>
     <string name="prince_header">Princ:</string>
     <string name="turn_header">: Potez\u0020</string>
     <string name="turn_header_fleet">\u0020[Flota]</string>

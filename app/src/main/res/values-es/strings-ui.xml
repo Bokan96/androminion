@@ -216,7 +216,6 @@
     <string name="archive_header">Archivo:</string>
     <string name="crypt_header">Cripta:</string>
     <string name="island_header">Isla:</string>
-    <string name="village_header">Poblado:</string>
     <string name="prince_header">Príncipe:</string>
     <string name="turn_header">: Turno\u0020</string>
     <string name="turn_header_fleet">\u0020[Flota]</string>

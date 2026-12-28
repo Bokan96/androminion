@@ -1,6 +1,7 @@
 package com.mehtank.androminion.ui;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -9,12 +10,18 @@ import java.util.Set;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.RectF;
+import android.text.Layout;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
+import android.view.SoundEffectConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -25,14 +32,16 @@ import android.widget.TextView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
+import com.vdom.api.Card;
 import com.vdom.api.GameEvent.EventType;
 import com.vdom.comms.Event;
 import com.vdom.comms.Event.EType;
 import com.vdom.comms.MyCard;
+import com.vdom.core.Cards;
 
 /**
  * The game log: one tile per turn, with everything that happened in it and the cards bought on the right. The newest
- * turn is at the bottom.
+ * turn is at the bottom. A tap on the name of a card shows what it does.
  */
 public class GameLogView extends ListView {
     /** Cards bought in a turn, in a row */
@@ -44,14 +53,50 @@ public class GameLogView extends ListView {
             EventType.TurnEnd, EventType.NoBuy, EventType.PlayedCard, EventType.CardAddedToHand, EventType.VictoryPoints);
 
     private static class Line {
-        final String text, card;
+        final String text;
+        /** What happened to which card, or null */
+        final Card card;
         int count = 1;
 
-        Line(String text, String card) {
+        Line(String text, Card card) {
             this.text = text;
             this.card = card;
         }
+
+        String getCardName() {
+            return card == null ? null : Strings.getCardName(card);
+        }
     }
+
+    /** The name of a card in a line, brighter than the text around it */
+    private class CardName extends ClickableSpan {
+        private final Card card;
+        private final int color;
+        private boolean pressed;
+
+        CardName(Card card, int color) {
+            this.card = card;
+            this.color = color;
+        }
+
+        /** Also called by screen readers */
+        @Override
+        public void onClick(View view) {
+            CardGroup group = new CardGroup(getContext(), false);
+            new CardView(getContext(), group, GameTableViews.getCard(card)).showDetails(false);
+        }
+
+        @Override
+        public void updateDrawState(TextPaint paint) {
+            paint.setColor(color);
+            if (pressed)
+                paint.bgColor = color & 0xFFFFFF | PRESSED_ALPHA << 24;
+        }
+    }
+
+    private static final int PRESSED_ALPHA = 0x40;
+    /** How far next to the name of a card a tap still counts */
+    private static final int TOUCH_DP = 12;
 
     private static class Turn {
         final String title, player;
@@ -142,13 +187,119 @@ public class GameLogView extends ListView {
             if (last != null && last.text.equals(line) && event.gameEventType != EventType.GameOver)
                 last.count++;
             else
-                turn.lines.add(new Line(line, card));
+                turn.lines.add(new Line(line, event.c));
         }
     }
 
     /** Scrolls to the newest turn. */
     public void showLatest() {
         post(() -> setSelectionFromTop(turns.size() - 1, 0));
+    }
+
+    /** The cards in the game with their names, the longest first: "Village" isn't the card in "Native Village" */
+    private static List<MyCard> getCardsByLength() {
+        List<MyCard> cards = new ArrayList<MyCard>(GameTableViews.cardsInPlay);
+        Collections.sort(cards, (a, b) -> b.name.length() - a.name.length());
+        return cards;
+    }
+
+    /**
+     * Marks the names of cards in a line that starts here: that of its own card, and those of other cards in the game,
+     * e.g. of the card whose effect it is
+     */
+    private void markCards(SpannableStringBuilder text, int start, Line line, List<MyCard> cards, int color) {
+        if (line.card != null)
+            markCard(text, start, line.getCardName(), line.card, color, true);
+        for (MyCard card : cards) {
+            Card c = Cards.cardNameToCard.get(card.originalSafeName);
+            if (c != null && !card.name.isEmpty())
+                markCard(text, start, card.name, c, color, false);
+        }
+    }
+
+    /** @param sure whether the line is about this card, so that the name doesn't have to stand on its own */
+    private void markCard(SpannableStringBuilder text, int start, String name, Card card, int color, boolean sure) {
+        String s = text.toString();
+        for (int at = s.indexOf(name, start); at >= 0; at = s.indexOf(name, at + name.length())) {
+            int end = at + name.length();
+            // Not in the name of a player, or in that of another card
+            if (text.getSpans(at, end, ForegroundColorSpan.class).length > 0 || text.getSpans(at, end, CardName.class).length > 0
+                    || !sure && !PlayerNames.isWord(s, at, end))
+                continue;
+            text.setSpan(new CardName(card, color), at, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            if (sure)
+                return;
+        }
+    }
+
+    /**
+     * A tap on the name of a card, or close to it, as the lines are lower than a finger. The rest of the text doesn't
+     * take the touch, and when the finger moves on, the log scrolls as usual.
+     */
+    private final OnTouchListener cardTouch = new OnTouchListener() {
+        private CardName name;
+
+        @Override
+        public boolean onTouch(View view, MotionEvent event) {
+            TextView lines = (TextView) view;
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    press(lines, findCard(lines, event.getX(), event.getY()));
+                    return name != null;
+                case MotionEvent.ACTION_MOVE:
+                    if (name != null && findCard(lines, event.getX(), event.getY()) != name)
+                        press(lines, null);
+                    return true;
+                case MotionEvent.ACTION_UP:
+                    CardName tapped = name;
+                    press(lines, null);
+                    if (tapped != null) {
+                        lines.playSoundEffect(SoundEffectConstants.CLICK);
+                        tapped.onClick(lines);
+                    }
+                    return true;
+                default:
+                    press(lines, null);
+                    return true;
+            }
+        }
+
+        private void press(TextView lines, CardName now) {
+            if (name != null)
+                name.pressed = false;
+            name = now;
+            if (name != null)
+                name.pressed = true;
+            lines.invalidate();
+        }
+    };
+
+    /** @return the name of a card that is closest to this place, or null if none is close */
+    private CardName findCard(TextView lines, float x, float y) {
+        Layout layout = lines.getLayout();
+        if (layout == null || !(lines.getText() instanceof Spanned))
+            return null;
+        Spanned text = (Spanned) lines.getText();
+        x -= lines.getTotalPaddingLeft();
+        y -= lines.getTotalPaddingTop();
+        float closest = TOUCH_DP * getResources().getDisplayMetrics().density;
+        CardName found = null;
+        for (CardName name : text.getSpans(0, text.length(), CardName.class)) {
+            int start = text.getSpanStart(name), end = text.getSpanEnd(name);
+            // A name can go over two lines
+            for (int line = layout.getLineForOffset(start); line <= layout.getLineForOffset(end); line++) {
+                RectF place = new RectF(line == layout.getLineForOffset(start) ? layout.getPrimaryHorizontal(start) : layout.getLineLeft(line),
+                        layout.getLineTop(line),
+                        line == layout.getLineForOffset(end) ? layout.getPrimaryHorizontal(end) : layout.getLineRight(line),
+                        layout.getLineBottom(line));
+                float distance = Math.max(Math.max(place.left - x, x - place.right), Math.max(place.top - y, y - place.bottom));
+                if (distance < closest) {
+                    closest = Math.max(0, distance);
+                    found = name;
+                }
+            }
+        }
+        return found;
     }
 
     private class Adapter extends BaseAdapter {
@@ -178,6 +329,7 @@ public class GameLogView extends ListView {
             if (view == null) {
                 view = LayoutInflater.from(context).inflate(R.layout.view_log_turn, parent, false);
                 view.setBackground(new TileDrawable(getResources().getDisplayMetrics().density));
+                view.findViewById(R.id.lines).setOnTouchListener(cardTouch);
             }
             Turn turn = turns.get(position);
             TileDrawable tile = (TileDrawable) view.getBackground();
@@ -187,12 +339,11 @@ public class GameLogView extends ListView {
 
             SpannableStringBuilder text = new SpannableStringBuilder();
             int highlight = CardView.getThemeColor(context, R.attr.tableTextColor);
+            List<MyCard> cards = getCardsByLength();
             for (Line line : turn.lines) {
                 int start = text.length() + (text.length() > 0 ? 1 : 0);
-                text.append(text.length() > 0 ? "\n" : "").append(playerNames.color(line.text, tile.getFillColor(), line.card));
-                int card = line.card == null ? -1 : line.text.indexOf(line.card);
-                if (card >= 0)
-                    text.setSpan(new ForegroundColorSpan(highlight), start + card, start + card + line.card.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                text.append(text.length() > 0 ? "\n" : "").append(playerNames.color(line.text, tile.getFillColor(), line.getCardName()));
+                markCards(text, start, line, cards, highlight);
                 if (line.count > 1)
                     text.append(" \u00d7").append(String.valueOf(line.count));
             }

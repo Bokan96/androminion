@@ -127,7 +127,6 @@
     <string name="archive_header">档案馆：</string>
     <string name="crypt_header">地穴：</string>
     <string name="island_header">孤岛：</string>
-    <string name="village_header">村庄：</string>
     <string name="prince_header">王子：</string>
     <string name="turn_header">： \u0020</string>
     <string name="action_zero">%1$s 行动</string>

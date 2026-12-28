@@ -3,6 +3,7 @@ package com.mehtank.androminion.ui;
 import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.database.DataSetObserver;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
@@ -120,6 +121,13 @@ public class CardRowView extends HorizontalScrollView {
 
     int getTileWidth() {
         return row.tile;
+    }
+
+    /** @return the width of a card in a row that isn't full, e.g. in a hand of five cards */
+    static int getFullTileWidth(Resources resources, int available) {
+        float density = resources.getDisplayMetrics().density;
+        int gap = Math.round(GAP_DP * density);
+        return Math.min(Math.round(MAX_TILE_DP * density), (available - (FULL_WIDTH_CARDS - 1) * gap) / FULL_WIDTH_CARDS);
     }
 
     /** The card at this position is still on its way: its place stays empty until reveal() */
@@ -258,7 +266,7 @@ public class CardRowView extends HorizontalScrollView {
     }
 
     private static class Row extends ViewGroup {
-        private final int gap, minEdge, minTile, maxTile;
+        private final int gap, minEdge, minTile;
         private int available;
 
         /** The cards from left to right, with identical cards next to each other */
@@ -275,7 +283,6 @@ public class CardRowView extends HorizontalScrollView {
             gap = Math.round(GAP_DP * density);
             minEdge = Math.round(MIN_EDGE_DP * density);
             minTile = Math.round(MIN_TILE_DP * density);
-            maxTile = Math.round(MAX_TILE_DP * density);
             setClipChildren(false);
             setChildrenDrawingOrderEnabled(true); // also decides which card gets a tap where cards overlap
         }
@@ -303,7 +310,7 @@ public class CardRowView extends HorizontalScrollView {
             boolean stay = isHolding();
 
             if (!stay) {
-                tile = Math.min(maxTile, (available - (FULL_WIDTH_CARDS - 1) * gap) / FULL_WIDTH_CARDS);
+                tile = getFullTileWidth(getResources(), available);
                 edge = tile + gap;
             }
             if (!stay && count * (tile + gap) - gap > available) {

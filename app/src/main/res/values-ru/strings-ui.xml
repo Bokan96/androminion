@@ -34,7 +34,6 @@
         <string name="back_button">Назад</string>
         <string name="played_header">Сыграно:</string>
         <string name="island_header">Остров:</string>
-        <string name="village_header">Деревня:</string>
 
 <!--        <string name="game_loaded">Game loaded!\nActions, buys and coins\navailable are shown in \nthe log as a/b/(c)</string>-->
 	

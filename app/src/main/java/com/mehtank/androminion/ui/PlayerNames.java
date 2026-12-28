@@ -93,7 +93,7 @@ public class PlayerNames {
         return count > 1;
     }
 
-    private static boolean isWord(String text, int from, int to) {
+    static boolean isWord(String text, int from, int to) {
         return !(from > 0 && continuesWord(text.charAt(from - 1))) && !(to < text.length() && continuesWord(text.charAt(to)));
     }
 

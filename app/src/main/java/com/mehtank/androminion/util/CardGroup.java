@@ -28,19 +28,19 @@ public class CardGroup extends BaseAdapter {
         /** Cost, name and pile count next to each other */
         WIDE(R.layout.view_card, 4.8f, false),
         /** The same, with the rules below, for the style Tiles with rules text */
-        RULES(R.layout.view_card, 11, false),
+        RULES(R.layout.view_card, 11, false, 7),
         /** Cost and pile count below the name, for the basic cards */
         COMPACT(R.layout.view_card_compact, 4.8f, false),
         /** Small squares for the piles in the Condensed style */
-        SQUARE(R.layout.view_card_square, 8.6f, true),
+        SQUARE(R.layout.view_card_square, 8.6f, true, 7.2f),
         /** The same for events and other cards that aren't piles */
         SQUARE_LOW(R.layout.view_card_square, 6, false),
         /** Short tiles in the Minimal style: name, cost, tokens and pile count, without symbols */
         MINI(R.layout.view_card_mini, 5.4f, false),
         /** Small squares with the picture of the card in the Images style, or with symbols if there is no picture */
-        PICTURE(R.layout.view_card_picture, 8.6f, true),
+        PICTURE(R.layout.view_card_picture, 8.6f, true, 6.2f),
         /** Wide tiles with a strip of the picture, for the basic cards in the Images style */
-        PICTURE_WIDE(R.layout.view_card_picture_wide, 6.4f, false),
+        PICTURE_WIDE(R.layout.view_card_picture_wide, 6.4f, false, 5.1f),
         /** Squares that show what the card gives, not what it costs */
         HAND(R.layout.view_card_hand, 7.6f, true),
         /** The same in the Images style, with the picture of the card behind what it gives */
@@ -51,6 +51,8 @@ public class CardGroup extends BaseAdapter {
         public final int id;
         /** See CardView.getTileHeight() */
         public final float height;
+        /** The height with which the most important parts still fit, see CardGroup.setSqueeze() */
+        public final float lowest;
         public final boolean showsSymbols;
 
         /** @return whether this is a card that a player holds or has played, not a pile */
@@ -59,8 +61,13 @@ public class CardGroup extends BaseAdapter {
         }
 
         Layout(int id, float height, boolean showsSymbols) {
+            this(id, height, showsSymbols, height);
+        }
+
+        Layout(int id, float height, boolean showsSymbols, float lowest) {
             this.id = id;
             this.height = height;
+            this.lowest = lowest;
             this.showsSymbols = showsSymbols;
         }
     }
@@ -86,6 +93,19 @@ public class CardGroup extends BaseAdapter {
     int[][] perPlayerTokens = null;
     /** Whether a pile without cards gets the red cross; not where a 0 means that a player has none of the card */
     private boolean markEmpty = true;
+
+    private float squeeze;
+
+    /**
+     * Makes the tiles lower, where the board is short of space.
+     * @param squeeze from 0, the usual height, to 1, the lowest of the layout
+     */
+    public void setSqueeze(float squeeze) {
+        if (this.squeeze == squeeze)
+            return;
+        this.squeeze = squeeze;
+        notifyDataSetChanged();
+    }
 
     /** See markEmpty; the tiles show it again */
     public void setMarkEmpty(boolean mark) {
@@ -213,6 +233,7 @@ public class CardGroup extends BaseAdapter {
             cv = (CardView) origView;
         }
         cv.setState(cs);
+        cv.setSqueeze(squeeze);
         try {
             if (supplySizes != null) {
                 cv.setCountLeft(supplySizes[cs.c.id]);

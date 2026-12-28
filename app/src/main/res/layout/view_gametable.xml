@@ -142,6 +142,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/panelBackground"
+        android:fadingEdgeLength="20dp"
+        android:requiresFadingEdge="vertical"
         android:visibility="gone" >
 
         <LinearLayout
@@ -149,7 +151,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp"
+            android:paddingBottom="2dp"
+            android:paddingLeft="@dimen/margin_supply"
+            android:paddingRight="@dimen/margin_supply"
+            android:paddingTop="8dp"
             android:visibility="gone" />
     </ScrollView>
 

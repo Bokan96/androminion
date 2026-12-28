@@ -28,6 +28,15 @@ Cards that move, clearer questions and sharper pictures.
 - **The log says who passed a card:** with Masquerade, "Estate gained from Drew" and "Copper passed to Drew", only on the phones of the two players who know the card.
 - **Secret cards in the log:** a card that goes onto the deck or aside unseen is named only for the player who moved it, e.g. with Courtyard, Haven or Native Village; the others only read that it happened. Several of these had no line before, or none with a name. On a phone that several people share, no such card is named.
 - **Philosopher's Stone, Bank and Fool's Gold** show on their coin how much they give now in your hand, and what they gave when they were played.
+- **Native Village and Island** are one tile each on the table, as large as a card in the hand, with the number of cards on the mat. A tap shows the cards. The tiles are there during the turns of others too, and only while a mat has cards (`ui/MatTiles.java`).
+- **The labels next to a player** say what happened to the card with a small icon: a plus for a gained card, an eye for a revealed one, and arrows for a card that goes onto the deck, is set aside or exiled, or is passed to another player. The last three had no label before.
+  - Several of the same card in a row are one label, e.g. "Market ×2". A gained card's label is back after a short one that took its place; before, it was gone.
+- **Names of cards in the log** can be tapped to see what the card does. This includes every card of the game that a line names, not only the one that the line is about.
+- **Game over fits on the screen:** the board is as high as all cards of the game need, without what was still on the table, and nobody has to scroll to see them.
+  - The players' boxes are lower, in the colour of the player. The number of cards is only in an open box.
+  - The graph fills the space that is left. Its list of names is gone, as the boxes have the same colours.
+  - If there is too little space, e.g. with six players, the boxes go into two columns (`ui/ScoreBoxes.java`), then the tiles on the board get lower; only after that the graph scrolls.
+- **Hold the graph after a game** to go back to a turn: the lines retract to it, and the graph and the players' boxes show the points that everyone had then. Moving the finger goes to other turns, and letting go returns to the end.
 - **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
 - **Vibration** is short and soft, with the effects of the system, and on at first for new installations.
 - **Computer players at Normal speed** take 0.25 s for each step instead of 0.1 s, and their cards stay on the table for half a second at the end of their turn. Slow and Fast are as before.
@@ -39,6 +48,7 @@ Cards that move, clearer questions and sharper pictures.
 
 ### Fixed
 - **Cards that the others shouldn't see:** the log named the card that Zombie Spy and Mandarin put onto the deck to everyone, and in a network game the cards set aside with Archive were shown on the other phones during that player's turn.
+- **Piles outside the Supply**, e.g. Horses, became a thin line when the display size of the device was changed during a game.
 
 ## 11.4b (2026-12-23)
 

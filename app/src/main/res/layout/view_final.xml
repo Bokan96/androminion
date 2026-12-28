@@ -18,14 +18,17 @@
                 style="@style/style_cardview_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="17sp" />
+                android:ellipsize="middle"
+                android:singleLine="true"
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/details"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="?attr/tableMutedTextColor"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:visibility="gone" />
         </LinearLayout>
 
         <!-- The points, with the symbol of victory points as in the players' rows, see FinalView -->
@@ -37,7 +40,8 @@
             android:drawablePadding="6dp"
             android:gravity="right|center_vertical"
             android:textColor="?attr/tableTextColor"
-            android:textSize="24sp"
+            android:includeFontPadding="false"
+            android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
 

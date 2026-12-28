@@ -162,7 +162,6 @@
     <string name="back_button">戻る</string>
     <string name="played_header">プレイ:</string>
     <string name="island_header">島:</string>
-    <string name="village_header">村:</string>
     <string name="turn_header">: ターン\u0020</string>
     <string name="action_zero">%1$s actions</string>
     <string name="action_single">%1$s action</string>

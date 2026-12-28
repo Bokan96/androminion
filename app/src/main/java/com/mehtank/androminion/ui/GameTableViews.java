@@ -6,6 +6,7 @@ import java.util.List;
 import com.mehtank.androminion.util.CardGroup;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
+import com.vdom.core.RemotePlayer;
 
 
 /**
@@ -63,6 +64,16 @@ public class GameTableViews {
 	
 	public static MyCard intToMyCard(int card) {
 		return cardsInPlay.get(card);
+	}
+
+	/** @return the card on the table with this name, or a new one if it isn't on the table */
+	static MyCard getCard(Card card) {
+		MyCard found = findCard(card);
+		if (found != null)
+			return found;
+		MyCard c = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, false, false, false, false, true);
+		Strings.localizeMyCard(c);
+		return c;
 	}
 
 	/** @return the card on the table with this name, or null if there is none */

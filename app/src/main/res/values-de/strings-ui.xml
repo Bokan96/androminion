@@ -203,7 +203,6 @@
 	<string name="archive_header">Archiv:</string>
     	<string name="crypt_header">Krypta:</string>
 	<string name="island_header">Insel:</string>
-	<string name="village_header">Eing. Dorf:</string>
 	<string name="prince_header">Prinz:</string>
 	<string name="turn_header">: Zug\u0020</string>
 	<string name="turn_header_fleet">\u0020[Flotte]</string>

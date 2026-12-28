@@ -76,6 +76,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private static final float SELECTED_BORDER_DP = 4;
 
     private CardGroup.Layout layout;
+    /** The height of the tile, see getTileHeight() */
+    private float tileUnits;
     private SymbolsView symbols;
     private boolean shaded;
     private TileDrawable tile;
@@ -183,8 +185,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         panPictures = prefs.getBoolean("pan_pictures", true);
         handIcons = prefs.getBoolean("hand_icons", true);
         boolean oneLine = setUpName(context, prefs);
-        cardBox.getLayoutParams().height = getTileHeight(getResources(),
-                layout.height - (oneLine && layout == CardGroup.Layout.MINI ? ONE_LINE_SAVED : 0));
+        tileUnits = layout.height - (oneLine && layout == CardGroup.Layout.MINI ? ONE_LINE_SAVED : 0);
+        cardBox.getLayoutParams().height = getTileHeight(getResources(), tileUnits);
         tile = new TileDrawable(getResources().getDisplayMetrics().density);
         cardBox.setBackground(tile);
         if (layout == CardGroup.Layout.PICTURE) {
@@ -352,6 +354,15 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         if ("viewstyle-images".equals(style) && picturesAvailable)
             return CardGroup.Layout.PICTURE;
         return notAPile ? CardGroup.Layout.SQUARE_LOW : CardGroup.Layout.SQUARE;
+    }
+
+    /** See CardGroup.setSqueeze() */
+    public void setSqueeze(float squeeze) {
+        int height = getTileHeight(getResources(), tileUnits - squeeze * (layout.height - layout.lowest));
+        if (cardBox.getLayoutParams().height == height)
+            return;
+        cardBox.getLayoutParams().height = height;
+        cardBox.requestLayout();
     }
 
     /** Height of a tile. All tiles in a grid need the same height. */

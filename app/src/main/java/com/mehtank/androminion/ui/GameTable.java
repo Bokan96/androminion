@@ -3,6 +3,7 @@ package com.mehtank.androminion.ui;
 import android.os.SystemClock;
 
 import android.graphics.Color;
+import android.graphics.Rect;
 
 import android.graphics.drawable.ColorDrawable;
 
@@ -79,8 +80,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     private CardRowView playedGV;
-    CardGroup hand, played, tavern, exile, archive, crypt, prince, village, inheritance, blackMarket;
-    View tavernColumn, exileColumn, archiveColumn, cryptColumn, princeColumn, villageColumn, inheritanceColumn, blackMarketColumn;
+    CardGroup hand, played, tavern, exile, archive, crypt, prince, inheritance, blackMarket;
+    View tavernColumn, exileColumn, archiveColumn, cryptColumn, princeColumn, inheritanceColumn, blackMarketColumn;
+    private View mats;
+    private MatTiles matTiles;
     TextView playedHeader;
 
     GridView moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV;
@@ -163,6 +166,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /** The players' boxes on the game-over screen, see selectFinal() */
     private final ArrayList<FinalView> finalViews = new ArrayList<FinalView>();
+    private ScoreBoxes scoreBoxes;
+    /** Everyone's points through the game, below the boxes, or null */
+    private PointsGraphView pointsGraph;
     
     long gameTime = 0;
     long lastTimeClockStarted = 0;
@@ -415,6 +421,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             played.setLayout(getHandLayout());
             for (int id : new int[] { R.id.handGV, R.id.playedGV })
                 ((CardRowView) findViewById(id)).recreateTiles();
+            matTiles.recreateTiles();
         }
     }
 
@@ -428,8 +435,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /**
-     * Initialize card groups that belong to the user (hand, played, tavern, prince, village). The Island mats are in
-     * the players' card lists, see showDeckAndDiscard()
+     * Initialize card groups that belong to the user (hand, played, tavern, prince). Native Village and Island are
+     * single tiles, see MatTiles
      */
     private void initHand() {
         hand = newCardRow(R.id.handGV, getHandLayout(), true);
@@ -448,12 +455,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         cryptColumn = findViewById(R.id.cryptColumn);
         prince = newCardRow(R.id.princeGV, CardGroup.Layout.MAT, false);
         princeColumn = findViewById(R.id.princeColumn);
-        village = newCardRow(R.id.villageGV, CardGroup.Layout.MAT, false);
-        villageColumn = findViewById(R.id.villageColumn);
         inheritance = newCardRow(R.id.inheritanceGV, CardGroup.Layout.MAT, false);
         inheritanceColumn = findViewById(R.id.inheritanceColumn);
         blackMarket = newCardRow(R.id.blackMarketGV, CardGroup.Layout.MAT, false);
         blackMarketColumn = findViewById(R.id.blackMarketColumn);
+
+        mats = findViewById(R.id.mats);
+        matTiles = (MatTiles) findViewById(R.id.matTiles);
 
         playedHeader = (TextView) findViewById(R.id.playedHeader);
 
@@ -579,6 +587,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     protected void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         arrangeForWidth();
+        post(this::arrangeExtraPiles); // the piles have reset their columns, even if the board is as wide as before
     }
 
     /** On a wide screen, the buttons are next to the hand. That leaves more room for the board. */
@@ -749,7 +758,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         archive.clear();
         crypt.clear();
         prince.clear();
-        village.clear();
+        matTiles.clear();
         trashPile = new int[0];
         myHandCards = new int[0];
         myPlayedCards = new int[0];
@@ -778,8 +787,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOver.setVisibility(GONE);
         gameOver.removeAllViews(); // FIX: After playing two games in a row, winners of both games are displayed without this fix.
         finalViews.clear();
+        pointsGraph = null;
         gameOverScroll.setVisibility(GONE);
         gameOverShown = false;
+        mats.setVisibility(VISIBLE);
+        setSqueeze(0);
         showBottomBar();
         deckStatus.setVisibility(VISIBLE);
         finalStatsReported = false;
@@ -1784,69 +1796,190 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOverShown = true;
         flights.beQuiet();
         deckStatus.setVisibility(GONE); // the scores are a list of the players, too
+        // The board shows how many of each card the selected player has: what was on the table takes its space
+        mats.setVisibility(GONE);
+        playedHeader.setVisibility(GONE);
+        playedGV.setVisibility(GONE);
+        cardNotice.clear();
+        jumpTo(0);
         showTitle(top.getString(R.string.GameOver));
         gameOver.setVisibility(VISIBLE);
         gameOverScroll.setVisibility(VISIBLE);
         showBottomBar();
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.FILL_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (finalViews.isEmpty()) {
+            scoreBoxes = new ScoreBoxes(top);
+            gameOver.addView(scoreBoxes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
 
         FinalView fv = new FinalView(top, this, gs.whoseTurn, gs.realNames[gs.whoseTurn], gs.turnCounts[gs.whoseTurn],
                                      gs.embargos, gs.pileVpTokens, gs.pileDebtTokens, gs.pileTradeRouteTokens, gs.tokens, gs.perPlayerTokens,
                                      gs.numCards[gs.whoseTurn], gs.supplySizes,
                                      gs.handSizes[gs.whoseTurn], won, Strings.getPoints(extras));
-        lp.bottomMargin = (int) (8 * getResources().getDisplayMetrics().density);
-        fv.setLayoutParams(lp);
         finalViews.add(fv);
-        boolean counts = gs.pointsHistory != null && PointsGraphView.grows(top, gs.pointsHistory);
-        if (counts && gs.whoseTurn < gs.pointsHistory.length)
-            fv.countFrom(gs.pointsHistory[gs.whoseTurn]);
+        if (gs.pointsHistory != null && gs.whoseTurn < gs.pointsHistory.length)
+            fv.setHistory(gs.pointsHistory[gs.whoseTurn], PointsGraphView.grows(top, gs.pointsHistory));
         // Best player first
         int position = 0;
-        while (position < gameOver.getChildCount() && !fv.isBetterThan((FinalView) gameOver.getChildAt(position)))
+        while (position < scoreBoxes.getChildCount() && !fv.isBetterThan(scoreBoxes.getBox(position)))
             position++;
-        gameOver.addView(fv, position);
-        
-        if (gameOver.getChildCount() == gs.turnCounts.length) {
+        scoreBoxes.addView(fv, position);
+
+        if (scoreBoxes.getChildCount() == gs.turnCounts.length) {
         	if (gs.pointsHistory != null) {
-        		PointsGraphView graph = new PointsGraphView(top);
-        		graph.setPoints(gs.pointsHistory, gs.realNames);
-        		graph.setCounter(turn -> {
+        		pointsGraph = new PointsGraphView(top);
+        		pointsGraph.setPoints(gs.pointsHistory);
+        		pointsGraph.setCounter(turn -> {
         			for (FinalView player : finalViews)
         				player.showPointsAt(turn);
         		});
         		LinearLayout.LayoutParams graphLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        		graphLp.topMargin = (int) (4 * getResources().getDisplayMetrics().density);
-        		gameOver.addView(graph, graphLp);
+        		graphLp.topMargin = (int) (8 * getResources().getDisplayMetrics().density);
+        		gameOver.addView(pointsGraph, graphLp);
         	}
         	TextView gameTimeText = new TextView(top);
         	String timeString = DateUtils.formatElapsedTime(gameTime / 1000);
         	gameTimeText.setText(String.format(getContext().getString(R.string.final_game_time), timeString));
         	float dp = getResources().getDisplayMetrics().density;
-        	gameTimeText.setPadding((int) (4 * dp), (int) (4 * dp), 0, 0);
+        	gameTimeText.setTextSize(12);
+        	gameTimeText.setPadding((int) (4 * dp), (int) (2 * dp), 0, 0);
         	gameOver.addView(gameTimeText);
 
         	selectFirstFinal();
-        	fitScores();
+        	fitCards();
         }
     }
 
-    /** Leaves half of the screen for the board, where the players' cards are counted. */
-    void fitScores() {
-        gameOverScroll.measure(MeasureSpec.makeMeasureSpec(getWidth(), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-        gameOverScroll.getLayoutParams().height = Math.min(gameOverScroll.getMeasuredHeight(), getHeight() / 2);
-        gameOverScroll.requestLayout();
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        if (gameOverShown && MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.UNSPECIFIED)
+            fitScores(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.getSize(heightMeasureSpec));
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        if (gameOverShown)
+            post(this::fitCards);
+    }
+
+    /**
+     * After a game, the board is as high as all of its cards, so that nobody has to scroll to see them. The scores get
+     * the rest: the players' boxes, and the graph fills what they leave. With too little space for everything, the
+     * scores scroll, but the boxes stay in sight, unless they would take more than half of it all.
+     */
+    private void fitScores(int width, int height) {
+        int room = getRoom(width, height);
+        int content = measureColumn(gameOver, width, pointsGraph) + getLowestGraph();
+        int scores = Math.max(room - measureBoard(width), Math.min(getClosedScores() - getLowestGraph(), room / 2));
+        if (pointsGraph == null) {
+            scores = Math.min(scores, content);
+        } else {
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) pointsGraph.getLayoutParams();
+            int graph = getLowestGraph() - lp.topMargin + Math.max(0, scores - content);
+            if (lp.height != graph) {
+                lp.height = graph;
+                gameOver.forceLayout();
+                gameOverScroll.forceLayout();
+            }
+        }
+        if (gameOverScroll.getLayoutParams().height != scores) {
+            gameOverScroll.getLayoutParams().height = scores;
+            gameOverScroll.forceLayout();
+        }
+    }
+
+    /**
+     * Makes space for the players' boxes and a low graph below the board, if there isn't enough: the boxes go into two
+     * columns, and then the tiles on the board get as much lower as it takes.
+     */
+    private void fitCards() {
+        if (!gameOverShown || getWidth() == 0)
+            return;
+        int width = getWidth(), room = getRoom(width, getHeight());
+        setSqueeze(0);
+        scoreBoxes.setTwoColumns(false);
+        measureColumn(gameOver, width, pointsGraph);
+        int most = measureBoard(width);
+        if (most + getClosedScores() <= room)
+            return;
+        scoreBoxes.setTwoColumns(true);
+        int missing = most + getClosedScores() - room;
+        if (missing <= 0)
+            return;
+        setSqueeze(1);
+        int least = measureBoard(width);
+        if (least < most)
+            setSqueeze(Math.min(1, (float) missing / (most - least)));
+    }
+
+    private void setSqueeze(float squeeze) {
+        for (CardGroup group : new CardGroup[] { moneyPile, vpPile, supplyPile, eventPile, nonSupplyPile, prizePile })
+            group.setSqueeze(squeeze);
+    }
+
+    /** @return the height for the board and the scores: what the bars and the buttons leave */
+    private int getRoom(int width, int height) {
+        int room = height - getPaddingTop() - getPaddingBottom();
+        for (int i = 0; i < getChildCount(); i++) {
+            View child = getChildAt(i);
+            if (child != boardScroll.getParent() && child != gameOverScroll && child.getVisibility() != GONE)
+                room -= measureIn(this, child, width);
+        }
+        return room;
+    }
+
+    /** @return the height of the scores with all boxes closed and a low graph, after measureColumn() */
+    private int getClosedScores() {
+        int height = gameOver.getPaddingTop() + gameOver.getPaddingBottom() + getLowestGraph();
+        for (int i = 0; i < gameOver.getChildCount(); i++) {
+            View child = gameOver.getChildAt(i);
+            if (child != pointsGraph)
+                height += child == scoreBoxes ? scoreBoxes.getClosedHeight() : child.getMeasuredHeight();
+        }
+        return height;
+    }
+
+    private int getLowestGraph() {
+        return pointsGraph == null ? 0 : Math.round(PointsGraphView.LOWEST_DP * getResources().getDisplayMetrics().density)
+                + ((LinearLayout.LayoutParams) pointsGraph.getLayoutParams()).topMargin;
+    }
+
+    private int measureBoard(int width) {
+        board.measure(MeasureSpec.makeMeasureSpec(width - getPaddingLeft() - getPaddingRight(), MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+        return board.getMeasuredHeight();
+    }
+
+    /** @return the height that the children need below each other, without one of them */
+    private int measureColumn(ViewGroup column, int width, View without) {
+        int height = column.getPaddingTop() + column.getPaddingBottom();
+        for (int i = 0; i < column.getChildCount(); i++) {
+            View child = column.getChildAt(i);
+            if (child != without && child.getVisibility() != GONE)
+                height += measureIn(column, child, width - getPaddingLeft() - getPaddingRight());
+        }
+        return height;
+    }
+
+    private static int measureIn(ViewGroup column, View child, int width) {
+        MarginLayoutParams lp = (MarginLayoutParams) child.getLayoutParams();
+        child.measure(getChildMeasureSpec(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+                column.getPaddingLeft() + column.getPaddingRight() + lp.leftMargin + lp.rightMargin, lp.width),
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+        return child.getMeasuredHeight() + lp.topMargin + lp.bottomMargin;
     }
 
     /**
      * A player's box on the game-over screen was tapped. Another player is selected: their box gets the gold edge, the
      * board shows their numbers of each card, and the other boxes close; the box itself stays closed. A tap on the
-     * selected player's box opens or closes where the points come from.
+     * selected player's box opens or closes the number of cards and where the points come from.
      */
     void selectFinal(FinalView chosen) {
         if (chosen.isChosen()) {
             chosen.setOpen(!chosen.isOpen());
+            if (chosen.isOpen()) // it can be longer than the space there is
+                post(() -> chosen.requestRectangleOnScreen(new Rect(0, 0, chosen.getWidth(), chosen.getHeight())));
         } else {
             for (FinalView fv : finalViews) {
                 fv.setChosen(fv == chosen);
@@ -1856,7 +1989,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             setMarkEmpty(false); // a 0 is a card the player doesn't have, not an empty pile
             chosen.showOnBoard();
         }
-        fitScores();
     }
 
     /** Whether the board's empty piles get the red cross, see CardGroup.setMarkEmpty() */
@@ -1874,8 +2006,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             if (fv.player == viewer)
                 chosen = fv;
         }
-        if (chosen == null && gameOver.getChildAt(0) instanceof FinalView)
-            chosen = (FinalView) gameOver.getChildAt(0);
+        if (chosen == null)
+            chosen = scoreBoxes.getBox(0);
         if (chosen != null)
             selectFinal(chosen);
     }
@@ -1949,6 +2081,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         setPlayerName(gs);
         playSound(event, objects);
+        showMoved(event);
         if (event.gameEventType == EventType.CardDiscarded && event.c != null && event.s.endsWith(": "))
             cardNotice.showDiscarded(event.s.substring(0, event.s.length() - 2), event.c);
 
@@ -2076,13 +2209,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         	princeColumn.setVisibility(GONE);
         }
         
-        GameTableViews.newCardGroup(village, gs.myVillage);
-        if (gs.myVillage.length > 0) {
-            villageColumn.setVisibility(VISIBLE);
-        } else {
-            villageColumn.setVisibility(GONE);
-        }
-
         GameTableViews.newSingleCardGroup(inheritance, gs.myInheritance);
         if (gs.myInheritance >= 0) {
             inheritanceColumn.setVisibility(VISIBLE);
@@ -2114,6 +2240,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setSupplySizes(gs.supplySizes, gs.embargos, gs.pileVpTokens, gs.pileDebtTokens, gs.pileTradeRouteTokens, gs.tokens, gs.perPlayerTokens, countsShown);
         countsShown = true; // not the first numbers after the start or Continue, which come all at once
         setCardStates(top.findViewById(android.R.id.content));
+        matTiles.show(gs.myVillage, getIsland(viewer));
         flights.after(gs, newHand, viewer, getAllCards(viewer));
     }
 
@@ -2151,6 +2278,40 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             default:
                 break;
         }
+    }
+
+    /**
+     * A label next to the player's name for a card that went somewhere other than to the discard pile or the trash.
+     * Cards gained or revealed have theirs from showCard(), and those that others mustn't see come without the card.
+     */
+    private void showMoved(Event event) {
+        if (event.t != Event.EType.STATUS || event.gameEventType == null || event.c == null || event.i < 0)
+            return;
+        CardAnimator.ShowCardType type;
+        switch (event.gameEventType) {
+            case CardObtained: // from another player's hand
+                type = CardAnimator.ShowCardType.OBTAINED;
+                break;
+            case CardPassed:
+                type = CardAnimator.ShowCardType.PASSED;
+                break;
+            case CardRevealedFromHand:
+                type = CardAnimator.ShowCardType.REVEALED;
+                break;
+            case CardOnTopOfDeck:
+                type = CardAnimator.ShowCardType.ON_DECK;
+                break;
+            case CardSetAside:
+            case CardSetAsidePrivate:
+            case CardSetAsideOnTavernMat:
+            case CardSetAsideOnIslandMat:
+            case CardExiled:
+                type = CardAnimator.ShowCardType.SET_ASIDE;
+                break;
+            default:
+                return;
+        }
+        animator.showCard(deckStatus.getChildAt(event.i), GameTableViews.getCard(event.c), type, false);
     }
 
     private boolean hasTokens(int playerIndex, int[][][] tokens) {

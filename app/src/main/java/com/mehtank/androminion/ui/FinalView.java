@@ -24,36 +24,42 @@ import com.vdom.comms.MyCard;
 import com.vdom.core.RemotePlayer;
 
 /**
- * A player's box on the game-over screen: the name, the points with their symbol and the number of cards. A tap
+ * A player's box on the game-over screen, in the colour of the player: the name and the points with their symbol. A tap
  * selects the player, see GameTable.selectFinal(): the box gets the gold edge and the board shows how many of each
- * card the player has. A tap on the selected box opens or closes where the points come from. The points count up along
- * with the graph below the boxes, see countFrom().
+ * card the player has. A tap on the selected box opens or closes the number of cards and where the points come from.
+ * The points count up along with the graph below the boxes and go back to a turn that is held there, see setHistory().
  */
 public class FinalView extends LinearLayout {
 	private static final String TAG = "FinalView";
 	private static final String CLOSED = "  \u25be", OPEN = "  \u25b4";
-	
+	private static final int SHIELD_DP = 20;
+
 	private GameTable gt;
 	private int[] cardCounts, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens;
 	private int[][][] tokens;
 	private int[][] perPlayerTokens;
 
-	private final int vp, numTurns, numCards;
+	private final int vp, numTurns;
 	/** The player's place in the game status, as GameTable.viewer */
 	final int player;
 	private final ViewGroup pointsView;
-	private final TextView details, total;
-	/** The player's points after each of their turns, while they are counted; or null */
+	private final TextView name, details, total;
+	private final String nameStr;
+	private final TileDrawable tile;
+	/** The player's points after each of their turns, or null */
 	private int[] history;
-	private final String summary;
 	private boolean open, chosen;
 
 	public FinalView(Context context, GameTable gt, int player, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner, List<Strings.Points> points) {
 		super(context);
 		setOrientation(VERTICAL);
-		setBackgroundResource(R.drawable.score_row);
-		int padding = (int) (10 * getResources().getDisplayMetrics().density);
-		setPadding(padding + padding / 2, padding, padding, padding);
+		// As the turns in the log: a stripe and a tint in the player's colour, which is also that of the line in the graph
+		float density = getResources().getDisplayMetrics().density;
+		tile = new TileDrawable(density);
+		int color = GameTable.getPlayerColor(getResources(), player);
+		tile.setCard(CardView.getThemeColor(context, R.attr.tileColor), color, color);
+		setBackground(tile);
+		setPadding((int) (15 * density), (int) (5 * density), (int) (10 * density), (int) (5 * density));
 
 		this.gt = gt;
 		this.player = player;
@@ -66,30 +72,30 @@ public class FinalView extends LinearLayout {
 		this.cardCounts = cardCounts;
 		this.vp = vp;
 		this.numTurns = numTurns;
-		this.numCards = numCards;
+		this.nameStr = nameStr;
 
 		LayoutInflater.from(context).inflate(R.layout.view_final, this, true);
-		TextView name = (TextView) findViewById(R.id.name);
-		// The name, below it the number of cards, and on the right the points with the symbol of the players' rows
+		name = (TextView) findViewById(R.id.name);
+		// The name, and on the right the points with the symbol of the players' rows
 		Resources resources = context.getResources();
-		name.setText(nameStr);
 		total = (TextView) findViewById(R.id.total);
 		total.setText(String.valueOf(vp));
 		total.setContentDescription(resources.getQuantityString(R.plurals.final_points, vp, nameStr, vp));
 		Drawable shield = ContextCompat.getDrawable(context, R.drawable.symbol_vp);
-		int size = Math.round(24 * resources.getDisplayMetrics().density);
+		int size = Math.round(SHIELD_DP * density);
 		shield.setBounds(0, 0, size, size);
 		total.setCompoundDrawables(shield, null, null, null);
 		details = (TextView) findViewById(R.id.details);
-		summary = resources.getQuantityString(R.plurals.final_cards, numCards, numCards);
+		details.setText(resources.getQuantityString(R.plurals.final_cards, numCards, numCards));
 		pointsView = (ViewGroup) findViewById(R.id.points);
 		boolean pictures = CardView.hasPictures(context);
 		for (Strings.Points p : points)
 			addPoints(pointsView, p, pictures);
-		details.setText(summary + CLOSED);
+		setOpen(false);
+		setChosen(false);
 		setOnClickListener(v -> gt.selectFinal(this));
 		if (winner) {
-			// The winner's name and points are gold; the gold edge is for the selected player, see score_row.xml
+			// The winner's name and points are gold; the gold edge is for the selected player, see setChosen()
 			TypedValue accent = new TypedValue();
 			context.getTheme().resolveAttribute(R.attr.accentColor, accent, true);
 			name.setTextColor(accent.data);
@@ -98,10 +104,10 @@ public class FinalView extends LinearLayout {
 	}
 
 	/**
-	 * The points start with those after the first turn and follow showPointsAt() to the final ones.
-	 * @param history the player's points after each of their turns
+	 * @param history the player's points after each of their turns, for showPointsAt()
+	 * @param count whether the points start with those after the first turn, to count up to the final ones
 	 */
-	void countFrom(int[] history) {
+	void setHistory(int[] history, boolean count) {
 		if (history.length == 0)
 			return;
 		this.history = history;
@@ -110,7 +116,8 @@ public class FinalView extends LinearLayout {
 		for (int points : history)
 			widest = Math.max(widest, total.getPaint().measureText(String.valueOf(points)));
 		total.setMinWidth((int) Math.ceil(widest) + total.getCompoundPaddingLeft() + total.getCompoundPaddingRight());
-		showPointsAt(0);
+		if (count)
+			showPointsAt(0);
 	}
 
 	/** @param turn 0 for the first turn, also between two turns; after the player's last turn, the final points */
@@ -127,11 +134,17 @@ public class FinalView extends LinearLayout {
 		return open;
 	}
 
-	/** Opens the box with where the points come from, or closes it */
+	/** Opens the box with the number of cards and where the points come from, or closes it */
 	void setOpen(boolean open) {
 		this.open = open;
 		pointsView.setVisibility(open ? VISIBLE : GONE);
-		details.setText(summary + (open ? OPEN : CLOSED));
+		details.setVisibility(open ? VISIBLE : GONE);
+		name.setText(nameStr + (open ? OPEN : CLOSED));
+	}
+
+	/** @return the height without what is only there while the box is open, after it has been measured */
+	int getClosedHeight() {
+		return getMeasuredHeight() - (open ? pointsView.getMeasuredHeight() + details.getMeasuredHeight() : 0);
 	}
 
 	boolean isChosen() {
@@ -141,7 +154,7 @@ public class FinalView extends LinearLayout {
 	/** The selected player gets the gold edge; the board shows their cards, see showOnBoard() */
 	void setChosen(boolean chosen) {
 		this.chosen = chosen;
-		setActivated(chosen);
+		tile.setBorder(CardView.getThemeColor(getContext(), chosen ? R.attr.accentColor : R.attr.tileBorderColor), chosen ? 2 : 1);
 	}
 
 	/** The board shows how many of each card this player has */
