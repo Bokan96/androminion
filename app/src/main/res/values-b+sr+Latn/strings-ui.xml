@@ -66,6 +66,7 @@
 		* Kamen mudrosti, Banka i Budalino zlato pokazuju koliko novčića daju <br>
 		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez, koji se vidi levo od prsta <br>
 		* Kovnica eliminiše vaša Blaga u igri kad god je uzmete, kao na novoj karti <br>
+		* Igra po izboru umesto nasumične: izaberite proširenja i nekoliko dodataka <br>
 		<b>Statistika</b> <br>
 		* Istorija: vaše završene partije, sa grafikonom i kartama <br>
 		* 42 nova dostignuća, po tri za svako proširenje, sa ikonicama <br>
@@ -74,7 +75,9 @@
 		* Slike karata i oštar logo u glavnom meniju <br>
 		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige, Obale, Alhemije i Prosperiteta <br>
 		* U pregledu karata je i 18 novih karata drugih izdanja Obale i Prosperiteta, još nisu za igru <br>
-		* Karte: filter po slikama i za izbačene karte, grupisanje po proširenjima <br>
+		* Karte: jasniji filteri, i po slikama i za izbačene karte, i grupe po proširenjima ili izdanjima <br>
+		* Font: izaberite Dominion u Podešavanjima, Izgled, za slova kao na kartama <br>
+		* Imena karata su u sredini <br>
 		* Još dva stola: Kamen i Damast <br>
 		* Uz gotove setove piše o čemu je proširenje <br>
 		<h3>Verzija 11.4b</h3>
@@ -123,8 +126,19 @@
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Nova igra</string>
     <string name="select_gametype">Vrsta igre</string>
-    <string name="game_type_random">Nasumično</string>
+    <string name="game_type_random">Po izboru</string>
     <string name="game_type_preset">Gotov set</string>
+    <string name="start_all">Sve</string>
+    <string name="start_none">Nijedna</string>
+    <string name="start_extras">Dodaci</string>
+    <string name="start_sideways">Događaji i slično</string>
+    <string name="start_no_sideways">Izabrane ekspanzije ih nemaju</string>
+    <string name="start_platinum_colony">Platina i Kolonija</string>
+    <string name="start_shelters">Skloništa</string>
+    <string name="extra_auto">Auto</string>
+    <string name="extra_yes">Da</string>
+    <string name="extra_no">Ne</string>
+    <string name="start_choose_expansion">Izaberite bar jednu ekspanziju</string>
     <string name="game_type_last">Poslednji set</string>
     <string name="game_type_specified">Zadate karte</string>
     <string name="favorite_presets">Omiljene</string>
@@ -132,37 +146,7 @@
     <string name="favorite_remove">Ukloni iz omiljenih</string>
     <string name="new_cards">Nove karte</string>
     <string name="swap_card_hint">Dodirnite kartu da je zamenite</string>
-    <string name="select_non_kingdom_cards">Ostale karte</string>
-    <string name="random_non_kingdom_default">Podrazumevano</string>
-    <string name="random_all_cards">Sve karte</string>
-    <string name="include_platinum_colony">Platina/Kolonija: </string>
-    <string name="include_shelters">Skloništa: </string>
-    <string name="include_cards_random">Podrazumevano</string>
-    <string name="include_cards_yes">Koristi</string>
-    <string name="include_cards_no">Ne koristi</string>
-    <string name="include_cards_percent">Verovatnoća %1$s%%</string>
-    <string name="random_events_projects_landmarks">Događaji, Projekti, Znamenitosti i Putevi</string>
-    <string name="combine_sideways_cards">Zajednički broj</string>
-    <string name="random_sideways_cards_amount">Broj: </string>
-    <string name="keep_sideways_cards_with_expansion">Zadrži uz njihovu ekspanziju</string>
-    <string name="random_include_events">Događaji: </string>
-    <string name="random_sideways_none">Bez njih</string>
-    <string name="random_events_none">Bez njih</string>
-    <string name="random_projects_none">Bez njih</string>
-    <string name="random_landmarks_none">Bez njih</string>
-    <string name="random_ways_none">Bez njih</string>
-    <string name="random_sideways_max_x">Najviše %1$s</string>
-    <string name="random_include_projects">Projekti: </string>
-    <string name="random_include_landmarks">Znamenitosti: </string>
-    <string name="random_include_ways">Putevi: </string>
-    <string name="select_kingdom_cards">Karte Kraljevstva iz</string>
     <string name="random_expansions">Ekspanzije</string>
-    <string name="random_expansions_select_all">Izabrane su sve</string>
-    <string name="random_expansions_select_x">%1$s</string>
-    <string name="random_choose_from_expansions">Izbor:</string>
-    <string name="random_expansion_allocation_random" tools:ignore="UnusedResources">Nasumično</string>
-    <string name="random_expansion_allocation_even" tools:ignore="UnusedResources">Ravnomerno</string>
-    <string name="random_expansion_allocation_proportional" tools:ignore="UnusedResources">Srazmerno</string>
     <string name="select_players">Igrači</string>
 	<string name="random_players">Nasumično</string>
 	<string name="probability_2_players">Verovatnoća za 2 igrača</string>

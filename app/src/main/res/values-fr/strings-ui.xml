@@ -127,8 +127,19 @@
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Paramètres de la partie</string>
     <string name="select_gametype">Sélectionner un type de partie</string>
-    <string name="game_type_random">Aléatoire</string>
+    <string name="game_type_random">Personnalisé</string>
     <string name="game_type_preset">Présélection</string>
+    <string name="start_all">Toutes</string>
+    <string name="start_none">Aucune</string>
+    <string name="start_extras">Suppléments</string>
+    <string name="start_sideways">Événements et similaires</string>
+    <string name="start_no_sideways">Les extensions choisies n\'en ont pas</string>
+    <string name="start_platinum_colony">Platine et Colonie</string>
+    <string name="start_shelters">Refuges</string>
+    <string name="extra_auto">Auto</string>
+    <string name="extra_yes">Oui</string>
+    <string name="extra_no">Non</string>
+    <string name="start_choose_expansion">Choisissez au moins une extension</string>
     <string name="game_type_last">Dernière jouée</string>
     <string name="game_type_specified">Cartes spécifiées</string>
     <string name="favorite_presets">Favoris</string>
@@ -136,37 +147,7 @@
     <string name="favorite_remove">Retirer des favoris</string>
     <string name="new_cards">Nouvelles cartes</string>
     <string name="swap_card_hint">Touchez une carte pour l’échanger</string>
-    <string name="select_non_kingdom_cards">Cartes autre que Royaume</string>
-    <string name="random_non_kingdom_default">Défaut</string>
-    <string name="random_all_cards">Toutes les cartes</string>
-    <string name="include_platinum_colony">Platine/Colonie: </string>
-    <string name="include_shelters">Refuges: </string>
-    <string name="include_cards_random">Défaut</string>
-    <string name="include_cards_yes">Utiliser</string>
-    <string name="include_cards_no">Ne pas utiliser</string>
-    <string name="include_cards_percent">%1$s%% de chance</string>
-    <string name="random_events_projects_landmarks">Événements, Projets, Jalons et Voies</string>
-    <string name="combine_sideways_cards">Nombre total</string>
-    <string name="random_sideways_cards_amount">Nombre: </string>
-    <string name="keep_sideways_cards_with_expansion">Conserver avec l\'extension d\'origine</string>
-    <string name="random_include_events">Événements: </string>
-    <string name="random_sideways_none">Aucun</string>
-    <string name="random_events_none">Aucun</string>
-    <string name="random_projects_none">Aucun</string>
-    <string name="random_landmarks_none">Aucun</string>
-    <string name="random_ways_none">Aucune</string>
-    <string name="random_sideways_max_x">Jusqu\'à %1$s</string>
-    <string name="random_include_projects">Projets: </string>
-    <string name="random_include_landmarks">Jalons: </string>
-    <string name="random_include_ways">Voies: </string>
-    <string name="select_kingdom_cards">Cartes Royaume de</string>
     <string name="random_expansions">Extensions</string>
-    <string name="random_expansions_select_all">Tout sélectionner</string>
-    <string name="random_expansions_select_x">%1$s</string>
-    <string name="random_choose_from_expansions">Choisir:</string>
-    <string name="random_expansion_allocation_random" tools:ignore="UnusedResources">Au hasard</string>
-    <string name="random_expansion_allocation_even" tools:ignore="UnusedResources">Uniformément</string>
-    <string name="random_expansion_allocation_proportional" tools:ignore="UnusedResources">Proportionnellement</string>
     <string name="select_players">Sélectionner les joueurs</string>
 	<string name="random_players">Aléatoires</string>
 	<string name="probability_2_players">Probabilité 2 joueurs</string>

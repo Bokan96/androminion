@@ -123,8 +123,19 @@
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">ゲーム開始</string>
     <string name="select_gametype">ゲームタイプの選択</string>
-    <string name="game_type_random">ランダム</string>
+    <string name="game_type_random">カスタム</string>
     <string name="game_type_preset">プリセット</string>
+    <string name="start_all">すべて</string>
+    <string name="start_none">なし</string>
+    <string name="start_extras">追加カード</string>
+    <string name="start_sideways">イベントなど</string>
+    <string name="start_no_sideways">選んだ拡張にはありません</string>
+    <string name="start_platinum_colony">白金貨と植民地</string>
+    <string name="start_shelters">避難所</string>
+    <string name="extra_auto">自動</string>
+    <string name="extra_yes">はい</string>
+    <string name="extra_no">いいえ</string>
+    <string name="start_choose_expansion">拡張を1つ以上選んでください</string>
     <string name="game_type_last">最後のゲーム</string>
     <string name="game_type_specified">カードの指定</string>
     <string name="favorite_presets">お気に入り</string>

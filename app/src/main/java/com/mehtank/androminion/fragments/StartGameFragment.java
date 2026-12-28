@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.Set;
 import java.util.List;
 import java.util.Locale;
@@ -17,10 +18,11 @@ import android.text.Editable;
 import android.text.InputFilter;
 import android.text.InputType;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextWatcher;
 import android.text.style.ForegroundColorSpan;
-import android.content.res.Resources;
+import android.text.style.RelativeSizeSpan;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.TypedValue;
@@ -33,11 +35,10 @@ import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
-import android.widget.CompoundButton.OnCheckedChangeListener;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.RadioGroup;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -68,7 +69,6 @@ import com.vdom.api.GameType;
 import com.vdom.core.CardSet;
 import com.vdom.core.Cards;
 import com.vdom.core.Expansion;
-import com.vdom.core.CardSet.ExpansionAllocation;
 import com.vdom.core.Player;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
@@ -83,25 +83,13 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private static final String PLAT_COLONY_PREF = "platinumColonyChance";
 	private static final String SHELTERS_PREF = "sheltersChance";
 	private static final String RANDOM_ALL_CARDS_PREF = "randomAllCards";
-	private static final String RANDOM_DEFAULT_NON_KINGDOM_CARDS_PREF = "randomDefaultNonKingdomCards";
-	private static final String RANDOM_COMBINE_SIDEWAYS_CARDS_PREF = "randomCombineSidewaysCards";
-	private static final int MAX_NUM_MAX_SIDEWAYS_CARDS = 5;
+	/** How many Events, Projects, Landmarks and Ways together. ThisApplication brings the choices of older versions here. */
 	private static final String RANDOM_NUM_SIDEWAYS_CARDS_PREF = "randomNumSidewaysCards";
-	private static final String RANDOM_NUM_EVENTS_PREF = "randomNumberEvents";
-	private static final String RANDOM_NUM_PROJECTS_PREF = "randomNumberProjects";
-	private static final String RANDOM_NUM_LANDMARKS_PREF = "randomNumberLandmarks";
-	private static final String RANDOM_NUM_WAYS_PREF = "randomNumberWays";
 	private static final String RANDOM_USE_SET_PREFIX = "randomUse";
-	private static final String RANDOM_LIMIT_EXPANSIONS_PREF = "randomLimitExpansions";
-	private static final String RANDOM_EXPANSION_ALLOCATION_PREF = "randomExpansionAllocation";
-	private static final String RANDOM_SIDEWAYS_CARDS_WITH_EXPANSION_PREF = "randomSidewaysCardsWithExpansion";
 	private static final String RANDOM_PLAYERS = "randomPlayers";
 	private static final String PROBABILITY_PLAYERS_PREFIX = "probabilityPlayers";
-	private static final int DEFAULT_MAX_RANDOM_SIDEWAYS = 2;
-	private static final int DEFAULT_MAX_RANDOM_EVENTS = 1;
-	private static final int DEFAULT_MAX_RANDOM_PROJECTS = 1;
-	private static final int DEFAULT_MAX_RANDOM_LANDMARKS = 1;
-	private static final int DEFAULT_MAX_RANDOM_WAYS = 1;
+	private static final int DEFAULT_SIDEWAYS = 2;
+	private static final int KINGDOM_SIZE = 10;
 	private static final int MAX_PLAYERS_PROBABILITY_SEEKBAR = 10;
 
 	// Views
@@ -123,52 +111,23 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private ArrayAdapter<GameTypeItem> mPresetAdapter;
 	private String mPresetGroup;
 	LinearLayout mRandomOptionsLayout;
-	CheckBox mRandomAllCheckbox;
-	CheckBox mNonKingdomDefaultCheckbox;
-	LinearLayout mNonKingdomCardOptionsLayout;
-	CheckBox mCombineMaxSidewaysCardsCheckbox;
 	TextView mGameCards;
 	/** What the expansion of the preset is about, with its name above it */
 	private View mPresetExpansion;
 	private TextView mPresetExpansionName, mPresetExpansionText;
-	/** The cards of a random game, shown before it starts, or null */
+	/** The cards of a custom game, shown before it starts, or null */
 	private RandomKingdom mRandomKingdom;
 	/** The arguments mRandomKingdom was drawn with */
 	private ArrayList<String> mRandomArgs;
-	/** False while the page is built: the options of a random game aren't all there yet */
+	/** False while the page is built: the choices of a custom game aren't all there yet */
 	private boolean mOptionsReady;
 	private View mRandomPreviewButtons;
-	LinearLayout mPlatColonyLayout;
-	Spinner mPlatColonySpinner;
-	LinearLayout mSheltersLayout;
-	Spinner mSheltersSpinner;
-	LinearLayout mSidewaysCardsAmountLayout;
-	LinearLayout mSidewaysCardsAmountsLayout;
-	Spinner mRandomSidewaysCardsSpinner;
-	Spinner mRandomEventsSpinner;
-	Spinner mRandomProjectsSpinner;
-	Spinner mRandomLandmarksSpinner;
-	Spinner mRandomWaysSpinner;
-	CheckBox mKeepSidewaysCardsWithExpansionCheckbox;
-	LinearLayout mSelectExpansionLayout;
-	ToggleButton mRandomBase;
-	ToggleButton mRandomIntrigue;
-	ToggleButton mRandomSeaside;
-	ToggleButton mRandomAlchemy;
-	ToggleButton mRandomProsperity;
-	ToggleButton mRandomCornucopia;
-	ToggleButton mRandomHinterlands;
-	ToggleButton mRandomDarkAges;
-	ToggleButton mRandomGuilds;
-	ToggleButton mRandomAdventures;
-	ToggleButton mRandomEmpires;
-	ToggleButton mRandomNocturne;
-	ToggleButton mRandomRenaissance;
-	ToggleButton mRandomMenagerie;
+	/** The extras of a custom game: how many Events and the like, and whether Platinum and Shelters are in it */
+	private RadioGroup mSidewaysChoice, mPlatColonyChoice, mSheltersChoice;
+	private TextView mSidewaysLabel;
+	private TextView mExpansionsTitle;
+	/** The buttons of the expansions that a custom game can use */
 	Map<Expansion, ToggleButton> completeSets;
-	ToggleButton mRandomPromo;
-	Spinner mRandomLimitExpansionsSpinner;
-	Spinner mRandomExpansionsAllocationSpinner;
 	CheckBox mRandomPlayersCheckbox;
 	LinearLayout mRandomPlayersLayout;
 	SeekBar mProbability_2_players;
@@ -297,7 +256,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private static final int MAX_NAME_LENGTH = 16;
 
 	enum TypeOptions {
-		RANDOM, PRESET, /** no longer offered, but it can be in the settings of an older version */ LAST, SPECIFIED
+		/** a custom game: its cards are drawn from the chosen expansions */ RANDOM, PRESET, /** no longer offered, but it can be in the settings of an older version */ LAST, SPECIFIED
 	};
 
 	TypeOptions mGameType;
@@ -343,29 +302,14 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 		mRandomOptionsLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutRandomOptions);
 
-		mNonKingdomDefaultCheckbox = (CheckBox) mView.findViewById(R.id.checkboxNonKingdomDefault);
-		mNonKingdomCardOptionsLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutNonKingdomCardOptions);
-		mPlatColonyLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutPlatinumColony);
-		mPlatColonySpinner = (Spinner) mView.findViewById(R.id.spinnerPlatinumColony);
-		mSheltersLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutShelters);
-		mSheltersSpinner = (Spinner) mView.findViewById(R.id.spinnerShelters);
-		mCombineMaxSidewaysCardsCheckbox = (CheckBox) mView.findViewById(R.id.checkboxCombineMaxSidewaysCards);
-		mSidewaysCardsAmountLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutSidewaysCardsAmount);
-		mSidewaysCardsAmountsLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutSidewaysCardsAmounts);
-		mRandomSidewaysCardsSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomSidewaysCards);
-		mRandomEventsSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomEvents);
-		mRandomProjectsSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomProjects);
-		mRandomLandmarksSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomLandmarks);
-		mRandomWaysSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomWays);
-		mKeepSidewaysCardsWithExpansionCheckbox = (CheckBox) mView.findViewById(R.id.checkboxKeepSidewaysCardsWithExpansion);
-		mKeepSidewaysCardsWithExpansionCheckbox.setOnClickListener(v -> refreshRandomPreview());
+		mSidewaysChoice = (RadioGroup) mView.findViewById(R.id.choiceSideways);
+		mPlatColonyChoice = (RadioGroup) mView.findViewById(R.id.choicePlatinumColony);
+		mSheltersChoice = (RadioGroup) mView.findViewById(R.id.choiceShelters);
+		mSidewaysLabel = (TextView) mView.findViewById(R.id.sidewaysLabel);
+		mExpansionsTitle = (TextView) mView.findViewById(R.id.expansionsTitle);
+		mView.findViewById(R.id.butAllExpansions).setOnClickListener(v -> selectExpansions(true));
+		mView.findViewById(R.id.butNoExpansion).setOnClickListener(v -> selectExpansions(false));
 
-		mRandomAllCheckbox = (CheckBox) mView.findViewById(R.id.checkboxRandomAll);
-		mSelectExpansionLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutSelectExpansion);
-		
-		mRandomLimitExpansionsSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomLimitExpansions);
-		mRandomExpansionsAllocationSpinner = (Spinner) mView.findViewById(R.id.spinnerRandomExpansionsAllocation);
-		
 		mGameCards = (TextView) mView.findViewById(R.id.gameCards);
 		mPresetExpansion = mView.findViewById(R.id.presetExpansion);
 		mPresetExpansionName = (TextView) mView.findViewById(R.id.presetExpansionName);
@@ -394,25 +338,24 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		// Init prefs
 		mPrefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
 
-		completeSets = new HashMap<Expansion, ToggleButton>();
-		completeSets.put(getBaseEdition(), mRandomBase = (ToggleButton) mView.findViewById(R.id.toggleButtonBaseSet));
-		completeSets.put(getIntrigueEdition(), mRandomIntrigue = (ToggleButton) mView.findViewById(R.id.toggleButtonIntrigue));
-		completeSets.put(Expansion.Seaside, mRandomSeaside = (ToggleButton) mView.findViewById(R.id.toggleButtonSeaside));
-		completeSets.put(Expansion.Alchemy, mRandomAlchemy = (ToggleButton) mView.findViewById(R.id.toggleButtonAlchemy));
-		completeSets.put(Expansion.Prosperity, mRandomProsperity = (ToggleButton) mView.findViewById(R.id.toggleButtonProsperity));
-		completeSets.put(Expansion.Cornucopia, mRandomCornucopia = (ToggleButton) mView.findViewById(R.id.toggleButtonCornucopia));
-		completeSets.put(Expansion.Hinterlands, mRandomHinterlands = (ToggleButton) mView.findViewById(R.id.toggleButtonHinterlands));
-		completeSets.put(Expansion.DarkAges, mRandomDarkAges = (ToggleButton) mView.findViewById(R.id.toggleButtonDarkAges));
-		completeSets.put(Expansion.Guilds, mRandomGuilds = (ToggleButton) mView.findViewById(R.id.toggleButtonGuilds));
-		completeSets.put(Expansion.Adventures, mRandomAdventures = (ToggleButton) mView.findViewById(R.id.toggleButtonAdventures));
-		completeSets.put(Expansion.Empires, mRandomEmpires = (ToggleButton) mView.findViewById(R.id.toggleButtonEmpires));
-		completeSets.put(Expansion.Nocturne, mRandomNocturne = (ToggleButton) mView.findViewById(R.id.toggleButtonNocturne));
-		completeSets.put(Expansion.Renaissance, mRandomRenaissance = (ToggleButton) mView.findViewById(R.id.toggleButtonRenaissance));
-		completeSets.put(Expansion.Menagerie, mRandomMenagerie = (ToggleButton) mView.findViewById(R.id.toggleButtonMenagerie));
-		mRandomPromo = (ToggleButton) mView.findViewById(R.id.toggleButtonPromo);
+		completeSets = new LinkedHashMap<Expansion, ToggleButton>();
+		completeSets.put(getBaseEdition(), (ToggleButton) mView.findViewById(R.id.toggleButtonBaseSet));
+		completeSets.put(getIntrigueEdition(), (ToggleButton) mView.findViewById(R.id.toggleButtonIntrigue));
+		completeSets.put(Expansion.Seaside, (ToggleButton) mView.findViewById(R.id.toggleButtonSeaside));
+		completeSets.put(Expansion.Alchemy, (ToggleButton) mView.findViewById(R.id.toggleButtonAlchemy));
+		completeSets.put(Expansion.Prosperity, (ToggleButton) mView.findViewById(R.id.toggleButtonProsperity));
+		completeSets.put(Expansion.Cornucopia, (ToggleButton) mView.findViewById(R.id.toggleButtonCornucopia));
+		completeSets.put(Expansion.Hinterlands, (ToggleButton) mView.findViewById(R.id.toggleButtonHinterlands));
+		completeSets.put(Expansion.DarkAges, (ToggleButton) mView.findViewById(R.id.toggleButtonDarkAges));
+		completeSets.put(Expansion.Guilds, (ToggleButton) mView.findViewById(R.id.toggleButtonGuilds));
+		completeSets.put(Expansion.Adventures, (ToggleButton) mView.findViewById(R.id.toggleButtonAdventures));
+		completeSets.put(Expansion.Empires, (ToggleButton) mView.findViewById(R.id.toggleButtonEmpires));
+		completeSets.put(Expansion.Nocturne, (ToggleButton) mView.findViewById(R.id.toggleButtonNocturne));
+		completeSets.put(Expansion.Renaissance, (ToggleButton) mView.findViewById(R.id.toggleButtonRenaissance));
+		completeSets.put(Expansion.Menagerie, (ToggleButton) mView.findViewById(R.id.toggleButtonMenagerie));
+		completeSets.put(Expansion.Promo, (ToggleButton) mView.findViewById(R.id.toggleButtonPromo));
 		for (Map.Entry<Expansion, ToggleButton> set : completeSets.entrySet())
 			showIcon(set.getValue(), set.getKey());
-		showIcon(mRandomPromo, Expansion.Promo);
 
 		mPlayer2 = (Spinner) mView.findViewById(R.id.spPlayer2);
 		mPlayer3 = (Spinner) mView.findViewById(R.id.spPlayer3);
@@ -509,157 +452,15 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 		setUpPresets(blackListedExpansions);
 
-		// Fill platinum/colony & shelters spinners
-		int platColonyChance = mPrefs.getInt(PLAT_COLONY_PREF, -1);
-		ArrayList<String> platColonySpinnerList = new ArrayList<String>();
-		platColonySpinnerList.add(getResources().getString(R.string.include_cards_random));
-		platColonySpinnerList.add(getResources().getString(R.string.include_cards_yes));
-		platColonySpinnerList.add(getResources().getString(R.string.include_cards_no));
-		platColonySpinnerList.add(String.format(getResources().getString(R.string.include_cards_percent), 25));
-		platColonySpinnerList.add(String.format(getResources().getString(R.string.include_cards_percent), 50));
-		platColonySpinnerList.add(String.format(getResources().getString(R.string.include_cards_percent), 75));
-		ArrayAdapter<String> platColonyAdapter = createArrayAdapter(platColonySpinnerList);
-		mPlatColonySpinner.setAdapter(platColonyAdapter);
-		mPlatColonySpinner.setSelection(chanceToPos(platColonyChance));
+		// The choices of the last custom game
+		boolean all = mPrefs.getBoolean(RANDOM_ALL_CARDS_PREF, true);
+		for (Expansion set : completeSets.keySet())
+			completeSets.get(set).setChecked(all || mPrefs.getBoolean(RANDOM_USE_SET_PREFIX + set, false));
+		int sideways = Math.max(0, Math.min(DEFAULT_SIDEWAYS, mPrefs.getInt(RANDOM_NUM_SIDEWAYS_CARDS_PREF, DEFAULT_SIDEWAYS)));
+		check(mSidewaysChoice, sideways);
+		check(mPlatColonyChoice, chanceToPos(mPrefs.getInt(PLAT_COLONY_PREF, -1)));
+		check(mSheltersChoice, chanceToPos(mPrefs.getInt(SHELTERS_PREF, -1)));
 
-		int sheltersChance = mPrefs.getInt(SHELTERS_PREF, -1);
-		ArrayList<String> sheltersSpinnerList = new ArrayList<String>();
-		sheltersSpinnerList.add(getResources().getString(R.string.include_cards_random));
-		sheltersSpinnerList.add(getResources().getString(R.string.include_cards_yes));
-		sheltersSpinnerList.add(getResources().getString(R.string.include_cards_no));
-		sheltersSpinnerList.add(String.format(getResources().getString(R.string.include_cards_percent), 25));
-		sheltersSpinnerList.add(String.format(getResources().getString(R.string.include_cards_percent), 50));
-		sheltersSpinnerList.add(String.format(getResources().getString(R.string.include_cards_percent), 75));
-		ArrayAdapter<String> sheltersAdapter = createArrayAdapter(sheltersSpinnerList);
-		mSheltersSpinner.setAdapter(sheltersAdapter);
-		mSheltersSpinner.setSelection(chanceToPos(sheltersChance));
-
-		// Fill random game options
-		mRandomAllCheckbox.setChecked(mPrefs.getBoolean(RANDOM_ALL_CARDS_PREF, true));
-		mNonKingdomDefaultCheckbox.setChecked(mPrefs.getBoolean(RANDOM_DEFAULT_NON_KINGDOM_CARDS_PREF, true));
-		mCombineMaxSidewaysCardsCheckbox.setChecked(mPrefs.getBoolean(RANDOM_COMBINE_SIDEWAYS_CARDS_PREF, true));
-		
-		int numEvents = mPrefs.getInt(RANDOM_NUM_EVENTS_PREF, -DEFAULT_MAX_RANDOM_EVENTS);
-		int totalEvents = Cards.eventsCards.size();
-		numEvents = Math.min(totalEvents, numEvents);
-		numEvents = Math.max(numEvents, -MAX_NUM_MAX_SIDEWAYS_CARDS);
-		ArrayList<String> eventsSpinnerList = new ArrayList<String>();
-		for (int i = MAX_NUM_MAX_SIDEWAYS_CARDS; i > 0; --i) {
-			eventsSpinnerList.add(String.format(getResources().getString(R.string.random_sideways_max_x), i));
-		}
-		eventsSpinnerList.add(getResources().getString(R.string.random_events_none));
-		for (int i = 0; i < totalEvents; ++i) {
-			eventsSpinnerList.add((i + 1) + "");
-		}
-		ArrayAdapter<String> numEventsAdapter = createArrayAdapter(eventsSpinnerList);
-		mRandomEventsSpinner.setAdapter(numEventsAdapter);
-		mRandomEventsSpinner.setSelection(numSidewaysToPos(numEvents));
-		
-		int numProjects = mPrefs.getInt(RANDOM_NUM_PROJECTS_PREF, -DEFAULT_MAX_RANDOM_PROJECTS);
-		int totalProjects = Cards.projectCards.size();
-		numProjects = Math.min(totalProjects, numProjects);
-		numProjects = Math.max(numProjects, -MAX_NUM_MAX_SIDEWAYS_CARDS);
-		ArrayList<String> projectsSpinnerList = new ArrayList<String>();
-		for (int i = MAX_NUM_MAX_SIDEWAYS_CARDS; i > 0; --i) {
-			projectsSpinnerList.add(String.format(getResources().getString(R.string.random_sideways_max_x), i));
-		}
-		projectsSpinnerList.add(getResources().getString(R.string.random_projects_none));
-		for (int i = 0; i < totalProjects; ++i) {
-			projectsSpinnerList.add((i + 1) + "");
-		}
-		ArrayAdapter<String> numProjectsAdapter = createArrayAdapter(projectsSpinnerList);
-		mRandomProjectsSpinner.setAdapter(numProjectsAdapter);
-		mRandomProjectsSpinner.setSelection(numSidewaysToPos(numProjects));
-
-		int numLandmarks = mPrefs.getInt(RANDOM_NUM_LANDMARKS_PREF, -DEFAULT_MAX_RANDOM_LANDMARKS);
-		int totalLandmarks = Cards.landmarkCards.size();
-		numLandmarks = Math.min(totalLandmarks, numLandmarks);
-		numLandmarks = Math.max(numLandmarks, -MAX_NUM_MAX_SIDEWAYS_CARDS);
-		ArrayList<String> landmarksSpinnerList = new ArrayList<String>();
-		for (int i = MAX_NUM_MAX_SIDEWAYS_CARDS; i > 0; --i) {
-			landmarksSpinnerList.add(String.format(getResources().getString(R.string.random_sideways_max_x), i));
-		}
-		landmarksSpinnerList.add(getResources().getString(R.string.random_landmarks_none));
-		for (int i = 0; i < totalLandmarks; ++i) {
-			landmarksSpinnerList.add((i + 1) + "");
-		}
-		ArrayAdapter<String> numLandmarksAdapter = createArrayAdapter(landmarksSpinnerList);
-		mRandomLandmarksSpinner.setAdapter(numLandmarksAdapter);
-		mRandomLandmarksSpinner.setSelection(numSidewaysToPos(numLandmarks));
-		
-		int numWays = mPrefs.getInt(RANDOM_NUM_WAYS_PREF, -DEFAULT_MAX_RANDOM_WAYS);
-		int totalWays = Cards.wayCards.size();
-		numWays = Math.min(totalWays, numWays);
-		numWays = Math.max(numWays, -MAX_NUM_MAX_SIDEWAYS_CARDS);
-		ArrayList<String> waysSpinnerList = new ArrayList<String>();
-		for (int i = MAX_NUM_MAX_SIDEWAYS_CARDS; i > 0; --i) {
-			waysSpinnerList.add(String.format(getResources().getString(R.string.random_sideways_max_x), i));
-		}
-		waysSpinnerList.add(getResources().getString(R.string.random_ways_none));
-		for (int i = 0; i < totalWays; ++i) {
-			waysSpinnerList.add((i + 1) + "");
-		}
-		ArrayAdapter<String> numWaysAdapter = createArrayAdapter(waysSpinnerList);
-		mRandomWaysSpinner.setAdapter(numWaysAdapter);
-		mRandomWaysSpinner.setSelection(numSidewaysToPos(numWays));
-
-		int numSideways = mPrefs.getInt(RANDOM_NUM_SIDEWAYS_CARDS_PREF, -DEFAULT_MAX_RANDOM_SIDEWAYS);
-		int totalSideways = totalEvents + totalProjects + totalLandmarks + totalWays;
-		numSideways = Math.min(totalSideways, numSideways);
-		numSideways = Math.max(numSideways, -MAX_NUM_MAX_SIDEWAYS_CARDS);
-		ArrayList<String> sidewaysSpinnerList = new ArrayList<String>();
-		for (int i = MAX_NUM_MAX_SIDEWAYS_CARDS; i > 0; --i) {
-			sidewaysSpinnerList.add(String.format(getResources().getString(R.string.random_sideways_max_x), i));
-		}
-		sidewaysSpinnerList.add(getResources().getString(R.string.random_sideways_none));
-		for (int i = 0; i < totalSideways; ++i) {
-			sidewaysSpinnerList.add((i + 1) + "");
-		}
-		ArrayAdapter<String> numSidewaysAdapter = createArrayAdapter(sidewaysSpinnerList);
-		mRandomSidewaysCardsSpinner.setAdapter(numSidewaysAdapter);
-		mRandomSidewaysCardsSpinner.setSelection(numSidewaysToPos(numSideways));
-		
-		mKeepSidewaysCardsWithExpansionCheckbox.setChecked(mPrefs.getBoolean(RANDOM_SIDEWAYS_CARDS_WITH_EXPANSION_PREF, false));
-		
-		for (Expansion set : completeSets.keySet()) {
-			completeSets.get(set).setChecked(mPrefs.getBoolean(RANDOM_USE_SET_PREFIX + set, set == Expansion.Base));
-		}
-		mRandomPromo.setChecked(mPrefs.getBoolean(RANDOM_USE_SET_PREFIX + Expansion.Promo, false));
-
-		// ensure we always have enough cards selected to make a valid Kingdom
-		int numChecked = getNumChecked();
-		if (numChecked == 0) {
-			mRandomBase.setChecked(true);
-			mRandomBase.setEnabled(false);
-		} else if (numChecked == 1) {
-			disableFirstSelected();
-		}
-		
-		// Expansion selection option
-		
-		int limitExpansions = mPrefs.getInt(RANDOM_LIMIT_EXPANSIONS_PREF, 0);
-		ArrayList<String> limitExpansionsSpinnerList = new ArrayList<String>();
-		limitExpansionsSpinnerList.add(getResources().getString(R.string.random_expansions_select_all));
-		int numExpansions = Expansion.values().length - 4; // 4 is number of full second edition variants
-		for (int i = 1; i <= numExpansions; ++i) {
-			limitExpansionsSpinnerList.add(String.format(getResources().getString(R.string.random_expansions_select_x), i));
-		}
-		ArrayAdapter<String> limitExpansionsAdapter = createArrayAdapter(limitExpansionsSpinnerList);
-		mRandomLimitExpansionsSpinner.setAdapter(limitExpansionsAdapter);
-		mRandomLimitExpansionsSpinner.setSelection(limitExpansions);
-		
-		ExpansionAllocation expansionAllocation = 
-				ExpansionAllocation.valueOf(mPrefs.getString(RANDOM_EXPANSION_ALLOCATION_PREF, ExpansionAllocation.Random.name()));
-		ArrayList<String> expansionAllocationSpinnerList = new ArrayList<String>();
-		for (ExpansionAllocation ea : ExpansionAllocation.values()) {
-			Resources r = getActivity().getResources();
-            int id = r.getIdentifier("random_expansion_allocation_" + ea.toString().toLowerCase(Locale.ENGLISH), "string", getActivity().getPackageName());
-			expansionAllocationSpinnerList.add(getResources().getString(id));
-		}
-		ArrayAdapter<String> expansionAllocationAdapter = createArrayAdapter(expansionAllocationSpinnerList);
-		mRandomExpansionsAllocationSpinner.setAdapter(expansionAllocationAdapter);
-		mRandomExpansionsAllocationSpinner.setSelection(allocationToPos(expansionAllocation));
-		
 		mRandomPlayersCheckbox.setChecked(mPrefs.getBoolean(RANDOM_PLAYERS, false));
 		mProbability_2_players.setMax(MAX_PLAYERS_PROBABILITY_SEEKBAR);
 		mProbability_3_4_players.setMax(MAX_PLAYERS_PROBABILITY_SEEKBAR);
@@ -826,7 +627,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			@Override
 			public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 				if (mGameType == TypeOptions.RANDOM && mRandomKingdom != null) {
-					// A random game: the card is swapped for another one
+					// A custom game: the card is swapped for another one
 					mRandomKingdom.swap(Cards.cardNameToCard.get(((CardView.CardState) cards.getItem(position)).c.originalSafeName));
 					showRandomPreview();
 				} else {
@@ -1126,151 +927,93 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	}
 
 	private void initListeners() {
-		mNonKingdomDefaultCheckbox.setOnClickListener(new OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				updateVisibility();
-			}
-		});
-		mCombineMaxSidewaysCardsCheckbox.setOnClickListener(new OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				updateVisibility();
-			}
-		});
-		mRandomAllCheckbox.setOnClickListener(new OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				updateVisibility();
-			}
-		});
 		mRandomPlayersCheckbox.setOnClickListener(new OnClickListener() {
 			@Override
 			public void onClick(View v) {
 				updatePlayersVisibility();
 			}
 		});
-		for (ToggleButton button : completeSets.values()) {
-			button.setOnCheckedChangeListener(coreSetsListener);
+		// Another choice draws the cards of a custom game again
+		for (ToggleButton button : completeSets.values())
+			button.setOnCheckedChangeListener((b, checked) -> refreshRandomPreview());
+		for (RadioGroup choice : new RadioGroup[] { mSidewaysChoice, mPlatColonyChoice, mSheltersChoice })
+			choice.setOnCheckedChangeListener((group, id) -> refreshRandomPreview());
+	}
+
+	private void selectExpansions(boolean selected) {
+		mOptionsReady = false; // draws the cards only once
+		for (ToggleButton button : completeSets.values())
+			button.setChecked(selected);
+		mOptionsReady = true;
+		refreshRandomPreview();
+	}
+
+	/** Chooses the first, second or third button */
+	private static void check(RadioGroup choice, int position) {
+		choice.check(choice.getChildAt(position).getId());
+	}
+
+	private static int getChecked(RadioGroup choice) {
+		return Math.max(0, choice.indexOfChild(choice.findViewById(choice.getCheckedRadioButtonId())));
+	}
+
+	/** @return whether the chosen expansions have enough cards for a game */
+	private boolean hasEnoughCards() {
+		int cards = 0;
+		for (Map.Entry<Expansion, ToggleButton> set : completeSets.entrySet())
+			cards += set.getValue().isChecked() ? set.getKey().getKingdomCards().size() : 0;
+		return cards >= KINGDOM_SIZE;
+	}
+
+	/** @return whether the chosen expansions have Events, Projects, Landmarks or Ways */
+	private boolean hasSidewaysCards() {
+		for (Map.Entry<Expansion, ToggleButton> set : completeSets.entrySet()) {
+			Expansion expansion = set.getKey();
+			if (set.getValue().isChecked() && !(expansion.getEventCards().isEmpty() && expansion.getProjectCards().isEmpty()
+					&& expansion.getLandmarkCards().isEmpty() && expansion.getWayCards().isEmpty()))
+				return true;
 		}
-		mRandomPromo.setOnCheckedChangeListener((button, checked) -> refreshRandomPreview());
-		// Another option draws the cards of a random game again
-		OnItemSelectedListener redraw = new OnItemSelectedListener() {
-			@Override
-			public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-				refreshRandomPreview();
-			}
-
-			@Override
-			public void onNothingSelected(AdapterView<?> parent) {
-			}
-		};
-		for (Spinner spinner : new Spinner[] { mPlatColonySpinner, mSheltersSpinner, mRandomSidewaysCardsSpinner, mRandomEventsSpinner,
-				mRandomProjectsSpinner, mRandomLandmarksSpinner, mRandomWaysSpinner, mRandomLimitExpansionsSpinner,
-				mRandomExpansionsAllocationSpinner })
-			spinner.setOnItemSelectedListener(redraw);
+		return false;
 	}
 
-	private int getNumChecked() {
-		int num = 0;
-		for (ToggleButton button : completeSets.values()) {
-			num += button.isChecked() ? 1 : 0;
+	/** Without enough cards, the title of the expansions asks for more, and the last cards stay, but can't be played. */
+	private void showWhatIsPossible() {
+		boolean possible = mGameType != TypeOptions.RANDOM || hasEnoughCards();
+		mExpansionsTitle.setText(possible ? R.string.random_expansions : R.string.start_choose_expansion);
+		for (View view : new View[] { mPresetCardsGrid, mPresetExtrasGrid, mGameCards })
+			view.setAlpha(possible ? 1 : 0.35f);
+		mPresetCardsGrid.setEnabled(possible);
+		mPresetExtrasGrid.setEnabled(possible);
+		mView.findViewById(R.id.butNewCards).setEnabled(possible);
+		mStartGame.setEnabled(possible);
+
+		boolean sideways = hasSidewaysCards();
+		SpannableStringBuilder label = new SpannableStringBuilder(getString(R.string.start_sideways));
+		if (!sideways && possible) {
+			int start = label.length();
+			label.append("\n").append(getString(R.string.start_no_sideways));
+			label.setSpan(new RelativeSizeSpan(0.85f), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 		}
-		return num;
+		mSidewaysLabel.setText(label);
+		for (int i = 0; i < mSidewaysChoice.getChildCount(); i++)
+			mSidewaysChoice.getChildAt(i).setEnabled(sideways);
+		mSidewaysChoice.setAlpha(sideways ? 1 : 0.4f);
 	}
 
-	private OnCheckedChangeListener coreSetsListener = new OnCheckedChangeListener() {
-		@Override
-		public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-			if (isChecked) {
-				enableAll();
-			} else if (getNumChecked() == 1) {
-				disableFirstSelected();
-			}
-			refreshRandomPreview();
-		}
-	};
-
-	private void enableAll() {
-		for (ToggleButton button : completeSets.values()) {
-			if (!button.isEnabled()) {
-				button.setEnabled(true);
-			}
-		}
+	/** Auto, Yes or No, from the chance in percent that a game has these cards; -1 depends on the Kingdom cards */
+	private static int chanceToPos(int percentChance) {
+		return percentChance == 100 ? 1 : percentChance == 0 ? 2 : 0;
 	}
 
-	private void disableFirstSelected() {
-		for (ToggleButton button : completeSets.values()) {
-			if (button.isChecked()) {
-				button.setEnabled(false);
-				break;
-			}
-		}
+	private static int posToChance(int pos) {
+		return pos == 1 ? 100 : pos == 2 ? 0 : -1;
 	}
 
-	private int chanceToPos(int percentChance) {
-		switch (percentChance) {
-		case -1:
-			return 0;
-		case 100:
-			return 1;
-		case 0:
-			return 2;
-		case 25:
-			return 3;
-		case 50:
-			return 4;
-		case 75:
-			return 5;
-		}
-		return 0;
-	}
-
-	private int posToChance(int pos) {
-		switch (pos) {
-		case 0:
-			return -1;
-		case 1:
-			return 100;
-		case 2:
-			return 0;
-		case 3:
-			return 25;
-		case 4:
-			return 50;
-		case 5:
-			return 75;
-		}
-		return -1;
-	}
-	
-	private int posToNumSideways(int pos) {
-		return pos - MAX_NUM_MAX_SIDEWAYS_CARDS;
-	}
-
-	private int numSidewaysToPos(int numSideways) {
-		return numSideways + MAX_NUM_MAX_SIDEWAYS_CARDS;
-	}
-	
-	private ExpansionAllocation posToAllocation(int pos) {
-		return ExpansionAllocation.values()[pos];
-	}
-	
-	private int allocationToPos(ExpansionAllocation ea) {
-		return Arrays.asList(ExpansionAllocation.values()).indexOf(ea);
-	}
-	
 	private void updateVisibility() {
 		int randomVisibility = mGameType == TypeOptions.RANDOM ? View.VISIBLE : View.GONE;
 		mRandomOptionsLayout.setVisibility(randomVisibility);
-		mNonKingdomCardOptionsLayout.setVisibility(mNonKingdomDefaultCheckbox.isChecked() ? View.GONE : View.VISIBLE);
-		mSelectExpansionLayout.setVisibility(mRandomAllCheckbox.isChecked() ? View.GONE : View.VISIBLE);
-		boolean combineSideways = mCombineMaxSidewaysCardsCheckbox.isChecked();
-		mSidewaysCardsAmountLayout.setVisibility(combineSideways ? View.VISIBLE : View.GONE);
-		mSidewaysCardsAmountsLayout.setVisibility(combineSideways ? View.GONE : View.VISIBLE);
-
 		mPresetChoice.setVisibility(mGameType == TypeOptions.PRESET ? View.VISIBLE : View.GONE);
-		// The cards of a preset, or of a random game before it starts
+		// The cards of a preset, or of a custom game before it starts
 		boolean random = mGameType == TypeOptions.RANDOM && mRandomKingdom != null;
 		int previewVisibility = mGameType == TypeOptions.PRESET || random ? View.VISIBLE : View.GONE;
 		mPresetCardsGrid.setVisibility(previewVisibility);
@@ -1278,12 +1021,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mGameCards.setVisibility(mGameCards.length() > 0 ? previewVisibility : View.GONE);
 		mPresetExpansion.setVisibility(mGameType == TypeOptions.PRESET && mPresetExpansionText.length() > 0 ? View.VISIBLE : View.GONE);
 		mRandomPreviewButtons.setVisibility(random ? View.VISIBLE : View.GONE);
+		showWhatIsPossible();
 		refreshRandomPreview();
-
-		int includeCardsVisibility = mGameType == TypeOptions.PRESET || mGameType == TypeOptions.RANDOM ? View.VISIBLE : View.GONE;
-		mPlatColonyLayout.setVisibility(includeCardsVisibility);
-		mSheltersLayout.setVisibility(includeCardsVisibility);
-
 	}
 
 	private void updatePlayersVisibility() {
@@ -1393,125 +1132,45 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 
 	/**
-	 * Adds the arguments of a random game, as the options on the page are set.
-	 * @param edit keeps the options for the next time when it is committed
+	 * Adds the arguments of a custom game, as the choices on the page are.
+	 * @param edit keeps the choices for the next time when it is committed
 	 */
 	private void addRandomArgs(ArrayList<String> strs, SharedPreferences.Editor edit) {
-		GameType g = GameType.Random;
-		String gameTypeString = g.toString();
-		if (!mRandomAllCheckbox.isChecked()) {
-			for (Expansion set : completeSets.keySet()) {
-				if (completeSets.get(set).isChecked()) {
-					gameTypeString += "-" + set;
-				}
-			}
-			if (mRandomPromo.isChecked()) {
-				gameTypeString += "-" + Expansion.Promo;
-			}
+		StringBuilder type = new StringBuilder(GameType.Random.toString());
+		boolean all = true;
+		for (Map.Entry<Expansion, ToggleButton> set : completeSets.entrySet()) {
+			boolean chosen = set.getValue().isChecked();
+			if (chosen)
+				type.append("-").append(set.getKey());
+			all &= chosen;
+			edit.putBoolean(RANDOM_USE_SET_PREFIX + set.getKey(), chosen);
 		}
-		strs.add(gameTypeString);
-		if (mRandomAllCheckbox.isChecked()) {
-			String exclusions = "";
-			if (getBaseEdition() == Expansion.Base) {
-				exclusions += "-" + Expansion.Base2E + "-" + Expansion.BaseAll;
-			} else if (getBaseEdition() == Expansion.Base2E) {
-				exclusions += "-" + Expansion.Base + "-" + Expansion.BaseAll;
-			} else {
-				exclusions += "-" + Expansion.Base + "-" + Expansion.Base2E;
-			}
-			if (getIntrigueEdition() == Expansion.Intrigue) {
-				exclusions += "-" + Expansion.Intrigue2E + "-" + Expansion.IntrigueAll;
-			} else if (getIntrigueEdition() == Expansion.Intrigue2E) {
-				exclusions += "-" + Expansion.Intrigue + "-" + Expansion.IntrigueAll;
-			} else {
-				exclusions += "-" + Expansion.Intrigue + "-" + Expansion.Intrigue2E;
-			}
-			if (exclusions.length() > 0) {
-				strs.add("-randomexcludes" + exclusions);
-			}
-		}
-		
-		boolean defaultNonKingdomCards = mNonKingdomDefaultCheckbox.isChecked();
-		edit.putBoolean(RANDOM_DEFAULT_NON_KINGDOM_CARDS_PREF, defaultNonKingdomCards);
-		
-		if (defaultNonKingdomCards) {
-			strs.add("-eventcards" + -DEFAULT_MAX_RANDOM_SIDEWAYS);
-		} else {
-			int platColonyChance = posToChance(mPlatColonySpinner.getSelectedItemPosition());
-			if (platColonyChance != -1) {
-				strs.add("-platcolony" + platColonyChance);
-			}
-			edit.putInt(PLAT_COLONY_PREF, platColonyChance);
+		edit.putBoolean(RANDOM_ALL_CARDS_PREF, all);
+		strs.add(type.toString());
 
-			int sheltersChance = posToChance(mSheltersSpinner.getSelectedItemPosition());
-			if (sheltersChance != -1) {
-				strs.add("-useshelters" + sheltersChance);
-			}
-			edit.putInt(SHELTERS_PREF, sheltersChance);
-			
-			edit.putBoolean(RANDOM_COMBINE_SIDEWAYS_CARDS_PREF, mCombineMaxSidewaysCardsCheckbox.isChecked());
-			if (mCombineMaxSidewaysCardsCheckbox.isChecked()) {
-				int numSideways = posToNumSideways(mRandomSidewaysCardsSpinner.getSelectedItemPosition());
-				if (numSideways != 0) {
-					strs.add("-eventcards" + numSideways);
-				}
-				edit.putInt(RANDOM_NUM_SIDEWAYS_CARDS_PREF, numSideways);
-			} else {
-				strs.add("-splitmaxsidewayscards");
-				int numEvents = posToNumSideways(mRandomEventsSpinner.getSelectedItemPosition());
-				if (numEvents != 0) {
-					strs.add("-eventcards" + numEvents);
-				}
-				int numProjects = posToNumSideways(mRandomProjectsSpinner.getSelectedItemPosition());
-				if (numProjects != 0) {
-					strs.add("-projectcards" + numProjects);
-				}
-				int numLandmarks = posToNumSideways(mRandomLandmarksSpinner.getSelectedItemPosition());
-				if (numLandmarks != 0) {
-					strs.add("-landmarkcards" + numLandmarks);
-				}
-				int numWays = posToNumSideways(mRandomWaysSpinner.getSelectedItemPosition());
-				if (numWays != 0) {
-					strs.add("-waycards" + numWays);
-				}
-				edit.putInt(RANDOM_NUM_EVENTS_PREF, numEvents);
-				edit.putInt(RANDOM_NUM_PROJECTS_PREF, numProjects);
-				edit.putInt(RANDOM_NUM_LANDMARKS_PREF, numLandmarks);
-				edit.putInt(RANDOM_NUM_WAYS_PREF, numWays);
-			}
-		
-			boolean keepSidewaysWithExpansion = mKeepSidewaysCardsWithExpansionCheckbox.isChecked();
-			edit.putBoolean(RANDOM_SIDEWAYS_CARDS_WITH_EXPANSION_PREF, keepSidewaysWithExpansion);
-			if (keepSidewaysWithExpansion) {
-				strs.add("-sidewayscardswithexpansion");
-			}
-		}
-			
-		edit.putBoolean(RANDOM_ALL_CARDS_PREF, mRandomAllCheckbox.isChecked());
-		
-		
-		
-		
-		for (Expansion set : completeSets.keySet()) {
-			edit.putBoolean(RANDOM_USE_SET_PREFIX + set, completeSets.get(set).isChecked());
-		}
-		edit.putBoolean(RANDOM_USE_SET_PREFIX + Expansion.Promo, mRandomPromo.isChecked());
-		
-		int limitExpansions = mRandomLimitExpansionsSpinner.getSelectedItemPosition();
-		edit.putInt(RANDOM_LIMIT_EXPANSIONS_PREF, limitExpansions);
-		if (limitExpansions != 0)
-			strs.add("-limitrandom" + limitExpansions);
-		
-		ExpansionAllocation ea = posToAllocation(mRandomExpansionsAllocationSpinner.getSelectedItemPosition());
-		edit.putString(RANDOM_EXPANSION_ALLOCATION_PREF, ea.name());
-		if (ea != ExpansionAllocation.Random) {
-			strs.add("-randomallocation" + ea.name());
-		}
+		// Events and the like only come from the chosen expansions
+		int sideways = getChecked(mSidewaysChoice);
+		edit.putInt(RANDOM_NUM_SIDEWAYS_CARDS_PREF, sideways);
+		strs.add("-sidewayscardswithexpansion");
+		if (sideways > 0 && hasSidewaysCards())
+			strs.add("-eventcards" + sideways);
+
+		int platColonyChance = posToChance(getChecked(mPlatColonyChoice));
+		edit.putInt(PLAT_COLONY_PREF, platColonyChance);
+		if (platColonyChance != -1)
+			strs.add("-platcolony" + platColonyChance);
+		int sheltersChance = posToChance(getChecked(mSheltersChoice));
+		edit.putInt(SHELTERS_PREF, sheltersChance);
+		if (sheltersChance != -1)
+			strs.add("-useshelters" + sheltersChance);
 	}
 
-	/** Draws the cards of a random game again when its options have changed, and shows them. */
+	/** Draws the cards of a custom game again when its choices have changed, and shows them. */
 	private void refreshRandomPreview() {
 		if (mGameType != TypeOptions.RANDOM || !mOptionsReady)
+			return;
+		showWhatIsPossible();
+		if (!hasEnoughCards())
 			return;
 		ArrayList<String> args = new ArrayList<String>();
 		addRandomArgs(args, mPrefs.edit()); // not committed
@@ -1672,7 +1331,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		} else if (parent.getItemAtPosition(pos) == getResources().getString(R.string.game_type_specified)) {
 			mGameType = TypeOptions.SPECIFIED;
 		}
-		// The same grids show the cards of a preset or of a random game
+		// The same grids show the cards of a preset or of a custom game
 		if (mGameType == TypeOptions.PRESET)
 			showPreset();
 		else if (mGameType == TypeOptions.RANDOM)

@@ -5,24 +5,30 @@
 Cards that move, clearer questions and sharper pictures.
 
 ### Added
-- **Cards that move:** a card glides from your hand to the cards in play, from its pile to your deck icon when you buy or gain it, and to the trash icon when it is trashed; other players' cards come from and go to their row. Cards you draw come into your hand from the right side of the screen, and cards you discard leave to the left; the deck icon only pops. It takes about 0.2 s and never delays the game: a tap goes through, and cards still on their way follow a changed hand. When several cards are played one after the other, such as all Treasures, each one leaves from its own place, and the hand closes up after the last one. "Moving cards" under Cards in the Appearance settings turns it off.
+- **Cards that move:** a card glides from your hand to the cards in play, from its pile to your deck icon when you buy or gain it, and to the trash icon when it is trashed; other players' cards come from and go to their row. Cards you draw come into your hand from the right side of the screen, and cards you discard leave to the left; the deck icon only pops. It takes about 0.2 s and never delays the game: a tap goes through, and cards still on their way follow a changed hand. When several cards are played one after the other, such as all Treasures, each one leaves from its own place, and the hand closes up after the last one. "Moving cards" under Cards in the Appearance settings turns it off, together with the wiggle of played Actions, which has no setting of its own any more.
 - **"Your turn"** shows for a second over the board when your turn begins; not on an extra turn, nor when several people share the phone.
 - **More filters in the Glossary:** by the art of the cards (new, old, or old and made larger by AI), from the same list as below.
   - "Availability" finds the 51 cards that a second edition of their expansion left out, and the cards that can't be played yet. A card opened in the Glossary says so too, and whether games use it: the removed cards of Base and Intrigue depend on Editions in the settings, the others are always in (`util/CardStatus.java`).
-  - The types are sorted by how many cards have them, so Action is first. Types with one or two cards are left out, and those with fewer than ten show after a tap on "More types".
-  - A filter for cards that only one expansion has, such as those with a Potion in their cost, shows the symbol of that expansion.
+  - Seven types always show: Action, Attack, Treasure, Event, Duration, Victory and Reaction. The others show after a tap on "More types"; types with one or two cards are left out.
+  - A type that only one expansion has shows the symbol of that expansion.
+  - The two knobs of the cost are coins with the number on them, "8+" for the highest. The filters for Potion and Debt are gone.
+  - "Show 691 cards" is a large button that always stays in sight, next to Reset. Back or a tap outside closes the filters without a change.
   - "Group by expansion", in the filters and above the cards that were found, switches between a heading for each expansion and all cards together, sorted by name, type or cost.
+  - "Group by edition" splits each expansion that has a second edition into the cards of both editions, those of the first only and those of the second only, in its tab and among the cards that were found (`util/CardEdition.java`).
+- **Font**, in the Appearance settings: Standard is the font of the phone. Dominion looks like the cards, with Cinzel for the names of cards and headings, Crimson Pro for the numbers on coins, and Tinos for all other texts. They are free look-alikes of Trajan Pro, Minion Pro and Times New Roman, under the SIL Open Font License (`assets/licences/`, `util/Fonts.java`). Letters that a font doesn't have, such as Russian ones in names, come from the phone's font.
 - **Two more tables:** Stone, the blocks of a castle wall, and Damask, a cloth with lilies woven into it. The setting shows a small preview of the table at its right, and so does each table in its list (`ui/TablePreference.java`).
 - **What an expansion is about:** choosing a preset shows a few sentences about its expansion below the cards, in English and Serbian. The texts, `expansion-texts*.txt` in `cardImages.dir`, are not in this repository; without them the presets look as before (`util/ExpansionTexts.java`).
 - **A flag** in front of each language in the settings.
 - **History of your games**, a new tab in Statistics: when a game ended, whether you won and everyone's points, newest first. When several people shared the phone, it names the winner.
-  - A tap on a game opens its graph, which can be held as after a game, the kingdom cards with Events, Projects, Landmarks and Ways, the number of turns and the playing time. Tapping a card's name shows the card.
+  - A tap on a game opens its graph, which can be held as after a game, the kingdom cards with Events, Projects, Landmarks and Ways, the number of turns and the playing time. The cards are boxes with a border, five in a row; tapping one shows the card.
   - The last 200 games are kept, in a file on the phone (`util/GameHistory.java`). Games that ended before this version weren't recorded. "Reset Statistics" can also reset the history.
 - **42 more achievements**, three for each expansion that can be played, e.g. winning with Gardens worth 4 or more VP each. The checks are in `core/AchievementChecks.java`.
 - **The 18 new cards of the second editions of Seaside** (Astrolabe, Monkey, Sea Chart, Blockade, Sailor, Tide Pools, Corsair, Pirate and Sea Witch) **and Prosperity** (Anvil, Clerk, Investment, Tiara, Charlatan, Collection, Crystal Ball, Magnate and War Chest) are in the Glossary, under "Not playable yet", in English and Serbian.
 - **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
 ### Changed
+- **"Custom" instead of "Random"** when starting a game: choose the expansions, with All and None, and three extras: how many Events and similar cards (0, 1 or 2, only from the chosen expansions), Platinum & Colony, and Shelters. As before, the cards show at the top, and a tap swaps one. The limit of expansions, how the cards are divided among them, the percentages and the separate amounts of Events, Projects, Landmarks and Ways are gone. Earlier choices carry over where they still exist.
+- **The names of the cards are in the middle** of their tiles. With "Names on one line", a name that is too long still starts at the left and scrolls.
 - **Questions:** each answer is a button of its own, two short ones next to each other, and a long list scrolls.
   - The card that a question is about, e.g. the one Library or Scrying Pool revealed, is shown next to the answers; holding it shows its details.
   - The cards in play stay in sight above the question.
@@ -51,7 +57,7 @@ Cards that move, clearer questions and sharper pictures.
 - **Vibration** is short and soft, with the effects of the system, and on at first for new installations.
 - **Computer players at Normal speed** take 0.25 s for each step instead of 0.1 s, and their cards stay on the table for half a second at the end of their turn. Slow and Fast are as before.
 - **Names on one line** is an option of the card style Images too, not only of Minimal, and leaves more room for the pictures.
-- **The hand is always sorted** by type; the setting for that is gone.
+- **The hand is always sorted** by type; the setting for that is gone. So is the one that hid the status bar: the clock and the battery always show.
 - **The main menu has a picture of a card behind the logo**, which moves very slowly and fades into another one from time to time (`ui/MenuArtView.java`); without bundled pictures the menu is as before. The shield is now a drawing (`logo_shield.xml`) and sharp at every size, also at the start and in About. On large screens the menu's column is wider.
 - **Sharper pictures** of the basic cards, Base, Intrigue, Seaside, Alchemy and Prosperity: 155 cards cut from larger sheets instead of the old pictures made larger by AI. The pictures are not in this repository.
 - **The small pictures of the basic cards** show a slightly lower part of the card, so that the number stays out of them also on newer pictures. `tools/transparent_card_edges.py --no-text` is for pictures without a text at the bottom.

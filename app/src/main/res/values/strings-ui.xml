@@ -66,6 +66,7 @@
 		* Philosopher\'s Stone, Bank and Fool\'s Gold show how many coins they give <br>
 		* Game over shows all cards at once; hold the graph to go back to a turn, shown left of your finger <br>
 		* Mint trashes your Treasures in play whenever you gain it, as on its new card <br>
+		* Custom games instead of Random: choose the expansions and a few extras <br>
 		<b>Statistics</b> <br>
 		* History: your finished games, with their graph and cards <br>
 		* 42 new achievements, three for each expansion, with icons <br>
@@ -74,7 +75,9 @@
 		* Card pictures and a sharp logo in the main menu <br>
 		* Sharper pictures of the basic cards, Base, Intrigue, Seaside, Alchemy and Prosperity <br>
 		* Glossary: the 18 new cards of the second editions of Seaside and Prosperity, not playable yet <br>
-		* Glossary: filter by art and for removed cards, group by expansion <br>
+		* Glossary: clearer filters, also by art and for removed cards, and groups by expansion or edition <br>
+		* Font: choose Dominion in Settings, Appearance for letters like those on the cards <br>
+		* The names of cards are in the middle <br>
 		* Two more tables: Stone and Damask <br>
 		* Presets tell what their expansion is about <br>
 		<h3>Version 11.4b</h3>
@@ -192,8 +195,19 @@
     <!-- StartGame Activity -->
     <string name="startgameactivity_title">Start Game</string>
     <string name="select_gametype">Game type</string>
-    <string name="game_type_random">Random</string>
+    <string name="game_type_random">Custom</string>
     <string name="game_type_preset">Preset</string>
+    <string name="start_all">All</string>
+    <string name="start_none">None</string>
+    <string name="start_extras">Extras</string>
+    <string name="start_sideways">Events and similar</string>
+    <string name="start_no_sideways">The chosen expansions have none</string>
+    <string name="start_platinum_colony">Platinum &amp; Colony</string>
+    <string name="start_shelters">Shelters</string>
+    <string name="extra_auto">Auto</string>
+    <string name="extra_yes">Yes</string>
+    <string name="extra_no">No</string>
+    <string name="start_choose_expansion">Choose at least one expansion</string>
     <string name="game_type_last">Last played</string>
     <string name="game_type_specified">Specified cards</string>
     <string name="favorite_presets">Favorites</string>
@@ -201,37 +215,7 @@
     <string name="favorite_remove">Remove from favorites</string>
     <string name="new_cards">New cards</string>
     <string name="swap_card_hint">Tap a card to swap it</string>
-    <string name="select_non_kingdom_cards">Non-Kingdom cards</string>
-    <string name="random_non_kingdom_default">Default</string>
-    <string name="random_all_cards">All cards</string>
-    <string name="include_platinum_colony">Platinum/Colony: </string>
-    <string name="include_shelters">Shelters: </string>
-    <string name="include_cards_random">Default</string>
-    <string name="include_cards_yes">Use</string>
-    <string name="include_cards_no">Don\'t use</string>
-    <string name="include_cards_percent">%1$s%% chance</string>
-    <string name="random_events_projects_landmarks">Events, Projects, Landmarks and Ways</string>
-    <string name="combine_sideways_cards">Combine amount</string>
-    <string name="random_sideways_cards_amount">Amount: </string>
-    <string name="keep_sideways_cards_with_expansion">Keep with original expansion</string>
-    <string name="random_include_events">Events: </string>
-    <string name="random_sideways_none">None</string>
-    <string name="random_events_none">None</string>
-    <string name="random_projects_none">None</string>
-    <string name="random_landmarks_none">None</string>
-    <string name="random_ways_none">None</string>
-    <string name="random_sideways_max_x">Up to %1$s</string>
-    <string name="random_include_projects">Projects: </string>
-    <string name="random_include_landmarks">Landmarks: </string>
-    <string name="random_include_ways">Ways: </string>
-    <string name="select_kingdom_cards">Kingdom cards from</string>
     <string name="random_expansions">Expansions</string>
-    <string name="random_expansions_select_all">All selected</string>
-    <string name="random_expansions_select_x">%1$s</string>
-    <string name="random_choose_from_expansions">Choose:</string>
-    <string name="random_expansion_allocation_random" tools:ignore="UnusedResources">Randomly</string>
-    <string name="random_expansion_allocation_even" tools:ignore="UnusedResources">Evenly</string>
-    <string name="random_expansion_allocation_proportional" tools:ignore="UnusedResources">Proportionally</string>
     <string name="select_players">Players</string>
 	<string name="random_players">Random</string>
 	<string name="probability_2_players">Chance of 2 players</string>
