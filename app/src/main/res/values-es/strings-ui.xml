@@ -211,8 +211,6 @@
     <string name="next_button">Siguiente</string>
     <string name="back_button">Atrás</string>
     <string name="played_header">En juego:</string>
-    <string name="tavern_header">Taberna:</string>
-    <string name="exile_header">Exilio:</string>
     <string name="archive_header">Archivo:</string>
     <string name="crypt_header">Cripta:</string>
     <string name="island_header">Isla:</string>
@@ -400,6 +398,8 @@
     <string name="pile_deck_discard">Mazo y pila de descartes (%1$s)</string>
     <string name="pile_hand">Mano (%1$s)</string>
     <string name="pile_island">Isla (%1$s)</string>
+    <string name="mat_tavern">Taberna</string>
+    <string name="mat_exile">Exilio</string>
     <string name="pile_all_description">Todas tus cartas: %1$s</string>
     <string name="pile_played">Jugadas (%1$s)</string>
     <string name="pile_set_aside">Apartadas (%1$s)</string>

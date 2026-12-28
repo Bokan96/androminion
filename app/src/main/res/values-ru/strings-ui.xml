@@ -213,6 +213,8 @@
     <string name="pile_deck_discard">Колода и сброс (%1$s)</string>
     <string name="pile_hand">Рука (%1$s)</string>
     <string name="pile_island">Остров (%1$s)</string>
+    <string name="mat_tavern">Таверна</string>
+    <string name="mat_exile">Изгнание</string>
     <string name="pile_all_description">Все ваши карты: %1$s</string>
     <string name="pile_played">Сыграно (%1$s)</string>
     <string name="pile_set_aside">Отложено (%1$s)</string>

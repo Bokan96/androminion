@@ -51,7 +51,7 @@
 		* The log tells you, and only you, who passed you a card <br>
 		* Tap a card\'s name in the log to see the card <br>
 		* Icons next to the players show what happened to a card <br>
-		* Native Village and Island take up only one tile each <br>
+		* Native Village, Island, Tavern and Exile take up only one tile each <br>
 		* Philosopher\'s Stone, Bank and Fool\'s Gold show how many coins they give <br>
 		* Game over shows all cards at once; hold the graph to go back to a turn <br>
 		<b>Look</b> <br>
@@ -269,8 +269,6 @@
     <string name="next_button">Next</string>
     <string name="back_button">Back</string>
     <string name="played_header">Played:</string>
-    <string name="tavern_header">Tavern:</string>
-    <string name="exile_header">Exile:</string>
     <string name="archive_header">Archive:</string>
     <string name="crypt_header">Crypt:</string>
     <string name="island_header">Island:</string>
@@ -460,6 +458,8 @@
     <string name="pile_deck_discard">Deck and discard pile (%1$s)</string>
     <string name="pile_hand">Hand (%1$s)</string>
     <string name="pile_island">Island (%1$s)</string>
+    <string name="mat_tavern">Tavern</string>
+    <string name="mat_exile">Exile</string>
     <string name="pile_all_description">All your cards: %1$s</string>
     <string name="pile_played">Played (%1$s)</string>
     <string name="pile_set_aside">Set aside (%1$s)</string>

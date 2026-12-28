@@ -51,7 +51,7 @@
 		* Dnevnik samo vama kaže ko vam je dao kartu <br>
 		* Dodirnite ime karte u dnevniku da vidite kartu <br>
 		* Ikonice pored igrača pokazuju šta se desilo sa kartom <br>
-		* Domorodačko selo i Ostrvo zauzimaju samo po jednu pločicu <br>
+		* Domorodačko selo, Ostrvo, Krčma i Progonstvo zauzimaju samo po jednu pločicu <br>
 		* Kamen mudrosti, Banka i Budalino zlato pokazuju koliko novčića daju <br>
 		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez <br>
 		<b>Izgled</b> <br>
@@ -200,8 +200,6 @@
     <string name="next_button">Dalje</string>
     <string name="back_button">Nazad</string>
     <string name="played_header">Odigrano:</string>
-    <string name="tavern_header">Krčma:</string>
-    <string name="exile_header">Progonstvo:</string>
     <string name="archive_header">Arhiva:</string>
     <string name="crypt_header">Kripta:</string>
     <string name="island_header">Ostrvo:</string>
@@ -391,6 +389,8 @@
     <string name="pile_deck_discard">Špil i odbačene karte (%1$s)</string>
     <string name="pile_hand">Ruka (%1$s)</string>
     <string name="pile_island">Ostrvo (%1$s)</string>
+    <string name="mat_tavern">Krčma</string>
+    <string name="mat_exile">Progonstvo</string>
     <string name="pile_all_description">Sve vaše karte: %1$s</string>
     <string name="pile_played">U igri (%1$s)</string>
     <string name="pile_set_aside">Sa strane (%1$s)</string>

@@ -486,6 +486,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         int numCards[] = new int[numPlayers];
         int allCards[][] = new int[numPlayers][];
         int islands[][] = new int[numPlayers][];
+        int taverns[][] = new int[numPlayers][];
+        int exiles[][] = new int[numPlayers][];
         int vp[] = new int[numPlayers];
         int turnCounts[] = new int[numPlayers];
         int deckSizes[] = new int[numPlayers];
@@ -527,6 +529,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             numCards[i] = p.getAllCards().size();
             allCards[i] = cardArrToIntArr(getSortedCards(p));
             islands[i] = cardArrToIntArr(p.getIsland().toArray()); // face up, so every player sees them
+            taverns[i] = cardArrToIntArr(p.getTavern().sort(new Util.CardTavernComparator()));
+            exiles[i] = cardArrToIntArr(p.getExile().sort(new Util.CardExileComparator()));
             vp[i] = Game.vpCounter ? p.getVPs() : 0;
             pirates[i] = p.getPirateShipTreasure();
             victoryTokens[i] = p.getVictoryTokens();
@@ -670,7 +674,9 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setMyDeck(cardArrToIntArr(deck.sort(new Util.CardHandComparator())))
                 .setMyDiscard(cardArrToIntArr(discard.sort(new Util.CardHandComparator())))
                 .setAllCards(allCards)
-                .setIslands(islands);
+                .setIslands(islands)
+                .setTaverns(taverns)
+                .setExiles(exiles);
         if (isFinal)
             gs.setPointsHistory(getPointsHistory());
 

@@ -216,6 +216,8 @@
     <string name="pile_deck_discard">Trek- en aflegstapel (%1$s)</string>
     <string name="pile_hand">Hand (%1$s)</string>
     <string name="pile_island">Eiland (%1$s)</string>
+    <string name="mat_tavern">Taveerne</string>
+    <string name="mat_exile">Ballingschap</string>
     <string name="pile_all_description">Al je kaarten: %1$s</string>
     <string name="pile_played">Gespeeld (%1$s)</string>
     <string name="pile_set_aside">Apart gelegd (%1$s)</string>

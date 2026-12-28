@@ -199,7 +199,6 @@
 	<string name="next_button">Weiter</string>
 	<string name="back_button">Zurück</string>
 	<string name="played_header">Gespielt:</string>
-	<string name="tavern_header">Wirtshaus:</string>
 	<string name="archive_header">Archiv:</string>
     	<string name="crypt_header">Krypta:</string>
 	<string name="island_header">Insel:</string>
@@ -328,6 +327,8 @@
     <string name="pile_deck_discard">Nachzieh- und Ablagestapel (%1$s)</string>
     <string name="pile_hand">Hand (%1$s)</string>
     <string name="pile_island">Insel (%1$s)</string>
+    <string name="mat_tavern">Wirtshaus</string>
+    <string name="mat_exile">Exil</string>
     <string name="pile_all_description">Alle deine Karten: %1$s</string>
     <string name="pile_played">Gespielt (%1$s)</string>
     <string name="pile_set_aside">Beiseitegelegt (%1$s)</string>

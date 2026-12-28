@@ -80,8 +80,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     private CardRowView playedGV;
-    CardGroup hand, played, tavern, exile, archive, crypt, prince, inheritance, blackMarket;
-    View tavernColumn, exileColumn, archiveColumn, cryptColumn, princeColumn, inheritanceColumn, blackMarketColumn;
+    CardGroup hand, played, archive, crypt, prince, inheritance, blackMarket;
+    View archiveColumn, cryptColumn, princeColumn, inheritanceColumn, blackMarketColumn;
     private View mats;
     private MatTiles matTiles;
     TextView playedHeader;
@@ -114,8 +114,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** All cards of the player who has the device */
     /** All cards of each player, see GameStatus.allCards */
     private int[][] allCards = new int[0][];
-    /** The cards on each player's Island mat, see GameStatus.islands */
-    private int[][] islands = new int[0][];
+    /** The cards on each player's Island, Tavern and Exile mats, see GameStatus.islands */
+    private int[][] islands = new int[0][], taverns = new int[0][], exiles = new int[0][];
+    /** The cards on your own Native Village mat, which only you know */
+    private int[] myVillage = new int[0];
     /** While the log is open, a button to close it takes the place of the buttons and the hand */
     private View closeLogBar;
     private boolean gameOverShown;
@@ -435,8 +437,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /**
-     * Initialize card groups that belong to the user (hand, played, tavern, prince). Native Village and Island are
-     * single tiles, see MatTiles
+     * Initialize card groups that belong to the user (hand, played, archive, prince). The mats for many cards, such as
+     * Island and Tavern, are single tiles, see MatTiles
      */
     private void initHand() {
         hand = newCardRow(R.id.handGV, getHandLayout(), true);
@@ -445,10 +447,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         playedGV = (CardRowView) findViewById(R.id.playedGV);
         playedGV.setFollowNewest(true); // the card just played stays in sight
 
-        tavern = newCardRow(R.id.tavernGV, CardGroup.Layout.MAT, false);
-        tavernColumn = findViewById(R.id.tavernColumn);
-        exile = newCardRow(R.id.exileGV, CardGroup.Layout.MAT, false);
-        exileColumn = findViewById(R.id.exileColumn);
         archive = newCardRow(R.id.archiveGV, CardGroup.Layout.MAT, false);
         archiveColumn = findViewById(R.id.archiveColumn);
         crypt = newCardRow(R.id.cryptGV, CardGroup.Layout.MAT, false);
@@ -552,13 +550,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 showDeckAndDiscard();
                 return;
             }
-            // Another player's cards, and below them those on their Island mat, which everyone may see
+            // Another player's cards, and below them those on their mats, which everyone may see
             int[] cards = allCards[player];
-            int[] island = getIsland(player);
             List<PileDialog.Section> sections = new ArrayList<PileDialog.Section>();
             sections.add(new PileDialog.Section(getContext().getString(R.string.pile_player, players.getItem(player).name, cards.length), cards));
-            if (island.length > 0)
-                sections.add(new PileDialog.Section(getContext().getString(R.string.pile_island, island.length), island));
+            for (PileDialog.Section mat : getMats(player)) {
+                if (mat.cards.length > 0)
+                    sections.add(mat);
+            }
             new PileDialog(top, sections).show();
         });
         for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.turnPotions })
@@ -753,8 +752,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         nonSupplyPile.clear();
         hand.clear();
         played.clear();
-        tavern.clear();
-        exile.clear();
         archive.clear();
         crypt.clear();
         prince.clear();
@@ -771,6 +768,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         emptyPiles = new int[0];
         allCards = new int[0][];
         islands = new int[0][];
+        taverns = new int[0][];
+        exiles = new int[0][];
+        myVillage = new int[0];
         blackMarket.clear();
         inheritance.clear();
         // The rows are used again, so the cards gained in the last game have to go first
@@ -939,31 +939,39 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         return result;
     }
 
-    /** @return the cards on this player's Island mat */
-    private int[] getIsland(int player) {
-        return player < islands.length && islands[player] != null ? islands[player] : new int[0];
+    /** @return the cards on this player's mat, from those of all players */
+    private static int[] getMat(int[][] mats, int player) {
+        return player < mats.length && mats[player] != null ? mats[player] : new int[0];
+    }
+
+    /** @return the cards on this player's Island, Tavern and Exile mats, each with a heading, also the empty ones */
+    private List<PileDialog.Section> getMats(int player) {
+        List<PileDialog.Section> mats = new ArrayList<PileDialog.Section>();
+        int[] island = getMat(islands, player), tavern = getMat(taverns, player), exile = getMat(exiles, player);
+        mats.add(new PileDialog.Section(getContext().getString(R.string.pile_island, island.length), island));
+        mats.add(new PileDialog.Section(getContext().getString(R.string.mat_tavern) + " (" + tavern.length + ")", tavern));
+        mats.add(new PileDialog.Section(getContext().getString(R.string.mat_exile) + " (" + exile.length + ")", exile));
+        return mats;
     }
 
     /**
      * All your cards under a framed title; a tap on it splits them into your deck, your discard pile, your hand, your
-     * Island mat, your cards in play and those set aside elsewhere, leaving out the empty ones, see
+     * mats, your cards in play and those set aside elsewhere, leaving out the empty ones, see
      * PileDialog.splittable(). The last two are what is left of all your cards, so that the parts add up to them.
      */
     private void showDeckAndDiscard() {
         Context context = getContext();
-        int[] island = getIsland(viewer);
         int[] all = viewer < allCards.length ? allCards[viewer] : null;
-        if (myDeck.length + myDiscard.length + myHandCards.length + island.length == 0 && (all == null || all.length == 0))
-            return;
         List<PileDialog.Section> parts = new ArrayList<PileDialog.Section>();
         parts.add(new PileDialog.Section(context.getString(R.string.pile_deck, myDeck.length), myDeck));
         parts.add(new PileDialog.Section(context.getString(R.string.pile_discard, myDiscard.length), myDiscard));
         parts.add(new PileDialog.Section(context.getString(R.string.pile_hand, myHandCards.length), myHandCards));
-        parts.add(new PileDialog.Section(context.getString(R.string.pile_island, island.length), island));
+        parts.add(new PileDialog.Section(Strings.getCardName(Cards.nativeVillage) + " (" + myVillage.length + ")", myVillage));
+        parts.addAll(getMats(viewer));
         if (all != null) {
             Map<Integer, Integer> rest = CardTiles.count(all);
-            for (int[] part : new int[][] { myDeck, myDiscard, myHandCards, island })
-                take(rest, part);
+            for (PileDialog.Section part : parts)
+                take(rest, part.cards);
             int[] inPlay = take(rest, myPlayedCards);
             List<Integer> aside = new ArrayList<Integer>();
             for (Map.Entry<Integer, Integer> entry : rest.entrySet()) {
@@ -982,7 +990,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 if (part.cards.length > 0)
                     shown.add(part);
             }
-            new PileDialog(top, shown).show();
+            if (!shown.isEmpty())
+                new PileDialog(top, shown).show();
             return;
         }
         PileDialog.splittable(top, context.getString(R.string.pile_all, all.length), all, parts).show();
@@ -2148,6 +2157,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             allCards = gs.allCards;
         if (gs.islands != null)
             islands = gs.islands;
+        if (gs.taverns != null)
+            taverns = gs.taverns;
+        if (gs.exiles != null)
+            exiles = gs.exiles;
         if (gs.emptyPiles != null) {
             emptyPiles = gs.emptyPiles;
             pilesToEnd = gs.pilesToEnd;
@@ -2174,20 +2187,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setVisibleIfUsed(playedHeader, played);
         setVisibleIfUsed(playedGV, played);
         showPlayedCards();
-        GameTableViews.newCardGroup(tavern, gs.myTavern);
-        if (gs.myTavern.length > 0) {
-        	tavernColumn.setVisibility(VISIBLE);
-        } else {
-        	tavernColumn.setVisibility(GONE);
-        }
-        
-        GameTableViews.newCardGroup(exile, gs.myExile);
-        if (gs.myExile.length > 0) {
-        	exileColumn.setVisibility(VISIBLE);
-        } else {
-        	exileColumn.setVisibility(GONE);
-        }
-        
         GameTableViews.newCardGroup(archive, gs.myArchive);
         if (gs.myArchive.length > 0) {
         	archiveColumn.setVisibility(VISIBLE);
@@ -2240,7 +2239,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setSupplySizes(gs.supplySizes, gs.embargos, gs.pileVpTokens, gs.pileDebtTokens, gs.pileTradeRouteTokens, gs.tokens, gs.perPlayerTokens, countsShown);
         countsShown = true; // not the first numbers after the start or Continue, which come all at once
         setCardStates(top.findViewById(android.R.id.content));
-        matTiles.show(gs.myVillage, getIsland(viewer));
+        myVillage = gs.myVillage;
+        matTiles.show(myVillage, getMat(islands, viewer), getMat(taverns, viewer), getMat(exiles, viewer));
         flights.after(gs, newHand, viewer, getAllCards(viewer));
     }
 

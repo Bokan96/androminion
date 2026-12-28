@@ -779,8 +779,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 			// during game
 			case CONTINUED: // all that happened before has been restored
-				if (e.b && !restoring)
-					break; // every seat says so
+				if (e.b && (seat > 0 || !restoring))
+					break; // every seat says so, but the log comes from the first one, which can be the last to be ready
 				restoring = false;
 				if (!e.b) {
 					cannotContinue();

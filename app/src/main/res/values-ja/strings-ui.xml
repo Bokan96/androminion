@@ -231,6 +231,8 @@
     <string name="pile_deck_discard">山札と捨て札（%1$s）</string>
     <string name="pile_hand">手札（%1$s）</string>
     <string name="pile_island">島（%1$s）</string>
+    <string name="mat_tavern">酒場</string>
+    <string name="mat_exile">追放</string>
     <string name="pile_all_description">すべてのカード：%1$s</string>
     <string name="pile_played">プレイ済み（%1$s）</string>
     <string name="pile_set_aside">脇に置いたカード（%1$s）</string>

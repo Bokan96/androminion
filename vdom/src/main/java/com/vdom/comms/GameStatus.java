@@ -46,6 +46,7 @@ public class GameStatus implements Serializable {
      */
     public int[] handCoins;
     public int[] playedCoins;
+    /** The mats of the player whose turn it is. Only for the checksum of saved games, see taverns and exiles. */
     public int[] myTavern;
     public int[] myExile;
     public int[] myPrince;
@@ -63,8 +64,10 @@ public class GameStatus implements Serializable {
     public int[] myDiscard;
     /** All cards of each player, wherever they are, sorted like the hand */
     public int[][] allCards;
-    /** The cards on each player's Island mat, which everyone may see, in the order of the players */
+    /** The cards on each player's Island, Tavern and Exile mats, which everyone may see, in the order of the players */
     public int[][] islands;
+    public int[][] taverns;
+    public int[][] exiles;
     /** In the final status: every player's victory points after each of their turns, see RemotePlayer.notePoints() */
     public int[][] pointsHistory;
     public int[] blackMarketPile;
@@ -179,6 +182,8 @@ public class GameStatus implements Serializable {
     public GameStatus setMyDiscard(int[] is) {myDiscard = is; return this;}
     public GameStatus setAllCards(int[][] cards) {allCards = cards; return this;}
     public GameStatus setIslands(int[][] cards) {islands = cards; return this;}
+    public GameStatus setTaverns(int[][] cards) {taverns = cards; return this;}
+    public GameStatus setExiles(int[][] cards) {exiles = cards; return this;}
     public GameStatus setPointsHistory(int[][] is) {pointsHistory = is; return this;}
     public GameStatus setBlackMarket(int[] is) {blackMarketPile = is; return this;}
 

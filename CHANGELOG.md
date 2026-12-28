@@ -28,7 +28,9 @@ Cards that move, clearer questions and sharper pictures.
 - **The log says who passed a card:** with Masquerade, "Estate gained from Drew" and "Copper passed to Drew", only on the phones of the two players who know the card.
 - **Secret cards in the log:** a card that goes onto the deck or aside unseen is named only for the player who moved it, e.g. with Courtyard, Haven or Native Village; the others only read that it happened. Several of these had no line before, or none with a name. On a phone that several people share, no such card is named.
 - **Philosopher's Stone, Bank and Fool's Gold** show on their coin how much they give now in your hand, and what they gave when they were played.
-- **Native Village and Island** are one tile each on the table, as large as a card in the hand, with the number of cards on the mat. A tap shows the cards. The tiles are there during the turns of others too, and only while a mat has cards (`ui/MatTiles.java`).
+- **Native Village, Island, Tavern and Exile** are one tile each on the table, as large as a card in the hand, with the number of cards on the mat. A tap shows the cards. The tiles of Tavern and Exile have the picture of the first card on them. The tiles are there during the turns of others too, and only while a mat has cards (`ui/MatTiles.java`).
+  - They are always your own mats. Before, Tavern and Exile showed those of the player whose turn it was. Another player's mats are below their cards when you tap their row, and the game status now has the Tavern and Exile mats of every player.
+  - Your card list has Native Village, Tavern and Exile as parts of their own.
 - **The labels next to a player** say what happened to the card with a small icon: a plus for a gained card, an eye for a revealed one, and arrows for a card that goes onto the deck, is set aside or exiled, or is passed to another player. The last three had no label before.
   - Several of the same card in a row are one label, e.g. "Market ×2". A gained card's label is back after a short one that took its place; before, it was gone.
 - **Names of cards in the log** can be tapped to see what the card does. This includes every card of the game that a line names, not only the one that the line is about.
@@ -49,6 +51,7 @@ Cards that move, clearer questions and sharper pictures.
 ### Fixed
 - **Cards that the others shouldn't see:** the log named the card that Zombie Spy and Mandarin put onto the deck to everyone, and in a network game the cards set aside with Archive were shown on the other phones during that player's turn.
 - **Piles outside the Supply**, e.g. Horses, became a thin line when the display size of the device was changed during a game.
+- **Continuing a game with several people on one device** sometimes left out some of the cards that the players had gained.
 
 ## 11.4b (2026-12-23)
 

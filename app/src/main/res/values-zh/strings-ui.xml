@@ -123,7 +123,6 @@
     <string name="next_button">下一步</string>
     <string name="back_button">返回</string>
     <string name="played_header">打出的卡：</string>
-    <string name="tavern_header">旅店：</string>
     <string name="archive_header">档案馆：</string>
     <string name="crypt_header">地穴：</string>
     <string name="island_header">孤岛：</string>
@@ -243,6 +242,8 @@
     <string name="pile_deck_discard">牌堆和弃牌堆（%1$s）</string>
     <string name="pile_hand">手牌（%1$s）</string>
     <string name="pile_island">孤岛（%1$s）</string>
+    <string name="mat_tavern">旅店</string>
+    <string name="mat_exile">放逐</string>
     <string name="pile_all_description">你的全部卡牌：%1$s</string>
     <string name="pile_played">已打出（%1$s）</string>
     <string name="pile_set_aside">放置一旁（%1$s）</string>
