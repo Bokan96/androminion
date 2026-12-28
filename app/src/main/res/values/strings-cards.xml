@@ -1265,6 +1265,26 @@
     <string name="Summon_desc">Gain an Action card costing up to $4. Set it aside. If you do, then at the start of your next turn, play it.</string>
     
 
+    <!-- Seaside, second edition: only in the glossary so far -->
+    <string name="Astrolabe_name">Astrolabe</string>
+    <string name="Astrolabe_desc"></string>
+    <string name="Monkey_name">Monkey</string>
+    <string name="Monkey_desc">Until your next turn, when the player to your right gains a card, +1 Card.</string>
+    <string name="SeaChart_name">Sea Chart</string>
+    <string name="SeaChart_desc">Reveal the top card of your deck. If you have a copy of it in play, put it into your hand.</string>
+    <string name="Blockade_name">Blockade</string>
+    <string name="Blockade_desc">Gain a card costing up to $4, setting it aside. At the start of your next turn, put it into your hand. While it\'s set aside, when another player gains a copy of it on their turn, they gain a Curse.</string>
+    <string name="Sailor_name">Sailor</string>
+    <string name="Sailor_desc">Once this turn, when you gain a Duration card, you may play it. At the start of your next turn, you may trash a card from your hand.</string>
+    <string name="TidePools_name">Tide Pools</string>
+    <string name="TidePools_desc">At the start of your next turn, discard 2 cards.</string>
+    <string name="Corsair_name">Corsair</string>
+    <string name="Corsair_desc">Until your next turn, each other player trashes the first Silver or Gold they play each turn.</string>
+    <string name="Pirate_name">Pirate</string>
+    <string name="Pirate_desc">At the start of your next turn, gain a Treasure costing up to $6 to your hand.\n—\nWhen any player gains a Treasure, you may play this from your hand.</string>
+    <string name="SeaWitch_name">Sea Witch</string>
+    <string name="SeaWitch_desc">Each other player gains a Curse. At the start of your next turn, discard 2 cards after drawing.</string>
+
     <!-- Allies: only in the glossary so far -->
     <string name="Bauble_name">Bauble</string>
     <string name="Bauble_desc">Choose two different options: +1 Buy; +$1; +1 Favor; this turn, when you gain a card, you may put it onto your deck.</string>

@@ -1,6 +1,6 @@
 # Changelog
 
-## 11.5b (2026-12-25)
+## 11.5b (2026-12-28)
 
 Cards that move, clearer questions and sharper pictures.
 
@@ -14,6 +14,7 @@ Cards that move, clearer questions and sharper pictures.
 - **Two more tables:** Stone, the blocks of a castle wall, and Damask, a cloth with lilies woven into it. The setting shows a small preview of the table at its right, and so does each table in its list (`ui/TablePreference.java`).
 - **What an expansion is about:** choosing a preset shows a few sentences about its expansion below the cards, in English and Serbian. The texts, `expansion-texts*.txt` in `cardImages.dir`, are not in this repository; without them the presets look as before (`util/ExpansionTexts.java`).
 - **A flag** in front of each language in the settings.
+- **The 9 new cards of Seaside's second edition** (Astrolabe, Monkey, Sea Chart, Blockade, Sailor, Tide Pools, Corsair, Pirate and Sea Witch) are in the Glossary, under "Not playable yet", in English and Serbian.
 - **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
 ### Changed
@@ -45,7 +46,7 @@ Cards that move, clearer questions and sharper pictures.
 - **Names on one line** is an option of the card style Images too, not only of Minimal, and leaves more room for the pictures.
 - **The hand is always sorted** by type; the setting for that is gone.
 - **The main menu has a picture of a card behind the logo**, which moves very slowly and fades into another one from time to time (`ui/MenuArtView.java`); without bundled pictures the menu is as before. The shield is now a drawing (`logo_shield.xml`) and sharp at every size, also at the start and in About. On large screens the menu's column is wider.
-- **Sharper pictures** of the basic cards, Base, Intrigue and Alchemy: 86 cards cut from larger sheets instead of the old pictures made larger by AI. The pictures are not in this repository.
+- **Sharper pictures** of the basic cards, Base, Intrigue, Seaside and Alchemy: 121 cards cut from larger sheets instead of the old pictures made larger by AI. The pictures are not in this repository.
 - **The small pictures of the basic cards** show a slightly lower part of the card, so that the number stays out of them also on newer pictures. `tools/transparent_card_edges.py --no-text` is for pictures without a text at the bottom.
 
 ### Fixed

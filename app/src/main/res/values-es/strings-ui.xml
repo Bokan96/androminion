@@ -364,6 +364,7 @@
     <string name="glossary_ways">Caminos</string>
     <string name="glossary_boons">Bendiciones</string>
     <string name="glossary_hexes">Maleficios</string>
+    <string name="glossary_not_playable">Aún no se pueden jugar</string>
     <string name="glossary_other">Otras cartas</string>
     <string name="glossary_search_hint">Buscar</string>
     <string name="glossary_clear">Borrar búsqueda</string>

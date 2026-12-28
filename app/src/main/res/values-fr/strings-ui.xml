@@ -361,6 +361,7 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_ways">Voies</string>
     <string name="glossary_boons">Aubaines</string>
     <string name="glossary_hexes">Sortilèges</string>
+    <string name="glossary_not_playable">Pas encore jouables</string>
     <string name="glossary_other">Autres cartes</string>
     <string name="glossary_search_hint">Rechercher</string>
     <string name="glossary_clear">Effacer la recherche</string>

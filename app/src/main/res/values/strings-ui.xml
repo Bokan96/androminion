@@ -56,7 +56,8 @@
 		* Game over shows all cards at once; hold the graph to go back to a turn, shown left of your finger <br>
 		<b>Look</b> <br>
 		* Card pictures and a sharp logo in the main menu <br>
-		* Sharper pictures of the basic cards, Base, Intrigue and Alchemy <br>
+		* Sharper pictures of the basic cards, Base, Intrigue, Seaside and Alchemy <br>
+		* Glossary: the 9 new cards of Seaside\'s second edition, not playable yet <br>
 		* Glossary: filter by art, group by expansion <br>
 		* Two more tables: Stone and Damask <br>
 		* Presets tell what their expansion is about <br>
@@ -424,6 +425,7 @@
     <string name="glossary_allies">Allies</string>
     <string name="glossary_boons">Boons</string>
     <string name="glossary_hexes">Hexes</string>
+    <string name="glossary_not_playable">Not playable yet</string>
     <string name="glossary_other">Other cards</string>
     <string name="glossary_search_hint">Search</string>
     <string name="glossary_clear">Clear search</string>

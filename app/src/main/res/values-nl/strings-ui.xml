@@ -182,6 +182,7 @@
     <string name="glossary_ways">Wegen</string>
     <string name="glossary_boons">Zegeningen</string>
     <string name="glossary_hexes">Vervloekingen</string>
+    <string name="glossary_not_playable">Nog niet speelbaar</string>
     <string name="glossary_other">Andere kaarten</string>
     <string name="glossary_search_hint">Zoeken</string>
     <string name="glossary_clear">Zoekopdracht wissen</string>

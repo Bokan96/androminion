@@ -197,6 +197,7 @@
     <string name="glossary_ways">習性</string>
     <string name="glossary_boons">祝福</string>
     <string name="glossary_hexes">呪詛</string>
+    <string name="glossary_not_playable">まだプレイできません</string>
     <string name="glossary_other">その他のカード</string>
     <string name="glossary_search_hint">検索</string>
     <string name="glossary_clear">検索をクリア</string>

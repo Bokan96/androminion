@@ -1265,6 +1265,26 @@
     <string name="Summon_desc">Uzmite kartu Akcije koja košta do $4. Izdvojte je. Ako to uradite, odigrajte je na početku sledećeg poteza.</string>
     
 
+    <!-- Obala (Seaside), drugo izdanje: za sada samo u meniju Karte -->
+    <string name="Astrolabe_name">Astrolab</string>
+    <string name="Astrolabe_desc"></string>
+    <string name="Monkey_name">Majmun</string>
+    <string name="Monkey_desc">Do vašeg sledećeg poteza, kada igrač desno od vas uzme kartu: +1 Karta.</string>
+    <string name="SeaChart_name">Pomorska karta</string>
+    <string name="SeaChart_desc">Pokažite gornju kartu svog špila. Ako imate istu takvu kartu u igri, stavite je u ruku.</string>
+    <string name="Blockade_name">Blokada</string>
+    <string name="Blockade_desc">Uzmite kartu koja košta do $4 i izdvojte je. Na početku sledećeg poteza stavite je u ruku. Dok je izdvojena, drugi igrač koji u svom potezu uzme istu takvu kartu uzima i Kletvu.</string>
+    <string name="Sailor_name">Mornar</string>
+    <string name="Sailor_desc">Jednom u ovom potezu, kada uzmete kartu Trajanja, možete da je odigrate. Na početku sledećeg poteza možete da eliminišete kartu iz ruke.</string>
+    <string name="TidePools_name">Plimna jezerca</string>
+    <string name="TidePools_desc">Na početku sledećeg poteza odbacite 2 karte.</string>
+    <string name="Corsair_name">Korsar</string>
+    <string name="Corsair_desc">Do vašeg sledećeg poteza svaki drugi igrač u svakom potezu eliminiše prvi Srebrnjak ili Zlatnik koji odigra.</string>
+    <string name="Pirate_name">Pirat</string>
+    <string name="Pirate_desc">Na početku sledećeg poteza uzmite Blago koje košta do $6 u ruku.\n—\nKada bilo koji igrač uzme Blago, možete da odigrate ovu kartu iz ruke.</string>
+    <string name="SeaWitch_name">Veštica pučine</string>
+    <string name="SeaWitch_desc">Svi drugi igrači uzimaju Kletvu. Na početku sledećeg poteza, posle vučenja, odbacite 2 karte.</string>
+
     <!-- Saveznici (Allies): za sada samo u meniju Karte; Favor = Naklonost -->
     <string name="Bauble_name">Đinđuva</string>
     <string name="Bauble_desc">Izaberite dve različite mogućnosti: +1 Kupovina; +$1; +1 Naklonost; u ovom potezu, kada uzmete kartu, možete da je stavite na svoj špil.</string>

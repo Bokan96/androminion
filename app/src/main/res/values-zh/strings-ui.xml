@@ -208,6 +208,7 @@
     <string name="glossary_ways">道路</string>
     <string name="glossary_boons">祝福</string>
     <string name="glossary_hexes">厄运</string>
+    <string name="glossary_not_playable">暂时无法使用</string>
     <string name="glossary_other">其他卡片</string>
     <string name="glossary_search_hint">搜索</string>
     <string name="glossary_clear">清除搜索</string>

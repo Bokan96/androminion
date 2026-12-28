@@ -173,7 +173,8 @@ public class GlossaryList {
     /** @param expansion null for the basic cards */
     public static List<Item> getItems(Context context, Expansion expansion) {
         int[] headings = { R.string.glossary_kingdom, R.string.glossary_events, R.string.glossary_projects, R.string.glossary_landmarks,
-                R.string.glossary_ways, R.string.glossary_boons, R.string.glossary_hexes, R.string.glossary_allies, R.string.glossary_other };
+                R.string.glossary_ways, R.string.glossary_boons, R.string.glossary_hexes, R.string.glossary_allies,
+                R.string.glossary_not_playable, R.string.glossary_other };
         List<List<MyCard>> groups = new ArrayList<List<MyCard>>();
         for (int i = 0; i < headings.length; i++)
             groups.add(new ArrayList<MyCard>());
@@ -368,8 +369,10 @@ public class GlossaryList {
             return 6;
         if (card.is(Type.Ally))
             return 7;
+        if (Cards.seasideGlossaryCards.contains(card))
+            return 8;
         boolean isKingdom = Cards.actionCards.contains(card) || Cards.alliesCards.contains(card) && !Cards.alliesPileCards.contains(card);
-        return expansion == null || isKingdom ? 0 : 8;
+        return expansion == null || isKingdom ? 0 : 9;
     }
 
     private static boolean isWide(Card card) {

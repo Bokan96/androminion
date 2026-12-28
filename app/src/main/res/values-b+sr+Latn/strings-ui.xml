@@ -56,7 +56,8 @@
 		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez, koji se vidi levo od prsta <br>
 		<b>Izgled</b> <br>
 		* Slike karata i oštar logo u glavnom meniju <br>
-		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige i Alhemije <br>
+		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige, Obale i Alhemije <br>
+		* U pregledu karata je i 9 novih karata drugog izdanja Obale, još nisu za igru <br>
 		* Karte: filter po slikama, grupisanje po proširenjima <br>
 		* Još dva stola: Kamen i Damast <br>
 		* Uz gotove setove piše o čemu je proširenje <br>
@@ -355,6 +356,7 @@
     <string name="glossary_allies">Saveznici</string>
     <string name="glossary_boons">Blagodeti</string>
     <string name="glossary_hexes">Uroci</string>
+    <string name="glossary_not_playable">Još ne može da se igra</string>
     <string name="glossary_other">Ostale karte</string>
     <string name="glossary_search_hint">Traži</string>
     <string name="glossary_clear">Obriši pretragu</string>
