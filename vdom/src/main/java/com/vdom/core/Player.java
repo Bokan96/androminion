@@ -1118,8 +1118,12 @@ public abstract class Player {
         return new HashSet<Card>(getAllCards());
     }
 
-    public Set<Card> getDistinctCardsInDeck() {
-        return new HashSet<Card>(deck.toArrayList());
+    /**
+     * @return the cards that can be on top of the deck, for naming one of them. If the deck is empty, all cards of the
+     *         player: the discard pile is shuffled only after that. (One could also name a card one doesn't have.)
+     */
+    public Set<Card> getDistinctCardsToDraw() {
+        return deck.isEmpty() ? getDistinctCards() : new HashSet<Card>(deck.toArrayList());
     }
 
     public Map<Object, Integer> getVictoryCardCounts() {
@@ -1494,6 +1498,15 @@ public abstract class Player {
     /** @return the coins that a Philosopher's Stone gives this player now */
     public int getPhilosophersStoneCoins() {
         return (getDeckSize() + getDiscardSize()) / 5;
+    }
+
+    public int countTreasuresInPlay() {
+        int count = 0;
+        for (Card card : playedCards) {
+            if (card.is(Type.Treasure, this))
+                count++;
+        }
+        return count;
     }
 
     public void replenishDeck(MoveContext context, Card responsible, int cardsLeftToDraw) {

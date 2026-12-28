@@ -409,9 +409,20 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         return result;
     }
 
-    /** @return the coins that this card gives if the player plays it now, or -1 if it always gives the same, see GameStatus.handCoins */
-    private static int getCoinsNow(Card card, Player player) {
-        return card != null && card.equals(Cards.philosophersStone) ? player.getPhilosophersStoneCoins() : -1;
+    /**
+     * @param isPlayed whether the card is already in play, but hasn't given its coins yet
+     * @return the coins that this card gives if the player plays it now, or -1 if it always gives the same, see GameStatus.handCoins
+     */
+    private int getCoinsNow(Card card, Player player, boolean isPlayed) {
+        if (card == null)
+            return -1;
+        if (card.equals(Cards.philosophersStone))
+            return player.getPhilosophersStoneCoins();
+        if (card.equals(Cards.bank))
+            return player.countTreasuresInPlay() + (isPlayed ? 0 : 1); // it counts itself
+        if (card.equals(Cards.foolsGold)) // the first one in a turn gives less
+            return curContext != null && curContext.getPlayer() == player && playedCardsUi.contains(Cards.foolsGold) ? 4 : 1;
+        return -1;
     }
 
     public Event fullStatusPacket(MoveContext context, Player player, boolean isFinal) {
@@ -462,7 +473,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         Card[] handCards = Game.sortCards ? shownHand.sort(new Util.CardHandComparator()) : shownHand.toArray();
         int[] handCoins = new int[handCards.length];
         for (int i = 0; i < handCards.length; i++)
-            handCoins[i] = getCoinsNow(handCards[i], shownPlayer);
+            handCoins[i] = getCoinsNow(handCards[i], shownPlayer, false);
 
         // ArrayList<Card> playedCards = context.getPlayedCards();
 
@@ -1042,9 +1053,9 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         		event.getType() == EventType.CallingCard || 
         		event.getType() == EventType.CardInPlay ||
                 event.getType() == EventType.UsedWay) {
+            playedCardsUiCoins.add(getCoinsNow(event.getCard(), event.getPlayer(), true)); // depends on those before it
             playedCardsUi.add(event.getCard());
             playedCardsUiNew.add(event.newCard);
-            playedCardsUiCoins.add(getCoinsNow(event.getCard(), event.getPlayer()));
         } else if (event.getType() == EventType.GameOver) {
             curPlayer = event.getPlayer();
             curContext = context;

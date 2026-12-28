@@ -739,9 +739,7 @@ public class CardImplDarkAges extends CardImpl {
 
         if (currentPlayer.deck.size() > 0 || currentPlayer.discard.size() > 0) {  // Only allow a guess if there are cards in the deck or discard pile
 
-            // Create a list of all possible cards to guess, using the player's hand, discard pile, and deck 
-            // (even though the player could technically name a card he doesn't have)
-            ArrayList<Card> options = new ArrayList<Card>(currentPlayer.getDistinctCards());
+            ArrayList<Card> options = new ArrayList<Card>(currentPlayer.getDistinctCardsToDraw());
             Collections.sort(options, new Util.CardNameComparator());
 
             if (options.size() > 0) {

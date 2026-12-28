@@ -948,10 +948,7 @@ public class CardImplIntrigue extends CardImpl {
 
         if (currentPlayer.deck.size() > 0 || currentPlayer.discard.size() > 0) {  // Only allow a guess if there are cards in the deck or discard pile
 
-            // The cards that can be on top of the deck. If it is empty, all cards of the player: the discard pile
-            // is shuffled only after the guess. (The player could technically name a card he doesn't have.)
-            ArrayList<Card> options = new ArrayList<Card>(currentPlayer.deck.isEmpty()
-                    ? currentPlayer.getDistinctCards() : currentPlayer.getDistinctCardsInDeck());
+            ArrayList<Card> options = new ArrayList<Card>(currentPlayer.getDistinctCardsToDraw());
             Collections.sort(options, new Util.CardNameComparator());
 
             if (!options.isEmpty()) {

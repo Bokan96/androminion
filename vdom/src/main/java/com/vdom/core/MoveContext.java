@@ -185,7 +185,7 @@ public class MoveContext {
     }
     
     public int countTreasureCardsInPlay() {
-    	return countTypedCardsInPlay(Type.Treasure);
+    	return player.countTreasuresInPlay();
     }
     
     public int countTravellerCardsInPlay() {
