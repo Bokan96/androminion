@@ -32,9 +32,15 @@
     <string name="achievements_show_unlocked">Samo otključana</string>
     <string name="achievements_empty">Još ništa nije otključano. „Prikaži sva“ pokazuje šta sve postoji.</string>
     <string name="achievements_done">Otključano</string>
+    <string name="history_menu">Istorija</string>
+    <string name="history_won">Pobeda</string>
+    <string name="history_lost">Poraz</string>
+    <string name="history_winner">Pobeda: %1$s</string>
+    <string name="history_empty">Ovde se nalaze vaše završene partije.</string>
         <string-array name="reset_choices">
 		<item>Obriši statistiku</item>
 		<item>Obriši dostignuća</item>
+		<item>Obriši istoriju</item>
     </string-array>
     <string name="reset">Obriši</string>
 
@@ -60,6 +66,7 @@
 		* Kamen mudrosti, Banka i Budalino zlato pokazuju koliko novčića daju <br>
 		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez, koji se vidi levo od prsta <br>
 		<b>Statistika</b> <br>
+		* Istorija: vaše završene partije, sa grafikonom i kartama <br>
 		* 42 nova dostignuća, po tri za svako proširenje, sa ikonicama <br>
 		* Dostignuća su skrivena dok ih ne otključate, ili dodirnite Prikaži sva <br>
 		<b>Izgled</b> <br>

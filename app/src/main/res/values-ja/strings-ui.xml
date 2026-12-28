@@ -31,9 +31,15 @@
     <string name="achievements_show_unlocked">達成済みのみ</string>
     <string name="achievements_empty">まだ達成したものはありません。「すべて表示」で一覧を見られます。</string>
     <string name="achievements_done">達成済み</string>
+    <string name="history_menu">履歴</string>
+    <string name="history_won">勝利</string>
+    <string name="history_lost">敗北</string>
+    <string name="history_winner">勝者: %1$s</string>
+    <string name="history_empty">終了したゲームがここに表示されます。</string>
         <string-array name="reset_choices">
         <item>統計のリセット</item>
         <item>業績のリセット</item>
+        <item>履歴のリセット</item>
     </string-array>
     <string name="reset">リセット</string>
 

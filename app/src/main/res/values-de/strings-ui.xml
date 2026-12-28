@@ -31,9 +31,15 @@
 	<string name="achievements_show_unlocked">Nur erreichte</string>
 	<string name="achievements_empty">Noch nichts erreicht. „Alle zeigen“ listet auf, was es gibt.</string>
 	<string name="achievements_done">Erreicht</string>
+	<string name="history_menu">Verlauf</string>
+	<string name="history_won">Gewonnen</string>
+	<string name="history_lost">Verloren</string>
+	<string name="history_winner">Sieg: %1$s</string>
+	<string name="history_empty">Hier stehen deine beendeten Spiele.</string>
 	<string-array name="reset_choices">
 		<item>Statistik zurücksetzten</item>
 		<item>Erfolge zurücksetzten</item>
+		<item>Verlauf zurücksetzen</item>
 	</string-array>
 	<string name="reset">Reset</string>
 

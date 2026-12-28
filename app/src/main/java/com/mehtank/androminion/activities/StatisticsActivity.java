@@ -17,9 +17,11 @@ import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.AchievementsFragment;
+import com.mehtank.androminion.fragments.HistoryFragment;
 import com.mehtank.androminion.fragments.WinlossFragment;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.Achievements;
+import com.mehtank.androminion.util.GameHistory;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.compat.TabInfo;
 import com.mehtank.androminion.util.compat.ViewPagerAdapter;
@@ -27,7 +29,7 @@ import com.mehtank.androminion.util.compat.ViewPagerAdapter;
 import java.util.ArrayList;
 
 /**
- * This activity just shows two tabs: statistics and achievements.
+ * This activity just shows three tabs: how often everyone won, the games that were played, and achievements.
  * 
  * Rewrite to support actionbar, tabs and swipe gestures (backwards compatible
  * to API8).
@@ -51,6 +53,7 @@ public class StatisticsActivity extends AppCompatActivity {
 
         ArrayList<TabInfo> list = new ArrayList<>();
         list.add(new TabInfo(WinlossFragment.class, R.string.win_loss_menu));
+        list.add(new TabInfo(HistoryFragment.class, R.string.history_menu));
         list.add(new TabInfo(AchievementsFragment.class, R.string.achievements_menu));
 
         ViewPager2 mViewPager = findViewById(R.id.viewpager);
@@ -83,10 +86,11 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private AlertDialog buildResetDialog(final Context context) {
-        final boolean[] choices = {true, true};
+        final boolean[] choices = {true, true, true};
         class choiceListenerClass implements DialogInterface.OnMultiChoiceClickListener, DialogInterface.OnClickListener {
             private boolean resetStats = choices[0];
             private boolean resetAchievements = choices[1];
+            private boolean resetHistory = choices[2];
             private AlertDialog mDialog;
 
             @Override
@@ -95,9 +99,11 @@ public class StatisticsActivity extends AppCompatActivity {
                     resetStats = isChecked;
                 } else if (which == 1) {
                     resetAchievements = isChecked;
+                } else if (which == 2) {
+                    resetHistory = isChecked;
                 }
                 Button ResetButton = mDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                ResetButton.setEnabled(resetStats || resetAchievements);
+                ResetButton.setEnabled(resetStats || resetAchievements || resetHistory);
             }
 
             @Override
@@ -108,6 +114,9 @@ public class StatisticsActivity extends AppCompatActivity {
                 }
                 if (resetAchievements) {
                     achievements.resetAchievements();
+                }
+                if (resetHistory) {
+                    GameHistory.clear(context);
                 }
                 recreate(); // with the new numbers
             }

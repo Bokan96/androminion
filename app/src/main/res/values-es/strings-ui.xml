@@ -32,10 +32,16 @@
     <string name="achievements_show_unlocked">Solo conseguidos</string>
     <string name="achievements_empty">Aún no has conseguido ninguno. «Mostrar todos» enseña los que hay.</string>
     <string name="achievements_done">Conseguido</string>
+    <string name="history_menu">Historial</string>
+    <string name="history_won">Victoria</string>
+    <string name="history_lost">Derrota</string>
+    <string name="history_winner">Ganador: %1$s</string>
+    <string name="history_empty">Aquí aparecen tus partidas terminadas.</string>
 
     <string-array name="reset_choices">
         <item>Reiniciar estadisticas</item>
         <item>Reiniciar logros</item>
+        <item>Reiniciar historial</item>
     </string-array>
 
     <string name="reset">Reiniciar</string>

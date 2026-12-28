@@ -50,6 +50,7 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
 import com.mehtank.androminion.ui.CardView.CardState;
 import com.mehtank.androminion.util.Achievements;
+import com.mehtank.androminion.util.GameHistory;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.HapticFeedback.AlertType;
@@ -211,6 +212,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private int viewer = 0;
 
     boolean finalStatsReported = false;
+    /** What the game is played with, for its history, see getKingdom() */
+    private List<String> kingdom = new ArrayList<String>();
 
     double textScale = GameTableViews.textScale;
 
@@ -798,6 +801,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         for (MyCard c : cards)
             addCardToTable(c);
+        kingdom = getKingdom(cards);
         GameTableViews.setDruidBoons(druidBoons);
         GameTableViews.setWayOfTheMouseCard(wayOfTheMouseCard);
         for (String s : players)
@@ -1118,6 +1122,25 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      *
      * @param c cart type
      */
+    /** @return the names, for the engine, of the kingdom cards from cheap to expensive, and of the Events and the like after them */
+    private static List<String> getKingdom(MyCard[] cards) {
+        List<MyCard> kingdom = new ArrayList<MyCard>(), events = new ArrayList<MyCard>();
+        for (MyCard c : cards) {
+            if (c.pile == MyCard.SUPPLYPILE)
+                kingdom.add(c);
+            else if (c.pile == MyCard.EVENTPILE)
+                events.add(c);
+        }
+        Collections.sort(kingdom, new MyCard.CardCostNameComparator());
+        Collections.sort(events, new MyCard.CardEventLandmarkComparator());
+        List<String> names = new ArrayList<String>();
+        for (MyCard c : kingdom)
+            names.add(c.originalSafeName);
+        for (MyCard c : events)
+            names.add(c.originalSafeName);
+        return names;
+    }
+
     public void addCardToTable(MyCard c) {
         // Localize a few strings in the card before actually saving it.
         Strings.localizeMyCard(c);
@@ -1789,8 +1812,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 for(int i=0; i < players.getCount(); i++) {
                     pl.add(gs.realNames[i]);
                 }
-                if (!Game.tested)
+                if (!Game.tested) {
                     achievements.gameOver(pl, winners);
+                    noteGame(gs, winners);
+                }
             }
         }
         catch(Exception e) {
@@ -2019,6 +2044,17 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             chosen = scoreBoxes.getBox(0);
         if (chosen != null)
             selectFinal(chosen);
+    }
+
+    /** Puts the game into the history of the statistics */
+    private void noteGame(GameStatus gs, List<Integer> winners) {
+        GameHistory.Game game = new GameHistory.Game(System.currentTimeMillis(), gameTime);
+        for (int i = 0; i < players.getCount(); i++)
+            game.players.add(new GameHistory.Player(gs.realNames[i], gs.handSizes[i], gs.turnCounts[i], winners.contains(i), isPerson(i)));
+        if (gs.pointsHistory != null)
+            game.points = gs.pointsHistory;
+        game.cards.addAll(kingdom);
+        GameHistory.add(top, game);
     }
 
     /**

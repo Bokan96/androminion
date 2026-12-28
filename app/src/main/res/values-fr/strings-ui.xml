@@ -32,9 +32,15 @@
     <string name="achievements_show_unlocked">Obtenues seulement</string>
     <string name="achievements_empty">Aucune réussite pour l\'instant. « Tout afficher » montre celles qui existent.</string>
     <string name="achievements_done">Obtenue</string>
+    <string name="history_menu">Historique</string>
+    <string name="history_won">Gagnée</string>
+    <string name="history_lost">Perdue</string>
+    <string name="history_winner">Vainqueur : %1$s</string>
+    <string name="history_empty">Vos parties terminées apparaissent ici.</string>
         <string-array name="reset_choices">
         <item>Réinitialiser statistiques</item>
         <item>Réinitialiser réussites</item>
+        <item>Réinitialiser l\'historique</item>
     </string-array>
     <string name="reset">Réinitialiser</string>
 

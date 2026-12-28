@@ -14,6 +14,9 @@ Cards that move, clearer questions and sharper pictures.
 - **Two more tables:** Stone, the blocks of a castle wall, and Damask, a cloth with lilies woven into it. The setting shows a small preview of the table at its right, and so does each table in its list (`ui/TablePreference.java`).
 - **What an expansion is about:** choosing a preset shows a few sentences about its expansion below the cards, in English and Serbian. The texts, `expansion-texts*.txt` in `cardImages.dir`, are not in this repository; without them the presets look as before (`util/ExpansionTexts.java`).
 - **A flag** in front of each language in the settings.
+- **History of your games**, a new tab in Statistics: when a game ended, whether you won and everyone's points, newest first. When several people shared the phone, it names the winner.
+  - A tap on a game opens its graph, which can be held as after a game, the kingdom cards with Events, Projects, Landmarks and Ways, the number of turns and the playing time. Tapping a card's name shows the card.
+  - The last 200 games are kept, in a file on the phone (`util/GameHistory.java`). Games that ended before this version weren't recorded. "Reset Statistics" can also reset the history.
 - **42 more achievements**, three for each expansion that can be played, e.g. winning with Gardens worth 4 or more VP each. The checks are in `core/AchievementChecks.java`.
 - **The 9 new cards of Seaside's second edition** (Astrolabe, Monkey, Sea Chart, Blockade, Sailor, Tide Pools, Corsair, Pirate and Sea Witch) are in the Glossary, under "Not playable yet", in English and Serbian.
 - **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
