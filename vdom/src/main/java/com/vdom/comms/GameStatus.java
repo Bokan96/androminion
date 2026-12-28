@@ -68,8 +68,14 @@ public class GameStatus implements Serializable {
     public int[][] islands;
     public int[][] taverns;
     public int[][] exiles;
-    /** In the final status: every player's victory points after each of their turns, see RemotePlayer.notePoints() */
+    /** In the final status: every player's victory points after each of their turns, see RemotePlayer.noteTurn() */
     public int[][] pointsHistory;
+    /**
+     * In the final status: how many of each card its player had after each of their turns, as in supplySizes, and how
+     * many of them the player had got since the turn before
+     */
+    public int[][] cardsHistory;
+    public int[][] gainsHistory;
     public int[] blackMarketPile;
     public int[] blackMarketPileShuffled;
     public int[] turnStatus;
@@ -185,6 +191,7 @@ public class GameStatus implements Serializable {
     public GameStatus setTaverns(int[][] cards) {taverns = cards; return this;}
     public GameStatus setExiles(int[][] cards) {exiles = cards; return this;}
     public GameStatus setPointsHistory(int[][] is) {pointsHistory = is; return this;}
+    public GameStatus setCardsHistory(int[][] cards, int[][] gains) {cardsHistory = cards; gainsHistory = gains; return this;}
     public GameStatus setBlackMarket(int[] is) {blackMarketPile = is; return this;}
 
     public GameStatus addUpdatedCard(int cardId, Card card, int cost, int debtCost, int count) {

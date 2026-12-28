@@ -45,8 +45,10 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     private ArrayList<Card> cardsInPlay = new ArrayList<Card>();
     /** The players in the order of the status, the same for all people of a game, see newGame() */
     private ArrayList<Player> allPlayers = new ArrayList<Player>();
-    /** Every player's victory points after each of their turns, for the graph at the end */
-    private final HashMap<Player, ArrayList<Integer>> pointsHistory = new HashMap<Player, ArrayList<Integer>>();
+    /** What every player had after each of their turns, for the graph at the end */
+    private final HashMap<Player, ArrayList<TurnNote>> turnNotes = new HashMap<Player, ArrayList<TurnNote>>();
+    /** The cards that every player has got since their last turn */
+    private final HashMap<Player, ArrayList<Card>> newCards = new HashMap<Player, ArrayList<Card>>();
     private MyCard[] myCardsInPlay;
     private List<Card> druidBoons;
     private Card wayOfTheMouseCard;
@@ -429,7 +431,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         if (player == null)
             player = context.getPlayer();
 
-        int[] supplySizes = new int[cardsInPlay.size()];
+        int[] supplySizes = isFinal ? getCardCounts(player) : new int[cardsInPlay.size()];
         int[] embargos = new int[cardsInPlay.size()];
         int[] pileVpTokens = new int[cardsInPlay.size()];
         int[] pileDebtTokens = new int[cardsInPlay.size()];
@@ -445,20 +447,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
         for (int i = 0; i < cardsInPlay.size(); i++) {
             if (!isFinal)
-            {
                 supplySizes[i] = context.getCardsLeftInPile(intToCard(i));
-            }
-            else
-            {
-            	Card c = cardsInPlay.get(i);
-            	if (c.is(Type.Project)) {
-            		supplySizes[i] = player.hasProject(c) ? 1 : 0;
-            	} else if (c.is(Type.Event)) {
-            		supplySizes[i] = player.eventsBought.containsKey(c) ? player.eventsBought.get(c) : 0;
-            	} else {
-            		supplySizes[i] = player.getMyCardCount(cardsInPlay.get(i));
-            	}
-            }
             embargos[i] = context.getEmbargos(intToCard(i));
             pileVpTokens[i] = context.getPileVpTokens(intToCard(i));
             pileDebtTokens[i] = context.getPileDebtTokens(intToCard(i));
@@ -677,8 +666,10 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setIslands(islands)
                 .setTaverns(taverns)
                 .setExiles(exiles);
-        if (isFinal)
+        if (isFinal) {
             gs.setPointsHistory(getPointsHistory());
+            setCardsHistory(gs, player);
+        }
 
         for (Card card : game.getCardsInGame(GetCardsInGameOptions.Placeholders, false)) {
             CardPile pile = game.getPile(card);
@@ -778,7 +769,9 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 break;
             }
         }
-        pointsHistory.clear();
+        turnNotes.clear();
+        newCards.clear();
+        ended = false;
         achievementChecks = new AchievementChecks(this);
         myPort = connect();
         if (vdomServer != null)
@@ -948,31 +941,107 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         comm.put_ts(e);
     }
 
-    /** Only counts the points, nothing in the game changes. An extra turn replaces the points of its turn. */
-    private void notePoints(Player player) {
-        ArrayList<Integer> points = pointsHistory.get(player);
-        if (points == null)
-            pointsHistory.put(player, points = new ArrayList<Integer>());
+    /** A player after one of their turns */
+    private static class TurnNote {
+        final int points;
+        /** How many of each card the player had, see getCardCounts(), and how many of them were new since the turn before */
+        final int[] cards, gains;
+
+        TurnNote(int points, int[] cards, int[] gains) {
+            this.points = points;
+            this.cards = cards;
+            this.gains = gains;
+        }
+    }
+
+    /**
+     * Only counts points and cards, nothing in the game changes. What comes after a turn without being the player's next
+     * one belongs to it: an extra turn, and what the others did before the game was over.
+     */
+    private void noteTurn(Player player) {
+        ArrayList<TurnNote> notes = turnNotes.get(player);
+        if (notes == null)
+            turnNotes.put(player, notes = new ArrayList<TurnNote>());
         int turn = Math.max(1, player.getTurnCount());
-        while (points.size() < turn - 1)
-            points.add(points.isEmpty() ? 0 : points.get(points.size() - 1));
-        if (points.size() == turn - 1)
-            points.add(player.getVPs());
-        else
-            points.set(turn - 1, player.getVPs());
+        int[] cards = getCardCounts(player), gains = takeNewCards(player);
+        while (notes.size() < turn - 1) {
+            TurnNote last = notes.isEmpty() ? null : notes.get(notes.size() - 1);
+            notes.add(new TurnNote(last == null ? 0 : last.points, last == null ? new int[cards.length] : last.cards, new int[cards.length]));
+        }
+        if (notes.size() >= turn)
+            addTo(gains, notes.remove(turn - 1).gains);
+        for (int i = 0; i < cards.length; i++) {
+            boolean bought = cardsInPlay.get(i).is(Type.Event) || cardsInPlay.get(i).is(Type.Project); // not gained
+            if (bought || turn > 1) // the first turn starts with cards that aren't new
+                gains[i] = Math.max(gains[i], cards[i] - (turn > 1 ? notes.get(turn - 2).cards[i] : 0));
+        }
+        notes.add(turn - 1, new TurnNote(player.getVPs(), cards, gains));
+    }
+
+    /** @return how many of each card the player has, or how many times they have bought an event or a project */
+    private int[] getCardCounts(Player player) {
+        int[] counts = new int[cardsInPlay.size()];
+        for (int i = 0; i < counts.length; i++) {
+            Card c = cardsInPlay.get(i);
+            if (c.is(Type.Project))
+                counts[i] = player.hasProject(c) ? 1 : 0;
+            else if (c.is(Type.Event))
+                counts[i] = player.eventsBought.containsKey(c) ? player.eventsBought.get(c) : 0;
+            else
+                counts[i] = player.getMyCardCount(c);
+        }
+        return counts;
+    }
+
+    /** @return how many of each card the player has got since the last call, counted as in getCardCounts() */
+    private int[] takeNewCards(Player player) {
+        int[] counts = new int[cardsInPlay.size()];
+        ArrayList<Card> cards = newCards.remove(player);
+        for (int i = 0; cards != null && i < counts.length; i++) {
+            Card c = cardsInPlay.get(i);
+            if (c.isPlaceholderCard()) {
+                for (Card template : game.getPile(c).getTemplateCards())
+                    counts[i] += Util.getCardCount(cards, template);
+            } else {
+                counts[i] = Util.getCardCount(cards, c);
+            }
+        }
+        return counts;
+    }
+
+    private static void addTo(int[] sum, int[] numbers) {
+        for (int i = 0; i < sum.length; i++)
+            sum[i] += numbers[i];
     }
 
     /** @return the points of every player after each of their turns, in the order of the status */
     private int[][] getPointsHistory() {
         int[][] history = new int[allPlayers.size()][];
         for (int i = 0; i < history.length; i++) {
-            ArrayList<Integer> points = pointsHistory.get(allPlayers.get(i));
-            history[i] = new int[points == null ? 0 : points.size()];
+            ArrayList<TurnNote> notes = turnNotes.get(allPlayers.get(i));
+            history[i] = new int[notes == null ? 0 : notes.size()];
             for (int turn = 0; turn < history[i].length; turn++)
-                history[i][turn] = points.get(turn);
+                history[i][turn] = notes.get(turn).points;
         }
         return history;
     }
+
+    /** The player's cards after each of their turns */
+    private void setCardsHistory(GameStatus gs, Player player) {
+        ArrayList<TurnNote> notes = turnNotes.get(player);
+        int turns = notes == null ? 0 : notes.size();
+        int[][] cards = new int[turns][], gains = new int[turns][];
+        for (int turn = 0; turn < turns; turn++) {
+            cards[turn] = notes.get(turn).cards;
+            gains[turn] = notes.get(turn).gains;
+        }
+        gs.setCardsHistory(cards, gains);
+    }
+
+    /** How long the table stays as it is at the end of a game: the last cards arrive, and everyone sees what was bought */
+    private static final int END_PAUSE = 1500;
+    /** Whether the game is over and the app waits for END_PAUSE before it shows that */
+    private boolean ended;
 
     private AchievementChecks achievementChecks = new AchievementChecks(this);
     Player curPlayer = null;
@@ -986,10 +1055,19 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
         MoveContext context = event.getContext();
 
-        if (event.getType() == EventType.TurnEnd && event.getPlayer() != null)
-            notePoints(event.getPlayer());
+        if (event.getType() == EventType.CardObtained && event.getPlayer() != null && event.getCard() != null) {
+            if (newCards.get(event.getPlayer()) == null)
+                newCards.put(event.getPlayer(), new ArrayList<Card>());
+            newCards.get(event.getPlayer()).add(event.getCard());
+        } else if (event.getType() == EventType.TurnEnd && event.getPlayer() != null) {
+            noteTurn(event.getPlayer());
+        }
 
         if (event.getType() == EventType.GameOver) {
+            if (!ended) {
+                for (Player player : allPlayers)
+                    noteTurn(player);
+            }
             finishRestoring(null);
             if (record != null)
                 record.delete();
@@ -1153,6 +1231,10 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             // The next hand means that the turn is over: the cards in play are greyed out and then go
             if (event.getType() == EventType.NewHand && !isPerson && Game.turnPause > 0 && !restoring && hasJoined)
                 comm.put_ts(new Event(EType.SLEEP).setInteger(Game.turnPause));
+            // Then come the scores of all players, all at once
+            if (event.getType() == EventType.GameOver && !ended && !restoring && hasJoined)
+                comm.put_ts(new Event(EType.SLEEP).setInteger(END_PAUSE));
+            ended |= event.getType() == EventType.GameOver;
             switch (event.getType()) {
                 case CardObtained:
                     if (event.otherPlayer != null) {
@@ -1179,7 +1261,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                     if(sendEvent)
                         sendEvent(status);
             }
-            if (!restoring && hasJoined)
+            if (!restoring && hasJoined && !ended)
                 // What people do on this device needs no time to follow, they have just done it
                 comm.put_ts(new Event(EType.SLEEP).setInteger(isPerson ? 100 : Game.pace));
         }

@@ -45,6 +45,9 @@ Cards that move, clearer questions and sharper pictures.
   - They are always your own mats. Before, Tavern and Exile showed those of the player whose turn it was. Another player's mats are below their cards when you tap their row, and the game status now has the Tavern and Exile mats of every player.
   - Your card list has Native Village, Tavern and Exile as parts of their own.
 - **The labels next to a player** say what happened to the card with a small icon: a plus for a gained card, an eye for a revealed one, and arrows for a card that goes onto the deck, is set aside or exiled, or is passed to another player. The last three had no label before.
+  - They start at the same place in every row, as the names take up equal space, at most 30% of the row. Tokens and numbers are closer together on the right, which leaves more room for the labels.
+  - A new label slides in from the right with a gold edge, one after another in the order in which things happened, also across the players. Arrows between the labels of a row show that order, and the others make way smoothly (`ui/CardAnimator.java`).
+  - Labels that aren't about gained cards stay for 6 s instead of 2, and a card gained right before a player's turn also stays that long, not only until the turn begins.
   - Several of the same card in a row are one label, e.g. "Market ×2". A gained card's label is back after a short one that took its place; before, it was gone.
 - **Names of cards in the log** can be tapped to see what the card does. This includes every card of the game that a line names, not only the one that the line is about.
 - **Game over fits on the screen:** the board is as high as all cards of the game need, without what was still on the table, and nobody has to scroll to see them.
@@ -52,7 +55,11 @@ Cards that move, clearer questions and sharper pictures.
   - The graph fills the space that is left. Its list of names is gone, as the boxes have the same colours.
   - If there is too little space, e.g. with six players, the boxes go into two columns (`ui/ScoreBoxes.java`), then the tiles on the board get lower; only after that the graph scrolls.
 - **Achievements** are hidden until they are unlocked. "Show all" adds the locked ones in grey, and the app remembers that. They are grouped by expansion, each with one of 12 icons instead of a check mark.
+- **The deck and the trash take their cards:** when a card is on its way to one of them, the icon in the top bar first grows and comes a little towards the table, nods with each card and goes back after the last one (`ui/PileIcon.java`). The number of another player's cards grows for a moment, too.
+- **The number of all cards of another player** has the deck of the top bar as its icon, instead of a card with a sum sign.
+- **The end of a game** doesn't come at once: the table stays for 1.5 s after the last turn, so that everyone sees what was bought, and then fades into the scores.
 - **Hold the graph after a game** to go back to a turn: the lines retract to it, and the graph and the players' boxes show the points that everyone had then. The turn is a little left of the finger, and so are the numbers, so that the finger doesn't cover them; at the right edge the turn is under the finger, as the last turns couldn't be reached otherwise. Moving the finger goes to other turns, and letting go returns to the end.
+  - The board goes back, too: it shows how many of each card the selected player had after that turn, and the cards gained in it, or since the turn before, have a gold edge.
 - **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
 - **Vibration** is short and soft, with the effects of the system, and on at first for new installations.
 - **Computer players at Normal speed** take 0.25 s for each step instead of 0.1 s, and their cards stay on the table for half a second at the end of their turn. Slow and Fast are as before.

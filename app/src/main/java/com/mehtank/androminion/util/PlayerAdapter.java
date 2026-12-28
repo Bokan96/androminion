@@ -74,6 +74,18 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 	}
 	
 	
+	/** The names of all rows are equally wide, so that what comes after them is in line, and so are their numbers */
+	private void alignRows() {
+		int[] widest = new int[4];
+		for (int i = 0; i < container.getChildCount(); i++) {
+			int[] columns = ((DeckView) container.getChildAt(i)).getColumns();
+			for (int j = 0; j < widest.length; j++)
+				widest[j] = Math.max(widest[j], columns[j]);
+		}
+		for (int i = 0; i < container.getChildCount(); i++)
+			((DeckView) container.getChildAt(i)).setColumns(widest);
+	}
+
 	@Override
 	public void notifyDataSetChanged() {
 		if (container == null) {
@@ -96,6 +108,7 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 		while (container.getChildCount() > numItems) {
 			container.removeViewAt(numItems);
 		}
+		alignRows();
 		
 	}
 }

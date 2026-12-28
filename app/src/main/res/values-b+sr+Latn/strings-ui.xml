@@ -53,7 +53,7 @@
 <![CDATA[
 		<h3>Verzija 11.5b</h3>
 		<b>Igra</b> <br>
-		* Karte klize na svoje mesto <br>
+		* Karte klize na svoje mesto, a ikonica špila ili eliminisanih karata se poveća da ih primi <br>
 		* Vidite kada je vaš potez <br>
 		* Svaki igrač ima svoju boju, i kada ga karta pominje <br>
 		* Bunar želja i Mistik nude samo karte iz vašeg špila <br>
@@ -61,10 +61,11 @@
 		* Poteze računarskih igrača je lakše pratiti <br>
 		* Dnevnik samo vama kaže ko vam je dao kartu <br>
 		* Dodirnite ime karte u dnevniku da vidite kartu <br>
-		* Ikonice pored igrača pokazuju šta se desilo sa kartom <br>
+		* Ono što se dešava sa kartama igrača ređa se pored njihovih imena, jedno za drugim, sa ikonicama <br>
 		* Domorodačko selo, Ostrvo, Krčma i Progonstvo zauzimaju samo po jednu pločicu <br>
 		* Kamen mudrosti, Banka i Budalino zlato pokazuju koliko novčića daju <br>
-		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez, koji se vidi levo od prsta <br>
+		* Posle poslednje kupovine partija sačeka trenutak pre nego što pokaže rezultat <br>
+		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez i na karte iz njega <br>
 		* Kovnica eliminiše vaša Blaga u igri kad god je uzmete, kao na novoj karti <br>
 		* Igra po izboru umesto nasumične: izaberite proširenja i nekoliko dodataka <br>
 		<b>Statistika</b> <br>

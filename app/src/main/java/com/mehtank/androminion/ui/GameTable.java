@@ -3,6 +3,8 @@ package com.mehtank.androminion.ui;
 import android.os.SystemClock;
 
 import android.graphics.Color;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Rect;
 
 import android.graphics.drawable.ColorDrawable;
@@ -97,6 +99,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private View logButton;
     /** Your deck and discard pile in the top bar, and their cards from the last status */
     private TextView deckButton, trashButton;
+    private PileIcon deckIcon, trashIcon;
     private int[] myDeck = new int[0], myDiscard = new int[0], trashPile = new int[0];
     /** The viewer's hand, for the list behind the pile icon */
     private int[] myHandCards = new int[0];
@@ -172,6 +175,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private ScoreBoxes scoreBoxes;
     /** Everyone's points through the game, below the boxes, or null */
     private PointsGraphView pointsGraph;
+    /** The turn that a finger holds on the graph, for the numbers on the board, or -1 */
+    private int heldTurn = -1;
     
     long gameTime = 0;
     long lastTimeClockStarted = 0;
@@ -543,7 +548,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         logButton.setOnClickListener(v -> logToggle());
         deckButton = (TextView) findViewById(R.id.myDeck);
         deckButton.setOnClickListener(v -> showDeckAndDiscard());
+        deckIcon = new PileIcon(deckButton);
         trashButton = (TextView) findViewById(R.id.trashPile);
+        trashIcon = new PileIcon(trashButton);
         trashButton.setOnClickListener(v -> new PileDialog(top, getContext().getString(R.string.pile_trash, trashPile.length), trashPile).show());
         // A tap on a player's row shows all of their cards; your own, as the pile icon does
         players.setOnRowClickListener(player -> {
@@ -578,9 +585,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         findViewById(R.id.closeLogButton).setOnClickListener(v -> closeLog());
         cardNotice = (CardNotice) findViewById(R.id.cardNotice);
         cardNotice.setPlayerNames(playerNames);
-        flights = new CardFlights(top, this, (CardRowView) findViewById(R.id.handGV), playedGV, deckButton, trashButton, deckStatus,
-                new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV },
-                () -> pop(deckButton), () -> pop(trashButton));
+        flights = new CardFlights(top, this, (CardRowView) findViewById(R.id.handGV), playedGV, deckIcon, trashIcon, deckStatus,
+                new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV });
 
         arrangeForWidth();
     }
@@ -781,6 +787,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             animator.clear(deckStatus.getChildAt(i));
         oldGains.clear();
         flights.beQuiet();
+        deckIcon.reset();
+        trashIcon.reset();
         this.players.clear();
 
         showRequest("");
@@ -790,6 +798,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         gameOver.setVisibility(GONE);
         gameOver.removeAllViews(); // FIX: After playing two games in a row, winners of both games are displayed without this fix.
         finalViews.clear();
+        setGains(null);
+        heldTurn = -1;
         pointsGraph = null;
         gameOverScroll.setVisibility(GONE);
         gameOverShown = false;
@@ -881,13 +891,17 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     /**
      * Shows how many cards you have, see showDeckTotal(), and the trash. An empty one is greyed out and can't be
-     * opened. The trash pops when a card goes in or comes out, and your cards when you draw, discard or gain some, but
-     * not with the first numbers of a game. If the card glides there, the icon pops when the card arrives.
+     * opened. Both icons move when a card goes in, see PileIcon, the trash also when one comes out, and your cards pop a
+     * little when you draw or discard some; but not with the first numbers of a game.
      */
     private void setPiles(int[] deck, int[] discard, int[] trash) {
         boolean moved = deck.length != myDeck.length || discard.length != myDiscard.length;
-        if (countsShown && moved && pilesOf == viewer && !flights.bringsGain(viewer))
-            pop(deckButton);
+        if (countsShown && pilesOf == viewer && !flights.bringsGain(viewer)) {
+            if (flights.hasGained(viewer))
+                deckIcon.bump();
+            else if (moved)
+                deckIcon.pop();
+        }
         pilesOf = viewer;
         myDeck = deck;
         myDiscard = discard;
@@ -895,7 +909,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         showDeckTotal();
         showPile(trashButton, trash.length, R.string.pile_trash);
         if (countsShown && trashShown >= 0 && trash.length != trashShown && !flights.bringsTrash())
-            pop(trashButton);
+            trashIcon.bump();
         trashShown = trash.length;
     }
 
@@ -906,23 +920,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         showPile(deckButton, total, R.string.pile_all_description);
     }
 
-    private static final float POP_SCALE = 1.22f;
     /** For the numbers of a turn, which change often */
     private static final float SMALL_POP_SCALE = 1.14f;
-    private static final long POP_UP_MS = 120, POP_DOWN_MS = 200;
-
-    private static void pop(View view) {
-        pop(view, POP_SCALE);
-    }
-
-    /** A short pop of an icon in the top bar. Not when the system turns animations off. */
-    private static void pop(View view, float scale) {
-        if (!CardView.animationsOn(view.getContext()) || !view.isShown())
-            return;
-        view.animate().cancel();
-        view.animate().scaleX(scale).scaleY(scale).setDuration(POP_UP_MS)
-                .withEndAction(() -> view.animate().scaleX(1).scaleY(1).setDuration(POP_DOWN_MS).start()).start();
-    }
 
     /** @return the cards that the counts still had, which are taken out of them */
     private static int[] take(Map<Integer, Integer> counts, int[] cards) {
@@ -1032,7 +1031,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         String[] numbers = { "" + actions, "" + buys, coins, "" + potions };
         for (int i = 0; turnRuns && turnNumbers != null && i < views.length; i++) {
             if (!numbers[i].equals(turnNumbers[i]))
-                pop(views[i], SMALL_POP_SCALE);
+                PileIcon.pop(views[i], SMALL_POP_SCALE);
         }
         turnNumbers = numbers;
         String warning = getEndWarning();
@@ -1731,6 +1730,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setSupplySizes(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, false);
     }
 
+    /** @param gains how many of each card a player has gained in the turn that the board shows, or null; those tiles stand out */
+    void setGains(int[] gains) {
+        for (CardGroup group : new CardGroup[] { moneyPile, vpPile, supplyPile, eventPile, nonSupplyPile, prizePile }) {
+            if (group != null)
+                group.setGains(gains);
+        }
+    }
+
     /** @param animate whether a pile whose number went down, e.g. after a buy, shows it with a short dip */
     private void setSupplySizes(int[] supplySizes, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, boolean animate) {
         moneyPile.updateCounts(supplySizes, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens, animate);
@@ -1764,6 +1771,33 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 }
             }
         });
+    }
+
+    private static final long TABLE_FADE_WAIT_MS = 120, TABLE_FADE_MS = 600;
+
+    /**
+     * The scores don't replace the table from one moment to the next: a picture of the table is above them and fades
+     * away. The game has already waited before that, see RemotePlayer.END_PAUSE.
+     */
+    private void fadeOutTable() {
+        flights.stop();
+        deckIcon.reset();
+        trashIcon.reset();
+        ViewGroup screen = (ViewGroup) top.getWindow().getDecorView();
+        if (!CardView.animationsOn(top) || !isShown() || top.isCovered() || screen.getWidth() == 0)
+            return;
+        Bitmap picture;
+        try {
+            picture = Bitmap.createBitmap(screen.getWidth(), screen.getHeight(), Bitmap.Config.ARGB_8888);
+            screen.draw(new Canvas(picture));
+        } catch (OutOfMemoryError | RuntimeException e) {
+            return; // then without it
+        }
+        ImageView table = new ImageView(top);
+        table.setImageBitmap(picture);
+        table.layout(0, 0, screen.getWidth(), screen.getHeight());
+        screen.getOverlay().add(table);
+        table.animate().alpha(0).setStartDelay(TABLE_FADE_WAIT_MS).setDuration(TABLE_FADE_MS).withEndAction(() -> screen.getOverlay().remove(table)).start();
     }
 
     /**
@@ -1852,6 +1886,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         finalViews.add(fv);
         if (gs.pointsHistory != null && gs.whoseTurn < gs.pointsHistory.length)
             fv.setHistory(gs.pointsHistory[gs.whoseTurn], PointsGraphView.grows(top, gs.pointsHistory));
+        fv.setCards(gs.cardsHistory, gs.gainsHistory);
         // Best player first
         int position = 0;
         while (position < scoreBoxes.getChildCount() && !fv.isBetterThan(scoreBoxes.getBox(position)))
@@ -1865,6 +1900,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         		pointsGraph.setCounter(turn -> {
         			for (FinalView player : finalViews)
         				player.showPointsAt(turn);
+        		});
+        		pointsGraph.setHolder(turn -> {
+        			heldTurn = turn;
+        			for (FinalView player : finalViews) {
+        				if (player.isChosen())
+        					player.showOnBoard(turn);
+        			}
         		});
         		LinearLayout.LayoutParams graphLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         		graphLp.topMargin = (int) (8 * getResources().getDisplayMetrics().density);
@@ -2021,7 +2063,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                     fv.setOpen(false);
             }
             setMarkEmpty(false); // a 0 is a card the player doesn't have, not an empty pile
-            chosen.showOnBoard();
+            chosen.showOnBoard(heldTurn);
         }
     }
 
@@ -2120,6 +2162,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             }
             setSupplySizes(this.lastSupplySizes, this.lastEmbargos, this.lastPileVpTokens, this.lastPileDebtTokens, this.lastPileTradeRouteTokens, this.lastTokens, this.lastPerPlayerTokens);
             pauseGameTimer();
+            if (finalViews.isEmpty())
+                fadeOutTable();
             HapticFeedback.vibrate(getContext(),AlertType.FINAL);
             finalStatus(gs, objects);
             return;
@@ -2137,7 +2181,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 HapticFeedback.vibrate(getContext(),AlertType.TURNBEGIN);
                 SoundEffects.play(top, SoundEffects.Sound.TURN);
             }
-            animator.clear(deckStatus.getChildAt(gs.whoseTurn));
+            animator.newTurn(deckStatus.getChildAt(gs.whoseTurn));
             showWhoPlays();
             // With several people on this device, the screen for passing it on says whose turn it is. An extra turn,
             // right after one's own, needs no banner either.

@@ -71,6 +71,25 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         void show(float turn);
     }
 
+    /** Is told which turn a finger holds: 0 is the first turn, -1 none */
+    interface Holder {
+        void hold(int turn);
+    }
+
+    private Holder holder;
+
+    void setHolder(Holder holder) {
+        this.holder = holder;
+    }
+
+    private void setHeld(int turn) {
+        if (held == turn)
+            return;
+        held = turn;
+        if (holder != null)
+            holder.hold(turn);
+    }
+
     /** @return whether the lines grow; not after a single turn, nor when the system turns animations off */
     static boolean grows(Context context, int[][] points) {
         return countTurns(points) > 1 && CardView.animationsOn(context);
@@ -180,7 +199,7 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         stopWaiting();
         removeCallbacks(startHolding);
         stopAnimators();
-        held = -1;
+        setHeld(-1);
         show(turns - 1); // if it is ever shown again, it is complete
         super.onDetachedFromWindow();
     }
@@ -215,7 +234,7 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
             case MotionEvent.ACTION_CANCEL:
                 removeCallbacks(startHolding);
                 if (held >= 0) {
-                    held = -1;
+                    setHeld(-1);
                     go(turns - 1, BACK_MS);
                 }
                 break;
@@ -238,7 +257,7 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
             getParent().requestDisallowInterceptTouchEvent(true); // from now on nothing scrolls
             stopWaiting();
         }
-        held = turn;
+        setHeld(turn);
         HapticFeedback.vibrate(getContext(), AlertType.CLICK);
         go(turn, TO_TURN_MS);
     }

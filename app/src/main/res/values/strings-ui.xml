@@ -53,7 +53,7 @@
 <![CDATA[
 		<h3>Version 11.5b</h3>
 		<b>Game</b> <br>
-		* Cards glide to where they go <br>
+		* Cards glide to where they go, and the deck or the trash opens up for them <br>
 		* You see when it\'s your turn <br>
 		* Each player has a color, also where a card names them <br>
 		* Wishing Well and Mystic list only the cards in your deck <br>
@@ -61,10 +61,11 @@
 		* The turns of computer players are easier to follow <br>
 		* The log tells you, and only you, who passed you a card <br>
 		* Tap a card\'s name in the log to see the card <br>
-		* Icons next to the players show what happened to a card <br>
+		* What happens to the players\' cards lines up next to their names, one after another, with icons <br>
 		* Native Village, Island, Tavern and Exile take up only one tile each <br>
 		* Philosopher\'s Stone, Bank and Fool\'s Gold show how many coins they give <br>
-		* Game over shows all cards at once; hold the graph to go back to a turn, shown left of your finger <br>
+		* After the last buy, the game waits a moment before it shows the scores <br>
+		* Game over shows all cards at once; hold the graph to go back to a turn and to the cards of that turn <br>
 		* Mint trashes your Treasures in play whenever you gain it, as on its new card <br>
 		* Custom games instead of Random: choose the expansions and a few extras <br>
 		<b>Statistics</b> <br>

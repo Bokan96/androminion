@@ -3,10 +3,12 @@ package com.mehtank.androminion.ui;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.style.BackgroundColorSpan;
 import android.text.style.ForegroundColorSpan;
 import android.util.AttributeSet;
 import android.util.TypedValue;
@@ -52,6 +54,9 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	private boolean ownRow;
 	private TextView countsCards;
 	private TextView countsVp;
+	/** The name may take this part of the row at most, see setColumns() */
+	private static final float NAME_PART = 0.3f;
+	private int nameWidth;
 	
 	private String nameStr;
 	private int turns;
@@ -122,6 +127,11 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		key = (TextView) findViewById(R.id.key);
 		lantern = (TextView) findViewById(R.id.lantern);
 		treasureChest = (TextView) findViewById(R.id.treasureChest);
+		LinearLayout labels = (LinearLayout) findViewById(R.id.labels);
+		labels.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+			if (right - left != oldRight - oldLeft && labels.getChildCount() > 0)
+				labels.post(() -> CardAnimator.hideOldLabels(labels)); // e.g. a token has taken some of the space
+		});
 		counts = (LinearLayout) findViewById(R.id.counts);
 		statusIcons = findViewById(R.id.statusIcons);
 		countsHand = (TextView) findViewById(R.id.countsHand);
@@ -130,7 +140,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 
         if(!PreferenceManager.getDefaultSharedPreferences(context).getBoolean("card_counts", true)) {
             showCardCounts = false;
-            counts.setVisibility(INVISIBLE);
+            counts.setVisibility(GONE);
         }
         
         if(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("vp_counter", true)) {
@@ -174,12 +184,14 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 			boolean hasDeluded, boolean hasEnvious, boolean hasLostInTheWoods, boolean hasMiserable, boolean hasTwiceMiserable,
 			boolean hasFlag, boolean hasHorn, boolean hasKey, boolean hasLantern, boolean hasTreasureChest,
 			boolean highlight, boolean showColor, int color) {
-		this.nameStr = nameStr;
+		this.nameStr = nameStr == null ? "" : nameStr; // it can follow a moment after the first status
 		this.turns = turns;
 		this.deckSize = deckSize;
 		this.stashOnDeck = stashOnDeck;
 		this.handSize = handSize;
 		this.stashesInHand = stashesInHand;
+		if (this.numCards > 0 && numCards > this.numCards)
+			popCards();
 		this.numCards = numCards;
 		this.vp = vp;
 		this.hasMinusOneCardToken = minusOneCardTokenOn;
@@ -201,15 +213,12 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		this.numCoinTokens = gct;
 		this.numVillagerTokens = villagers;
 		this.isCurrentTurn = highlight;
-		name.setText(nameStr);
+		SpannableStringBuilder nameText = new SpannableStringBuilder(this.nameStr);
+		if (showColor) // the color of the player's tokens on the piles; only behind the name, not in the whole column
+			nameText.setSpan(new BackgroundColorSpan(color), 0, nameText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+		name.setText(nameText);
 		name.setTypeface(Fonts.getText(getContext(), highlight));
 		name.setTextColor(highlight && !showColor ? accentColor : textColor);
-		if (showColor) {
-			name.setBackgroundColor(color);
-		} else {
-			name.setBackgroundColor(Color.TRANSPARENT);
-		}
-
 		
 		if (pt != 0) {
 			pirates.setText(" " + pt + " ");
@@ -361,7 +370,50 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         }
 	}
 	
-	/** A long name gets shorter, so that the tokens and the numbers next to it always fit. */
+	private static final float CARDS_POP_SCALE = 1.3f;
+	private static final long CARDS_POP_UP_MS = 160, CARDS_POP_DOWN_MS = 260;
+
+	/** The number of another player's cards grows for a moment when they get one, as your deck does in the top bar */
+	private void popCards() {
+		if (!countsCards.isShown() || !CardView.animationsOn(getContext()))
+			return;
+		countsCards.animate().cancel();
+		countsCards.animate().scaleX(CARDS_POP_SCALE).scaleY(CARDS_POP_SCALE).setDuration(CARDS_POP_UP_MS)
+				.withEndAction(() -> countsCards.animate().scaleX(1).scaleY(1).setDuration(CARDS_POP_DOWN_MS).start()).start();
+	}
+
+	/**
+	 * @return the widths that this row needs for the name and for each number, 0 for one that it doesn't show. The name
+	 *         counts as bold, as it is during the player's turn, and a number has two digits or more, so that the
+	 *         columns don't move all the time.
+	 */
+	public int[] getColumns() {
+		Paint bold = new Paint(name.getPaint());
+		bold.setTypeface(Fonts.getText(getContext(), true));
+		return new int[] { (int) Math.ceil(bold.measureText(nameStr)) + 1, getColumn(countsHand), getColumn(countsCards), getColumn(countsVp) };
+	}
+
+	private int getColumn(TextView count) {
+		if (counts.getVisibility() == GONE || count.getVisibility() == GONE)
+			return 0;
+		float text = Math.max(count.getPaint().measureText("00"), count.getPaint().measureText(count.getText().toString()));
+		return (int) Math.ceil(text) + count.getCompoundPaddingLeft() + count.getCompoundPaddingRight();
+	}
+
+	/** @param widths the widest of all rows, see getColumns() */
+	public void setColumns(int[] widths) {
+		if (nameWidth != widths[0]) {
+			nameWidth = widths[0];
+			requestLayout();
+		}
+		TextView[] views = { countsHand, countsCards, countsVp };
+		for (int i = 0; i < views.length; i++) {
+			if (views[i].getMinWidth() != widths[i + 1])
+				views[i].setMinWidth(widths[i + 1]);
+		}
+	}
+
+	/** The name is as wide as in the other rows, unless there isn't enough space for the tokens and the numbers. */
 	@Override
 	protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
 		int width = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight();
@@ -369,10 +421,10 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 			int unlimited = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
 			counts.measure(unlimited, unlimited);
 			statusIcons.measure(unlimited, unlimited);
-			int margin = ((MarginLayoutParams) statusIcons.getLayoutParams()).leftMargin;
-			int max = Math.max(width / 4, width - counts.getMeasuredWidth() - statusIcons.getMeasuredWidth() - margin);
-			if (name.getMaxWidth() != max)
-				name.setMaxWidth(max);
+			int room = Math.max(width / 4, width - (counts.getVisibility() == GONE ? 0 : counts.getMeasuredWidth()) - statusIcons.getMeasuredWidth());
+			int column = Math.min(room, Math.min(nameWidth, Math.round(width * NAME_PART)));
+			if (name.getMaxWidth() != column)
+				name.setWidth(column);
 		}
 		super.onMeasure(widthMeasureSpec, heightMeasureSpec);
 	}

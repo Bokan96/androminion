@@ -27,7 +27,8 @@ import com.vdom.core.RemotePlayer;
  * A player's box on the game-over screen, in the colour of the player: the name and the points with their symbol. A tap
  * selects the player, see GameTable.selectFinal(): the box gets the gold edge and the board shows how many of each
  * card the player has. A tap on the selected box opens or closes the number of cards and where the points come from.
- * The points count up along with the graph below the boxes and go back to a turn that is held there, see setHistory().
+ * The points count up along with the graph below the boxes and go back to a turn that is held there, see setHistory(),
+ * and so do the selected player's cards on the board, see setCards().
  */
 public class FinalView extends LinearLayout {
 	private static final String TAG = "FinalView";
@@ -48,6 +49,8 @@ public class FinalView extends LinearLayout {
 	private final TileDrawable tile;
 	/** The player's points after each of their turns, or null */
 	private int[] history;
+	/** See setCards() */
+	private int[][] cards, gains;
 	private boolean open, chosen;
 
 	public FinalView(Context context, GameTable gt, int player, String nameStr, int numTurns, int[] embargos, int[] pileVpTokens, int[] pileDebtTokens, int[] pileTradeRouteTokens, int[][][] tokens, int[][] perPlayerTokens, int numCards, int[] cardCounts, int vp, boolean winner, List<Strings.Points> points) {
@@ -157,9 +160,23 @@ public class FinalView extends LinearLayout {
 		tile.setBorder(CardView.getThemeColor(getContext(), chosen ? R.attr.accentColor : R.attr.tileBorderColor), chosen ? 2 : 1);
 	}
 
-	/** The board shows how many of each card this player has */
-	void showOnBoard() {
-		gt.setSupplySizes(cardCounts, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
+	/**
+	 * @param cards how many of each card the player had after each of their turns, or null
+	 * @param gains how many of them were new since the turn before
+	 */
+	void setCards(int[][] cards, int[][] gains) {
+		this.cards = cards;
+		this.gains = gains;
+	}
+
+	/**
+	 * The board shows how many of each card this player has, or had after a turn, with those gained in it.
+	 * @param turn 0 for the first turn, or -1 for the end of the game. A player with fewer turns stays at their last one.
+	 */
+	void showOnBoard(int turn) {
+		boolean known = turn >= 0 && cards != null && turn < cards.length;
+		gt.setGains(known ? gains[turn] : null);
+		gt.setSupplySizes(known ? cards[turn] : cardCounts, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens, tokens, perPlayerTokens);
 	}
 
 	/** A row: the picture of the card in the Images style, its name, "2 × 3" points and the total */

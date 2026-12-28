@@ -96,7 +96,9 @@ class CardFlights {
         /** The card's new place: it is hidden there until the card arrives. Null if it doesn't have one. */
         CardRowView row;
         int position;
-        Runnable landed;
+        /** The icon of the top bar that the card glides into, or null */
+        PileIcon pile;
+        private boolean expected;
 
         private ImageView ghost;
         private ValueAnimator animator;
@@ -134,6 +136,10 @@ class CardFlights {
             ghost.setAlpha(0f); // not 0, which would mean ImageView.setAlpha(int)
             getSky().getOverlay().add(ghost);
             running.add(this);
+            if (pile != null) {
+                expected = true;
+                delay += pile.expect(); // the icon opens first
+            }
 
             animator = ValueAnimator.ofFloat(0, 1);
             animator.setDuration(FLY_MS);
@@ -146,8 +152,8 @@ class CardFlights {
                     end();
                 }
             });
-            if (delay == 0)
-                show(start, 0);
+            if (delay == 0 || !startsSmall)
+                show(start, 0); // a card waits where it is
             animator.start();
         }
 
@@ -183,18 +189,19 @@ class CardFlights {
         private void land() {
             if (row != null)
                 row.reveal(position);
-            if (landed != null)
-                landed.run();
+            if (pile != null && expected)
+                pile.arrive();
+            else if (pile != null)
+                pile.bump();
         }
     }
 
     private final Activity top;
     private final View table;
     private final CardRowView handRow, playedRow;
-    private final View deck, trash;
+    private final PileIcon deck, trash;
     private final LinearLayout players;
     private final GridView[] piles;
-    private final Runnable popDeck, popTrash;
 
     private final List<Flight> running = new ArrayList<Flight>();
     /** The cards that glide from the next frame on, with the cards of the hand that move aside for them */
@@ -222,11 +229,8 @@ class CardFlights {
     /**
      * @param players the rows of the players, in their order
      * @param piles where the piles are
-     * @param popDeck is called when a gained card has arrived at the deck's icon
-     * @param popTrash is called when a card has arrived in the trash
      */
-    CardFlights(Activity top, View table, CardRowView handRow, CardRowView playedRow, View deck, View trash, LinearLayout players, GridView[] piles,
-            Runnable popDeck, Runnable popTrash) {
+    CardFlights(Activity top, View table, CardRowView handRow, CardRowView playedRow, PileIcon deck, PileIcon trash, LinearLayout players, GridView[] piles) {
         this.top = top;
         this.table = table;
         this.handRow = handRow;
@@ -235,8 +239,6 @@ class CardFlights {
         this.trash = trash;
         this.players = players;
         this.piles = piles;
-        this.popDeck = popDeck;
-        this.popTrash = popTrash;
     }
 
     /** A player has gained a card; its status comes next */
@@ -249,19 +251,24 @@ class CardFlights {
         trashed.add(new int[] { card, player });
     }
 
-    /** @return whether a card is about to glide into the trash, which calls popTrash */
+    /** @return whether a card is about to glide into the trash, whose icon then moves */
     boolean bringsTrash() {
         return oldHand != null && !trashed.isEmpty();
     }
 
-    /** @return whether a card that this player has gained will arrive at the deck's icon, which calls popDeck */
+    /** @return whether a card that this player has gained will arrive at the deck's icon, which then moves */
     boolean bringsGain(int player) {
         for (Flight flight : running) {
-            if (flight.landed == popDeck)
+            if (flight.pile == deck)
                 return true;
         }
+        return oldHand != null && hasGained(player);
+    }
+
+    /** @return whether this player has gained a card since the last status */
+    boolean hasGained(int player) {
         for (int[] note : gained) {
-            if (oldHand != null && note[1] == player)
+            if (note[1] == player)
                 return true;
         }
         return false;
@@ -343,9 +350,9 @@ class CardFlights {
             if (on) {
                 finish(null);
                 if (!trashed.isEmpty())
-                    popTrash.run();
+                    trash.bump();
                 if (bringsGain(viewer))
-                    popDeck.run();
+                    deck.bump();
             }
         }
         if (!waiting.isEmpty() || !shifts.isEmpty())
@@ -459,7 +466,7 @@ class CardFlights {
                 flight.pictureFrom = findPile(note[0]);
             flight.startsSmall = source == null;
             flight.small = true;
-            flight.landed = popTrash;
+            flight.pile = trash;
         }
 
         for (int[] note : gained) {
@@ -478,7 +485,7 @@ class CardFlights {
             if (place != null)
                 flight.into(handRow, place);
             else if (note[1] == viewer)
-                flight.landed = popDeck;
+                flight.pile = deck;
         }
 
         // Discarded cards leave the screen. Not a card that was given away, e.g. with Masquerade.
@@ -633,18 +640,22 @@ class CardFlights {
     }
 
     /** In the middle of an icon, as wide as a card in the hand, see SMALL */
-    private Place icon(View icon) {
-        return () -> icon.isShown() ? around(icon, 0.5f) : null;
+    private Place icon(PileIcon icon) {
+        return () -> icon.getView().isShown() ? around(icon.getView(), 0.5f) : null;
     }
 
-    /** At the end of what a player's row says about them, where the names of the gained cards are */
+    /** At the newest label of a player's row, or where the first one will be, see CardAnimator */
     private Place player(int player) {
         return () -> {
             View row = players.getChildAt(player);
-            View labels = row == null || !row.isShown() ? null : row.findViewById(R.id.labels);
+            ViewGroup labels = row == null || !row.isShown() ? null : (ViewGroup) row.findViewById(R.id.labels);
             if (labels == null)
                 return null;
-            return labels.getWidth() > 0 ? around(labels, 0.5f) : around(row.findViewById(R.id.name), 1);
+            View newest = CardAnimator.getNewest(labels);
+            Rect there = newest != null && newest.getWidth() > 0 ? around(newest, 0.5f) : around(labels, 0);
+            if (newest != null)
+                there.offset(-Math.round(newest.getTranslationX()), 0); // it is still on its way there
+            return there;
         };
     }
 
@@ -653,7 +664,7 @@ class CardFlights {
         int[] corner = new int[2];
         view.getLocationInWindow(corner);
         int width = handRow.getTileWidth();
-        int x = corner[0] + Math.round(view.getWidth() * part), y = corner[1] + view.getHeight() / 2;
+        int x = corner[0] + Math.round(view.getWidth() * view.getScaleX() * part), y = corner[1] + Math.round(view.getHeight() * view.getScaleY() / 2);
         return new Rect(x - width / 2, y - width / 2, x - width / 2 + width, y - width / 2 + width);
     }
 

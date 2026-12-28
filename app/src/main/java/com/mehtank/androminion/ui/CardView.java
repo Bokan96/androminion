@@ -74,7 +74,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private static final int SELECTED_OFFSET_DP = 7;
     /** The same on the table, where the cards are closer together; a selected card also casts a shadow */
     private static final int TABLE_OFFSET_DP = 4, SELECTED_SHADOW_DP = 6;
-    private static final float SELECTED_BORDER_DP = 4;
+    private static final float SELECTED_BORDER_DP = 4, GAINED_BORDER_DP = 3;
+    /** See setGained() */
+    private boolean gained;
 
     private CardGroup.Layout layout;
     /** The height of the tile, see getTileHeight() */
@@ -398,6 +400,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private void updateTile() {
         if (state.opened) {
             tile.setBorder(getThemeColor(R.attr.selectedColor), SELECTED_BORDER_DP);
+        } else if (gained) {
+            tile.setBorder(getThemeColor(R.attr.accentColor), GAINED_BORDER_DP);
         } else if (specialBorderColor != 0) {
             tile.setBorder(specialBorderColor, 2);
         } else if (state.choice == Choice.ALLOWED) {
@@ -646,6 +650,14 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     /** An empty pile gets a dim red cross over its tile, see TileDrawable.setCrossed(); not a card that isn't a pile */
     public void setEmptyCross(boolean cross) {
         tile.setCrossed(cross && !hideCountLeft);
+    }
+
+    /** Whether the card was gained in the turn that the graph shows after a game: its tile gets a gold edge */
+    public void setGained(boolean gained) {
+        if (this.gained == gained)
+            return;
+        this.gained = gained;
+        updateTile();
     }
 
     /** For a list of cards someone has, where the cost doesn't matter, e.g. the cards in your deck */

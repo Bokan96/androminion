@@ -94,6 +94,17 @@ public class CardGroup extends BaseAdapter {
     /** Whether a pile without cards gets the red cross; not where a 0 means that a player has none of the card */
     private boolean markEmpty = true;
 
+    /** See setGains() */
+    private int[] gains;
+
+    /**
+     * The tiles show it with the next updateCounts()
+     * @param gains how many of each card a player has gained in the turn that is shown after a game, or null
+     */
+    public void setGains(int[] gains) {
+        this.gains = gains;
+    }
+
     private float squeeze;
 
     /**
@@ -234,6 +245,7 @@ public class CardGroup extends BaseAdapter {
         }
         cv.setState(cs);
         cv.setSqueeze(squeeze);
+        cv.setGained(gains != null && cs.c.id < gains.length && gains[cs.c.id] > 0);
         try {
             if (supplySizes != null) {
                 cv.setCountLeft(supplySizes[cs.c.id]);
