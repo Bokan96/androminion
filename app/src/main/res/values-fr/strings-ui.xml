@@ -388,6 +388,9 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_sort_cost">Coût</string>
     <string name="glossary_sort">Trié par : %1$s</string>
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="card_removed">Retirée de la deuxième édition, mais toujours en jeu ici</string>
+    <string name="card_removed_edition">Retirée de la deuxième édition. Pour jouer avec elle, changez %1$s dans les paramètres.</string>
+    <string name="card_not_playable">Pas encore jouable</string>
     <string name="picture_new">Image : nouvelle (%1$s)</string>
     <string name="picture_old">Image : ancienne</string>
     <string name="picture_upscaled">Image : ancienne, agrandie par IA</string>
@@ -396,6 +399,8 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_reset">Réinitialiser</string>
     <string name="glossary_group">Grouper par extension</string>
     <string name="glossary_more_types">Autres types (%1$d)</string>
+    <string name="glossary_status">Disponibilité</string>
+    <string name="glossary_removed">Cartes retirées</string>
     <string name="glossary_art">Images</string>
     <string name="glossary_art_new">Nouvelles</string>
     <string name="glossary_art_old">Anciennes</string>

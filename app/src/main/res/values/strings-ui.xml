@@ -73,7 +73,7 @@
 		* Card pictures and a sharp logo in the main menu <br>
 		* Sharper pictures of the basic cards, Base, Intrigue, Seaside and Alchemy <br>
 		* Glossary: the 9 new cards of Seaside\'s second edition, not playable yet <br>
-		* Glossary: filter by art, group by expansion <br>
+		* Glossary: filter by art and for removed cards, group by expansion <br>
 		* Two more tables: Stone and Damask <br>
 		* Presets tell what their expansion is about <br>
 		<h3>Version 11.4b</h3>
@@ -456,6 +456,9 @@
     <string name="glossary_sort_cost">Cost</string>
     <string name="glossary_sort">Sorted by: %1$s</string>
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="card_removed">Removed in the second edition, but still in games here</string>
+    <string name="card_removed_edition">Removed in the second edition. To play with it, change %1$s in the settings.</string>
+    <string name="card_not_playable">Not playable yet</string>
     <string name="picture_new">Picture: new art (%1$s)</string>
     <string name="picture_old">Picture: old art</string>
     <string name="picture_upscaled">Picture: old art, AI-upscaled</string>
@@ -464,6 +467,8 @@
     <string name="glossary_reset">Reset</string>
     <string name="glossary_group">Group by expansion</string>
     <string name="glossary_more_types">More types (%1$d)</string>
+    <string name="glossary_status">Availability</string>
+    <string name="glossary_removed">Removed cards</string>
     <string name="glossary_art">Art</string>
     <string name="glossary_art_new">New art</string>
     <string name="glossary_art_old">Old art</string>

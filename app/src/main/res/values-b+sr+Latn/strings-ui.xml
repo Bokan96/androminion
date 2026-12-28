@@ -73,7 +73,7 @@
 		* Slike karata i oštar logo u glavnom meniju <br>
 		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige, Obale i Alhemije <br>
 		* U pregledu karata je i 9 novih karata drugog izdanja Obale, još nisu za igru <br>
-		* Karte: filter po slikama, grupisanje po proširenjima <br>
+		* Karte: filter po slikama i za izbačene karte, grupisanje po proširenjima <br>
 		* Još dva stola: Kamen i Damast <br>
 		* Uz gotove setove piše o čemu je proširenje <br>
 		<h3>Verzija 11.4b</h3>
@@ -387,6 +387,9 @@
     <string name="glossary_sort_cost">Cena</string>
     <string name="glossary_sort">Redosled: %1$s</string>
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="card_removed">Izbačena iz drugog izdanja, ali je ovde i dalje u igri</string>
+    <string name="card_removed_edition">Izbačena iz drugog izdanja. Da biste igrali sa njom, promenite %1$s u podešavanjima.</string>
+    <string name="card_not_playable">Još ne može da se igra</string>
     <string name="picture_new">Slika: nova (%1$s)</string>
     <string name="picture_old">Slika: stara</string>
     <string name="picture_upscaled">Slika: stara, uvećana veštačkom inteligencijom</string>
@@ -395,6 +398,8 @@
     <string name="glossary_reset">Poništi</string>
     <string name="glossary_group">Grupiši po proširenjima</string>
     <string name="glossary_more_types">Još tipova (%1$d)</string>
+    <string name="glossary_status">Dostupnost</string>
+    <string name="glossary_removed">Izbačene karte</string>
     <string name="glossary_art">Slike</string>
     <string name="glossary_art_new">Nove</string>
     <string name="glossary_art_old">Stare</string>

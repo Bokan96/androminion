@@ -205,6 +205,9 @@
     <string name="glossary_sort_cost">Стоимость</string>
     <string name="glossary_sort">Сортировка: %1$s</string>
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="card_removed">Удалена во втором издании, но здесь остаётся в игре</string>
+    <string name="card_removed_edition">Удалена во втором издании. Чтобы играть с ней, измените «%1$s» в настройках.</string>
+    <string name="card_not_playable">Пока недоступна в игре</string>
     <string name="picture_new">Изображение: новое (%1$s)</string>
     <string name="picture_old">Изображение: старое</string>
     <string name="picture_upscaled">Изображение: старое, увеличено с помощью ИИ</string>
@@ -213,6 +216,8 @@
     <string name="glossary_reset">Сбросить</string>
     <string name="glossary_group">Группировать по дополнениям</string>
     <string name="glossary_more_types">Другие типы (%1$d)</string>
+    <string name="glossary_status">Доступность</string>
+    <string name="glossary_removed">Удалённые карты</string>
     <string name="glossary_art">Изображения</string>
     <string name="glossary_art_new">Новые</string>
     <string name="glossary_art_old">Старые</string>

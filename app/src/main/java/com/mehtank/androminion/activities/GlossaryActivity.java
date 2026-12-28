@@ -49,6 +49,7 @@ import com.mehtank.androminion.fragments.GlossaryFragment;
 import com.mehtank.androminion.ui.GlossaryList;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.CardImages;
+import com.mehtank.androminion.util.CardStatus;
 import com.mehtank.androminion.util.ExpansionIcons;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
@@ -57,8 +58,8 @@ import com.vdom.core.Expansion;
 import com.vdom.core.Type;
 
 /**
- * Shows all cards of the game, with a tab for each expansion. A search, or the filters for cost, type, pictures and
- * expansion, show the matching cards of all expansions instead.
+ * Shows all cards of the game, with a tab for each expansion. A search, or the filters for cost, type, status, pictures
+ * and expansion, show the matching cards of all expansions instead.
  */
 public class GlossaryActivity extends AppCompatActivity {
     /** The filters have no type with fewer cards than MIN_CARDS, and those with fewer than MANY_CARDS only after a tap */
@@ -274,7 +275,7 @@ public class GlossaryActivity extends AppCompatActivity {
         TextViewCompat.setCompoundDrawableTintList(filterButton, ColorStateList.valueOf(color));
     }
 
-    /** The filters for cost, type, pictures and expansion. They only change the glossary when they are confirmed. */
+    /** The filters for cost, type, status, pictures and expansion. They only change the glossary when they are confirmed. */
     private void showFilters() {
         hideKeyboard();
         final GlossaryList.Filter edit = filter.copy();
@@ -283,6 +284,7 @@ public class GlossaryActivity extends AppCompatActivity {
         final RangeSlider slider = view.findViewById(R.id.costSlider);
         ChipGroup costChips = view.findViewById(R.id.costChips);
         final ChipGroup typeChips = view.findViewById(R.id.typeChips);
+        ChipGroup statusChips = view.findViewById(R.id.statusChips);
         ChipGroup artChips = view.findViewById(R.id.artChips);
         ChipGroup expansionChips = view.findViewById(R.id.expansionChips);
         final SwitchCompat group = view.findViewById(R.id.groupSwitch);
@@ -363,6 +365,15 @@ public class GlossaryActivity extends AppCompatActivity {
                     chip.setVisibility(View.VISIBLE);
             });
         }
+        for (final CardStatus status : CardStatus.values()) {
+            chips.add(addChip(statusChips, getString(STATUS_NAMES[status.ordinal()]), edit.status.contains(status), (b, checked) -> {
+                if (checked)
+                    edit.status.add(status);
+                else
+                    edit.status.remove(status);
+                refresh.run();
+            }));
+        }
         makeAllItems();
         Set<CardImages.Kind> kinds = GlossaryList.getArtKinds(allItems);
         for (final CardImages.Kind art : kinds) {
@@ -402,6 +413,7 @@ public class GlossaryActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    private static final int[] STATUS_NAMES = { R.string.glossary_removed, R.string.glossary_not_playable };
     private static final int[] ART_NAMES = { R.string.glossary_art_new, R.string.glossary_art_old, R.string.glossary_art_upscaled };
 
     /** The symbol of an expansion in front of the name of a filter */

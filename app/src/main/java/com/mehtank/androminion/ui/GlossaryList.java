@@ -33,6 +33,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
+import com.mehtank.androminion.util.CardStatus;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
@@ -109,6 +110,8 @@ public class GlossaryList {
         public boolean potion, debt;
         /** The cards must have all of these types */
         public final Set<Type> types = new HashSet<Type>();
+        /** Only cards with one of these. Empty for all cards, also those without a status. */
+        public final Set<CardStatus> status = EnumSet.noneOf(CardStatus.class);
         /** The kinds of pictures to show. Empty for all of them. */
         public final Set<CardImages.Kind> art = EnumSet.noneOf(CardImages.Kind.class);
         /** The expansions to show, null for the basic cards. Empty for all of them. */
@@ -118,9 +121,10 @@ public class GlossaryList {
             return query.trim().isEmpty() && countFilters() == 0;
         }
 
-        /** @return how many filters are set: for the cost, for the types, for the pictures and for the expansions */
+        /** @return how many filters are set: for the cost, the types, the status, the pictures and the expansions */
         public int countFilters() {
-            return (hasCost() ? 1 : 0) + (types.isEmpty() ? 0 : 1) + (art.isEmpty() ? 0 : 1) + (expansions.isEmpty() ? 0 : 1);
+            return (hasCost() ? 1 : 0) + (types.isEmpty() ? 0 : 1) + (status.isEmpty() ? 0 : 1) + (art.isEmpty() ? 0 : 1)
+                    + (expansions.isEmpty() ? 0 : 1);
         }
 
         private boolean hasCost() {
@@ -135,6 +139,8 @@ public class GlossaryList {
             debt = other.debt;
             types.clear();
             types.addAll(other.types);
+            status.clear();
+            status.addAll(other.status);
             art.clear();
             art.addAll(other.art);
             expansions.clear();
@@ -327,6 +333,8 @@ public class GlossaryList {
     private static boolean matches(Item item, String text, Filter filter) {
         Card card = Cards.cardNameToCard.get(item.card.originalSafeName);
         if (card == null || !filter.matchesCost(item.card, card) || !filter.art.isEmpty() && !filter.art.contains(item.art))
+            return false;
+        if (!filter.status.isEmpty() && !filter.status.contains(CardStatus.of(card)))
             return false;
         for (Type type : filter.types) {
             if (!card.is(type))

@@ -208,6 +208,9 @@
     <string name="glossary_sort_cost">Kosten</string>
     <string name="glossary_sort">Gesorteerd op: %1$s</string>
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="card_removed">Verwijderd in de tweede editie, maar hier nog in het spel</string>
+    <string name="card_removed_edition">Verwijderd in de tweede editie. Wijzig %1$s in de instellingen om ermee te spelen.</string>
+    <string name="card_not_playable">Nog niet speelbaar</string>
     <string name="picture_new">Afbeelding: nieuw (%1$s)</string>
     <string name="picture_old">Afbeelding: oud</string>
     <string name="picture_upscaled">Afbeelding: oud, met AI vergroot</string>
@@ -216,6 +219,8 @@
     <string name="glossary_reset">Wissen</string>
     <string name="glossary_group">Groeperen per uitbreiding</string>
     <string name="glossary_more_types">Meer types (%1$d)</string>
+    <string name="glossary_status">Beschikbaarheid</string>
+    <string name="glossary_removed">Verwijderde kaarten</string>
     <string name="glossary_art">Afbeeldingen</string>
     <string name="glossary_art_new">Nieuw</string>
     <string name="glossary_art_old">Oud</string>

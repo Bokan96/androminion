@@ -224,6 +224,9 @@
     <string name="glossary_sort_cost">コスト</string>
     <string name="glossary_sort">並べ替え：%1$s</string>
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="card_removed">第2版で削除されましたが、ここではゲームに登場します</string>
+    <string name="card_removed_edition">第2版で削除されました。使うには、設定の「%1$s」を変更してください。</string>
+    <string name="card_not_playable">まだプレイできません</string>
     <string name="picture_new">画像：新（%1$s）</string>
     <string name="picture_old">画像：旧</string>
     <string name="picture_upscaled">画像：旧、AIで高解像度化</string>
@@ -232,6 +235,8 @@
     <string name="glossary_reset">リセット</string>
     <string name="glossary_group">拡張ごとにまとめる</string>
     <string name="glossary_more_types">その他の種類（%1$d）</string>
+    <string name="glossary_status">使用可否</string>
+    <string name="glossary_removed">削除されたカード</string>
     <string name="glossary_art">画像</string>
     <string name="glossary_art_new">新</string>
     <string name="glossary_art_old">旧</string>

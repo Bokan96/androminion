@@ -235,6 +235,9 @@
     <string name="glossary_sort_cost">费用</string>
     <string name="glossary_sort">排序：%1$s</string>
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="card_removed">第二版中已移除，但在此仍会出现在游戏中</string>
+    <string name="card_removed_edition">第二版中已移除。如需使用，请在设置中更改“%1$s”。</string>
+    <string name="card_not_playable">暂时无法使用</string>
     <string name="picture_new">图片：新（%1$s）</string>
     <string name="picture_old">图片：旧</string>
     <string name="picture_upscaled">图片：旧，经AI放大</string>
@@ -243,6 +246,8 @@
     <string name="glossary_reset">重置</string>
     <string name="glossary_group">按扩展分组</string>
     <string name="glossary_more_types">更多类型（%1$d）</string>
+    <string name="glossary_status">可用性</string>
+    <string name="glossary_removed">已移除的卡牌</string>
     <string name="glossary_art">图片</string>
     <string name="glossary_art_new">新</string>
     <string name="glossary_art_old">旧</string>

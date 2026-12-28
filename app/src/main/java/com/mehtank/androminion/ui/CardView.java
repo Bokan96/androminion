@@ -34,6 +34,7 @@ import androidx.preference.PreferenceManager;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
+import com.mehtank.androminion.util.CardStatus;
 import com.mehtank.androminion.util.CheckableEx;
 import com.mehtank.androminion.util.FileManager;
 import com.mehtank.androminion.util.PlayerAdapter;
@@ -875,10 +876,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     /**
      * Shows the card in the middle of the screen.
      *
-     * @param withSource also say where the picture is from, see CardImages.getSource()
+     * @param inGlossary also say where the picture is from and whether the card can be played, see CardImages.getSource()
+     * and CardStatus
      * @return false if there is no card
      */
-    public boolean showDetails(boolean withSource) {
+    public boolean showDetails(boolean inGlossary) {
         MyCard card = getCard();
         if (card == null) {
             return false;
@@ -911,9 +913,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             text += (text.isEmpty() ? "" : "\n\n") + extra;
 
         String link = wikilink ? "http://wiki.dominionstrategy.com/index.php/" + englishName.replace(" ", "_") : null;
-        String bundled = withSource && image != null ? CardImages.find(getContext(), card) : null;
+        String bundled = inGlossary && image != null ? CardImages.find(getContext(), card) : null;
         String source = bundled == null ? null : CardImages.getSource(getContext(), bundled);
-        new CardPreview(getContext(), card, image, name, type, text, link, source).show();
+        Card engineCard = Cards.cardNameToCard.get(card.originalSafeName);
+        String status = inGlossary && engineCard != null ? CardStatus.describe(getContext(), engineCard) : null;
+        String notes = source == null ? status : status == null ? source : status + "\n" + source;
+        new CardPreview(getContext(), card, image, name, type, text, link, notes).show();
         return true;
     }
 

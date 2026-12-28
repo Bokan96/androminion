@@ -391,6 +391,9 @@
     <string name="glossary_sort_cost">Coste</string>
     <string name="glossary_sort">Ordenado por: %1$s</string>
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
+    <string name="card_removed">Retirada en la segunda edición, pero aquí sigue en juego</string>
+    <string name="card_removed_edition">Retirada en la segunda edición. Para jugar con ella, cambia %1$s en los ajustes.</string>
+    <string name="card_not_playable">Aún no se puede jugar</string>
     <string name="picture_new">Imagen: nueva (%1$s)</string>
     <string name="picture_old">Imagen: antigua</string>
     <string name="picture_upscaled">Imagen: antigua, ampliada con IA</string>
@@ -399,6 +402,8 @@
     <string name="glossary_reset">Restablecer</string>
     <string name="glossary_group">Agrupar por expansión</string>
     <string name="glossary_more_types">Más tipos (%1$d)</string>
+    <string name="glossary_status">Disponibilidad</string>
+    <string name="glossary_removed">Cartas retiradas</string>
     <string name="glossary_art">Imágenes</string>
     <string name="glossary_art_new">Nuevas</string>
     <string name="glossary_art_old">Antiguas</string>
