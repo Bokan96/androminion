@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The name of a card in the history: five of these boxes fill a row, see HistoryList -->
+<com.mehtank.androminion.ui.FittingTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/style_cardview_name"
+    android:layout_width="0dp"
+    android:layout_height="42dp"
+    android:layout_margin="2dp"
+    android:layout_weight="1"
+    android:background="@drawable/card_name_box"
+    android:gravity="center"
+    android:includeFontPadding="false"
+    android:maxLines="2"
+    android:padding="3dp"
+    android:textSize="12sp" />

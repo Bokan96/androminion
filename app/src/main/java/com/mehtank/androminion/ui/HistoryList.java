@@ -9,14 +9,13 @@ import java.util.Set;
 import android.content.Context;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
-import android.text.TextPaint;
 import android.text.format.DateUtils;
-import android.text.method.LinkMovementMethod;
-import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -37,10 +36,12 @@ import com.vdom.core.RemotePlayer;
 public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
     private static final String CLOSED = "  \u25be", OPEN = "  \u25b4";
     private static final int GRAPH_DP = 150;
+    private static final int CARDS_PER_ROW = 5;
 
     static class Row extends RecyclerView.ViewHolder {
-        final TextView result, date, points, cards, length;
+        final TextView result, date, points, length;
         final ViewGroup details, graph;
+        final LinearLayout cards;
 
         Row(View view) {
             super(view);
@@ -51,7 +52,6 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
             graph = view.findViewById(R.id.graph);
             cards = view.findViewById(R.id.cards);
             length = view.findViewById(R.id.length);
-            cards.setMovementMethod(LinkMovementMethod.getInstance());
         }
     }
 
@@ -135,17 +135,7 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
             graph.setPoints(game.points);
             row.graph.addView(graph, ViewGroup.LayoutParams.MATCH_PARENT, Math.round(GRAPH_DP * context.getResources().getDisplayMetrics().density));
         }
-        SpannableStringBuilder cards = new SpannableStringBuilder();
-        for (String name : game.cards) {
-            Card card = Cards.cardNameToCard.get(name);
-            if (cards.length() > 0)
-                cards.append(", ");
-            int start = cards.length();
-            cards.append(card == null ? name : Strings.getCardName(card));
-            if (card != null)
-                cards.setSpan(new CardLink(context, card), start, cards.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        row.cards.setText(cards);
+        showCards(row.cards, game);
         int turns = 0;
         for (GameHistory.Player player : game.players)
             turns = Math.max(turns, player.turns);
@@ -153,26 +143,42 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
                 + context.getString(R.string.final_game_time, DateUtils.formatElapsedTime(game.playTime / 1000)));
     }
 
-    /** The name of a card: a tap shows what it does, as in the log of a game */
-    private static class CardLink extends ClickableSpan {
-        private final Context context;
-        private final Card card;
-
-        CardLink(Context context, Card card) {
-            this.context = context;
-            this.card = card;
+    /** The names of the cards in boxes of the same size, the Kingdom cards first, then Events and the like in rows of their own */
+    private static void showCards(LinearLayout list, GameHistory.Game game) {
+        list.removeAllViews();
+        List<String> kingdom = new ArrayList<String>(), others = new ArrayList<String>();
+        for (String name : game.cards) {
+            Card card = Cards.cardNameToCard.get(name);
+            (card != null && GlossaryList.isWide(card) ? others : kingdom).add(name);
         }
+        addRows(list, kingdom);
+        addRows(list, others);
+    }
 
-        @Override
-        public void onClick(@NonNull View view) {
-            MyCard shown = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, false, false, false, false, true);
-            Strings.localizeMyCard(shown);
-            new CardView(context, new CardGroup(context, false), shown).showDetails(false);
+    private static void addRows(LinearLayout list, List<String> names) {
+        Context context = list.getContext();
+        LinearLayout row = null;
+        for (int i = 0; i < names.size(); i++) {
+            if (i % CARDS_PER_ROW == 0) {
+                row = new LinearLayout(context);
+                row.setBaselineAligned(false); // the names may have different sizes
+                row.setGravity(Gravity.CENTER_HORIZONTAL); // a row with fewer cards is in the middle
+                row.setWeightSum(CARDS_PER_ROW);
+                list.addView(row);
+            }
+            TextView box = (TextView) LayoutInflater.from(context).inflate(R.layout.view_card_name, row, false);
+            Card card = Cards.cardNameToCard.get(names.get(i));
+            box.setText(card == null ? names.get(i) : Strings.getCardName(card));
+            if (card != null)
+                box.setOnClickListener(v -> showCard(context, card));
+            row.addView(box);
         }
+    }
 
-        @Override
-        public void updateDrawState(@NonNull TextPaint paint) {
-            // looks like the text around it
-        }
+    /** What the card does, as after a tap on its name in the log of a game */
+    private static void showCard(Context context, Card card) {
+        MyCard shown = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, false, false, false, false, true);
+        Strings.localizeMyCard(shown);
+        new CardView(context, new CardGroup(context, false), shown).showDetails(false);
     }
 }
