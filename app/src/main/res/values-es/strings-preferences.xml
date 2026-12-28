@@ -68,8 +68,6 @@
 		<item>Utilizar cartas de ambas</item>
 	</string-array>
 
-	<string name="show_statusbar_pref_title">Barra de estado</string>
-	<string name="show_statusbar_pref_summary">Info de sistema en la parte superior de la pantalla</string>
 	<string name="pref_viewstyle_title">Estilo de cartas</string>
 	<string-array name="viewstyle_names">
 		<item>Compacto</item>
@@ -119,9 +117,7 @@
 	<string name="type_strip_pref_title">Franja de color</string>
 	<string name="type_strip_pref_summary">El color del tipo de carta, a la izquierda de cada casilla</string>
 	<string name="moving_cards_pref_title">Cartas en movimiento</string>
-	<string name="moving_cards_pref_summary">Las cartas se deslizan entre tu mano, la mesa, tu mazo y el desecho</string>
-	<string name="wiggle_actions_pref_title">Acciones que se balancean</string>
-	<string name="wiggle_actions_pref_summary">Un breve balanceo al jugar una carta de Acción</string>
+	<string name="moving_cards_pref_summary">Las cartas se deslizan entre tu mano, la mesa, tu mazo y el desecho, y las Acciones se balancean al jugarlas</string>
 	<string name="font_pref_title">Fuente</string>
 	<string name="font_standard">Estándar</string>
 	<string name="settings_cards">Cartas</string>

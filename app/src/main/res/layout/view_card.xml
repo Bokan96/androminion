@@ -38,13 +38,14 @@
             android:textColor="@color/debtCoinText"
             android:visibility="gone" />
 
-        <TextView
+        <com.mehtank.androminion.ui.FittingTextView
             android:id="@+id/name"
             style="@style/style_cardview_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:layout_weight="1"
+            android:gravity="center"
             android:maxLines="2" />
 
         <!-- Tokens that players have put on this pile -->

@@ -59,11 +59,6 @@
             android:entries="@array/table_background_names"
             android:entryValues="@array/table_background_keys"
             android:defaultValue="plain" />
-        <SwitchPreferenceCompat
-            android:key="show_statusbar"
-            android:title="@string/show_statusbar_pref_title"
-            android:summary="@string/show_statusbar_pref_summary"
-            android:defaultValue="true" />
         <com.mehtank.androminion.ui.CardStylePreference
             android:key="viewstyle"
             android:layout="@layout/preference_card_style"
@@ -128,11 +123,6 @@
                 android:key="moving_cards"
                 android:title="@string/moving_cards_pref_title"
                 android:summary="@string/moving_cards_pref_summary"
-                android:defaultValue="true" />
-            <SwitchPreferenceCompat
-                android:key="wiggle_actions"
-                android:title="@string/wiggle_actions_pref_title"
-                android:summary="@string/wiggle_actions_pref_summary"
                 android:defaultValue="true" />
         </PreferenceCategory>
         <PreferenceCategory

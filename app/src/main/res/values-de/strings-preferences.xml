@@ -68,8 +68,6 @@
 		<item>Beide Editionen verwenden</item>
 	</string-array>
 
-	<string name="show_statusbar_pref_title">Statuszeile</string>
-	<string name="show_statusbar_pref_summary">Zeige die obere Android Statusleiste während des Spielens an</string>
 	<string name="pref_viewstyle_title">Darstellung der Karten</string>
 	<string-array name="viewstyle_names">
 		<item>Kompakt</item>
@@ -119,9 +117,7 @@
 	<string name="type_strip_pref_title">Farbstreifen</string>
 	<string name="type_strip_pref_summary">Die Farbe des Kartentyps, links auf jeder Kachel</string>
 	<string name="moving_cards_pref_title">Karten in Bewegung</string>
-	<string name="moving_cards_pref_summary">Karten gleiten zwischen Hand, Tisch, Nachziehstapel und Müll</string>
-	<string name="wiggle_actions_pref_title">Wackelnde Aktionen</string>
-	<string name="wiggle_actions_pref_summary">Ein kurzes Wackeln, wenn eine Aktionskarte gespielt wird</string>
+	<string name="moving_cards_pref_summary">Karten gleiten zwischen Hand, Tisch, Nachziehstapel und Müll, und gespielte Aktionen wackeln kurz</string>
 	<string name="font_pref_title">Schriftart</string>
 	<string name="font_standard">Standard</string>
 	<string name="settings_cards">Karten</string>

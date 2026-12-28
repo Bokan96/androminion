@@ -46,9 +46,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.lifecycle.Lifecycle;
 import androidx.preference.PreferenceManager;
 
@@ -517,19 +514,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	@Override
 	public void onResume() {
 		super.onResume();
-		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(top);
 		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);
 		getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
 
-		WindowInsetsControllerCompat insetsController = ViewCompat.getWindowInsetsController(getWindow().getDecorView().getRootView());
-		if (insetsController != null) {
-			if (!prefs.getBoolean("show_statusbar", true)) {
-				insetsController.hide(WindowInsetsCompat.Type.statusBars());
-			} else {
-				insetsController.show(WindowInsetsCompat.Type.statusBars());
-			}
-		}
 		if (gt.isCardStyleOutdated())
 			gt.applyCardStyle();
 		showTableBackground();

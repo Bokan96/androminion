@@ -42,8 +42,6 @@
     <string name="equal_start_hands_pref_title">平等な開始時手札</string>
     <string name="equal_start_hands_pref_summary">全プレイヤーが同じ開始時手札を持つ (次のゲームから有効)</string>
 
-    <string name="show_statusbar_pref_title">ステータスバーの表示</string>
-    <string name="show_statusbar_pref_summary">ゲーム中にシステムステータスバーを表示する</string>
     <string name="pref_viewstyle_title">ユーザーインタフェーススタイル</string>
     <string-array name="viewstyle_names">
 		<item>コンパクト</item>
@@ -77,9 +75,7 @@
     <string name="type_strip_pref_title">カラーストライプ</string>
     <string name="type_strip_pref_summary">各タイルの左側にカードの種類の色を表示</string>
     <string name="moving_cards_pref_title">カードの移動</string>
-    <string name="moving_cards_pref_summary">手札、場、山札、廃棄置き場の間をカードが滑るように動く</string>
-    <string name="wiggle_actions_pref_title">アクションの揺れ</string>
-    <string name="wiggle_actions_pref_summary">アクションカードをプレイしたときに少し揺れる</string>
+    <string name="moving_cards_pref_summary">手札、場、山札、廃棄置き場の間をカードが滑るように動き、アクションはプレイ時に少し揺れる</string>
     <string name="font_pref_title">フォント</string>
     <string name="font_standard">標準</string>
     <string name="settings_cards">カード</string>

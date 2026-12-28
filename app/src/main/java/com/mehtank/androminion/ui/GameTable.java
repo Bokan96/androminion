@@ -2216,7 +2216,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         showDeckTotal();
         // Actions played from now on wiggle once, but not the cards of a game that is continued, see CardRowView
-        playedGV.setWiggleNew(countsShown && PreferenceManager.getDefaultSharedPreferences(top).getBoolean("wiggle_actions", true));
+        playedGV.setWiggleNew(countsShown && PreferenceManager.getDefaultSharedPreferences(top).getBoolean("moving_cards", true));
         if (gs.playedCards != null)
             markPlayed(gs.playedCards);
         GameTableViews.newCardGroup(played, gs.playedCards, gs.playedCoins);

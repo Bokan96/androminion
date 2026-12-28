@@ -68,8 +68,6 @@
 		<item>Use cards from both</item>
 	</string-array>
 
-	<string name="show_statusbar_pref_title">Status bar</string>
-	<string name="show_statusbar_pref_summary">Clock and battery at the top while you play</string>
 	<string name="pref_viewstyle_title">Card style</string>
 	<string-array name="viewstyle_names">
 		<item>Condensed</item>
@@ -119,9 +117,7 @@
 	<string name="type_strip_pref_title">Color strip</string>
 	<string name="type_strip_pref_summary">The color of the card type, on the left of each tile</string>
 	<string name="moving_cards_pref_title">Moving cards</string>
-	<string name="moving_cards_pref_summary">Cards glide between your hand, the table, your deck and the trash</string>
-	<string name="wiggle_actions_pref_title">Wiggling Actions</string>
-	<string name="wiggle_actions_pref_summary">A short wiggle when an Action card is played</string>
+	<string name="moving_cards_pref_summary">Cards glide between your hand, the table, your deck and the trash, and Actions wiggle when they are played</string>
 	<string name="font_pref_title">Font</string>
 	<string name="font_standard">Standard</string>
 	<string name="settings_cards">Cards</string>

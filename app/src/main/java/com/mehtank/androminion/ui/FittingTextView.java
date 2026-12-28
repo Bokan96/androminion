@@ -9,6 +9,7 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.animation.AccelerateDecelerateInterpolator;
 
 import androidx.appcompat.widget.AppCompatTextView;
@@ -26,9 +27,10 @@ public class FittingTextView extends AppCompatTextView {
 
     private final float fullSize;
     private final int fullLines;
+    private final int fullGravity;
 
     /** See setOneLine() */
-    private boolean oneLine, scroll;
+    private boolean oneLine, scroll, scrollsSideways;
     private AnimatorSet scroller;
     private final Runnable scrollAgain = this::scrollOnce;
     /** A long name waits this long at its start, then moves to its end at this speed, waits there and goes back */
@@ -39,16 +41,18 @@ public class FittingTextView extends AppCompatTextView {
         super(context, attrs);
         fullSize = getTextSize();
         fullLines = getMaxLines();
+        fullGravity = getGravity();
     }
 
     /**
      * The text stays on one line in its full size. If it is too long, it ends with "…", or with scroll it moves to its
-     * end now and then and back, see scrollOnce(), mostly showing its start.
+     * end now and then and back, see scrollOnce(), mostly showing its start. Then it isn't centred either.
      */
     public void setOneLine(boolean scroll) {
         oneLine = true;
         this.scroll = scroll;
         setSingleLine(true);
+        scrollsSideways = true;
         setEllipsize(scroll ? null : TextUtils.TruncateAt.END);
         // A soft edge where the rest of a long name is hidden
         setHorizontalFadingEdgeEnabled(scroll);
@@ -115,13 +119,21 @@ public class FittingTextView extends AppCompatTextView {
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        int width = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight();
         if (oneLine) {
             if (getTextSize() != fullSize)
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fullSize);
+            boolean tooLong = width > 0 && getPaint().measureText(getText().toString()) > width;
+            int gravity = tooLong ? fullGravity & Gravity.VERTICAL_GRAVITY_MASK | Gravity.START : fullGravity;
+            if (getGravity() != gravity)
+                setGravity(gravity);
+            if (tooLong != scrollsSideways) {
+                scrollsSideways = tooLong;
+                setHorizontallyScrolling(tooLong); // otherwise the line is much wider than the view, which can't be centred
+            }
             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
             return;
         }
-        int width = MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft() - getPaddingRight();
         int height = MeasureSpec.getMode(heightMeasureSpec) == MeasureSpec.EXACTLY
                 ? MeasureSpec.getSize(heightMeasureSpec) - getPaddingTop() - getPaddingBottom() : Integer.MAX_VALUE;
         if (width > 0) {

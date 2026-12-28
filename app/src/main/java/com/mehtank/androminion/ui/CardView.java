@@ -91,6 +91,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private boolean panPictures = true, handIcons = true;
     /** A Minimal tile, or the space above a picture, is lower with the name on one line, by about one line, see setUpName() */
     private static final float ONE_LINE_SAVED = 1.3f;
+    /** See makeRoomForStripe() */
+    private int stripeShift = 0;
 
     /** The keys of two card styles in the settings, see getStyle() */
     public static final String STYLE_MINIMAL = "viewstyle-minimal", STYLE_CONDENSED = "viewstyle-condensed";
@@ -221,6 +223,16 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return true;
     }
 
+    /** The layouts have room for the stripe on the left. Without it, everything moves a little, so that the name is in the middle. */
+    private void makeRoomForStripe(boolean stripe) {
+        int half = stripe ? 0 : Math.round(TileDrawable.STRIPE_DP / 2f * getResources().getDisplayMetrics().density);
+        if (half != stripeShift) {
+            int by = half - stripeShift;
+            cardBox.setPadding(cardBox.getPaddingLeft() - by, cardBox.getPaddingTop(), cardBox.getPaddingRight() + by, cardBox.getPaddingBottom());
+            stripeShift = half;
+        }
+    }
+
     public MyCard getCard() {
         return state.c;
     }
@@ -293,6 +305,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         }
 
         setTileColors(getContext(), tile, c);
+        makeRoomForStripe(PreferenceManager.getDefaultSharedPreferences(getContext()).getBoolean("type_strip", true));
         updateTile();
     }
 

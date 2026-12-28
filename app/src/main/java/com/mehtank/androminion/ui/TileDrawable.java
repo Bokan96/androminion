@@ -20,6 +20,7 @@ import com.mehtank.androminion.util.CardImages;
  * pile gets a red cross, see setCrossed().
  */
 class TileDrawable extends Drawable {
+    static final int STRIPE_DP = 5;
     private static final float TINT = 0.14f, TINT_WITHOUT_STRIPE = 0.22f;
     /** How much of the picture gets darker towards the bottom, and how dark it gets there */
     private static final float SHADE_PART = 0.55f;
@@ -114,7 +115,7 @@ class TileDrawable extends Drawable {
     @Override
     public void draw(Canvas canvas) {
         float radius = 4 * density;
-        float stripe = this.stripe ? 5 * density : 0;
+        float stripe = this.stripe ? STRIPE_DP * density : 0;
         rect.set(getBounds());
 
         canvas.save();
