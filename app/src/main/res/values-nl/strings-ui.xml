@@ -269,6 +269,10 @@
     <string name="restart_menu">Spel opnieuw starten</string>
     <string name="restart_confirm">Dit spel opnieuw beginnen met dezelfde kaarten en spelers? Het huidige spel eindigt.</string>
     <string name="undo_menu">Ongedaan maken</string>
+    <string name="error_report_title">Androminion is door een fout gesloten</string>
+    <string name="error_report_text">Je kunt een rapport delen over wat er misging. Het bevat de fout, de versie van de app en het model van je telefoon; er wordt niets vanzelf verstuurd.</string>
+    <string name="error_report_share">Rapport delen</string>
+    <string name="error_report_dismiss">Negeren</string>
     <!-- How each computer player plays, under its name when players are chosen -->
     <string name="ai_style_sarah">Evenwichtig: vroege aanval, goede acties en geld</string>
     <string name="ai_style_drew">Zoals Sarah, met minder acties en Landgoederen aan het eind</string>

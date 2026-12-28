@@ -285,6 +285,10 @@
     <string name="restart_menu">ゲームをやり直す</string>
     <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>
     <string name="undo_menu">元に戻す</string>
+    <string name="error_report_title">エラーでAndrominionが終了しました</string>
+    <string name="error_report_text">問題のレポートを共有できます。内容はエラー、アプリのバージョン、端末の機種です。自動では何も送信されません。</string>
+    <string name="error_report_share">レポートを共有</string>
+    <string name="error_report_dismiss">閉じる</string>
     <!-- How each computer player plays, under its name when players are chosen -->
     <string name="ai_style_sarah">バランス型：早めのアタック、良いアクションとお金</string>
     <string name="ai_style_drew">Sarahに似ているが、アクションは少なめで終盤に屋敷</string>

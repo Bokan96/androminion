@@ -494,6 +494,10 @@
     <string name="restart_menu">Restart Game</string>
     <string name="restart_confirm">Start this game again with the same cards and players? The current game ends.</string>
     <string name="undo_menu">Undo</string>
+    <string name="error_report_title">Androminion was closed by an error</string>
+    <string name="error_report_text">You can share a report about what went wrong. It has the error, the version of the app and the model of your phone, and nothing is sent by itself.</string>
+    <string name="error_report_share">Share report</string>
+    <string name="error_report_dismiss">Dismiss</string>
     <!-- How each computer player plays, under its name when players are chosen -->
     <string name="ai_style_sarah">Balanced: an early Attack, good Actions and money</string>
     <string name="ai_style_drew">Like Sarah, with fewer Actions and Estates at the end</string>

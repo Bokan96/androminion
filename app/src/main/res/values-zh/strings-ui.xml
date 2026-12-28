@@ -285,6 +285,10 @@
     <string name="restart_menu">重新开始游戏</string>
     <string name="restart_confirm">用相同的卡片和玩家重新开始这局游戏？当前游戏将结束。</string>
     <string name="undo_menu">撤销</string>
+    <string name="error_report_title">Androminion 因错误而关闭</string>
+    <string name="error_report_text">您可以分享错误报告，其中包含错误信息、应用版本和手机型号，不会自动发送任何内容。</string>
+    <string name="error_report_share">分享报告</string>
+    <string name="error_report_dismiss">忽略</string>
     <!-- How each computer player plays, under its name when players are chosen -->
     <string name="ai_style_sarah">均衡型：早期攻击，好的行动卡和钱</string>
     <string name="ai_style_drew">像 Sarah，但行动卡更少，后期买房产</string>

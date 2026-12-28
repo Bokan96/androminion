@@ -666,6 +666,11 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			gt.setPanel(topEdge);
 	}
 
+	/** @return whether the hand on the screen has any cards */
+	public boolean hasCardsInHand() {
+		return gt != null && gt.hasCardsInHand();
+	}
+
 	/** Closes panels like Lookout's: after Undo, Restart or Replay their question no longer exists. */
 	private void closeQuestionPanels() {
 		for (int i = topView.getChildCount() - 1; i >= 0; i--) {

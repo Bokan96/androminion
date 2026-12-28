@@ -28,6 +28,7 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.fragments.WhatsnewFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
+import com.mehtank.androminion.util.ErrorReport;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.Updates;
 
@@ -123,6 +124,8 @@ OnStartGameListener {
                     .create()
                     .show();
         }
+        if (savedInstanceState == null)
+            ErrorReport.offer(this);
     }
 
     private Fragment createStartGameFragment() {

@@ -654,6 +654,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         return turnBar;
     }
 
+    public boolean hasCardsInHand() {
+        return hand.getCount() > 0;
+    }
+
     public void showRules() {
     	LinearLayout ll = new LinearLayout(getContext());
 		ll.setOrientation(LinearLayout.VERTICAL);

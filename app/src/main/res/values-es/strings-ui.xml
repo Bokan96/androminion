@@ -422,6 +422,10 @@
     <string name="restart_menu">Reiniciar partida</string>
     <string name="restart_confirm">¿Empezar de nuevo esta partida con las mismas cartas y jugadores? La partida actual termina.</string>
     <string name="undo_menu">Deshacer</string>
+    <string name="error_report_title">Un error cerró Androminion</string>
+    <string name="error_report_text">Puedes compartir un informe sobre lo que falló. Contiene el error, la versión de la aplicación y el modelo del teléfono; nada se envía por sí solo.</string>
+    <string name="error_report_share">Compartir informe</string>
+    <string name="error_report_dismiss">Descartar</string>
     <!-- How each computer player plays, under its name when players are chosen -->
     <string name="ai_style_sarah">Equilibrada: un ataque temprano, buenas acciones y dinero</string>
     <string name="ai_style_drew">Como Sarah, con menos acciones y Fincas al final</string>

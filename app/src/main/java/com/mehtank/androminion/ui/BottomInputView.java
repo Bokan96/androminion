@@ -41,9 +41,9 @@ public abstract class BottomInputView extends RelativeLayout implements OnClickL
 		setBackgroundResource(background.resourceId);
 		setClickable(true); // don't let taps through to the cards below
 		FrameLayout.LayoutParams position = new FrameLayout.LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-		// Keep the hand visible, it often matters for the choice
+		// Keep the hand visible, it often matters for the choice. An empty one needs no room.
 		View hand = top.findViewById(R.id.myCardView);
-		if (hand != null && hand.isShown())
+		if (hand != null && hand.isShown() && top.hasCardsInHand())
 			position.bottomMargin = ((View) hand.getParent()).getHeight() - hand.getTop();
 		setLayoutParams(position);
 		TextView title = (TextView) findViewById(R.id.title);

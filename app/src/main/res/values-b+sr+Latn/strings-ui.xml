@@ -425,6 +425,10 @@
     <string name="restart_menu">Počni ispočetka</string>
     <string name="restart_confirm">Početi ovu partiju ponovo sa istim kartama i igračima? Trenutna partija se završava.</string>
     <string name="undo_menu">Poništi potez</string>
+    <string name="error_report_title">Greška je zatvorila Androminion</string>
+    <string name="error_report_text">Možete da podelite izveštaj o tome šta je pošlo naopako. U njemu su greška, verzija aplikacije i model telefona, a ništa se ne šalje samo od sebe.</string>
+    <string name="error_report_share">Podeli izveštaj</string>
+    <string name="error_report_dismiss">Odbaci</string>
     <!-- How each computer player plays, under its name when players are chosen -->
     <string name="ai_style_sarah">Uravnotežena: rani napad, dobre akcije i novac</string>
     <string name="ai_style_drew">Kao Sarah, sa manje akcija i Imanjima na kraju</string>

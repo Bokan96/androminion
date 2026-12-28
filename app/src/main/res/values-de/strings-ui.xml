@@ -353,6 +353,10 @@
     <string name="restart_menu">Spiel neu starten</string>
     <string name="restart_confirm">Dieses Spiel mit denselben Karten und Spielern neu beginnen? Das laufende Spiel endet.</string>
     <string name="undo_menu">Rückgängig</string>
+    <string name="error_report_title">Androminion wurde durch einen Fehler beendet</string>
+    <string name="error_report_text">Du kannst einen Bericht darüber teilen, was schiefging. Er enthält den Fehler, die App-Version und das Telefonmodell; nichts wird von selbst gesendet.</string>
+    <string name="error_report_share">Bericht teilen</string>
+    <string name="error_report_dismiss">Verwerfen</string>
     <!-- How each computer player plays, under its name when players are chosen -->
     <string name="ai_style_sarah">Ausgewogen: früher Angriff, gute Aktionen und Geld</string>
     <string name="ai_style_drew">Wie Sarah, mit weniger Aktionen und Anwesen zum Schluss</string>

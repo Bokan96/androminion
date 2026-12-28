@@ -8,10 +8,7 @@ import androidx.preference.PreferenceManager;
 import com.mehtank.androminion.R;
 
 import java.nio.charset.StandardCharsets;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.Date;
 
 public class ThisApplication extends Application
 {
@@ -81,18 +78,8 @@ public class ThisApplication extends Application
 		registerActivityLifecycleCallbacks(new SystemBarPadding());
 		Thread.setDefaultUncaughtExceptionHandler((thread, e) -> {
 			try {
-				DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
-				Date date = new Date();
-				StringBuilder content = new StringBuilder("==========================================\r\n" +
-                        dateFormat.format(date) + "\r\n" +
-                        "Version: " + getPackageManager().getPackageInfo(getPackageName(), 0).versionName + "\r\n" +
-                        e.getMessage() + "\r\n");
-				for (StackTraceElement stack : e.getStackTrace()) {
-                    content.append(stack.toString()).append("\r\n");
-				}
-				content.append("\r\n\r\n");
-
-				FileManager.appendRootFile(getApplicationContext(), "crashes.txt", content.toString().getBytes(StandardCharsets.UTF_8));
+				String report = ErrorReport.save(getApplicationContext(), e);
+				FileManager.appendRootFile(getApplicationContext(), "crashes.txt", (report + "\n\n").getBytes(StandardCharsets.UTF_8));
 			} catch (Exception ignored) {
 			}
 
