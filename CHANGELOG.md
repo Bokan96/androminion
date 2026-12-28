@@ -14,6 +14,7 @@ Cards that move, clearer questions and sharper pictures.
 - **Two more tables:** Stone, the blocks of a castle wall, and Damask, a cloth with lilies woven into it. The setting shows a small preview of the table at its right, and so does each table in its list (`ui/TablePreference.java`).
 - **What an expansion is about:** choosing a preset shows a few sentences about its expansion below the cards, in English and Serbian. The texts, `expansion-texts*.txt` in `cardImages.dir`, are not in this repository; without them the presets look as before (`util/ExpansionTexts.java`).
 - **A flag** in front of each language in the settings.
+- **42 more achievements**, three for each expansion that can be played, e.g. winning with Gardens worth 4 or more VP each. The checks are in `core/AchievementChecks.java`.
 - **The 9 new cards of Seaside's second edition** (Astrolabe, Monkey, Sea Chart, Blockade, Sailor, Tide Pools, Corsair, Pirate and Sea Witch) are in the Glossary, under "Not playable yet", in English and Serbian.
 - **Where a picture is from:** a card opened in the Glossary says under its picture whether that is new art, with the sheet it was cut from, old art, or old art made sharper by AI. The list, `picture-sources.txt` in `cardImages.dir`, is not in this repository; without it there is no such line.
 
@@ -39,6 +40,7 @@ Cards that move, clearer questions and sharper pictures.
   - The players' boxes are lower, in the colour of the player. The number of cards is only in an open box.
   - The graph fills the space that is left. Its list of names is gone, as the boxes have the same colours.
   - If there is too little space, e.g. with six players, the boxes go into two columns (`ui/ScoreBoxes.java`), then the tiles on the board get lower; only after that the graph scrolls.
+- **Achievements** are hidden until they are unlocked. "Show all" adds the locked ones in grey, and the app remembers that. They are grouped by expansion, each with one of 12 icons instead of a check mark.
 - **Hold the graph after a game** to go back to a turn: the lines retract to it, and the graph and the players' boxes show the points that everyone had then. The turn is a little left of the finger, and so are the numbers, so that the finger doesn't cover them; at the right edge the turn is under the finger, as the last turns couldn't be reached otherwise. Moving the finger goes to other turns, and letting go returns to the end.
 - **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
 - **Vibration** is short and soft, with the effects of the system, and on at first for new installations.

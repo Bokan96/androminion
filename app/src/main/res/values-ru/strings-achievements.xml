@@ -10,6 +10,48 @@
         <string name="achievements_trash5inaturn">Удалить более пяти карт за один ход</string>
         <string name="achievements_gainmorethan30inaturn">Получить более 30 ПО за один ход</string>
         <string name="achievements_win10inarow">Выиграть 10 игр подряд</string>
-        
-</resources>
 
+        <string name="achievements_base_gardens">Победить с Садами, каждый из которых даёт 4 ПО или более</string>
+        <string name="achievements_base_thronerooms">Иметь 3 Тронных зала в игре</string>
+        <string name="achievements_base_moat">Отразить 3 атаки Рвом за одну игру</string>
+        <string name="achievements_intrigue_duke">Победить с Графами, каждый из которых даёт 5 ПО или более</string>
+        <string name="achievements_intrigue_conspirators">Иметь 3 Заговорщиков в игре</string>
+        <string name="achievements_intrigue_twotypes">Победить с 5 или более картами победы, которые также являются действиями или сокровищами</string>
+        <string name="achievements_seaside_treasuremap">Получить 4 Золота с помощью Карты сокровищ</string>
+        <string name="achievements_seaside_durations">Иметь 5 карт длительности в игре</string>
+        <string name="achievements_seaside_island">Иметь 6 карт на планшете Острова</string>
+        <string name="achievements_alchemy_stone">Сыграть Философский камень, дающий 8 или более монет</string>
+        <string name="achievements_alchemy_alchemists">Иметь 4 Алхимиков в игре</string>
+        <string name="achievements_alchemy_vineyard">Победить с Виноградниками, каждый из которых даёт 5 ПО или более</string>
+        <string name="achievements_prosperity_colonies">Победить с 5 или более Колониями</string>
+        <string name="achievements_prosperity_vptokens">Собрать 30 жетонов ПО</string>
+        <string name="achievements_prosperity_bank">Сыграть Банк, дающий 8 или более монет</string>
+        <string name="achievements_cornucopia_fairgrounds">Победить с Ярмарочными площадями, каждая из которых даёт 6 ПО или более</string>
+        <string name="achievements_cornucopia_prizes">Иметь 3 Приза</string>
+        <string name="achievements_cornucopia_hornofplenty">Получить Провинцию с помощью Рога изобилия</string>
+        <string name="achievements_hinterlands_foolsgold">Сыграть 4 Ложных золота за один ход</string>
+        <string name="achievements_hinterlands_silkroad">Победить с картами «Великий шёлковый путь», каждая из которых даёт 4 ПО или более</string>
+        <string name="achievements_hinterlands_highways">Иметь 3 Тракта в игре</string>
+        <string name="achievements_darkages_ruins">Победить с 5 или более Руинами в колоде</string>
+        <string name="achievements_darkages_rats">Закончить игру с 10 или более картами Rats</string>
+        <string name="achievements_darkages_feodum">Победить с картами Feodum, каждая из которых даёт 4 ПО или более</string>
+        <string name="achievements_guilds_merchantguilds">Иметь 3 карты Merchant Guild в игре</string>
+        <string name="achievements_guilds_butcher">Получить Провинцию с помощью карты Butcher</string>
+        <string name="achievements_guilds_coffers">Победить, сохранив 15 или более жетонов монет</string>
+        <string name="achievements_adventures_champion">Сыграть карту Champion</string>
+        <string name="achievements_adventures_teacher">Получить карту Teacher</string>
+        <string name="achievements_adventures_tavern">Иметь 5 карт на планшете Таверны</string>
+        <string name="achievements_empires_castles">Победить с 5 или более Замками</string>
+        <string name="achievements_empires_debt">Победить, имея в какой-то момент долг 10 или более</string>
+        <string name="achievements_empires_landmarks">Получить 20 ПО или более от Ориентиров</string>
+        <string name="achievements_nocturne_boons">Получить 3 Дара за один ход</string>
+        <string name="achievements_nocturne_spirits">Иметь одновременно карты Ghost, Imp и Will-o\'-Wisp</string>
+        <string name="achievements_nocturne_miserable">Победить с состоянием Twice Miserable</string>
+        <string name="achievements_renaissance_villagers">Иметь 10 Жителей</string>
+        <string name="achievements_renaissance_artifacts">Иметь 3 Артефакта одновременно</string>
+        <string name="achievements_renaissance_projects">Победить с 2 Проектами</string>
+        <string name="achievements_menagerie_exile">Иметь 8 карт на планшете Изгнания</string>
+        <string name="achievements_menagerie_horses">Сыграть 5 Лошадей за один ход</string>
+        <string name="achievements_menagerie_ways">Использовать Пути 4 раза за один ход</string>
+
+</resources>

@@ -18,6 +18,48 @@
     <string name="achievements_2tacticians">Play two Tacticians in same turn, discarding at least one card each time</string>
     <string name="achievements_13curses">Win a game with exactly 13 Curses in your deck</string>
     <string name="achievements_allEmpty">Win a game with no cards left in the Supply in any pile</string>
-    
+
+    <string name="achievements_base_gardens">Win a game with Gardens worth 4 or more VP each</string>
+    <string name="achievements_base_thronerooms">Have 3 Throne Rooms in play</string>
+    <string name="achievements_base_moat">Block 3 attacks with Moat in one game</string>
+    <string name="achievements_intrigue_duke">Win a game with Dukes worth 5 or more VP each</string>
+    <string name="achievements_intrigue_conspirators">Have 3 Conspirators in play</string>
+    <string name="achievements_intrigue_twotypes">Win a game with 5 or more Victory cards that are also Actions or Treasures</string>
+    <string name="achievements_seaside_treasuremap">Gain 4 Golds with Treasure Map</string>
+    <string name="achievements_seaside_durations">Have 5 Duration cards in play</string>
+    <string name="achievements_seaside_island">Have 6 cards on your Island mat</string>
+    <string name="achievements_alchemy_stone">Play a Philosopher\'s Stone that gives 8 or more Coins</string>
+    <string name="achievements_alchemy_alchemists">Have 4 Alchemists in play</string>
+    <string name="achievements_alchemy_vineyard">Win a game with Vineyards worth 5 or more VP each</string>
+    <string name="achievements_prosperity_colonies">Win a game with 5 or more Colonies</string>
+    <string name="achievements_prosperity_vptokens">Collect 30 VP tokens</string>
+    <string name="achievements_prosperity_bank">Play a Bank that gives 8 or more Coins</string>
+    <string name="achievements_cornucopia_fairgrounds">Win a game with Fairgrounds worth 6 or more VP each</string>
+    <string name="achievements_cornucopia_prizes">Own 3 Prizes</string>
+    <string name="achievements_cornucopia_hornofplenty">Gain a Province with Horn of Plenty</string>
+    <string name="achievements_hinterlands_foolsgold">Play 4 Fool\'s Golds in one turn</string>
+    <string name="achievements_hinterlands_silkroad">Win a game with Silk Roads worth 4 or more VP each</string>
+    <string name="achievements_hinterlands_highways">Have 3 Highways in play</string>
+    <string name="achievements_darkages_ruins">Win a game with 5 or more Ruins in your deck</string>
+    <string name="achievements_darkages_rats">End a game with 10 or more Rats</string>
+    <string name="achievements_darkages_feodum">Win a game with Feodums worth 4 or more VP each</string>
+    <string name="achievements_guilds_merchantguilds">Have 3 Merchant Guilds in play</string>
+    <string name="achievements_guilds_butcher">Gain a Province with Butcher</string>
+    <string name="achievements_guilds_coffers">Win a game with 15 or more Coffers left</string>
+    <string name="achievements_adventures_champion">Play a Champion</string>
+    <string name="achievements_adventures_teacher">Get a Teacher</string>
+    <string name="achievements_adventures_tavern">Have 5 cards on your Tavern mat</string>
+    <string name="achievements_empires_castles">Win a game with 5 or more Castles</string>
+    <string name="achievements_empires_debt">Win a game after owing 10 or more Debt at once</string>
+    <string name="achievements_empires_landmarks">Score 20 or more VP from Landmarks</string>
+    <string name="achievements_nocturne_boons">Receive 3 Boons in one turn</string>
+    <string name="achievements_nocturne_spirits">Own a Ghost, an Imp and a Will-o\'-Wisp at the same time</string>
+    <string name="achievements_nocturne_miserable">Win a game while Twice Miserable</string>
+    <string name="achievements_renaissance_villagers">Have 10 Villagers</string>
+    <string name="achievements_renaissance_artifacts">Hold 3 Artifacts at the same time</string>
+    <string name="achievements_renaissance_projects">Win a game with 2 Projects</string>
+    <string name="achievements_menagerie_exile">Have 8 cards on your Exile mat</string>
+    <string name="achievements_menagerie_horses">Play 5 Horses in one turn</string>
+    <string name="achievements_menagerie_ways">Use Ways 4 times in one turn</string>
 
 </resources>

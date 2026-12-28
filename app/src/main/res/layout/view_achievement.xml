@@ -3,19 +3,18 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
-    android:minHeight="44dp"
+    android:minHeight="48dp"
     android:orientation="horizontal"
     android:paddingBottom="6dp"
     android:paddingTop="6dp" >
 
-    <com.mehtank.androminion.ui.NumberView
-        android:id="@+id/done"
-        style="@style/style_cardview_cost"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
         android:layout_marginRight="14dp"
-        android:textColor="?attr/panelColor"
-        android:textSize="13dp" />
+        android:padding="7dp"
+        android:scaleType="fitCenter" />
 
     <TextView
         android:id="@+id/text"

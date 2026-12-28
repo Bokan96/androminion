@@ -27,6 +27,11 @@
     <string name="win_loss_empty">Ovde se broje vaše završene partije.</string>
     <string name="achievements_count">%1$d od %2$d</string>
     <string name="achievements_menu">Dostignuća</string>
+    <string name="achievements_general">Opšta</string>
+    <string name="achievements_show_all">Prikaži sva</string>
+    <string name="achievements_show_unlocked">Samo otključana</string>
+    <string name="achievements_empty">Još ništa nije otključano. „Prikaži sva“ pokazuje šta sve postoji.</string>
+    <string name="achievements_done">Otključano</string>
         <string-array name="reset_choices">
 		<item>Obriši statistiku</item>
 		<item>Obriši dostignuća</item>
@@ -54,6 +59,9 @@
 		* Domorodačko selo, Ostrvo, Krčma i Progonstvo zauzimaju samo po jednu pločicu <br>
 		* Kamen mudrosti, Banka i Budalino zlato pokazuju koliko novčića daju <br>
 		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez, koji se vidi levo od prsta <br>
+		<b>Statistika</b> <br>
+		* 42 nova dostignuća, po tri za svako proširenje, sa ikonicama <br>
+		* Dostignuća su skrivena dok ih ne otključate, ili dodirnite Prikaži sva <br>
 		<b>Izgled</b> <br>
 		* Slike karata i oštar logo u glavnom meniju <br>
 		* Oštrije slike osnovnih karata, Osnovnog seta, Intrige, Obale i Alhemije <br>

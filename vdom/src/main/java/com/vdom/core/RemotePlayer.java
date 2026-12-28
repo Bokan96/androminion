@@ -413,7 +413,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
      * @param isPlayed whether the card is already in play, but hasn't given its coins yet
      * @return the coins that this card gives if the player plays it now, or -1 if it always gives the same, see GameStatus.handCoins
      */
-    private int getCoinsNow(Card card, Player player, boolean isPlayed) {
+    int getCoinsNow(Card card, Player player, boolean isPlayed) {
         if (card == null)
             return -1;
         if (card.equals(Cards.philosophersStone))
@@ -779,6 +779,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             }
         }
         pointsHistory.clear();
+        achievementChecks = new AchievementChecks(this);
         myPort = connect();
         if (vdomServer != null)
             vdomServer.registerRemotePlayer(this);
@@ -808,7 +809,18 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         // throws, which we want. Not comm.injectNullReceived(): that can be a new connection by now.
     }
 
-    private void achievement(MoveContext context, String achievement) {
+    /** Tells the app about an achievement, without a status: that would change the cards in play, see matchToCardsInPlay() */
+    void tellAchieved(String achievement) {
+        if (restoring || Game.tested) // the player already has it, or it would be too easy
+            return;
+        try {
+            sendWithAck(new Event(EType.ACHIEVEMENT).setString(achievement), EType.Success);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    void achievement(MoveContext context, String achievement) {
         MoveContext statusContext = curContext == null ? context : curContext;
         if (restoring || Game.tested) { // the player already has it, or it would be too easy
             matchToCardsInPlay(statusContext, playedCardsUi, playedCardsUiNew); // as in fullStatusPacket()
@@ -962,6 +974,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         return history;
     }
 
+    private AchievementChecks achievementChecks = new AchievementChecks(this);
     Player curPlayer = null;
     MoveContext curContext = null;
     boolean gameOver = false;
@@ -984,7 +997,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         }
 
         // First we check for achievements
-        checkForAchievements(context, event.getType());
+        achievementChecks.check(event);
 
         // Now we set up some variables that we need to send an event.
         boolean sendEvent = true;
@@ -1181,133 +1194,6 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     private boolean isPlayersTurn(GameEvent event) {
 		return event.context.game.getCurrentPlayer().equals(event.player);
 	}
-	private void checkForAchievements(MoveContext context, EventType eventType) {
-        if (eventType == EventType.GameOver) {
-            int provinces = 0;
-            int curses = 0;
-            for(Card c : getAllCards()) {
-                if(c.equals(Cards.province)) {
-                    provinces++;
-                }
-                if(c.equals(Cards.curse)) {
-                    curses++;
-                }
-            }
-            if(provinces == 8 && Game.players.length == 2) {
-                achievement(context, "2players8provinces");
-            }
-            if(provinces >= 10 && (Game.players.length == 3 || Game.players.length == 4)) {
-                achievement(context, "3or4players10provinces");
-            }
-            int vp = this.getVPs();
-            boolean won = Game.numPlayers > 1;
-            for(Player opp : context.game.getPlayersInTurnOrder()) {
-                if(opp != this && (opp.getVPs() > vp || opp.getVPs() == vp && opp.getTurnCount() < getTurnCount())) {
-                    won = false;
-                }
-            }
-            if(won && vp >= 100) {
-                achievement(context, "score100");
-                
-                // without Prosperity?
-                boolean prosperity = false;
-                if (context.game.isColonyInGame() || context.game.isPlatInGame()) {
-                    prosperity = true;
-                }
-                else {
-                    Card[] cards = context.getCardsInGame(GetCardsInGameOptions.Placeholders, false);
-                    for (Card card : cards) {
-                        if (Cards.isSupplyCard(card) && card.getExpansion() == Expansion.Prosperity) {
-                            prosperity = true;
-                            break;
-                        }
-                    }
-                }
-                if (!prosperity) {
-                    achievement(context, "score100withoutProsperity");
-                }
-            }
-            if(won && vp >= 500) {
-                achievement(context, "score500");
-            }
-            boolean beatBy50 = true;
-            boolean skunk = false;
-            boolean beatBy1 = false;
-            boolean equalVp = false;
-            for(Player opp : context.game.getPlayersInTurnOrder()) {
-                if(opp != this) {
-                    int oppVP = opp.getVPs();
-                    if(oppVP <= 0) {
-                        skunk = true;
-                    }
-                    if(vp == oppVP) {
-                        equalVp = true;
-                    }
-                    if(vp == oppVP + 1) {
-                        beatBy1 = true;
-                    }
-                    if(vp <= oppVP + 50) {
-                        beatBy50 = false;
-                    }
-                }
-            }
-            if(won && beatBy50) {
-                achievement(context, "score50more");
-            }
-            if(won && skunk) {
-                achievement(context, "skunk");
-            }
-            if(won && beatBy1 && !equalVp) {
-                achievement(context, "score1more");
-            }
-
-            if(won && !achievementSingleCardFailed) {
-                achievement(context, "singlecard");
-            }
-            if(won && curses == 13) {
-                achievement(context, "13curses");
-            }
-            // no cards left in the Supply
-            boolean allEmpty = true;
-            Card[] cards = context.getCardsInGame(GetCardsInGameOptions.Placeholders, true);
-            for (Card card : cards) {
-                if (Cards.isSupplyCard(card) && !context.game.isPileEmpty(card)) {
-                    allEmpty = false;
-                    break;
-                }
-            }
-            if(won && allEmpty) {
-                achievement(context, "allEmpty");
-            }
-
-        } else if (eventType == EventType.TurnEnd) {
-            if(context != null && context.getPlayer() == this && context.vpsGainedThisTurn > 30) {
-                achievement(context, "gainmorethan30inaturn");
-            }
-            if(context != null && context.getPlayer() == this) {
-                int tacticians = 0;
-                for (int i = 0; i < context.player.startTurnDurationEffects.size(); i++)
-                {
-                    if (context.player.startTurnDurationEffects.get(i).effect.equals(Cards.tactician))
-                        tacticians++;
-                }
-                if (tacticians >= 2)
-                    achievement(context, "2tacticians");
-            }
-        } else if (eventType == EventType.OverpayForCard) {
-            if (context != null && context.getPlayer() == this && context.overpayAmount >= 10) {
-                achievement(context, "overpayby10ormore");
-            }
-        } else if (eventType == EventType.GuildsTokenObtained) {
-            if (context != null && getGuildsCoinTokenCount() >= 50) {
-                achievement(context, "stockpile50tokens");
-            }
-        } else if (eventType == EventType.CardTrashed) {
-            if(context != null && context.getPlayer() == this && context.cardsTrashedThisTurn > 5) {
-                achievement(context, "trash5inaturn");
-            }
-        }
-    }
 
 
     @Override

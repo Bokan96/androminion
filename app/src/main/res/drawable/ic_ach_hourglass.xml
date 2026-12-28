@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An hourglass, for what happens over turns. In one colour, which AchievementsFragment sets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24" >
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5.5,2.5h13v2.2h-1.3c0,3.8 -1.6,5.8 -3.7,7.3c2.1,1.5 3.7,3.5 3.7,7.3h1.3v2.2h-13v-2.2h1.3c0,-3.8 1.6,-5.8 3.7,-7.3c-2.1,-1.5 -3.7,-3.5 -3.7,-7.3H5.5z" />
+</vector>

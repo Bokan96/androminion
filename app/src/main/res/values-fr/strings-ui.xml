@@ -27,6 +27,11 @@
     <string name="win_loss_empty">Vos parties terminées sont comptées ici.</string>
     <string name="achievements_count">%1$d sur %2$d</string>
     <string name="achievements_menu">Réussites</string>
+    <string name="achievements_general">Général</string>
+    <string name="achievements_show_all">Tout afficher</string>
+    <string name="achievements_show_unlocked">Obtenues seulement</string>
+    <string name="achievements_empty">Aucune réussite pour l\'instant. « Tout afficher » montre celles qui existent.</string>
+    <string name="achievements_done">Obtenue</string>
         <string-array name="reset_choices">
         <item>Réinitialiser statistiques</item>
         <item>Réinitialiser réussites</item>

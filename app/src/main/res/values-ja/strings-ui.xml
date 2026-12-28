@@ -26,6 +26,11 @@
     <string name="win_loss_empty">終了したゲームがここに記録されます。</string>
     <string name="achievements_count">%2$d個中%1$d個</string>
     <string name="achievements_menu">業績</string>
+    <string name="achievements_general">全般</string>
+    <string name="achievements_show_all">すべて表示</string>
+    <string name="achievements_show_unlocked">達成済みのみ</string>
+    <string name="achievements_empty">まだ達成したものはありません。「すべて表示」で一覧を見られます。</string>
+    <string name="achievements_done">達成済み</string>
         <string-array name="reset_choices">
         <item>統計のリセット</item>
         <item>業績のリセット</item>

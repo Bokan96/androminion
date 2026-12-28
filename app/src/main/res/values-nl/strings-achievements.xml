@@ -10,5 +10,48 @@
 	<string name="achievements_trash5inaturn">Vernietig meer dan 5 kaarten in 1 beurt</string>
 	<string name="achievements_gainmorethan30inaturn">Verkrijg meer dan 30 Overwinningspunten in 1 beurt</string>
 	<string name="achievements_win10inarow">Win 10 spellen achter elkaar</string>
-	
+
+	<string name="achievements_base_gardens">Win een spel met Tuinen die elk 4 of meer Overwinningspunten waard zijn</string>
+	<string name="achievements_base_thronerooms">Heb 3 Troonzalen in het spel</string>
+	<string name="achievements_base_moat">Weer in één spel 3 aanvallen af met Slotgracht</string>
+	<string name="achievements_intrigue_duke">Win een spel met Hertogen die elk 5 of meer Overwinningspunten waard zijn</string>
+	<string name="achievements_intrigue_conspirators">Heb 3 Samenzweerders in het spel</string>
+	<string name="achievements_intrigue_twotypes">Win een spel met 5 of meer Overwinningskaarten die ook een Actie of Geldkaart zijn</string>
+	<string name="achievements_seaside_treasuremap">Pak 4 Goud met Schatkaart</string>
+	<string name="achievements_seaside_durations">Heb 5 Duurkaarten in het spel</string>
+	<string name="achievements_seaside_island">Heb 6 kaarten op je Eilandmat</string>
+	<string name="achievements_alchemy_stone">Speel een Steen der Wijzen die 8 of meer Munten geeft</string>
+	<string name="achievements_alchemy_alchemists">Heb 4 Alchemisten in het spel</string>
+	<string name="achievements_alchemy_vineyard">Win een spel met Wijngaarden die elk 5 of meer Overwinningspunten waard zijn</string>
+	<string name="achievements_prosperity_colonies">Win een spel met 5 of meer Kolonies</string>
+	<string name="achievements_prosperity_vptokens">Verzamel 30 Overwinningsfiches</string>
+	<string name="achievements_prosperity_bank">Speel een Bank die 8 of meer Munten geeft</string>
+	<string name="achievements_cornucopia_fairgrounds">Win een spel met Kermisgronden die elk 6 of meer Overwinningspunten waard zijn</string>
+	<string name="achievements_cornucopia_prizes">Bezit 3 Prijzen</string>
+	<string name="achievements_cornucopia_hornofplenty">Pak een Provincie met Hoorn des overvloeds</string>
+	<string name="achievements_hinterlands_foolsgold">Speel 4 keer Goud van de dommen in één beurt</string>
+	<string name="achievements_hinterlands_silkroad">Win een spel met Zijderoutes die elk 4 of meer Overwinningspunten waard zijn</string>
+	<string name="achievements_hinterlands_highways">Heb 3 Snelwegen in het spel</string>
+	<string name="achievements_darkages_ruins">Win een spel met 5 of meer Ruïnes in je deck</string>
+	<string name="achievements_darkages_rats">Eindig een spel met 10 of meer Rats</string>
+	<string name="achievements_darkages_feodum">Win een spel met Feodums die elk 4 of meer Overwinningspunten waard zijn</string>
+	<string name="achievements_guilds_merchantguilds">Heb 3 Merchant Guilds in het spel</string>
+	<string name="achievements_guilds_butcher">Pak een Provincie met Butcher</string>
+	<string name="achievements_guilds_coffers">Win een spel met 15 of meer Coffers over</string>
+	<string name="achievements_adventures_champion">Speel een Champion</string>
+	<string name="achievements_adventures_teacher">Krijg een Teacher</string>
+	<string name="achievements_adventures_tavern">Heb 5 kaarten op je Taveernemat</string>
+	<string name="achievements_empires_castles">Win een spel met 5 of meer Kastelen</string>
+	<string name="achievements_empires_debt">Win een spel nadat je 10 of meer schuld tegelijk had</string>
+	<string name="achievements_empires_landmarks">Behaal 20 of meer Overwinningspunten met Landmarks</string>
+	<string name="achievements_nocturne_boons">Ontvang 3 Boons in één beurt</string>
+	<string name="achievements_nocturne_spirits">Bezit tegelijk een Ghost, een Imp en een Will-o\'-Wisp</string>
+	<string name="achievements_nocturne_miserable">Win een spel terwijl je Twice Miserable bent</string>
+	<string name="achievements_renaissance_villagers">Heb 10 Villagers</string>
+	<string name="achievements_renaissance_artifacts">Bezit 3 Artefacten tegelijk</string>
+	<string name="achievements_renaissance_projects">Win een spel met 2 Projecten</string>
+	<string name="achievements_menagerie_exile">Heb 8 kaarten op je Ballingschapmat</string>
+	<string name="achievements_menagerie_horses">Speel 5 Paarden in één beurt</string>
+	<string name="achievements_menagerie_ways">Gebruik 4 keer in één beurt een Way</string>
+
 </resources>

@@ -26,6 +26,11 @@
 	<string name="win_loss_empty">Hier werden deine beendeten Spiele gezählt.</string>
 	<string name="achievements_count">%1$d von %2$d</string>
 	<string name="achievements_menu">Erfolge</string>
+	<string name="achievements_general">Allgemein</string>
+	<string name="achievements_show_all">Alle zeigen</string>
+	<string name="achievements_show_unlocked">Nur erreichte</string>
+	<string name="achievements_empty">Noch nichts erreicht. „Alle zeigen“ listet auf, was es gibt.</string>
+	<string name="achievements_done">Erreicht</string>
 	<string-array name="reset_choices">
 		<item>Statistik zurücksetzten</item>
 		<item>Erfolge zurücksetzten</item>

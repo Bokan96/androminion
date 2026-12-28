@@ -27,6 +27,11 @@
     <string name="win_loss_empty">Your finished games are counted here.</string>
     <string name="achievements_count">%1$d of %2$d</string>
     <string name="achievements_menu">Achievements</string>
+    <string name="achievements_general">General</string>
+    <string name="achievements_show_all">Show all</string>
+    <string name="achievements_show_unlocked">Only unlocked</string>
+    <string name="achievements_empty">Nothing unlocked yet. \"Show all\" lists what there is.</string>
+    <string name="achievements_done">Unlocked</string>
         <string-array name="reset_choices">
         <item>Reset statistic</item>
         <item>Reset achievements</item>
@@ -54,6 +59,9 @@
 		* Native Village, Island, Tavern and Exile take up only one tile each <br>
 		* Philosopher\'s Stone, Bank and Fool\'s Gold show how many coins they give <br>
 		* Game over shows all cards at once; hold the graph to go back to a turn, shown left of your finger <br>
+		<b>Statistics</b> <br>
+		* 42 new achievements, three for each expansion, with icons <br>
+		* Achievements stay hidden until you unlock them, or tap Show all <br>
 		<b>Look</b> <br>
 		* Card pictures and a sharp logo in the main menu <br>
 		* Sharper pictures of the basic cards, Base, Intrigue, Seaside and Alchemy <br>

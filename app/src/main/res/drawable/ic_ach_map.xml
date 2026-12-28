@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A folded map, for travels and treasure. In one colour, which AchievementsFragment sets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24" >
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M3,5.5l5.7,-2.4v15.3L3,20.8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9.9,3.1l4.2,2.3v15.5l-4.2,-2.4z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15.3,5.5L21,3.1v15.3l-5.7,2.4z" />
+</vector>

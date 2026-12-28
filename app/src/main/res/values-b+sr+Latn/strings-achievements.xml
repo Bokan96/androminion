@@ -18,6 +18,48 @@
     <string name="achievements_2tacticians">Odigrajte dva Taktičara u istom potezu i svaki put odbacite bar jednu kartu</string>
     <string name="achievements_13curses">Pobedite sa tačno 13 Kletvi u špilu</string>
     <string name="achievements_allEmpty">Pobedite tako da u ponudi ne ostane nijedna karta</string>
-    
+
+    <string name="achievements_base_gardens">Pobedite sa Vrtovima koji vrede po 4 ili više bodova</string>
+    <string name="achievements_base_thronerooms">Imajte 3 Prestone dvorane u igri</string>
+    <string name="achievements_base_moat">Odbijte 3 Napada Šancem u jednoj partiji</string>
+    <string name="achievements_intrigue_duke">Pobedite sa Vojvodama koji vrede po 5 ili više bodova</string>
+    <string name="achievements_intrigue_conspirators">Imajte 3 Zaverenika u igri</string>
+    <string name="achievements_intrigue_twotypes">Pobedite sa 5 ili više Pobedonosnih karata koje su i Akcije ili Blaga</string>
+    <string name="achievements_seaside_treasuremap">Uzmite 4 Zlatnika pomoću Mape blaga</string>
+    <string name="achievements_seaside_durations">Imajte 5 karata Trajanja u igri</string>
+    <string name="achievements_seaside_island">Imajte 6 karata na podlozi Ostrva</string>
+    <string name="achievements_alchemy_stone">Odigrajte Kamen mudrosti koji daje 8 ili više novčića</string>
+    <string name="achievements_alchemy_alchemists">Imajte 4 Alhemičara u igri</string>
+    <string name="achievements_alchemy_vineyard">Pobedite sa Vinogradima koji vrede po 5 ili više bodova</string>
+    <string name="achievements_prosperity_colonies">Pobedite sa 5 ili više Kolonija</string>
+    <string name="achievements_prosperity_vptokens">Sakupite 30 pobedonosnih žetona</string>
+    <string name="achievements_prosperity_bank">Odigrajte Banku koja daje 8 ili više novčića</string>
+    <string name="achievements_cornucopia_fairgrounds">Pobedite sa Vašarištima koja vrede po 6 ili više bodova</string>
+    <string name="achievements_cornucopia_prizes">Imajte 3 Nagrade</string>
+    <string name="achievements_cornucopia_hornofplenty">Uzmite Provinciju pomoću Roga izobilja</string>
+    <string name="achievements_hinterlands_foolsgold">Odigrajte 4 Budalina zlata u jednom potezu</string>
+    <string name="achievements_hinterlands_silkroad">Pobedite sa Putevima svile koji vrede po 4 ili više bodova</string>
+    <string name="achievements_hinterlands_highways">Imajte 3 Glavna puta u igri</string>
+    <string name="achievements_darkages_ruins">Pobedite sa 5 ili više Ruševina u špilu</string>
+    <string name="achievements_darkages_rats">Završite partiju sa 10 ili više Pacova</string>
+    <string name="achievements_darkages_feodum">Pobedite sa Feudima koji vrede po 4 ili više bodova</string>
+    <string name="achievements_guilds_merchantguilds">Imajte 3 Esnafa u igri</string>
+    <string name="achievements_guilds_butcher">Uzmite Provinciju pomoću Mesara</string>
+    <string name="achievements_guilds_coffers">Pobedite sa 15 ili više preostalih žetona u Škrinji</string>
+    <string name="achievements_adventures_champion">Odigrajte Šampiona</string>
+    <string name="achievements_adventures_teacher">Dođite do Učitelja</string>
+    <string name="achievements_adventures_tavern">Imajte 5 karata na podlozi Krčme</string>
+    <string name="achievements_empires_castles">Pobedite sa 5 ili više Zamkova</string>
+    <string name="achievements_empires_debt">Pobedite iako ste u jednom trenutku imali dug od 10 ili više</string>
+    <string name="achievements_empires_landmarks">Osvojite 20 ili više bodova od Znamenitosti</string>
+    <string name="achievements_nocturne_boons">Primite 3 Blagodeti u jednom potezu</string>
+    <string name="achievements_nocturne_spirits">Imajte istovremeno Duha, Đavolka i Lutajući plamen</string>
+    <string name="achievements_nocturne_miserable">Pobedite iako ste Dvaput bedni</string>
+    <string name="achievements_renaissance_villagers">Imajte 10 Seljana</string>
+    <string name="achievements_renaissance_artifacts">Imajte 3 Artefakta istovremeno</string>
+    <string name="achievements_renaissance_projects">Pobedite sa 2 Projekta</string>
+    <string name="achievements_menagerie_exile">Imajte 8 karata na podlozi Progonstva</string>
+    <string name="achievements_menagerie_horses">Odigrajte 5 Konja u jednom potezu</string>
+    <string name="achievements_menagerie_ways">Iskoristite Puteve 4 puta u jednom potezu</string>
 
 </resources>

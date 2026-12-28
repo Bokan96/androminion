@@ -18,6 +18,48 @@
     <string name="achievements_2tacticians">Jouer deux Tacticiens dans le même tour, en défausant au moins une carte à chaque fois</string>
     <string name="achievements_13curses">Gagner une partie avec exactement 13 Malédictions dans votre deck</string>
     <string name="achievements_allEmpty">Gagner une partie en ne laissant aucune carte dans chacune des piles de la réserve</string>
-    
+
+    <string name="achievements_base_gardens">Gagner une partie avec des Jardins valant chacun 4 PV ou plus</string>
+    <string name="achievements_base_thronerooms">Avoir 3 Salles du Trône en jeu</string>
+    <string name="achievements_base_moat">Bloquer 3 attaques avec Douves en une partie</string>
+    <string name="achievements_intrigue_duke">Gagner une partie avec des Ducs valant chacun 5 PV ou plus</string>
+    <string name="achievements_intrigue_conspirators">Avoir 3 Conspirateurs en jeu</string>
+    <string name="achievements_intrigue_twotypes">Gagner une partie avec 5 cartes Victoire ou plus qui sont aussi des Actions ou des Trésors</string>
+    <string name="achievements_seaside_treasuremap">Recevoir 4 Ors avec Carte aux Trésors</string>
+    <string name="achievements_seaside_durations">Avoir 5 cartes Durée en jeu</string>
+    <string name="achievements_seaside_island">Avoir 6 cartes sur votre plateau Île</string>
+    <string name="achievements_alchemy_stone">Jouer une Pierre Philosophale qui donne 8 Pièces ou plus</string>
+    <string name="achievements_alchemy_alchemists">Avoir 4 Alchimistes en jeu</string>
+    <string name="achievements_alchemy_vineyard">Gagner une partie avec des Vignobles valant chacun 5 PV ou plus</string>
+    <string name="achievements_prosperity_colonies">Gagner une partie avec 5 Colonies ou plus</string>
+    <string name="achievements_prosperity_vptokens">Accumuler 30 jetons Victoire</string>
+    <string name="achievements_prosperity_bank">Jouer une Banque qui donne 8 Pièces ou plus</string>
+    <string name="achievements_cornucopia_fairgrounds">Gagner une partie avec des Champs de Foire valant chacun 6 PV ou plus</string>
+    <string name="achievements_cornucopia_prizes">Posséder 3 Prix</string>
+    <string name="achievements_cornucopia_hornofplenty">Recevoir une Province avec Corne d\'Abondance</string>
+    <string name="achievements_hinterlands_foolsgold">Jouer 4 Ors des Fous en un tour</string>
+    <string name="achievements_hinterlands_silkroad">Gagner une partie avec des Routes de la Soie valant chacune 4 PV ou plus</string>
+    <string name="achievements_hinterlands_highways">Avoir 3 Routes en jeu</string>
+    <string name="achievements_darkages_ruins">Gagner une partie avec 5 Ruines ou plus dans votre deck</string>
+    <string name="achievements_darkages_rats">Finir une partie avec 10 Rats ou plus</string>
+    <string name="achievements_darkages_feodum">Gagner une partie avec des Fiefs valant chacun 4 PV ou plus</string>
+    <string name="achievements_guilds_merchantguilds">Avoir 3 Guildes des Marchands en jeu</string>
+    <string name="achievements_guilds_butcher">Recevoir une Province avec Boucher</string>
+    <string name="achievements_guilds_coffers">Gagner une partie avec 15 Coffres restants ou plus</string>
+    <string name="achievements_adventures_champion">Jouer une Championne</string>
+    <string name="achievements_adventures_teacher">Obtenir un Maître</string>
+    <string name="achievements_adventures_tavern">Avoir 5 cartes sur votre plateau Taverne</string>
+    <string name="achievements_empires_castles">Gagner une partie avec 5 Châteaux ou plus</string>
+    <string name="achievements_empires_debt">Gagner une partie après avoir eu 10 Dettes ou plus à la fois</string>
+    <string name="achievements_empires_landmarks">Marquer 20 PV ou plus grâce aux Jalons</string>
+    <string name="achievements_nocturne_boons">Recevoir 3 Aubaines en un tour</string>
+    <string name="achievements_nocturne_spirits">Posséder à la fois un Fantôme, un Farfadet et un Feu Follet</string>
+    <string name="achievements_nocturne_miserable">Gagner une partie En grande détresse</string>
+    <string name="achievements_renaissance_villagers">Avoir 10 Villageois</string>
+    <string name="achievements_renaissance_artifacts">Posséder 3 Artéfacts en même temps</string>
+    <string name="achievements_renaissance_projects">Gagner une partie avec 2 Projets</string>
+    <string name="achievements_menagerie_exile">Avoir 8 cartes sur votre plateau Exil</string>
+    <string name="achievements_menagerie_horses">Jouer 5 Chevaux en un tour</string>
+    <string name="achievements_menagerie_ways">Utiliser des Voies 4 fois en un tour</string>
 
 </resources>

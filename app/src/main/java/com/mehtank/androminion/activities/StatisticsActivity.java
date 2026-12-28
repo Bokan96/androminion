@@ -18,6 +18,7 @@ import com.google.android.material.tabs.TabLayoutMediator;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.AchievementsFragment;
 import com.mehtank.androminion.fragments.WinlossFragment;
+import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.compat.TabInfo;
@@ -37,6 +38,7 @@ public class StatisticsActivity extends AppCompatActivity {
         ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
         super.onCreate(savedInstanceState);
+        Strings.initContext(this); // for the names of cards and expansions
         setContentView(R.layout.activity_tabs);
 
         ActionBar bar = getSupportActionBar();

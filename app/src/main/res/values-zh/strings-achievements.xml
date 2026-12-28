@@ -18,6 +18,48 @@
     <string name="achievements_2tacticians">在同一轮打出两张&lt;战略家&gt;，并且每次弃掉至少一张卡</string>
     <string name="achievements_13curses">在拥有恰好十三张&lt;诅咒&gt;的情况下赢得游戏</string>
     <string name="achievements_allEmpty">在所有补给堆全空的情况下赢得游戏</string>
-    
+
+    <string name="achievements_base_gardens">赢得游戏，且每张&lt;花园&gt;至少值4分</string>
+    <string name="achievements_base_thronerooms">场上有三张&lt;王座室&gt;</string>
+    <string name="achievements_base_moat">在一局游戏中用&lt;护城河&gt;抵挡三次攻击</string>
+    <string name="achievements_intrigue_duke">赢得游戏，且每张&lt;公爵&gt;至少值5分</string>
+    <string name="achievements_intrigue_conspirators">场上有三张&lt;同谋&gt;</string>
+    <string name="achievements_intrigue_twotypes">拥有五张以上同时是动作或宝藏的分数卡并赢得游戏</string>
+    <string name="achievements_seaside_treasuremap">用&lt;宝藏图&gt;获得四张&lt;黄金&gt;</string>
+    <string name="achievements_seaside_durations">场上有五张持续卡</string>
+    <string name="achievements_seaside_island">&lt;孤岛&gt;板块上有六张卡</string>
+    <string name="achievements_alchemy_stone">打出一张至少提供8资金的&lt;贤者之石&gt;</string>
+    <string name="achievements_alchemy_alchemists">场上有四张&lt;炼金术师&gt;</string>
+    <string name="achievements_alchemy_vineyard">赢得游戏，且每张&lt;酒庄&gt;至少值5分</string>
+    <string name="achievements_prosperity_colonies">拥有五张以上&lt;殖民地&gt;并赢得游戏</string>
+    <string name="achievements_prosperity_vptokens">收集30个分数指示物</string>
+    <string name="achievements_prosperity_bank">打出一张至少提供8资金的&lt;银行&gt;</string>
+    <string name="achievements_cornucopia_fairgrounds">赢得游戏，且每张&lt;露天集市&gt;至少值6分</string>
+    <string name="achievements_cornucopia_prizes">拥有三张奖品</string>
+    <string name="achievements_cornucopia_hornofplenty">用&lt;丰饶号角&gt;获得一张&lt;行省&gt;</string>
+    <string name="achievements_hinterlands_foolsgold">在一回合中打出四张&lt;愚人金&gt;</string>
+    <string name="achievements_hinterlands_silkroad">赢得游戏，且每张&lt;丝绸之路&gt;至少值4分</string>
+    <string name="achievements_hinterlands_highways">场上有三张&lt;公路&gt;</string>
+    <string name="achievements_darkages_ruins">牌组中有五张以上废墟并赢得游戏</string>
+    <string name="achievements_darkages_rats">游戏结束时拥有十张以上&lt;老鼠&gt;</string>
+    <string name="achievements_darkages_feodum">赢得游戏，且每张&lt;封地&gt;至少值4分</string>
+    <string name="achievements_guilds_merchantguilds">场上有三张&lt;商会&gt;</string>
+    <string name="achievements_guilds_butcher">用&lt;屠夫&gt;获得一张&lt;行省&gt;</string>
+    <string name="achievements_guilds_coffers">剩余15个以上资金指示物并赢得游戏</string>
+    <string name="achievements_adventures_champion">打出一张&lt;捍卫者&gt;</string>
+    <string name="achievements_adventures_teacher">得到一张&lt;导师&gt;</string>
+    <string name="achievements_adventures_tavern">旅店板块上有五张卡</string>
+    <string name="achievements_empires_castles">拥有五张以上城堡并赢得游戏</string>
+    <string name="achievements_empires_debt">曾一次背负10以上负债并赢得游戏</string>
+    <string name="achievements_empires_landmarks">从地标获得20分以上</string>
+    <string name="achievements_nocturne_boons">在一回合中得到三个祝福</string>
+    <string name="achievements_nocturne_spirits">同时拥有&lt;鬼灵&gt;、&lt;小鬼&gt;和&lt;鬼火&gt;</string>
+    <string name="achievements_nocturne_miserable">在&lt;双重悲惨&gt;状态下赢得游戏</string>
+    <string name="achievements_renaissance_villagers">拥有10个村民指示物</string>
+    <string name="achievements_renaissance_artifacts">同时拥有三个神器</string>
+    <string name="achievements_renaissance_projects">拥有两个项目并赢得游戏</string>
+    <string name="achievements_menagerie_exile">放逐板块上有八张卡</string>
+    <string name="achievements_menagerie_horses">在一回合中打出五张马</string>
+    <string name="achievements_menagerie_ways">在一回合中使用四次道</string>
 
 </resources>

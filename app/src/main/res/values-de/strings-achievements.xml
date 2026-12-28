@@ -19,5 +19,47 @@
 	<string name="achievements_13curses">Gewinne ein Spiel mit genau 13 Flüchen in deinem Deck</string>
 	<string name="achievements_allEmpty">Gewinne ein Spiel, bei dem alle Stapel des Vorrats leer sind</string>
 
+	<string name="achievements_base_gardens">Gewinne ein Spiel mit Gärten, die je mindestens 4 Siegpunkte wert sind</string>
+	<string name="achievements_base_thronerooms">Habe 3 Thronsäle im Spiel</string>
+	<string name="achievements_base_moat">Wehre in einem Spiel 3 Angriffe mit Burggraben ab</string>
+	<string name="achievements_intrigue_duke">Gewinne ein Spiel mit Herzögen, die je mindestens 5 Siegpunkte wert sind</string>
+	<string name="achievements_intrigue_conspirators">Habe 3 Verschwörer im Spiel</string>
+	<string name="achievements_intrigue_twotypes">Gewinne ein Spiel mit mindestens 5 Punktekarten, die auch Aktionen oder Geldkarten sind</string>
+	<string name="achievements_seaside_treasuremap">Nimm mit Schatzkarte 4 Gold</string>
+	<string name="achievements_seaside_durations">Habe 5 Dauerkarten im Spiel</string>
+	<string name="achievements_seaside_island">Habe 6 Karten auf deinem Insel-Tableau</string>
+	<string name="achievements_alchemy_stone">Spiele einen Stein der Weisen, der mindestens 8 Geld bringt</string>
+	<string name="achievements_alchemy_alchemists">Habe 4 Alchemisten im Spiel</string>
+	<string name="achievements_alchemy_vineyard">Gewinne ein Spiel mit Weinbergen, die je mindestens 5 Siegpunkte wert sind</string>
+	<string name="achievements_prosperity_colonies">Gewinne ein Spiel mit mindestens 5 Kolonien</string>
+	<string name="achievements_prosperity_vptokens">Sammle 30 Punktemarker</string>
+	<string name="achievements_prosperity_bank">Spiele eine Bank, die mindestens 8 Geld bringt</string>
+	<string name="achievements_cornucopia_fairgrounds">Gewinne ein Spiel mit Festplätzen, die je mindestens 6 Siegpunkte wert sind</string>
+	<string name="achievements_cornucopia_prizes">Besitze 3 Preise</string>
+	<string name="achievements_cornucopia_hornofplenty">Nimm mit Füllhorn eine Provinz</string>
+	<string name="achievements_hinterlands_foolsgold">Spiele 4 Katzengold in einem Zug</string>
+	<string name="achievements_hinterlands_silkroad">Gewinne ein Spiel mit Seidenstraßen, die je mindestens 4 Siegpunkte wert sind</string>
+	<string name="achievements_hinterlands_highways">Habe 3 Fernstraßen im Spiel</string>
+	<string name="achievements_darkages_ruins">Gewinne ein Spiel mit mindestens 5 Ruinen in deinem Deck</string>
+	<string name="achievements_darkages_rats">Beende ein Spiel mit mindestens 10 Ratten</string>
+	<string name="achievements_darkages_feodum">Gewinne ein Spiel mit Lehen, die je mindestens 4 Siegpunkte wert sind</string>
+	<string name="achievements_guilds_merchantguilds">Habe 3 Kaufmannsgilden im Spiel</string>
+	<string name="achievements_guilds_butcher">Nimm mit Metzger eine Provinz</string>
+	<string name="achievements_guilds_coffers">Gewinne ein Spiel mit mindestens 15 übrigen Münzen</string>
+	<string name="achievements_adventures_champion">Spiele einen Champion</string>
+	<string name="achievements_adventures_teacher">Erhalte einen Lehrer</string>
+	<string name="achievements_adventures_tavern">Habe 5 Karten auf deinem Wirtshaus-Tableau</string>
+	<string name="achievements_empires_castles">Gewinne ein Spiel mit mindestens 5 Schlössern</string>
+	<string name="achievements_empires_debt">Gewinne ein Spiel, in dem du mindestens 10 Schulden auf einmal hattest</string>
+	<string name="achievements_empires_landmarks">Erziele mindestens 20 Siegpunkte durch Landmarken</string>
+	<string name="achievements_nocturne_boons">Empfange 3 Gaben in einem Zug</string>
+	<string name="achievements_nocturne_spirits">Besitze gleichzeitig Geist, Teufelchen und Irrlicht</string>
+	<string name="achievements_nocturne_miserable">Gewinne ein Spiel, obwohl du Doppelt Elendig bist</string>
+	<string name="achievements_renaissance_villagers">Habe 10 Dorfbewohner</string>
+	<string name="achievements_renaissance_artifacts">Besitze 3 Artefakte gleichzeitig</string>
+	<string name="achievements_renaissance_projects">Gewinne ein Spiel mit 2 Projekten</string>
+	<string name="achievements_menagerie_exile">Habe 8 Karten auf deinem Exil-Tableau</string>
+	<string name="achievements_menagerie_horses">Spiele 5 Pferde in einem Zug</string>
+	<string name="achievements_menagerie_ways">Nutze 4-mal in einem Zug einen Weg</string>
 
 </resources>

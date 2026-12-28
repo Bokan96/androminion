@@ -26,6 +26,11 @@
     <string name="win_loss_empty">已完成的对局会在此统计。</string>
     <string name="achievements_count">%1$d/%2$d</string>
     <string name="achievements_menu">成就</string>
+    <string name="achievements_general">通用</string>
+    <string name="achievements_show_all">显示全部</string>
+    <string name="achievements_show_unlocked">仅显示已达成</string>
+    <string name="achievements_empty">尚未达成任何成就。点击“显示全部”查看所有成就。</string>
+    <string name="achievements_done">已达成</string>
         <string-array name="reset_choices">
         <item>重置统计数据</item>
         <item>重置成就</item>

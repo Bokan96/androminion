@@ -64,6 +64,11 @@
         <string name="about_menu">О программе</string>
         <string name="exit_menu">Выход</string>
         <string name="achievements_menu">Достижения</string>
+        <string name="achievements_general">Общие</string>
+        <string name="achievements_show_all">Показать все</string>
+        <string name="achievements_show_unlocked">Только полученные</string>
+        <string name="achievements_empty">Пока ничего не получено. «Показать все» покажет, что есть.</string>
+        <string name="achievements_done">Получено</string>
 	<string name="win_loss_menu">Рекорды Побед/Пораж.</string>
 	<string name="win_loss_games">Победы: %1$d из %2$d</string>
 	<string name="win_loss_streak">подряд: %1$d</string>

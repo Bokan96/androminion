@@ -10,5 +10,48 @@
 	<string name="achievements_trash5inaturn">1ターンに6枚以上廃棄する</string>
 	<string name="achievements_gainmorethan30inaturn">1ターンに30勝利点以上得る</string>
 	<string name="achievements_win10inarow">10連勝する</string>
-    
+
+	<string name="achievements_base_gardens">1枚4勝利点以上の庭園を持って勝つ</string>
+	<string name="achievements_base_thronerooms">玉座の間を3枚場に出す</string>
+	<string name="achievements_base_moat">1ゲーム中に堀でアタックを3回防ぐ</string>
+	<string name="achievements_intrigue_duke">1枚5勝利点以上の公爵を持って勝つ</string>
+	<string name="achievements_intrigue_conspirators">共謀者を3枚場に出す</string>
+	<string name="achievements_intrigue_twotypes">アクションか財宝でもある勝利点カードを5枚以上持って勝つ</string>
+	<string name="achievements_seaside_treasuremap">宝の地図で金貨を4枚獲得する</string>
+	<string name="achievements_seaside_durations">持続カードを5枚場に出す</string>
+	<string name="achievements_seaside_island">島マットにカードを6枚置く</string>
+	<string name="achievements_alchemy_stone">8コイン以上になる賢者の石を使う</string>
+	<string name="achievements_alchemy_alchemists">錬金術師を4枚場に出す</string>
+	<string name="achievements_alchemy_vineyard">1枚5勝利点以上のブドウ園を持って勝つ</string>
+	<string name="achievements_prosperity_colonies">植民地を5枚以上持って勝つ</string>
+	<string name="achievements_prosperity_vptokens">勝利点トークンを30個集める</string>
+	<string name="achievements_prosperity_bank">8コイン以上になる銀行を使う</string>
+	<string name="achievements_cornucopia_fairgrounds">1枚6勝利点以上の品評会を持って勝つ</string>
+	<string name="achievements_cornucopia_prizes">褒賞カードを3枚持つ</string>
+	<string name="achievements_cornucopia_hornofplenty">豊穣の角笛で属州を獲得する</string>
+	<string name="achievements_hinterlands_foolsgold">1ターンに愚者の黄金を4枚使う</string>
+	<string name="achievements_hinterlands_silkroad">1枚4勝利点以上のシルクロードを持って勝つ</string>
+	<string name="achievements_hinterlands_highways">街道を3枚場に出す</string>
+	<string name="achievements_darkages_ruins">廃墟を5枚以上デッキに入れて勝つ</string>
+	<string name="achievements_darkages_rats">ネズミを10枚以上持ってゲームを終える</string>
+	<string name="achievements_darkages_feodum">1枚4勝利点以上の封土を持って勝つ</string>
+	<string name="achievements_guilds_merchantguilds">Merchant Guildを3枚場に出す</string>
+	<string name="achievements_guilds_butcher">Butcherで属州を獲得する</string>
+	<string name="achievements_guilds_coffers">財源を15以上残して勝つ</string>
+	<string name="achievements_adventures_champion">Championを使う</string>
+	<string name="achievements_adventures_teacher">Teacherを手に入れる</string>
+	<string name="achievements_adventures_tavern">酒場マットにカードを5枚置く</string>
+	<string name="achievements_empires_castles">城を5枚以上持って勝つ</string>
+	<string name="achievements_empires_debt">一度に10以上の負債を負ったゲームで勝つ</string>
+	<string name="achievements_empires_landmarks">ランドマークで20勝利点以上を得る</string>
+	<string name="achievements_nocturne_boons">1ターンに祝福を3つ受ける</string>
+	<string name="achievements_nocturne_spirits">Ghost、Imp、Will-o\'-Wispを同時に持つ</string>
+	<string name="achievements_nocturne_miserable">Twice Miserableの状態で勝つ</string>
+	<string name="achievements_renaissance_villagers">村人を10持つ</string>
+	<string name="achievements_renaissance_artifacts">アーティファクトを同時に3つ持つ</string>
+	<string name="achievements_renaissance_projects">プロジェクトを2つ持って勝つ</string>
+	<string name="achievements_menagerie_exile">追放マットにカードを8枚置く</string>
+	<string name="achievements_menagerie_horses">1ターンに馬を5枚使う</string>
+	<string name="achievements_menagerie_ways">1ターンに習性を4回使う</string>
+
 </resources>

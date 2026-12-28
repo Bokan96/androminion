@@ -18,5 +18,48 @@
 	<string name="achievements_2tacticians">Jugar 2 cartas de Estratega en el mismo turno, descartando al menos una carta cada vez.</string>
 	<string name="achievements_13curses">Ganar una partida con exactamente 13 cartas de Maldición en tu mazo</string>
 	<string name="achievements_allEmpty">Ganar una partida en la que ninguna carta se queda en el Suministro.</string>
-	
+
+	<string name="achievements_base_gardens">Ganar una partida con Jardines que valgan 4 o más PV cada uno</string>
+	<string name="achievements_base_thronerooms">Tener 3 Salones del trono en juego</string>
+	<string name="achievements_base_moat">Bloquear 3 ataques con Foso en una partida</string>
+	<string name="achievements_intrigue_duke">Ganar una partida con Duques que valgan 5 o más PV cada uno</string>
+	<string name="achievements_intrigue_conspirators">Tener 3 Conspiradores en juego</string>
+	<string name="achievements_intrigue_twotypes">Ganar una partida con 5 o más cartas de Victoria que también sean de Acción o de Tesoro</string>
+	<string name="achievements_seaside_treasuremap">Ganar 4 Oros con Mapa del Tesoro</string>
+	<string name="achievements_seaside_durations">Tener 5 cartas de Duración en juego</string>
+	<string name="achievements_seaside_island">Tener 6 cartas en tu tablero de Isla</string>
+	<string name="achievements_alchemy_stone">Jugar una Piedra Filosofal que dé 8 o más Monedas</string>
+	<string name="achievements_alchemy_alchemists">Tener 4 Alquimistas en juego</string>
+	<string name="achievements_alchemy_vineyard">Ganar una partida con Viñedos que valgan 5 o más PV cada uno</string>
+	<string name="achievements_prosperity_colonies">Ganar una partida con 5 o más Colonias</string>
+	<string name="achievements_prosperity_vptokens">Reunir 30 marcadores de PV</string>
+	<string name="achievements_prosperity_bank">Jugar un Banco que dé 8 o más Monedas</string>
+	<string name="achievements_cornucopia_fairgrounds">Ganar una partida con Recintos Feriales que valgan 6 o más PV cada uno</string>
+	<string name="achievements_cornucopia_prizes">Tener 3 Premios</string>
+	<string name="achievements_cornucopia_hornofplenty">Ganar una Provincia con Cornucopia</string>
+	<string name="achievements_hinterlands_foolsgold">Jugar 4 Oros Falsos en un turno</string>
+	<string name="achievements_hinterlands_silkroad">Ganar una partida con Rutas de la Seda que valgan 4 o más PV cada una</string>
+	<string name="achievements_hinterlands_highways">Tener 3 Carreteras en juego</string>
+	<string name="achievements_darkages_ruins">Ganar una partida con 5 o más Ruinas en tu mazo</string>
+	<string name="achievements_darkages_rats">Terminar una partida con 10 o más Ratas</string>
+	<string name="achievements_darkages_feodum">Ganar una partida con Feudos que valgan 4 o más PV cada uno</string>
+	<string name="achievements_guilds_merchantguilds">Tener 3 Gremios Mercantiles en juego</string>
+	<string name="achievements_guilds_butcher">Ganar una Provincia con Carnicero</string>
+	<string name="achievements_guilds_coffers">Ganar una partida con 15 o más Cofres sin usar</string>
+	<string name="achievements_adventures_champion">Jugar un Campeón</string>
+	<string name="achievements_adventures_teacher">Conseguir un Maestro</string>
+	<string name="achievements_adventures_tavern">Tener 5 cartas en tu tablero de Taberna</string>
+	<string name="achievements_empires_castles">Ganar una partida con 5 o más Castillos</string>
+	<string name="achievements_empires_debt">Ganar una partida tras haber debido 10 o más de Deuda a la vez</string>
+	<string name="achievements_empires_landmarks">Conseguir 20 o más PV con Marcas</string>
+	<string name="achievements_nocturne_boons">Recibir 3 Favores en un turno</string>
+	<string name="achievements_nocturne_spirits">Tener a la vez un Fantasma, un Diablillo y un Fuego Fatuo</string>
+	<string name="achievements_nocturne_miserable">Ganar una partida estando Miserable Otra Vez</string>
+	<string name="achievements_renaissance_villagers">Tener 10 Aldeanos</string>
+	<string name="achievements_renaissance_artifacts">Tener 3 Artefactos a la vez</string>
+	<string name="achievements_renaissance_projects">Ganar una partida con 2 Proyectos</string>
+	<string name="achievements_menagerie_exile">Tener 8 cartas en tu tablero de Exilio</string>
+	<string name="achievements_menagerie_horses">Jugar 5 Caballos en un turno</string>
+	<string name="achievements_menagerie_ways">Usar Caminos 4 veces en un turno</string>
+
 </resources>
