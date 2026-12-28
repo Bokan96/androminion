@@ -122,6 +122,8 @@
 	<string name="moving_cards_pref_summary">Cards glide between your hand, the table, your deck and the trash</string>
 	<string name="wiggle_actions_pref_title">Wiggling Actions</string>
 	<string name="wiggle_actions_pref_summary">A short wiggle when an Action card is played</string>
+	<string name="font_pref_title">Font</string>
+	<string name="font_standard">Standard</string>
 	<string name="settings_cards">Cards</string>
 	<string name="style_options_title">Options for %1$s</string>
 	<string name="minimal_icons_pref_title">Card icons</string>

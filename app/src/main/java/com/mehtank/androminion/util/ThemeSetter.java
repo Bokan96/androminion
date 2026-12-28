@@ -29,23 +29,33 @@ public class ThemeSetter {
 		}
 	};
 
+	/** The value of the setting "font" for the fonts that look like the ones on the cards */
+	private static final String DOMINION_FONT = "dominion";
+
 	/**
-	 * Sets the theme of the passed Context to the theme chosen in the settings.
+	 * Sets the theme of the passed Context to the theme and the font chosen in the settings.
 	 *
 	 * @param context
 	 *            The theme of this Context will be changed.
 	 */
 	public static void setTheme(Context context) {
-		String name = PreferenceManager.getDefaultSharedPreferences(context).getString("theme", "androminion-dark");
+		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+		String name = prefs.getString("theme", "androminion-dark");
 		Integer theme = THEMES.get(THEMES.containsKey(name) ? name : "androminion-dark");
-		context.setTheme(theme);
-		context.getApplicationContext().setTheme(theme);
+		Context application = context.getApplicationContext();
+		application.setTheme(theme);
+		// Always the standard font: the application lives on when the player goes back to it, and the other one would stay
+		application.getTheme().applyStyle(R.style.Font_Standard, true);
+		if (context != application) {
+			context.setTheme(theme);
+			context.getTheme().applyStyle(DOMINION_FONT.equals(prefs.getString("font", "")) ? R.style.Font_Dominion : R.style.Font_Standard, true);
+		}
 	}
 
-	/** @return changes when a screen has to be built again, because the theme or the language is another one */
+	/** @return changes when a screen has to be built again, because the theme, the font or the language is another one */
 	public static String getAppearance(Context context) {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-		return prefs.getString("theme", "") + prefs.getString("userlang", "");
+		return prefs.getString("theme", "") + prefs.getString("font", "") + prefs.getString("userlang", "");
 	}
 
 	public static void setLanguage(Context context) {

@@ -4,7 +4,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import android.content.Context;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Html;
 import android.text.SpannableStringBuilder;
@@ -25,6 +24,7 @@ import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.Fonts;
 
 /** What's new, one version below the other. A tap on a version opens or closes its list; the newest is open. */
 public class WhatsnewFragment extends Fragment {
@@ -75,7 +75,7 @@ public class WhatsnewFragment extends Fragment {
 		name.setText(trim(Html.fromHtml(title)));
 		name.setTextColor(color(context, R.attr.accentColor));
 		name.setTextSize(17);
-		name.setTypeface(Typeface.DEFAULT_BOLD);
+		name.setTypeface(Fonts.getHeading(context, true));
 		header.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 		final TextView arrow = new TextView(context);
 		arrow.setTextColor(color(context, R.attr.tableMutedTextColor));

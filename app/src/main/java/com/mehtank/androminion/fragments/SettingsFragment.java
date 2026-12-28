@@ -74,7 +74,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         addFlags();
 
         // The screen that is open has to change, too
-        for (String key : new String[] { "theme", "userlang" }) {
+        for (String key : new String[] { "theme", "font", "userlang" }) {
             Preference preference = findPreference(key);
             if (preference != null) {
                 preference.setOnPreferenceChangeListener((p, value) -> {

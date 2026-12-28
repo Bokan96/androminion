@@ -7,7 +7,6 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Outline;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -23,6 +22,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.Fonts;
 import com.vdom.comms.MyCard;
 
 /**
@@ -107,7 +107,9 @@ class CardPreview extends Dialog {
         int textColor = image != null ? LIGHT_TEXT : CardView.getThemeColor(context, R.attr.tableTextColor);
         int mutedColor = image != null ? LIGHT_MUTED_TEXT : CardView.getThemeColor(context, R.attr.tableMutedTextColor);
         addText(texts, name, 20, textColor, true);
-        addText(texts, type, 14, mutedColor, false);
+        TextView typeView = addText(texts, type, 14, mutedColor, false);
+        if (typeView != null)
+            typeView.setTypeface(Fonts.getHeading(context, false));
         addText(texts, text, 16, textColor, false);
         if (link != null) {
             TextView view = addText(texts, context.getString(R.string.card_more_info), 16,
@@ -133,7 +135,7 @@ class CardPreview extends Dialog {
         view.setMaxWidth(dp(MAX_TEXT_DP));
         view.setLineSpacing(0, 1.1f);
         if (bold)
-            view.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            view.setTypeface(Fonts.getTitle(context));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         if (parent.getChildCount() > 0)
             lp.topMargin = dp(parent.getChildAt(0) instanceof ImageView && parent.getChildCount() == 1 ? 16 : 8);

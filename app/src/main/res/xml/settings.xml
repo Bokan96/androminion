@@ -42,6 +42,14 @@
             android:entries="@array/theme_names"
             android:entryValues="@array/theme_keys"
             android:defaultValue="@string/pref_theme_default" />
+        <!-- See util/ThemeSetter.java -->
+        <ListPreference
+            android:key="font"
+            android:title="@string/font_pref_title"
+            android:summary="%s"
+            android:entries="@array/font_names"
+            android:entryValues="@array/font_keys"
+            android:defaultValue="standard" />
         <!-- See util/TableBackground.java -->
         <com.mehtank.androminion.ui.TablePreference
             android:widgetLayout="@layout/preference_table_preview"

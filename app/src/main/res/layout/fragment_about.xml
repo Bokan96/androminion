@@ -26,7 +26,7 @@
             android:layout_marginTop="0dp"
             android:text="@string/app_name"
             android:gravity="center_horizontal"
-            android:fontFamily="serif"
+            android:fontFamily="?attr/logoFont"
             android:textColor="?attr/accentColor"
             android:textSize="22sp" />
 

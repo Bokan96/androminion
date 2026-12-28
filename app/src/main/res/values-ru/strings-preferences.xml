@@ -49,6 +49,8 @@
     <string name="moving_cards_pref_summary">Карты скользят между рукой, столом, колодой и свалкой</string>
     <string name="wiggle_actions_pref_title">Покачивание действий</string>
     <string name="wiggle_actions_pref_summary">Лёгкое покачивание при розыгрыше карты действия</string>
+    <string name="font_pref_title">Шрифт</string>
+    <string name="font_standard">Стандартный</string>
     <string name="settings_cards">Карты</string>
     <string name="style_options_title">Настройки стиля «%1$s»</string>
     <string name="minimal_icons_pref_title">Значки карт</string>

@@ -3,7 +3,6 @@ package com.mehtank.androminion.ui;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
 import android.text.SpannableStringBuilder;
@@ -21,6 +20,7 @@ import android.widget.TextView;
 import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.Fonts;
 import com.vdom.comms.GameStatus.JourneyTokenState;
 
 public class DeckView extends RelativeLayout implements OnLongClickListener {
@@ -202,7 +202,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		this.numVillagerTokens = villagers;
 		this.isCurrentTurn = highlight;
 		name.setText(nameStr);
-		name.setTypeface(highlight ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+		name.setTypeface(Fonts.getText(getContext(), highlight));
 		name.setTextColor(highlight && !showColor ? accentColor : textColor);
 		if (showColor) {
 			name.setBackgroundColor(color);

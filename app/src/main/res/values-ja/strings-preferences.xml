@@ -80,6 +80,8 @@
     <string name="moving_cards_pref_summary">手札、場、山札、廃棄置き場の間をカードが滑るように動く</string>
     <string name="wiggle_actions_pref_title">アクションの揺れ</string>
     <string name="wiggle_actions_pref_summary">アクションカードをプレイしたときに少し揺れる</string>
+    <string name="font_pref_title">フォント</string>
+    <string name="font_standard">標準</string>
     <string name="settings_cards">カード</string>
     <string name="style_options_title">%1$sのオプション</string>
     <string name="minimal_icons_pref_title">カードのアイコン</string>

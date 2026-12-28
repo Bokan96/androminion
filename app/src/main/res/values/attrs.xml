@@ -23,6 +23,14 @@
     <attr name="buttonTextColors" format="reference" />
     <attr name="buttonPrimaryTextColors" format="reference" />
 
+    <!-- Fonts, set by Font.Standard and Font.Dominion in styles.xml. All other texts have the theme's android:fontFamily. -->
+    <attr name="titleFont" format="string|reference" />
+    <attr name="headingFont" format="string|reference" />
+    <attr name="numberFont" format="string|reference" />
+    <attr name="logoFont" format="string|reference" />
+    <!-- How much larger the numbers are, for fonts with low digits -->
+    <attr name="numberScale" format="float" />
+
     <!-- Colours of a card type, see card_styles.xml -->
     <declare-styleable name="CardTile">
         <attr name="cardColor" format="color" />

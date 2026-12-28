@@ -122,6 +122,8 @@
 	<string name="moving_cards_pref_summary">Karten gleiten zwischen Hand, Tisch, Nachziehstapel und Müll</string>
 	<string name="wiggle_actions_pref_title">Wackelnde Aktionen</string>
 	<string name="wiggle_actions_pref_summary">Ein kurzes Wackeln, wenn eine Aktionskarte gespielt wird</string>
+	<string name="font_pref_title">Schriftart</string>
+	<string name="font_standard">Standard</string>
 	<string name="settings_cards">Karten</string>
 	<string name="style_options_title">Optionen für %1$s</string>
 	<string name="minimal_icons_pref_title">Kartensymbole</string>

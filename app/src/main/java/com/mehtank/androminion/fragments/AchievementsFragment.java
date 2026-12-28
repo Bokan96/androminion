@@ -20,6 +20,7 @@ import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.Achievements.Achievement;
 import com.mehtank.androminion.util.ExpansionIcons;
+import com.mehtank.androminion.util.Fonts;
 import com.vdom.core.Expansion;
 
 /**
@@ -79,6 +80,7 @@ public class AchievementsFragment extends Fragment {
 		if (section == null) {
 			TextView empty = (TextView) inflater.inflate(R.layout.view_statistics_heading, list, false);
 			empty.setText(R.string.achievements_empty);
+			empty.setTypeface(Fonts.getText(getContext(), true)); // a sentence, not a heading
 			list.addView(empty);
 		}
 	}

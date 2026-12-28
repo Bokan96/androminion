@@ -122,6 +122,8 @@
 	<string name="moving_cards_pref_summary">Las cartas se deslizan entre tu mano, la mesa, tu mazo y el desecho</string>
 	<string name="wiggle_actions_pref_title">Acciones que se balancean</string>
 	<string name="wiggle_actions_pref_summary">Un breve balanceo al jugar una carta de Acción</string>
+	<string name="font_pref_title">Fuente</string>
+	<string name="font_standard">Estándar</string>
 	<string name="settings_cards">Cartas</string>
 	<string name="style_options_title">Opciones de %1$s</string>
 	<string name="minimal_icons_pref_title">Iconos de las cartas</string>

@@ -9,5 +9,6 @@
     android:paddingRight="16dp"
     android:paddingTop="14dp"
     android:textColor="?attr/colorAccent"
+    android:fontFamily="?attr/headingFont"
     android:textSize="13sp"
     android:textStyle="bold" />
