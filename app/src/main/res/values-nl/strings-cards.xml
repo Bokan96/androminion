@@ -221,7 +221,7 @@
     <string name="Loan_name">Lening</string>
     <string name="Loan_desc">Zolang deze in het spel is, toon kaarten van je trekstapel totdat je een Geldkaart toont. Leg deze af of vernietig deze. Leg de andere getoonde kaarten af.</string>
     <string name="Mint_name">Munt</string>
-    <string name="Mint_desc">Je mag een Geldkaart uit je hand tonen. Pak er hier nog één van. Wanneer je deze koopt, vernietig alle Geldkaarten die je in deze beurt hebt gespeeld.</string>
+    <string name="Mint_desc">Je mag een Geldkaart uit je hand tonen. Pak er hier nog één van. Wanneer je deze pakt, vernietig alle Geldkaarten die je in het spel hebt, behalve Duurkaarten.</string>
     <string name="Monument_name">Monument</string>
     <string name="Monument_desc"></string>
     <string name="Mountebank_name">Kwakzalver</string>

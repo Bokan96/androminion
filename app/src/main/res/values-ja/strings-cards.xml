@@ -221,7 +221,7 @@
     <string name="Loan_name">借金</string>
     <string name="Loan_desc">このカードを使うとき、あなたの山札を財宝カードが公開されるまで上から公開し、その財宝カードを捨て札にするか廃棄する。他の公開したカードは捨て札にする。</string>
     <string name="Mint_name">造幣所</string>
-    <string name="Mint_desc">あなたは手札から財宝カード1枚を公開してもよい。公開したものと同じ財宝カード1枚を獲得する。\n---\nこのカードを購入するとき、あなたが場に出しているすべての財宝を廃棄する。</string>
+    <string name="Mint_desc">あなたは手札から財宝カード1枚を公開してもよい。公開したものと同じ財宝カード1枚を獲得する。\n---\nこのカードを獲得するとき、あなたが場に出している持続以外のすべての財宝を廃棄する。</string>
     <string name="Monument_name">記念碑</string>
     <string name="Monument_desc"></string>
     <string name="Mountebank_name">香具師</string>

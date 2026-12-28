@@ -249,7 +249,7 @@
     <string name="Loan_name">Zajam</string>
     <string name="Loan_desc">Otkrivajte karte sa svog špila dok ne otkrijete Blago. Odbacite ga ili ga eliminišite. Ostale karte odbacite.</string>
     <string name="Mint_name">Kovnica</string>
-    <string name="Mint_desc">Možete da otkrijete kartu Blaga iz ruke. Uzmite još jednu takvu. Kada kupite ovu kartu, eliminišite sva Blaga koja imate u igri.</string>
+    <string name="Mint_desc">Možete da otkrijete kartu Blaga iz ruke. Uzmite još jednu takvu.\n—\nKada uzmete ovu kartu, eliminišite sva Blaga koja imate u igri, a nisu Trajanje.</string>
     <string name="Monument_name">Spomenik</string>
     <string name="Monument_desc"></string>
     <string name="Mountebank_name">Šarlatan</string>

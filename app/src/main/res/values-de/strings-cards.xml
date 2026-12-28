@@ -249,7 +249,7 @@
     <string name="Loan_name">Lohn</string>
     <string name="Loan_desc">Wenn du diese Karte ausspielst, decke solange Karten von deinem Nachziehstapel auf, bis eine Geldkarte offen liegt. entsorge die Geldkarte oder lege sie ab. Lege die übrigen aufgedeckten Karten ab.</string>
     <string name="Mint_name">Münzer</string>
-    <string name="Mint_desc">Du darfst eine Geldkarte aus deiner Hand aufdecken. Nimm die eine Geldkarte mit dem gleichen Namen.\nWenn du den Münzer kaufst, entsorge alle Geldkarten, die du im Spiel hast.</string>
+    <string name="Mint_desc">Du darfst eine Geldkarte aus deiner Hand aufdecken. Nimm die eine Geldkarte mit dem gleichen Namen.\nWenn du den Münzer nimmst, entsorge alle Geldkarten, die du im Spiel hast, außer Dauerkarten.</string>
     <string name="Monument_name">Denkmal</string>
     <string name="Monument_desc"></string>
     <string name="Mountebank_name">Quacksalber</string>

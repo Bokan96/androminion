@@ -249,7 +249,7 @@
     <string name="Loan_name">Préstamo</string>
     <string name="Loan_desc">Revela cartas de tu mazo hasta descubrir un Tesoro. Descártalo o eliminalo. Descarta las demás cartas reveladas.</string>
     <string name="Mint_name">Acuñador</string>
-    <string name="Mint_desc">Puedes revelar una carta de Tesoro de tu mano. Gana una copia de dicha carta. Al comprar esta carta, elimina todos los tesoros que tengas en juego.</string>
+    <string name="Mint_desc">Puedes revelar una carta de Tesoro de tu mano. Gana una copia de dicha carta. Cuando ganes esta carta, elimina todos los Tesoros que tengas en juego y no sean de Duración.</string>
     <string name="Monument_name">Monumento</string>
     <string name="Monument_desc"></string>
     <string name="Mountebank_name">Charlatán</string>

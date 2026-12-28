@@ -123,6 +123,8 @@ public class Game {
     public static PossessionPossessorTokens errataPossession = PossessionPossessorTokens.DEBT; 
     public static boolean errataThroneRoomForced = false; //Errata introduced Oct 2016 - true enables old behavior
     public static boolean errataShuffleDeckEmptyOnly = false; //Errata introduced Oct 2016 - true enables old behavior
+    /** Errata of Prosperity's second edition - true enables old behavior, only for games that were saved with it, see GameRecord */
+    public static boolean errataMintOnBuy = false;
     public static boolean startGuildsCoinTokens = false; //only for testing
     public static boolean lessProvinces = false; //only for testing
     public static boolean noCards = false; //only for testing
@@ -4622,6 +4624,9 @@ public class Game {
                                 }
                             }
                         }
+                    } else if (gainedCardAbility.equals(Cards.mint)) {
+                        if (!errataMintOnBuy)
+                            player.trashTreasuresInPlay(event.card, context);
                     } else if (gainedCardAbility.equals(Cards.mandarin)) {
                         CardList playedCards = context.getPlayedCards();
                         ArrayList<Card> treasureCardsInPlay = new ArrayList<Card>();

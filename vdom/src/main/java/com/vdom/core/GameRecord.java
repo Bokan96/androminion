@@ -25,7 +25,9 @@ public class GameRecord {
     /** Starts the saved game instead of a new one, when it is the only argument of a new game. */
     public static final String CONTINUE = "-continue";
 
-    private static final String VERSION = "androminion game 1";
+    private static final String VERSION = "androminion game 2";
+    /** The first version: games in which Mint trashes the Treasures when it is bought, not when it is gained */
+    private static final String VERSION_MINT_ON_BUY = "androminion game 1";
 
     private static File file;
     private static GameRecord current;
@@ -40,6 +42,7 @@ public class GameRecord {
     private String[] options;
     private boolean closed = false;
     private boolean continued = false;
+    private boolean mintOnBuy = false;
     /** How many choices the record has, see canUndo() */
     private int choices = 0;
 
@@ -113,7 +116,7 @@ public class GameRecord {
     }
 
     private static GameRecord parse(String[] lines) {
-        if (!lines[0].equals(VERSION))
+        if (!lines[0].equals(VERSION) && !lines[0].equals(VERSION_MINT_ON_BUY))
             return null;
         long seed = Long.parseLong(lines[1].split("\t")[1]);
         ArrayList<String> args = new ArrayList<String>();
@@ -122,6 +125,7 @@ public class GameRecord {
             args.add(lines[i].substring(lines[i].indexOf('\t') + 1));
 
         GameRecord record = new GameRecord(seed, args.toArray(new String[0]));
+        record.mintOnBuy = lines[0].equals(VERSION_MINT_ON_BUY);
         for (i++; i < lines.length; i++) {
             String[] step = lines[i].split("\t", -1);
             if (step[0].equals("time")) {
@@ -143,6 +147,11 @@ public class GameRecord {
 
     public String[] getArgs() {
         return args.clone();
+    }
+
+    /** @return whether the game was started with the old rule of Mint. It goes on with it, as its choices only fit to that. */
+    boolean isMintOnBuy() {
+        return mintOnBuy;
     }
 
     public synchronized int getTurn() {

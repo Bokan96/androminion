@@ -81,18 +81,10 @@ public class CardImplProsperity extends CardImpl {
 		super.isBuying(context);
         switch (this.getKind()) {
             case Mint:
-            {
-            	ArrayList<Card> toTrash = new ArrayList<Card>();
-                for (Card card : context.player.playedCards) {
-                    if (card.is(Type.Treasure, context.player, context)) {
-                        toTrash.add(card);
-                    }
-                }
-                for (Card c : toTrash) {
-                	context.player.trashFromPlay(c, this, context);
-                }
+                // Otherwise when it is gained, see the listener in Game
+                if (Game.errataMintOnBuy)
+                    context.player.trashTreasuresInPlay(this, context);
                 break;
-            }
             default:
                 break;
         }

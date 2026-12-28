@@ -385,7 +385,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
     /** @return false if it can be better not to play a Treasure, or if their order matters */
     private boolean hasOnlyPlainTreasures(MoveContext context) {
         if (context.game.pileSize(Cards.mint) > 0)
-            return false; // buying it trashes the Treasures in play
+            return false; // gaining it trashes the Treasures in play
         for (Card card : context.player.getTreasuresInHand(context)) {
             boolean isPlain = card.equals(Cards.copper) || card.equals(Cards.silver) || card.equals(Cards.gold)
                     || card.equals(Cards.platinum) || card.equals(Cards.potion);

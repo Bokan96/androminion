@@ -249,7 +249,7 @@
     <string name="Loan_name">Loan</string>
     <string name="Loan_desc">Reveal cards from your deck until you reveal a Treasure. Discard it or trash it. Discard the other cards.</string>
     <string name="Mint_name">Mint</string>
-    <string name="Mint_desc">You may reveal a Treasure card from your hand. Gain a copy of it. When you buy this, trash all Treasures you have in play.</string>
+    <string name="Mint_desc">You may reveal a Treasure from your hand. Gain a copy of it.\n—\nWhen you gain this, trash all non-Duration Treasures you have in play.</string>
     <string name="Monument_name">Monument</string>
     <string name="Monument_desc"></string>
     <string name="Mountebank_name">Mountebank</string>

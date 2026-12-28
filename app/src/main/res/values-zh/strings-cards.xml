@@ -250,7 +250,7 @@
     <string name="Loan_name">贷款</string>
     <string name="Loan_desc">打出这张卡时，展示你牌库顶的卡直至展示了一张【宝藏】。丢弃或者废弃它。丢弃其它被展示的卡。</string>
     <string name="Mint_name">铸币场</string>
-    <string name="Mint_desc">你可以展示手中的一张【宝藏】，获取一张同名卡。购买这张卡时，废弃你场上所有的【宝藏】。</string>
+    <string name="Mint_desc">你可以展示手中的一张【宝藏】，获取一张同名卡。获取这张卡时，废弃你场上所有非【持续】的【宝藏】。</string>
     <string name="Monument_name">纪念碑</string>
     <string name="Monument_desc"/>
     <string name="Mountebank_name">江湖郎中</string>

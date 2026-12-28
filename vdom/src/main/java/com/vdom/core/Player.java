@@ -1854,6 +1854,17 @@ public abstract class Player {
     	return true;
     }
     
+    /** For Mint: all Treasures in play, except those that are Durations */
+    public void trashTreasuresInPlay(Card responsible, MoveContext context) {
+        ArrayList<Card> toTrash = new ArrayList<Card>();
+        for (Card card : playedCards) {
+            if (card.is(Type.Treasure, this, context) && !card.is(Type.Duration, this))
+                toTrash.add(card);
+        }
+        for (Card card : toTrash)
+            trashFromPlay(card, responsible, context);
+    }
+
     public boolean trashFromHand(Card card, Card responsible, MoveContext context) {
     	//prefer exact card, otherwise matching card
     	int idx = hand.indexOf(card.getId());

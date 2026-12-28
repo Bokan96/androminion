@@ -249,7 +249,7 @@
     <string name="Loan_name">Prêt</string>
     <string name="Loan_desc">Lorsque vous jouez cette carte, dévoilez des cartes de votre deck jusqu\'à ce que vous dévoiliez une carte Trésor. Défaussez ou écartez-la. Défaussez les autres cartes.</string>
     <string name="Mint_name">Hôtel de la Monnaie</string>
-    <string name="Mint_desc">Vous pouvez dévoiler une carte Trésor de votre main. Recevez un exemplaire de cette carte.\n------------\nLorsque vous achetez cette carte, écartez toutes vos cartes Trésor en jeu.</string>
+    <string name="Mint_desc">Vous pouvez dévoiler une carte Trésor de votre main. Recevez un exemplaire de cette carte.\n------------\nLorsque vous recevez cette carte, écartez toutes vos cartes Trésor en jeu autres que Durée.</string>
     <string name="Monument_name">Monument</string>
     <string name="Monument_desc"></string>
     <string name="Mountebank_name">Charlatan</string>

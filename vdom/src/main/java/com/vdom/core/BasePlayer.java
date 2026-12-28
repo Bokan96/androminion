@@ -174,11 +174,11 @@ public abstract class BasePlayer extends Player implements GameEventListener {
         return context.canBuy(card) && context.getEmbargosIfCursesLeft(card) == 0 && !losesGame(card);
     }
 
-    /** Buying Mint trashes all Treasures in play. */
+    /** Gaining Mint trashes all Treasures in play. */
     protected boolean wouldTrashGoodTreasures(MoveContext context, Card card) {
         if (!card.equals(Cards.mint))
             return false;
-        // Buying Mint trashes the Treasures in play. Coppers may go, but not so many that too little money stays.
+        // Gaining Mint trashes the Treasures in play. Coppers may go, but not so many that too little money stays.
         int coppers = 0;
         for (Card c : context.getPlayer().playedCards) {
             if (c.is(Type.Treasure, context.getPlayer()) && !c.equals(Cards.copper))
@@ -186,6 +186,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
             if (c.equals(Cards.copper))
                 coppers++;
         }
+        if (coppers == 0 && !Game.errataMintOnBuy)
+            return false; // e.g. in the Action phase
         return getCurrencyTotal(context) - coppers < MIN_COINS;
     }
 
@@ -338,6 +340,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
             } else if (   card.equals(Cards.curse) 
                        || isTrashCard(card) 
                        || (card.equals(Cards.potion) && !shouldBuyPotion())
+                       || (!Game.errataMintOnBuy && wouldTrashGoodTreasures(context, card))
                       ) {
                 /*card allowed, but not wanted*/
                 cardListBad.add(card);
