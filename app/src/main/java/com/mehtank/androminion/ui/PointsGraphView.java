@@ -27,7 +27,7 @@ import com.mehtank.androminion.util.HapticFeedback.AlertType;
  * Every player's victory points after each of their turns, as a line in the player's colour, which their box above the
  * graph has, too. Shows when the game turned. The lines grow from the first turn to the last one, once the graph is in
  * sight, and the number of the turn moves along below them. While a finger holds a turn, the lines go back to it and
- * show the points that everyone had then.
+ * show the points that everyone had then. That turn is a bit to the left of the finger, which would cover it.
  */
 public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawListener {
     /** The graph takes the space that is left, but not less than this, see GameTable.fitScores() */
@@ -36,6 +36,8 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     private static final long GROW_MS = 1000, GROW_MS_PER_TURN = 90, MAX_GROW_MS = 3500, WAIT_MS = 350;
     /** How long a finger has to rest before it holds a turn: a swipe scrolls the list; and how long the lines take */
     private static final long HOLD_MS = 120, TO_TURN_MS = 180, BACK_MS = 400;
+    /** How far the held turn is to the left of the finger, and how much a finger covers on each side */
+    private static final int SHIFT_DP = 40, FINGER_DP = 32;
 
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -218,12 +220,14 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         return true;
     }
 
-    /** The lines go back, or on, to the turn at this place */
+    /** The lines go back, or on, to the turn to the left of a finger at this place */
     private void hold(float x) {
-        int turn = Math.round((x - left) / (getRightEdge() - left) * (turns - 1));
+        int turn = Math.round((getHeldPlace(x) - left) / (getRightEdge() - left) * (turns - 1));
         turn = Math.max(0, Math.min(turns - 1, turn));
-        if (turn == held)
+        if (turn == held) {
+            invalidate(); // the numbers make way for the finger, see drawPoints()
             return;
+        }
         if (held < 0) {
             removeCallbacks(startHolding);
             getParent().requestDisallowInterceptTouchEvent(true); // from now on nothing scrolls
@@ -232,6 +236,15 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         held = turn;
         HapticFeedback.vibrate(getContext(), AlertType.CLICK);
         go(turn, TO_TURN_MS);
+    }
+
+    /**
+     * @return the place that a finger points at: SHIFT_DP to the left of it. In the last part of the graph it catches up
+     *         with the finger, so that the last turns can be reached, too.
+     */
+    private float getHeldPlace(float x) {
+        float shift = dp(SHIFT_DP), last = Math.min(3 * shift, getRightEdge() - left), fromRight = Math.max(0, getRightEdge() - x);
+        return x - shift * Math.min(1, fromRight / last);
     }
 
     private void go(int turn, long duration) {
@@ -336,8 +349,8 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     }
 
     /**
-     * Everyone's points at the held turn, next to the ends of the lines, on the side where the lines have gone back. They
-     * move apart where they would lie on each other.
+     * Everyone's points at the held turn, to the left of the ends of the lines, where the finger doesn't cover them. At
+     * the first turns, there is only space to the right of it. They move apart where they would lie on each other.
      */
     private void drawPoints(Canvas canvas, float right, float top, float bottom, float[] ends) {
         Integer[] order = new Integer[points.length];
@@ -355,8 +368,9 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         for (int i = order.length - 1; i >= 0; i--)
             places[i] = Math.min(places[i], i == order.length - 1 ? bottom : places[i + 1] - step);
 
-        boolean after = x(held, right) + dp(16) + widest < right;
-        float edge = x(held, right) + (after ? dp(10) : -dp(10));
+        float before = Math.min(x(held, right) - dp(10), lastX - dp(FINGER_DP));
+        boolean after = before - widest < left;
+        float edge = after ? Math.max(x(held, right) + dp(10), lastX + dp(FINGER_DP)) : before;
         text.setTextAlign(after ? Paint.Align.LEFT : Paint.Align.RIGHT);
         line.setStyle(Paint.Style.FILL);
         line.setColor(ColorUtils.setAlphaComponent(panelColor, 0xD0));

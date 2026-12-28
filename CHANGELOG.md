@@ -38,7 +38,7 @@ Cards that move, clearer questions and sharper pictures.
   - The players' boxes are lower, in the colour of the player. The number of cards is only in an open box.
   - The graph fills the space that is left. Its list of names is gone, as the boxes have the same colours.
   - If there is too little space, e.g. with six players, the boxes go into two columns (`ui/ScoreBoxes.java`), then the tiles on the board get lower; only after that the graph scrolls.
-- **Hold the graph after a game** to go back to a turn: the lines retract to it, and the graph and the players' boxes show the points that everyone had then. Moving the finger goes to other turns, and letting go returns to the end.
+- **Hold the graph after a game** to go back to a turn: the lines retract to it, and the graph and the players' boxes show the points that everyone had then. The turn is a little left of the finger, and so are the numbers, so that the finger doesn't cover them; at the right edge the turn is under the finger, as the last turns couldn't be reached otherwise. Moving the finger goes to other turns, and letting go returns to the end.
 - **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.
 - **Vibration** is short and soft, with the effects of the system, and on at first for new installations.
 - **Computer players at Normal speed** take 0.25 s for each step instead of 0.1 s, and their cards stay on the table for half a second at the end of their turn. Slow and Fast are as before.
