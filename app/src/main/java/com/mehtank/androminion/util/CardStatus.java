@@ -37,12 +37,16 @@ public enum CardStatus {
             Kind.BagofGold, Kind.Diadem, Kind.Followers, Kind.Princess, Kind.TrustySteed,
             Kind.Doctor, Kind.Masterpiece, Kind.Taxman);
 
+    static boolean isRemoved(Card card) {
+        return REMOVED_CARDS.contains(card.getKind());
+    }
+
     /** @return null for a card without a status */
     public static CardStatus of(Card card) {
         Expansion expansion = card.getExpansion();
         if (Cards.secondEditionCards.contains(card) || expansion != null && !expansion.isPlayable())
             return NOT_PLAYABLE;
-        return REMOVED_CARDS.contains(card.getKind()) ? REMOVED : null;
+        return isRemoved(card) ? REMOVED : null;
     }
 
     /** @return a line of text about the card's status, or null if it has none */

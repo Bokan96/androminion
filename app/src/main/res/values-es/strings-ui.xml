@@ -381,9 +381,6 @@
     <string name="glossary_clear">Borrar búsqueda</string>
     <string name="glossary_cost">Coste</string>
     <string name="glossary_type">Tipo</string>
-    <string name="glossary_any_cost">Cualquier coste</string>
-    <string name="glossary_cost_potion">Con Poción</string>
-    <string name="glossary_cost_debt">Con Deuda</string>
     <string name="glossary_no_results">No se encontraron cartas</string>
     <string name="glossary_filters">Filtros</string>
     <string name="glossary_sort_name">Nombre</string>
@@ -401,6 +398,10 @@
     <string name="glossary_types_hint">Cartas con todos los tipos elegidos</string>
     <string name="glossary_reset">Restablecer</string>
     <string name="glossary_group">Agrupar por expansión</string>
+    <string name="glossary_group_editions">Agrupar por edición</string>
+    <string name="glossary_edition_both">Ambas ediciones</string>
+    <string name="glossary_edition_first">Solo primera edición</string>
+    <string name="glossary_edition_second">Solo segunda edición</string>
     <string name="glossary_more_types">Más tipos (%1$d)</string>
     <string name="glossary_status">Disponibilidad</string>
     <string name="glossary_removed">Cartas retiradas</string>

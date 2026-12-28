@@ -378,9 +378,6 @@
     <string name="glossary_clear">Obriši pretragu</string>
     <string name="glossary_cost">Cena</string>
     <string name="glossary_type">Tip</string>
-    <string name="glossary_any_cost">Bilo koja cena</string>
-    <string name="glossary_cost_potion">Sa napitkom</string>
-    <string name="glossary_cost_debt">Sa dugom</string>
     <string name="glossary_no_results">Nema pronađenih karata</string>
     <string name="glossary_filters">Filteri</string>
     <string name="glossary_sort_name">Ime</string>
@@ -398,6 +395,10 @@
     <string name="glossary_types_hint">Karte sa svim izabranim tipovima</string>
     <string name="glossary_reset">Poništi</string>
     <string name="glossary_group">Grupiši po proširenjima</string>
+    <string name="glossary_group_editions">Grupiši po izdanjima</string>
+    <string name="glossary_edition_both">Oba izdanja</string>
+    <string name="glossary_edition_first">Samo prvo izdanje</string>
+    <string name="glossary_edition_second">Samo drugo izdanje</string>
     <string name="glossary_more_types">Još tipova (%1$d)</string>
     <string name="glossary_status">Dostupnost</string>
     <string name="glossary_removed">Izbačene karte</string>

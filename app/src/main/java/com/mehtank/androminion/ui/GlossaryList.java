@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.CardEdition;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.CardStatus;
@@ -60,6 +61,8 @@ public class GlossaryList {
         String image;
         /** What kind of picture the image is, or null if that isn't known */
         CardImages.Kind art;
+        /** The heading for its edition, or null if it isn't under one, see getItems() */
+        private CardEdition edition;
         /** Name, English name and rules text, see simplify() */
         private String text;
         /** See typeKey() */
@@ -97,6 +100,15 @@ public class GlossaryList {
         PreferenceManager.getDefaultSharedPreferences(context).edit().putBoolean("glossary_grouped", grouped).apply();
     }
 
+    /** @return whether the cards of an expansion with two editions are under a heading for each edition */
+    public static boolean isGroupedByEdition(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getBoolean("glossary_editions", false);
+    }
+
+    public static void setGroupedByEdition(Context context, boolean grouped) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putBoolean("glossary_editions", grouped).apply();
+    }
+
     /** Which cards to show. A filter at its defaults shows all cards. */
     public static class Filter {
         /** The highest cost on the scale of the filter: it stands for this cost or more */
@@ -106,8 +118,6 @@ public class GlossaryList {
         public String query = "";
         /** The cost in coins, both ends included */
         public int minCost = 0, maxCost = MAX_COST;
-        /** Only cards with a Potion, or with Debt, in their cost */
-        public boolean potion, debt;
         /** The cards must have all of these types */
         public final Set<Type> types = new HashSet<Type>();
         /** Only cards with one of these. Empty for all cards, also those without a status. */
@@ -128,15 +138,13 @@ public class GlossaryList {
         }
 
         private boolean hasCost() {
-            return minCost > 0 || maxCost < MAX_COST || potion || debt;
+            return minCost > 0 || maxCost < MAX_COST;
         }
 
         /** Takes everything of another filter but its text. */
         public void setFilters(Filter other) {
             minCost = other.minCost;
             maxCost = other.maxCost;
-            potion = other.potion;
-            debt = other.debt;
             types.clear();
             types.addAll(other.types);
             status.clear();
@@ -163,10 +171,8 @@ public class GlossaryList {
                 return true;
             boolean hasCost = !(c.isPrize || card.is(Type.Landmark) || card.is(Type.Way) || card.is(Type.Boon)
                     || card.is(Type.Hex) || card.is(Type.State) || card.is(Type.Artifact) || card.is(Type.Ally));
-            if (!hasCost || potion && !c.costPotion || debt && c.debtCost == 0)
+            if (!hasCost)
                 return false;
-            if (minCost == 0 && maxCost == MAX_COST)
-                return true;
             // A card that only costs debt doesn't cost 0 coins in a way that matters here
             boolean coins = !(c.debtCost > 0 && c.cost == 0);
             int cost = Math.min(c.cost, MAX_COST);
@@ -176,23 +182,38 @@ public class GlossaryList {
 
     // ------------------------------------------------------------------ which cards
 
+    /** The headings of an expansion. If it has two editions, the Kingdom cards can have one for each, see getItems(). */
+    private static final int[] HEADINGS = { R.string.glossary_kingdom, R.string.glossary_edition_first, R.string.glossary_edition_second,
+            R.string.glossary_events, R.string.glossary_projects, R.string.glossary_landmarks, R.string.glossary_ways,
+            R.string.glossary_boons, R.string.glossary_hexes, R.string.glossary_allies, R.string.glossary_not_playable,
+            R.string.glossary_other };
+    private static final int KINGDOM = 0, EVENTS = 3, PROJECTS = 4, LANDMARKS = 5, WAYS = 6, BOONS = 7, HEXES = 8, ALLIES = 9,
+            NOT_PLAYABLE = 10, OTHER = 11;
+
     /** @param expansion null for the basic cards */
     public static List<Item> getItems(Context context, Expansion expansion) {
-        int[] headings = { R.string.glossary_kingdom, R.string.glossary_events, R.string.glossary_projects, R.string.glossary_landmarks,
-                R.string.glossary_ways, R.string.glossary_boons, R.string.glossary_hexes, R.string.glossary_allies,
-                R.string.glossary_not_playable, R.string.glossary_other };
-        List<List<MyCard>> groups = new ArrayList<List<MyCard>>();
-        for (int i = 0; i < headings.length; i++)
-            groups.add(new ArrayList<MyCard>());
-
-        Set<MyCard> wide = new HashSet<MyCard>();
+        List<Card> cards = new ArrayList<Card>();
         Set<String> names = new HashSet<String>();
+        boolean editions = false, playable = false;
         for (Card card : Cards.cardNameToCard.values()) {
             if (card.getExpansion() != expansion || !isReal(card) || !names.add(card.getName()))
                 continue;
+            cards.add(card);
+            CardEdition edition = isKingdomCard(card, expansion) ? CardEdition.of(card) : CardEdition.BOTH;
+            editions |= edition != CardEdition.BOTH;
+            playable |= edition == CardEdition.SECOND && CardStatus.of(card) != CardStatus.NOT_PLAYABLE;
+        }
+        editions &= isGroupedByEdition(context);
+
+        List<List<MyCard>> groups = new ArrayList<List<MyCard>>();
+        for (int i = 0; i < HEADINGS.length; i++)
+            groups.add(new ArrayList<MyCard>());
+        Set<MyCard> wide = new HashSet<MyCard>();
+        for (Card card : cards) {
             MyCard c = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, false, false, false, false, true);
             Strings.localizeMyCard(c);
-            groups.get(getGroup(card, expansion)).add(c);
+            boolean byEdition = editions && isKingdomCard(card, expansion);
+            groups.get(byEdition ? CardEdition.of(card).ordinal() : getGroup(card, expansion)).add(c);
             if (isWide(card))
                 wide.add(c);
         }
@@ -201,14 +222,20 @@ public class GlossaryList {
         int used = 0;
         for (List<MyCard> group : groups)
             used += group.isEmpty() ? 0 : 1;
-        for (int i = 0; i < headings.length; i++) {
+        for (int i = 0; i < HEADINGS.length; i++) {
             List<MyCard> group = groups.get(i);
             if (group.isEmpty())
                 continue;
-            if (used > 1)
-                items.add(newHeading(context.getString(headings[i])));
+            CardEdition edition = editions && i < CardEdition.values().length ? CardEdition.values()[i] : null;
+            if (used > 1) {
+                String heading = edition == null ? context.getString(HEADINGS[i]) : getName(context, edition);
+                // Then these cards are only here to look at
+                items.add(newHeading(edition == CardEdition.SECOND && !playable
+                        ? heading + " \u00b7 " + context.getString(R.string.glossary_not_playable) : heading));
+            }
             for (MyCard card : group) {
                 Item item = new Item();
+                item.edition = edition;
                 item.card = card;
                 item.image = CardImages.find(context, card);
                 item.art = item.image == null ? null : CardImages.getKind(context, item.image);
@@ -218,6 +245,11 @@ public class GlossaryList {
         }
         sort(items, getSort(context));
         return items;
+    }
+
+    private static String getName(Context context, CardEdition edition) {
+        return context.getString(edition == CardEdition.FIRST ? R.string.glossary_edition_first
+                : edition == CardEdition.SECOND ? R.string.glossary_edition_second : R.string.glossary_edition_both);
     }
 
     /** The engine has a few more "cards" that nobody can hold, such as the pile of Ruins */
@@ -298,27 +330,59 @@ public class GlossaryList {
      * @param titles the heading for each of them
      * @param expansions the expansion of each of them, null for the basic cards
      * @param together how to sort all the cards together, or null for a heading for each expansion that has some
-     * @return the cards that match
+     * @return the cards that match. If the items are grouped by edition, the results are too.
      */
-    public static List<Item> search(List<List<Item>> lists, List<String> titles, List<Expansion> expansions, Filter filter, Sort together) {
+    public static List<Item> search(Context context, List<List<Item>> lists, List<String> titles, List<Expansion> expansions,
+            Filter filter, Sort together) {
         // The words in this order, so that "+2 Actions" doesn't find a card with "+2 Cards" and "Action"
         String text = simplify(filter.query).trim();
         List<Item> results = new ArrayList<Item>();
         for (int i = 0; i < lists.size(); i++) {
             if (!filter.expansions.isEmpty() && !filter.expansions.contains(expansions.get(i)))
                 continue;
-            boolean first = true;
+            boolean first = true, editions = false;
+            CardEdition last = null;
+            for (Item item : lists.get(i))
+                editions |= item.edition != null;
             for (Item item : lists.get(i)) {
                 if (item.kind == HEADING || !matches(item, text, filter))
                     continue;
-                if (first && together == null)
-                    results.add(newHeading(titles.get(i)));
+                if (together == null && (first || item.edition != last)) {
+                    String edition = item.edition == null ? context.getString(R.string.glossary_other) : getName(context, item.edition);
+                    results.add(newHeading(editions ? titles.get(i) + " \u00b7 " + edition : titles.get(i)));
+                }
                 first = false;
+                last = item.edition;
                 results.add(item);
             }
         }
-        if (together != null)
+        if (together != null) {
+            results = groupByEdition(context, results);
             sort(results, together);
+        }
+        return results;
+    }
+
+    /** @return the cards of all expansions, first those that are only in one edition of theirs, if there are some */
+    private static List<Item> groupByEdition(Context context, List<Item> cards) {
+        List<Item> first = new ArrayList<Item>(), second = new ArrayList<Item>(), others = new ArrayList<Item>();
+        for (Item item : cards)
+            (item.edition == CardEdition.FIRST ? first : item.edition == CardEdition.SECOND ? second : others).add(item);
+        if (first.isEmpty() && second.isEmpty())
+            return cards;
+        List<Item> results = new ArrayList<Item>();
+        if (!first.isEmpty()) {
+            results.add(newHeading(getName(context, CardEdition.FIRST)));
+            results.addAll(first);
+        }
+        if (!second.isEmpty()) {
+            results.add(newHeading(getName(context, CardEdition.SECOND)));
+            results.addAll(second);
+        }
+        if (!others.isEmpty()) {
+            results.add(newHeading(context.getString(R.string.glossary_other)));
+            results.addAll(others);
+        }
         return results;
     }
 
@@ -364,26 +428,31 @@ public class GlossaryList {
 
     private static int getGroup(Card card, Expansion expansion) {
         if (card.is(Type.Event))
-            return 1;
+            return EVENTS;
         if (card.is(Type.Project))
-            return 2;
+            return PROJECTS;
         if (card.is(Type.Landmark))
-            return 3;
+            return LANDMARKS;
         if (card.is(Type.Way))
-            return 4;
+            return WAYS;
         if (card.is(Type.Boon))
-            return 5;
+            return BOONS;
         if (card.is(Type.Hex))
-            return 6;
+            return HEXES;
         if (card.is(Type.Ally))
-            return 7;
+            return ALLIES;
         if (Cards.secondEditionCards.contains(card))
-            return 8;
-        boolean isKingdom = Cards.actionCards.contains(card) || Cards.alliesCards.contains(card) && !Cards.alliesPileCards.contains(card);
-        return expansion == null || isKingdom ? 0 : 9;
+            return NOT_PLAYABLE;
+        return expansion == null || isKingdomCard(card, expansion) ? KINGDOM : OTHER;
     }
 
-    private static boolean isWide(Card card) {
+    /** @return whether it is one of the piles that a game is played with, also if it can't be played here yet */
+    private static boolean isKingdomCard(Card card, Expansion expansion) {
+        return expansion != null && !isWide(card) && (Cards.actionCards.contains(card) || Cards.secondEditionCards.contains(card)
+                || Cards.alliesCards.contains(card) && !Cards.alliesPileCards.contains(card));
+    }
+
+    static boolean isWide(Card card) {
         for (Type type : new Type[] { Type.Event, Type.Project, Type.Landmark, Type.Way, Type.Boon, Type.Hex, Type.State, Type.Artifact, Type.Ally }) {
             if (card.is(type))
                 return true;

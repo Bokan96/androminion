@@ -378,9 +378,6 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_clear">Effacer la recherche</string>
     <string name="glossary_cost">Coût</string>
     <string name="glossary_type">Type</string>
-    <string name="glossary_any_cost">Tous les coûts</string>
-    <string name="glossary_cost_potion">Avec Potion</string>
-    <string name="glossary_cost_debt">Avec Dette</string>
     <string name="glossary_no_results">Aucune carte trouvée</string>
     <string name="glossary_filters">Filtres</string>
     <string name="glossary_sort_name">Nom</string>
@@ -398,6 +395,10 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="glossary_types_hint">Cartes ayant tous les types choisis</string>
     <string name="glossary_reset">Réinitialiser</string>
     <string name="glossary_group">Grouper par extension</string>
+    <string name="glossary_group_editions">Grouper par édition</string>
+    <string name="glossary_edition_both">Les deux éditions</string>
+    <string name="glossary_edition_first">Première édition seulement</string>
+    <string name="glossary_edition_second">Deuxième édition seulement</string>
     <string name="glossary_more_types">Autres types (%1$d)</string>
     <string name="glossary_status">Disponibilité</string>
     <string name="glossary_removed">Cartes retirées</string>

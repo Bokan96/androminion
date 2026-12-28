@@ -310,9 +310,6 @@
     <string name="glossary_clear">Suche löschen</string>
     <string name="glossary_cost">Kosten</string>
     <string name="glossary_type">Typ</string>
-    <string name="glossary_any_cost">Alle Kosten</string>
-    <string name="glossary_cost_potion">Mit Trank</string>
-    <string name="glossary_cost_debt">Mit Schulden</string>
     <string name="glossary_no_results">Keine Karten gefunden</string>
     <string name="glossary_filters">Filter</string>
     <string name="glossary_sort_name">Name</string>
@@ -330,6 +327,10 @@
     <string name="glossary_types_hint">Karten mit allen gewählten Typen</string>
     <string name="glossary_reset">Zurücksetzen</string>
     <string name="glossary_group">Nach Erweiterung gruppieren</string>
+    <string name="glossary_group_editions">Nach Edition gruppieren</string>
+    <string name="glossary_edition_both">Beide Editionen</string>
+    <string name="glossary_edition_first">Nur erste Edition</string>
+    <string name="glossary_edition_second">Nur zweite Edition</string>
     <string name="glossary_more_types">Weitere Typen (%1$d)</string>
     <string name="glossary_status">Verfügbarkeit</string>
     <string name="glossary_removed">Entfernte Karten</string>

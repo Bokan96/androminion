@@ -447,9 +447,6 @@
     <string name="glossary_clear">Clear search</string>
     <string name="glossary_cost">Cost</string>
     <string name="glossary_type">Type</string>
-    <string name="glossary_any_cost">Any cost</string>
-    <string name="glossary_cost_potion">With Potion</string>
-    <string name="glossary_cost_debt">With Debt</string>
     <string name="glossary_no_results">No cards found</string>
     <string name="glossary_filters">Filters</string>
     <string name="glossary_sort_name">Name</string>
@@ -467,6 +464,10 @@
     <string name="glossary_types_hint">Cards with all chosen types</string>
     <string name="glossary_reset">Reset</string>
     <string name="glossary_group">Group by expansion</string>
+    <string name="glossary_group_editions">Group by edition</string>
+    <string name="glossary_edition_both">Both editions</string>
+    <string name="glossary_edition_first">First edition only</string>
+    <string name="glossary_edition_second">Second edition only</string>
     <string name="glossary_more_types">More types (%1$d)</string>
     <string name="glossary_status">Availability</string>
     <string name="glossary_removed">Removed cards</string>

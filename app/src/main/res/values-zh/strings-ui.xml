@@ -225,9 +225,6 @@
     <string name="glossary_clear">清除搜索</string>
     <string name="glossary_cost">费用</string>
     <string name="glossary_type">类型</string>
-    <string name="glossary_any_cost">任意费用</string>
-    <string name="glossary_cost_potion">含药水</string>
-    <string name="glossary_cost_debt">含负债</string>
     <string name="glossary_no_results">未找到卡片</string>
     <string name="glossary_filters">筛选</string>
     <string name="glossary_sort_name">名称</string>
@@ -245,6 +242,10 @@
     <string name="glossary_types_hint">具有所有所选类型的卡牌</string>
     <string name="glossary_reset">重置</string>
     <string name="glossary_group">按扩展分组</string>
+    <string name="glossary_group_editions">按版本分组</string>
+    <string name="glossary_edition_both">两个版本</string>
+    <string name="glossary_edition_first">仅第一版</string>
+    <string name="glossary_edition_second">仅第二版</string>
     <string name="glossary_more_types">更多类型（%1$d）</string>
     <string name="glossary_status">可用性</string>
     <string name="glossary_removed">已移除的卡牌</string>

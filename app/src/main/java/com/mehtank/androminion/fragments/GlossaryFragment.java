@@ -35,11 +35,18 @@ public class GlossaryFragment extends Fragment {
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        String name = requireArguments().getString(EXPANSION);
         list = (RecyclerView) inflater.inflate(R.layout.fragment_glossary, container, false);
+        showCards();
+        return list;
+    }
+
+    /** Shows the cards, again if they get other headings */
+    public void showCards() {
+        if (list == null)
+            return;
+        String name = requireArguments().getString(EXPANSION);
         items = GlossaryList.getItems(requireContext(), name == null ? null : Expansion.valueOf(name));
         GlossaryList.show(list, items);
-        return list;
     }
 
     @Override
