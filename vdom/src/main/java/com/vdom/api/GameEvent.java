@@ -97,6 +97,11 @@ public class GameEvent {
     /** Who passed the card or gets it, e.g. with Masquerade. Null when a card is gained from anywhere else. */
     public Player otherPlayer;
     public boolean newCard;
+    /**
+     * When a player reveals the whole hand, with one CardRevealed for each card: all of its cards for the first one, and an
+     * empty array for the others. Otherwise null.
+     */
+    public Card[] hand;
     private String comment;
     private int amount;
     

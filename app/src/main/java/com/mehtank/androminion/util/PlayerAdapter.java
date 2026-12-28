@@ -54,6 +54,7 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 		if(origView == null) {
 			dv = new DeckView(getContext());
 			dv.setLongClickable(true);
+			dv.setOnColumnsChange(this::alignRows);
 		} else {
 			dv = (DeckView) origView;
 		}
@@ -76,7 +77,7 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 	
 	/** The names of all rows are equally wide, so that what comes after them is in line, and so are their numbers */
 	private void alignRows() {
-		int[] widest = new int[4];
+		int[] widest = new int[3];
 		for (int i = 0; i < container.getChildCount(); i++) {
 			int[] columns = ((DeckView) container.getChildAt(i)).getColumns();
 			for (int j = 0; j < widest.length; j++)

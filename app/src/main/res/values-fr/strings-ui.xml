@@ -400,6 +400,9 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="pile_played">Jouées (%1$s)</string>
     <string name="pile_set_aside">Mises de côté (%1$s)</string>
     <string name="pile_player">%1$s : toutes ses cartes (%2$s)</string>
+    <!-- A label in a player's row, and the heading of the cards when it is tapped: the player and the number of cards -->
+    <string name="label_revealed_hand">Main dévoilée</string>
+    <string name="pile_revealed_hand">%1$s : main dévoilée (%2$s)</string>
     <string name="close_log">Fermer le journal</string>
     <string name="tip_actions">Actions : combien de cartes Action vous pouvez encore jouer ce tour-ci</string>
     <string name="tip_buys">Achats : combien de cartes vous pouvez encore acheter ce tour-ci</string>
@@ -407,6 +410,9 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="tip_potions">%1$s : Potions que vous pouvez dépenser</string>
     <string name="end_warning">La partie peut bientôt finir : %1$s</string>
     <string name="end_piles">%1$d/%2$d piles vides</string>
+    <string name="end_no_provinces">Plus aucune Province</string>
+    <string name="end_no_colonies">Plus aucune Colonie</string>
+    <string name="end_empty_piles">%1$s piles sont vides</string>
     <string name="tip_potion">Potions que vous pouvez dépenser ce tour-ci</string>
     <string name="potions_description">Potions : %1$d</string>
     <string name="replay">Rejouer</string>

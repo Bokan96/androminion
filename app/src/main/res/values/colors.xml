@@ -68,13 +68,22 @@
     <color name="symbolActionEdge">#2C6488</color>
     <color name="symbolBuy">#97D089</color>
     <color name="symbolBuyEdge">#3A7434</color>
-    <color name="symbolVp">#2F7D3A</color>
-    <color name="symbolVpEdge">#1D3B22</color>
-    <color name="symbolVpStripe">#C8343A</color>
-    <color name="symbolVpLight">#F6F1E7</color>
+    <color name="symbolVpLeft">#C22A45</color>
+    <color name="symbolVpRight">#14623F</color>
+    <color name="symbolVpEdge">#DDE0DC</color>
+    <color name="symbolVpText">#FFFFFF</color>
+    <color name="symbolVpOutline">#1A120C</color>
+    <!-- Points that a player has won or lost, on a dark and on a light table -->
+    <color name="pointsWonOnDark">#8FE39B</color>
+    <color name="pointsLostOnDark">#FF9A8F</color>
+    <color name="pointsWonOnLight">#1F6B2C</color>
+    <color name="pointsLostOnLight">#B3261E</color>
     <!-- The back of a card, for the deck -->
     <color name="cardBack">#6B4527</color>
+    <color name="cardBackText">#F6F1E7</color>
     <color name="cardBackEdge">#D9AE52</color>
+    <!-- The front card of a hand is lighter than the ones behind it -->
+    <color name="cardBackFront">#7D522F</color>
     <color name="debtCoin">#B4402F</color>
     <color name="debtCoinText">#FFFFFF</color>
     <color name="potionCoin">#5CC4E8</color>

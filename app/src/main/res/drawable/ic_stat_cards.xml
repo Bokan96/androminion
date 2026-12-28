@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- All cards of a player: the deck of the top bar, see ic_pile_deck, with bolder lines for its small size -->
+<!-- Two cards, for the notification while the phone hosts a game -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="18dp"
     android:height="18dp"

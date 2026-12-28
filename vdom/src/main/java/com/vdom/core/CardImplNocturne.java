@@ -527,9 +527,7 @@ public class CardImplNocturne extends CardImpl {
 			}
 		}
 		if (validCards.size() == 0) {
-			for (Card card : player.hand) {
-				player.reveal(card, this, context);
-			}
+			player.revealHand(this, context);
 			return;
 		}
 		Card toDiscard = validCards.get(0);
@@ -1079,9 +1077,7 @@ public class CardImplNocturne extends CardImpl {
             	}
             }
             if (discardCards.size() == 0) {
-            	for (Card card : player.hand){
-            		player.reveal(card, this, playerContext);
-            	}
+            	player.revealHand(this, playerContext);
             	continue;
             }
             if (discardCards.size() == 1) {

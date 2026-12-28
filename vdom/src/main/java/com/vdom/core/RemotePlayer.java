@@ -427,6 +427,28 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         return -1;
     }
 
+    /** @return what each of these cards is worth for the player now, see GameStatus.handPoints */
+    private static int[] getPointsNow(Card[] cards, Player player) {
+        int[] points = new int[cards.length];
+        Map<Object, Integer> counts = null;
+        Map<Card, Integer> totals = null;
+        for (int i = 0; i < cards.length; i++) {
+            points[i] = -1;
+            if (cards[i] == null || !cards[i].is(Type.Victory, player))
+                continue;
+            if (counts == null) {
+                counts = player.getVictoryCardCounts();
+                totals = player.getVictoryPointTotals(counts);
+            }
+            Integer count = counts.get(cards[i]), total = totals.get(cards[i]);
+            if (cards[i].equals(Cards.distantLands)) // it only counts on the Tavern mat
+                points[i] = 0;
+            else if (count != null && count > 0 && total != null)
+                points[i] = total / count;
+        }
+        return points;
+    }
+
     public Event fullStatusPacket(MoveContext context, Player player, boolean isFinal) {
         if (player == null)
             player = context.getPlayer();
@@ -610,6 +632,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setCosts(costs)
                 .setHand(cardArrToIntArr(handCards))
                 .setHandCoins(handCoins)
+                .setHandPoints(getPointsNow(handCards, shownPlayer))
                 .setPlayedCards(playedArray)
                 .setPlayedCoins(playedCoins)
                 .setCurPlayer(curPlayerIndex)
@@ -772,6 +795,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         turnNotes.clear();
         newCards.clear();
         ended = false;
+        handLeft = 0;
         achievementChecks = new AchievementChecks(this);
         myPort = connect();
         if (vdomServer != null)
@@ -1039,9 +1063,11 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     }
 
     /** How long the table stays as it is at the end of a game: the last cards arrive, and everyone sees what was bought */
-    private static final int END_PAUSE = 1500;
+    private static final int END_PAUSE = 2500;
     /** Whether the game is over and the app waits for END_PAUSE before it shows that */
     private boolean ended;
+    /** How many cards of a hand that a player reveals are still to come, see GameEvent.hand */
+    private int handLeft;
 
     private AchievementChecks achievementChecks = new AchievementChecks(this);
     Player curPlayer = null;
@@ -1231,9 +1257,11 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             // The next hand means that the turn is over: the cards in play are greyed out and then go
             if (event.getType() == EventType.NewHand && !isPerson && Game.turnPause > 0 && !restoring && hasJoined)
                 comm.put_ts(new Event(EType.SLEEP).setInteger(Game.turnPause));
-            // Then come the scores of all players, all at once
-            if (event.getType() == EventType.GameOver && !ended && !restoring && hasJoined)
+            // The app says that the game is over. Then come the scores of all players, all at once.
+            if (event.getType() == EventType.GameOver && !ended && !restoring && hasJoined) {
+                comm.put_ts(new Event(EType.GAMEENDS));
                 comm.put_ts(new Event(EType.SLEEP).setInteger(END_PAUSE));
+            }
             ended |= event.getType() == EventType.GameOver;
             switch (event.getType()) {
                 case CardObtained:
@@ -1249,6 +1277,10 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
                     break;
                 case CardRevealed:
+                    if (event.hand != null) {
+                        status.o.is = cardArrToIntArr(event.hand);
+                        handLeft = Math.max(handLeft, event.hand.length) - 1;
+                    }
                     sendEvent(status.setType(EType.CARDREVEALED).setString(playerInt).setInteger(cardToInt(event.getCard())));
 
                     break;
@@ -1261,7 +1293,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                     if(sendEvent)
                         sendEvent(status);
             }
-            if (!restoring && hasJoined && !ended)
+            if (!restoring && hasJoined && !ended && handLeft <= 0) // a hand is shown all at once
                 // What people do on this device needs no time to follow, they have just done it
                 comm.put_ts(new Event(EType.SLEEP).setInteger(isPerson ? 100 : Game.pace));
         }

@@ -212,10 +212,7 @@ public class CardImplBase extends CardImpl {
                 }
 
                 if (victoryCards.size() == 0) {
-                    for (int i = 0; i < player.hand.size(); i++) {
-                        Card card = player.hand.get(i);
-                        player.reveal(card, this, playerContext);
-                    }
+                    player.revealHand(this, playerContext);
                 } else {
                     Card toTopOfDeck = null;
 

@@ -61,10 +61,12 @@
 		* Poteze računarskih igrača je lakše pratiti <br>
 		* Dnevnik samo vama kaže ko vam je dao kartu <br>
 		* Dodirnite ime karte u dnevniku da vidite kartu <br>
-		* Ono što se dešava sa kartama igrača ređa se pored njihovih imena, jedno za drugim, sa ikonicama <br>
+		* Šta se desilo sa kartama igrača piše pored njihovih imena do kraja njihovog sledećeg poteza; dodirnite da vidite kartu ili otkrivenu ruku <br>
+		* Nove ikonice za špil, ruku i bodove, i na Pobedonosnim kartama u vašoj ruci <br>
+		* Bodovi se odbrojavaju kada se promene <br>
 		* Domorodačko selo, Ostrvo, Krčma i Progonstvo zauzimaju samo po jednu pločicu <br>
 		* Kamen mudrosti, Banka i Budalino zlato pokazuju koliko novčića daju <br>
-		* Posle poslednje kupovine partija sačeka trenutak pre nego što pokaže rezultat <br>
+		* Kada se partija završi, prvo piše zašto, a rezultat dolazi trenutak kasnije <br>
 		* Kraj partije pokazuje sve karte odjednom; držite grafikon da se vratite na neki potez i na karte iz njega <br>
 		* Kovnica eliminiše vaša Blaga u igri kad god je uzmete, kao na novoj karti <br>
 		* Igra po izboru umesto nasumične: izaberite proširenja i nekoliko dodataka <br>
@@ -404,6 +406,9 @@
     <string name="pile_played">U igri (%1$s)</string>
     <string name="pile_set_aside">Sa strane (%1$s)</string>
     <string name="pile_player">%1$s: sve karte (%2$s)</string>
+    <!-- A label in a player's row, and the heading of the cards when it is tapped: the player and the number of cards -->
+    <string name="label_revealed_hand">Otkrivena ruka</string>
+    <string name="pile_revealed_hand">%1$s: otkrivena ruka (%2$s)</string>
     <string name="close_log">Zatvori dnevnik</string>
     <string name="tip_actions">Akcije: koliko još akcijskih karata možete da odigrate u ovom potezu</string>
     <string name="tip_buys">Kupovine: koliko još karata možete da kupite u ovom potezu</string>
@@ -411,6 +416,9 @@
     <string name="tip_potions">%1$s: napici koje možete da potrošite</string>
     <string name="end_warning">Igra uskoro može da se završi: %1$s</string>
     <string name="end_piles">prazne gomile: %1$d/%2$d</string>
+    <string name="end_no_provinces">Nema više Provincija</string>
+    <string name="end_no_colonies">Nema više Kolonija</string>
+    <string name="end_empty_piles">Prazne su %1$s gomile</string>
     <string name="tip_potion">Napici koje možete da potrošite u ovom potezu</string>
     <string name="potions_description">Napici: %1$d</string>
     <string name="replay">Igraj ponovo</string>

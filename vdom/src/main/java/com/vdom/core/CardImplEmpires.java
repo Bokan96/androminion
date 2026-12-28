@@ -327,9 +327,9 @@ public class CardImplEmpires extends CardImpl {
 	private void cityQuarter(Game game, MoveContext context, Player currentPlayer, PlayContext playContext) {
 		int actionCards = 0;
 
+		currentPlayer.revealHand(this, context);
 		for (int i = 0; i < currentPlayer.hand.size(); i++) {
 			Card card = currentPlayer.hand.get(i);
-			currentPlayer.reveal(card, this, context);
 			if (card.is(Type.Action, currentPlayer)) {
 				actionCards++;
 			}
@@ -534,9 +534,9 @@ public class CardImplEmpires extends CardImpl {
 
 	private void royalBlacksmith(Game game, MoveContext context, Player currentPlayer) {
 		int numCoppers = 0;
+		currentPlayer.revealHand(this, context);
 		for (int i = 0; i < currentPlayer.hand.size(); i++) {
 			Card card = currentPlayer.hand.get(i);
-			currentPlayer.reveal(card, this, context);
 			if (card.equals(Cards.copper)) {
 				numCoppers++;
 			}

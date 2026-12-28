@@ -46,8 +46,10 @@ Cards that move, clearer questions and sharper pictures.
   - Your card list has Native Village, Tavern and Exile as parts of their own.
 - **The labels next to a player** say what happened to the card with a small icon: a plus for a gained card, an eye for a revealed one, and arrows for a card that goes onto the deck, is set aside or exiled, or is passed to another player. The last three had no label before.
   - They start at the same place in every row, as the names take up equal space, at most 30% of the row. Tokens and numbers are closer together on the right, which leaves more room for the labels.
-  - A new label slides in from the right with a gold edge, one after another in the order in which things happened, also across the players. Arrows between the labels of a row show that order, and the others make way smoothly (`ui/CardAnimator.java`).
-  - Labels that aren't about gained cards stay for 6 s instead of 2, and a card gained right before a player's turn also stays that long, not only until the turn begins.
+  - A new label slides in from the right with a gold edge, one after another in the order in which things happened, also across the players. Arrows between the labels of a row show that order, and a line separates labels from different turns, including another player's turn. The others make way smoothly (`ui/CardAnimator.java`).
+  - All labels stay until the player's next turn is over; before, some went after 2 s and the others when that turn began. Those from an earlier turn are paler, and the oldest ones hide first if there is too little space.
+  - A player who reveals the whole hand gets one label, "Revealed hand", instead of one for each card, and the game pauses once for it. The log still names every card. The cards reveal the hand with `Player.revealHand()`.
+  - A tap on a label shows the card, or all cards of a revealed hand.
   - Several of the same card in a row are one label, e.g. "Market ×2". A gained card's label is back after a short one that took its place; before, it was gone.
 - **Names of cards in the log** can be tapped to see what the card does. This includes every card of the game that a line names, not only the one that the line is about.
 - **Game over fits on the screen:** the board is as high as all cards of the game need, without what was still on the table, and nobody has to scroll to see them.
@@ -56,8 +58,10 @@ Cards that move, clearer questions and sharper pictures.
   - If there is too little space, e.g. with six players, the boxes go into two columns (`ui/ScoreBoxes.java`), then the tiles on the board get lower; only after that the graph scrolls.
 - **Achievements** are hidden until they are unlocked. "Show all" adds the locked ones in grey, and the app remembers that. They are grouped by expansion, each with one of 12 icons instead of a check mark.
 - **The deck and the trash take their cards:** when a card is on its way to one of them, the icon in the top bar first grows and comes a little towards the table, nods with each card and goes back after the last one (`ui/PileIcon.java`). The number of another player's cards grows for a moment, too.
-- **The number of all cards of another player** has the deck of the top bar as its icon, instead of a card with a sum sign.
-- **The end of a game** doesn't come at once: the table stays for 1.5 s after the last turn, so that everyone sees what was bought, and then fades into the scores.
+- **The numbers in the players' rows are on their icons:** the deck of the top bar for all cards of another player, a fan of cards for the hand, and the shield of the cards for the victory points (`ic_pile_deck.xml`, `ic_pile_hand.xml`, `symbol_vp.xml`). The deck is a new drawing, a pile of three cards.
+- **Victory points that change:** "+6" or "-1" shows next to a player's points for half a second. Then the shield grows and counts to the new number while the difference counts down (`ui/VpChange.java`).
+- **Victory cards in your hand** show the shield with what they are worth, for cards such as Gardens or Duke what they are worth now (`GameStatus.handPoints`).
+- **The end of a game** doesn't come at once: the table stays for 2.5 s after the last turn, with "Game over" and the reason, e.g. "No Provinces left", and then fades into the scores.
 - **Hold the graph after a game** to go back to a turn: the lines retract to it, and the graph and the players' boxes show the points that everyone had then. The turn is a little left of the finger, and so are the numbers, so that the finger doesn't cover them; at the right edge the turn is under the finger, as the last turns couldn't be reached otherwise. Moving the finger goes to other turns, and letting go returns to the end.
   - The board goes back, too: it shows how many of each card the selected player had after that turn, and the cards gained in it, or since the turn before, have a gold edge.
 - **Livelier numbers and tiles:** Actions, Buys, coins and potions pop when they change, a tile gives a little when pressed, and a picked card rises smoothly.

@@ -40,12 +40,20 @@
         <item name="android:visibility">gone</item>
     </style>
 
-    <!-- A count in a player's row, with its icon: cards in hand, all cards, victory points. See DeckView.setColumns(). -->
-    <style name="PlayerCount">
+    <!-- A number on its symbol in a player's row: cards in hand, all cards, victory points. See PileNumber for the top bar. -->
+    <style name="PlayerCount" parent="style_cardview_cost">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:layout_marginLeft">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/cardBackText</item>
+        <item name="android:textSize">11.5dp</item>
+    </style>
+
+    <!-- A text next to one of these symbols -->
+    <style name="PlayerCountText">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginLeft">7dp</item>
-        <item name="android:drawablePadding">2dp</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:textColor">?attr/tableTextColor</item>

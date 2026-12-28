@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content" >
 
@@ -257,20 +258,45 @@
             android:gravity="center_vertical"
             android:orientation="horizontal" >
 
-            <TextView
+            <!-- Each number is on its symbol: the hand, the deck of the top bar, and the points -->
+
+            <com.mehtank.androminion.ui.NumberView
                 android:id="@+id/countsHand"
                 style="@style/PlayerCount"
-                android:drawableLeft="@drawable/ic_stat_hand" />
+                android:layout_width="27dp"
+                android:background="@drawable/ic_pile_hand"
+                android:paddingTop="1dp" />
 
             <TextView
+                android:id="@+id/countsStashes"
+                style="@style/PlayerCountText"
+                android:layout_marginLeft="1dp"
+                android:visibility="gone" />
+
+            <com.mehtank.androminion.ui.NumberView
                 android:id="@+id/countsCards"
                 style="@style/PlayerCount"
-                android:drawableLeft="@drawable/ic_stat_cards" />
+                android:background="@drawable/ic_pile_deck"
+                android:paddingBottom="3.5dp"
+                android:paddingRight="3dp" />
 
-            <TextView
+            <com.mehtank.androminion.ui.NumberView
                 android:id="@+id/countsVp"
                 style="@style/PlayerCount"
-                android:drawableLeft="@drawable/symbol_vp"
+                android:background="@drawable/symbol_vp"
+                android:paddingBottom="2dp"
+                android:textColor="@color/symbolVpText"
+                android:visibility="gone"
+                app:outlineColor="@color/symbolVpOutline" />
+
+            <!-- By how much the points have changed, for a moment, see VpChange -->
+
+            <TextView
+                android:id="@+id/vpChange"
+                style="@style/PlayerCountText"
+                android:layout_marginLeft="4dp"
+                android:importantForAccessibility="no"
+                android:singleLine="true"
                 android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>

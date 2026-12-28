@@ -7,6 +7,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.os.SystemClock;
@@ -24,13 +25,14 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.CardGroup;
 import com.vdom.comms.MyCard;
 
 /**
  * Shows which cards a player gained or revealed, or where a card went, as small labels next to the player's name. The
- * icon in front of the card says what happened to it.
- * Gained cards stay there until the next turn of that player, so that nobody has to look them up in the log. The others
- * go after a while.
+ * icon in front of the card says what happened to it, and a tap on the label shows the card.
+ * The labels stay until the end of that player's next turn, so that nobody has to look them up in the log. A line
+ * separates those of different turns, and those of earlier turns are paler.
  */
 public class CardAnimator {
 	private static final String TAG = "CardAnimator";
@@ -59,56 +61,78 @@ public class CardAnimator {
 	private static final long ENTER_MS = 320, SHIFT_MS = 220, LEAVE_MS = 200;
 	/** Labels come one after another, in all rows together, but none waits longer than the second number */
 	private static final long NEXT_MS = 260, LONGEST_WAIT_MS = 1000;
-	/** How long a label is there at least, unless there is no space, and how long the edge of a new one is gold */
-	private static final long SHOW_MS = 6000, NEW_MS = 1400;
+	/** How long the edge of a new label is gold */
+	private static final long NEW_MS = 1400;
 	private static final int ENTER_DP = 36, GAP_DP = 3;
-	private static final float AGAIN_SCALE = 1.15f;
+	private static final float AGAIN_SCALE = 1.15f, OLD_ALPHA = 0.6f;
 
 	/** When the last label comes in: the next one waits for it */
 	private long lastEnters;
+	/** Counts the turns of all players */
+	private int turn;
 
 	/** What a label says, and how many of the card in a row */
 	private static class Shown {
 		final String name;
 		final ShowCardType type;
 		final TileDrawable tile;
+		/** The turn of the game in which it happened, and how many turns the player of this row had begun by then */
+		final int turn, ownTurn;
 		int count = 1;
-		long entered;
-		/** Takes the label away again, if it is there only for a while */
-		Runnable remove;
+		boolean old, leaves;
 		Runnable noLongerNew;
 
-		Shown(String name, ShowCardType type, TileDrawable tile) {
+		Shown(String name, ShowCardType type, TileDrawable tile, int turn, int ownTurn) {
 			this.name = name;
 			this.type = type;
 			this.tile = tile;
+			this.turn = turn;
+			this.ownTurn = ownTurn;
 		}
 	}
 
 	/**
-	 * The labels of a row are in the order in which things happened, with an arrow from each to the next. A new one
-	 * comes in from the right, after those before it.
+	 * The labels of a row are in the order in which things happened, with an arrow from each to the next one of the same
+	 * turn. A new one comes in from the right, after those before it.
 	 * @param player the row of the player, see view_deck.xml
 	 * @param isOld whether it happened before the game was interrupted. Then it is shown without animation.
 	 */
 	public void showCard(View player, MyCard card, ShowCardType type, boolean isOld) {
+		show(player, card.name, card, type, isOld, () -> {
+			CardGroup group = new CardGroup(player.getContext(), false);
+			new CardView(player.getContext(), group, card).showDetails(false);
+		});
+	}
+
+	/** A single label for all cards that a player reveals together; a tap on it shows them */
+	public void showRevealed(View player, String text, Runnable onTap) {
+		show(player, text, null, ShowCardType.REVEALED, false, onTap);
+	}
+
+	/** @param card for the colours of the label, or null */
+	private void show(View player, String name, MyCard card, ShowCardType type, boolean isOld, Runnable onTap) {
 		if (player == null)
 			return;
 		final LinearLayout labels = (LinearLayout) player.findViewById(R.id.labels);
 		TextView last = getLast(labels, type);
-		final boolean again = last != null && ((Shown) last.getTag()).name.equals(card.name);
-		final TextView label = again ? last : makeLabel(player.getContext(), card, type);
+		final boolean again = card != null && last != null && ((Shown) last.getTag()).name.equals(name) && ((Shown) last.getTag()).turn == turn;
+		final TextView label = again ? last : makeLabel(player.getContext(), name, card, type, turn, getOwnTurn(labels));
 		final Shown shown = (Shown) label.getTag();
+		if (!again) {
+			label.setOnClickListener(v -> onTap.run());
+			label.setOnLongClickListener(v -> player.performLongClick());
+		}
 		change(labels, () -> {
 			if (again) {
-				label.setText(card.name + " \u00d7" + ++shown.count);
+				label.setText(name + " \u00d7" + ++shown.count);
 				labels.removeView(label); // to the end, where it stays in sight
 			}
-			LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+			// As high as the row, so that it is easy to tap
+			LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
 			lp.rightMargin = dp(player.getContext(), GAP_DP);
 			labels.addView(label, lp);
 		}, !isOld);
-		label.removeCallbacks(shown.remove);
+		makeOldPaler(labels, !isOld);
 		label.removeCallbacks(shown.noLongerNew);
 		if (isOld)
 			return;
@@ -116,9 +140,8 @@ public class CardAnimator {
 		long now = SystemClock.uptimeMillis();
 		long wait = 0;
 		if (again) {
-			// It is there already, or on its way or about to go: it only gets a bit larger for a moment
+			// It is there already, or on its way: it only gets a bit larger for a moment
 			label.animate().cancel();
-			label.setTranslationY(0);
 			label.setScaleX(AGAIN_SCALE);
 			label.setScaleY(AGAIN_SCALE);
 			label.animate().scaleX(1).scaleY(1).alpha(1).translationX(0).setStartDelay(0).setDuration(ENTER_MS).setInterpolator(new DecelerateInterpolator()).start();
@@ -129,39 +152,76 @@ public class CardAnimator {
 			label.setTranslationX(dp(player.getContext(), ENTER_DP));
 			label.animate().alpha(1).translationX(0).setStartDelay(wait).setDuration(ENTER_MS).setInterpolator(new DecelerateInterpolator()).start();
 		}
-		shown.entered = now + wait;
 		shown.tile.setBorder(CardView.getThemeColor(player.getContext(), R.attr.accentColor), 1.5f);
 		shown.noLongerNew = () -> shown.tile.setBorder(CardView.getThemeColor(player.getContext(), R.attr.tileBorderColor), 1);
 		label.postDelayed(shown.noLongerNew, wait + NEW_MS);
+	}
 
-		if (type != ShowCardType.OBTAINED) {
-			shown.remove = () -> leave(labels, label);
-			label.postDelayed(shown.remove, wait + SHOW_MS);
+	/**
+	 * A new turn starts. The labels that a player got before their last turn go when that turn is over.
+	 * @param rows the rows of all players
+	 * @param isOld whether it happened before the game was interrupted
+	 */
+	public void newTurn(ViewGroup rows, int player, boolean isOld) {
+		turn++;
+		for (int i = 0; i < rows.getChildCount(); i++) {
+			LinearLayout labels = (LinearLayout) rows.getChildAt(i).findViewById(R.id.labels);
+			if (i == player)
+				labels.setTag(getOwnTurn(labels) + 1);
+			// With an extra turn, the last one is over, too
+			int oldest = getOwnTurn(labels) - (i == player ? 1 : 0);
+			for (int j = labels.getChildCount() - 1; j >= 0; j--) {
+				TextView label = (TextView) labels.getChildAt(j);
+				if (((Shown) label.getTag()).ownTurn >= oldest)
+					continue;
+				if (isOld)
+					labels.removeViewAt(j);
+				else
+					leave(labels, label);
+			}
+			hideOldLabels(labels);
+			makeOldPaler(labels, !isOld);
 		}
 	}
 
-	/** A new turn of the player starts: the labels of the last one go, but nobody could read one that has only just come */
-	public void newTurn(View player) {
-		LinearLayout labels = player == null ? null : (LinearLayout) player.findViewById(R.id.labels);
-		for (int i = 0; labels != null && i < labels.getChildCount(); i++) {
-			View label = labels.getChildAt(i);
-			Shown shown = (Shown) label.getTag();
-			if (shown.type != ShowCardType.OBTAINED)
-				continue; // goes on its own
-			label.removeCallbacks(shown.remove);
-			shown.remove = () -> leave(labels, label);
-			label.postDelayed(shown.remove, Math.max(0, shown.entered + SHOW_MS - SystemClock.uptimeMillis()));
-		}
+	private static int getOwnTurn(View labels) {
+		return labels.getTag() == null ? 0 : (Integer) labels.getTag();
 	}
 
 	/** Removes the labels of a player at once, for another game */
 	public void clear(View player) {
 		ViewGroup labels = player == null ? null : (ViewGroup) player.findViewById(R.id.labels);
-		if (labels != null)
-			labels.removeAllViews();
+		if (labels == null)
+			return;
+		labels.removeAllViews();
+		labels.setTag(null);
+	}
+
+	/** The labels of earlier turns are paler as soon as the player has a new turn, or a label of a newer one */
+	private static void makeOldPaler(LinearLayout labels, boolean animate) {
+		int newest = -1;
+		for (int i = labels.getChildCount() - 1; i >= 0; i--) {
+			View label = labels.getChildAt(i);
+			Shown shown = (Shown) label.getTag();
+			newest = Math.max(newest, shown.turn);
+			if (shown.old || shown.leaves || shown.turn == newest && shown.ownTurn == getOwnTurn(labels))
+				continue;
+			shown.old = true;
+			if (animate)
+				label.animate().alpha(OLD_ALPHA).setStartDelay(0).setDuration(ENTER_MS).start();
+			else
+				label.setAlpha(OLD_ALPHA);
+		}
 	}
 
 	private static void leave(LinearLayout labels, View label) {
+		if (((Shown) label.getTag()).leaves)
+			return;
+		((Shown) label.getTag()).leaves = true;
+		if (label.getVisibility() != View.VISIBLE) {
+			labels.removeView(label);
+			return;
+		}
 		label.animate().alpha(0).translationY(-label.getHeight() / 2f).setStartDelay(0).setDuration(LEAVE_MS).withEndAction(() -> {
 			if (label.getParent() == labels) // not if another game has started
 				change(labels, () -> labels.removeView(label), true);
@@ -177,6 +237,7 @@ public class CardAnimator {
 		return null;
 	}
 
+	/** @return the newest label for this kind of event, or null */
 	private static TextView getLast(LinearLayout labels, ShowCardType type) {
 		for (int i = labels.getChildCount() - 1; i >= 0; i--) {
 			if (((Shown) labels.getChildAt(i).getTag()).type == type)
@@ -214,8 +275,8 @@ public class CardAnimator {
 	}
 
 	/**
-	 * Hides the oldest labels until the others fit between the name and the tokens of the player. Those of gained cards
-	 * are back when the labels that are there only for a while have gone.
+	 * Hides the oldest labels until the others fit between the name and the tokens of the player. They are back when there
+	 * is space again.
 	 */
 	static void hideOldLabels(LinearLayout labels) {
 		int first = 0;
@@ -224,44 +285,59 @@ public class CardAnimator {
 			label.setVisibility(View.VISIBLE);
 			if (labels.getWidth() > 0 && label.getMaxWidth() != labels.getWidth())
 				label.setMaxWidth(labels.getWidth()); // a single long name gets shorter
-			setFirst(label, i == 0);
+			setLead(label, i == 0 ? Lead.NONE : getTurn(labels.getChildAt(i - 1)) == getTurn(label) ? Lead.ARROW : Lead.LINE);
 		}
 		while (labels.getWidth() > 0 && first < labels.getChildCount() - 1) {
 			labels.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
 			if (labels.getMeasuredWidth() <= labels.getWidth())
 				break;
 			labels.getChildAt(first++).setVisibility(View.GONE);
-			setFirst((TextView) labels.getChildAt(first), true);
+			setLead((TextView) labels.getChildAt(first), Lead.NONE);
 		}
 		labels.requestLayout();
 	}
 
-	/** The first label that can be seen has no arrow in front of it */
-	private static void setFirst(TextView label, boolean first) {
-		Context context = label.getContext();
-		int arrow = first ? 0 : dp(context, ARROW_DP);
-		if (label.getBackground() instanceof LabelDrawable && ((LabelDrawable) label.getBackground()).arrow == arrow)
-			return;
-		label.setBackground(new LabelDrawable(((Shown) label.getTag()).tile, arrow, CardView.getThemeColor(context, R.attr.tableTextColor),
-				context.getResources().getDisplayMetrics().density));
-		label.setPadding(arrow + dp(context, 9), dp(context, 1), dp(context, 7), dp(context, 1));
+	private static int getTurn(View label) {
+		return ((Shown) label.getTag()).turn;
 	}
 
-	private static final int ARROW_DP = 9;
+	/** What is in front of a label: nothing for the first one that can be seen, an arrow after one of the same turn, or a line */
+	private enum Lead { NONE, ARROW, LINE }
 
-	/** The tile of a label, with an arrow on its left that comes from the label before it */
+	private static void setLead(TextView label, Lead lead) {
+		Context context = label.getContext();
+		if (label.getBackground() instanceof LabelDrawable && ((LabelDrawable) label.getBackground()).lead == lead)
+			return;
+		int width = lead == Lead.NONE ? 0 : dp(context, LEAD_DP);
+		label.setBackground(new LabelDrawable(((Shown) label.getTag()).tile, lead, width, CardView.getThemeColor(context, R.attr.tableTextColor),
+				Math.round(label.getPaint().getFontSpacing()) + 2 * dp(context, 1), context.getResources().getDisplayMetrics().density));
+		label.setPadding(width + dp(context, 9), 0, dp(context, 7), 0);
+	}
+
+	private static final int LEAD_DP = 9;
+
+	/** The tile of a label, in the middle of the height of the row, with an arrow or a line on its left */
 	private static class LabelDrawable extends InsetDrawable {
-		final int arrow;
+		final Lead lead;
+		private final TileDrawable tile;
+		private final int width, height;
 		private final float density;
 		private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 		private final Path path = new Path();
 
-		LabelDrawable(TileDrawable tile, int arrow, int color, float density) {
-			super(tile, arrow, 0, 0, 0);
-			this.arrow = arrow;
+		/**
+		 * @param width the space for the arrow or the line
+		 * @param height of the tile
+		 */
+		LabelDrawable(TileDrawable tile, Lead lead, int width, int color, int height, float density) {
+			super(tile, width, 0, 0, 0);
+			this.tile = tile;
+			this.lead = lead;
+			this.width = width;
+			this.height = height;
 			this.density = density;
 			paint.setColor(color);
-			paint.setAlpha(0xB0);
+			paint.setAlpha(lead == Lead.LINE ? 0xFF : 0xB0);
 			paint.setStyle(Paint.Style.STROKE);
 			paint.setStrokeWidth(1.6f * density);
 			paint.setStrokeCap(Paint.Cap.ROUND);
@@ -269,11 +345,25 @@ public class CardAnimator {
 		}
 
 		@Override
+		protected void onBoundsChange(Rect bounds) {
+			super.onBoundsChange(bounds);
+			if (tile == null)
+				return; // still in the constructor
+			int above = Math.max(0, (bounds.height() - height) / 2);
+			tile.setBounds(bounds.left + width, bounds.top + above, bounds.right, bounds.bottom - above);
+		}
+
+		@Override
 		public void draw(Canvas canvas) {
 			super.draw(canvas);
-			if (arrow == 0)
+			if (lead == Lead.NONE)
 				return;
 			float left = getBounds().left + 1.2f * density, middle = getBounds().exactCenterY(), size = 3.2f * density;
+			if (lead == Lead.LINE) {
+				float x = getBounds().left + 2.6f * density;
+				canvas.drawLine(x, middle - height / 2f, x, middle + height / 2f, paint);
+				return;
+			}
 			path.reset();
 			path.moveTo(left, middle - size);
 			path.lineTo(left + size, middle);
@@ -282,7 +372,7 @@ public class CardAnimator {
 		}
 	}
 
-	private static TextView makeLabel(Context context, MyCard card, ShowCardType type) {
+	private static TextView makeLabel(Context context, String name, MyCard card, ShowCardType type, int turn, int ownTurn) {
 		TextView label = new TextView(context);
 		label.setTextAppearance(context, R.style.style_cardview_name);
 		label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
@@ -290,10 +380,17 @@ public class CardAnimator {
 		label.setSingleLine();
 		label.setEllipsize(TextUtils.TruncateAt.END);
 		label.setGravity(Gravity.CENTER_VERTICAL);
-		label.setText(card.name);
+		label.setText(name);
 		TileDrawable tile = new TileDrawable(context.getResources().getDisplayMetrics().density);
-		CardView.setTileColors(context, tile, card);
-		label.setTag(new Shown(card.name, type, tile));
+		if (card != null) {
+			CardView.setTileColors(context, tile, card);
+		} else {
+			int color = CardView.getThemeColor(context, R.attr.tileColor);
+			tile.setStripe(false);
+			tile.setCard(color, color, color);
+			tile.setBorder(CardView.getThemeColor(context, R.attr.tileBorderColor), 1);
+		}
+		label.setTag(new Shown(name, type, tile, turn, ownTurn));
 		if (type.icon != 0) {
 			Drawable icon = ContextCompat.getDrawable(context, type.icon).mutate();
 			icon.setTint(label.getCurrentTextColor());
@@ -301,7 +398,7 @@ public class CardAnimator {
 			label.setCompoundDrawables(icon, null, null, null);
 			label.setCompoundDrawablePadding(dp(context, 4));
 		}
-		setFirst(label, true);
+		setLead(label, Lead.NONE);
 		return label;
 	}
 

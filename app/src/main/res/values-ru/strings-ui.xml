@@ -247,6 +247,9 @@
     <string name="pile_played">Сыграно (%1$s)</string>
     <string name="pile_set_aside">Отложено (%1$s)</string>
     <string name="pile_player">%1$s: все карты (%2$s)</string>
+    <!-- A label in a player's row, and the heading of the cards when it is tapped: the player and the number of cards -->
+    <string name="label_revealed_hand">Рука открыта</string>
+    <string name="pile_revealed_hand">%1$s: открытая рука (%2$s)</string>
     <string name="close_log">Закрыть лог</string>
     <string name="tip_actions">Действия: сколько ещё карт действий можно сыграть в этом ходу</string>
     <string name="tip_buys">Покупки: сколько ещё карт можно купить в этом ходу</string>
@@ -254,6 +257,9 @@
     <string name="tip_potions">%1$s: зелья, которые можно потратить</string>
     <string name="end_warning">Игра может скоро закончиться: %1$s</string>
     <string name="end_piles">пустых стопок: %1$d/%2$d</string>
+    <string name="end_no_provinces">Провинций больше нет</string>
+    <string name="end_no_colonies">Колоний больше нет</string>
+    <string name="end_empty_piles">Пусты %1$s стопки</string>
     <string name="tip_potion">Зелья, которые можно потратить в этот ход</string>
     <string name="potions_description">Зелья: %1$d</string>
     <string name="replay">Сыграть ещё раз</string>

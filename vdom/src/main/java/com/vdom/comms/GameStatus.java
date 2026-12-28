@@ -46,6 +46,8 @@ public class GameStatus implements Serializable {
      */
     public int[] handCoins;
     public int[] playedCoins;
+    /** What each Victory card of myHand is worth now, e.g. Gardens, or -1 for a card that isn't a Victory card */
+    public int[] handPoints;
     /** The mats of the player whose turn it is. Only for the checksum of saved games, see taverns and exiles. */
     public int[] myTavern;
     public int[] myExile;
@@ -132,6 +134,7 @@ public class GameStatus implements Serializable {
     public GameStatus setHand(int[] is) {myHand = is; return this;};
     public GameStatus setPlayedCards(int[] is) {playedCards = is; return this;};
     public GameStatus setHandCoins(int[] is) {handCoins = is; return this;};
+    public GameStatus setHandPoints(int[] is) {handPoints = is; return this;};
     public GameStatus setPlayedCoins(int[] is) {playedCoins = is; return this;};
     public GameStatus setTavern(int[] is) {myTavern = is; return this;};
     public GameStatus setExile(int[] is) {myExile = is; return this;};

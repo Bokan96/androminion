@@ -334,6 +334,9 @@
     <string name="pile_played">Gespielt (%1$s)</string>
     <string name="pile_set_aside">Beiseitegelegt (%1$s)</string>
     <string name="pile_player">%1$s: alle Karten (%2$s)</string>
+    <!-- A label in a player's row, and the heading of the cards when it is tapped: the player and the number of cards -->
+    <string name="label_revealed_hand">Hand aufgedeckt</string>
+    <string name="pile_revealed_hand">%1$s: aufgedeckte Hand (%2$s)</string>
     <string name="close_log">Logbuch schließen</string>
     <string name="tip_actions">Aktionen: wie viele Aktionskarten du in diesem Zug noch spielen kannst</string>
     <string name="tip_buys">Käufe: wie viele Karten du in diesem Zug noch kaufen kannst</string>
@@ -341,6 +344,9 @@
     <string name="tip_potions">%1$s: Tränke, die du ausgeben kannst</string>
     <string name="end_warning">Das Spiel kann bald enden: %1$s</string>
     <string name="end_piles">%1$d/%2$d Stapel leer</string>
+    <string name="end_no_provinces">Keine Provinzen mehr</string>
+    <string name="end_no_colonies">Keine Kolonien mehr</string>
+    <string name="end_empty_piles">%1$s Stapel sind leer</string>
     <string name="tip_potion">Tränke, die du in diesem Zug ausgeben kannst</string>
     <string name="potions_description">Tränke: %1$d</string>
     <string name="replay">Nochmal spielen</string>

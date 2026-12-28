@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The hand of a player: three face-down cards. The number of cards is written on the front one, in the middle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="37dp"
+    android:height="36dp"
+    android:viewportHeight="36"
+    android:viewportWidth="37" >
+
+    <group android:translateX="3.5" >
+        <group android:pivotX="14.5" android:pivotY="33" android:rotation="-17" >
+            <path
+                android:fillColor="@color/cardBack"
+                android:pathData="M7.8,4.5h13.4a2.3,2.3 0 0 1 2.3,2.3v21.4a2.3,2.3 0 0 1 -2.3,2.3h-13.4a2.3,2.3 0 0 1 -2.3,-2.3v-21.4a2.3,2.3 0 0 1 2.3,-2.3z"
+                android:strokeColor="@color/cardBackEdge"
+                android:strokeWidth="1.4" />
+        </group>
+        <group android:pivotX="15.5" android:pivotY="33" android:rotation="17" >
+            <path
+                android:fillColor="@color/cardBack"
+                android:pathData="M8.8,4.5h13.4a2.3,2.3 0 0 1 2.3,2.3v21.4a2.3,2.3 0 0 1 -2.3,2.3h-13.4a2.3,2.3 0 0 1 -2.3,-2.3v-21.4a2.3,2.3 0 0 1 2.3,-2.3z"
+                android:strokeColor="@color/cardBackEdge"
+                android:strokeWidth="1.4" />
+        </group>
+        <path
+            android:fillColor="@color/cardBackFront"
+            android:pathData="M7.7,4.2h14.6a2.5,2.5 0 0 1 2.5,2.5v23.6a2.5,2.5 0 0 1 -2.5,2.5h-14.6a2.5,2.5 0 0 1 -2.5,-2.5v-23.6a2.5,2.5 0 0 1 2.5,-2.5z"
+            android:strokeColor="@color/cardBackEdge"
+            android:strokeWidth="1.6" />
+        <!-- A thin frame on the back of the front card -->
+        <path
+            android:fillColor="@android:color/transparent"
+            android:pathData="M8.2,6.2h13.6a1,1 0 0 1 1,1v22.6a1,1 0 0 1 -1,1h-13.6a1,1 0 0 1 -1,-1v-22.6a1,1 0 0 1 1,-1z"
+            android:strokeAlpha="0.4"
+            android:strokeColor="@color/cardBackEdge"
+            android:strokeWidth="0.8" />
+    </group>
+
+</vector>

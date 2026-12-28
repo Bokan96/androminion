@@ -61,10 +61,12 @@
 		* The turns of computer players are easier to follow <br>
 		* The log tells you, and only you, who passed you a card <br>
 		* Tap a card\'s name in the log to see the card <br>
-		* What happens to the players\' cards lines up next to their names, one after another, with icons <br>
+		* What happened to the players\' cards stays next to their names until their next turn is over; tap it to see the card or the revealed hand <br>
+		* New icons for deck, hand and victory points, also on Victory cards in your hand <br>
+		* Victory points count up or down when they change <br>
 		* Native Village, Island, Tavern and Exile take up only one tile each <br>
 		* Philosopher\'s Stone, Bank and Fool\'s Gold show how many coins they give <br>
-		* After the last buy, the game waits a moment before it shows the scores <br>
+		* When a game ends, it first says why, and shows the scores a moment later <br>
 		* Game over shows all cards at once; hold the graph to go back to a turn and to the cards of that turn <br>
 		* Mint trashes your Treasures in play whenever you gain it, as on its new card <br>
 		* Custom games instead of Random: choose the expansions and a few extras <br>
@@ -473,6 +475,9 @@
     <string name="pile_played">Played (%1$s)</string>
     <string name="pile_set_aside">Set aside (%1$s)</string>
     <string name="pile_player">%1$s: all cards (%2$s)</string>
+    <!-- A label in a player's row, and the heading of the cards when it is tapped: the player and the number of cards -->
+    <string name="label_revealed_hand">Revealed hand</string>
+    <string name="pile_revealed_hand">%1$s: revealed hand (%2$s)</string>
     <string name="close_log">Close log</string>
     <string name="tip_actions">Actions: how many more Action cards you can play this turn</string>
     <string name="tip_buys">Buys: how many more cards you can buy this turn</string>
@@ -480,6 +485,9 @@
     <string name="tip_potions">%1$s: Potions you can spend</string>
     <string name="end_warning">Game can end soon: %1$s</string>
     <string name="end_piles">%1$d/%2$d piles empty</string>
+    <string name="end_no_provinces">No Provinces left</string>
+    <string name="end_no_colonies">No Colonies left</string>
+    <string name="end_empty_piles">%1$s piles are empty</string>
     <string name="tip_potion">Potions you can spend this turn</string>
     <string name="potions_description">Potions: %1$d</string>
     <string name="replay">Replay</string>

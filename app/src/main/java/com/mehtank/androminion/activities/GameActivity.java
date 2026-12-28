@@ -799,7 +799,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 			case CARDREVEALED: // a player revealed a card
 				if (seat == 0)
-					e.setString(gt.cardRevealed(e.i, e.s, e.isOld));
+					e.setString(gt.cardRevealed(e.i, e.s, e.o == null ? null : e.o.is, e.isOld));
 				setStatus(e, seat);
 				break;
 
@@ -863,6 +863,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			case SERVER:
 				break;
 			case SLEEP:
+				break;
+			case GAMEENDS: // the scores follow
+				if (seat == 0)
+					gt.showEnd();
 				break;
 			case Success:
 				break;

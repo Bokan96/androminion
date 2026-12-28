@@ -25,7 +25,6 @@ import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.text.method.LinkMovementMethod;
 import android.util.AttributeSet;
-import android.util.SparseArray;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -239,8 +238,32 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         lastTimeClockStarted = System.currentTimeMillis();
     }
 
-    /** What the players have gained since their last turn, while a game is being restored */
-    private final SparseArray<List<MyCard>> oldGains = new SparseArray<List<MyCard>>();
+    /** What the players have gained in the last turns, and the starts of those turns, while a game is being restored */
+    private final ArrayList<OldGain> oldGains = new ArrayList<OldGain>();
+    private int oldTurns;
+
+    /** The start of a player's turn if there is no card */
+    private static class OldGain {
+        final int player;
+        final MyCard card;
+
+        OldGain(int player, MyCard card) {
+            this.player = player;
+            this.card = card;
+        }
+    }
+
+    /** Keeps the turns that the labels of the players can still be from, see CardAnimator.newTurn(), also with extra turns */
+    private void addOldTurn(int player) {
+        oldGains.add(new OldGain(player, null));
+        oldTurns++;
+        while (oldTurns > 4 * players.getCount()) {
+            do
+                oldGains.remove(0);
+            while (oldGains.get(0).card != null);
+            oldTurns--;
+        }
+    }
 
     /**
      * Something that happened before the game was interrupted. Nothing is shown before finishRestoring(), because
@@ -252,7 +275,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         if (event.b) {
             myTurn = gs.whoseTurn == viewer;
             playersTurn = gs.whoseTurn;
-            oldGains.remove(gs.whoseTurn);
+            addOldTurn(gs.whoseTurn);
             lastTurn = gs.whoseTurn;
         }
     }
@@ -332,11 +355,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         countsShown = false; // the numbers of the continued game come next, all at once
         trashShown = -1;
         showWhoPlays();
-        for (int i = 0; i < oldGains.size(); i++) {
-            for (MyCard card : oldGains.valueAt(i))
-                animator.showCard(deckStatus.getChildAt(oldGains.keyAt(i)), card, CardAnimator.ShowCardType.OBTAINED, true);
+        for (OldGain old : oldGains) {
+            if (old.card == null)
+                animator.newTurn(deckStatus, old.player, true);
+            else
+                animator.showCard(deckStatus.getChildAt(old.player), old.card, CardAnimator.ShowCardType.OBTAINED, true);
         }
         oldGains.clear();
+        oldTurns = 0;
     }
 
     /** Players are added to the list when their first turn begins. */
@@ -786,6 +812,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         for (int i = 0; i < deckStatus.getChildCount(); i++)
             animator.clear(deckStatus.getChildAt(i));
         oldGains.clear();
+        oldTurns = 0;
         flights.beQuiet();
         deckIcon.reset();
         trashIcon.reset();
@@ -1000,9 +1027,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         PileDialog.splittable(top, context.getString(R.string.pile_all, all.length), all, parts).show();
     }
 
+    private static final float PILE_TEXT_DP = 15;
+
     private void showPile(TextView button, int count, int description) {
         button.setVisibility(VISIBLE);
         button.setText(String.valueOf(count));
+        DeckView.setPileNumberSize(button, PILE_TEXT_DP);
         button.setAlpha(count == 0 ? 0.35f : 1);
         button.setEnabled(count > 0);
         button.setContentDescription(getContext().getString(description, count));
@@ -1775,6 +1805,21 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
     private static final long TABLE_FADE_WAIT_MS = 120, TABLE_FADE_MS = 600;
 
+    /** The game is over, and the scores follow in a moment, see RemotePlayer.END_PAUSE: a banner says so, and why. */
+    public void showEnd() {
+        turnRuns = false;
+        List<String> reasons = new ArrayList<String>();
+        for (MyCard card : GameTableViews.cardsInPlay) {
+            boolean province = card.originalSafeName.equals(Cards.province.getSafeName());
+            if ((province || card.originalSafeName.equals(Cards.colony.getSafeName()))
+                    && lastSupplySizes != null && card.id < lastSupplySizes.length && lastSupplySizes[card.id] <= 0)
+                reasons.add(top.getString(province ? R.string.end_no_provinces : R.string.end_no_colonies));
+        }
+        if (emptyPiles.length >= pilesToEnd)
+            reasons.add(top.getString(R.string.end_empty_piles, emptyPiles.length));
+        turnBanner.showEnd(TextUtils.join("\n", reasons));
+    }
+
     /**
      * The scores don't replace the table from one moment to the next: a picture of the table is above them and fades
      * away. The game has already waited before that, see RemotePlayer.END_PAUSE.
@@ -2164,6 +2209,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             pauseGameTimer();
             if (finalViews.isEmpty())
                 fadeOutTable();
+            turnBanner.hide();
             HapticFeedback.vibrate(getContext(),AlertType.FINAL);
             finalStatus(gs, objects);
             return;
@@ -2181,7 +2227,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 HapticFeedback.vibrate(getContext(),AlertType.TURNBEGIN);
                 SoundEffects.play(top, SoundEffects.Sound.TURN);
             }
-            animator.newTurn(deckStatus.getChildAt(gs.whoseTurn));
+            animator.newTurn(deckStatus, gs.whoseTurn, false);
             showWhoPlays();
             // With several people on this device, the screen for passing it on says whose turn it is. An extra turn,
             // right after one's own, needs no banner either.
@@ -2250,7 +2296,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
 
         showRequest("");
 
-        GameTableViews.newCardGroup(hand, gs.myHand, gs.handCoins);
+        GameTableViews.newCardGroup(hand, gs.myHand, gs.handCoins, gs.handPoints);
         if (gs.myHand != null)
             myHandCards = gs.myHand;
         if (gs.playedCards != null) {
@@ -2263,7 +2309,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         playedGV.setWiggleNew(countsShown && PreferenceManager.getDefaultSharedPreferences(top).getBoolean("moving_cards", true));
         if (gs.playedCards != null)
             markPlayed(gs.playedCards);
-        GameTableViews.newCardGroup(played, gs.playedCards, gs.playedCoins);
+        GameTableViews.newCardGroup(played, gs.playedCards, gs.playedCoins, null);
         setVisibleIfUsed(playedHeader, played);
         setVisibleIfUsed(playedGV, played);
         showPlayedCards();
@@ -2452,10 +2498,19 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * A player revealed a card and we notify the user
      * @param i card index
      * @param s player number, as a string
+     * @param hand null, or if the player reveals the whole hand: all its cards for the first one, and an empty array for
+     *             the others. A hand has a single label, and the log has all of its cards.
      * @return a message, either something like 'card revealed' from resources, or "&lt;playername&gt;: &lt;cardname&gt;"
      */
-    public String cardRevealed(int i, String s, boolean isOld) {
-        return top.getString(R.string.revealed, showCard(i, s, CardAnimator.ShowCardType.REVEALED, isOld));
+    public String cardRevealed(int i, String s, int[] hand, boolean isOld) {
+        if (hand == null)
+            return top.getString(R.string.revealed, showCard(i, s, CardAnimator.ShowCardType.REVEALED, isOld));
+        int player = Integer.parseInt(s);
+        String name = players.getItem(player).name;
+        if (hand.length > 0 && !isOld)
+            animator.showRevealed(deckStatus.getChildAt(player), top.getString(R.string.label_revealed_hand),
+                    () -> new PileDialog(top, top.getString(R.string.pile_revealed_hand, name, hand.length), hand).show());
+        return top.getString(R.string.revealed, name + ": " + GameTableViews.cardsInPlay.get(i).name);
     }
     /**
      * Notify the user of a card played/revealed/... by a player.
@@ -2475,11 +2530,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         View anchor = deckStatus.getChildAt(player);
         if (isOld) {
-            if (type == CardAnimator.ShowCardType.OBTAINED) {
-                if (oldGains.get(player) == null)
-                    oldGains.put(player, new ArrayList<MyCard>());
-                oldGains.get(player).add(c);
-            }
+            if (type == CardAnimator.ShowCardType.OBTAINED)
+                oldGains.add(new OldGain(player, c));
         } else if (type == CardAnimator.ShowCardType.TRASHED) {
             flights.noteTrashed(card, player);
             cardNotice.showTrashed(players.getItem(player).name, c);

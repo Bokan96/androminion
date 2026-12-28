@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Your deck in the top bar: face-down cards. The number of cards is written on it, see GameTable. -->
+<!-- The deck of a player: a face-down card, and below it the edges of two more. The number of cards is written on the front one, around 13.1, 15.5. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="30dp"
     android:height="36dp"
@@ -7,20 +7,25 @@
     android:viewportWidth="30" >
 
     <path
-        android:fillColor="@color/cardBack"
-        android:pathData="M10,1.5h15.5a2.5,2.5 0 0 1 2.5,2.5v24a2.5,2.5 0 0 1 -2.5,2.5h-15.5a2.5,2.5 0 0 1 -2.5,-2.5v-24a2.5,2.5 0 0 1 2.5,-2.5z"
-        android:strokeColor="@color/cardBackEdge"
-        android:strokeWidth="1.5" />
+        android:fillColor="@color/symbolCard"
+        android:pathData="M10,6.8h15.6a2.2,2.2 0 0 1 2.2,2.2v22.6a2.2,2.2 0 0 1 -2.2,2.2h-15.6a2.2,2.2 0 0 1 -2.2,-2.2v-22.6a2.2,2.2 0 0 1 2.2,-2.2z"
+        android:strokeColor="@color/symbolCardEdge"
+        android:strokeWidth="1.1" />
+    <path
+        android:fillColor="@color/symbolCard"
+        android:pathData="M7.9,4.7h15.6a2.2,2.2 0 0 1 2.2,2.2v22.6a2.2,2.2 0 0 1 -2.2,2.2h-15.6a2.2,2.2 0 0 1 -2.2,-2.2v-22.6a2.2,2.2 0 0 1 2.2,-2.2z"
+        android:strokeColor="@color/symbolCardEdge"
+        android:strokeWidth="1.1" />
     <path
         android:fillColor="@color/cardBack"
-        android:pathData="M4.5,5.5h15.5a2.5,2.5 0 0 1 2.5,2.5v24a2.5,2.5 0 0 1 -2.5,2.5h-15.5a2.5,2.5 0 0 1 -2.5,-2.5v-24a2.5,2.5 0 0 1 2.5,-2.5z"
+        android:pathData="M5.3,1.8h15.6a2.5,2.5 0 0 1 2.5,2.5v22.4a2.5,2.5 0 0 1 -2.5,2.5h-15.6a2.5,2.5 0 0 1 -2.5,-2.5v-22.4a2.5,2.5 0 0 1 2.5,-2.5z"
         android:strokeColor="@color/cardBackEdge"
-        android:strokeWidth="1.5" />
+        android:strokeWidth="1.6" />
     <!-- A thin frame on the back of the front card -->
     <path
         android:fillColor="@android:color/transparent"
-        android:pathData="M6,8.5h12.5a1,1 0 0 1 1,1v21a1,1 0 0 1 -1,1h-12.5a1,1 0 0 1 -1,-1v-21a1,1 0 0 1 1,-1z"
-        android:strokeAlpha="0.55"
+        android:pathData="M5.9,3.9h14.4a1,1 0 0 1 1,1v21.2a1,1 0 0 1 -1,1h-14.4a1,1 0 0 1 -1,-1v-21.2a1,1 0 0 1 1,-1z"
+        android:strokeAlpha="0.4"
         android:strokeColor="@color/cardBackEdge"
         android:strokeWidth="0.8" />
 

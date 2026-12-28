@@ -409,9 +409,7 @@ public class CardImplGuilds extends CardImpl {
                                 c2 = player.hand.take(c2);
                                 player.discard(c2, this, playerContext);
                             } else {
-                                for (Card c : player.getHand()) {
-                                    player.reveal(c, this, playerContext);
-                                }   
+                                player.revealHand(this, playerContext);
                             }
                         }
                     }

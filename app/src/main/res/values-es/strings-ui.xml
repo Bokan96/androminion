@@ -403,6 +403,9 @@
     <string name="pile_played">Jugadas (%1$s)</string>
     <string name="pile_set_aside">Apartadas (%1$s)</string>
     <string name="pile_player">%1$s: todas sus cartas (%2$s)</string>
+    <!-- A label in a player's row, and the heading of the cards when it is tapped: the player and the number of cards -->
+    <string name="label_revealed_hand">Mano revelada</string>
+    <string name="pile_revealed_hand">%1$s: mano revelada (%2$s)</string>
     <string name="close_log">Cerrar registro</string>
     <string name="tip_actions">Acciones: cuántas cartas de Acción puedes jugar aún en este turno</string>
     <string name="tip_buys">Compras: cuántas cartas puedes comprar aún en este turno</string>
@@ -410,6 +413,9 @@
     <string name="tip_potions">%1$s: Pociones que puedes gastar</string>
     <string name="end_warning">La partida puede terminar pronto: %1$s</string>
     <string name="end_piles">%1$d/%2$d montones vacíos</string>
+    <string name="end_no_provinces">No quedan Provincias</string>
+    <string name="end_no_colonies">No quedan Colonias</string>
+    <string name="end_empty_piles">Hay %1$s montones vacíos</string>
     <string name="tip_potion">Pociones que puedes gastar en este turno</string>
     <string name="potions_description">Pociones: %1$d</string>
     <string name="replay">Jugar de nuevo</string>

@@ -185,13 +185,17 @@ public class CardGroup extends BaseAdapter {
     }
 
     public void addCard(MyCard c, boolean state) {
-        addCard(c, state, -1);
+        addCard(c, state, -1, -1);
     }
 
-    /** @param coins what the card gives now, see CardState.coins */
-    public void addCard(MyCard c, boolean state, int coins) {
+    /**
+     * @param coins what the card gives now, see CardState.coins
+     * @param points what the card is worth now, see CardState.points
+     */
+    public void addCard(MyCard c, boolean state, int coins, int points) {
         CardState ci = new CardState(c, false, "", -1, !state);
         ci.coins = coins;
+        ci.points = points;
         ci.onTable = onTable;
         if (onTable || sorted) { // sort cards that are on the table
             int i = 0;

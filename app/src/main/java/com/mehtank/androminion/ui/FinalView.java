@@ -33,7 +33,7 @@ import com.vdom.core.RemotePlayer;
 public class FinalView extends LinearLayout {
 	private static final String TAG = "FinalView";
 	private static final String CLOSED = "  \u25be", OPEN = "  \u25b4";
-	private static final int SHIELD_DP = 20;
+	private static final int SHIELD_DP = 23;
 
 	private GameTable gt;
 	private int[] cardCounts, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens;
@@ -86,7 +86,7 @@ public class FinalView extends LinearLayout {
 		total.setContentDescription(resources.getQuantityString(R.plurals.final_points, vp, nameStr, vp));
 		Drawable shield = ContextCompat.getDrawable(context, R.drawable.symbol_vp);
 		int size = Math.round(SHIELD_DP * density);
-		shield.setBounds(0, 0, size, size);
+		shield.setBounds(0, 0, size * shield.getIntrinsicWidth() / shield.getIntrinsicHeight(), size);
 		total.setCompoundDrawables(shield, null, null, null);
 		details = (TextView) findViewById(R.id.details);
 		details.setText(resources.getQuantityString(R.plurals.final_cards, numCards, numCards));

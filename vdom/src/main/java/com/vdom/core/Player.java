@@ -2058,7 +2058,19 @@ public abstract class Player {
     }
 
     public void reveal(Card card, Card responsible, MoveContext context) {
+        reveal(card, responsible, context, null);
+    }
+
+    /** Reveals all cards in the hand, one after the other. Whoever watches is told that they belong together, see GameEvent.hand. */
+    public void revealHand(Card responsible, MoveContext context) {
+        Card[] cards = hand.toArray();
+        for (int i = 0; i < cards.length; i++)
+            reveal(cards[i], responsible, context, i == 0 ? cards : new Card[0]);
+    }
+
+    private void reveal(Card card, Card responsible, MoveContext context, Card[] revealedHand) {
         GameEvent event = new GameEvent(GameEvent.EventType.CardRevealed, context);
+        event.hand = revealedHand;
         event.card = card;
         event.responsible = responsible;
         context.game.broadcastEvent(event);

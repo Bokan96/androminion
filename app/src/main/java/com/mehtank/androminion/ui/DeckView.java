@@ -9,7 +9,6 @@ import android.graphics.drawable.InsetDrawable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -53,7 +52,14 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	/** The row of the person who has the device: only the points, the rest is in the top bar */
 	private boolean ownRow;
 	private TextView countsCards;
+	/** How many cards in the hand are Stashes, which everyone can see by their back */
+	private TextView countsStashes;
 	private TextView countsVp;
+	private TextView vpChangeText;
+	private VpChange vpChange;
+	/** The space for the changed points of any player, see setColumns() */
+	private int changeWidth;
+	private Runnable onColumnsChange;
 	/** The name may take this part of the row at most, see setColumns() */
 	private static final float NAME_PART = 0.3f;
 	private int nameWidth;
@@ -133,10 +139,20 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 				labels.post(() -> CardAnimator.hideOldLabels(labels)); // e.g. a token has taken some of the space
 		});
 		counts = (LinearLayout) findViewById(R.id.counts);
+		// The symbols grow over the edge of the row for a moment when their numbers change
+		setClipChildren(false);
+		((LinearLayout) findViewById(R.id.row)).setClipChildren(false);
+		counts.setClipChildren(false);
 		statusIcons = findViewById(R.id.statusIcons);
 		countsHand = (TextView) findViewById(R.id.countsHand);
 		countsCards = (TextView) findViewById(R.id.countsCards);
 		countsVp = (TextView) findViewById(R.id.countsVp);
+		countsStashes = (TextView) findViewById(R.id.countsStashes);
+		vpChangeText = (TextView) findViewById(R.id.vpChange);
+		vpChange = new VpChange(countsVp, vpChangeText, () -> {
+			if (onColumnsChange != null)
+				onColumnsChange.run();
+		});
 
         if(!PreferenceManager.getDefaultSharedPreferences(context).getBoolean("card_counts", true)) {
             showCardCounts = false;
@@ -150,6 +166,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         TypedValue typedValue = new TypedValue();
 		context.getTheme().resolveAttribute(R.attr.stashTextColor, typedValue, true);
 		stashColor = typedValue.data;
+		countsStashes.setTextColor(stashColor);
 		
 		context.getTheme().resolveAttribute(R.attr.tableTextColor, typedValue, true);
 		textColor = typedValue.data;
@@ -157,6 +174,11 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		accentColor = typedValue.data;
 		
 		setOnLongClickListener(this);
+	}
+
+	/** @param listener is told when the row needs other columns, see getColumns() */
+	public void setOnColumnsChange(Runnable listener) {
+		onColumnsChange = listener;
 	}
 
 	/** @param own whether this is the row of the person who has the device */
@@ -190,7 +212,8 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		this.stashOnDeck = stashOnDeck;
 		this.handSize = handSize;
 		this.stashesInHand = stashesInHand;
-		if (this.numCards > 0 && numCards > this.numCards)
+		boolean known = this.numCards > 0; // these are not the first numbers of the game
+		if (known && numCards > this.numCards)
 			popCards();
 		this.numCards = numCards;
 		this.vp = vp;
@@ -351,25 +374,31 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         	Context c = getContext();
         	// The other players: cards in hand, with Stashes in their colour, and all their cards. Your own row only has
         	// the points: your deck and discard pile are in the top bar, and you see your hand.
-        	SpannableStringBuilder hand = new SpannableStringBuilder(String.valueOf(handSize));
-        	if (stashesInHand > 0) {
-        		int from = hand.length();
-        		hand.append(" (").append(String.valueOf(stashesInHand)).append(')');
-        		hand.setSpan(new ForegroundColorSpan(stashColor), from, hand.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        	}
-        	countsHand.setText(hand);
+        	countsHand.setText(String.valueOf(handSize));
+        	setPileNumberSize(countsHand, COUNT_TEXT_DP);
+        	countsStashes.setText(stashesInHand > 0 ? "(" + stashesInHand + ")" : "");
         	countsHand.setContentDescription(String.format(c.getString(R.string.status_hand_size), handSize)
         			+ (stashesInHand > 0 ? ", " + String.format(c.getString(R.string.status_hand_stashes), stashesInHand) : ""));
         	countsCards.setText(String.valueOf(numCards));
+        	setPileNumberSize(countsCards, COUNT_TEXT_DP);
         	countsCards.setContentDescription(String.format(c.getString(R.string.status_total_cards), numCards));
-        	countsVp.setText(String.valueOf(vp));
-        	countsVp.setContentDescription(String.format(c.getString(R.string.status_vp), vp));
         	countsVp.setVisibility(showVp ? VISIBLE : GONE);
+        	countsVp.setContentDescription(String.format(c.getString(R.string.status_vp), vp));
+        	vpChange.set(vp, known && showVp);
         	countsHand.setVisibility(ownRow ? GONE : VISIBLE);
         	countsCards.setVisibility(ownRow ? GONE : VISIBLE);
         }
 	}
 	
+	/** The size of the numbers on the symbols of a row */
+	static final float COUNT_TEXT_DP = 11.5f;
+
+	/** The number on a pile, with smaller digits if it has many of them */
+	static void setPileNumberSize(TextView pile, float dp) {
+		int digits = pile.length();
+		pile.setTextSize(TypedValue.COMPLEX_UNIT_DIP, digits < 2 ? dp : dp * (digits == 2 ? 0.93f : 0.7f));
+	}
+
 	private static final float CARDS_POP_SCALE = 1.3f;
 	private static final long CARDS_POP_UP_MS = 160, CARDS_POP_DOWN_MS = 260;
 
@@ -383,21 +412,19 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	}
 
 	/**
-	 * @return the widths that this row needs for the name and for each number, 0 for one that it doesn't show. The name
-	 *         counts as bold, as it is during the player's turn, and a number has two digits or more, so that the
-	 *         columns don't move all the time.
+	 * @return the widths that this row needs for the name, for the number of Stashes in the hand and for points that
+	 *         change, 0 for one that it doesn't show. The name counts as bold, as it is during the player's turn, so that
+	 *         the columns don't move all the time. The other numbers are on their symbols, which are always as wide.
 	 */
 	public int[] getColumns() {
 		Paint bold = new Paint(name.getPaint());
 		bold.setTypeface(Fonts.getText(getContext(), true));
-		return new int[] { (int) Math.ceil(bold.measureText(nameStr)) + 1, getColumn(countsHand), getColumn(countsCards), getColumn(countsVp) };
+		return new int[] { (int) Math.ceil(bold.measureText(nameStr)) + 1, showCardCounts && !ownRow ? getTextWidth(countsStashes) : 0,
+				vpChange.isOpen() ? Math.max(changeWidth, getTextWidth(vpChangeText)) : 0 };
 	}
 
-	private int getColumn(TextView count) {
-		if (counts.getVisibility() == GONE || count.getVisibility() == GONE)
-			return 0;
-		float text = Math.max(count.getPaint().measureText("00"), count.getPaint().measureText(count.getText().toString()));
-		return (int) Math.ceil(text) + count.getCompoundPaddingLeft() + count.getCompoundPaddingRight();
+	private static int getTextWidth(TextView view) {
+		return view.length() == 0 ? 0 : (int) Math.ceil(view.getPaint().measureText(view.getText().toString())) + 1;
 	}
 
 	/** @param widths the widest of all rows, see getColumns() */
@@ -406,10 +433,28 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 			nameWidth = widths[0];
 			requestLayout();
 		}
-		TextView[] views = { countsHand, countsCards, countsVp };
-		for (int i = 0; i < views.length; i++) {
-			if (views[i].getMinWidth() != widths[i + 1])
-				views[i].setMinWidth(widths[i + 1]);
+		countsStashes.setVisibility(widths[1] == 0 || ownRow ? GONE : VISIBLE);
+		if (countsStashes.getMinWidth() != widths[1])
+			countsStashes.setMinWidth(widths[1]);
+		makeSpaceForChange(widths[2]);
+	}
+
+	private static final long SPACE_MS = 180;
+
+	/** All that is right of the labels glides to the left while the points of any player change, and then back */
+	private void makeSpaceForChange(int width) {
+		vpChangeText.setVisibility(width == 0 ? GONE : vpChange.isOpen() ? VISIBLE : INVISIBLE);
+		if (width == changeWidth)
+			return;
+		boolean glides = (width == 0) != (changeWidth == 0);
+		int margin = ((MarginLayoutParams) vpChangeText.getLayoutParams()).leftMargin;
+		int distance = width == 0 ? -changeWidth - margin : width + margin;
+		changeWidth = width;
+		vpChangeText.setMinWidth(width);
+		for (View view : new View[] { statusIcons, counts }) {
+			view.animate().cancel();
+			view.setTranslationX(glides && CardView.animationsOn(getContext()) ? view.getTranslationX() + distance : 0);
+			view.animate().translationX(0).setDuration(SPACE_MS).start();
 		}
 	}
 

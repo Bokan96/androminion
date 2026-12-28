@@ -12,25 +12,33 @@ import android.view.View;
 
 import java.util.ArrayList;
 
+import androidx.core.content.ContextCompat;
+
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.Fonts;
 import com.vdom.api.Card;
+import com.vdom.core.Type;
 
 /**
  * Shows what a card gives when it is played: cards, actions, buys and coins. A symbol without a number means 1.
+ * The last symbol is what the card is worth at the end of the game, always with its number.
  * The symbols get smaller when there isn't enough room for all of them.
  */
 public class SymbolsView extends View {
     private static final int[] SYMBOLS = { R.drawable.symbol_card, R.drawable.symbol_action, R.drawable.symbol_buy,
-            R.drawable.coin, R.drawable.coinpotion };
-    private static final int COINS = 3;
+            R.drawable.coin, R.drawable.coinpotion, R.drawable.symbol_vp };
+    private static final int COINS = 3, POINTS = 5;
+    /** The symbol for the points is larger than the others: its width and height in relation to them */
+    private static final float POINTS_WIDTH = 1.08f, POINTS_HEIGHT = 1.3f;
+    /** Where the number is on it from top to bottom, see symbol_vp */
+    private static final float POINTS_TEXT_Y = 16.6f / 36;
     private static final int[] DESCRIPTIONS = { R.string.card_cards_multiple, R.string.card_actions_multiple,
             R.string.card_buys_multiple, R.string.card_coin_multiple };
     private static final int[] DESCRIPTIONS_MANY = { R.string.card_cards_many, R.string.card_actions_many,
             R.string.card_buys_many, R.string.card_coin_multiple };
     /** Where the number is from left to right, and its size. All numbers are in one line, in the middle of the symbols. */
-    private static final float[] TEXT_X = { 0.5f, 0.47f, 0.5f, 0.5f, 0.5f };
-    private static final float[] TEXT_SIZE = { 0.62f, 0.5f, 0.62f, 0.62f, 0.62f };
+    private static final float[] TEXT_X = { 0.5f, 0.47f, 0.5f, 0.5f, 0.5f, 0.5f };
+    private static final float[] TEXT_SIZE = { 0.62f, 0.5f, 0.62f, 0.62f, 0.62f, 0.56f };
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float numberScale;
@@ -41,6 +49,7 @@ public class SymbolsView extends View {
     private final int[] amounts = new int[SYMBOLS.length];
     /** Whether the card doesn't always give the same coins: the coin always has its number then, also 0 and 1 */
     private boolean coinsChange;
+    private boolean showsPoints;
     private int count;
     private int columns;
     private int size;
@@ -55,14 +64,14 @@ public class SymbolsView extends View {
         paint.setTypeface(Fonts.getNumber(context));
         numberScale = Fonts.getNumberScale(context);
         paint.setTextAlign(Paint.Align.CENTER);
-        paint.setColor(getResources().getColor(R.color.coinText));
     }
 
     /**
      * @param card may be null, e.g. for a placeholder that isn't a real card
      * @param coins what the card gives now if that isn't always the same, also 0, or -1 for what is printed on it
+     * @param points what a Victory card is worth now, or -1 for what is printed on it, if that is always the same
      */
-    public void setCard(Card card, int coins) {
+    public void setCard(Card card, int coins, int points) {
         amounts[0] = card == null ? 0 : card.getAddCards();
         amounts[1] = card == null ? 0 : card.getAddActions();
         amounts[2] = card == null ? 0 : card.getAddBuys();
@@ -71,6 +80,9 @@ public class SymbolsView extends View {
         coinsChange = card != null && coins >= 0;
         if (coinsChange)
             amounts[COINS] = coins;
+        int printed = card != null && (card.is(Type.Victory) || card.is(Type.Curse)) ? card.getVictoryPoints() : 0;
+        showsPoints = card != null && points >= 0 || printed != 0;
+        amounts[POINTS] = points >= 0 ? points : printed;
 
         count = 0;
         ArrayList<String> description = new ArrayList<String>();
@@ -79,6 +91,8 @@ public class SymbolsView extends View {
                 count++;
                 if (i < DESCRIPTIONS.length)
                     description.add(getContext().getString(Strings.forNumber(amounts[i], DESCRIPTIONS[i], DESCRIPTIONS_MANY[i]), "" + amounts[i]));
+                else if (i == POINTS)
+                    description.add(getContext().getString(R.string.status_vp, "" + amounts[i]));
             }
         }
         setContentDescription(TextUtils.join(", ", description));
@@ -87,7 +101,7 @@ public class SymbolsView extends View {
     }
 
     private boolean isShown(int symbol) {
-        return amounts[symbol] > 0 || symbol == COINS && coinsChange;
+        return symbol == POINTS ? showsPoints : amounts[symbol] > 0 || symbol == COINS && coinsChange;
     }
 
     @Override
@@ -102,12 +116,20 @@ public class SymbolsView extends View {
             size = getSizeFor(columns, width);
         }
         int rows = (count + columns - 1) / columns;
-        setMeasuredDimension(resolveSize(columns * (size + gap) - gap, widthMeasureSpec),
-                count == 0 ? 0 : rows * (size + gap) - gap);
+        setMeasuredDimension(resolveSize(columns * (size + gap) - gap + Math.round(size * getExtraWidth()), widthMeasureSpec),
+                count == 0 ? 0 : rows * (getRowHeight() + gap) - gap);
     }
 
     private int getSizeFor(int columns, int width) {
-        return Math.max(0, Math.min(fullSize, (width + gap) / columns - gap));
+        return Math.max(0, Math.min(fullSize, (int) ((width - (columns - 1) * gap) / (columns + getExtraWidth()))));
+    }
+
+    private float getExtraWidth() {
+        return showsPoints ? POINTS_WIDTH - 1 : 0;
+    }
+
+    private int getRowHeight() {
+        return showsPoints ? Math.round(size * POINTS_HEIGHT) : size;
     }
 
     @Override
@@ -117,14 +139,21 @@ public class SymbolsView extends View {
             if (!isShown(i))
                 continue;
             int x = position % columns * (size + gap);
-            int y = position / columns * (size + gap);
+            int row = position / columns * (getRowHeight() + gap);
+            int width = i == POINTS ? Math.round(size * POINTS_WIDTH) : size, height = i == POINTS ? getRowHeight() : size;
+            int y = row + (getRowHeight() - height) / 2;
             Drawable symbol = getResources().getDrawable(SYMBOLS[i]);
-            symbol.setBounds(x, y, x + size, y + size);
+            symbol.setBounds(x, y, x + width, y + height);
             symbol.draw(canvas);
-            if (amounts[i] != 1 || i == COINS && coinsChange) {
+            if (amounts[i] != 1 || i == COINS && coinsChange || i == POINTS) {
                 paint.setTextSize(size * TEXT_SIZE[i] * numberScale);
-                canvas.drawText(String.valueOf(amounts[i]), x + size * TEXT_X[i],
-                        y + size / 2f + NumberView.getBaselineBelowMiddle(paint), paint);
+                paint.setColor(ContextCompat.getColor(getContext(), i == POINTS ? R.color.symbolVpText : R.color.coinText));
+                String number = String.valueOf(amounts[i]).replace('-', '\u2212');
+                float textX = x + width * TEXT_X[i];
+                float baseline = y + height * (i == POINTS ? POINTS_TEXT_Y : 0.5f) + NumberView.getBaselineBelowMiddle(paint);
+                if (i == POINTS)
+                    NumberView.drawOutline(canvas, number, textX, baseline, paint, ContextCompat.getColor(getContext(), R.color.symbolVpOutline));
+                canvas.drawText(number, textX, baseline, paint);
             }
             position++;
         }

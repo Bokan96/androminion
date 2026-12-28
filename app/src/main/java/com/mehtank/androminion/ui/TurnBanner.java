@@ -1,25 +1,54 @@
 package com.mehtank.androminion.ui;
 
 import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
 
-/** "Your turn", for about a second. It covers no card if the board has enough empty space, and lets taps through. */
+/**
+ * "Your turn", for about a second, or that the game is over, and why, until the scores come. It covers no card if the
+ * board has enough empty space, and lets taps through.
+ */
 public class TurnBanner extends TextView {
     private static final long IN_MS = 160, STAY_MS = 800, OUT_MS = 240;
     private static final float START_SCALE = 0.9f;
 
+    /** The size of the reason why the game is over, next to that of the line above it */
+    private static final float REASON_SIZE = 0.72f;
+
     private final Runnable leave = this::leave;
+    private boolean stays;
 
     public TurnBanner(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
     void show() {
+        show(getContext().getString(R.string.your_turn), false);
+    }
+
+    /** @param reasons why the game is over, or an empty text; it stays until hide() */
+    void showEnd(String reasons) {
+        SpannableStringBuilder text = new SpannableStringBuilder(getContext().getString(R.string.GameOver));
+        if (!reasons.isEmpty()) {
+            int from = text.length();
+            text.append("\n").append(reasons);
+            text.setSpan(new RelativeSizeSpan(REASON_SIZE), from, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            text.setSpan(new ForegroundColorSpan(CardView.getThemeColor(getContext(), R.attr.tableTextColor)), from, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        show(text, true);
+    }
+
+    private void show(CharSequence text, boolean stays) {
         hide();
+        this.stays = stays;
+        setText(text);
         setAlpha(0);
         setVisibility(VISIBLE);
         post(this::come); // after the layout, when the empty space of the new turn is known
@@ -35,7 +64,8 @@ public class TurnBanner extends TextView {
         if (getVisibility() != VISIBLE)
             return;
         setTranslationY(getTopEdge());
-        postDelayed(leave, IN_MS + STAY_MS);
+        if (!stays)
+            postDelayed(leave, IN_MS + STAY_MS);
         if (!CardView.animationsOn(getContext())) {
             setAlpha(1);
             return;

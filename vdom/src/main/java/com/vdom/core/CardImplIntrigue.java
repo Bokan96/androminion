@@ -658,9 +658,8 @@ public class CardImplIntrigue extends CardImpl {
     
     private void shantyTown(Game game, MoveContext context, Player currentPlayer, PlayContext playContext) {
         boolean actions = false;
+        currentPlayer.revealHand(this, context);
         for (Card card : currentPlayer.hand) {
-            currentPlayer.reveal(card, this, context);
-
             if (card.is(Type.Action, currentPlayer)) {
                 actions = true;
             }

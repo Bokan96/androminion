@@ -665,9 +665,7 @@ public class CardImplRenaissance extends CardImpl {
             	}
             }
             if (discardCards.size() == 0) {
-            	for (Card card : player.hand){
-            		player.reveal(card, this, playerContext);
-            	}
+            	player.revealHand(this, playerContext);
             	return;
             }
             if (discardCards.size() == 1) {

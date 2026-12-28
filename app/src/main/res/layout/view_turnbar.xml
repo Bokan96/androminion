@@ -57,8 +57,9 @@
         android:id="@+id/myDeck"
         style="@style/PileNumber"
         android:background="@drawable/ic_pile_deck"
-        android:paddingRight="2dp"
-        android:textColor="@color/symbolVpLight" />
+        android:paddingBottom="5dp"
+        android:paddingRight="4dp"
+        android:textColor="@color/cardBackText" />
 
     <com.mehtank.androminion.ui.NumberView
         android:id="@+id/trashPile"

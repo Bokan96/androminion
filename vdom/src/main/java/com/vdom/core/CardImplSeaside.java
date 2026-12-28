@@ -162,9 +162,7 @@ public class CardImplSeaside extends CardImpl {
                     player.hand.remove(Cards.copper);
                     player.discard(card, this, playerContext);
                 } else {
-                    for (Card card : player.getHand()) {
-                        player.reveal(card, this, playerContext);
-                    }
+                    player.revealHand(this, playerContext);
                 }
             }
         }

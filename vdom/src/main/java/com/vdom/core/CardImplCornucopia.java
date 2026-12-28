@@ -206,10 +206,10 @@ public class CardImplCornucopia extends CardImpl {
     private void huntingParty(Game game, MoveContext context, Player currentPlayer) {
         HashSet<String> cardNames = new HashSet<String>();
 
+        currentPlayer.revealHand(this, context);
         for (int i = 0; i < currentPlayer.hand.size(); i++) {
             Card card = currentPlayer.hand.get(i);
             cardNames.add(card.getName());
-            currentPlayer.reveal(card, this, context);
         }
 
         ArrayList<Card> toDiscard = new ArrayList<Card>();
@@ -273,9 +273,9 @@ public class CardImplCornucopia extends CardImpl {
         HashSet<String> cardNames = new HashSet<String>();
         boolean distinct = true;
 
+        currentPlayer.revealHand(this, context);
         for (int i = 0; i < currentPlayer.hand.size(); i++) {
             Card card = currentPlayer.hand.get(i);
-            currentPlayer.reveal(card, this, context);
             distinct &= cardNames.add(card.getName());
         }
 

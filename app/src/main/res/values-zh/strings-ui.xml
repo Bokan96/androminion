@@ -266,6 +266,9 @@
     <string name="pile_played">已打出（%1$s）</string>
     <string name="pile_set_aside">放置一旁（%1$s）</string>
     <string name="pile_player">%1$s：全部卡牌 (%2$s)</string>
+    <!-- A label in a player's row, and the heading of the cards when it is tapped: the player and the number of cards -->
+    <string name="label_revealed_hand">展示手牌</string>
+    <string name="pile_revealed_hand">%1$s：展示的手牌 (%2$s)</string>
     <string name="close_log">关闭日志</string>
     <string name="tip_actions">行动：本回合还能打出几张行动卡</string>
     <string name="tip_buys">购买：本回合还能购买几张卡牌</string>
@@ -273,6 +276,9 @@
     <string name="tip_potions">%1$s：可使用的药水</string>
     <string name="end_warning">游戏可能即将结束：%1$s</string>
     <string name="end_piles">已空牌堆 %1$d/%2$d</string>
+    <string name="end_no_provinces">行省已空</string>
+    <string name="end_no_colonies">殖民地已空</string>
+    <string name="end_empty_piles">%1$s 个牌堆已空</string>
     <string name="tip_potion">本回合可使用的药剂</string>
     <string name="potions_description">药剂：%1$d</string>
     <string name="replay">再玩一次</string>

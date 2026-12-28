@@ -218,8 +218,8 @@ public class CardImplHinterlands extends CardImpl {
 	
 	private void crossroads(Game game, MoveContext context, Player currentPlayer, PlayContext playContext) {
         int victoryCards = 0;
+        currentPlayer.revealHand(this, context);
         for(Card c : currentPlayer.getHand()) {
-            currentPlayer.reveal(c, this, context);
             if(c.is(Type.Victory, currentPlayer)) {
                 victoryCards++;
             }

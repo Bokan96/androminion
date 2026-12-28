@@ -782,10 +782,10 @@ public class CardImplDarkAges extends CardImpl {
                 targetContext.attackedPlayer = targetPlayer;
                 ArrayList<Card> cardsInHand = new ArrayList<Card>();
 
+                targetPlayer.revealHand(this, targetContext);
                 for (Card card : targetPlayer.getHand())
                 {
                     cardsInHand.add(card);
-                    targetPlayer.reveal(card, this, targetContext);
                 }
 
                 Card cardToDiscard = currentPlayer.controlPlayer.pillage_opponentCardToDiscard(targetContext, cardsInHand);
@@ -802,9 +802,9 @@ public class CardImplDarkAges extends CardImpl {
     private void poorHouse(MoveContext context, Player currentPlayer) {
         int treasures = 0;
 
+        currentPlayer.revealHand(this, context);
         for (int i = 0; i < currentPlayer.hand.size(); i++) {
             Card card = currentPlayer.hand.get(i);
-            currentPlayer.reveal(card, this, context);
             if (card.is(Type.Treasure, currentPlayer, context)) {
                 treasures++;
             }
@@ -824,10 +824,7 @@ public class CardImplDarkAges extends CardImpl {
                 }
             }
             if (!hasother) {
-                for (int i = 0; i < currentPlayer.hand.size(); i++) {
-                    Card card = currentPlayer.hand.get(i);
-                    currentPlayer.reveal(card, this, context);
-                }
+                currentPlayer.revealHand(this, context);
             } else {
                 Card card = currentPlayer.controlPlayer.rats_cardToTrash(context);
                 if(card == null || card.equals(Cards.rats) || !currentPlayer.hand.contains(card)) {

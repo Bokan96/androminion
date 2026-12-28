@@ -1,8 +1,10 @@
 package com.mehtank.androminion.ui;
 
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
@@ -25,6 +27,11 @@ import com.mehtank.androminion.util.Fonts;
  * Here the digits themselves are in the middle, between the paddings.
  */
 public class NumberView extends AppCompatTextView {
+    /** The width of the outline as a part of the size of the text, on both sides of the edge */
+    private static final float OUTLINE = 0.18f;
+
+    /** Around the digits, for a number on a symbol with several colours */
+    private int outline = Color.TRANSPARENT;
 
     public NumberView(Context context) {
         super(context);
@@ -33,6 +40,9 @@ public class NumberView extends AppCompatTextView {
     public NumberView(Context context, AttributeSet attrs) {
         super(context, attrs);
         super.setTextSize(TypedValue.COMPLEX_UNIT_PX, getTextSize() * Fonts.getNumberScale(context));
+        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.NumberView);
+        outline = a.getColor(R.styleable.NumberView_outlineColor, Color.TRANSPARENT);
+        a.recycle();
     }
 
     /** All sizes are for the standard font. In a font with low digits, they are larger, so that they look the same. */
@@ -79,8 +89,25 @@ public class NumberView extends AppCompatTextView {
         int shift = (int) Math.ceil(middle + getBaselineBelowMiddle(getPaint()) - getBaseline() - 0.5f);
         canvas.save();
         canvas.translate(0, shift);
+        if (outline != Color.TRANSPARENT) {
+            Paint paint = getPaint();
+            paint.setTextAlign(Paint.Align.LEFT);
+            drawOutline(canvas, getText().toString(), getCompoundPaddingLeft() + layout.getLineLeft(0), getBaseline(), paint, outline);
+        }
         super.onDraw(canvas);
         canvas.restore();
+    }
+
+    /** Draws the edge of a text that is then drawn on top of it with the same paint */
+    static void drawOutline(Canvas canvas, String text, float x, float baseline, Paint paint, int color) {
+        int textColor = paint.getColor();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(paint.getTextSize() * OUTLINE);
+        paint.setColor(color);
+        canvas.drawText(text, x, baseline, paint);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(textColor);
     }
 
     /** How far below the middle of the digits their baseline is. The same for all numbers, so that they are in line. */

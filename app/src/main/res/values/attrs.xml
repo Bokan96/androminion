@@ -37,6 +37,10 @@
         <attr name="cardSecondColor" format="color" />
     </declare-styleable>
 
+    <declare-styleable name="NumberView">
+        <attr name="outlineColor" format="color" />
+    </declare-styleable>
+
     <declare-styleable name="SymbolsView">
         <attr name="symbolSize" format="dimension" />
         <attr name="maxSymbolRows" format="integer" />

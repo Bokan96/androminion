@@ -266,6 +266,9 @@
     <string name="pile_played">プレイ済み（%1$s）</string>
     <string name="pile_set_aside">脇に置いたカード（%1$s）</string>
     <string name="pile_player">%1$s：全カード (%2$s)</string>
+    <!-- A label in a player's row, and the heading of the cards when it is tapped: the player and the number of cards -->
+    <string name="label_revealed_hand">手札を公開</string>
+    <string name="pile_revealed_hand">%1$s：公開した手札 (%2$s)</string>
     <string name="close_log">ログを閉じる</string>
     <string name="tip_actions">アクション：このターンにあと何枚アクションカードを使えるか</string>
     <string name="tip_buys">購入：このターンにあと何枚カードを買えるか</string>
@@ -273,6 +276,9 @@
     <string name="tip_potions">%1$s：使えるポーション</string>
     <string name="end_warning">まもなくゲーム終了の可能性: %1$s</string>
     <string name="end_piles">空の山 %1$d/%2$d</string>
+    <string name="end_no_provinces">属州がなくなりました</string>
+    <string name="end_no_colonies">植民地がなくなりました</string>
+    <string name="end_empty_piles">%1$sつの山が空になりました</string>
     <string name="tip_potion">このターンに使えるポーション</string>
     <string name="potions_description">ポーション：%1$d</string>
     <string name="replay">もう一度プレイ</string>

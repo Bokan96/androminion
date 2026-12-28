@@ -44,15 +44,19 @@ public class GameTableViews {
 	 * @param cards Array of Card-IDs
 	 */
 	public static void newCardGroup(CardGroup cg, int[] cards) {
-		newCardGroup(cg, cards, null);
+		newCardGroup(cg, cards, null, null);
 	}
 
-	/** @param coins see GameStatus.handCoins; may be null */
-	public static void newCardGroup(CardGroup cg, int[] cards, int[] coins) {
+	/**
+	 * @param coins see GameStatus.handCoins; may be null
+	 * @param points see GameStatus.handPoints; may be null
+	 */
+	public static void newCardGroup(CardGroup cg, int[] cards, int[] coins, int[] points) {
 		cg.clear();
 		for (int i = 0; i < cards.length; i++) {
 			int c = cards[i];
-			cg.addCard(cardsInPlay.get(Math.abs(c)), Math.signum(c) >= 0, coins != null && i < coins.length ? coins[i] : -1);
+			cg.addCard(cardsInPlay.get(Math.abs(c)), Math.signum(c) >= 0, coins != null && i < coins.length ? coins[i] : -1,
+					points != null && i < points.length ? points[i] : -1);
 		}
 	}
 	

@@ -328,6 +328,8 @@ public class Event implements Serializable{
          * @param o has its GameStatus parameter set
          * @param s player index number, converted to string
          * @param i card number
+         * @param o.is null, or if the player reveals the whole hand: the numbers of all its cards for the first one, and an
+         *        empty array for the others
          */
         CARDREVEALED,
 
@@ -403,6 +405,12 @@ public class Event implements Serializable{
          * @param i time in ms
          */
         SLEEP,
+        /**
+         * GAMEENDS
+         *
+         * The game is over. A SLEEP follows, and then the scores of all players.
+         */
+        GAMEENDS,
     }
     public EType t; // event type
     public GameEvent.EventType gameEventType; // game event that was responsible, if any

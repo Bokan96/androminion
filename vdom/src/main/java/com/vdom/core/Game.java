@@ -4730,8 +4730,8 @@ public class Game {
                         }
                     } else if (gainedCardAbility.equals(Cards.grandCastle)) {
                     	int victoryCards = 0;
+                        player.revealHand(event.card, context);
                         for(Card c : player.getHand()) {
-                            player.reveal(c, event.card, context);
                             if(c.is(Type.Victory, player)) {
                                 victoryCards++;
                             }
