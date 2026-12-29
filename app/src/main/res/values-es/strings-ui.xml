@@ -182,7 +182,7 @@
     <string name="guide_switch">Consejos durante la partida</string>
     <string name="guide_switch_text">Nueve consejos breves para la primera partida. Cada uno aparece una vez, cuando hace falta.</string>
     <string name="guide_hand">Esta es tu mano. Después de cada turno robas cinco cartas nuevas.</string>
-    <string name="guide_turn">En un turno puedes jugar una Acción y luego comprar una carta. Los dos iconos de arriba muestran cuántas te quedan.</string>
+    <string name="guide_turn">En un turno puedes jugar una Acción\u00A0{action} y luego comprar\u00A0{buy} una carta. Los dos iconos de arriba muestran cuántas te quedan.</string>
     <string name="guide_treasures">Los Tesoros, como el Cobre, son tu dinero. Este botón los juega todos.</string>
     <string name="guide_hold">Estas diez cartas son distintas en cada partida. Mantén pulsada una carta para verla en grande y leer lo que hace.</string>
     <string name="guide_buy">La moneda de una carta es su precio. Toca una carta que puedas pagar y luego el botón Comprar. La Plata es un buen comienzo.</string>

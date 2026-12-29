@@ -50,6 +50,8 @@
 		* Buttons in the menus have a sound <br>
 		* Opened cards have their text below the picture in every language but English; the option for it is gone <br>
 		* Settings, Card rules: symbols of the expansions <br>
+		* Trade Route: larger tokens in the middle of the Victory cards <br>
+		* Clearer tips in the first game <br>
 		<h3>Version 11.9b</h3>
 		* Forge: while you select cards to trash, the cards you can gain for them are highlighted <br>
 		* Coppers show what they give after Coppersmith <br>
@@ -288,7 +290,7 @@
     <string name="guide_switch">Tips during the game</string>
     <string name="guide_switch_text">Nine short tips for a first game. Each comes once, when you need it.</string>
     <string name="guide_hand">This is your hand. You draw five new cards after every turn.</string>
-    <string name="guide_turn">In a turn, you can play one Action and then buy one card. The two icons at the top show how many you have left.</string>
+    <string name="guide_turn">In a turn, you can play one Action\u00A0{action} and then buy\u00A0{buy} one card. The two icons at the top show how many you have left.</string>
     <string name="guide_treasures">Treasures such as Copper are your money. This button plays them all.</string>
     <string name="guide_hold">These ten cards are different in every game. Hold any card to see it large and read what it does.</string>
     <string name="guide_buy">The coin on a card is its price. Tap a card you can afford, then the Buy button. Silver is a good start.</string>

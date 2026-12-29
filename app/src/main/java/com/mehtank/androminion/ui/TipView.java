@@ -40,6 +40,8 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
     /** From this distance on, the arrow is a line with a head, and not only a corner of the box */
     private static final float FAR_DP = 40, LONG_ARROW_DP = 76;
     private static final float LINE_DP = 3.5f, HEAD_DP = 11, HEAD_GAP_DP = 6;
+    /** How close to the round corners of the box a corner and a line can begin, and the space beside the box if that takes it */
+    private static final float CORNER_FROM_DP = 18, LINE_FROM_DP = 14, LEAST_MARGIN_DP = 8;
     private static final long FADE_MS = 180, PULSE_MS = 1500;
     /** How much larger a target gets: both sides together, but not more than this part of its size */
     private static final float GROW_DP = 22, MAX_GROWTH = 0.8f;
@@ -72,7 +74,7 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
     private long time, pulse = -1;
     private final int color;
 
-    TipView(Context context, String text, View place, Targets targets, boolean isPressed, View bottomPanel, Runnable next, Runnable stop) {
+    TipView(Context context, CharSequence text, View place, Targets targets, boolean isPressed, View bottomPanel, Runnable next, Runnable stop) {
         super(context);
         this.place = place;
         this.targets = targets;
@@ -87,7 +89,9 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
         setWillNotDraw(false);
         LayoutInflater.from(context).inflate(R.layout.view_guide_tip, this, true);
         box = findViewById(R.id.guideBox);
-        ((TextView) findViewById(R.id.guideText)).setText(text);
+        TextView textView = (TextView) findViewById(R.id.guideText);
+        textView.setText(text);
+        textView.setContentDescription(text.toString().replace("\u00A0" + IconSpan.PLACE, "")); // the words say it without the icons
         findViewById(R.id.guideNext).setOnClickListener(v -> next.run());
         findViewById(R.id.guideStop).setOnClickListener(v -> stop.run());
         if (isAnimated) {
@@ -166,15 +170,41 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
         int limit = getPlace(bottomPanel).top;
         if (limit <= 0)
             limit = getHeight();
-        float y = getBoxTop(now, limit);
-        if (now.equals(placeAt) && y == box.getTranslationY())
+        float x = getBoxLeft(now), y = getBoxTop(now, limit);
+        if (now.equals(placeAt) && x == box.getTranslationX() && y == box.getTranslationY())
             return;
         placeAt.set(now);
+        box.setTranslationX(x);
         box.setTranslationY(y);
-        // The box begins where the place does, as far as it fits on the screen
-        float margin = MARGIN_DP * dp;
-        box.setTranslationX(Math.max(margin, Math.min(now.centerX() - box.getWidth() / 2f, getWidth() - margin - box.getWidth())));
         invalidate();
+    }
+
+    /** The box is centred on the place, as far as it fits on the screen and all arrows can go straight up or down from it. */
+    private float getBoxLeft(Rect at) {
+        float width = box.getWidth(), least = LEAST_MARGIN_DP * dp, most = getWidth() - least - width, corner = LINE_FROM_DP * dp;
+        for (List<View> group : groups) {
+            View target = getFirst(group);
+            if (target == null && at.equals(placeAt))
+                return box.getTranslationX(); // the table makes its tiles anew, so there are other targets soon
+            if (target == null)
+                continue;
+            float arrowAt = getPlace(target).exactCenterX(), from = Math.max(least, arrowAt + corner - width), to = Math.min(most, arrowAt - corner);
+            if (from <= to) {
+                least = from;
+                most = to;
+            }
+        }
+        float margin = MARGIN_DP * dp, usual = Math.max(margin, Math.min(at.centerX() - width / 2, getWidth() - margin - width));
+        return Math.max(least, Math.min(usual, most));
+    }
+
+    /** @return the target that the arrow points at, or null if none can be seen */
+    private View getFirst(List<View> group) {
+        for (View view : group) {
+            if (canBeSeen(view, getPlace(view)))
+                return view;
+        }
+        return null;
     }
 
     /** @return the visible part of a view, in this one */
@@ -216,7 +246,7 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
         }
         if (groups.isEmpty()) {
             if (!placeAt.isEmpty())
-                drawArrow(canvas, new RectF(placeAt), 1);
+                drawArrow(canvas, new RectF(placeAt), placeAt.exactCenterX(), 1);
         } else if (!isAnimated) {
             for (List<View> group : larger)
                 drawTargets(canvas, group, STILL, 1, 1);
@@ -252,7 +282,8 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
      * @param press from 0 for a finger above the card to 1 for one that holds it, see isPressed
      */
     private void drawTargets(Canvas canvas, List<View> views, float growth, float arrowAlpha, float press) {
-        RectF first = null;
+        View first = getFirst(views);
+        RectF firstAt = null;
         for (View view : views) {
             Rect at = getPlace(view);
             if (!canBeSeen(view, at))
@@ -276,14 +307,13 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
             if (growth > 0 || !(view instanceof CardView)) // the real card isn't hidden
                 view.draw(canvas);
             canvas.restore();
-            RectF now = new RectF(left, top, left + width, top + height);
             if (isPressed)
                 drawFinger(canvas, at, press);
-            if (first == null)
-                first = now;
+            if (view == first)
+                firstAt = new RectF(left, top, left + width, top + height);
         }
-        if (first != null)
-            drawArrow(canvas, first, arrowAlpha);
+        if (firstAt != null)
+            drawArrow(canvas, firstAt, getPlace(first).exactCenterX(), arrowAlpha);
     }
 
     /** @return how opaque the real one is, with all that it is in */
@@ -333,14 +363,17 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
         paint.setColor(color);
     }
 
-    /** From the box to something above or below it */
-    private void drawArrow(Canvas canvas, RectF at, float alpha) {
+    /**
+     * From the box to something above or below it
+     * @param x where it points: a target at the edge of the screen grows more to one side, and the arrow stays where it is
+     */
+    private void drawArrow(Canvas canvas, RectF at, float x, float alpha) {
         float boxTop = box.getTranslationY(), boxBottom = boxTop + box.getHeight(), boxLeft = box.getTranslationX();
         boolean isAbove = at.centerY() < boxTop;
         if (!isAbove && at.centerY() < boxBottom)
             return; // behind the box
         float distance = isAbove ? boxTop - at.bottom : at.top - boxBottom, half = ARROW_DP * dp;
-        float from = Math.max(boxLeft + 2 * half, Math.min(at.centerX(), boxLeft + box.getWidth() - 2 * half));
+        float corner = (distance < FAR_DP * dp ? CORNER_FROM_DP : LINE_FROM_DP) * dp, from = Math.max(boxLeft + corner, Math.min(x, boxLeft + box.getWidth() - corner));
         float base = isAbove ? boxTop : boxBottom, up = isAbove ? -1 : 1;
         paint.setAlpha(Math.round(255 * alpha));
         if (distance < FAR_DP * dp) {
@@ -355,11 +388,11 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
             float head = HEAD_DP * dp, tip = (isAbove ? at.bottom : at.top) - up * HEAD_GAP_DP * dp, end = tip - up * head, middle = (base + end) / 2;
             line.rewind();
             line.moveTo(from, base);
-            line.cubicTo(from, middle, at.centerX(), middle, at.centerX(), end);
+            line.cubicTo(from, middle, x, middle, x, end);
             arrow.rewind();
-            arrow.moveTo(at.centerX() - head * 0.8f, end);
-            arrow.lineTo(at.centerX() + head * 0.8f, end);
-            arrow.lineTo(at.centerX(), tip);
+            arrow.moveTo(x - head * 0.8f, end);
+            arrow.lineTo(x + head * 0.8f, end);
+            arrow.lineTo(x, tip);
             arrow.close();
             // A dark edge, so that it can be seen on every card
             for (boolean edge : new boolean[] { true, false }) {

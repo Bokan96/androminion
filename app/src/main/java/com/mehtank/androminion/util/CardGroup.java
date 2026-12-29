@@ -287,10 +287,10 @@ public class CardGroup extends BaseAdapter {
                 cv.setPileVpTokens(pileVpTokens[cs.c.id]);
             if (pileDebtTokens != null)
                 cv.setPileDebtTokens(pileDebtTokens[cs.c.id]);
-            if (pileTradeRouteTokens != null)
-                cv.setPileTradeRouteTokens(pileTradeRouteTokens[cs.c.id], tokensOnWay);
             if (tokens != null)
             	cv.setTokens(tokens[cs.c.id], players, perPlayerTokens[cs.c.id]);
+            if (pileTradeRouteTokens != null)
+                cv.setPileTradeRouteTokens(pileTradeRouteTokens[cs.c.id], tokensOnWay);
         } catch (ArrayIndexOutOfBoundsException e) {
             // TODO See why this is happening?
             Log.w(TAG, "exception", e);

@@ -2,14 +2,20 @@
 
 ## 12.0b (2026-12-29)
 
-Fewer settings for the appearance, and sounds for the buttons in the menus.
+Fewer settings for the appearance, sounds for the buttons in the menus, and clearer tokens of Trade Route.
 
 ### Added
 - **Buttons have a sound** on all screens outside of the game: the one for selecting a card. It follows the settings for sound effects and volume (`util/ButtonSounds.java`, `SoundEffects.click()`). Tabs, the rows in the settings, in What's new and in the history, and the arrow for going back have it, too.
 - **Settings, Card rules:** each expansion has its symbol, which changes with the edition where there are two.
+- **Tips of the first game:** the one about a turn has the icons for Actions and Buys in its text, right after the words for them (`IconSpan`).
 
 ### Changed
+- **Trade Route:** the wagon wheel on Victory cards is larger and in the middle of the picture, on the basic ones and on Kingdom cards such as Mill alike (`PictureTokenLayout`). It leaves the cost and the number of cards free, so it is a little smaller where there is less room, e.g. with Colony. In the styles without pictures, it is a little larger.
+- **Tips of the first game:** arrows go straight up or down and stay where they are while an icon at the edge of the screen grows. The box moves to the side if that takes it (`TipView.getBoxLeft`).
 - **Opened cards:** with Image, the name, the types and the text are below the picture in every language but English, because the pictures are in English. Phones in a language that the app doesn't have count as English.
+
+### Fixed
+- **Tokens on narrow tiles:** several of them on a Kingdom card move closer together instead of being cut off, they don't push the number of cards out of the tile in the styles without pictures, and a small one keeps its number (`TokensRow`).
 
 ### Removed
 - **Card details "Image and text":** Text only and Image are left. In English, whoever had chosen both has the image now.

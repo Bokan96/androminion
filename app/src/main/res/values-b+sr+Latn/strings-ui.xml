@@ -50,6 +50,8 @@
 		* Dugmad u menijima imaju zvuk <br>
 		* Otvorena karta ispod slike ima i tekst na vašem jeziku; posebna opcija za to više ne postoji <br>
 		* Podešavanja, Pravila karata: simboli proširenja <br>
+		* Trgovački put: veći žetoni na sredini Pobedonosnih karata <br>
+		* Jasniji saveti tokom prve igre <br>
 		<h3>Verzija 11.9b</h3>
 		* Oružarnica: dok birate karte koje eliminišete, istaknute su one koje za njih možete da uzmete <br>
 		* Bakrenjaci pokazuju koliko daju posle Kazandžije <br>
@@ -219,7 +221,7 @@
     <string name="guide_switch">Saveti tokom igre</string>
     <string name="guide_switch_text">Devet kratkih saveta za prvu igru. Svaki se pojavi jednom, kad vam zatreba.</string>
     <string name="guide_hand">Ovo je vaša ruka. Posle svakog poteza vučete pet novih karata.</string>
-    <string name="guide_turn">U potezu možete da odigrate jednu Akciju, a zatim da kupite jednu kartu. Dve ikonice na vrhu pokazuju koliko vam je još ostalo.</string>
+    <string name="guide_turn">U potezu možete da odigrate jednu Akciju\u00A0{action}, a zatim da kupite\u00A0{buy} jednu kartu. Dve ikonice na vrhu pokazuju koliko vam je još ostalo.</string>
     <string name="guide_treasures">Blaga, kao što je Bakrenjak, vaš su novac. Ovo dugme ih sva odigra.</string>
     <string name="guide_hold">Ovih deset karata je drugačije u svakoj igri. Zadržite prst na karti da je vidite uvećanu i pročitate šta radi.</string>
     <string name="guide_buy">Novčić na karti je njena cena. Dodirnite kartu za koju imate dovoljno, pa dugme Kupi. Srebrnjak je dobar početak.</string>

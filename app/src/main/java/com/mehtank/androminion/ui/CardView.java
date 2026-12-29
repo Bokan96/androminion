@@ -57,6 +57,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private TextView name;
     private View cardBox;
     private TextView cost, debtCost, countLeft, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens;
+    /** The same token in the middle of the picture, or null on a tile without one, see setPileTradeRouteTokens() */
+    private View tradeRouteInMiddle;
     private int numEmbargos;
     private int numPileVpTokens;
     private int numPileDebtTokens;
@@ -187,6 +189,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         pileVpTokens = (TextView) findViewById(R.id.pileVpTokens);
         pileDebtTokens = (TextView) findViewById(R.id.pileDebtTokens);
         pileTradeRouteTokens = (TextView) findViewById(R.id.pileTradeRouteTokens);
+        tradeRouteInMiddle = findViewById(R.id.tradeRouteInMiddle);
         tokens = (LinearLayout) findViewById(R.id.tokens);
         checked = (TextView) findViewById(R.id.checked);
         cardDesc = (TextView) findViewById(R.id.cardDesc);
@@ -746,7 +749,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     public void setEmbargos(int s) {
         numEmbargos = s;
         if (s != 0) {
-            embargos.setText(" " + s + " ");
+            embargos.setText(String.valueOf(s));
             embargos.setVisibility(VISIBLE);
         } else {
             embargos.setVisibility(GONE);
@@ -756,7 +759,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     public void setPileVpTokens(int val) {
         numPileVpTokens = val;
         if (val != 0) {
-            pileVpTokens.setText(" " + val + " ");
+            pileVpTokens.setText(String.valueOf(val));
             pileVpTokens.setVisibility(VISIBLE);
         } else {
             pileVpTokens.setVisibility(GONE);
@@ -766,7 +769,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     public void setPileDebtTokens(int val) {
         numPileDebtTokens = val;
         if (val != 0) {
-            pileDebtTokens.setText(" " + val + " ");
+            pileDebtTokens.setText(String.valueOf(val));
             pileDebtTokens.setVisibility(VISIBLE);
         } else {
             pileDebtTokens.setVisibility(GONE);
@@ -774,7 +777,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     }
 
     /**
-     * A Victory pile has one token or none, Trade Route itself all that it has got, with their number.
+     * A Victory pile has one token or none, Trade Route itself all that it has got, with their number. On a Victory pile
+     * with a picture, the token is in the middle. If a small square has others, it is next to them. So this comes after them.
      * @param onWay how many of them are still rolling to Trade Route, see CardFlights: they don't count yet
      */
     public void setPileTradeRouteTokens(int val, int onWay) {
@@ -782,16 +786,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         boolean collects = isTradeRoute(state.c);
         int shown = collects ? Math.max(0, val - onWay) : val;
         pileTradeRouteTokens.setText(collects ? String.valueOf(shown) : "");
-        // With a number, it is as large as the coin with the cost
-        android.view.ViewGroup.LayoutParams size = pileTradeRouteTokens.getLayoutParams();
-        int height = collects ? cost.getLayoutParams().height : embargos.getLayoutParams().height;
-        if (size.height != height) {
-            size.height = height;
-            pileTradeRouteTokens.setMinimumWidth(height);
-            pileTradeRouteTokens.setMinWidth(height);
-            pileTradeRouteTokens.requestLayout();
-        }
-        pileTradeRouteTokens.setVisibility(val == 0 ? GONE : shown == 0 ? INVISIBLE : VISIBLE); // the first one needs its place
+        boolean isAlone = numEmbargos == 0 && numPileVpTokens == 0 && numPileDebtTokens == 0 && tokens.getChildCount() == 0;
+        boolean inMiddle = tradeRouteInMiddle != null && pictureShown && !collects && val != 0 && (isAlone || layout == CardGroup.Layout.PICTURE_WIDE);
+        if (tradeRouteInMiddle != null)
+            tradeRouteInMiddle.setVisibility(inMiddle ? VISIBLE : GONE);
+        pileTradeRouteTokens.setVisibility(val == 0 || inMiddle ? GONE : shown == 0 ? INVISIBLE : VISIBLE); // the first one needs its place
     }
 
     static boolean isTradeRoute(MyCard card) {
@@ -800,7 +799,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
     /** @return the picture of the token, whether it can be seen or not */
     View getTradeRouteToken() {
-        return pileTradeRouteTokens;
+        return tradeRouteInMiddle != null && tradeRouteInMiddle.getVisibility() == VISIBLE ? tradeRouteInMiddle : pileTradeRouteTokens;
     }
 
     /** Another token has arrived at Trade Route: the number grows a little and shrinks back to its size */

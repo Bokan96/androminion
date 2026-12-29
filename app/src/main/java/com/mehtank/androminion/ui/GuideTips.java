@@ -8,6 +8,7 @@ import java.util.Set;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -134,11 +135,19 @@ public class GuideTips {
             return;
         shownTip = waiting.remove(0);
         final Tip tip = shownTip;
-        shown = new TipView(top, top.getString(tip.text), table.getPlace(tip), () -> table.getTargets(tip), tip == Tip.HOLD, table.getBottomPanel(), this::showNext, () -> {
+        shown = new TipView(top, getText(tip), table.getPlace(tip), () -> table.getTargets(tip), tip == Tip.HOLD, table.getBottomPanel(), this::showNext, () -> {
             hide();
             setOn(top, false);
         });
         getScreen().addView(shown, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    /** @return the text, with the icons of the top bar after the words for them */
+    private CharSequence getText(Tip tip) {
+        SpannableStringBuilder text = new SpannableStringBuilder(top.getString(tip.text));
+        IconSpan.replace(top, text, "{action}", R.drawable.symbol_action);
+        IconSpan.replace(top, text, "{buy}", R.drawable.symbol_buy);
+        return text;
     }
 
     /** @return the whole window, as some tips are about the top bar */

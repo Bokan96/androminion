@@ -164,7 +164,7 @@
     <string name="guide_switch">ゲーム中のヒント</string>
     <string name="guide_switch_text">初めてのゲームのための9つの短いヒント。必要なときに1回ずつ表示されます。</string>
     <string name="guide_hand">これがあなたの手札です。ターンが終わるたびに新しいカードを5枚引きます。</string>
-    <string name="guide_turn">1ターンに、アクションを1枚使い、その後カードを1枚買えます。上の2つのアイコンは残りの回数です。</string>
+    <string name="guide_turn">1ターンに、アクション\u00A0{action}を1枚使い、その後カードを1枚買えます\u00A0{buy}。上の2つのアイコンは残りの回数です。</string>
     <string name="guide_treasures">銅貨などの財宝はあなたのお金です。このボタンですべて使います。</string>
     <string name="guide_hold">この10枚のカードはゲームごとに変わります。カードを長押しすると、大きく表示して効果を読めます。</string>
     <string name="guide_buy">カードのコインは値段です。買えるカードをタップし、次に「購入」ボタンを押します。最初は銀貨がおすすめです。</string>

@@ -181,7 +181,7 @@
     <string name="guide_switch">Conseils pendant la partie</string>
     <string name="guide_switch_text">Neuf courts conseils pour une première partie. Chacun apparaît une fois, au bon moment.</string>
     <string name="guide_hand">Voici votre main. Après chaque tour, vous piochez cinq nouvelles cartes.</string>
-    <string name="guide_turn">Pendant un tour, vous pouvez jouer une Action, puis acheter une carte. Les deux icônes en haut indiquent combien il vous en reste.</string>
+    <string name="guide_turn">Pendant un tour, vous pouvez jouer une Action\u00A0{action}, puis acheter\u00A0{buy} une carte. Les deux icônes en haut indiquent combien il vous en reste.</string>
     <string name="guide_treasures">Les Trésors, comme le Cuivre, sont votre argent. Ce bouton les joue tous.</string>
     <string name="guide_hold">Ces dix cartes changent à chaque partie. Appuyez longuement sur une carte pour la voir en grand et lire son effet.</string>
     <string name="guide_buy">La pièce sur une carte est son prix. Touchez une carte à votre portée, puis le bouton Achat. L’Argent est un bon début.</string>

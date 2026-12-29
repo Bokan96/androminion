@@ -19,7 +19,7 @@
 	<string name="guide_switch">Tips tijdens het spel</string>
 	<string name="guide_switch_text">Negen korte tips voor een eerste spel. Elke tip komt één keer, wanneer je hem nodig hebt.</string>
 	<string name="guide_hand">Dit is je hand. Na elke beurt trek je vijf nieuwe kaarten.</string>
-	<string name="guide_turn">In een beurt kun je één Actie spelen en daarna één kaart kopen. De twee iconen bovenaan tonen hoeveel je er nog hebt.</string>
+	<string name="guide_turn">In een beurt kun je één Actie\u00A0{action} spelen en daarna één kaart kopen\u00A0{buy}. De twee iconen bovenaan tonen hoeveel je er nog hebt.</string>
 	<string name="guide_treasures">Geldkaarten zoals Koper zijn je geld. Deze knop speelt ze allemaal.</string>
 	<string name="guide_hold">Deze tien kaarten zijn in elk spel anders. Houd een kaart ingedrukt om hem groot te zien en te lezen wat hij doet.</string>
 	<string name="guide_buy">De munt op een kaart is de prijs. Tik op een kaart die je kunt betalen en dan op de knop Koop. Zilver is een goed begin.</string>
