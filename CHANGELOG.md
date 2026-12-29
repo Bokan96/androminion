@@ -10,6 +10,10 @@ Help with Forge and Coppersmith, and a quieter shuffle.
 ### Changed
 - **Coppers show what they give after Coppersmith**, in the hand and in play, as Bank and Fool's Gold do. Silver and Gold show 1 while you are Envious (`RemotePlayer.getCoinsNow`).
 - **The sound for shuffling** is quieter, by 8 dB.
+- **The tip about holding a card** shows it as it is: the finger comes down fast, the card grows while it is held, and both go back when the finger is lifted (`ui/TipView.java`).
+
+### Fixed
+- **The tips during the first game:** the icon for Actions grew unevenly at the edge of the screen, and the real icon for Buys could be seen behind the larger one.
 
 ## 11.8b (2026-12-29)
 

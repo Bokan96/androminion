@@ -1,6 +1,10 @@
 package com.mehtank.androminion.ui;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -9,9 +13,11 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -20,8 +26,8 @@ import com.mehtank.androminion.R;
 
 /**
  * One tip in front of the table: a box with the text and two buttons, a frame around the place that it is about, and an
- * arrow from the box to what the text mentions, e.g. the icon for the Actions. That is drawn larger, in a slow pulse, over
- * the real one. Taps beside the box go through to the table, so that the player can do right away what the tip says.
+ * arrow from the box to what the text mentions, e.g. the icon for the Actions. That is drawn larger, in a slow pulse, in
+ * place of the real one. Taps beside the box go through to the table, so that the player can do right away what the tip says.
  */
 class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener {
     /** What a tip mentions. Asked again before each pulse, as the table can make its tiles anew. */
@@ -40,6 +46,11 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
     /** The size without animations, as a part of the full growth */
     private static final float STILL = 0.6f;
     private static final float FINGER_DP = 17;
+    /** A finger comes down on the card fast, the card grows while it is held, and both go back when the finger is lifted */
+    private static final long HOLD_MS = 2800, PRESS_AT_MS = 600, GROW_AT_MS = 900, LIFT_AT_MS = 2100;
+    private static final long PRESS_MS = 90, GROW_MS = 260, SHRINK_MS = 140;
+    /** Not to be seen, but still there for a screen reader */
+    private static final float HIDDEN = 0.001f;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final View box, place, bottomPanel;
@@ -47,13 +58,18 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
     /** Where the place is now, in this view, or empty if it can't be seen */
     private final Rect placeAt = new Rect();
     private final RectF frame = new RectF();
-    private final Path arrow = new Path(), line = new Path();
+    private final Path arrow = new Path(), line = new Path(), backing = new Path();
     private final Targets targets;
     /** Whether the targets are pressed to be seen: then a finger is drawn on them */
     private final boolean isPressed;
     private final boolean isAnimated;
     private List<List<View>> groups;
-    private long pulse = -1, start;
+    /** The groups that are drawn larger now */
+    private List<List<View>> larger = new ArrayList<List<View>>();
+    /** The real ones of these are hidden, as they would show through and beside the larger ones; with how opaque they were */
+    private final Map<View, Float> hidden = new HashMap<View, Float>();
+    private final long start;
+    private long time, pulse = -1;
     private final int color;
 
     TipView(Context context, String text, View place, Targets targets, boolean isPressed, View bottomPanel, Runnable next, Runnable stop) {
@@ -64,7 +80,7 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
         this.bottomPanel = bottomPanel;
         groups = targets.get();
         isAnimated = CardView.animationsOn(context);
-        start = SystemClock.uptimeMillis() + FADE_MS;
+        start = SystemClock.uptimeMillis() + (isAnimated ? FADE_MS : 0);
         color = CardView.getThemeColor(context, R.attr.accentColor);
         paint.setColor(color);
         paint.setStrokeJoin(Paint.Join.ROUND);
@@ -89,12 +105,61 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
     @Override
     protected void onDetachedFromWindow() {
         getViewTreeObserver().removeOnPreDrawListener(this);
+        larger.clear();
+        showAllOthers();
         super.onDetachedFromWindow();
     }
 
-    /** The place can move, e.g. when the board scrolls or the device is turned. The tip goes with it. */
     @Override
     public boolean onPreDraw() {
+        long now = SystemClock.uptimeMillis(), length = isPressed ? HOLD_MS : PULSE_MS;
+        time = Math.max(0, now - start);
+        if (time / length != pulse) {
+            pulse = time / length;
+            groups = targets.get();
+        }
+        larger.clear();
+        if (!isAnimated)
+            larger.addAll(groups);
+        else if (!groups.isEmpty())
+            larger.add(groups.get((int) (pulse % groups.size())));
+        showAllOthers();
+        for (List<View> group : larger) {
+            for (View view : group) {
+                // A card has a backing instead, see drawBacking()
+                if (now >= start && !(view instanceof CardView) && canBeSeen(view, getPlace(view)) && view.getAlpha() != HIDDEN) {
+                    hidden.put(view, view.getAlpha());
+                    view.setAlpha(HIDDEN);
+                }
+            }
+        }
+        follow();
+        return true;
+    }
+
+    /** Shows the real ones again that aren't drawn larger now */
+    private void showAllOthers() {
+        for (Iterator<Map.Entry<View, Float>> it = hidden.entrySet().iterator(); it.hasNext();) {
+            Map.Entry<View, Float> entry = it.next();
+            View view = entry.getKey();
+            boolean isLarger = false;
+            for (List<View> group : larger)
+                isLarger |= group.contains(view);
+            if (isLarger && canBeSeen(view, getPlace(view)))
+                continue;
+            if (view.getAlpha() == HIDDEN)
+                view.setAlpha(entry.getValue());
+            it.remove();
+        }
+    }
+
+    /** @return whether all of it is on the screen, and not only a part, e.g. because the board is scrolled */
+    private static boolean canBeSeen(View view, Rect at) {
+        return !at.isEmpty() && at.width() >= view.getWidth() && at.height() >= view.getHeight();
+    }
+
+    /** The place can move, e.g. when the board scrolls or the device is turned. The tip goes with it. */
+    private void follow() {
         Rect now = getPlace(place);
         if (place instanceof CardRowView && !((CardRowView) place).getTiles().isEmpty())
             now.top = Math.max(now.top, getPlace(((CardRowView) place).getTile(0)).top); // without the space for a card that is picked
@@ -103,14 +168,13 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
             limit = getHeight();
         float y = getBoxTop(now, limit);
         if (now.equals(placeAt) && y == box.getTranslationY())
-            return true;
+            return;
         placeAt.set(now);
         box.setTranslationY(y);
         // The box begins where the place does, as far as it fits on the screen
         float margin = MARGIN_DP * dp;
         box.setTranslationX(Math.max(margin, Math.min(now.centerX() - box.getWidth() / 2f, getWidth() - margin - box.getWidth())));
         invalidate();
-        return true;
     }
 
     /** @return the visible part of a view, in this one */
@@ -143,11 +207,6 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        long time = Math.max(0, SystemClock.uptimeMillis() - start);
-        if (time / PULSE_MS != pulse) {
-            pulse = time / PULSE_MS;
-            groups = targets.get();
-        }
         if (!placeAt.isEmpty() && !isTarget(place)) {
             float space = FRAME_SPACE_DP * dp, inside = FRAME_DP * dp / 2;
             frame.set(Math.max(inside, placeAt.left - space), placeAt.top - space, Math.min(getWidth() - inside, placeAt.right + space), placeAt.bottom + space);
@@ -158,14 +217,26 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
         if (groups.isEmpty()) {
             if (!placeAt.isEmpty())
                 drawArrow(canvas, new RectF(placeAt), 1);
-        } else if (isAnimated) {
-            float part = (time % PULSE_MS) / (float) PULSE_MS, growth = (float) Math.pow(Math.sin(Math.PI * part), 2);
-            drawTargets(canvas, groups.get((int) (pulse % groups.size())), growth, groups.size() > 1 ? Math.min(1, 4 * growth) : 1);
-            postInvalidateOnAnimation();
+        } else if (!isAnimated) {
+            for (List<View> group : larger)
+                drawTargets(canvas, group, STILL, 1, 1);
         } else {
-            for (List<View> group : groups)
-                drawTargets(canvas, group, STILL, 1);
+            float growth = (float) Math.pow(Math.sin(Math.PI * (time % PULSE_MS) / PULSE_MS), 2), press = 0;
+            if (isPressed) {
+                long part = time % HOLD_MS;
+                press = getStep(part, PRESS_AT_MS, PRESS_MS) - getStep(part, LIFT_AT_MS, PRESS_MS);
+                growth = getStep(part, GROW_AT_MS, GROW_MS) - getStep(part, LIFT_AT_MS, SHRINK_MS);
+            }
+            for (List<View> group : larger)
+                drawTargets(canvas, group, growth, groups.size() > 1 ? Math.min(1, 4 * growth) : 1, press);
+            postInvalidateOnAnimation();
         }
+    }
+
+    /** @return 0 before a movement, 1 after it, and in between how far it is: fast at first */
+    private static float getStep(long time, long from, long duration) {
+        float left = 1 - Math.max(0, Math.min(1, (time - from) / (float) duration));
+        return 1 - left * left;
     }
 
     private boolean isTarget(View view) {
@@ -176,27 +247,38 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
         return false;
     }
 
-    /** @param growth from 0 for their own size to 1 for the largest */
-    private void drawTargets(Canvas canvas, List<View> views, float growth, float arrowAlpha) {
+    /**
+     * @param growth from 0 for their own size to 1 for the largest
+     * @param press from 0 for a finger above the card to 1 for one that holds it, see isPressed
+     */
+    private void drawTargets(Canvas canvas, List<View> views, float growth, float arrowAlpha, float press) {
         RectF first = null;
         for (View view : views) {
             Rect at = getPlace(view);
-            if (at.isEmpty() || at.width() < view.getWidth() || at.height() < view.getHeight())
-                continue; // a part of it can't be seen, e.g. because the board is scrolled
-            float scale = 1 + growth * Math.min(MAX_GROWTH, GROW_DP * dp / Math.max(at.width(), at.height()));
+            if (!canBeSeen(view, at))
+                continue;
+            float most = Math.min(MAX_GROWTH, GROW_DP * dp / Math.max(at.width(), at.height())), scale = 1 + growth * most;
             float width = at.width() * scale, height = at.height() * scale;
-            float left = Math.max(0, Math.min(at.exactCenterX() - width / 2, getWidth() - width)), top = Math.max(0, at.exactCenterY() - height / 2);
-            canvas.save();
+            // It grows to all sides, and at the edge of the screen less to that side, but always evenly around one point
+            float moreLeft = Math.min(at.left, Math.max(at.width() * most / 2, at.right + at.width() * most - getWidth())), moreTop = Math.min(at.top, at.height() * most / 2);
+            float left = at.left - growth * moreLeft, top = at.top - growth * moreTop;
+            if (view instanceof CardView && growth > 0)
+                drawBacking(canvas, (CardView) view, left, top, scale);
+            float alpha = getAlphaOnScreen(view);
+            alpha += (1 - alpha) * growth;
+            if (alpha < 1)
+                canvas.saveLayerAlpha(left, top, left + width, top + height, Math.round(255 * alpha), Canvas.ALL_SAVE_FLAG);
+            else
+                canvas.save();
             canvas.translate(left, top);
             canvas.scale(scale, scale);
             canvas.translate(-view.getScrollX(), -view.getScrollY());
-            if (view instanceof CardView)
-                drawBacking(canvas, (CardView) view, growth);
-            view.draw(canvas);
+            if (growth > 0 || !(view instanceof CardView)) // the real card isn't hidden
+                view.draw(canvas);
             canvas.restore();
             RectF now = new RectF(left, top, left + width, top + height);
             if (isPressed)
-                drawFinger(canvas, now, growth);
+                drawFinger(canvas, at, press);
             if (first == null)
                 first = now;
         }
@@ -204,28 +286,50 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
             drawArrow(canvas, first, arrowAlpha);
     }
 
-    /** A card that can't be bought is drawn paler, and the real one would shine through the larger one */
-    private void drawBacking(Canvas canvas, CardView card, float growth) {
-        RectF tile = new RectF(card.getTileBounds());
-        tile.inset(dp / 2, dp / 2);
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(CardView.getThemeColor(getContext(), R.attr.tileColor));
-        paint.setAlpha(Math.round(255 * Math.min(1, growth * 6)));
-        canvas.drawRoundRect(tile, 4 * dp, 4 * dp, paint);
-        paint.setColor(color);
+    /** @return how opaque the real one is, with all that it is in */
+    private float getAlphaOnScreen(View view) {
+        Float own = hidden.get(view);
+        float alpha = own != null ? own : view.getAlpha();
+        for (ViewParent parent = view.getParent(); parent instanceof View; parent = parent.getParent())
+            alpha *= ((View) parent).getAlpha();
+        return alpha;
     }
 
-    /** The place of a finger that holds the card */
-    private void drawFinger(Canvas canvas, RectF at, float growth) {
-        float radius = FINGER_DP * dp * (1.5f - 0.5f * growth);
+    /**
+     * A card that can't be bought is drawn paler, and the real one and its neighbours would shine through the larger one.
+     * So the table is drawn below it.
+     */
+    private void drawBacking(Canvas canvas, CardView card, float left, float top, float scale) {
+        Drawable table = getRootView().getBackground();
+        if (table == null)
+            return;
+        RectF tile = new RectF(card.getTileBounds());
+        tile.inset(dp / 2, dp / 2);
+        tile.set(left + tile.left * scale, top + tile.top * scale, left + tile.right * scale, top + tile.bottom * scale);
+        backing.rewind();
+        backing.addRoundRect(tile, 4 * dp * scale, 4 * dp * scale, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(backing);
+        table.draw(canvas);
+        canvas.restore();
+    }
+
+    /** The place of a finger: a wide ring above the card, and a small one that holds it */
+    private void drawFinger(Canvas canvas, Rect at, float press) {
+        float radius = FINGER_DP * dp * (1.6f - 0.6f * press);
         paint.setColor(Color.WHITE);
         paint.setStyle(Paint.Style.FILL);
-        paint.setAlpha(Math.round(110 * growth));
-        canvas.drawCircle(at.centerX(), at.centerY(), radius, paint);
+        paint.setAlpha(Math.round(40 + 100 * press));
+        canvas.drawCircle(at.exactCenterX(), at.exactCenterY(), radius, paint);
         paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(4 * dp); // a dark edge, for light cards
+        paint.setColor(Color.BLACK);
+        paint.setAlpha(Math.round(60 + 40 * press));
+        canvas.drawCircle(at.exactCenterX(), at.exactCenterY(), radius, paint);
         paint.setStrokeWidth(2 * dp);
-        paint.setAlpha(Math.round(230 * growth));
-        canvas.drawCircle(at.centerX(), at.centerY(), radius, paint);
+        paint.setColor(Color.WHITE);
+        paint.setAlpha(Math.round(180 + 70 * press));
+        canvas.drawCircle(at.exactCenterX(), at.exactCenterY(), radius, paint);
         paint.setColor(color);
     }
 
