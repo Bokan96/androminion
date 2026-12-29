@@ -3,12 +3,14 @@ package com.mehtank.androminion.ui;
 import java.util.List;
 
 import android.os.SystemClock;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Space;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
@@ -20,7 +22,7 @@ import com.vdom.core.RemotePlayer;
 
 /**
  * A question with a few answers, one button for each: next to each other if there are two short ones, otherwise below
- * each other. If the question is about a card that was just revealed, that card is there too; holding it shows its
+ * each other, and a list of cards has two columns if there are many. If the question is about a card that was just revealed, that card is there too; holding it shows its
  * details, as everywhere.
  */
 public class SelectStringView extends BottomInputView {
@@ -28,13 +30,20 @@ public class SelectStringView extends BottomInputView {
     private static final long IGNORE_MS = 300;
     /** Many answers scroll, so that the panel leaves the upper half of the screen to the table */
     private static final float MAX_HEIGHT = 0.42f;
+    /** How small a long text in a column can get */
+    private static final float SMALLEST_TEXT = 0.8f;
 
     private LinearLayout page;
     private boolean answered;
+    private final int columns;
 
-    /** @param cards the cards that the question is about, see Strings.getRevealedCards() */
-    public SelectStringView(GameActivity top, CharSequence header, CharSequence[] options, List<Card> cards, Event.EType returnType) {
+    /**
+     * @param areCards whether the options are cards with their numbers. More than three of them are in two columns.
+     * @param cards the cards that the question is about, see Strings.getRevealedCards()
+     */
+    public SelectStringView(GameActivity top, CharSequence header, CharSequence[] options, boolean areCards, List<Card> cards, Event.EType returnType) {
         super(top, header); // calls makeContentView
+        columns = areCards && options.length > 3 ? 2 : 1;
         int width = getResources().getDisplayMetrics().widthPixels - 2 * px(SIDE_DP);
         if (cards.isEmpty()) {
             page.addView(makeAnswers(options, returnType, width));
@@ -90,6 +99,10 @@ public class SelectStringView extends BottomInputView {
             });
             across = across && button.getPaint().measureText(options[i], 0, options[i].length()) <= half;
         }
+        if (columns > 1) {
+            addInColumns(answers, buttons, half);
+            return answers;
+        }
         answers.setOrientation(across ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         for (int i = 0; i < buttons.length; i++) {
             LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(across ? 0 : ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, across ? 1 : 0);
@@ -100,6 +113,34 @@ public class SelectStringView extends BottomInputView {
             answers.addView(buttons[i], size);
         }
         return answers;
+    }
+
+    /** @param space for the text of a button: a longer one gets smaller, and takes two lines if that isn't enough */
+    private void addInColumns(LinearLayout answers, Button[] buttons, float space) {
+        answers.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout row = null;
+        for (int i = 0; i < buttons.length; i++) {
+            Button button = buttons[i];
+            float length = button.getPaint().measureText(button.getText(), 0, button.getText().length());
+            if (length > space)
+                button.setTextSize(TypedValue.COMPLEX_UNIT_PX, button.getTextSize() * Math.max(SMALLEST_TEXT, space / length * 0.99f));
+            if (i % columns == 0) {
+                row = new LinearLayout(top);
+                row.setBaselineAligned(false); // all as high as the highest one
+                LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                size.topMargin = i > 0 ? px(GAP_DP) : 0;
+                answers.addView(row, size);
+            }
+            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            size.leftMargin = i % columns > 0 ? px(GAP_DP) : 0;
+            row.addView(button, size);
+        }
+        for (int i = buttons.length; i % columns != 0; i++) { // the last one stays in its column
+            // As high as the row, too: otherwise the row would only be as high as this
+            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            size.leftMargin = px(GAP_DP);
+            row.addView(new Space(top), size);
+        }
     }
 
     private void answer(int position, Event.EType returnType) {

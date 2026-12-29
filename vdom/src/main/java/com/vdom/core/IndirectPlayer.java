@@ -1025,12 +1025,12 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
     /** Asks for a card that could be on top of the deck, and says how many there are of each */
     private Card nameCardToDraw(MoveContext context, Card responsible, ArrayList<Card> cardList) {
         ArrayList<Card> options = new ArrayList<Card>();
-        options.add(null);
+        if (Game.savedBefore117) // the choices of a saved game are the positions in the list, which began with "None"
+            options.add(null);
         options.addAll(cardList);
         int[] counts = new int[options.size()];
-        counts[0] = -1;
-        for (int i = 1; i < counts.length; i++)
-            counts[i] = context.getPlayer().getCountToDraw(options.get(i));
+        for (int i = 0; i < counts.length; i++)
+            counts[i] = options.get(i) == null ? -1 : context.getPlayer().getCountToDraw(options.get(i));
         return options.get(selectOption(context, responsible, options.toArray(), counts));
     }
 

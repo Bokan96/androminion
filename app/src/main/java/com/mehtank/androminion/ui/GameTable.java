@@ -1621,7 +1621,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 answers[i] = text;
             }
         }
-        new SelectStringView(top, playerNames.colorOnPanel(title), answers, cards, eventType);
+        new SelectStringView(top, playerNames.colorOnPanel(title), answers, counts != null, cards, eventType);
     }
 
     /**
