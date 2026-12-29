@@ -429,6 +429,13 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             return game.tradeRouteValue;
         if (card.equals(Cards.foolsGold)) // the first one in a turn gives less
             return curContext != null && curContext.getPlayer() == player && playedCardsUi.contains(Cards.foolsGold) ? 4 : 1;
+        // The hand that is drawn at the end of the turn is for the next one
+        boolean isTurn = curContext != null && curContext.getPlayer() == player && curContext.phase != null
+                && curContext.phase != MoveContext.TurnPhase.CleanUp;
+        if (card.equals(Cards.copper) && isTurn && curContext.coppersmithsPlayed > 0)
+            return card.getAddGold() + curContext.coppersmithsPlayed;
+        if ((card.equals(Cards.silver) || card.equals(Cards.gold)) && isTurn && curContext.envious)
+            return 1;
         return -1;
     }
 
