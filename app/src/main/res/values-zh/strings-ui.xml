@@ -118,8 +118,9 @@
     <string name="guide_next">知道了</string>
     <string name="guide_stop">不再提示</string>
     <string name="guide_switch">游戏中的提示</string>
-    <string name="guide_switch_text">第一次游戏的八条简短提示，每条只在需要时出现一次。</string>
-    <string name="guide_hand">这是您的手牌。每回合结束后您会抽五张新牌。\n每回合可以打出一张行动卡，然后购买一张卡牌。</string>
+    <string name="guide_switch_text">第一次游戏的九条简短提示，每条只在需要时出现一次。</string>
+    <string name="guide_hand">这是您的手牌。每回合结束后您会抽五张新牌。</string>
+    <string name="guide_turn">每回合可以打出一张行动卡，然后购买一张卡牌。顶部的两个图标显示还剩几次。</string>
     <string name="guide_treasures">铜币等宝藏就是您的钱。此按钮会打出全部宝藏。</string>
     <string name="guide_hold">这十张卡牌每局都不同。长按任意卡牌可放大查看并阅读其效果。</string>
     <string name="guide_buy">卡牌上的硬币是它的价格。点按您买得起的卡牌，再点按“购买”。银币是不错的开始。</string>

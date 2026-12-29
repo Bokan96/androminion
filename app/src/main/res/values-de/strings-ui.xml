@@ -177,8 +177,9 @@
 	<string name="guide_next">Verstanden</string>
 	<string name="guide_stop">Keine Tipps mehr</string>
 	<string name="guide_switch">Tipps während des Spiels</string>
-	<string name="guide_switch_text">Acht kurze Tipps für das erste Spiel. Jeder kommt einmal, wenn du ihn brauchst.</string>
-	<string name="guide_hand">Das ist deine Hand. Nach jedem Zug ziehst du fünf neue Karten.\nIn einem Zug kannst du eine Aktion spielen und dann eine Karte kaufen.</string>
+	<string name="guide_switch_text">Neun kurze Tipps für das erste Spiel. Jeder kommt einmal, wenn du ihn brauchst.</string>
+	<string name="guide_hand">Das ist deine Hand. Nach jedem Zug ziehst du fünf neue Karten.</string>
+	<string name="guide_turn">In einem Zug kannst du eine Aktion spielen und dann eine Karte kaufen. Die beiden Symbole oben zeigen, wie viele du noch hast.</string>
 	<string name="guide_treasures">Geldkarten wie Kupfer sind dein Geld. Diese Taste spielt alle aus.</string>
 	<string name="guide_hold">Diese zehn Karten sind in jedem Spiel andere. Halte eine Karte gedrückt, um sie groß zu sehen und ihren Text zu lesen.</string>
 	<string name="guide_buy">Die Münze auf einer Karte ist ihr Preis. Tippe auf eine Karte, die du dir leisten kannst, und dann auf Kaufen. Silber ist ein guter Anfang.</string>

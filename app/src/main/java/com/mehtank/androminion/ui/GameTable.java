@@ -12,6 +12,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.widget.PopupWindow;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -628,6 +629,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             @Override
             public View getPlace(GuideTips.Tip tip) {
                 switch (tip) {
+                case TURN:
+                    return turnBar.findViewById(R.id.turnActions);
                 case TREASURES:
                     return select;
                 case HOLD:
@@ -643,6 +646,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 default: // Hand and Actions
                     return findViewById(R.id.handGV);
                 }
+            }
+
+            @Override
+            public List<List<View>> getTargets(GuideTips.Tip tip) {
+                return getTipTargets(tip);
             }
 
             @Override
@@ -732,6 +740,75 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         int visibility = playing && top.canUndo() && free >= undoButton.getLayoutParams().width ? VISIBLE : GONE;
         if (undoButton.getVisibility() != visibility)
             undoButton.setVisibility(visibility);
+    }
+
+    /** @return what a tip of the first game mentions, see TipView.Targets */
+    private List<List<View>> getTipTargets(GuideTips.Tip tip) {
+        List<View> first = new ArrayList<View>(), second = new ArrayList<View>();
+        switch (tip) {
+        case TURN:
+            first.add(turnBar.findViewById(R.id.turnActions));
+            second.add(turnBar.findViewById(R.id.turnBuys));
+            break;
+        case TREASURES:
+            first.add(select);
+            second.add(turnBar.findViewById(R.id.turnCoins));
+            break;
+        case HOLD: // one in the middle of the last row, next to the tip
+            int count = supplyPileGV.getChildCount(), columns = Math.max(1, supplyPileGV.getNumColumns());
+            if (count > 0)
+                first.add(supplyPileGV.getChildAt(Math.min(count - 1, (count - 1) / columns * columns + columns / 2)));
+            break;
+        case BUY:
+            for (GridView grid : new GridView[] { moneyPileGV, supplyPileGV, vpPileGV }) {
+                for (int i = 0; i < grid.getChildCount(); i++) {
+                    CardView tile = (CardView) grid.getChildAt(i);
+                    if (tile.getState() == null || tile.getState().choice != CardView.Choice.ALLOWED || !tile.getCostView().isShown())
+                        continue;
+                    boolean isSilver = tile.getCard().originalSafeName.equals(Cards.silver.getSafeName()); // the tip recommends it
+                    first.add(isSilver ? 0 : first.size(), tile.getCostView());
+                }
+            }
+            break;
+        case DISCARD:
+            first.add(deckButton);
+            break;
+        case PLAYERS: // the last row is next to the tip
+            for (int i = deckStatus.getChildCount() - 1; i >= 0; i--) {
+                View row = deckStatus.getChildAt(i);
+                first.add(row.findViewById(R.id.countsVp));
+                second.add(row.findViewById(R.id.countsHand));
+                second.add(row.findViewById(R.id.countsCards));
+            }
+            break;
+        case ACTIONS:
+            for (CardView tile : ((CardRowView) findViewById(R.id.handGV)).getTiles()) {
+                if (tile.getState().choice == CardView.Choice.ALLOWED)
+                    first.add(tile);
+            }
+            second.add(turnBar.findViewById(R.id.turnActions));
+            break;
+        case END:
+            for (int i = 0; i < vpPileGV.getChildCount(); i++) {
+                CardView tile = (CardView) vpPileGV.getChildAt(i);
+                if (tile.getCard().originalSafeName.equals(Cards.province.getSafeName())) {
+                    first.add(tile);
+                    second.add(tile.getCountView());
+                }
+            }
+            break;
+        default: // the frame is enough for the hand
+        }
+        List<List<View>> targets = new ArrayList<List<View>>();
+        for (List<View> views : Arrays.asList(first, second)) {
+            for (int i = views.size() - 1; i >= 0; i--) {
+                if (views.get(i) == null || !views.get(i).isShown())
+                    views.remove(i);
+            }
+            if (!views.isEmpty())
+                targets.add(views);
+        }
+        return targets;
     }
 
     /**

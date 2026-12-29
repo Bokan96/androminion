@@ -23,7 +23,7 @@ import com.vdom.comms.SelectCardOptions;
  */
 public class GuideTips {
     private static final String PREF_ON = "guide_tips", PREF_SEEN = "guide_tips_seen";
-    /** Not more than this many at one step, one after the other */
+    /** Not more than this many at one step, one after the other. The one about the turn belongs to the one about the hand. */
     private static final int MAX_AT_ONCE = 2;
     /** The first cards of a turn have arrived by then, and the banner "Your turn" is gone */
     private static final long WAIT_MS = 350, WAIT_FOR_BANNER_MS = 1250;
@@ -31,7 +31,7 @@ public class GuideTips {
     private static final int LATE_TURN = 5;
 
     enum Tip {
-        HAND(R.string.guide_hand), TREASURES(R.string.guide_treasures), HOLD(R.string.guide_hold), BUY(R.string.guide_buy),
+        HAND(R.string.guide_hand), TURN(R.string.guide_turn), TREASURES(R.string.guide_treasures), HOLD(R.string.guide_hold), BUY(R.string.guide_buy),
         ACTIONS(R.string.guide_actions), DISCARD(R.string.guide_discard), PLAYERS(R.string.guide_players), END(R.string.guide_end);
 
         final int text;
@@ -45,6 +45,9 @@ public class GuideTips {
     interface Table {
         /** @return the place that a tip is about */
         View getPlace(Tip tip);
+
+        /** @return what the tip mentions, see TipView.Targets */
+        List<List<View>> getTargets(Tip tip);
 
         /** @return the panel with the buttons and the hand, which a tip about the cards above it doesn't cover */
         View getBottomPanel();
@@ -82,16 +85,16 @@ public class GuideTips {
             return;
         Tip[] tips;
         if (step.isActionPhase)
-            tips = new Tip[] { Tip.HAND, Tip.ACTIONS, Tip.DISCARD, Tip.PLAYERS };
+            tips = new Tip[] { Tip.HAND, Tip.TURN, Tip.ACTIONS, Tip.DISCARD, Tip.PLAYERS };
         else if (step.isTreasurePhase)
-            tips = new Tip[] { Tip.HAND, Tip.TREASURES, Tip.DISCARD, Tip.PLAYERS };
+            tips = new Tip[] { Tip.HAND, Tip.TURN, Tip.TREASURES, Tip.DISCARD, Tip.PLAYERS };
         else if (step.isBuyPhase)
             tips = new Tip[] { Tip.HOLD, Tip.BUY, Tip.END };
         else
             return;
         Set<String> seen = getSeen();
         for (Tip tip : tips) {
-            if (waiting.size() < MAX_AT_ONCE && !seen.contains(tip.name()) && isTimeFor(tip))
+            if (waiting.size() < (waiting.contains(Tip.TURN) ? MAX_AT_ONCE + 1 : MAX_AT_ONCE) && !seen.contains(tip.name()) && isTimeFor(tip))
                 waiting.add(tip);
         }
         if (!waiting.isEmpty())
@@ -130,7 +133,8 @@ public class GuideTips {
         if (waiting.isEmpty())
             return;
         shownTip = waiting.remove(0);
-        shown = new TipView(top, top.getString(shownTip.text), table.getPlace(shownTip), table.getBottomPanel(), this::showNext, () -> {
+        final Tip tip = shownTip;
+        shown = new TipView(top, top.getString(tip.text), table.getPlace(tip), () -> table.getTargets(tip), tip == Tip.HOLD, table.getBottomPanel(), this::showNext, () -> {
             hide();
             setOn(top, false);
         });

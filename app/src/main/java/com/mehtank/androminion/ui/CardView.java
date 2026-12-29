@@ -12,6 +12,7 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -502,6 +503,13 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         tile.setPan(0.5f, 0);
     }
 
+    /** @return the place of the tile in this view */
+    Rect getTileBounds() {
+        Rect bounds = new Rect(0, 0, cardBox.getWidth(), cardBox.getHeight());
+        offsetDescendantRectToMyCoords(cardBox, bounds);
+        return bounds;
+    }
+
     private boolean animationsOn() {
         return animationsOn(getContext());
     }
@@ -661,6 +669,14 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             return;
         this.gained = gained;
         updateTile();
+    }
+
+    View getCostView() {
+        return cost;
+    }
+
+    View getCountView() {
+        return countLeft;
     }
 
     /** For a list of cards someone has, where the cost doesn't matter, e.g. the cards in your deck */

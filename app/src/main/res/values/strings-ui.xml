@@ -274,8 +274,9 @@
     <string name="guide_next">Got it</string>
     <string name="guide_stop">No more tips</string>
     <string name="guide_switch">Tips during the game</string>
-    <string name="guide_switch_text">Eight short tips for a first game. Each comes once, when you need it.</string>
-    <string name="guide_hand">This is your hand. You draw five new cards after every turn.\nIn a turn, you can play one Action and then buy one card.</string>
+    <string name="guide_switch_text">Nine short tips for a first game. Each comes once, when you need it.</string>
+    <string name="guide_hand">This is your hand. You draw five new cards after every turn.</string>
+    <string name="guide_turn">In a turn, you can play one Action and then buy one card. The two icons at the top show how many you have left.</string>
     <string name="guide_treasures">Treasures such as Copper are your money. This button plays them all.</string>
     <string name="guide_hold">These ten cards are different in every game. Hold any card to see it large and read what it does.</string>
     <string name="guide_buy">The coin on a card is its price. Tap a card you can afford, then the Buy button. Silver is a good start.</string>
