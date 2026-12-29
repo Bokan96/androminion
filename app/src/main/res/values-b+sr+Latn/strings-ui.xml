@@ -45,6 +45,9 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 12.1b</h3>
+		* Karta koja vas nešto pita je istaknuta, umesto da joj ime stoji u pitanju <br>
+		* Nema više pitanja „Da li ste sigurni?“: izbor možete da vratite pomoću „Poništi potez“ (osim u igrama preko interneta) <br>
 		<h3>Verzija 12.0b</h3>
 		* Manje opcija u Podešavanjima, Izgled: dugmad uvek imaju okvir karte, tekstovi su u fontu vašeg telefona, a broj karata i bodovi svih igrača uvek se vide <br>
 		* Dugmad u menijima imaju zvuk <br>
@@ -237,8 +240,6 @@
     <string name="eventBought">%1$s - kupljeno</string>
     <string name="trashed">%1$s - eliminisana karta</string>
     <string name="revealed">%1$s - otkrivena karta</string>
-    <string name="confirmation">Da li ste sigurni?</string>
-    <string name="confirm_no">Ne</string>
     <string name="select_button">Izaberi</string>
     <string name="your_turn">Vaš potez</string>
     <!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->

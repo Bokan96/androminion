@@ -3,6 +3,11 @@
 
 	<!-- Interaction -->
 	<string name="pass">パス</string>
+	<string name="choose_one">1つ選択</string>
+	<string name="cards_revealed">公開: %1$s</string>
+	<string name="gained_card">獲得: %1$s</string>
+	<string name="cards_to_keep">残す [%1$s]</string>
+	<string name="card_to_set_aside">脇に置く [%1$s]</string>
 	<string name="card_revealed">%1$s は %2$s を公開した</string>
 	<string name="select_from_table_max_treasure">%2$s のためにテーブルから最大 (%1$s) コストの財宝カードを選択</string>
 	<string name="torturer_option_one">呪いを獲得</string>
@@ -261,15 +266,11 @@
 
 	<string name="mine_part">鉱山</string>
 
-	<string name="militia_part">民兵からキープ</string>
-	<string name="mercenary_part">傭兵からキープ</string>
-		<string name="sir_michael_part">サー・マイケルからキープ</string>
 
 	<string name="bishop_part">勝利点トークンのための廃棄</string>
 
 	<string name="swindler_part">コスト (%1$s) の詐欺師にあったカードの置換</string>
 
-	<string name="margrave_part">辺境伯からキープ</string>
 
 	<string name="explorer_reveal">属州を公開する</string>
 
@@ -292,10 +293,9 @@
 
   <string name="Cartographer_query">捨て札にするカードを選択  [%1$s]</string>
   <string name="take_normal">通常通り獲得</string>
-  <string name="opponent_discard">%1$s のために捨て札を選択 (%2$s)</string>
+  <string name="opponent_discard">%1$s のために捨て札を選択 [%2$s]</string>
   <string name="survivors_header">生存者は公開した: %1$s</string>
   <string name="cultist_play_next">手札から他の狂信者を使う</string>
-  <string name="urchin_keep">浮浪児のままにする</string>
   <string name="urchin_trash_for_mercenary">傭兵のために浮浪児を廃棄する</string>
   <string name="madman_option">狂人を戻す</string>
 

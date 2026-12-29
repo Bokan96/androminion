@@ -1,5 +1,17 @@
 # Changelog
 
+## 12.1b (2026-12-29)
+
+Questions don't name the card that asks them any more, it is highlighted instead, and nothing asks "Are you sure?".
+
+### Changed
+- **Questions:** "Pick a card from your hand to trash" instead of "… to trash [Expand]". The card whose effect asks has a gold edge until the question is answered: the newest copy in play, a Reaction in the hand, or an Event and the like on the table (`GameTable.setAsker()`, `Strings.withoutName()`). The rows of cards and the table scroll to it. The name stays when the card can't be seen: it is somewhere else, e.g. trashed or just bought, or too far down while you choose from the supply piles.
+- **Questions with buttons** that only had the card's name as their title say "Choose one", and "Jester revealed Copper" is "Revealed: Copper". Arranging cards, e.g. with Lookout, has its instructions as the title.
+- **Militia, Margrave, Mercenary, Sir Michael, Urchin, Prince, Procession and Secret Chamber** use the same words as the other cards that let you keep, set aside, play twice or discard for coins.
+
+### Removed
+- **"Are you sure?"** after None, Skip and End turn: Undo takes a choice back. A second tap within 0.3 seconds is ignored, because the next question can have its button in the same place. Online games have no Undo, so there these buttons are final.
+
 ## 12.0b (2026-12-29)
 
 Fewer settings for the appearance, sounds for the buttons in the menus, and clearer tokens of Trade Route.

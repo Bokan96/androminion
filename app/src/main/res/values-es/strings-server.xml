@@ -4,6 +4,8 @@
 	<!-- Interaction -->
 	<string name="pass">Pasar</string>
 	<string name="pass_all">Pasar para todas</string>
+	<string name="choose_one">Elige una opción</string>
+	<string name="cards_revealed">Carta revelada: %1$s</string>
 	<string name="card_revealed">%1$s reveló %2$s</string>
 	<string name="select_from_table_max_treasure">Elige una carta de la mesa con un coste máximo de (%1$s) a %2$s</string>
 	<string name="torturer_option_one">Gana una maldición a tu mano</string>
@@ -237,7 +239,6 @@
 	<string name="trash_castle_from_hand">Eliminar una carta de Castillo de tu mano</string>
 
 	<string name="secretchamber_part">devolver al mazo [Cámara Secreta]</string>
-	<string name="secretchamber_query_discard">[Cámara Secreta] Elige cartas para descartar</string>
 
 	<string name="ghostship_part">devolver al mazo [Barco Fantasma]</string>
 
@@ -440,9 +441,6 @@
 	<string name="throne_room_part">jugar 2 veces</string>
   	<string name="kings_court_part">jugar 3 veces</string>
 
-	<string name="militia_part">guardar de Milicia</string>
-	<string name="mercenary_part">guardar de Mercenario</string>
-	<string name="sir_michael_part">guardar de Sir Michael</string>
 	<string name="catapult_part">guardar [Catapulta]</string>
 	<string name="legionary_part">guardar [Legionario]</string>
 
@@ -450,7 +448,6 @@
 
 	<string name="swindler_part">reemplazar la carta embaucada con un coste de (%1$s)</string>
 
-	<string name="margrave_part">guardar de Margrave</string>
 
 	<string name="explorer_reveal">Revelar una Provincia</string>
 	
@@ -461,7 +458,6 @@
 	<string name="governor_option_two">Cada jugador gana una Plata (Oro)</string>
 	<string name="governor_option_three">Cada jugador mejora por exactamente 1 (2) más</string>
 		
-    <string name="prince_part">apartar con Príncipe</string>
 
 	<!-- *** -->
 	<string name="university_part">ganar [Universidad]</string>
@@ -480,10 +476,9 @@
   
   <string name="Cartographer_query">Elige cartas para descartar de la parte superior de tu mazo [%1$s]</string>
   <string name="take_normal">Ganar normalmente</string>
-  <string name="opponent_discard">Elige una carta para que %1$s la descarte (%2$s)</string>
+  <string name="opponent_discard">Elige una carta para que %1$s la descarte [%2$s]</string>
   <string name="survivors_header">Supervivientes reveló: %1$s</string>
   <string name="cultist_play_next">Jugar otro Sectario de la mano</string>
-  <string name="urchin_keep">guardar de Pillastre</string>
   <string name="urchin_trash_for_mercenary">Eliminarla por Mercenario</string>
   <string name="madman_option">Devolver Loco</string>
   <string name="rogue_query">Elige una carta para ganar de las eliminadas</string>

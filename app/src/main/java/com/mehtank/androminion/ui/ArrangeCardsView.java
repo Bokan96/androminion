@@ -24,8 +24,9 @@ public class ArrangeCardsView extends BottomInputView {
     /**
      * @param card the card that looks at the cards
      * @param cards indices into the cards in play
+     * @param highlighted whether the card can be seen on the table: then its name isn't there, only what to do
      */
-    public ArrangeCardsView(GameActivity top, Card card, int[] cards) {
+    public ArrangeCardsView(GameActivity top, Card card, int[] cards, boolean highlighted) {
         super(top, Strings.getCardName(card)); // calls makeContentView
         setClipChildren(false); // the cards can be dragged over the edge
         final ArrangeCardsArea area = (ArrangeCardsArea) findViewById(R.id.arrangeArea);
@@ -40,6 +41,10 @@ public class ArrangeCardsView extends BottomInputView {
         } else if (card.equals(Cards.golem)) {
             summary.setText(R.string.arrange_golem_summary);
             area.setPlayOrder();
+        }
+        if (highlighted) {
+            ((TextView) findViewById(R.id.title)).setText(summary.getText());
+            summary.setVisibility(GONE);
         }
         for (int c : cards)
             area.addCard(GameTableViews.intToMyCard(c));

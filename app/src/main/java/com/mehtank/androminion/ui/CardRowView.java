@@ -244,10 +244,13 @@ public class CardRowView extends HorizontalScrollView {
 
     /** Scrolls until the newest card, the last one, is in sight; with identical cards together it can be in the middle */
     private void showNewest() {
-        View newest = row.getChildAt(row.getChildCount() - 1);
-        if (newest == null)
-            return;
-        int left = row.getLeft() + Math.round(newest.getX()), right = left + newest.getWidth();
+        if (row.getChildCount() > 0)
+            show(row.getChildAt(row.getChildCount() - 1));
+    }
+
+    /** Scrolls until this card is in sight */
+    void show(View card) {
+        int left = row.getLeft() + Math.round(card.getX()), right = left + card.getWidth();
         int width = getWidth() - getPaddingLeft() - getPaddingRight();
         if (right > getScrollX() + width)
             smoothScrollTo(right - width, 0);

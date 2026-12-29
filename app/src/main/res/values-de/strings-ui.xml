@@ -189,8 +189,6 @@
 	<string name="eventBought">%1$s gekauft</string>
 	<string name="trashed">%1$s entsorgt</string>
 	<string name="revealed">%1$s aufgedeckt</string>
-	<string name="confirmation">Bist du sicher?</string>
-	<string name="confirm_no">Nein</string>
 	<string name="select_button">Wähle</string>
 	<string name="your_turn">Du bist am Zug</string>
 	<!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->

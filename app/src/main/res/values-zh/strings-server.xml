@@ -4,6 +4,8 @@
 	<!-- Interaction -->
 	<string name="pass">忽略</string>
 	<string name="pass_all">全部忽略</string>
+	<string name="choose_one">选择一项</string>
+	<string name="cards_revealed">展示：%1$s</string>
 	<string name="card_revealed">%1$s 展示了&lt;%2$s&gt;</string>
 	<string name="select_from_table_max_treasure">选择一张价值至多为(%1$s)的【宝藏】到%2$s</string>
 	<string name="torturer_option_one">获取一张&lt;诅咒&gt;并将其置入手牌</string>
@@ -217,7 +219,6 @@
 	<string name="trash_castle_from_hand">从手牌中废弃一张【城堡】</string>
 	
 	<string name="secretchamber_part">放回牌堆顶[密室]：</string>
-	<string name="secretchamber_query_discard">[密室]选择要丢弃的手牌</string>
 	
 	<string name="ghostship_part">放回牌堆顶[幽灵船]：</string>
 	
@@ -420,9 +421,6 @@
 	<string name="throne_room_part">打出两次：</string>
 	<string name="kings_court_part">打出三次：</string>
    
-	<string name="militia_part">保留[民兵]</string>
-	<string name="mercenary_part">保留[雇佣兵]</string>
-	<string name="sir_michael_part">保留[米歇尔爵士]</string>
 	<string name="catapult_part">保留[投石机]</string>
 	<string name="legionary_part">保留[军团士兵]</string>
 	
@@ -430,7 +428,6 @@
 	
 	<string name="swindler_part">给他换成价值(%1$s)的</string>
 	
-	<string name="margrave_part">保留[侯爵]</string>
 
 	<string name="explorer_reveal">展示&lt;行省&gt;</string>
 	
@@ -441,7 +438,6 @@
 	<string name="governor_option_two">每位玩家获取一张&lt;银币&gt; （你获得&lt;黄金&gt;）</string>
 	<string name="governor_option_three">每位玩家升级一张手牌为价值恰好高(1) （你是(2)）的一张牌</string>
 		
-	<string name="prince_part">置于一边[王子]：</string>
 	
 	<string name="university_part">获取[大学]</string>
 
@@ -459,7 +455,6 @@
   <string name="opponent_discard">为%1$s选择要丢弃的卡[%2$s]</string>
   <string name="survivors_header">展示[幸存者]： %1$s</string>
   <string name="cultist_play_next">打出&lt;邪教徒&gt;</string>
-  <string name="urchin_keep">保留手牌[顽童]</string>
   <string name="urchin_trash_for_mercenary">废弃它，获取&lt;雇佣兵&gt;</string>
   <string name="madman_option">返回狂人堆顶</string>
   <string name="rogue_query">从废弃牌堆选择要获取的卡</string>

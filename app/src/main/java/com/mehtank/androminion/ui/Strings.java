@@ -1779,6 +1779,46 @@ public class Strings {
         return cards;
     }
 
+    /**
+     * The card that asks is highlighted on the table, so its question doesn't name it, see GameTable.setAsker().
+     * @param title the question, e.g. "Pick a card from your hand to trash [Expand]"
+     * @param card the card that asks
+     * @param extras what came with the question, or null
+     */
+    public static String withoutName(String title, Card card, Object[] extras) {
+        String name = getCardName(card);
+        if (title.equals(name)) {
+            // These two ask about the card you have just gained, which can be another one like themselves
+            boolean gained = (name.equals(getCardName(Cards.royalSeal)) || name.equals(getCardName(Cards.tiara)))
+                    && extras != null && extras.length > 1 && extras[1] instanceof Card && name.equals(getCardName((Card) extras[1]));
+            return gained ? format(R.string.gained_card, name) : getString(R.string.choose_one);
+        }
+        if (title.equals(getString(R.string.mountebank_query)))
+            return getString(R.string.choose_one);
+        for (int id : new int[] { R.string.navigator_header, R.string.survivors_header, R.string.catacombs_header }) {
+            // What stands before and after the cards
+            String[] parts = getString(id).split("%1\\$s", -1);
+            if (parts.length == 2 && title.length() > parts[0].length() + parts[1].length() && title.startsWith(parts[0]) && title.endsWith(parts[1]))
+                return format(R.string.cards_revealed, title.substring(parts[0].length(), title.length() - parts[1].length()));
+        }
+        for (int i = 0; extras != null && i < extras.length; i++) {
+            if (!(extras[i] instanceof Card))
+                continue;
+            String shown = getCardName((Card) extras[i]);
+            if (title.equals(format(R.string.card_revealed, name, shown)))
+                return format(R.string.cards_revealed, shown);
+            if (title.equals(format(R.string.watch_tower_query, shown)))
+                return format(R.string.gained_card, shown);
+            if (extras[0] instanceof String && title.equals(format(R.string.card_revealed_from_player, extras[0], name, shown)))
+                return format(R.string.card_revealed, extras[0], shown);
+        }
+        // A text that isn't translated has the English name
+        String text = title.replaceFirst("\\s*\\[(" + Pattern.quote(name) + "|" + Pattern.quote(card.getName()) + ")\\]", "").trim();
+        if (text.startsWith(name + ": "))
+            text = text.substring(name.length() + 2);
+        return text.isEmpty() ? title : text.substring(0, 1).toUpperCase(Locale.getDefault()) + text.substring(1);
+    }
+
     public static String getCardRevealedHeader(Object[] extras) {
         return getCardRevealedHeader((Card) extras[0], (Card) extras[1]);
     }
@@ -2316,19 +2356,19 @@ public class Strings {
         actionStringMap.put(getCardName(Cards.gear), getString(R.string.gear_part));
         actionStringMap.put(getCardName(Cards.island), getString(R.string.island_part));
         actionStringMap.put(getCardName(Cards.pathfinding), getString(R.string.part_move_token_plus_one_card));
-        actionStringMap.put(getCardName(Cards.prince), getString(R.string.prince_part));
+        actionStringMap.put(getCardName(Cards.prince), format(R.string.card_to_set_aside, getCardName(Cards.prince)));
         actionStringMap.put(getCardName(Cards.kingsCourt), getString(R.string.kings_court_part));
         actionStringMap.put(getCardName(Cards.legionary), getString(R.string.legionary_part));
         actionStringMap.put(getCardName(Cards.lostArts), getString(R.string.part_move_token_plus_one_action));
         actionStringMap.put(getCardName(Cards.mandarin), getString(R.string.mandarin_part));
-        actionStringMap.put(getCardName(Cards.margrave), getString(R.string.margrave_part));
+        actionStringMap.put(getCardName(Cards.margrave), format(R.string.cards_to_keep, getCardName(Cards.margrave)));
         actionStringMap.put(getCardName(Cards.mastermind), getString(R.string.kings_court_part));
-        actionStringMap.put(getCardName(Cards.militia), getString(R.string.militia_part));
+        actionStringMap.put(getCardName(Cards.militia), format(R.string.cards_to_keep, getCardName(Cards.militia)));
         actionStringMap.put(getCardName(Cards.mint), getString(R.string.mint_part));
         actionStringMap.put(getCardName(Cards.overlord), getString(R.string.part_play));
         actionStringMap.put(getCardName(Cards.saboteur), getString(R.string.saboteur_part));
         actionStringMap.put(getCardName(Cards.save), getString(R.string.save_part));
-        actionStringMap.put(getCardName(Cards.sirMichael), getString(R.string.sir_michael_part));
+        actionStringMap.put(getCardName(Cards.sirMichael), format(R.string.cards_to_keep, getCardName(Cards.sirMichael)));
         actionStringMap.put(getCardName(Cards.tax), getString(R.string.tax_part));
         actionStringMap.put(getCardName(Cards.theSkysGift), getString(R.string.the_skys_gift_part));
         actionStringMap.put(getCardName(Cards.throneRoom), getString(R.string.throne_room_part));
@@ -2339,7 +2379,7 @@ public class Strings {
         actionStringMap.put(getCardName(Cards.tournament), getString(R.string.select_prize));
         actionStringMap.put(getCardName(Cards.training), getString(R.string.part_move_token_plus_one_coin));
         actionStringMap.put(getCardName(Cards.university), getString(R.string.university_part));
-        actionStringMap.put(getCardName(Cards.urchin), getString(R.string.urchin_keep));
+        actionStringMap.put(getCardName(Cards.urchin), format(R.string.cards_to_keep, getCardName(Cards.urchin)));
         actionStringMap.put(getCardName(Cards.captain), getString(R.string.part_play));
     }
 
@@ -2419,7 +2459,7 @@ public class Strings {
             }
         } else if (cardName.equals(getCardName(Cards.secretChamber))) {
             if (sco.actionType == ActionType.DISCARD) {
-                return getString(R.string.secretchamber_query_discard);
+                return format(R.string.card_to_discard_for_coin, cardName);
             } else {
                 return getString(R.string.secretchamber_part);
             }
@@ -2433,13 +2473,13 @@ public class Strings {
             if (sco.actionType == ActionType.GAIN) {
                 return getActionString(sco);
             } else {
-                return getCardName(Cards.procession);
+                return getString(R.string.throne_room_part);
             }
         } else if (cardName.equals(getCardName(Cards.mercenary))) {
             if (sco.actionType == ActionType.TRASH) {
                 return getActionString(sco);
             } else {
-                return getString(R.string.mercenary_part);
+                return format(R.string.cards_to_keep, cardName);
             }
         } else if (cardName.equals(getCardName(Cards.taxman))) {
             if (sco.actionType == ActionType.TRASH) {

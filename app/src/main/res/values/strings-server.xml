@@ -4,6 +4,8 @@
 	<!-- Interaction -->
 	<string name="pass">Pass</string>
 	<string name="pass_all">Pass for all</string>
+	<string name="choose_one">Choose one</string>
+	<string name="cards_revealed">Revealed: %1$s</string>
 	<string name="card_revealed">%1$s revealed %2$s</string>
 	<string name="select_from_table_max_treasure">Select a treasure card from the table that costs at most $%1$s to %2$s</string>
 	<string name="torturer_option_one">Gain a curse into hand</string>
@@ -238,7 +240,6 @@
 	<string name="trash_castle_from_hand">Trash Castle from hand</string>
 	
 	<string name="secretchamber_part">put back on deck [Secret Chamber]</string>
-	<string name="secretchamber_query_discard">[Secret Chamber] Select cards to discard</string>
 	
 	<string name="ghostship_part">put back on deck [Ghost Ship]</string>
 	
@@ -441,9 +442,6 @@
 	<string name="throne_room_part">play 2 times</string>
 	<string name="kings_court_part">play 3 times</string>
    
-	<string name="militia_part">keep from Militia</string>
-	<string name="mercenary_part">keep from Mercenary</string>
-	<string name="sir_michael_part">keep from Sir Michael</string>
 	<string name="catapult_part">keep [Catapult]</string>
 	<string name="legionary_part">keep [Legionary]</string>
 	
@@ -451,7 +449,6 @@
 	
 	<string name="swindler_part">replace swindled card of cost $%1$s</string>
 	
-	<string name="margrave_part">keep from Margrave</string>
 
 	<string name="explorer_reveal">Reveal Province</string>
 	
@@ -462,7 +459,6 @@
 	<string name="governor_option_two">Each Player Gains a Silver (Gold)</string>
 	<string name="governor_option_three">Each Player Upgrades exactly 1 (2) more</string>
 		
-	<string name="prince_part">set aside with Prince</string>
 	
 	<string name="university_part">gain [University]</string>
 
@@ -479,10 +475,9 @@
   
   <string name="Cartographer_query">Select cards to discard from the top of your deck [%1$s]</string>
   <string name="take_normal">Gain normally</string>
-  <string name="opponent_discard">Choose card for %1$s to discard (%2$s)</string>
+  <string name="opponent_discard">Choose card for %1$s to discard [%2$s]</string>
   <string name="survivors_header">Survivors revealed: %1$s</string>
   <string name="cultist_play_next">Play another Cultist from hand</string>
-  <string name="urchin_keep">keep from Urchin</string>
   <string name="urchin_trash_for_mercenary">Trash it for Mercenary</string>
   <string name="madman_option">Return Madman</string>
   <string name="rogue_query">Select a card to gain from the trash</string>

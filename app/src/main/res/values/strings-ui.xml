@@ -45,6 +45,9 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 12.1b</h3>
+		* The card that asks you something is highlighted, instead of its name in the question <br>
+		* No more “Are you sure?”: Undo takes a choice back (not in online games) <br>
 		<h3>Version 12.0b</h3>
 		* Fewer options in Settings, Appearance: buttons always have the card frame, texts are in the font of your phone, and the card counts and victory points of all players are always shown <br>
 		* Buttons in the menus have a sound <br>
@@ -306,8 +309,6 @@
     <string name="eventBought">%1$s bought</string>
     <string name="trashed">%1$s trashed</string>
     <string name="revealed">%1$s revealed</string>
-    <string name="confirmation">Are you sure?</string>
-    <string name="confirm_no">No</string>
     <string name="select_button">Select</string>
     <string name="your_turn">Your turn</string>
     <!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->

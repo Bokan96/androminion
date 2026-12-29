@@ -3,6 +3,11 @@
 
         <!-- Interaction -->
         <string name="pass">Передайте</string>
+	<string name="choose_one">Выберите одно</string>
+	<string name="cards_revealed">Открыто: %1$s</string>
+	<string name="gained_card">Получено: %1$s</string>
+	<string name="cards_to_keep">сохранить [%1$s]</string>
+	<string name="card_to_set_aside">отложить [%1$s]</string>
         <string name="card_revealed">%1$s открыта %2$s</string>
         <string name="select_from_table_max_treasure">Выберите карту Казны, которая стоит от (%1$s) до %2$s</string>
         <string name="torturer_option_one">Возьмите проклятье</string>
@@ -227,13 +232,11 @@
 
         <string name="mine_part">заменить на</string>
 
-        <string name="militia_part">сохранить от Ополчения</string>
 
         <string name="bishop_part">удалить на свалку за жетоны ПО</string>
 
         <string name="swindler_part">заменить потерпевшую карту ценой (%1$s)</string>
 
-        <string name="margrave_part">сохранить от Маркграфа</string>
 
         <string name="explorer_reveal">Открыть Провинцию</string>
 

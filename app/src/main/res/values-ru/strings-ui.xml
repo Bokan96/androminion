@@ -34,8 +34,6 @@
         <string name="card_passed_to">%1$s передано игроку %2$s</string>
         <string name="trashed">%1$s выброшено</string>
         <string name="revealed">%1$s открыто</string>
-        <string name="confirmation">Вы уверены?</string>
-        <string name="confirm_no">Нет</string>
         <string name="select_button">Выберите</string>
         <string name="your_turn">Ваш ход</string>
         <!-- A button with the card that was picked, e.g. "Buy Village". With a colon where the name would need another form. -->

@@ -4,6 +4,9 @@
 	<!-- Interaction -->
 	<string name="pass">Passen</string>
 	<string name="pass_all">alle Passen</string>
+	<string name="choose_one">Wähle eins</string>
+	<string name="cards_revealed">Aufgedeckt: %1$s</string>
+	<string name="gained_card">Genommen: %1$s</string>
 	<string name="card_revealed">%1$s deckt %2$s auf</string>
 	<string name="select_from_table_max_treasure">%2$s eine Geldkarte die bis zu (%1$s) kostet</string>
 	<string name="torturer_option_one">Nimm einen Fluch auf die Hand</string>
@@ -215,7 +218,6 @@
 	<string name="trash_castle_from_hand">Entsorge Schloss aus der Hand</string>
 	
 	<string name="secretchamber_part">Geheimkammer: Auf den Nachziehstapel: Wähle</string>
-	<string name="secretchamber_query_discard">Geheimkammer: Karten ablegen: Wähle</string>
 	
 	<string name="ghostship_part">Geisterschiff: Auf den Nachziehstapel: Wähle</string>
 	
@@ -386,13 +388,13 @@
 	
 	<string name="bureaucrat_part">Lege oben auf den Nachziehstapel </string>
 	
-	<string name="haven_part">Hafen zur Seite legen: Wähle</string>
+	<string name="haven_part">Hafen: Lege zur Seite</string>
 	
-	<string name="gear_part">Ausrüstung zur Seite legen: Wähle</string>
+	<string name="gear_part">Ausrüstung: Lege zur Seite</string>
 	
-	<string name="save_part">Zuflucht zur Seite legen: Wähle</string>
+	<string name="save_part">Zuflucht: Lege zur Seite</string>
 	
-	<string name="church_part">Schweriner Dom zur Seite legen: Wähle</string>
+	<string name="church_part">Schweriner Dom: Lege zur Seite</string>
 	
 	<string name="island_part">Lege auf die Insel</string>
 	
@@ -418,9 +420,6 @@
 	<string name="throne_room_part">Spiele 2 mal</string>
 	<string name="kings_court_part">Spiele 3 mal</string>
 	
-	<string name="militia_part">Miliz: Behalte</string>
-	<string name="mercenary_part">Söldner: Behalte</string>
-	<string name="sir_michael_part">Sir Michael: Behalte</string>
 	<string name="catapult_part">Katapult: Behalte</string>
 	<string name="legionary_part">Legionär: Behalte</string>
 	
@@ -428,7 +427,6 @@
 	
 	<string name="swindler_part">Ersetze getrickste Karte im Wert bis zu (%1$s)</string>
 	
-	<string name="margrave_part">Markgraf: Behalte</string>
 	
 	<string name="explorer_reveal">Zeige Provinz</string>
 	
@@ -439,7 +437,6 @@
 	<string name="governor_option_two">Nimm dir ein Gold (Silber)</string>
 	<string name="governor_option_three">Jeder Spieler darf um genau 2 (1) überbauen</string>
 	
-	<string name="prince_part">Lege mit Prinz beiseite: Wähle</string>
 	
 	<string name="university_part">Nimm </string>
 	
@@ -457,7 +454,6 @@
 	<string name="opponent_discard">%2$s: %1$s muss ablegen:</string>
 	<string name="survivors_header">Die Überlebenden haben aufgedeckt: %1$s</string>
 	<string name="cultist_play_next">Spiele Kultisten</string>
-	<string name="urchin_keep">Gassenjunge: Behalte</string>
 	<string name="urchin_trash_for_mercenary">Entsorge Gassenjunge nimm Söldner</string>
 	<string name="madman_option">Verrückter zurücklegen</string>
 	<string name="rogue_query">Welche Karte vom Müll nehmen</string>

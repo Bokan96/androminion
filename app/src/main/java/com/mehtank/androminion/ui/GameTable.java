@@ -71,6 +71,7 @@ import com.vdom.comms.MyCard;
 import com.vdom.comms.SelectCardOptions;
 import com.vdom.core.Cards;
 import com.vdom.core.Game;
+import com.vdom.core.IndirectPlayer;
 import com.vdom.core.Type;
 import com.vdom.comms.SelectCardOptions.PickType;
 
@@ -1381,12 +1382,17 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      */
     SelectCardOptions sco = null;
 
-    /**
-     * firstPass is true if the user clicked 'pass' once already and is asked if he is sure right now.
-     */
-    boolean firstPass = false;
-    boolean canClick = true;
     String prompt = "";
+
+    /** The buttons can change under a finger that taps twice, e.g. from Skip to End turn */
+    private static final long IGNORE_MS = 300;
+    private long askedAt;
+
+    /** The card whose effect asks the player something: it is highlighted instead of named in the question, see setAsker() */
+    private CardState asker;
+    private CardGroup askerGroup;
+    /** The table scrolls to a new card in play first, see showPlayedCards() */
+    private static final long SHOW_ASKER_MS = 300;
 
     private int[] lastSupplySizes;
 
@@ -1409,6 +1415,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param topEdge where the panel begins, in the window, or 0 when there is none
      */
     public void setPanel(int topEdge) {
+        if (topEdge == 0 && sco == null)
+            setAsker(null); // its question has been answered
         if (boardPadding < 0)
             boardPadding = board.getPaddingBottom();
         int[] at = new int[2];
@@ -1462,47 +1470,109 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setTextOrHide(actionText, text);
     }
 
-    void resetButtons() {
-        CharSequence selectText = select.getText();
-        pass.setText(selectText.subSequence(0, selectText.length()-1));
-        selectButtonState();
-        showRequest(prompt);
-        canClick = true;
-    }
-
     /**
-     * Something was declined and we ask if the user is really, really sure
+     * Highlights the card whose effect asks the player something, until the question is answered: the newest one in
+     * play, a Reaction in the hand, or an Event and the like. It can also be somewhere else, e.g. in the trash.
+     * @param card may be null
+     * @return whether the card can be seen while the question is there, so that the question needn't name it. That
+     * isn't sure for an Event, because the table can be scrolled.
      */
-    void passButtons() {
-        setButtonText(pass.getText() + "!");
-        pass.setText(R.string.confirm_no);
-        showRequest(top.getString(R.string.confirmation));
-
-        for (CardInfo ci : openedCards) {
-            CardState cs = ci.cs;
-            cs.opened = false;
-            cs.order = -1;
-            cs.indicator = sco.getPickType().indicator();
-            ci.parent.updateState(ci.pos, cs);
+    private boolean setAsker(Card card) {
+        if (asker != null) {
+            asker.asks = false;
+            askerGroup.notifyDataSetChanged();
+            asker = null;
         }
-        openedCards.clear();
-        if (sco.gainCosts != null)
-            updateChoices();
-
-        canClick = false;
-        canSelect();
-    }
-
-    /** @return false if the player can only afford cards that are bad for the deck */
-    private boolean canBuyAnythingGood() {
-        for (CardGroup group : new CardGroup[] { moneyPile, vpPile, supplyPile, eventPile, nonSupplyPile, prizePile }) {
-            for (int i = 0; i < group.getCount(); i++) {
+        if (card == null)
+            return false;
+        boolean reacts = card.is(Type.Reaction);
+        CardGroup[] places = !reacts ? new CardGroup[] { played, eventPile }
+                : isViewersTurn() ? new CardGroup[] { played, hand } : new CardGroup[] { hand, played };
+        for (CardGroup group : places) {
+            for (int i = group.getCount() - 1; i >= 0; i--) {
                 CardState cs = (CardState) group.getItem(i);
-                if (cs.choice == CardView.Choice.ALLOWED && !cs.c.isCurse && !cs.c.originalSafeName.equals("Copper"))
-                    return true;
+                if (!cs.c.originalSafeName.equals(card.getSafeName()))
+                    continue;
+                asker = cs;
+                askerGroup = group;
+                cs.asks = true;
+                group.notifyDataSetChanged();
+                postDelayed(() -> showAsker(cs), SHOW_ASKER_MS);
+                return group != eventPile;
             }
         }
         return false;
+    }
+
+    /** @return the tile of the card that asks, or null */
+    private View getAskerTile() {
+        if (asker == null)
+            return null;
+        List<CardView> tiles = new ArrayList<CardView>();
+        if (askerGroup != eventPile)
+            tiles = getRow(askerGroup).getTiles();
+        else
+            for (int i = 0; i < eventPileGV.getChildCount(); i++)
+                tiles.add((CardView) eventPileGV.getChildAt(i));
+        for (CardView tile : tiles) {
+            if (tile.getState() == asker)
+                return tile;
+        }
+        return null;
+    }
+
+    /** @param group the hand or the cards in play */
+    private CardRowView getRow(CardGroup group) {
+        return group == hand ? (CardRowView) findViewById(R.id.handGV) : playedGV;
+    }
+
+    /** Scrolls to the card that asks, unless the question is about the supply piles or a panel has made room for it */
+    private void showAsker(CardState card) {
+        View tile = card == asker ? getAskerTile() : null;
+        if (tile == null)
+            return;
+        if (askerGroup != eventPile)
+            getRow(askerGroup).show(tile);
+        if (askerGroup == hand || sco == null || sco.fromTable || sco.gainCosts != null)
+            return;
+        Rect at = getPlaceOnBoard(tile);
+        int hidden = at.bottom - boardScroll.getHeight() - boardScroll.getScrollY();
+        if (hidden > 0)
+            boardScroll.smoothScrollBy(0, hidden + board.getPaddingBottom());
+        else if (at.top < boardScroll.getScrollY())
+            boardScroll.smoothScrollTo(0, at.top - board.getPaddingTop());
+    }
+
+    private Rect getPlaceOnBoard(View tile) {
+        Rect at = new Rect(0, 0, tile.getWidth(), tile.getHeight());
+        boardScroll.offsetDescendantRectToMyCoords(tile, at);
+        return at;
+    }
+
+    /**
+     * The table scrolls to the supply piles when they are what the question is about. If the highlighted card is
+     * too far down to be seen then, the question names it after all.
+     * @param named the question with the card's name
+     */
+    private void nameHiddenAsker(final String named) {
+        final CardState card = asker;
+        boardScroll.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                boardScroll.getViewTreeObserver().removeOnPreDrawListener(this);
+                View tile = card == asker ? getAskerTile() : null;
+                if (tile == null)
+                    return true;
+                int bottom = getPlaceOnBoard(tile).bottom;
+                if (cardNotice.getVisibility() == VISIBLE) // it pushes the cards in play down, but soon goes away
+                    bottom -= cardNotice.getHeight();
+                if (bottom - tile.getHeight() / 4 <= boardScroll.getHeight())
+                    return true;
+                prompt = named;
+                showRequest(prompt);
+                return false; // the text can need another line
+            }
+        });
     }
 
     /**
@@ -1513,48 +1583,28 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         if (sco == null)
             return;
 
-        if (b == select) {
-            if (firstPass) { // 'yes, we want to decline', send empty selection.
-                // if 'firstPass' is true, we already checked that an empty selection is valid
-                top.handle(new Event(Event.EType.CARD)
-                           .setInteger(0));
-            } else { // We selected cards and now send a CARD event.
-                int[] cards = new int[openedCards.size()];
-                for (int i = 0; i < openedCards.size(); i++) {
-                    CardInfo ci = openedCards.get(i);
-                    if (!isAcceptable(ci.cs, ci.parent))
-                        return;
-                    cards[i] = ci.cs.c.id;
-                }
+        if (b == select) { // We selected cards and now send a CARD event.
+            int[] cards = new int[openedCards.size()];
+            for (int i = 0; i < openedCards.size(); i++) {
+                CardInfo ci = openedCards.get(i);
+                if (!isAcceptable(ci.cs, ci.parent))
+                    return;
+                cards[i] = ci.cs.c.id;
+            }
 
-                if (sco.getPickType() == PickType.SELECT_WITH_ALL && openedCards.size() == 0 && !select.getText().toString().endsWith("!")) {
-                    // Hack to notify that "All" was selected
-                    top.handle(new Event(Event.EType.CARD)
-                               .setInteger(1)
-                               .setObject(new EventObject(new int[] { -1 })));
-                } else if ((sco.getPickType() == PickType.PLAY_IN_ORDER || sco.getPickType() == PickType.PLAY) && openedCards.size() == 0 && !select.getText().toString().endsWith("!")) {
-                    // Hack to notify that "All" was selected
-                    top.handle(new Event(Event.EType.CARD).setInteger(1).setObject(new EventObject(new int[] { -1 })));
-                } else {
-                    top.handle(new Event(Event.EType.CARD)
-                               .setInteger(openedCards.size())
-                               .setObject(new EventObject(cards)));
-                }
-            }
-        } else if (b == pass) {
-            if (!sco.isPassable())
-                return;
-            if (firstPass) {
-                firstPass = false;
-                resetButtons();
-            } else if (sco.isBuyPhase && !canBuyAnythingGood()) {
-                firstPass = true; // there is nothing to confirm
-                cardSelected(select);
+            PickType type = sco.getPickType();
+            if (openedCards.size() == 0 && (type == PickType.SELECT_WITH_ALL || type == PickType.PLAY_IN_ORDER || type == PickType.PLAY)) {
+                // Hack to notify that "All" was selected
+                top.handle(new Event(Event.EType.CARD).setInteger(1).setObject(new EventObject(new int[] { -1 })));
             } else {
-                firstPass = true;
-                passButtons();
+                top.handle(new Event(Event.EType.CARD)
+                           .setInteger(openedCards.size())
+                           .setObject(new EventObject(cards)));
             }
-            return;
+        } else if (b == pass) { // Nothing: an empty selection. Undo can take it back.
+            if (!sco.isPassable() || SystemClock.uptimeMillis() - askedAt < IGNORE_MS)
+                return;
+            top.handle(new Event(Event.EType.CARD).setInteger(0));
         } else
             return;
         guide.hide();
@@ -1568,12 +1618,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         openedCards.clear();
         sco = null;
+        setAsker(null);
         updateChoices();
         pass.setVisibility(INVISIBLE);
         select.setVisibility(INVISIBLE);
-        firstPass = false;
         prompt = "";
-        resetButtons();
+        selectButtonState();
+        showRequest(prompt);
     }
 
     /**
@@ -1597,7 +1648,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         else {
         	String header = Strings.getSelectOptionHeader(e.c, e.o.os);
-        	selectString(header, options, e.o.counts, Strings.getRevealedCards(e.c, e.o.os, header), Event.EType.OPTION);
+        	List<Card> cards = Strings.getRevealedCards(e.c, e.o.os, header);
+        	// These come with the card that is gained or played, not with one that asks
+        	boolean asks = !IndirectPlayer.OPTION_CALL_WHEN_GAIN.equals(e.o.os[0]) && !IndirectPlayer.OPTION_WAY.equals(e.o.os[0]);
+        	if (setAsker(asks ? e.c : null))
+        		header = Strings.withoutName(header, e.c, e.o.os);
+        	selectString(header, options, e.o.counts, cards, Event.EType.OPTION);
         }
     }
 
@@ -1657,7 +1713,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         String[] options = new String[2];
         options[0] = strings[1];
         options[1] = strings[2];
-        selectString(header, options, null, Strings.getRevealedCards(cardResponsible, extras, strings), Event.EType.BOOLEAN);
+        List<Card> cards = Strings.getRevealedCards(cardResponsible, extras, strings);
+        if (setAsker(cardResponsible))
+            header = Strings.withoutName(header, cardResponsible, extras);
+        selectString(header, options, null, cards, Event.EType.BOOLEAN);
     }
 
     /**
@@ -1689,10 +1748,16 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         // The buttons say enough about the usual steps of a turn. Everything else is the effect of a card.
         boolean usualStep = (sco.isActionPhase || sco.isTreasurePhase || sco.isBuyPhase || sco.isNightPhase) && sco.cardResponsible == null;
         prompt = usualStep ? "" : Strings.getSelectCardText(sco, s);
+        setAsker(usualStep ? null : sco.cardResponsible);
+        if (asker != null) {
+            String named = prompt;
+            prompt = Strings.withoutName(prompt, sco.cardResponsible, null);
+            if (askerGroup != hand && (sco.fromTable || sco.gainCosts != null))
+                nameHiddenAsker(named);
+        }
+        askedAt = SystemClock.uptimeMillis();
+        showRequest(prompt);
 
-        firstPass = false;
-        resetButtons();
-        
         boolean hasNightCards = false;
         for (int i = 0; i < hand.getCount(); ++i) {
         	if (((CardState)hand.getItem(i)).c.isNight) {
@@ -1895,7 +1960,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      */
     public void arrangeCards(Card cardResponsible, int[] cards) {
         HapticFeedback.vibrate(getContext(),AlertType.SELECT);
-        new ArrangeCardsView(top, cardResponsible, cards);
+        new ArrangeCardsView(top, cardResponsible, cards, setAsker(cardResponsible));
     }
 
     /**
@@ -2719,12 +2784,9 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         if (sco == null)
             return;
 
-        if (!canClick)
-            return;
-
         if (clickedCard.isChecked()) {
-            // A quick second tap on the pile just picked buys it, as Buy would. Not while asked whether to end the turn.
-            if (sco.isBuyPhase && !firstPass && openedCards.size() == 1 && doubleTapCard == clickedCard.getState()
+            // A quick second tap on the pile just picked buys it, as Buy would
+            if (sco.isBuyPhase && openedCards.size() == 1 && doubleTapCard == clickedCard.getState()
                     && SystemClock.uptimeMillis() - doubleTapAt < DOUBLE_TAP_MS
                     && select.isEnabled() && select.getVisibility() == VISIBLE) {
                 doubleTapCard = null;

@@ -4,6 +4,8 @@
 	<!-- Interaction -->
 	<string name="pass">Dalje</string>
 	<string name="pass_all">Dalje za sve</string>
+	<string name="choose_one">Izaberite jedno</string>
+	<string name="cards_revealed">Otkriveno: %1$s</string>
 	<string name="card_revealed">%1$s otkriva kartu %2$s</string>
 	<string name="select_from_table_max_treasure">Izaberite iz ponude kartu Blaga koja košta do $%1$s %2$s</string>
 	<string name="torturer_option_one">Uzmite Kletvu u ruku</string>
@@ -238,7 +240,6 @@
 	<string name="trash_castle_from_hand">Eliminišite Zamak iz ruke</string>
 	
 	<string name="secretchamber_part">za vraćanje na špil [Tajna odaja]</string>
-	<string name="secretchamber_query_discard">[Tajna odaja] Izaberite karte koje odbacujete</string>
 	
 	<string name="ghostship_part">za vraćanje na špil [Brod duhova]</string>
 	
@@ -441,9 +442,6 @@
 	<string name="throne_room_part">za igranje 2 puta</string>
 	<string name="kings_court_part">za igranje 3 puta</string>
    
-	<string name="militia_part">za zadržavanje [Vojska]</string>
-	<string name="mercenary_part">za zadržavanje [Plaćenik]</string>
-	<string name="sir_michael_part">za zadržavanje [Ser Majkl]</string>
 	<string name="catapult_part">za zadržavanje [Katapult]</string>
 	<string name="legionary_part">za zadržavanje [Legionar]</string>
 	
@@ -451,7 +449,6 @@
 	
 	<string name="swindler_part">u zamenu za kartu koja košta $%1$s [Varalica]</string>
 	
-	<string name="margrave_part">za zadržavanje [Markgrof]</string>
 
 	<string name="explorer_reveal">Otkrijte Provinciju</string>
 	
@@ -462,7 +459,6 @@
 	<string name="governor_option_two">Svi uzimaju Srebrnjak (Zlatnik)</string>
 	<string name="governor_option_three">Svi menjaju kartu za $1 ($2) skuplju</string>
 		
-	<string name="prince_part">za izdvajanje [Princ]</string>
 	
 	<string name="university_part">za uzimanje [Univerzitet]</string>
 
@@ -479,10 +475,9 @@
   
   <string name="Cartographer_query">Izaberite karte sa vrha špila koje odbacujete [%1$s]</string>
   <string name="take_normal">Uzmite kao i obično</string>
-  <string name="opponent_discard">Izaberite kartu koju odbacuje %1$s (%2$s)</string>
+  <string name="opponent_discard">Izaberite kartu koju odbacuje %1$s [%2$s]</string>
   <string name="survivors_header">Preživeli otkrivaju: %1$s</string>
   <string name="cultist_play_next">Odigrajte još jednog Kultistu iz ruke</string>
-  <string name="urchin_keep">za zadržavanje [Mangupče]</string>
   <string name="urchin_trash_for_mercenary">Eliminišite za Plaćenika</string>
   <string name="madman_option">Vratite Ludaka</string>
   <string name="rogue_query">Izaberite eliminisanu kartu koju uzimate</string>

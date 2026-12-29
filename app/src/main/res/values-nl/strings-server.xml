@@ -3,6 +3,11 @@
 
 	<!-- Interaction -->
 	<string name="pass">Pas</string>
+	<string name="choose_one">Kies een optie</string>
+	<string name="cards_revealed">Getoond: %1$s</string>
+	<string name="gained_card">Gepakt: %1$s</string>
+	<string name="cards_to_keep">houd [%1$s]</string>
+	<string name="card_to_set_aside">leg [%1$s] opzij</string>
 	<string name="card_revealed">%1$s toonde %2$s</string>
 	<string name="select_from_table_max_treasure">Selecteer een Geld van de tafel die ten hoogste (%1$s) kost om %2$s</string>
 	<string name="torturer_option_one">Neem een vloek</string>
@@ -103,7 +108,7 @@
 	<string name="end_turn">Einde beurt</string>
 	<string name="replace">Bovenop de trekstapel leggen</string>
 
-	<string name="secretchamber_part">leg terug op je trekstapel [Geheime Kamer]</string>
+	<string name="secretchamber_part">leg terug op je trekstapel [Geheime kamer]</string>
 
 	<string name="ghostship_part">leg terug op je trekstapel[Spookschip]</string>
 
@@ -227,13 +232,11 @@
 
 	<string name="mine_part">mijn naar</string>
 
-	<string name="militia_part">houd van Militie</string>
 
 	<string name="bishop_part">vernietig voor Overwinningsfiches</string>
 
 	<string name="swindler_part">vervang opgelichte kaart voor een met de waarde (%1$s)</string>
 
-	<string name="margrave_part">houd van Markgraaf</string>
 
 	<string name="explorer_reveal">Toon provincie</string>
 

@@ -4,6 +4,8 @@
 	<!-- Interaction -->
 	<string name="pass">Passer</string>
 	<string name="pass_all">Tout passer</string>
+	<string name="choose_one">Choisissez une option</string>
+	<string name="cards_revealed">Carte révélée : %1$s</string>
 	<string name="card_revealed">%1$s a révélé %2$s</string>
 	<string name="select_from_table_max_treasure">Sélectionnez une carte Trésor de la réserve coûtant au plus (%1$s) à %2$s</string>
 	<string name="torturer_option_one">Recevoir une Malédiction</string>
@@ -238,7 +240,6 @@
 	<string name="trash_castle_from_hand">Écartez une carte Château de votre main</string>
 	
 	<string name="secretchamber_part">replacer sur le deck [Chambre Secrète]</string>
-	<string name="secretchamber_query_discard">[Chambre Secrète] Sélectionnez des cartes à défausser</string>
 	
 	<string name="ghostship_part">replacer sur le deck [Vaisseau Fantôme]</string>
 	
@@ -441,9 +442,6 @@
 	<string name="throne_room_part">jouer 2 fois</string>
 	<string name="kings_court_part">jouer 3 fois</string>
    
-	<string name="militia_part">sauver de la Milice</string>
-	<string name="mercenary_part">sauver du Mercenaire</string>
-	<string name="sir_michael_part">sauver de Sir Michael</string>
 	<string name="catapult_part">conserver [Catapulte]</string>
 	<string name="legionary_part">conserver [Légionnaire]</string>
 	
@@ -451,7 +449,6 @@
 	
 	<string name="swindler_part">échanger contre la carte escroquée de coût (%1$s)</string>
 	
-	<string name="margrave_part">sauver de la Margrave</string>
 
 	<string name="explorer_reveal">Révéler Province</string>
 	
@@ -462,7 +459,6 @@
 	<string name="governor_option_two">Chaque joueur reçoit un Argent (Or)</string>
 	<string name="governor_option_three">Chaque joueur écarte une carte de sa main et reçoit une carte coûtant exactement 1 (2) de plus</string>
 		
-	<string name="prince_part">mettre de côté avec le Prince</string>
 	
 	<string name="university_part">recevoir [Université]</string>
 
@@ -479,10 +475,9 @@
   
   <string name="Cartographer_query">Sélectionner une carte à défausser [%1$s]</string>
   <string name="take_normal">Prendre normalement</string>
-  <string name="opponent_discard">Choisir une carte de %1$s à défausser (%2$s)</string>
+  <string name="opponent_discard">Choisir une carte de %1$s à défausser [%2$s]</string>
   <string name="survivors_header">Rescapés a révélé: %1$s</string>
   <string name="cultist_play_next">Jouer un autre Cultiste de votre main</string>
-  <string name="urchin_keep">sauver de l\'Orphelin</string>
   <string name="urchin_trash_for_mercenary">Écarter cette carte pour recevoir Mercenaire</string>
   <string name="madman_option">Retourner Fou</string>
   <string name="rogue_query">Choisir une carte à récupérer du rebut</string>

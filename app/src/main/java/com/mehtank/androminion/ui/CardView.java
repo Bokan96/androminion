@@ -134,6 +134,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         /** What a Victory card is worth now, or -1 for what is printed on it, see GameStatus.handPoints */
         public int points = -1;
         public Choice choice = Choice.NONE;
+        /** Whether the card asks the player something now, see GameTable.setAsker() */
+        public boolean asks;
 
         public CardState(MyCard c) {
             this(c, false, "", -1, false);
@@ -411,7 +413,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private void updateTile() {
         if (state.opened) {
             tile.setBorder(getThemeColor(R.attr.selectedColor), SELECTED_BORDER_DP);
-        } else if (gained || state.choice == Choice.GAINABLE) {
+        } else if (gained || state.asks || state.choice == Choice.GAINABLE) {
             tile.setBorder(getThemeColor(R.attr.accentColor), GAINED_BORDER_DP);
         } else if (specialBorderColor != 0) {
             tile.setBorder(specialBorderColor, 2);
@@ -421,7 +423,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             tile.setBorder(getThemeColor(R.attr.tileBorderColor), 1);
         }
         updateLift();
-        cardBox.setAlpha(shaded ? 0.4f : state.choice == Choice.NOT_ALLOWED && !state.opened ? 0.65f : 1);
+        cardBox.setAlpha(shaded ? 0.4f : state.choice == Choice.NOT_ALLOWED && !state.opened && !state.asks ? 0.65f : 1);
         updatePan();
     }
 
