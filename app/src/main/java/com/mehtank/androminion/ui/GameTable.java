@@ -1892,6 +1892,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     public void finalStatus(GameStatus gs, Object[] extras) {
         if (!gs.isFinal) // does not happen as far as we know
             return;
+        for (CardGroup group : new CardGroup[] { moneyPile, vpPile, supplyPile })
+            group.setBanned(null);
 
         int maxVP = Integer.MIN_VALUE;
         int minTurns = 10000;
@@ -2400,6 +2402,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             supplyPile.updateCardInfo(uci);
         }
 
+        for (CardGroup group : new CardGroup[] { moneyPile, vpPile, supplyPile })
+            group.setBanned(gs.whoseTurn == viewer ? gs.bannedCards : null);
         setSupplySizes(gs.supplySizes, gs.embargos, gs.pileVpTokens, gs.pileDebtTokens, gs.pileTradeRouteTokens, gs.tokens, gs.perPlayerTokens, countsShown);
         countsShown = true; // not the first numbers after the start or Continue, which come all at once
         setCardStates(top.findViewById(android.R.id.content));

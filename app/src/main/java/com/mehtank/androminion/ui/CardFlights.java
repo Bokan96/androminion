@@ -432,7 +432,7 @@ class CardFlights {
                 continue;
             Old fromHand = mine ? take(gone, played[i]) : null;
             fromMyHand |= fromHand != null;
-            Flight flight = add(fromHand != null ? at(fromHand.place) : player(gs.whoseTurn), null).into(playedRow, i);
+            Flight flight = add(fromHand != null ? at(fromHand.place) : handOf(gs.whoseTurn), null).into(playedRow, i);
             if (fromHand != null)
                 flight.picture = fromHand.takePicture().picture;
             else if (mine)
@@ -642,6 +642,14 @@ class CardFlights {
     /** In the middle of an icon, as wide as a card in the hand, see SMALL */
     private Place icon(PileIcon icon) {
         return () -> icon.getView().isShown() ? around(icon.getView(), 0.5f) : null;
+    }
+
+    /** At the icon in a player's row with the number of cards in the hand */
+    private Place handOf(int player) {
+        return () -> {
+            View row = players.getChildAt(player), icon = row == null ? null : row.findViewById(R.id.countsHand);
+            return icon != null && icon.isShown() && icon.getWidth() > 0 ? around(icon, 0.5f) : player(player).get();
+        };
     }
 
     /** At the newest label of a player's row, or where the first one will be, see CardAnimator */

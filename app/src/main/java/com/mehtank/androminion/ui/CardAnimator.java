@@ -6,7 +6,6 @@ import java.util.Map;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
@@ -92,8 +91,7 @@ public class CardAnimator {
 	}
 
 	/**
-	 * The labels of a row are in the order in which things happened, with an arrow from each to the next one of the same
-	 * turn. A new one comes in from the right, after those before it.
+	 * The labels of a row are in the order in which things happened, with a line between two turns. A new one comes in from the right, after those before it.
 	 * @param player the row of the player, see view_deck.xml
 	 * @param isOld whether it happened before the game was interrupted. Then it is shown without animation.
 	 */
@@ -285,7 +283,7 @@ public class CardAnimator {
 			label.setVisibility(View.VISIBLE);
 			if (labels.getWidth() > 0 && label.getMaxWidth() != labels.getWidth())
 				label.setMaxWidth(labels.getWidth()); // a single long name gets shorter
-			setLead(label, i == 0 ? Lead.NONE : getTurn(labels.getChildAt(i - 1)) == getTurn(label) ? Lead.ARROW : Lead.LINE);
+			setLead(label, i == 0 ? Lead.NONE : getTurn(labels.getChildAt(i - 1)) == getTurn(label) ? Lead.NONE : Lead.LINE);
 		}
 		while (labels.getWidth() > 0 && first < labels.getChildCount() - 1) {
 			labels.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
@@ -301,8 +299,8 @@ public class CardAnimator {
 		return ((Shown) label.getTag()).turn;
 	}
 
-	/** What is in front of a label: nothing for the first one that can be seen, an arrow after one of the same turn, or a line */
-	private enum Lead { NONE, ARROW, LINE }
+	/** What is in front of a label: nothing, or a line if the one before it is from another turn */
+	private enum Lead { NONE, LINE }
 
 	private static void setLead(TextView label, Lead lead) {
 		Context context = label.getContext();
@@ -316,17 +314,16 @@ public class CardAnimator {
 
 	private static final int LEAD_DP = 9;
 
-	/** The tile of a label, in the middle of the height of the row, with an arrow or a line on its left */
+	/** The tile of a label, in the middle of the height of the row, with or without a line on its left */
 	private static class LabelDrawable extends InsetDrawable {
 		final Lead lead;
 		private final TileDrawable tile;
 		private final int width, height;
 		private final float density;
 		private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-		private final Path path = new Path();
 
 		/**
-		 * @param width the space for the arrow or the line
+		 * @param width the space for the line
 		 * @param height of the tile
 		 */
 		LabelDrawable(TileDrawable tile, Lead lead, int width, int color, int height, float density) {
@@ -337,11 +334,9 @@ public class CardAnimator {
 			this.height = height;
 			this.density = density;
 			paint.setColor(color);
-			paint.setAlpha(lead == Lead.LINE ? 0xFF : 0xB0);
 			paint.setStyle(Paint.Style.STROKE);
 			paint.setStrokeWidth(1.6f * density);
 			paint.setStrokeCap(Paint.Cap.ROUND);
-			paint.setStrokeJoin(Paint.Join.ROUND);
 		}
 
 		@Override
@@ -358,17 +353,8 @@ public class CardAnimator {
 			super.draw(canvas);
 			if (lead == Lead.NONE)
 				return;
-			float left = getBounds().left + 1.2f * density, middle = getBounds().exactCenterY(), size = 3.2f * density;
-			if (lead == Lead.LINE) {
-				float x = getBounds().left + 2.6f * density;
-				canvas.drawLine(x, middle - height / 2f, x, middle + height / 2f, paint);
-				return;
-			}
-			path.reset();
-			path.moveTo(left, middle - size);
-			path.lineTo(left + size, middle);
-			path.lineTo(left, middle + size);
-			canvas.drawPath(path, paint);
+			float x = getBounds().left + 2.6f * density, middle = getBounds().exactCenterY();
+			canvas.drawLine(x, middle - height / 2f, x, middle + height / 2f, paint);
 		}
 	}
 

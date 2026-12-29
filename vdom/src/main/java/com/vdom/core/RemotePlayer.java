@@ -422,9 +422,21 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             return player.getPhilosophersStoneCoins();
         if (card.equals(Cards.bank))
             return player.countTreasuresInPlay() + (isPlayed ? 0 : 1); // it counts itself
+        if (card.equals(Cards.tradeRoute))
+            return game.tradeRouteValue;
         if (card.equals(Cards.foolsGold)) // the first one in a turn gives less
             return curContext != null && curContext.getPlayer() == player && playedCardsUi.contains(Cards.foolsGold) ? 4 : 1;
         return -1;
+    }
+
+    /** @return the cards that Contraband forbids; an Event or a Project that was already bought isn't meant */
+    private static ArrayList<Card> getBannedPiles(MoveContext context) {
+        ArrayList<Card> banned = new ArrayList<Card>();
+        for (Card card : context.getCantBuy()) {
+            if (!card.is(Type.Event) && !card.is(Type.Project))
+                banned.add(card);
+        }
+        return banned;
     }
 
     /** @return what each of these cards is worth for the player now, see GameStatus.handPoints */
@@ -658,6 +670,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setGatekeeperAttacks(game.gatekeeperAttacks(player))
                 .setCorsairAttacks(!context.silverOrGoldPlayed && game.corsairAttacks(player))
                 .setBlockadedCards(arrayListToIntArr(game.getBlockadedCards(player)))
+                .setBannedCards(arrayListToIntArr(getBannedPiles(context)))
                 .setHasDeluded(hasDeluded)
                 .setHasEnvious(hasEnvious)
                 .setHasLostInTheWoods(hasLostInTheWoods)

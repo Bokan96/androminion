@@ -143,6 +143,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	private final ArrayList<Seat> seats = new ArrayList<Seat>();
 	/** The person who has the device: their cards are shown, and they answer */
 	private int activeSeat = 0;
+	/** Who has the device when the next game starts: after Undo, the person who has pressed it */
+	private int firstSeat = 0;
 	/** In a network game on the host: the people on other phones, see NetPlay. Their seats go to HostSession. */
 	private final Set<String> remoteNames = new HashSet<String>();
 	/** This phone is a guest of a network game: no engine here, its one seat connects through GuestSession */
@@ -379,8 +381,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	/** Takes back the last choice: the game is replayed without it, see GameRecord.undoLastChoice(). */
 	public void undo() {
-		if (GameRecord.undoLastChoice())
+		if (GameRecord.undoLastChoice()) {
+			firstSeat = activeSeat; // if the choice was somebody else's, the device goes back to them, see ask()
 			continueGame();
+		}
 	}
 
 	private void continueGame() {
@@ -819,6 +823,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 					break;
 				applyOptions();
 				gt.finishRestoring();
+				if (activeSeat > 0) // only now the table knows all names
+					showSeat();
 				nosplash();
 				break;
 
@@ -986,6 +992,12 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			return;
 		pendingQuestion = null;
 		activeSeat = pendingSeat;
+		showSeat();
+		showQuestion(question);
+	}
+
+	/** Shows the table as the person sees it who has the device now. */
+	private void showSeat() {
 		Seat seat = seats.get(activeSeat);
 		gt.setViewer(seat.name);
 		Event status = seat.lastStatus;
@@ -993,7 +1005,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			gt.setStatus(status.o.gs, status.o.os, status, false, true);
 			showTurnInfo(status.o.gs);
 		}
-		showQuestion(question);
 	}
 
 	private ArrayList<String> getSeatNames() {
@@ -1158,7 +1169,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		rememberNetworkGame(start.o.ss);
 		if (!remoteNames.isEmpty())
 			setUpHost();
-		activeSeat = 0;
+		activeSeat = firstSeat < seats.size() ? firstSeat : 0;
+		firstSeat = 0;
 		pendingQuestion = null;
 		passCover.setVisibility(View.GONE);
 		new Thread(() -> {

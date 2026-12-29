@@ -40,10 +40,12 @@ class TileDrawable extends Drawable {
     private int tileColor, fillColor, borderColor, typeColor, secondTypeColor;
     private boolean stripe = true;
     /** See setCrossed() */
-    private boolean crossed;
+    private boolean crossed, banned;
     private final Paint crossPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     /** A muted red, as the tile of an empty pile is dim; the view makes it dimmer still */
     private static final int CROSS_COLOR = 0xBFB5524B;
+    /** Of a banned pile: it has cards left, so it has to stand out, also on a red or golden picture */
+    private static final int BANNED_COLOR = 0xFFFF5A48, BANNED_EDGE_COLOR = 0xFF000000;
     private static final float CROSS_INSET = 0.18f, CROSS_WIDTH_DP = 3;
     private float borderWidth;
     private CardImages.Art art;
@@ -70,11 +72,12 @@ class TileDrawable extends Drawable {
         invalidateSelf();
     }
 
-    /** Whether the tile has a red cross from corner to corner: the pile is empty */
-    void setCrossed(boolean crossed) {
-        if (this.crossed == crossed)
+    /** Whether the tile has a red cross from corner to corner: the pile is empty, or banned, which gives it a brighter one */
+    void setCrossed(boolean crossed, boolean banned) {
+        if (this.crossed == crossed && this.banned == banned)
             return;
         this.crossed = crossed;
+        this.banned = banned;
         invalidateSelf();
     }
 
@@ -139,10 +142,9 @@ class TileDrawable extends Drawable {
             float inset = Math.min(rect.width(), rect.height()) * CROSS_INSET;
             crossPaint.setStyle(Paint.Style.STROKE);
             crossPaint.setStrokeCap(Paint.Cap.ROUND);
-            crossPaint.setStrokeWidth(CROSS_WIDTH_DP * density);
-            crossPaint.setColor(CROSS_COLOR);
-            canvas.drawLine(rect.left + inset, rect.top + inset, rect.right - inset, rect.bottom - inset, crossPaint);
-            canvas.drawLine(rect.right - inset, rect.top + inset, rect.left + inset, rect.bottom - inset, crossPaint);
+            if (banned)
+                drawCross(canvas, inset, CROSS_WIDTH_DP + 2.5f, BANNED_EDGE_COLOR);
+            drawCross(canvas, inset, CROSS_WIDTH_DP, banned ? BANNED_COLOR : CROSS_COLOR);
         }
         canvas.restore();
 
@@ -151,6 +153,13 @@ class TileDrawable extends Drawable {
         paint.setColor(borderColor);
         rect.inset(borderWidth / 2, borderWidth / 2);
         canvas.drawRoundRect(rect, radius, radius, paint);
+    }
+
+    private void drawCross(Canvas canvas, float inset, float widthDp, int color) {
+        crossPaint.setStrokeWidth(widthDp * density);
+        crossPaint.setColor(color);
+        canvas.drawLine(rect.left + inset, rect.top + inset, rect.right - inset, rect.bottom - inset, crossPaint);
+        canvas.drawLine(rect.right - inset, rect.top + inset, rect.left + inset, rect.bottom - inset, crossPaint);
     }
 
     /** Fills the whole space with the middle of the picture, without stretching it. */

@@ -37,65 +37,6 @@
             android:layout_weight="1"
             app:maxSymbolRows="2"
             app:symbolSize="17sp" />
-
-        <LinearLayout
-            android:id="@+id/tokens"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="3dp"
-            android:orientation="horizontal" />
-
-        <com.mehtank.androminion.ui.NumberView
-            android:id="@+id/pileTradeRouteTokens"
-            style="@style/style_cardview_cost"
-            android:layout_width="wrap_content"
-            android:layout_height="18sp"
-            android:layout_marginLeft="3dp"
-            android:background="@drawable/coin"
-            android:minWidth="18sp"
-            android:paddingLeft="3dp"
-            android:paddingRight="3dp"
-            android:textColor="@color/coinText"
-            android:visibility="gone" />
-
-        <com.mehtank.androminion.ui.NumberView
-            android:id="@+id/embargos"
-            style="@style/style_cardview_cost"
-            android:layout_width="wrap_content"
-            android:layout_height="18sp"
-            android:layout_marginLeft="3dp"
-            android:background="@drawable/embargos"
-            android:minWidth="18sp"
-            android:paddingLeft="3dp"
-            android:paddingRight="3dp"
-            android:textColor="@android:color/white"
-            android:visibility="gone" />
-
-        <com.mehtank.androminion.ui.NumberView
-            android:id="@+id/pileDebtTokens"
-            style="@style/style_cardview_cost"
-            android:layout_width="wrap_content"
-            android:layout_height="18sp"
-            android:layout_marginLeft="3dp"
-            android:background="@drawable/debttokens"
-            android:minWidth="18sp"
-            android:paddingLeft="3dp"
-            android:paddingRight="3dp"
-            android:textColor="@android:color/white"
-            android:visibility="gone" />
-
-        <com.mehtank.androminion.ui.NumberView
-            android:id="@+id/pileVpTokens"
-            style="@style/style_cardview_cost"
-            android:layout_width="wrap_content"
-            android:layout_height="18sp"
-            android:layout_marginLeft="3dp"
-            android:background="@drawable/victorytokens"
-            android:minWidth="18sp"
-            android:paddingLeft="3dp"
-            android:paddingRight="3dp"
-            android:textColor="@android:color/black"
-            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout
@@ -127,10 +68,68 @@
             android:textColor="@color/debtCoinText"
             android:visibility="gone" />
 
-        <View
+        <!-- The tile is too low for tokens above the cost -->
+        <com.mehtank.androminion.ui.TokensRow
             android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" >
+
+            <LinearLayout
+                android:id="@+id/tokens"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <com.mehtank.androminion.ui.NumberView
+                android:id="@+id/pileTradeRouteTokens"
+                style="@style/style_cardview_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="18sp"
+                android:background="@drawable/coin"
+                android:minWidth="18sp"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp"
+                android:textColor="@color/coinText"
+                android:visibility="gone" />
+
+            <com.mehtank.androminion.ui.NumberView
+                android:id="@+id/embargos"
+                style="@style/style_cardview_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="18sp"
+                android:background="@drawable/embargos"
+                android:minWidth="18sp"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp"
+                android:textColor="@android:color/white"
+                android:visibility="gone" />
+
+            <com.mehtank.androminion.ui.NumberView
+                android:id="@+id/pileDebtTokens"
+                style="@style/style_cardview_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="18sp"
+                android:background="@drawable/debttokens"
+                android:minWidth="18sp"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp"
+                android:textColor="@android:color/white"
+                android:visibility="gone" />
+
+            <com.mehtank.androminion.ui.NumberView
+                android:id="@+id/pileVpTokens"
+                style="@style/style_cardview_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="18sp"
+                android:background="@drawable/victorytokens"
+                android:minWidth="18sp"
+                android:paddingLeft="3dp"
+                android:paddingRight="3dp"
+                android:textColor="@android:color/black"
+                android:visibility="gone" />
+        </com.mehtank.androminion.ui.TokensRow>
 
         <com.mehtank.androminion.ui.NumberView
             android:id="@+id/countLeft"

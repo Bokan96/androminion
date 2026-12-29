@@ -97,6 +97,19 @@ public class CardGroup extends BaseAdapter {
     /** See setGains() */
     private int[] gains;
 
+    /** The cards whose piles are banned */
+    private final java.util.Set<Integer> banned = new java.util.HashSet<Integer>();
+
+    /**
+     * The tiles show it with the next updateCounts()
+     * @param cards the cards that the player can't buy this turn because of Contraband: greyed out, with a cross
+     */
+    public void setBanned(int[] cards) {
+        banned.clear();
+        for (int i = 0; cards != null && i < cards.length; i++)
+            banned.add(cards[i]);
+    }
+
     /**
      * The tiles show it with the next updateCounts()
      * @param gains how many of each card a player has gained in the turn that is shown after a game, or null
@@ -252,8 +265,11 @@ public class CardGroup extends BaseAdapter {
         cv.setGained(gains != null && cs.c.id < gains.length && gains[cs.c.id] > 0);
         try {
             if (supplySizes != null) {
+                boolean isBanned = banned.contains(cs.c.id);
                 cv.setCountLeft(supplySizes[cs.c.id]);
-                cv.setEmptyCross(markEmpty && supplySizes[cs.c.id] == 0);
+                if (isBanned)
+                    cv.shade(true);
+                cv.setCross(markEmpty && supplySizes[cs.c.id] == 0 || isBanned, isBanned);
             }
             if (embargos != null)
                 cv.setEmbargos(embargos[cs.c.id]);

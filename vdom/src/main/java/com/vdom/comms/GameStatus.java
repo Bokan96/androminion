@@ -111,6 +111,8 @@ public class GameStatus implements Serializable {
     public boolean corsairAttacks;
     /** Gaining one of these cards also gives a Curse */
     public int[] blockadedCards;
+    /** The piles that the player whose turn it is can't buy from this turn, because of Contraband */
+    public int[] bannedCards;
     public boolean[] hasDeluded;
     public boolean[] hasEnvious;
     public boolean[] hasLostInTheWoods;
@@ -177,6 +179,7 @@ public class GameStatus implements Serializable {
     public GameStatus setGatekeeperAttacks(boolean i) {gatekeeperAttacks = i; return this;}
     public GameStatus setCorsairAttacks(boolean i) {corsairAttacks = i; return this;}
     public GameStatus setBlockadedCards(int[] is) {blockadedCards = is; return this;}
+    public GameStatus setBannedCards(int[] is) {bannedCards = is; return this;}
     public GameStatus setHasDeluded(boolean[] is) {hasDeluded = is; return this;}
     public GameStatus setHasEnvious(boolean[] is) {hasEnvious = is; return this;}
     public GameStatus setHasLostInTheWoods(boolean[] is) {hasLostInTheWoods = is; return this;}

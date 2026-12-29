@@ -411,8 +411,11 @@ public class VDomServer implements EventHandler {
                 }
             }
 
-            if (isRunning && !remotePlayers.isEmpty()) {
-                remotePlayers.get(0).kill_game(); // What we actually /want/ to do here: kill the vdom-thread.
+            if (isRunning) {
+                // What we actually /want/ to do here: kill the vdom-thread. It ends where it waits for one of the
+                // people, so all of them have to stop waiting; otherwise the next game waits for this one, too.
+                for (RemotePlayer rp : players)
+                    rp.kill_game();
             }
             gamePlayers.clear();
             remotePlayers.clear();

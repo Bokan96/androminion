@@ -650,9 +650,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         updateTile();
     }
 
-    /** An empty pile gets a dim red cross over its tile, see TileDrawable.setCrossed(); not a card that isn't a pile */
-    public void setEmptyCross(boolean cross) {
-        tile.setCrossed(cross && !hideCountLeft);
+    /** An empty or banned pile gets a red cross over its tile, see TileDrawable.setCrossed(); not a card that isn't a pile */
+    public void setCross(boolean cross, boolean banned) {
+        tile.setCrossed(cross && !hideCountLeft, banned);
     }
 
     /** Whether the card was gained in the turn that the graph shows after a game: its tile gets a gold edge */
