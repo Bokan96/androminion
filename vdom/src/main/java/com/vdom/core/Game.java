@@ -1028,7 +1028,7 @@ public class Game {
             ArrayList<Card> actionCards = null;
             if (disableAi && player.isAi()) continue;
             if (!actionChains || player.controlPlayer.isAi()) {
-                action = player.controlPlayer.doAction(context);
+                action = player.controlPlayer.chooseAction(context);
                 if (action != null) {
                     actionCards = new ArrayList<Card>();
                     actionCards.add(action);

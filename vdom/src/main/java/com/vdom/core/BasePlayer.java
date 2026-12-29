@@ -90,6 +90,25 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
     @Override
     public abstract Card doAction(MoveContext context);
+
+    /** @return whether to choose as before version 11.6b, so that games which were saved then go on in the same way */
+    protected boolean hasOldChoices() {
+        return Game.savedBefore116;
+    }
+
+    /** The card that is played next as a Way, or null */
+    private WayPlan wayPlan;
+
+    /** Every player has its own order for its Actions. A Way comes in when it brings more. */
+    @Override
+    public Card chooseAction(MoveContext context) {
+        wayPlan = null;
+        Card usual = doAction(context);
+        if (hasOldChoices())
+            return usual;
+        wayPlan = WayPlan.find(this, context, usual);
+        return wayPlan == null ? usual : wayPlan.card;
+    }
     
     @Override
     public abstract Card doBuy(MoveContext context);
@@ -98,6 +117,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     public Card nightCardToPlay(MoveContext context) {
     	for (Card c : context.getPlayer().getHand()) {
     		if (c.is(Type.Night, context.getPlayer())) {
+    			if (c.equals(Cards.exorcist) && !hasOldChoices() && !hasJunkToTrash(context))
+    				continue; // it would have to trash a good card
     			return c;
     		}
     	}
@@ -3180,8 +3201,45 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card[] church_cardsToSetAside(MoveContext context) {
-    	//TODO: better logic - Which cards to set aside for next turn
-        return null;
+        if (hasOldChoices())
+            return null;
+        CardList hand = context.getPlayer().getHand();
+        ArrayList<Card> aside = new ArrayList<Card>(), actions = new ArrayList<Card>();
+        boolean drawsMore = false, givesActions = false;
+        for (Card card : hand) {
+            if (!card.is(Type.Action, context.getPlayer()) || isTrashCard(card))
+                continue;
+            actions.add(card);
+            givesActions |= card.getAddActions() > 0;
+            drawsMore |= card.getAddCards() > 0;
+        }
+        // Actions that can't be played any more in this turn, the best ones first
+        if (!givesActions) {
+            Collections.sort(actions, (a, b) -> b.getCost(null) - a.getCost(null));
+            for (int i = Math.max(0, context.getActions()); i < actions.size(); i++)
+                aside.add(actions.get(i));
+        }
+        // One card can be trashed next turn
+        Card junk = pickOutCard(hand, getTrashCards());
+        if (junk != null)
+            aside.add(junk);
+        // Coins that don't buy anything better now
+        if (!drawsMore) {
+            int coins = getCoinEstimate(context), spare = coins;
+            for (int price : new int[] { 8, 6, 5, 3 }) {
+                if (coins >= price) {
+                    spare = coins - price;
+                    break;
+                }
+            }
+            for (Card card : hand) {
+                if (isOnlyTreasure(card, context.getPlayer()) && !card.equals(junk) && card.getAddGold() > 0 && card.getAddGold() <= spare) {
+                    aside.add(card);
+                    spare -= card.getAddGold();
+                }
+            }
+        }
+        return aside.subList(0, Math.min(3, aside.size())).toArray(new Card[0]);
     }
     
     @Override
@@ -3544,7 +3602,6 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     @Override
     public Card journeyman_cardToPick(MoveContext context, List<Card> cardList) 
     {
-        // TODO: Implement
         return Cards.estate;
     }
     
@@ -3563,6 +3620,14 @@ public abstract class BasePlayer extends Player implements GameEventListener {
         return 0;
     }
     
+    /** @return whether a card is better than what the deck has on average */
+    private boolean isWorthDrawing(MoveContext context, Card card) {
+        Player player = context.getPlayer();
+        if (isTrashCard(card) || isOnlyVictory(card, player) || card.equals(Cards.copper))
+            return false;
+        return card.getAddGold() >= 2 || card.is(Type.Action, player) && card.getCost(null) >= 4;
+    }
+
     @Override
     public int overpayByPotions(MoveContext context, int availablePotions)
     {
@@ -3668,6 +3733,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
         {
             cardToReturn = cardList[0];
         }
+
         
         for (Card c : cardList)
         {
@@ -3729,7 +3795,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     		if (c.equals(gainedCard))
     			return null;
     	}
-    	//TODO: duplicate only good stuff
+    	if (!hasOldChoices() && gainedCard.getCost(context) < 5 && turnCount < midGame + 6)
+    		return null; // something better is still to come
     	if (possibleCards.length > 0)
     		return possibleCards[0];
     	return null;
@@ -3766,6 +3833,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     public Card call_whenTurnStartCardToCall(MoveContext context, Card[] possibleCards) {
     	CardList hand = context.getPlayer().getHand();
     	int coins = getCoinEstimate(context);
+    	boolean canTransmogrify = hasOldChoices() || getTransmogrifyTrash(context) != null;
     	for (Card c : possibleCards) {
     		if (c == null) continue;
     		if (c.equals(Cards.ratcatcher) &&
@@ -3775,7 +3843,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     			if (!getUnplacedTokens(context).isEmpty()) {
     				return c;
     			}
-    		} else if (c.equals(Cards.transmogrify)) {
+    		} else if (c.equals(Cards.transmogrify) && canTransmogrify) {
     			//TODO: when to call Transmogrify - currently always
     			return c;
     		}
@@ -3816,7 +3884,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     	//Transmogrify - always call after Guide
     	for (Card c : possibleCards) {
     		if (c == null) continue;
-    		if (c.equals(Cards.transmogrify)) {
+    		if (c.equals(Cards.transmogrify) && canTransmogrify) {
     			//TODO: when to call Transmogrify - currently always
     			return c;
     		}
@@ -4018,8 +4086,22 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     	return null;
     }
     
+    /** @return a card in hand that Transmogrify makes much better, or null if there is none */
+    private Card getTransmogrifyTrash(MoveContext context) {
+        Card best = null;
+        for (Card card : context.getPlayer().getHand()) {
+            if (!isTrashCard(card) || card.equals(Cards.copper))
+                continue;
+            if (best == null || card.getCost(context) > best.getCost(context))
+                best = card;
+        }
+        return best;
+    }
+
     @Override
     public Card transmogrify_cardToTrash(MoveContext context) {
+    	if (!hasOldChoices() && getTransmogrifyTrash(context) != null)
+    		return getTransmogrifyTrash(context);
     	CardList hand = context.getPlayer().getHand();
     	
     	//when-trash trash cards that benefit us
@@ -4770,8 +4852,60 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card druid_pickBoon(MoveContext context) {
-    	// TODO better logic for selecting appropriate boon
-    	return context.game.druidBoons.get(0);
+    	Card best = context.game.druidBoons.get(0);
+    	if (hasOldChoices())
+    		return best;
+    	double bestValue = -1;
+    	for (Card boon : context.game.druidBoons) {
+    		double value = getBoonValue(context, boon);
+    		if (value > bestValue) {
+    			bestValue = value;
+    			best = boon;
+    		}
+    	}
+    	return best;
+    }
+
+    /** What a Boon brings now, in coins */
+    private double getBoonValue(MoveContext context, Card boon) {
+        Player player = context.getPlayer();
+        boolean early = turnCount < midGame;
+        double cardValue = 0.2 + (double) getCurrencyTotal(context) / Math.max(1, player.getAllCards().size());
+        int waste = 0;
+        for (Card card : player.getHand())
+            waste += isOnlyVictory(card, player) || card.equals(Cards.curse) ? 1 : 0;
+        switch (boon.getKind()) {
+            case TheEarthsGift:
+                return player.getHand().contains(Cards.copper) ? early ? 1.8 : 0.4 : 0;
+            case TheFieldsGift:
+                return 1 + (context.getActions() == 0 && !player.getActionsInHand(player).isEmpty() ? 1.5 : 0);
+            case TheFlamesGift:
+                return hasJunkToTrash(context) ? early ? 2.2 : 1.1 : 0;
+            case TheForestsGift:
+                return 1.2;
+            case TheMoonsGift:
+                for (Card card : player.getDiscard()) {
+                    if (isWorthDrawing(context, card))
+                        return 1;
+                }
+                return 0;
+            case TheMountainsGift:
+                return early ? 1.6 : 0.5;
+            case TheRiversGift:
+                return 0.9 * cardValue;
+            case TheSeasGift:
+                return cardValue;
+            case TheSkysGift:
+                return player.getHand().size() >= 3 && waste >= 2 && getCoinEstimate(context) < 5 ? 2 : 0;
+            case TheSunsGift:
+                return 0.8;
+            case TheSwampsGift:
+                return early ? 1.3 : 0.7;
+            case TheWindsGift:
+                return cardValue * Math.min(2, waste);
+            default:
+                return 0;
+        }
     }
     
     @Override
@@ -4780,6 +4914,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     	Card card = pickOutCard(context.getPlayer().getHand(), getTrashCards());
     	if (card != null) 
             return card;
+        if (!hasOldChoices())
+            return lowestCard(context, context.getPlayer().getHand(), false);
         //TODO: trash cards that cost the closest to the spirit we want to obtain
         return context.getPlayer().getHand().get(0);
     }
@@ -5511,8 +5647,10 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     
     @Override
     public Card action_playUsingWay(MoveContext context, Card card) {
-    	//TODO: logic for when to use each way
-    	return null;
+        // See chooseAction(): not for a card that another one plays, e.g. Throne Room
+        Card way = wayPlan != null && wayPlan.card.equals(card) ? wayPlan.way : null;
+        wayPlan = null;
+        return way;
     }
     
     @Override
@@ -5864,7 +6002,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
     @Override
     public Card wayOfTheRat_treasureToDiscard(MoveContext context, Card cardToGain) {
-        //TODO: determine if we actually want a copy better than this
+        if (!hasOldChoices())
+            return context.getPlayer().getHand().contains(Cards.copper) ? Cards.copper : null;
         if (cardToGain.getAddActions() > 0 || cardToGain.getAddVillagers() > 1) {
             return plaza_treasureToDiscard(context);
         }

@@ -2360,6 +2360,11 @@ public abstract class Player {
 
     public abstract Card doAction(MoveContext context);
 
+    /** The next Action that a computer player plays; most of them only have doAction() */
+    public Card chooseAction(MoveContext context) {
+        return doAction(context);
+    }
+
     public abstract Card[] actionCardsToPlayInOrder(MoveContext context);
 
     public abstract Card doBuy(MoveContext context);
