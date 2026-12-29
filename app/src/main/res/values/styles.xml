@@ -22,6 +22,7 @@
         <item name="disabledColor">@color/dark_disabled</item>
         <item name="buttonTextColors">@color/button_text_dark</item>
         <item name="buttonPrimaryTextColors">@color/button_primary_text_dark</item>
+        <item name="frameLook">@style/Look.Frame.Dark</item>
 
         <item name="colorPrimary">@color/dark_panel</item>
         <item name="colorPrimaryDark">@color/dark_tableTop</item>
@@ -62,6 +63,7 @@
         <item name="disabledColor">@color/midnight_disabled</item>
         <item name="buttonTextColors">@color/button_text_midnight</item>
         <item name="buttonPrimaryTextColors">@color/button_primary_text_midnight</item>
+        <item name="frameLook">@style/Look.Frame.Midnight</item>
 
         <item name="colorPrimary">@color/midnight_panel</item>
         <item name="colorPrimaryDark">@color/midnight_tableTop</item>
@@ -101,6 +103,7 @@
         <item name="disabledColor">@color/light_disabled</item>
         <item name="buttonTextColors">@color/button_text_light</item>
         <item name="buttonPrimaryTextColors">@color/button_primary_text_light</item>
+        <item name="frameLook">@style/Look.Frame.Light</item>
 
         <item name="colorPrimary">@color/light_panel</item>
         <item name="colorPrimaryDark">@color/light_tableTop</item>
@@ -119,6 +122,19 @@
         <item name="spinnerStyle">@style/Widget.Tabletop.Spinner</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+    </style>
+
+    <!-- One of these looks of buttons and boxes is laid over the theme, see ThemeSetter -->
+    <style name="Look" />
+
+    <!-- Flat, with thin lines. The other one is in look_frame.xml. -->
+    <style name="Look.Classic">
+        <item name="buttonBackground">@drawable/button_outline</item>
+        <item name="buttonPrimaryBackground">@drawable/button_primary</item>
+        <item name="buttonToggleBackground">@drawable/button_toggle</item>
+        <item name="buttonPress">@null</item>
+        <item name="boxBackground">@drawable/section</item>
+        <item name="popupBoxBackground">@drawable/popup</item>
     </style>
 
     <!-- One of these fonts is laid over the theme, see ThemeSetter -->
@@ -165,18 +181,18 @@
 
     <!-- Buttons: gold for the main action, an outline for everything else -->
     <style name="Widget.Tabletop.Button" parent="Widget.AppCompat.Button">
-        <item name="android:background">@drawable/button_outline</item>
+        <item name="android:background">?attr/buttonBackground</item>
         <item name="android:textColor">?attr/buttonTextColors</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingLeft">16dp</item>
         <item name="android:paddingRight">16dp</item>
-        <item name="android:stateListAnimator">@null</item>
+        <item name="android:stateListAnimator">?attr/buttonPress</item>
     </style>
 
     <style name="Widget.Tabletop.Button.Primary">
-        <item name="android:background">@drawable/button_primary</item>
+        <item name="android:background">?attr/buttonPrimaryBackground</item>
         <item name="android:textColor">?attr/buttonPrimaryTextColors</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -203,20 +219,20 @@
 
     <!-- A button that stays on, with a gold edge -->
     <style name="Widget.Tabletop.Toggle" parent="Widget.AppCompat.Button">
-        <item name="android:background">@drawable/button_toggle</item>
+        <item name="android:background">?attr/buttonToggleBackground</item>
         <item name="android:textColor">?attr/buttonTextColors</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">48dp</item>
-        <item name="android:stateListAnimator">@null</item>
+        <item name="android:stateListAnimator">?attr/buttonPress</item>
     </style>
 
     <style name="Widget.Tabletop.OverflowMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
-        <item name="android:popupBackground">@drawable/popup</item>
+        <item name="android:popupBackground">?attr/popupBoxBackground</item>
     </style>
 
     <style name="Widget.Tabletop.Spinner" parent="Widget.AppCompat.Spinner">
-        <item name="android:popupBackground">@drawable/popup</item>
+        <item name="android:popupBackground">?attr/popupBoxBackground</item>
     </style>
 
     <!-- The darkened screen behind a card -->
@@ -241,7 +257,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginBottom">12dp</item>
-        <item name="android:background">@drawable/section</item>
+        <item name="android:background">?attr/boxBackground</item>
         <item name="android:clipToPadding">false</item>
         <item name="android:orientation">vertical</item>
         <item name="android:paddingBottom">8dp</item>
@@ -307,7 +323,7 @@
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">44dp</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:background">@drawable/button_toggle</item>
+        <item name="android:background">?attr/buttonToggleBackground</item>
         <item name="android:button">@null</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>

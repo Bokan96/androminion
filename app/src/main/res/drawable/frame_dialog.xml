@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A window in the look Look.Frame, as far from the edges as others are -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="24"
+    android:inset="16dp">
+    <drawable
+        class="com.mehtank.androminion.ui.FrameDrawable"
+        app:frameColors="?attr/frameBox"
+        app:frameCorner="8dp"
+        app:frameLineWidth="1dp" />
+</inset>

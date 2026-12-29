@@ -50,6 +50,13 @@
             android:entries="@array/font_names"
             android:entryValues="@array/font_keys"
             android:defaultValue="standard" />
+        <ListPreference
+            android:key="button_style"
+            android:title="@string/button_style_pref_title"
+            android:summary="%s"
+            android:entries="@array/button_style_names"
+            android:entryValues="@array/button_style_keys"
+            android:defaultValue="frame" />
         <!-- See util/TableBackground.java -->
         <com.mehtank.androminion.ui.TablePreference
             android:widgetLayout="@layout/preference_table_preview"

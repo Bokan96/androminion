@@ -132,6 +132,9 @@
 	<string name="moving_cards_pref_summary">Les cartes glissent entre votre main, la table, votre deck et le rebut, et les Actions oscillent quand elles sont jouées</string>
 	<string name="font_pref_title">Police</string>
 	<string name="font_standard">Standard</string>
+	<string name="button_style_pref_title">Style des boutons</string>
+	<string name="button_style_frame">Cadre de carte</string>
+	<string name="button_style_classic">Classique</string>
 	<string name="settings_cards">Cartes</string>
 	<string name="style_options_title">Options pour %1$s</string>
 	<string name="minimal_icons_pref_title">Icônes des cartes</string>

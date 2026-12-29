@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A button in the look Look.Frame, see styles.xml -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="24"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <selector>
+            <item android:state_enabled="false">
+                <drawable
+                    class="com.mehtank.androminion.ui.FrameDrawable"
+                    app:frameColors="?attr/frameDisabled"
+                    app:frameCorner="5dp"
+                    app:framePaddingX="12dp"
+                    app:framePaddingY="9dp" />
+            </item>
+            <item>
+                <drawable
+                    class="com.mehtank.androminion.ui.FrameDrawable"
+                    app:frameColors="?attr/frameButton"
+                    app:frameCorner="5dp"
+                    app:framePaddingX="12dp"
+                    app:framePaddingY="9dp" />
+            </item>
+        </selector>
+    </item>
+</ripple>

@@ -132,6 +132,9 @@
 	<string name="moving_cards_pref_summary">Las cartas se deslizan entre tu mano, la mesa, tu mazo y el desecho, y las Acciones se balancean al jugarlas</string>
 	<string name="font_pref_title">Fuente</string>
 	<string name="font_standard">Estándar</string>
+	<string name="button_style_pref_title">Estilo de los botones</string>
+	<string name="button_style_frame">Marco de carta</string>
+	<string name="button_style_classic">Clásico</string>
 	<string name="settings_cards">Cartas</string>
 	<string name="style_options_title">Opciones de %1$s</string>
 	<string name="minimal_icons_pref_title">Iconos de las cartas</string>

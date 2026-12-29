@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A menu in the look Look.Frame. The padding keeps the entries off the lines. -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="24"
+    class="com.mehtank.androminion.ui.FrameDrawable"
+    app:frameColors="?attr/frameBox"
+    app:frameCorner="4dp"
+    app:frameLineWidth="1dp"
+    app:framePaddingX="4dp"
+    app:framePaddingY="6dp" />

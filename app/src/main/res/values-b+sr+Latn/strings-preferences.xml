@@ -132,6 +132,9 @@
 	<string name="moving_cards_pref_summary">Karte klize između ruke, stola, špila i otpada, a Akcije se zanjišu kada se odigraju</string>
 	<string name="font_pref_title">Font</string>
 	<string name="font_standard">Standardni</string>
+	<string name="button_style_pref_title">Izgled dugmadi</string>
+	<string name="button_style_frame">Okvir karte</string>
+	<string name="button_style_classic">Klasičan</string>
 	<string name="settings_cards">Karte</string>
 	<string name="style_options_title">Opcije stila „%1$s”</string>
 	<string name="minimal_icons_pref_title">Ikonice na kartama</string>

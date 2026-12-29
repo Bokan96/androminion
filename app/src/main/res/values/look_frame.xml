@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The look "Card frame" of buttons, boxes and windows, see ui/FrameDrawable.java. "Classic" is in styles.xml. -->
+<resources>
+
+    <style name="Look.Frame">
+        <item name="buttonBackground">@drawable/frame_button</item>
+        <item name="buttonPrimaryBackground">@drawable/frame_primary</item>
+        <item name="buttonToggleBackground">@drawable/frame_toggle</item>
+        <item name="buttonPress">@animator/button_press</item>
+        <item name="boxBackground">@drawable/frame_box</item>
+        <item name="popupBoxBackground">@drawable/frame_popup</item>
+        <item name="panelBackground">@drawable/frame_panel</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Frame.Dialog</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.Frame.Dialog.Platform</item>
+    </style>
+
+    <style name="ThemeOverlay.Frame.Dialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/frame_dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.Frame.Dialog.Platform" parent="@android:style/ThemeOverlay.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/frame_dialog</item>
+    </style>
+
+    <!-- The colours for each theme, which has its look as "frameLook" -->
+    <style name="Look.Frame.Dark">
+        <item name="frameButton">@style/Frame.Dark.Button</item>
+        <item name="framePrimary">@style/Frame.Dark.Primary</item>
+        <item name="frameOn">@style/Frame.Dark.On</item>
+        <item name="frameDisabled">@style/Frame.Dark.Disabled</item>
+        <item name="frameBox">@style/Frame.Dark.Box</item>
+    </style>
+
+    <style name="Look.Frame.Midnight">
+        <item name="frameButton">@style/Frame.Midnight.Button</item>
+        <item name="framePrimary">@style/Frame.Midnight.Primary</item>
+        <item name="frameOn">@style/Frame.Midnight.On</item>
+        <item name="frameDisabled">@style/Frame.Midnight.Disabled</item>
+        <item name="frameBox">@style/Frame.Midnight.Box</item>
+    </style>
+
+    <style name="Look.Frame.Light">
+        <item name="frameButton">@style/Frame.Light.Button</item>
+        <item name="framePrimary">@style/Frame.Light.Primary</item>
+        <item name="frameOn">@style/Frame.Light.On</item>
+        <item name="frameDisabled">@style/Frame.Light.Disabled</item>
+        <item name="frameBox">@style/Frame.Light.Box</item>
+    </style>
+
+    <style name="Frame" />
+
+    <style name="Frame.Dark" />
+
+    <style name="Frame.Dark.Button">
+        <item name="frameLine">#9C7A48</item>
+        <item name="frameGap">#1C130D</item>
+        <item name="frameTop">#3C2D21</item>
+        <item name="frameBottom">#302319</item>
+    </style>
+
+    <style name="Frame.Dark.Primary">
+        <item name="frameLine">#F0CF7E</item>
+        <item name="frameGap">#2A1C10</item>
+        <item name="frameTop">#ECC265</item>
+        <item name="frameBottom">#CF9836</item>
+    </style>
+
+    <style name="Frame.Dark.On">
+        <item name="frameLine">#F0CF7E</item>
+        <item name="frameGap">#1C130D</item>
+        <item name="frameTop">#553E1E</item>
+        <item name="frameBottom">#412F15</item>
+    </style>
+
+    <style name="Frame.Dark.Disabled">
+        <item name="frameLine">#3D2F24</item>
+        <item name="frameGap">#241A13</item>
+        <item name="frameTop">#352920</item>
+        <item name="frameBottom">#2E231B</item>
+    </style>
+
+    <style name="Frame.Dark.Box">
+        <item name="frameLine">#7F6239</item>
+        <item name="frameGap">#1C130D</item>
+        <item name="frameTop">#30241B</item>
+        <item name="frameBottom">#291E16</item>
+    </style>
+
+    <style name="Frame.Midnight" />
+
+    <style name="Frame.Midnight.Button">
+        <item name="frameLine">#6A7FA6</item>
+        <item name="frameGap">#0C121D</item>
+        <item name="frameTop">#24324F</item>
+        <item name="frameBottom">#1B2742</item>
+    </style>
+
+    <style name="Frame.Midnight.Primary">
+        <item name="frameLine">#F5DFA6</item>
+        <item name="frameGap">#141A26</item>
+        <item name="frameTop">#EFD694</item>
+        <item name="frameBottom">#D0AC58</item>
+    </style>
+
+    <style name="Frame.Midnight.On">
+        <item name="frameLine">#F5DFA6</item>
+        <item name="frameGap">#0C121D</item>
+        <item name="frameTop">#4B4732</item>
+        <item name="frameBottom">#383626</item>
+    </style>
+
+    <style name="Frame.Midnight.Disabled">
+        <item name="frameLine">#26344F</item>
+        <item name="frameGap">#101826</item>
+        <item name="frameTop">#1E2A40</item>
+        <item name="frameBottom">#1A2438</item>
+    </style>
+
+    <style name="Frame.Midnight.Box">
+        <item name="frameLine">#4C6088</item>
+        <item name="frameGap">#0C121D</item>
+        <item name="frameTop">#1B263C</item>
+        <item name="frameBottom">#151F31</item>
+    </style>
+
+    <style name="Frame.Light" />
+
+    <style name="Frame.Light.Button">
+        <item name="frameLine">#A98A55</item>
+        <item name="frameGap">#FFFBF2</item>
+        <item name="frameTop">#FBF3E0</item>
+        <item name="frameBottom">#F1E5CB</item>
+    </style>
+
+    <style name="Frame.Light.Primary">
+        <item name="frameLine">#80520E</item>
+        <item name="frameGap">#F7E9C8</item>
+        <item name="frameTop">#94601A</item>
+        <item name="frameBottom">#7A4C0D</item>
+    </style>
+
+    <style name="Frame.Light.On">
+        <item name="frameLine">#80520E</item>
+        <item name="frameGap">#FFFBF2</item>
+        <item name="frameTop">#FBE6B4</item>
+        <item name="frameBottom">#F3D898</item>
+    </style>
+
+    <style name="Frame.Light.Disabled">
+        <item name="frameLine">#CDBD9F</item>
+        <item name="frameGap">#EFE6D6</item>
+        <item name="frameTop">#DDD0B8</item>
+        <item name="frameBottom">#D3C5AA</item>
+    </style>
+
+    <style name="Frame.Light.Box">
+        <item name="frameLine">#B99B66</item>
+        <item name="frameGap">#EFE6D6</item>
+        <item name="frameTop">#FBF5E8</item>
+        <item name="frameBottom">#F6EEDD</item>
+    </style>
+
+</resources>

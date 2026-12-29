@@ -7,18 +7,19 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
-import android.content.res.TypedArray;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.RelativeSizeSpan;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
 
@@ -154,10 +155,14 @@ OnStartGameListener {
             text.setSpan(new RelativeSizeSpan(0.75f), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             continueButton.setText(text);
         }
-        startButton.setBackgroundResource(game != null ? R.drawable.button_outline : R.drawable.button_primary);
-        TypedArray colors = obtainStyledAttributes(new int[] { game != null ? R.attr.buttonTextColors : R.attr.buttonPrimaryTextColors });
-        startButton.setTextColor(colors.getColorStateList(0));
-        colors.recycle();
+        startButton.setBackgroundResource(getThemeResource(game != null ? R.attr.buttonBackground : R.attr.buttonPrimaryBackground));
+        startButton.setTextColor(ContextCompat.getColorStateList(this, getThemeResource(game != null ? R.attr.buttonTextColors : R.attr.buttonPrimaryTextColors)));
+    }
+
+    private int getThemeResource(int attribute) {
+        TypedValue value = new TypedValue();
+        getTheme().resolveAttribute(attribute, value, true);
+        return value.resourceId;
     }
 
     /** The relay's newer release, while the bar for it is shown */

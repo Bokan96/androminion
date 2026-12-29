@@ -73,6 +73,9 @@
     <string name="moving_cards_pref_summary">Kaarten glijden tussen je hand, de tafel, je trekstapel en het afval, en gespeelde acties wiebelen even</string>
     <string name="font_pref_title">Lettertype</string>
     <string name="font_standard">Standaard</string>
+    <string name="button_style_pref_title">Stijl van knoppen</string>
+    <string name="button_style_frame">Kaartrand</string>
+    <string name="button_style_classic">Klassiek</string>
     <string name="settings_cards">Kaarten</string>
     <string name="style_options_title">Opties voor %1$s</string>
     <string name="minimal_icons_pref_title">Kaartpictogrammen</string>

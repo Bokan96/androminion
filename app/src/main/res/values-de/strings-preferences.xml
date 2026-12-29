@@ -132,6 +132,9 @@
 	<string name="moving_cards_pref_summary">Karten gleiten zwischen Hand, Tisch, Nachziehstapel und Müll, und gespielte Aktionen wackeln kurz</string>
 	<string name="font_pref_title">Schriftart</string>
 	<string name="font_standard">Standard</string>
+	<string name="button_style_pref_title">Stil der Knöpfe</string>
+	<string name="button_style_frame">Kartenrahmen</string>
+	<string name="button_style_classic">Klassisch</string>
 	<string name="settings_cards">Karten</string>
 	<string name="style_options_title">Optionen für %1$s</string>
 	<string name="minimal_icons_pref_title">Kartensymbole</string>

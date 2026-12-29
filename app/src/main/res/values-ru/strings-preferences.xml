@@ -73,6 +73,9 @@
     <string name="moving_cards_pref_summary">Карты скользят между рукой, столом, колодой и свалкой, а действия слегка покачиваются при розыгрыше</string>
     <string name="font_pref_title">Шрифт</string>
     <string name="font_standard">Стандартный</string>
+    <string name="button_style_pref_title">Стиль кнопок</string>
+    <string name="button_style_frame">Рамка карты</string>
+    <string name="button_style_classic">Классический</string>
     <string name="settings_cards">Карты</string>
     <string name="style_options_title">Настройки стиля «%1$s»</string>
     <string name="minimal_icons_pref_title">Значки карт</string>

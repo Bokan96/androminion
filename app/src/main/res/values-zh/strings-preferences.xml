@@ -130,6 +130,9 @@
 	<string name="moving_cards_pref_summary">卡牌在手牌、桌面、牌库和废牌堆之间滑动，打出行动卡时会轻微晃动</string>
 	<string name="font_pref_title">字体</string>
 	<string name="font_standard">标准</string>
+	<string name="button_style_pref_title">按钮样式</string>
+	<string name="button_style_frame">卡牌边框</string>
+	<string name="button_style_classic">经典</string>
 	<string name="settings_cards">卡牌</string>
 	<string name="style_options_title">%1$s选项</string>
 	<string name="minimal_icons_pref_title">卡牌图标</string>

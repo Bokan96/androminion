@@ -14,6 +14,14 @@
         <item>@string/font_standard</item>
         <item>Dominion</item>
     </string-array>
+    <string-array name="button_style_keys" translatable="false">
+        <item>frame</item>
+        <item>classic</item>
+    </string-array>
+    <string-array name="button_style_names" translatable="false">
+        <item>@string/button_style_frame</item>
+        <item>@string/button_style_classic</item>
+    </string-array>
     <!-- Every language in its own words, so that it can be found in any language -->
     <string-array name="userlang_names" tools:ignore="MissingTranslation">
         <item>@string/userlang_default</item>

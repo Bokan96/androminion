@@ -12,6 +12,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.TypedValue;
@@ -23,6 +24,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
@@ -35,12 +37,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.ui.CardStylePreference;
+import com.mehtank.androminion.ui.FrameDrawable;
 import com.mehtank.androminion.ui.TablePreference;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.SoundEffects;
+import com.mehtank.androminion.util.ThemeSetter;
 
 /**
  * One page of the settings: the list of all sections, or the settings of one section. All of them are in
@@ -74,7 +78,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         addFlags();
 
         // The screen that is open has to change, too
-        for (String key : new String[] { "theme", "font", "userlang" }) {
+        for (String key : new String[] { "theme", "font", ThemeSetter.LOOK_PREF, "userlang" }) {
             Preference preference = findPreference(key);
             if (preference != null) {
                 preference.setOnPreferenceChangeListener((p, value) -> {
@@ -96,6 +100,10 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 return false; // it has been saved without the spaces
             });
         }
+
+        Preference look = findPreference(ThemeSetter.LOOK_PREF);
+        if (look != null)
+            look.setVisible(ThemeSetter.hasLooks());
 
         Preference englishNames = findPreference("showenglishnames");
         if (englishNames != null)
@@ -318,12 +326,14 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         setDivider(null);
     }
 
-    /** Puts the settings that belong together on a panel with round corners, like the sections of the new game screen. */
+    /** Puts the settings that belong together on a panel, like the sections of the new game screen: with round corners or with a frame. */
     private static class Panels extends RecyclerView.ItemDecoration {
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final float density;
         private final Path path = new Path();
         private final RectF rect = new RectF();
+        /** Or null for the classic look */
+        private final Drawable frame;
 
         Panels(View view) {
             density = view.getResources().getDisplayMetrics().density;
@@ -331,6 +341,10 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             line.setColor(getColor(view, R.attr.tileBorderColor));
             line.setStyle(Paint.Style.STROKE);
             line.setStrokeWidth(density);
+            TypedValue box = new TypedValue();
+            view.getContext().getTheme().resolveAttribute(R.attr.boxBackground, box, true);
+            Drawable background = ContextCompat.getDrawable(view.getContext(), box.resourceId);
+            frame = background instanceof FrameDrawable ? background : null;
         }
 
         private static int getColor(View view, int attribute) {
@@ -355,6 +369,8 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         @Override
         public void onDraw(@NonNull Canvas canvas, @NonNull RecyclerView list, @NonNull RecyclerView.State state) {
             float radius = 12 * density;
+            float panelTop = 0;
+            boolean hasTop = true;
             for (int i = 0; i < list.getChildCount(); i++) {
                 View row = list.getChildAt(i);
                 int position = list.getChildAdapterPosition(row);
@@ -366,6 +382,15 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 boolean last = !isSetting(list, position + 1);
 
                 rect.set(row.getLeft(), row.getTop() + row.getTranslationY(), row.getRight(), row.getBottom() + row.getTranslationY());
+                if (frame != null) {
+                    if (first || i == 0) {
+                        panelTop = rect.top;
+                        hasTop = first;
+                    }
+                    if (last || i == list.getChildCount() - 1)
+                        drawFrame(canvas, panelTop, hasTop, last);
+                    continue;
+                }
                 float top = first ? radius : 0;
                 float bottom = last ? radius : 0;
                 path.reset();
@@ -373,6 +398,26 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 canvas.drawPath(path, fill);
                 canvas.drawPath(path, line);
             }
+            if (frame != null)
+                drawLines(canvas, list);
+        }
+
+        /** Between the settings of a panel */
+        private void drawLines(Canvas canvas, RecyclerView list) {
+            for (int i = 0; i < list.getChildCount(); i++) {
+                View row = list.getChildAt(i);
+                int position = list.getChildAdapterPosition(row);
+                float y = row.getTop() + row.getTranslationY();
+                if (isSetting(list, position) && isSetting(list, position - 1))
+                    canvas.drawLine(row.getLeft() + 3 * density, y, row.getRight() - 3 * density, y, line);
+            }
+        }
+
+        /** Around the rows down to the one in "rect". The panel goes on outside of the screen if it begins or ends there. */
+        private void drawFrame(Canvas canvas, float top, boolean hasTop, boolean hasBottom) {
+            int more = Math.round(50 * density);
+            frame.setBounds(Math.round(rect.left), Math.round(top) - (hasTop ? 0 : more), Math.round(rect.right), Math.round(rect.bottom) + (hasBottom ? 0 : more));
+            frame.draw(canvas);
         }
     }
 }

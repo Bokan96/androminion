@@ -23,6 +23,22 @@
     <attr name="buttonTextColors" format="reference" />
     <attr name="buttonPrimaryTextColors" format="reference" />
 
+    <!-- The look of buttons and boxes, set by the styles Look.* -->
+    <attr name="buttonBackground" format="reference" />
+    <attr name="buttonPrimaryBackground" format="reference" />
+    <attr name="buttonToggleBackground" format="reference" />
+    <!-- What a button does while it is pressed -->
+    <attr name="buttonPress" format="reference" />
+    <attr name="boxBackground" format="reference" />
+    <attr name="popupBoxBackground" format="reference" />
+    <!-- The look "Card frame" in the colours of the theme, see look_frame.xml -->
+    <attr name="frameLook" format="reference" />
+    <attr name="frameButton" format="reference" />
+    <attr name="framePrimary" format="reference" />
+    <attr name="frameOn" format="reference" />
+    <attr name="frameDisabled" format="reference" />
+    <attr name="frameBox" format="reference" />
+
     <!-- Fonts, set by Font.Standard and Font.Dominion in styles.xml. All other texts have the theme's android:fontFamily. -->
     <attr name="titleFont" format="string|reference" />
     <attr name="headingFont" format="string|reference" />
@@ -35,6 +51,22 @@
     <declare-styleable name="CardTile">
         <attr name="cardColor" format="color" />
         <attr name="cardSecondColor" format="color" />
+    </declare-styleable>
+
+    <!-- See ui/FrameDrawable.java -->
+    <declare-styleable name="FrameDrawable">
+        <attr name="frameColors" format="reference" />
+        <attr name="frameCorner" format="dimension" />
+        <attr name="frameLineWidth" format="dimension" />
+        <attr name="framePaddingX" format="dimension" />
+        <attr name="framePaddingY" format="dimension" />
+        <attr name="frameTopOnly" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="FrameColors">
+        <attr name="frameLine" format="color" />
+        <attr name="frameGap" format="color" />
+        <attr name="frameTop" format="color" />
+        <attr name="frameBottom" format="color" />
     </declare-styleable>
 
     <declare-styleable name="NumberView">
