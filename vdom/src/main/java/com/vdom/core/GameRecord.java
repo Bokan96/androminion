@@ -25,7 +25,9 @@ public class GameRecord {
     /** Starts the saved game instead of a new one, when it is the only argument of a new game. */
     public static final String CONTINUE = "-continue";
 
-    private static final String VERSION = "androminion game 3";
+    private static final String VERSION = "androminion game 4";
+    /** Version 11.6b: presets with Platinum and Colony or Shelters only by chance, and Seaside's second edition without Cutpurse */
+    private static final String VERSION_BEFORE_117 = "androminion game 3";
     /** Before version 11.6b: games without the second editions of Seaside and Prosperity, and with the old computer players */
     private static final String VERSION_BEFORE_116 = "androminion game 2";
     /** The first version: games in which Mint trashes the Treasures when it is bought, not when it is gained */
@@ -46,6 +48,7 @@ public class GameRecord {
     private boolean continued = false;
     private boolean mintOnBuy = false;
     private boolean before116 = false;
+    private boolean before117 = false;
     /** How many choices the record has, see canUndo() */
     private int choices = 0;
 
@@ -119,7 +122,7 @@ public class GameRecord {
     }
 
     private static GameRecord parse(String[] lines) {
-        if (!lines[0].equals(VERSION) && !lines[0].equals(VERSION_BEFORE_116) && !lines[0].equals(VERSION_MINT_ON_BUY))
+        if (!Arrays.asList(VERSION, VERSION_BEFORE_117, VERSION_BEFORE_116, VERSION_MINT_ON_BUY).contains(lines[0]))
             return null;
         long seed = Long.parseLong(lines[1].split("\t")[1]);
         ArrayList<String> args = new ArrayList<String>();
@@ -129,7 +132,8 @@ public class GameRecord {
 
         GameRecord record = new GameRecord(seed, args.toArray(new String[0]));
         record.mintOnBuy = lines[0].equals(VERSION_MINT_ON_BUY);
-        record.before116 = !lines[0].equals(VERSION);
+        record.before117 = !lines[0].equals(VERSION);
+        record.before116 = record.before117 && !lines[0].equals(VERSION_BEFORE_117);
         for (i++; i < lines.length; i++) {
             String[] step = lines[i].split("\t", -1);
             if (step[0].equals("time")) {
@@ -161,6 +165,11 @@ public class GameRecord {
     /** @return whether the game was started before version 11.6b, see Game.savedBefore116 */
     boolean isBefore116() {
         return before116;
+    }
+
+    /** @return whether the game was started before version 11.7b, see Game.savedBefore117 */
+    boolean isBefore117() {
+        return before117;
     }
 
     public synchronized int getTurn() {

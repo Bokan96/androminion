@@ -1684,7 +1684,7 @@ public class Cards {
         variablePileCardToRandomizer.put(avanto, virtualSaunaAvanto);
         
         addSecondEdition(Expansion.Seaside, actionCardsSeaside, actionCardsSeaside2E, actionCardsSeasideAll,
-                ambassador, cutpurse, embargo, explorer, ghostShip, navigator, pearlDiver, pirateShip, seaHag);
+                ambassador, embargo, explorer, ghostShip, navigator, pearlDiver, pirateShip, seaHag);
         addSecondEdition(Expansion.Prosperity, actionCardsProsperity, actionCardsProsperity2E, actionCardsProsperityAll,
                 contraband, countingHouse, goons, loan, mountebank, royalSeal, talisman, tradeRoute, venture);
 

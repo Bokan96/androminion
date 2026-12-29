@@ -294,12 +294,14 @@ public class VDomServer implements EventHandler {
         boolean continued = args[0].equals(GameRecord.CONTINUE);
         Game.errataMintOnBuy = false;
         Game.savedBefore116 = false;
+        Game.savedBefore117 = false;
         if (continued) {
             GameRecord record = GameRecord.resume();
             args = record.getArgs();
             seed = record.getSeed();
             Game.errataMintOnBuy = record.isMintOnBuy();
             Game.savedBefore116 = record.isBefore116();
+            Game.savedBefore117 = record.isBefore117();
         }
 
         ArrayList<String> gameArgs = new ArrayList<String>();

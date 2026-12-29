@@ -54,6 +54,11 @@ public enum Expansion {
 	}
 	
 	public List<Card> getKingdomCards() {
+		if (this == Seaside2E && Game.savedBefore117) { // version 11.6b left out Cutpurse by mistake
+			List<Card> cards = new ArrayList<Card>(kingdomCards);
+			cards.remove(Cards.cutpurse);
+			return cards;
+		}
 		return kingdomCards;
 	}
 	

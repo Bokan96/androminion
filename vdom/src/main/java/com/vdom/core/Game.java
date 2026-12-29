@@ -130,6 +130,8 @@ public class Game {
      * lists of cards, the old choices of the computer players, and an old fault at the start of a turn.
      */
     public static boolean savedBefore116 = false;
+    /** The game was saved before version 11.7b. Platinum and Colony, and Shelters, were a matter of chance in presets, too. */
+    public static boolean savedBefore117 = false;
     public static boolean startGuildsCoinTokens = false; //only for testing
     public static boolean lessProvinces = false; //only for testing
     public static boolean noCards = false; //only for testing
@@ -1934,6 +1936,11 @@ public class Game {
         Util.log(sb.toString());
     }
 
+    /** @return the chance for cards that a set is made with or without, or the given one if the set doesn't say it */
+    private static double getChance(CardSet.UseOptionalCards use, double chance) {
+        return use == CardSet.UseOptionalCards.Random ? chance : use == CardSet.UseOptionalCards.Use ? 1 : 0;
+    }
+
     private static void printGameTypeStats() {
         for (int i=0; i < gameTypeStats.size(); i++) {
             GameStats stats = gameTypeStats.get(i);
@@ -3665,6 +3672,10 @@ public class Game {
             }
             if (cardSet.getObeliskCard() != null) {
             	this.obeliskCard = cardSet.getObeliskCard();
+            }
+            if (!savedBefore117) {
+                chanceForPlatColony = getChance(cardSet.getUsePlatColony(), chanceForPlatColony);
+                chanceForShelters = getChance(cardSet.getUseShelters(), chanceForShelters);
             }
             if (cardSet.getDruidBoons() != null) {
             	this.druidBoons.addAll(cardSet.getDruidBoons());
