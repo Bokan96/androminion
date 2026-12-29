@@ -1,5 +1,16 @@
 # Changelog
 
+## 11.9b (2026-12-29)
+
+Help with Forge and Coppersmith, and a quieter shuffle.
+
+### Added
+- **Forge:** while you select the cards to trash, the piles that you can gain a card from are highlighted. They change with every card you select; with none, they are the ones that cost 0 (`SelectCardOptions.gainCosts`).
+
+### Changed
+- **Coppers show what they give after Coppersmith**, in the hand and in play, as Bank and Fool's Gold do. Silver and Gold show 1 while you are Envious (`RemotePlayer.getCoinsNow`).
+- **The sound for shuffling** is quieter, by 8 dB.
+
 ## 11.8b (2026-12-29)
 
 New sounds.

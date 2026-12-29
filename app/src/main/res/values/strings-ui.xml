@@ -45,6 +45,10 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 11.9b</h3>
+		* Forge: while you select cards to trash, the cards you can gain for them are highlighted <br>
+		* Coppers show what they give after Coppersmith <br>
+		* Shuffling is quieter <br>
 		<h3>Version 11.8b</h3>
 		* New sounds for selecting, trashing and shuffling cards, attacks, the start of your turn, winning and losing <br>
 		<h3>Version 11.7b</h3>
