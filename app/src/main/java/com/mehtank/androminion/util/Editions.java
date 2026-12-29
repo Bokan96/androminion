@@ -1,0 +1,69 @@
+package com.mehtank.androminion.util;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+import android.content.Context;
+
+import androidx.preference.PreferenceManager;
+
+import com.vdom.api.Card;
+import com.vdom.core.Expansion;
+
+/** The expansions with a second edition here: the settings choose which of their cards new games are played with. */
+public class Editions {
+    /** Each has its first edition, its second one and the cards of both */
+    private static final Expansion[][] EDITIONS = {
+        { Expansion.Base, Expansion.Base2E, Expansion.BaseAll },
+        { Expansion.Intrigue, Expansion.Intrigue2E, Expansion.IntrigueAll },
+        { Expansion.Seaside, Expansion.Seaside2E, Expansion.SeasideAll },
+        { Expansion.Prosperity, Expansion.Prosperity2E, Expansion.ProsperityAll } };
+    private static final String[] PREFS = { "base_set_edition", "intrigue_edition", "seaside_edition", "prosperity_edition" };
+    /** The same as in pref_defaults.xml */
+    private static final int[] DEFAULTS = { 1, 1, 2, 2 };
+
+    /** @return the edition that the settings have for an expansion, or the expansion itself if it has only one */
+    public static Expansion get(Context context, Expansion expansion) {
+        for (int i = 0; i < EDITIONS.length; i++) {
+            if (EDITIONS[i][0] != expansion)
+                continue;
+            String chosen = PreferenceManager.getDefaultSharedPreferences(context).getString(PREFS[i], "");
+            for (Expansion edition : EDITIONS[i]) {
+                if (edition.name().equals(chosen))
+                    return edition;
+            }
+            return EDITIONS[i][DEFAULTS[i]];
+        }
+        return expansion;
+    }
+
+    /** @return the first edition of an expansion, whose name stands for all of them */
+    public static Expansion getFirst(Expansion edition) {
+        for (Expansion[] editions : EDITIONS) {
+            if (Arrays.asList(editions).contains(edition))
+                return editions[0];
+        }
+        return edition;
+    }
+
+    /** @return whether new games leave out this card, because the second edition of its expansion doesn't have it */
+    public static boolean isLeftOut(Context context, Card card) {
+        for (Expansion[] editions : EDITIONS) {
+            if (editions[0] == card.getExpansion())
+                return CardStatus.isRemoved(card) && get(context, editions[0]) == editions[1];
+        }
+        return false;
+    }
+
+    /** @return the editions that aren't chosen, whose presets are left out: none if the cards of both are used */
+    public static List<Expansion> getOthers(Context context, Expansion expansion) {
+        for (Expansion[] editions : EDITIONS) {
+            if (editions[0] != expansion)
+                continue;
+            Expansion chosen = get(context, expansion);
+            return chosen == editions[2] ? Collections.<Expansion>emptyList() : Collections.singletonList(chosen == editions[0] ? editions[1] : editions[0]);
+        }
+        return Collections.emptyList();
+    }
+}

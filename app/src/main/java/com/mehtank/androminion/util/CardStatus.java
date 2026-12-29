@@ -4,13 +4,9 @@ import java.util.EnumSet;
 import java.util.Set;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-
-import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 import com.vdom.api.Card;
-import com.vdom.core.Cards;
 import com.vdom.core.Cards.Kind;
 import com.vdom.core.Expansion;
 
@@ -44,7 +40,7 @@ public enum CardStatus {
     /** @return null for a card without a status */
     public static CardStatus of(Card card) {
         Expansion expansion = card.getExpansion();
-        if (Cards.secondEditionCards.contains(card) || expansion != null && !expansion.isPlayable())
+        if (expansion != null && !expansion.isPlayable())
             return NOT_PLAYABLE;
         return isRemoved(card) ? REMOVED : null;
     }
@@ -56,11 +52,8 @@ public enum CardStatus {
             return null;
         if (status == NOT_PLAYABLE)
             return context.getString(R.string.card_not_playable);
-        // Of these two, the settings have an edition, and the second one is the default, see StartGameFragment
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        boolean isLeftOut = card.getExpansion() == Expansion.Base && Expansion.Base2E.name().equals(prefs.getString("base_set_edition", "Base2E"))
-                || card.getExpansion() == Expansion.Intrigue && Expansion.Intrigue2E.name().equals(prefs.getString("intrigue_edition", "Intrigue2E"));
-        return isLeftOut ? context.getString(R.string.card_removed_edition, context.getString(R.string.settings_editions))
+        // Of these, the settings have an edition, see Editions
+        return Editions.isLeftOut(context, card) ? context.getString(R.string.card_removed_edition, context.getString(R.string.settings_editions))
                 : context.getString(R.string.card_removed);
     }
 }

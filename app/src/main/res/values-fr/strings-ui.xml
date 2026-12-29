@@ -178,6 +178,10 @@
     <string name="toast_mountainPassNoBid">Col: pas d\'enchère</string>
     <string name="obtained">%1$s, carte reçue</string>
     <string name="card_gained_from">%1$s, carte reçue de %2$s</string>
+    <string name="CorsairAttacks">Corsair : votre premier Argent ou Or est écarté</string>
+    <string name="BlockadeAttacks">Blockade : %1$s vient avec une Malédiction</string>
+    <string name="investment_option_trash">Écarter cette carte : +1 jeton Victoire par Trésor différent en main</string>
+    <string name="war_chest_query">%1$s : nommez une carte coûtant au plus $%2$s. %3$s ne peut pas la recevoir.</string>
     <string name="card_passed_to">%1$s, carte donnée à %2$s</string>
     <string name="eventBought">%1$s, carte achetée</string>
     <string name="trashed">%1$s, carte écartée</string>

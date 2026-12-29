@@ -170,6 +170,10 @@
 	<string name="toast_mountainPassNoBid">Gebigskpass: Kein Gebot</string>
 	<string name="obtained">%1$s gekauft</string>
 	<string name="card_gained_from">%1$s von %2$s erhalten</string>
+	<string name="CorsairAttacks">Corsair: Dein erstes Silber oder Gold wird entsorgt</string>
+	<string name="BlockadeAttacks">Blockade: %1$s bringt einen Fluch mit</string>
+	<string name="investment_option_trash">Entsorge diese Karte: +1 Punktemarker pro unterschiedlicher Geldkarte auf der Hand</string>
+	<string name="war_chest_query">%1$s: Nenne eine Karte, die bis zu $%2$s kostet. %3$s kann sie nicht nehmen.</string>
 	<string name="card_passed_to">%1$s an %2$s weitergegeben</string>
 	<string name="eventBought">%1$s gekauft</string>
 	<string name="trashed">%1$s entsorgt</string>

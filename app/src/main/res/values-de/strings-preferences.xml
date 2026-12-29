@@ -67,6 +67,18 @@
 		<item>Zweite Edition (2016)</item>
 		<item>Beide Editionen verwenden</item>
 	</string-array>
+	<string name="pref_seaside_edition_title">Seaside</string>
+	<string-array name="pref_seaside_editions">
+		<item>Erste Edition (2009)</item>
+		<item>Zweite Edition (2022)</item>
+		<item>Beide Editionen verwenden</item>
+	</string-array>
+	<string name="pref_prosperity_edition_title">Blütezeit</string>
+	<string-array name="pref_prosperity_editions">
+		<item>Erste Edition (2010)</item>
+		<item>Zweite Edition (2022)</item>
+		<item>Beide Editionen verwenden</item>
+	</string-array>
 
 	<string name="pref_viewstyle_title">Darstellung der Karten</string>
 	<string-array name="viewstyle_names">

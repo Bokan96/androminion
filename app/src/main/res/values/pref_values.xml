@@ -10,6 +10,16 @@
         <item>Intrigue2E</item>
         <item>IntrigueAll</item>
     </string-array>
+    <string-array name="pref_seaside_edition_keys" tools:ignore="MissingTranslation">
+        <item>Seaside</item>
+        <item>Seaside2E</item>
+        <item>SeasideAll</item>
+    </string-array>
+    <string-array name="pref_prosperity_edition_keys" tools:ignore="MissingTranslation">
+        <item>Prosperity</item>
+        <item>Prosperity2E</item>
+        <item>ProsperityAll</item>
+    </string-array>
     <string-array name="showimages_keys" tools:ignore="MissingTranslation">
         <item>Desc</item>
         <item>Image</item>

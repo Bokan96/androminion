@@ -10,6 +10,10 @@
         <!-- Game table -->
         <string name="obtained">%1$s получено</string>
         <string name="card_gained_from">%1$s получено от игрока %2$s</string>
+        <string name="CorsairAttacks">Corsair: первое Серебро или Золото будет выброшено</string>
+        <string name="BlockadeAttacks">Blockade: вместе с картой %1$s вы получаете Проклятие</string>
+        <string name="investment_option_trash">Выбросить эту карту: +1 жетон ПО за каждое разное Сокровище в руке</string>
+        <string name="war_chest_query">%1$s: назовите карту стоимостью не более $%2$s. %3$s не может её получить.</string>
         <string name="card_passed_to">%1$s передано игроку %2$s</string>
         <string name="trashed">%1$s выброшено</string>
         <string name="revealed">%1$s открыто</string>

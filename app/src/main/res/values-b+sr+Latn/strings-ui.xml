@@ -180,6 +180,10 @@
     <string name="toast_mountainPassNoBid">Planinski prevoj: nema ponuda</string>
     <string name="obtained">%1$s - uzeta karta</string>
     <string name="card_gained_from">%1$s - dobijena karta od igrača %2$s</string>
+    <string name="CorsairAttacks">Korsar: prvo Srebro ili Zlato koje odigrate se eliminiše</string>
+    <string name="BlockadeAttacks">Blokada: uz kartu %1$s dobijate i Kletvu</string>
+    <string name="investment_option_trash">Eliminišite ovu kartu: +1 pobedonosni žeton za svako različito Blago u ruci</string>
+    <string name="war_chest_query">%1$s: imenujte kartu koja košta do $%2$s. %3$s ne može da je uzme.</string>
     <string name="card_passed_to">%1$s - data karta igraču %2$s</string>
     <string name="eventBought">%1$s - kupljeno</string>
     <string name="trashed">%1$s - eliminisana karta</string>

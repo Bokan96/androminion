@@ -125,6 +125,11 @@ public class Game {
     public static boolean errataShuffleDeckEmptyOnly = false; //Errata introduced Oct 2016 - true enables old behavior
     /** Errata of Prosperity's second edition - true enables old behavior, only for games that were saved with it, see GameRecord */
     public static boolean errataMintOnBuy = false;
+    /**
+     * The game was saved before version 11.6b. Continuing it repeats everything from its seed, so it needs the old
+     * lists of cards, the old choices of the computer players, and an old fault at the start of a turn.
+     */
+    public static boolean savedBefore116 = false;
     public static boolean startGuildsCoinTokens = false; //only for testing
     public static boolean lessProvinces = false; //only for testing
     public static boolean noCards = false; //only for testing
@@ -1273,7 +1278,11 @@ public class Game {
                || thisCard.equals(Cards.cobbler)
                || thisCard.equals(Cards.captain)
                || thisCard.equals(Cards.church)
-               || thisCard.equals(Cards.mastermind)) {
+               || thisCard.equals(Cards.mastermind)
+               || thisCard.equals(Cards.sailor)
+               || thisCard.equals(Cards.tidePools)
+               || thisCard.equals(Cards.seaWitch)
+               || thisCard.equals(Cards.pirate)) {
                 allDurationAreSimple = false;
             }
             if(thisCard.equals(Cards.haven)) {
@@ -1319,6 +1328,13 @@ public class Game {
             		durationEffectsAreCards.add(effectHasCard);
             		durationEffectsAreCards.add(false);
         		}
+            } else if (thisCard.equals(Cards.blockade)) {
+                if (player.blockade.size() > 0) {
+                    durationEffects.add(cardOrEffect);
+                    durationEffects.add(player.blockade.remove(0).card);
+                    durationEffectsAreCards.add(effectHasCard);
+                    durationEffectsAreCards.add(false);
+                }
             } else if (thisCard.equals(Cards.research)) {
             	if(player.research.size() > 0) {
             		durationEffects.add(cardOrEffect);
@@ -1415,6 +1431,12 @@ public class Game {
             durationEffects.add(player.cargoShip.remove(0));
             durationEffectsAreCards.add(false);
     		durationEffectsAreCards.add(false);
+        }
+        while (!player.blockade.isEmpty()) {
+            durationEffects.add(Cards.blockade);
+            durationEffects.add(player.blockade.remove(0).card);
+            durationEffectsAreCards.add(false);
+            durationEffectsAreCards.add(false);
         }
         while (!player.nextTurnBoons.isEmpty()) {
         	Card boon = player.nextTurnBoons.remove(0);
@@ -1522,6 +1544,16 @@ public class Game {
  	    		durationEffectsAreCards.add(false);
  	        	numOptionalItems += 2;
  	        }
+            // Clerks, too, can be played before or between the others
+            for (Card c : player.hand) {
+                if (c.equals(Cards.clerk)) {
+                    durationEffects.add(c);
+                    durationEffects.add(Cards.curse);
+                    durationEffectsAreCards.add(false);
+                    durationEffectsAreCards.add(false);
+                    numOptionalItems += 2;
+                }
+            }
         }
         
         while (durationEffects.size() > numOptionalItems) {
@@ -1589,7 +1621,7 @@ public class Game {
             } else if (card.equals(Cards.fair)) {
             	context.buys += 1;
             } else if(card.is(Type.Duration, player)) {
-            	if(card.equals(Cards.haven) || card.equals(Cards.cargoShip)) {
+            	if(card.equals(Cards.haven) || card.equals(Cards.cargoShip) || card.equals(Cards.blockade)) {
                     player.hand.add(card2);
                 }
                 if(card.equals(Cards.gear) || card.equals(Cards.research)
@@ -1664,6 +1696,15 @@ public class Game {
                 if (thisCard.getKind() == Cards.Kind.Dungeon) {
                 	((CardImpl) thisCard).discardMultiple(context, player, 2);
                 }    
+                if (thisCard.getKind() == Cards.Kind.TidePools || thisCard.getKind() == Cards.Kind.SeaWitch) {
+                    ((CardImpl) thisCard).discardMultiple(context, player, 2);
+                }
+                if (thisCard.getKind() == Cards.Kind.Sailor) {
+                    ((CardImplSeaside) thisCard).sailorNextTurn(context, player);
+                }
+                if (thisCard.getKind() == Cards.Kind.Pirate) {
+                    ((CardImplSeaside) thisCard).pirateNextTurn(context, player);
+                }
                 if (thisCard.getKind() == Cards.Kind.Ghost) {
                 	player.ghost.remove(card2);
                     card2.play(this, context, false);
@@ -1676,7 +1717,9 @@ public class Game {
                 if (card.equals(Cards.church)) {
                 	CardList hand = player.getHand();
                     if (hand.size() == 0) {
-                        return;
+                        if (savedBefore116)
+                            return; // left out all other effects
+                        continue;
                     }
 
                     Card cardToTrash = player.controlPlayer.church_cardToTrash(context);
@@ -1695,9 +1738,12 @@ public class Game {
                             actionCards.add(c);
                         }
                     }
-                    if (actionCards.isEmpty()) return;
-                    Card cardToPlay = player.controlPlayer.mastermind_cardToPlay(context);
-                    if (cardToPlay == null) return;
+                    Card cardToPlay = actionCards.isEmpty() ? null : player.controlPlayer.mastermind_cardToPlay(context);
+                    if (cardToPlay == null) {
+                        if (savedBefore116)
+                            return; // left out all other effects
+                        continue;
+                    }
                     if (!actionCards.contains(cardToPlay)) {
                     	Util.playerError(player, "Mastermind card to play error, playing none.");
                     }
@@ -1711,6 +1757,11 @@ public class Game {
             } else if(card.isCallableWhenTurnStarts()) {
             	numOptionalItems -= 2;
             	card.callAtStartOfTurn(context);
+            } else if (card.equals(Cards.clerk)) {
+                numOptionalItems -= 2;
+                // One of the others may have moved it out of the hand
+                if (player.getCardInHand(Cards.clerk) != null)
+                    player.getCardInHand(Cards.clerk).play(this, context, true);
             } else {
                 Util.log("ERROR: nextTurnCards contains " + card);
             }
@@ -1729,6 +1780,8 @@ public class Game {
         		it.remove();
         }
         
+        int clerksLeft = playClerksAtStartOfTurn(player, context, 0);
+
         //TODO: integrate this into the main action selection UI if possible to make it more seamless
         //check for start-of-turn callable cards
         callableCards = new ArrayList<Card>();
@@ -1752,7 +1805,18 @@ public class Game {
 	        	}
 		        // loop while we still have cards to call
 	        } while (toCall != null && !callableCards.isEmpty());
+	        playClerksAtStartOfTurn(player, context, clerksLeft);
         }
+    }
+
+    /**
+     * Clerk may be played from the hand at the start of a turn.
+     * @param declined how many Clerks the player has already decided to keep in hand
+     */
+    private int playClerksAtStartOfTurn(Player player, MoveContext context, int declined) {
+        while (player.inHandCount(Cards.clerk) > declined && player.controlPlayer.clerk_shouldPlay(context))
+            player.getCardInHand(Cards.clerk).play(this, context, true);
+        return player.inHandCount(Cards.clerk);
     }
 
     protected void playerBeginBuy(Player player, MoveContext context) {
@@ -3554,7 +3618,7 @@ public class Game {
 
                 if(replacementCost != -1) {
                     ArrayList<Card> cardsWithSameCost = new ArrayList<Card>();
-                    for (Card card : Cards.actionCards) {
+                    for (Card card : Cards.getKingdomCards()) {
                         if(card.getCost(null) == replacementCost && !cardInGame(card)) {
                             cardsWithSameCost.add(card);
                         }
@@ -3566,7 +3630,7 @@ public class Game {
                 }
 
                 while(c == null) {
-                    c = Cards.actionCards.get(rand.nextInt(Cards.actionCards.size()));
+                    c = Cards.getKingdomCards().get(rand.nextInt(Cards.getKingdomCards().size()));
                     if(cardInGame(c)) {
                         c = null;
                     }
@@ -3726,6 +3790,8 @@ public class Game {
         if (wayOfTheMouseCard != null && !piles.containsKey(Cards.wayOfTheMouse.getName())) {
         	addPile(Cards.wayOfTheMouse);
         }
+
+        Cards.curseIsTreasure = cardInGame(Cards.charlatan);
 
         //determine shelters & plat/colony use
         boolean alreadyCountedKnights = false;
@@ -4298,6 +4364,18 @@ public class Game {
                     	}
                     }
                     
+                    // Blockade sets the gained card aside, but only this one: not one that is gained because of it
+                    boolean blockadeSetsAside = context.blockadeSetsAside && Cards.blockade.equals(event.responsible);
+                    if (blockadeSetsAside)
+                        context.blockadeSetsAside = false;
+
+                    if (!handled && context.sailorEffects > 0 && getCurrentPlayer() == player && event.card.is(Type.Duration, player)
+                            && player.controlPlayer.sailor_shouldPlay(context, event.card)) {
+                        context.sailorEffects--;
+                        event.card.play(Game.this, context, false);
+                        handled = true;
+                    }
+
                     if (!handled && player.getCardInHand(Cards.sleigh) != null) {
                     	SleighOption option = player.controlPlayer.sleigh_discardOption(context, event.card);
                     	if (option != null && option != SleighOption.Pass) {
@@ -4388,6 +4466,14 @@ public class Game {
                     		player.putOnTopOfDeck(event.card, context, true);
                         } else if ((context.countCardsInPlay(Cards.tracker) > 0) && context.player.controlPlayer.royalSealTravellingFairTracker_shouldPutCardOnDeck((MoveContext) context, Cards.tracker, event.card)) {
                     		player.putOnTopOfDeck(event.card, context, true);
+                        } else if (context.tiarasPlayed > 0 && context.player.controlPlayer.royalSealTravellingFairTracker_shouldPutCardOnDeck(context, Cards.tiara, event.card)) {
+                            player.putOnTopOfDeck(event.card, context, true);
+                        } else if (blockadeSetsAside) {
+                            player.blockade.add(new Player.BlockadeEffect(event.card));
+                            GameEvent setAsideEvent = new GameEvent(GameEvent.EventType.CardSetAside, context);
+                            setAsideEvent.card = event.card;
+                            setAsideEvent.responsible = event.responsible;
+                            context.game.broadcastEvent(setAsideEvent);
                         } else if (event.responsible != null && event.responsible.equals(Cards.summon)) {
                         	context.player.summon.add(event.card);
         					GameEvent summonEvent = new GameEvent(GameEvent.EventType.CardSetAside, context);
@@ -4440,7 +4526,8 @@ public class Game {
                             } else if (r.equals(Cards.tradingPost) || r.equals(Cards.mine) || r.equals(Cards.explorer) || 
                             		r.equals(Cards.torturer) || r.equals(Cards.transmogrify) || r.equals(Cards.artisan) || 
                             		r.equals(Cards.cobbler) || r.equals(Cards.plague) || r.equals(Cards.wish) || 
-                            		r.equals(Cards.sculptor) || r.equals(Cards.treasurer) || r.equals(Cards.falconer)) {
+                            		r.equals(Cards.sculptor) || r.equals(Cards.treasurer) || r.equals(Cards.falconer) ||
+                            		r.equals(Cards.pirate)) {
                                 player.hand.add(event.card);
                             } else if (r.equals(Cards.illGottenGains) && event.card.equals(Cards.copper)) {
                                 player.hand.add(event.card);
@@ -4458,6 +4545,27 @@ public class Game {
                         }
                     }
                     
+                    // The effects of other cards that watch what is gained this turn
+                    if (context.collectionsPlayed > 0 && event.card.is(Type.Action, player)) {
+                        player.addVictoryTokens(context, context.collectionsPlayed, Cards.collection);
+                    }
+                    gainedDuringBlockade(player, event.card, context);
+                    for (Player otherPlayer : getPlayersInTurnOrder()) {
+                        int monkeys = otherPlayer.getDurationEffectsOnOtherPlayer(player, Cards.Kind.Monkey);
+                        PlayContext drawContext = new PlayContext();
+                        for (int i = 0; i < monkeys; i++) {
+                            drawToHand(new MoveContext(Game.this, otherPlayer), Cards.monkey, monkeys - i, drawContext);
+                        }
+                    }
+                    if (event.card.is(Type.Treasure, player, context)) {
+                        for (Player otherPlayer : getPlayersInTurnOrder()) {
+                            MoveContext otherPlayerContext = (player == otherPlayer) ? context : new MoveContext(Game.this, otherPlayer);
+                            while (otherPlayer.getCardInHand(Cards.pirate) != null && otherPlayer.controlPlayer.pirate_shouldPlay(otherPlayerContext)) {
+                                otherPlayer.getCardInHand(Cards.pirate).play(Game.this, otherPlayerContext, true);
+                            }
+                        }
+                    }
+
                     // check for when-gain callable cards
                     // NOTE: Technically this should be done in a loop, as you can call multiple cards for one when-gain.
                     //   However, since the only card here, Duplicate, will trigger another on-gain anyway
@@ -5474,6 +5582,12 @@ public class Game {
                     card.equals(Cards.talisman) ||
                     card.equals(Cards.hornOfPlenty) ||
                     card.equals(Cards.diadem) ||
+                    card.equals(Cards.anvil) ||
+                    card.equals(Cards.investment) ||
+                    card.equals(Cards.tiara) ||
+                    card.equals(Cards.collection) ||
+                    card.equals(Cards.crystalBall) ||
+                    card.equals(Cards.warChest) ||
                     (card.equals(Cards.copper) && grandMarket != null && grandMarket.getCount() > 0)
                )
             {
@@ -5577,6 +5691,47 @@ public class Game {
         return swampHags;
     }
     
+    /** @return whether a Corsair trashes the first Silver or Gold that the player plays in a turn */
+    public boolean corsairAttacks(Player player) {
+        for (Player otherPlayer : players) {
+            if (otherPlayer != null && otherPlayer != player && otherPlayer.getDurationEffectsOnOtherPlayer(player, Cards.Kind.Corsair) > 0)
+                return true;
+        }
+        return false;
+    }
+
+    /** @return the cards that other players have set aside with Blockades: gaining a copy of one in their own turn gives the player a Curse */
+    public ArrayList<Card> getBlockadedCards(Player player) {
+        ArrayList<Card> cards = new ArrayList<Card>();
+        for (Player otherPlayer : players) {
+            if (otherPlayer == null || otherPlayer == player)
+                continue;
+            for (Player.BlockadeEffect blockade : otherPlayer.blockade) {
+                if (blockade.attacked.contains(player))
+                    cards.add(blockade.card);
+            }
+        }
+        return cards;
+    }
+
+    /** While a card is set aside with Blockade, other players who gain a copy of it in their turn gain a Curse. */
+    private void gainedDuringBlockade(Player player, Card gained, MoveContext context) {
+        if (getCurrentPlayer() != player)
+            return;
+        for (Card blockaded : getBlockadedCards(player)) {
+            if (blockaded.equals(gained))
+                player.gainNewCard(Cards.curse, Cards.blockade, context);
+        }
+    }
+
+    public Player getPlayerToTheLeft(Player player) {
+        return getPlayersInTurnOrder(player)[numPlayers > 1 ? 1 : 0];
+    }
+
+    public Player getPlayerToTheRight(Player player) {
+        return getPlayersInTurnOrder(player)[numPlayers - 1];
+    }
+
     public boolean gatekeeperAttacks(Player player) {
     	if (getCurrentPlayer() != player) return false;
         for (Player otherPlayer : players) {

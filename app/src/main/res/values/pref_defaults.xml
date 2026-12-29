@@ -6,6 +6,8 @@
 
     <string name="pref_base_set_cards_default">Base2E</string>
     <string name="pref_intrigue_cards_default">Intrigue2E</string>
+    <string name="pref_seaside_cards_default">SeasideAll</string>
+    <string name="pref_prosperity_cards_default">ProsperityAll</string>
 
 	<string name="showimages_pref_default">Image</string>
 	

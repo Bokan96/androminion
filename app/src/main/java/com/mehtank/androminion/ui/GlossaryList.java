@@ -185,23 +185,21 @@ public class GlossaryList {
     /** The headings of an expansion. If it has two editions, the Kingdom cards can have one for each, see getItems(). */
     private static final int[] HEADINGS = { R.string.glossary_kingdom, R.string.glossary_edition_first, R.string.glossary_edition_second,
             R.string.glossary_events, R.string.glossary_projects, R.string.glossary_landmarks, R.string.glossary_ways,
-            R.string.glossary_boons, R.string.glossary_hexes, R.string.glossary_allies, R.string.glossary_not_playable,
-            R.string.glossary_other };
+            R.string.glossary_boons, R.string.glossary_hexes, R.string.glossary_allies, R.string.glossary_other };
     private static final int KINGDOM = 0, EVENTS = 3, PROJECTS = 4, LANDMARKS = 5, WAYS = 6, BOONS = 7, HEXES = 8, ALLIES = 9,
-            NOT_PLAYABLE = 10, OTHER = 11;
+            OTHER = 10;
 
     /** @param expansion null for the basic cards */
     public static List<Item> getItems(Context context, Expansion expansion) {
         List<Card> cards = new ArrayList<Card>();
         Set<String> names = new HashSet<String>();
-        boolean editions = false, playable = false;
+        boolean editions = false;
         for (Card card : Cards.cardNameToCard.values()) {
             if (card.getExpansion() != expansion || !isReal(card) || !names.add(card.getName()))
                 continue;
             cards.add(card);
             CardEdition edition = isKingdomCard(card, expansion) ? CardEdition.of(card) : CardEdition.BOTH;
             editions |= edition != CardEdition.BOTH;
-            playable |= edition == CardEdition.SECOND && CardStatus.of(card) != CardStatus.NOT_PLAYABLE;
         }
         editions &= isGroupedByEdition(context);
 
@@ -228,10 +226,7 @@ public class GlossaryList {
                 continue;
             CardEdition edition = editions && i < CardEdition.values().length ? CardEdition.values()[i] : null;
             if (used > 1) {
-                String heading = edition == null ? context.getString(HEADINGS[i]) : getName(context, edition);
-                // Then these cards are only here to look at
-                items.add(newHeading(edition == CardEdition.SECOND && !playable
-                        ? heading + " \u00b7 " + context.getString(R.string.glossary_not_playable) : heading));
+                items.add(newHeading(edition == null ? context.getString(HEADINGS[i]) : getName(context, edition)));
             }
             for (MyCard card : group) {
                 Item item = new Item();
@@ -441,14 +436,12 @@ public class GlossaryList {
             return HEXES;
         if (card.is(Type.Ally))
             return ALLIES;
-        if (Cards.secondEditionCards.contains(card))
-            return NOT_PLAYABLE;
         return expansion == null || isKingdomCard(card, expansion) ? KINGDOM : OTHER;
     }
 
     /** @return whether it is one of the piles that a game is played with, also if it can't be played here yet */
     private static boolean isKingdomCard(Card card, Expansion expansion) {
-        return expansion != null && !isWide(card) && (Cards.actionCards.contains(card) || Cards.secondEditionCards.contains(card)
+        return expansion != null && !isWide(card) && (Cards.actionCards.contains(card)
                 || Cards.alliesCards.contains(card) && !Cards.alliesPileCards.contains(card));
     }
 

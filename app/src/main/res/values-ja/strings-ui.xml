@@ -161,6 +161,10 @@
     <string name="toast_quitconfirm">もう一度クリックすると終了.</string>
     <string name="obtained">%1$s を獲得した</string>
     <string name="card_gained_from">%2$s から %1$s を受け取った</string>
+    <string name="CorsairAttacks">Corsair：最初に使う銀貨か金貨が廃棄されます</string>
+    <string name="BlockadeAttacks">Blockade：%1$s を獲得すると呪いも獲得します</string>
+    <string name="investment_option_trash">このカードを廃棄：手札の異なる財宝1種類につき +1 勝利点トークン</string>
+    <string name="war_chest_query">%1$s：コスト $%2$s 以下のカードを指定してください。%3$s はそれを獲得できません。</string>
     <string name="card_passed_to">%2$s に %1$s を渡した</string>
     <string name="trashed">%1$s を廃棄した</string>
     <string name="revealed">%1$s を公開した</string>

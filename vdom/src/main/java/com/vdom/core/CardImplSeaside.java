@@ -22,6 +22,12 @@ public class CardImplSeaside extends CardImpl {
 		case Ambassador:
             ambassador(game, context, currentPlayer);
             break;
+		case Blockade:
+            blockade(game, context, currentPlayer, isThronedEffect);
+            break;
+		case Corsair:
+            durationAttack(game, context, currentPlayer);
+            break;
 		case Cutpurse:
              cutpurse(game, context, currentPlayer);
              break;
@@ -43,6 +49,10 @@ public class CardImplSeaside extends CardImpl {
 		case Lookout:
             lookout(game, context, currentPlayer);
             break;
+		case Monkey:
+            if (game.getPlayerToTheRight(currentPlayer) != currentPlayer)
+                currentPlayer.addDurationEffectOnOtherPlayer(game.getPlayerToTheRight(currentPlayer), getKind());
+            break;
 		case NativeVillage:
             nativeVillage(game, context, currentPlayer);
             break;
@@ -55,11 +65,24 @@ public class CardImplSeaside extends CardImpl {
 		case PearlDiver:
             pearlDiver(context, currentPlayer);
             break;
+		case Pirate:
+		case TidePools:
+            currentPlayer.addStartTurnDurationEffect(this, 1, isThronedEffect);
+            break;
 		case PirateShip:
             pirateShip(game, context, currentPlayer, playContext);
             break;
 		case Salvager:
             salvager(context, currentPlayer, playContext);
+            break;
+		case Sailor:
+            context.sailorEffects++;
+            break;
+		case SeaChart:
+            seaChart(game, context, currentPlayer);
+            break;
+		case SeaWitch:
+            witchFamiliar(game, context, currentPlayer);
             break;
 		case SeaHag:
             seaHag(game, context, currentPlayer);
@@ -80,6 +103,68 @@ public class CardImplSeaside extends CardImpl {
 			break;
 		}
 	}
+
+    private void blockade(Game game, MoveContext context, Player currentPlayer, boolean isThronedEffect) {
+        Player.BlockadeEffect effect = null;
+        Card card = currentPlayer.controlPlayer.blockade_cardToObtain(context);
+        if (card != null) {
+            if (card.getCost(context) > 4 || card.getDebtCost(context) > 0 || card.costPotion()) {
+                Util.playerError(currentPlayer, "Blockade error, invalid card to gain, ignoring");
+            } else {
+                context.blockadeSetsAside = true;
+                Card gained = currentPlayer.gainNewCard(card, this, context);
+                context.blockadeSetsAside = false;
+                // It isn't set aside if something else has moved it, such as Watchtower
+                for (Player.BlockadeEffect e : currentPlayer.blockade) {
+                    if (e.card == gained)
+                        effect = e;
+                }
+            }
+        }
+        if (effect != null)
+            currentPlayer.addStartTurnDurationEffect(this, 1, isThronedEffect);
+
+        for (Player player : game.getPlayersInTurnOrder()) {
+            if (player != currentPlayer && !Util.isDefendedFromAttack(game, player, this)) {
+                player.attacked(this, context);
+                if (effect != null)
+                    effect.attacked.add(player);
+            }
+        }
+    }
+
+    void sailorNextTurn(MoveContext context, Player currentPlayer) {
+        if (currentPlayer.hand.size() == 0)
+            return;
+        Card card = currentPlayer.controlPlayer.sailor_cardToTrash(context);
+        if (card == null)
+            return;
+        if (currentPlayer.hand.contains(card))
+            currentPlayer.trashFromHand(card, this, context);
+        else
+            Util.playerError(currentPlayer, "Sailor card to trash error, trashing none.");
+    }
+
+    void pirateNextTurn(MoveContext context, Player currentPlayer) {
+        Card card = currentPlayer.controlPlayer.pirate_treasureToObtain(context);
+        if (card == null)
+            return;
+        if (card.is(Type.Treasure, currentPlayer, context) && card.getCost(context) <= 6 && card.getDebtCost(context) == 0 && !card.costPotion())
+            currentPlayer.gainNewCard(card, this, context);
+        else
+            Util.playerError(currentPlayer, "Pirate error, invalid card to gain, ignoring");
+    }
+
+    private void seaChart(Game game, MoveContext context, Player currentPlayer) {
+        Card card = game.draw(context, this, 1);
+        if (card == null)
+            return;
+        currentPlayer.reveal(card, this, context);
+        if (currentPlayer.hasCopyInPlay(card))
+            currentPlayer.hand.add(card, true);
+        else
+            currentPlayer.putOnTopOfDeck(card, context, true);
+    }
 
 	private void ambassador(Game game, MoveContext context, Player currentPlayer) {
         if (currentPlayer.hand.size() == 0) {

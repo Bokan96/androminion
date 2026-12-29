@@ -107,7 +107,8 @@ public class GlossaryActivity extends AppCompatActivity {
         expansions.add(null);
         for (Expansion expansion : Expansion.values()) {
             // The cards of all editions belong to the first one
-            boolean isEdition = expansion == Expansion.Base2E || expansion == Expansion.Intrigue2E;
+            boolean isEdition = expansion == Expansion.Base2E || expansion == Expansion.Intrigue2E
+                    || expansion == Expansion.Seaside2E || expansion == Expansion.Prosperity2E;
             if (!expansion.isAggregate() && !isEdition)
                 expansions.add(expansion);
         }

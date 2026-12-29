@@ -54,6 +54,7 @@ import com.mehtank.androminion.server.GameNotifications;
 import com.mehtank.androminion.server.DominionServer;
 import com.mehtank.androminion.ui.BottomInputView;
 import com.mehtank.androminion.ui.GameTable;
+import com.mehtank.androminion.ui.GameTableViews;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.util.GameOptions;
@@ -669,6 +670,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		if (stopped)
 			return;
 		stopped = true;
+		if (isFinishing())
+			com.vdom.core.Cards.curseIsTreasure = false; // only in a game with Charlatan, not in the glossary
 		startGeneration++; // a thread that still takes seats shouldn't report anything
 		mHandler.removeCallbacksAndMessages(null);
 		disconnect();
@@ -1040,6 +1043,15 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			}
 			if (gs.gatekeeperAttacks) {
 				durationAttacks.add(top.getString(R.string.GatekeeperAttacks));
+			}
+			if (gs.corsairAttacks) {
+				durationAttacks.add(top.getString(R.string.CorsairAttacks));
+			}
+			if (gs.blockadedCards != null && gs.blockadedCards.length > 0) {
+				List<String> blockaded = new ArrayList<String>();
+				for (int card : gs.blockadedCards)
+					blockaded.add(GameTableViews.intToMyCard(card).name);
+				durationAttacks.add(top.getString(R.string.BlockadeAttacks, TextUtils.join(", ", blockaded)));
 			}
 			if (gs.deluded) {
 				attackStates.add(top.getString(R.string.DeludedStateEffect));

@@ -107,6 +107,10 @@ public class GameStatus implements Serializable {
     public boolean enchantressAttacks;
     public int swampHagAttacks;
     public boolean gatekeeperAttacks;
+    /** The next Silver or Gold that is played gets trashed */
+    public boolean corsairAttacks;
+    /** Gaining one of these cards also gives a Curse */
+    public int[] blockadedCards;
     public boolean[] hasDeluded;
     public boolean[] hasEnvious;
     public boolean[] hasLostInTheWoods;
@@ -171,6 +175,8 @@ public class GameStatus implements Serializable {
     public GameStatus setEnchantressAttacks(boolean i) {enchantressAttacks = i; return this;}
     public GameStatus setSwampHagAttacks(int i) {swampHagAttacks = i; return this;}
     public GameStatus setGatekeeperAttacks(boolean i) {gatekeeperAttacks = i; return this;}
+    public GameStatus setCorsairAttacks(boolean i) {corsairAttacks = i; return this;}
+    public GameStatus setBlockadedCards(int[] is) {blockadedCards = is; return this;}
     public GameStatus setHasDeluded(boolean[] is) {hasDeluded = is; return this;}
     public GameStatus setHasEnvious(boolean[] is) {hasEnvious = is; return this;}
     public GameStatus setHasLostInTheWoods(boolean[] is) {hasLostInTheWoods = is; return this;}

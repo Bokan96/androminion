@@ -75,6 +75,7 @@ public class SelectCardOptions implements Serializable {
     public boolean lessThanMax = false;
     public boolean fromPrizes = false;
     public Card except = null;
+    public transient ArrayList<Card> exceptCards = null;
     public Type[] atLeastOneOfTypes = null;
 
     public boolean isAction = false;
@@ -103,10 +104,13 @@ public class SelectCardOptions implements Serializable {
     public PlayerSupplyToken token = null;
     
     public String header = null;
+    /** The player that the choice is about, if it isn't the one who chooses */
+    public String playerName = null;
     public ArrayList<Integer> allowedCards = new ArrayList<Integer>();
 
     //public SelectCardOptions setType(SelectType s) {selectType = s; return this;}
     public SelectCardOptions setHeader(String s) {header = s; return this;}
+    public SelectCardOptions setPlayerName(String s) {playerName = s; return this;}
     public SelectCardOptions setDifferent() {different = true; return this;}
     public SelectCardOptions setSame() {same = true; return this;}
     public SelectCardOptions setPassable() {passable = true; return this;}
@@ -143,6 +147,7 @@ public class SelectCardOptions implements Serializable {
     public SelectCardOptions maxDebtCost(int c) {maxDebtCost = c; return this;}
     public SelectCardOptions copperCountInPlay(int c) {copperCountInPlay = c; return this; }
     public SelectCardOptions not(Card c) {except = c; return this; }
+    public SelectCardOptions not(ArrayList<Card> cards) {exceptCards = cards; return this; }
     public SelectCardOptions atLeastOneOfTypes(Type[] types) {atLeastOneOfTypes = types; return this; }
     public SelectCardOptions allowNonSupply() {allowNonSupply = true; return this;}
     public SelectCardOptions notInPlay() {notInPlay = true; return this;}
@@ -217,6 +222,7 @@ public class SelectCardOptions implements Serializable {
     	int potionCost = c.costPotion() ? 1 : 0;
 
     	if (except != null && except.equals(c)) return false;
+    	if (exceptCards != null && exceptCards.contains(c)) return false;
     	if (atLeastOneOfTypes != null && !hasType(atLeastOneOfTypes, c, p)) return false;
     	if (pickType == PickType.BUY && c.equals(Cards.animalFair)) {
     		if (!context.game.canPayAnimalFairByTrashing(context) && ((maxCost >= 0) && (cost > maxCost))) return false;

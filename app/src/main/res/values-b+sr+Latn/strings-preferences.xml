@@ -67,6 +67,18 @@
 		<item>Drugo izdanje (2016)</item>
 		<item>Koristi karte iz oba</item>
 	</string-array>
+	<string name="pref_seaside_edition_title">Izdanje Obale</string>
+	<string-array name="pref_seaside_editions">
+		<item>Prvo izdanje (2009)</item>
+		<item>Drugo izdanje (2022)</item>
+		<item>Koristi karte iz oba</item>
+	</string-array>
+	<string name="pref_prosperity_edition_title">Izdanje Prosperiteta</string>
+	<string-array name="pref_prosperity_editions">
+		<item>Prvo izdanje (2010)</item>
+		<item>Drugo izdanje (2022)</item>
+		<item>Koristi karte iz oba</item>
+	</string-array>
 
 	<string name="pref_viewstyle_title">Prikaz karata</string>
 	<string-array name="viewstyle_names">

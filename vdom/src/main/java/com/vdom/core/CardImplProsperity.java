@@ -1,6 +1,7 @@
 package com.vdom.core;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 
@@ -20,20 +21,35 @@ public class CardImplProsperity extends CardImpl {
     public void followInstructions(Game game, MoveContext context, Card responsible, Player currentPlayer, boolean isThronedEffect, PlayContext playContext) {
         super.followInstructions(game, context, responsible, currentPlayer, isThronedEffect, playContext);
 		switch(getKind()) {
+		case Anvil:
+            anvil(context, currentPlayer);
+            break;
 		case Bank:
 			context.addCoins(context.countTreasureCardsInPlay());
 			break;
         case Bishop:
             bishop(game, context, currentPlayer);
             break;
+        case Charlatan:
+            witchFamiliar(game, context, currentPlayer);
+            break;
         case City:
             city(game, context, currentPlayer, playContext);
+            break;
+        case Clerk:
+            clerk(game, context, currentPlayer);
+            break;
+        case Collection:
+            context.collectionsPlayed++;
             break;
         case Contraband:
         	contraband(context, game);
         	break;
         case CountingHouse:
             countingHouse(context, currentPlayer);
+            break;
+        case CrystalBall:
+            crystalBall(game, context, currentPlayer);
             break;
         case Expand:
             expand(context, currentPlayer);
@@ -44,12 +60,18 @@ public class CardImplProsperity extends CardImpl {
         case Goons:
             goons(game, context, currentPlayer);
             break;
+        case Investment:
+            investment(context, currentPlayer);
+            break;
         case KingsCourt:
             throneRoomKingsCourt(game, context, currentPlayer);
             break;
         case Loan:
         	loanVenture(context, currentPlayer, game);
         	break;
+        case Magnate:
+            magnate(game, context, currentPlayer, playContext);
+            break;
         case Mint:
             mint(context, currentPlayer);
             break;
@@ -58,6 +80,10 @@ public class CardImplProsperity extends CardImpl {
             break;
         case Rabble:
             rabble(game, context, currentPlayer);
+            break;
+        case Tiara:
+            context.tiarasPlayed++;
+            multiPlayTreasure(context, game, currentPlayer);
             break;
         case TradeRoute:
             tradeRoute(game, context, currentPlayer, playContext);
@@ -68,6 +94,9 @@ public class CardImplProsperity extends CardImpl {
         case Venture:
         	loanVenture(context, currentPlayer, game);
         	break;
+        case WarChest:
+            warChest(game, context, currentPlayer);
+            break;
         case WatchTower:
             watchTower(game, context, currentPlayer);
             break;
@@ -88,6 +117,121 @@ public class CardImplProsperity extends CardImpl {
             default:
                 break;
         }
+    }
+
+    private static boolean costsUpTo(MoveContext context, Card card, int maxCost) {
+        return card.getCost(context) <= maxCost && card.getDebtCost(context) == 0 && !card.costPotion();
+    }
+
+    private void anvil(MoveContext context, Player currentPlayer) {
+        if (currentPlayer.getTreasuresInHand(context).isEmpty())
+            return;
+        Card treasure = currentPlayer.controlPlayer.anvil_treasureToDiscard(context);
+        if (treasure == null)
+            return;
+        if (!currentPlayer.hand.contains(treasure) || !treasure.is(Type.Treasure, currentPlayer, context)) {
+            Util.playerError(currentPlayer, "Anvil error, invalid Treasure to discard, ignoring");
+            return;
+        }
+        currentPlayer.discard(currentPlayer.hand.take(treasure), this, context);
+
+        Card card = currentPlayer.controlPlayer.anvil_cardToObtain(context);
+        if (card == null)
+            return;
+        if (costsUpTo(context, card, 4))
+            currentPlayer.gainNewCard(card, this, context);
+        else
+            Util.playerError(currentPlayer, "Anvil error, invalid card to gain, ignoring");
+    }
+
+    private void clerk(Game game, MoveContext context, Player currentPlayer) {
+        for (Player player : game.getPlayersInTurnOrder()) {
+            if (player == currentPlayer || Util.isDefendedFromAttack(game, player, this))
+                continue;
+            player.attacked(this, context);
+            if (player.hand.size() < 5)
+                continue;
+            MoveContext playerContext = new MoveContext(game, player);
+            playerContext.attackedPlayer = player;
+            Card card = player.controlPlayer.clerk_attack_cardToPutBackOnDeck(playerContext);
+            if (card == null || !player.hand.contains(card)) {
+                Util.playerError(player, "Clerk put back card error, putting back the first card.");
+                card = player.hand.get(0);
+            }
+            player.putOnTopOfDeckSecretly(player.hand.take(card), context);
+        }
+    }
+
+    private void crystalBall(Game game, MoveContext context, Player currentPlayer) {
+        Card card = game.draw(context, this, 1);
+        if (card == null)
+            return;
+        boolean isPlayable = card.is(Type.Action, currentPlayer) || card.is(Type.Treasure, currentPlayer, context);
+        Player.CrystalBallOption option = currentPlayer.controlPlayer.crystalBall_chooseOption(context, card);
+        if (option == Player.CrystalBallOption.Trash) {
+            currentPlayer.trash(card, this, context);
+        } else if (option == Player.CrystalBallOption.Discard) {
+            currentPlayer.discard(card, this, context);
+        } else if (option == Player.CrystalBallOption.Play && isPlayable) {
+            card.play(game, context, false);
+        } else {
+            currentPlayer.putOnTopOfDeckSecretly(card, context);
+        }
+    }
+
+    private void investment(MoveContext context, Player currentPlayer) {
+        if (currentPlayer.hand.size() > 0) {
+            Card card = currentPlayer.controlPlayer.investment_cardToTrash(context);
+            if (card == null || !currentPlayer.hand.contains(card)) {
+                Util.playerError(currentPlayer, "Investment trash error, trashing a random card.");
+                card = Util.randomCard(currentPlayer.hand);
+            }
+            currentPlayer.trashFromHand(card, this, context);
+        }
+
+        if (currentPlayer.controlPlayer.investment_chooseOption(context) == Player.InvestmentOption.TrashForVictoryTokens) {
+            // Played twice, e.g. with Tiara, it can only be trashed once
+            if (currentPlayer.trashFromPlay(this, this, context)) {
+                currentPlayer.revealHand(this, context);
+                currentPlayer.addVictoryTokens(context, countTreasureNames(context, currentPlayer), this);
+            }
+        } else {
+            context.addCoins(1);
+        }
+    }
+
+    /** @return how many differently named Treasures the player has in hand */
+    static int countTreasureNames(MoveContext context, Player player) {
+        HashSet<String> names = new HashSet<String>();
+        for (Card card : player.getTreasuresInHand(context))
+            names.add(card.getName());
+        return names.size();
+    }
+
+    private void magnate(Game game, MoveContext context, Player currentPlayer, PlayContext playContext) {
+        currentPlayer.revealHand(this, context);
+        int treasures = currentPlayer.getTreasuresInHand(context).size();
+        for (int i = 0; i < treasures; i++)
+            game.drawToHand(context, this, treasures - i, playContext);
+    }
+
+    private void warChest(Game game, MoveContext context, Player currentPlayer) {
+        Player namingPlayer = game.getPlayerToTheLeft(currentPlayer);
+        if (namingPlayer != currentPlayer) {
+            Card named = namingPlayer.controlPlayer.warChest_cardToName(context);
+            if (named != null) {
+                context.warChestNamed.add(named);
+                namingPlayer.namedCard(named, this, new MoveContext(game, namingPlayer));
+            }
+        }
+
+        Card card = currentPlayer.controlPlayer.warChest_cardToObtain(context);
+        if (card == null)
+            return;
+        if (costsUpTo(context, card, 5) && !context.warChestNamed.contains(card))
+            currentPlayer.gainNewCard(card, this, context);
+        else
+            Util.playerError(currentPlayer, "War Chest error, invalid card to gain, ignoring");
     }
 
 	private void bishop(Game game, MoveContext context, Player currentPlayer) {

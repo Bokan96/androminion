@@ -21,6 +21,30 @@
 	<string name="settings_vibration_is_off">Вибрация выключена</string>
 	<string name="settings_players">Игроки</string>
 	<string name="settings_editions">Издания</string>
+	<string name="pref_base_set_edtion_title">Издание базового набора</string>
+	<string-array name="pref_base_set_editions">
+		<item>Первое издание (2008)</item>
+		<item>Второе издание (2016)</item>
+		<item>Использовать карты из обоих</item>
+	</string-array>
+	<string name="pref_intrigue_edtion_title">Издание «Интрига»</string>
+	<string-array name="pref_intrigue_editions">
+		<item>Первое издание (2009)</item>
+		<item>Второе издание (2016)</item>
+		<item>Использовать карты из обоих</item>
+	</string-array>
+	<string name="pref_seaside_edition_title">Издание «Побережье»</string>
+	<string-array name="pref_seaside_editions">
+		<item>Первое издание (2009)</item>
+		<item>Второе издание (2022)</item>
+		<item>Использовать карты из обоих</item>
+	</string-array>
+	<string name="pref_prosperity_edition_title">Издание «Процветание»</string>
+	<string-array name="pref_prosperity_editions">
+		<item>Первое издание (2010)</item>
+		<item>Второе издание (2022)</item>
+		<item>Использовать карты из обоих</item>
+	</string-array>
 	<string name="settings_folder">Папка</string>
 	<string name="settings_folder_summary">Выберите папку для логов и своих изображений карт</string>
 	<string name="settings_test_summary">Только для проверки. Они меняют ваши игры.</string>

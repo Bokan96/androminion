@@ -67,6 +67,18 @@
 		<item>Segunda edición (2016)</item>
 		<item>Utilizar cartas de ambas</item>
 	</string-array>
+	<string name="pref_seaside_edition_title">Edición de Terramar</string>
+	<string-array name="pref_seaside_editions">
+		<item>Primera edición (2009)</item>
+		<item>Segunda edición (2022)</item>
+		<item>Utilizar cartas de ambas</item>
+	</string-array>
+	<string name="pref_prosperity_edition_title">Edición de Prosperidad</string>
+	<string-array name="pref_prosperity_editions">
+		<item>Primera edición (2010)</item>
+		<item>Segunda edición (2022)</item>
+		<item>Utilizar cartas de ambas</item>
+	</string-array>
 
 	<string name="pref_viewstyle_title">Estilo de cartas</string>
 	<string-array name="viewstyle_names">

@@ -4943,4 +4943,105 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
     	extras[0] = BOOLEAN_PLAY;
     	return selectBoolean(context, Cards.villageGreen, extras);
     }
+
+    // Seaside and Prosperity, second edition
+
+    private Card getCardToGain(MoveContext context, Card responsible, SelectCardOptions options) {
+        return getFromTable(context, options.maxDebtCost(0).maxPotionCost(0).setCardResponsible(responsible).setActionType(ActionType.GAIN));
+    }
+
+    @Override
+    public Card blockade_cardToObtain(MoveContext context) {
+        return getCardToGain(context, Cards.blockade, new SelectCardOptions().maxCost(4));
+    }
+
+    @Override
+    public boolean sailor_shouldPlay(MoveContext context, Card card) {
+        return selectBoolean(context, Cards.sailor, new Object[]{card});
+    }
+
+    @Override
+    public Card sailor_cardToTrash(MoveContext context) {
+        SelectCardOptions sco = new SelectCardOptions().setPassable()
+                .setPickType(PickType.TRASH).setActionType(ActionType.TRASH)
+                .setCardResponsible(Cards.sailor);
+        return getCardFromHand(context, sco);
+    }
+
+    @Override
+    public boolean pirate_shouldPlay(MoveContext context) {
+        return selectBoolean(context, Cards.pirate);
+    }
+
+    @Override
+    public Card pirate_treasureToObtain(MoveContext context) {
+        return getCardToGain(context, Cards.pirate, new SelectCardOptions().isTreasure().maxCost(6));
+    }
+
+    @Override
+    public Card anvil_treasureToDiscard(MoveContext context) {
+        SelectCardOptions sco = new SelectCardOptions().isTreasure()
+                .setPassable().setPickType(PickType.DISCARD).setActionType(ActionType.DISCARD)
+                .setCardResponsible(Cards.anvil);
+        return getCardFromHand(context, sco);
+    }
+
+    @Override
+    public Card anvil_cardToObtain(MoveContext context) {
+        return getCardToGain(context, Cards.anvil, new SelectCardOptions().maxCost(4));
+    }
+
+    @Override
+    public boolean clerk_shouldPlay(MoveContext context) {
+        return selectBoolean(context, Cards.clerk);
+    }
+
+    @Override
+    public Card clerk_attack_cardToPutBackOnDeck(MoveContext context) {
+        return getCardFromHand(context, new SelectCardOptions().setCardResponsible(Cards.clerk));
+    }
+
+    @Override
+    public Card investment_cardToTrash(MoveContext context) {
+        SelectCardOptions sco = new SelectCardOptions()
+                .setPickType(PickType.TRASH).setActionType(ActionType.TRASH)
+                .setCardResponsible(Cards.investment);
+        return getCardFromHand(context, sco);
+    }
+
+    @Override
+    public InvestmentOption investment_chooseOption(MoveContext context) {
+        InvestmentOption[] options = InvestmentOption.values();
+        return options[selectOption(context, Cards.investment, options)];
+    }
+
+    @Override
+    public Card tiara_treasureToPlay(MoveContext context) {
+        SelectCardOptions sco = new SelectCardOptions().isTreasure()
+                .setPassable().setPickType(PickType.PLAY)
+                .setCardResponsible(Cards.tiara);
+        return getCardFromHand(context, sco);
+    }
+
+    @Override
+    public CrystalBallOption crystalBall_chooseOption(MoveContext context, Card card) {
+        ArrayList<Object> options = new ArrayList<Object>();
+        options.add(card);
+        for (CrystalBallOption option : CrystalBallOption.values()) {
+            if (option != CrystalBallOption.Play || card.is(Type.Action, context.getPlayer()) || card.is(Type.Treasure, context.getPlayer(), context))
+                options.add(option);
+        }
+        return (CrystalBallOption) options.get(1 + selectOption(context, Cards.crystalBall, options.toArray()));
+    }
+
+    @Override
+    public Card warChest_cardToName(MoveContext context) {
+        return getFromTable(context, new SelectCardOptions().maxCost(5).maxDebtCost(0).maxPotionCost(0)
+                .not(context.warChestNamed).setCardResponsible(Cards.warChest).setPlayerName(context.getPlayer().getPlayerName()));
+    }
+
+    @Override
+    public Card warChest_cardToObtain(MoveContext context) {
+        return getCardToGain(context, Cards.warChest, new SelectCardOptions().maxCost(5).not(context.warChestNamed));
+    }
 }

@@ -1,7 +1,9 @@
 package com.vdom.core;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.HashSet;
 
 import com.vdom.api.Card;
@@ -33,7 +35,12 @@ public class Cards {
     public static ArrayList<Card> eventCardsMenagerie = new ArrayList<Card>();
     public static ArrayList<Card> wayCardsMenagerie = new ArrayList<Card>();
     public static ArrayList<Card> actionCardsPromo = new ArrayList<Card>();
-    /** The new cards of the second editions of Seaside and Prosperity, only for the glossary, as those of Allies: they are in no other list */
+    /** Seaside and Prosperity: the lists without a suffix are the first editions, as for Base and Intrigue */
+    public static ArrayList<Card> actionCardsSeaside2E = new ArrayList<Card>();
+    public static ArrayList<Card> actionCardsSeasideAll = new ArrayList<Card>();
+    public static ArrayList<Card> actionCardsProsperity2E = new ArrayList<Card>();
+    public static ArrayList<Card> actionCardsProsperityAll = new ArrayList<Card>();
+    /** The new cards of the second editions of Seaside and Prosperity. Games that were saved before they came must not draw them, see getKingdomCards(). */
     public static ArrayList<Card> secondEditionCards = new ArrayList<Card>();
     /** The cards of Allies, only for the glossary: their rules aren't implemented, so they are in no other list */
     public static ArrayList<Card> alliesCards = new ArrayList<Card>();
@@ -171,10 +178,10 @@ public class Cards {
         WayOfTheMole, WayOfTheMonkey, WayOfTheMouse, WayOfTheMule, WayOfTheOtter, WayOfTheOwl, WayOfTheOx,
         WayOfThePig, WayOfTheRat, WayOfTheSeal, WayOfTheSheep, WayOfTheSquirrel, WayOfTheTurtle, WayOfTheWorm,
         
-        // Seaside, second edition (only in the glossary: the rules of these cards are not implemented)
+        // Seaside, second edition
         Astrolabe, Monkey, SeaChart, Blockade, Sailor, TidePools, Corsair, Pirate, SeaWitch,
 
-        // Prosperity, second edition (only in the glossary, too)
+        // Prosperity, second edition
         Anvil, Clerk, Investment, Tiara, Charlatan, Collection, CrystalBall, Magnate, WarChest,
 
         // Allies Expansion (only in the glossary: the rules of these cards are not implemented)
@@ -313,6 +320,17 @@ public class Cards {
     public static final Card warehouse;
     public static final Card embargo;
 
+    // Seaside, second edition
+    public static final Card astrolabe;
+    public static final Card monkey;
+    public static final Card seaChart;
+    public static final Card blockade;
+    public static final Card sailor;
+    public static final Card tidePools;
+    public static final Card corsair;
+    public static final Card pirate;
+    public static final Card seaWitch;
+
     // Alchemy expansion
     public static final Card alchemist;
     public static final Card apothecary;
@@ -353,6 +371,17 @@ public class Cards {
     public static final Card venture;
     public static final Card watchTower;
     public static final Card workersVillage;
+
+    // Prosperity, second edition
+    public static final Card anvil;
+    public static final Card clerk;
+    public static final Card investment;
+    public static final Card tiara;
+    public static final Card charlatan;
+    public static final Card collection;
+    public static final Card crystalBall;
+    public static final Card magnate;
+    public static final Card warChest;
 
     // Cornucopia expansion
     public static final Card hornOfPlenty;
@@ -1536,26 +1565,26 @@ public class Cards {
         actionCardsPromo.add(captain       = new CardImpl.Builder(Cards.Kind.Captain, 6, Type.Action, Type.Duration, Type.Command).description("Now and at the start of your next turn: Play a non-Duration non-Command Action card from the Supply costing up to (4) Coins, leaving it there.").expansion(Expansion.Promo).build());
         
         eventCardsPromo.add(summon         = new CardImpl.Builder(Cards.Kind.Summon, 5, Type.Event).description("Gain an Action card costing up to 4 Coins. Set it aside. If you do, then at the start of your next turn, play it.").expansion(Expansion.Promo).build());
-        // Seaside, second edition: only the texts, for the glossary (the rules of these cards are not implemented)
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Astrolabe, 3, Type.Treasure, Type.Duration).addGold(1).addBuys(1).addGoldNextTurn(1).addBuysNextTurn(1).expansion(Expansion.Seaside).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Monkey, 3, Type.Action, Type.Duration).addCardsNextTurn(1).description("Until your next turn, when the player to your right gains a card, +1 Card.").expansion(Expansion.Seaside).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.SeaChart, 3, Type.Action).addCards(1).addActions(1).description("Reveal the top card of your deck. If you have a copy of it in play, put it into your hand.").expansion(Expansion.Seaside).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Blockade, 4, Type.Action, Type.Duration, Type.Attack).description("Gain a card costing up to $4, setting it aside. At the start of your next turn, put it into your hand. While it's set aside, when another player gains a copy of it on their turn, they gain a Curse.").expansion(Expansion.Seaside).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Sailor, 4, Type.Action, Type.Duration).addActions(1).addGoldNextTurn(2).description("Once this turn, when you gain a Duration card, you may play it. At the start of your next turn, you may trash a card from your hand.").expansion(Expansion.Seaside).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.TidePools, 4, Type.Action, Type.Duration).addCards(3).addActions(1).description("At the start of your next turn, discard 2 cards.").expansion(Expansion.Seaside).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Corsair, 5, Type.Action, Type.Duration, Type.Attack).addGold(2).addCardsNextTurn(1).description("Until your next turn, each other player trashes the first Silver or Gold they play each turn.").expansion(Expansion.Seaside).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Pirate, 5, Type.Action, Type.Duration, Type.Reaction).description("At the start of your next turn, gain a Treasure costing up to $6 to your hand.\n\u2014\nWhen any player gains a Treasure, you may play this from your hand.").expansion(Expansion.Seaside).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.SeaWitch, 5, Type.Action, Type.Duration, Type.Attack).addCards(2).addCardsNextTurn(2).description("Each other player gains a Curse. At the start of your next turn, discard 2 cards after drawing.").expansion(Expansion.Seaside).build());
-        // Prosperity, second edition: only the texts, as above
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Anvil, 3, Type.Treasure).addGold(1).description("You may discard a Treasure to gain a card costing up to $4.").expansion(Expansion.Prosperity).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Clerk, 4, Type.Action, Type.Attack, Type.Reaction).addGold(2).description("Each other player with 5 or more cards in hand puts one onto their deck.\n\u2014\nAt the start of your turn, you may play this from your hand.").expansion(Expansion.Prosperity).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Investment, 4, Type.Treasure).description("Trash a card from your hand. Choose one: +$1; or trash this to reveal your hand for +1 Victory token per differently named Treasure there.").expansion(Expansion.Prosperity).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Tiara, 4, Type.Treasure).addBuys(1).description("This turn, when you gain a card, you may put it onto your deck. You may play a Treasure from your hand twice.").expansion(Expansion.Prosperity).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Charlatan, 5, Type.Action, Type.Attack).addGold(3).description("Each other player gains a Curse.\n\u2014\nIn games using this, Curse is also a Treasure worth $1.").expansion(Expansion.Prosperity).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Collection, 5, Type.Treasure).addGold(2).addBuys(1).description("This turn, when you gain an Action card, +1 Victory token.").expansion(Expansion.Prosperity).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.CrystalBall, 5, Type.Treasure).addGold(1).description("Look at the top card of your deck. You may trash it, discard it, or, if it's an Action or Treasure, play it.").expansion(Expansion.Prosperity).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.Magnate, 5, Type.Action).description("Reveal your hand. +1 Card per Treasure in it.").expansion(Expansion.Prosperity).build());
-        secondEditionCards.add(new CardImpl.Builder(Cards.Kind.WarChest, 5, Type.Treasure).description("The player to your left names a card. Gain a card costing up to $5 that hasn't been named for War Chests this turn.").expansion(Expansion.Prosperity).build());
+        // Seaside, second edition
+        secondEditionCards.add(astrolabe = new CardImpl.Builder(Cards.Kind.Astrolabe, 3, Type.Treasure, Type.Duration).addGold(1).addBuys(1).addGoldNextTurn(1).addBuysNextTurn(1).expansion(Expansion.Seaside).build());
+        secondEditionCards.add(monkey = new CardImpl.Builder(Cards.Kind.Monkey, 3, Type.Action, Type.Duration).addCardsNextTurn(1).description("Until your next turn, when the player to your right gains a card, +1 Card.").expansion(Expansion.Seaside).build());
+        secondEditionCards.add(seaChart = new CardImpl.Builder(Cards.Kind.SeaChart, 3, Type.Action).addCards(1).addActions(1).description("Reveal the top card of your deck. If you have a copy of it in play, put it into your hand.").expansion(Expansion.Seaside).build());
+        secondEditionCards.add(blockade = new CardImpl.Builder(Cards.Kind.Blockade, 4, Type.Action, Type.Duration, Type.Attack).description("Gain a card costing up to $4, setting it aside. At the start of your next turn, put it into your hand. While it's set aside, when another player gains a copy of it on their turn, they gain a Curse.").expansion(Expansion.Seaside).build());
+        secondEditionCards.add(sailor = new CardImpl.Builder(Cards.Kind.Sailor, 4, Type.Action, Type.Duration).addActions(1).addGoldNextTurn(2).description("Once this turn, when you gain a Duration card, you may play it. At the start of your next turn, you may trash a card from your hand.").expansion(Expansion.Seaside).build());
+        secondEditionCards.add(tidePools = new CardImpl.Builder(Cards.Kind.TidePools, 4, Type.Action, Type.Duration).addCards(3).addActions(1).description("At the start of your next turn, discard 2 cards.").expansion(Expansion.Seaside).build());
+        secondEditionCards.add(corsair = new CardImpl.Builder(Cards.Kind.Corsair, 5, Type.Action, Type.Duration, Type.Attack).addGold(2).addCardsNextTurn(1).description("Until your next turn, each other player trashes the first Silver or Gold they play each turn.").expansion(Expansion.Seaside).build());
+        secondEditionCards.add(pirate = new CardImpl.Builder(Cards.Kind.Pirate, 5, Type.Action, Type.Duration, Type.Reaction).description("At the start of your next turn, gain a Treasure costing up to $6 to your hand.\n\u2014\nWhen any player gains a Treasure, you may play this from your hand.").expansion(Expansion.Seaside).build());
+        secondEditionCards.add(seaWitch = new CardImpl.Builder(Cards.Kind.SeaWitch, 5, Type.Action, Type.Duration, Type.Attack).addCards(2).addCardsNextTurn(2).description("Each other player gains a Curse. At the start of your next turn, discard 2 cards after drawing.").expansion(Expansion.Seaside).build());
+        // Prosperity, second edition
+        secondEditionCards.add(anvil = new CardImpl.Builder(Cards.Kind.Anvil, 3, Type.Treasure).addGold(1).description("You may discard a Treasure to gain a card costing up to $4.").expansion(Expansion.Prosperity).build());
+        secondEditionCards.add(clerk = new CardImpl.Builder(Cards.Kind.Clerk, 4, Type.Action, Type.Attack, Type.Reaction).addGold(2).description("Each other player with 5 or more cards in hand puts one onto their deck.\n\u2014\nAt the start of your turn, you may play this from your hand.").expansion(Expansion.Prosperity).build());
+        secondEditionCards.add(investment = new CardImpl.Builder(Cards.Kind.Investment, 4, Type.Treasure).trashForced().hasPlusCoin().description("Trash a card from your hand. Choose one: +$1; or trash this to reveal your hand for +1 Victory token per differently named Treasure there.").expansion(Expansion.Prosperity).build());
+        secondEditionCards.add(tiara = new CardImpl.Builder(Cards.Kind.Tiara, 4, Type.Treasure).addBuys(1).description("This turn, when you gain a card, you may put it onto your deck. You may play a Treasure from your hand twice.").expansion(Expansion.Prosperity).build());
+        secondEditionCards.add(charlatan = new CardImpl.Builder(Cards.Kind.Charlatan, 5, Type.Action, Type.Attack).addGold(3).description("Each other player gains a Curse.\n\u2014\nIn games using this, Curse is also a Treasure worth $1.").expansion(Expansion.Prosperity).build());
+        secondEditionCards.add(collection = new CardImpl.Builder(Cards.Kind.Collection, 5, Type.Treasure).addGold(2).addBuys(1).description("This turn, when you gain an Action card, +1 Victory token.").expansion(Expansion.Prosperity).build());
+        secondEditionCards.add(crystalBall = new CardImpl.Builder(Cards.Kind.CrystalBall, 5, Type.Treasure).addGold(1).description("Look at the top card of your deck. You may trash it, discard it, or, if it's an Action or Treasure, play it.").expansion(Expansion.Prosperity).build());
+        secondEditionCards.add(magnate = new CardImpl.Builder(Cards.Kind.Magnate, 5, Type.Action).description("Reveal your hand. +1 Card per Treasure in it.").expansion(Expansion.Prosperity).build());
+        secondEditionCards.add(warChest = new CardImpl.Builder(Cards.Kind.WarChest, 5, Type.Treasure).description("The player to your left names a card. Gain a card costing up to $5 that hasn't been named for War Chests this turn.").expansion(Expansion.Prosperity).build());
 
         // Allies: only the texts, for the glossary (the rules of these cards are not implemented)
         alliesCards.add(new CardImpl.Builder(Cards.Kind.Bauble, 2, Type.Treasure, Type.Liaison).description("Choose two different options: +1 Buy; +$1; +1 Favor; this turn, when you gain a card, you may put it onto your deck.").expansion(Expansion.Allies).build());
@@ -1654,6 +1683,11 @@ public class Cards {
         variablePileCardToRandomizer.put(sauna, virtualSaunaAvanto);
         variablePileCardToRandomizer.put(avanto, virtualSaunaAvanto);
         
+        addSecondEdition(Expansion.Seaside, actionCardsSeaside, actionCardsSeaside2E, actionCardsSeasideAll,
+                ambassador, cutpurse, embargo, explorer, ghostShip, navigator, pearlDiver, pirateShip, seaHag);
+        addSecondEdition(Expansion.Prosperity, actionCardsProsperity, actionCardsProsperity2E, actionCardsProsperityAll,
+                contraband, countingHouse, goons, loan, mountebank, royalSeal, talisman, tradeRoute, venture);
+
         // Set up Expansion enum
         Expansion.Base.setKingdomCards(actionCardsBaseGame);
         Expansion.Base2E.setKingdomCards(actionCardsBaseGame2E);
@@ -1662,8 +1696,12 @@ public class Cards {
         Expansion.Intrigue2E.setKingdomCards(actionCardsIntrigue2E);
         Expansion.IntrigueAll.setKingdomCards(actionCardsIntrigueAll);
         Expansion.Seaside.setKingdomCards(actionCardsSeaside);
+        Expansion.Seaside2E.setKingdomCards(actionCardsSeaside2E);
+        Expansion.SeasideAll.setKingdomCards(actionCardsSeasideAll);
         Expansion.Alchemy.setKingdomCards(actionCardsAlchemy);
         Expansion.Prosperity.setKingdomCards(actionCardsProsperity);
+        Expansion.Prosperity2E.setKingdomCards(actionCardsProsperity2E);
+        Expansion.ProsperityAll.setKingdomCards(actionCardsProsperityAll);
         Expansion.Cornucopia.setKingdomCards(actionCardsCornucopia);
         Expansion.Hinterlands.setKingdomCards(actionCardsHinterlands);
         Expansion.DarkAges.setKingdomCards(actionCardsDarkAges);
@@ -1698,6 +1736,7 @@ public class Cards {
         for (Card card : actionCardsRenaissance) { actionCards.add(card); }
         for (Card card : actionCardsMenagerie) { actionCards.add(card); }
         for (Card card : actionCardsPromo)       { actionCards.add(card); }
+        for (Card card : secondEditionCards)     { actionCards.add(card); }
         
         for (Card card : eventCardsAdventures)  { eventsCards.add(card); }
         for (Card card : eventCardsEmpires)     { eventsCards.add(card); }
@@ -1736,10 +1775,33 @@ public class Cards {
         for (Card card : projectCards)      { cardNameToCard.put(card.getName(), card); }
         for (Card card : wayCards)          { cardNameToCard.put(card.getName(), card); }
         for (Card card : alliesCards)       { cardNameToCard.put(card.getName(), card); }
-        for (Card card : secondEditionCards) { cardNameToCard.put(card.getName(), card); }
         
         blackMarketCards.clear(); // Cards in Black Market deck are not in supply
     }
+
+    private static void addSecondEdition(Expansion expansion, List<Card> firstEdition, List<Card> secondEdition, List<Card> all, Card... removed) {
+        all.addAll(firstEdition);
+        secondEdition.addAll(firstEdition);
+        secondEdition.removeAll(Arrays.asList(removed));
+        for (Card card : secondEditionCards) {
+            if (card.getExpansion() == expansion) {
+                all.add(card);
+                secondEdition.add(card);
+            }
+        }
+    }
+
+    /** @return all kingdom cards this game knows */
+    public static List<Card> getKingdomCards() {
+        if (!Game.savedBefore116)
+            return actionCards;
+        List<Card> cards = new ArrayList<Card>(actionCards);
+        cards.removeAll(secondEditionCards);
+        return cards;
+    }
+
+    /** In games using Charlatan, Curse is also a Treasure worth 1 Coin. Set when a game starts. */
+    public static boolean curseIsTreasure = false;
 
     public static boolean isKingdomCard(Card c) {
         return !nonKingdomCards.contains(c);

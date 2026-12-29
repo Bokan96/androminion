@@ -67,6 +67,18 @@
 		<item>第二版(2016)</item>
 		<item>保留两个版本</item>
 	</string-array>
+	<string name="pref_seaside_edition_title">海国图志</string>
+	<string-array name="pref_seaside_editions">
+		<item>第一版(2009)</item>
+		<item>第二版(2022)</item>
+		<item>保留两个版本</item>
+	</string-array>
+	<string name="pref_prosperity_edition_title">荣华富贵</string>
+	<string-array name="pref_prosperity_editions">
+		<item>第一版(2010)</item>
+		<item>第二版(2022)</item>
+		<item>保留两个版本</item>
+	</string-array>
 
 	<string name="pref_viewstyle_title">卡片样式</string>
 	<string-array name="viewstyle_names">

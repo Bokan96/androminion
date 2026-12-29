@@ -249,6 +249,10 @@
     <string name="toast_mountainPassNoBid">Mountain Pass: No bids</string>
     <string name="obtained">%1$s gained</string>
     <string name="card_gained_from">%1$s gained from %2$s</string>
+    <string name="CorsairAttacks">Corsair: your first Silver or Gold gets trashed</string>
+    <string name="BlockadeAttacks">Blockade: %1$s comes with a Curse</string>
+    <string name="investment_option_trash">Trash this for +1 Victory token per different Treasure in your hand</string>
+    <string name="war_chest_query">%1$s: name a card that costs at most $%2$s. %3$s can\'t gain it.</string>
     <string name="card_passed_to">%1$s passed to %2$s</string>
     <string name="eventBought">%1$s bought</string>
     <string name="trashed">%1$s trashed</string>

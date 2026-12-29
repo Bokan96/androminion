@@ -13,8 +13,12 @@ public enum Expansion {
 	Intrigue2E,
 	IntrigueAll(true),
 	Seaside,
+	Seaside2E,
+	SeasideAll(true),
 	Alchemy,
 	Prosperity,
+	Prosperity2E,
+	ProsperityAll(true),
 	Cornucopia,
 	Hinterlands,
 	DarkAges,
@@ -91,6 +95,16 @@ public enum Expansion {
 	
 	public boolean isAggregate() {
 		return isAggregate;
+	}
+
+	/**
+	 * @return whether this game can draw cards from the expansion if it isn't limited to some of them. Games that were
+	 * saved before the second editions of Seaside and Prosperity came must go on without them, see Game.savedBefore116.
+	 */
+	public boolean isInThisGame() {
+		if (this == Seaside2E || this == SeasideAll || this == Prosperity2E || this == ProsperityAll)
+			return !Game.savedBefore116;
+		return isPlayable;
 	}
 
 	/** @return false for an expansion that is only in the glossary */

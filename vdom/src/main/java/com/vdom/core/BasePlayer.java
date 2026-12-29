@@ -1941,6 +1941,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
                 ret.add(cardArray.remove(i));
             }
         }
+        playSecondEditionTreasures(context, cardArray, ret);
         
         for (int i = cardArray.size() - 1; i >= 0; i--) {
             Card card = cardArray.get(i);
@@ -5881,5 +5882,142 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     @Override
     public boolean villageGreen_shouldPlay(MoveContext context) {
     	return true;
+    }
+
+    // Seaside and Prosperity, second edition
+
+    /** @return the best card costing up to maxCost that isn't in the other list, or null if there is none. A Victory card only if there is nothing else. */
+    private Card bestCardExcept(MoveContext context, int maxCost, List<Card> except) {
+        ArrayList<Card> good = new ArrayList<Card>();
+        ArrayList<Card> victory = new ArrayList<Card>();
+        ArrayList<Card> bad = new ArrayList<Card>();
+        for (Card card : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true)) {
+            if (!Cards.isSupplyCard(card) || !context.isCardOnTop(card) || except.contains(card)
+                    || card.getCost(context) > maxCost || card.getDebtCost(context) > 0 || card.costPotion())
+                continue;
+            if (card.equals(Cards.curse) || isTrashCard(card) || card.is(Type.Ruins) || wouldTrashGoodTreasures(context, card))
+                bad.add(card);
+            else if (isOnlyVictory(card, context.getPlayer()))
+                victory.add(card);
+            else
+                good.add(card);
+        }
+        ArrayList<Card> cards = !good.isEmpty() ? good : !victory.isEmpty() ? victory : bad;
+        return cards.isEmpty() ? null : pickRandomBestCardFromList(cards, 1);
+    }
+
+    /** Treasures that need others in hand go first, and those that watch what is gained go before those that gain something. */
+    private void playSecondEditionTreasures(MoveContext context, ArrayList<Card> treasures, ArrayList<Card> order) {
+        Player player = context.getPlayer();
+        boolean hasTrash = false;
+        for (Card card : player.getHand())
+            hasTrash |= isTrashCard(card);
+        Card[] first = {Cards.investment, Cards.collection, Cards.tiara, Cards.anvil, Cards.warChest, Cards.crystalBall};
+        for (Card kind : first) {
+            for (int i = treasures.size() - 1; i >= 0; i--) {
+                if (!treasures.get(i).equals(kind))
+                    continue;
+                Card card = treasures.remove(i);
+                // Investment has to trash a card: a bad one, or none if it is the last card in hand
+                if (!kind.equals(Cards.investment) || hasTrash || player.getHand().size() == 1)
+                    order.add(card);
+            }
+        }
+    }
+
+    @Override
+    public Card blockade_cardToObtain(MoveContext context) {
+        return bestCardExcept(context, 4, Collections.<Card>emptyList());
+    }
+
+    @Override
+    public boolean sailor_shouldPlay(MoveContext context, Card card) {
+        return true;
+    }
+
+    @Override
+    public Card sailor_cardToTrash(MoveContext context) {
+        return pickOutCard(context.getPlayer().getHand(), getTrashCards());
+    }
+
+    @Override
+    public boolean pirate_shouldPlay(MoveContext context) {
+        return true;
+    }
+
+    @Override
+    public Card pirate_treasureToObtain(MoveContext context) {
+        return mine_treasureToObtain(context, 6, 0, false);
+    }
+
+    @Override
+    public Card anvil_treasureToDiscard(MoveContext context) {
+        Card gain = anvil_cardToObtain(context);
+        if (gain == null || isOnlyVictory(gain, context.getPlayer()) || isTrashCard(gain))
+            return null;
+        Card worst = null;
+        for (Card card : context.getPlayer().getTreasuresInHand(context)) {
+            if (worst == null || card.getAddGold() < worst.getAddGold())
+                worst = card;
+        }
+        if (worst == null || worst.getAddGold() > 1 || worst.getCost(null) > 0)
+            return null;
+        // Not if the coin is needed for a Province or a Gold
+        int coins = getCurrencyTotal(context);
+        return coins == 8 || coins == 6 ? null : worst;
+    }
+
+    @Override
+    public Card anvil_cardToObtain(MoveContext context) {
+        return bestCardExcept(context, 4, Collections.<Card>emptyList());
+    }
+
+    @Override
+    public boolean clerk_shouldPlay(MoveContext context) {
+        return true;
+    }
+
+    @Override
+    public Card clerk_attack_cardToPutBackOnDeck(MoveContext context) {
+        return lowestCard(context, context.attackedPlayer.getHand(), true);
+    }
+
+    @Override
+    public Card investment_cardToTrash(MoveContext context) {
+        CardList hand = context.getPlayer().getHand();
+        Card card = pickOutCard(hand, getTrashCards());
+        return card != null ? card : lowestCard(context, hand, false);
+    }
+
+    @Override
+    public InvestmentOption investment_chooseOption(MoveContext context) {
+        return CardImplProsperity.countTreasureNames(context, context.getPlayer()) >= 3 ? InvestmentOption.TrashForVictoryTokens : InvestmentOption.AddGold;
+    }
+
+    @Override
+    public Card tiara_treasureToPlay(MoveContext context) {
+        return crown_treasureToPlay(context);
+    }
+
+    @Override
+    public CrystalBallOption crystalBall_chooseOption(MoveContext context, Card card) {
+        Player player = context.getPlayer();
+        if (isTrashCard(card))
+            return CrystalBallOption.Trash;
+        if (card.is(Type.Treasure, player, context))
+            return CrystalBallOption.Play;
+        if (card.is(Type.Action, player))
+            return vassal_shouldPlayCard(context, card) ? CrystalBallOption.Play : CrystalBallOption.KeepOnDeck;
+        return isOnlyVictory(card, player) ? CrystalBallOption.Discard : CrystalBallOption.KeepOnDeck;
+    }
+
+    @Override
+    public Card warChest_cardToName(MoveContext context) {
+        return bestCardExcept(context, 5, context.warChestNamed);
+    }
+
+    @Override
+    public Card warChest_cardToObtain(MoveContext context) {
+        return bestCardExcept(context, 5, context.warChestNamed);
     }
 }

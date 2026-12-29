@@ -1210,6 +1210,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     public void addCardToTable(MyCard c) {
+        if (c.isCurse)
+            Cards.curseIsTreasure = c.isTreasure; // a guest's phone doesn't run the game, so it hears about Charlatan here
         // Localize a few strings in the card before actually saving it.
         Strings.localizeMyCard(c);
         GameTableViews.addCard(c.id, c);

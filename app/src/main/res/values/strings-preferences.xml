@@ -67,6 +67,18 @@
 		<item>Second edition (2016)</item>
 		<item>Use cards from both</item>
 	</string-array>
+	<string name="pref_seaside_edition_title">Seaside edition</string>
+	<string-array name="pref_seaside_editions">
+		<item>First edition (2009)</item>
+		<item>Second edition (2022)</item>
+		<item>Use cards from both</item>
+	</string-array>
+	<string name="pref_prosperity_edition_title">Prosperity edition</string>
+	<string-array name="pref_prosperity_editions">
+		<item>First edition (2010)</item>
+		<item>Second edition (2022)</item>
+		<item>Use cards from both</item>
+	</string-array>
 
 	<string name="pref_viewstyle_title">Card style</string>
 	<string-array name="viewstyle_names">

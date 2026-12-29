@@ -179,6 +179,10 @@
     <string name="toast_mountainPassNoBid">Puerto de Montaña: No hubo ofertas</string>
     <string name="obtained">%1$s ganada</string>
     <string name="card_gained_from">%1$s recibida de %2$s</string>
+    <string name="CorsairAttacks">Corsair: tu primera Plata u Oro se elimina</string>
+    <string name="BlockadeAttacks">Blockade: %1$s viene con una Maldición</string>
+    <string name="investment_option_trash">Eliminar esta carta: +1 Punto de victoria por cada Tesoro distinto en tu mano</string>
+    <string name="war_chest_query">%1$s: nombra una carta que cueste como máximo $%2$s. %3$s no puede ganarla.</string>
     <string name="card_passed_to">%1$s pasada a %2$s</string>
     <string name="eventBought">%1$s comprado</string>
     <string name="trashed">%1$s eliminada</string>

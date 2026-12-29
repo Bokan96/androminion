@@ -111,6 +111,10 @@
     <string name="toast_mountainPassNoBid">山口：没有出价</string>
     <string name="obtained">获取 %1$s</string>
     <string name="card_gained_from">从 %2$s 获得 %1$s</string>
+    <string name="CorsairAttacks">Corsair：你打出的第一张银币或金币会被废弃</string>
+    <string name="BlockadeAttacks">Blockade：获得%1$s时还会获得一张诅咒</string>
+    <string name="investment_option_trash">废弃这张卡：手牌中每有一种不同的财宝，+1 分数指示物</string>
+    <string name="war_chest_query">%1$s：指定一张价值至多为 $%2$s 的卡，%3$s 不能获得它。</string>
     <string name="card_passed_to">将 %1$s 传给 %2$s</string>
     <string name="eventBought">购买 %1$s</string>
     <string name="trashed">废弃 %1$s</string>

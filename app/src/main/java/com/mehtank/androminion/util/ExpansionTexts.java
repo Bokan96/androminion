@@ -36,6 +36,12 @@ public class ExpansionTexts {
             case Intrigue2E:
             case IntrigueAll:
                 return Expansion.Intrigue.name();
+            case Seaside2E:
+            case SeasideAll:
+                return Expansion.Seaside.name();
+            case Prosperity2E:
+            case ProsperityAll:
+                return Expansion.Prosperity.name();
             default:
                 return expansion.name();
         }

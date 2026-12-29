@@ -11,7 +11,7 @@ public enum CardEdition {
     BOTH,
     /** Left out of the second edition, see CardStatus */
     FIRST,
-    /** New in the second edition. Some of them can't be played yet. */
+    /** New in the second edition */
     SECOND;
 
     public static CardEdition of(Card card) {

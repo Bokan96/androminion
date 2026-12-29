@@ -44,6 +44,7 @@ import android.widget.Spinner;
 import android.widget.Toast;
 import android.widget.TextView;
 import android.widget.ToggleButton;
+import com.mehtank.androminion.util.Editions;
 import com.mehtank.androminion.util.ExpansionIcons;
 import com.mehtank.androminion.util.ExpansionTexts;
 import androidx.core.widget.TextViewCompat;
@@ -343,11 +344,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mPrefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
 
 		completeSets = new LinkedHashMap<Expansion, ToggleButton>();
-		completeSets.put(getBaseEdition(), (ToggleButton) mView.findViewById(R.id.toggleButtonBaseSet));
-		completeSets.put(getIntrigueEdition(), (ToggleButton) mView.findViewById(R.id.toggleButtonIntrigue));
-		completeSets.put(Expansion.Seaside, (ToggleButton) mView.findViewById(R.id.toggleButtonSeaside));
+		completeSets.put(Editions.get(getActivity(), Expansion.Base), (ToggleButton) mView.findViewById(R.id.toggleButtonBaseSet));
+		completeSets.put(Editions.get(getActivity(), Expansion.Intrigue), (ToggleButton) mView.findViewById(R.id.toggleButtonIntrigue));
+		completeSets.put(Editions.get(getActivity(), Expansion.Seaside), (ToggleButton) mView.findViewById(R.id.toggleButtonSeaside));
 		completeSets.put(Expansion.Alchemy, (ToggleButton) mView.findViewById(R.id.toggleButtonAlchemy));
-		completeSets.put(Expansion.Prosperity, (ToggleButton) mView.findViewById(R.id.toggleButtonProsperity));
+		completeSets.put(Editions.get(getActivity(), Expansion.Prosperity), (ToggleButton) mView.findViewById(R.id.toggleButtonProsperity));
 		completeSets.put(Expansion.Cornucopia, (ToggleButton) mView.findViewById(R.id.toggleButtonCornucopia));
 		completeSets.put(Expansion.Hinterlands, (ToggleButton) mView.findViewById(R.id.toggleButtonHinterlands));
 		completeSets.put(Expansion.DarkAges, (ToggleButton) mView.findViewById(R.id.toggleButtonDarkAges));
@@ -439,34 +440,15 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		}
 
 		// Fill card set spinners
-		ArrayList<Expansion> blackListedExpansions = new ArrayList<Expansion>();
-		switch (getBaseEdition()) {
-		case Base:
-			blackListedExpansions.add(Expansion.Base2E);
-			break;
-		case Base2E:
-			blackListedExpansions.add(Expansion.Base);
-			break;
-		default:
-			break;
-		}
-		switch (getIntrigueEdition()) {
-		case Intrigue:
-			blackListedExpansions.add(Expansion.Intrigue2E);
-			break;
-		case Intrigue2E:
-			blackListedExpansions.add(Expansion.Intrigue);
-			break;
-		default:
-			break;
-		}
-
+		// These two have presets for each edition
+		ArrayList<Expansion> blackListedExpansions = new ArrayList<Expansion>(Editions.getOthers(getActivity(), Expansion.Base));
+		blackListedExpansions.addAll(Editions.getOthers(getActivity(), Expansion.Intrigue));
 		setUpPresets(blackListedExpansions);
 
 		// The choices of the last custom game
 		boolean all = mPrefs.getBoolean(RANDOM_ALL_CARDS_PREF, true);
 		for (Expansion set : completeSets.keySet())
-			completeSets.get(set).setChecked(all || mPrefs.getBoolean(RANDOM_USE_SET_PREFIX + set, false));
+			completeSets.get(set).setChecked(all || mPrefs.getBoolean(getUsePref(set), isChosenInOtherEdition(set)));
 		int sideways = Math.max(0, Math.min(DEFAULT_SIDEWAYS, mPrefs.getInt(RANDOM_NUM_SIDEWAYS_CARDS_PREF, DEFAULT_SIDEWAYS)));
 		check(mSidewaysChoice, sideways);
 		check(mPlatColonyChoice, chanceToPos(mPrefs.getInt(PLAT_COLONY_PREF, -1)));
@@ -574,7 +556,9 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	/** @return something that changes when this page has to be built again, because other cards can be chosen */
 	private String getBasis() {
-		StringBuilder basis = new StringBuilder().append(getBaseEdition()).append(getIntrigueEdition());
+		StringBuilder basis = new StringBuilder();
+		for (Expansion expansion : new Expansion[] { Expansion.Base, Expansion.Intrigue, Expansion.Seaside, Expansion.Prosperity })
+			basis.append(Editions.get(getActivity(), expansion));
 		for (int i = 0; i < mPrefs.getInt("LastCardCount", 0); i++)
 			basis.append(mPrefs.getString("LastCard" + i, ""));
 		return basis.toString();
@@ -660,6 +644,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 				if (blackListedExpansions.contains(expansion))
 					continue TypeLoop;
 			}
+			// The others only have presets of the first edition: some don't need its removed cards
+			for (Card card : CardSet.getCardSet(type, -1).getCards()) {
+				if (Editions.isLeftOut(getActivity(), card))
+					continue TypeLoop;
+			}
 			mPresets.add(type);
 		}
 		// The expansions of the presets, each with its symbol
@@ -704,7 +693,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mPresetAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 		mPresetSpinner.setAdapter(mPresetAdapter);
 
-		String defaultGameType = getBaseEdition().equals(Expansion.Base) ? "FirstGame" : "FirstGame2";
+		String defaultGameType = Editions.get(getActivity(), Expansion.Base) == Expansion.Base ? "FirstGame" : "FirstGame2";
 		GameType preset;
 		try {
 			preset = GameType.valueOf(mPrefs.getString("presetPref", defaultGameType));
@@ -934,12 +923,14 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		spinner.setSelection(position >= 0 ? position : adapter.getCount() - 1);
 	}
 
-	private Expansion getBaseEdition() {
-		return Expansion.valueOf(mPrefs.getString("base_set_edition", "Base2E"));
+	/** @return where the choice of an expansion is saved: the same place for all editions, so that it stays when the edition changes */
+	private static String getUsePref(Expansion set) {
+		return RANDOM_USE_SET_PREFIX + Editions.getFirst(set);
 	}
 
-	private Expansion getIntrigueEdition() {
-		return Expansion.valueOf(mPrefs.getString("intrigue_edition", "Intrigue2E"));
+	/** Until version 11.5b, each edition of Base and Intrigue had its own place */
+	private boolean isChosenInOtherEdition(Expansion set) {
+		return mPrefs.getBoolean(RANDOM_USE_SET_PREFIX + set, false);
 	}
 
 	private void initListeners() {
@@ -1160,7 +1151,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			if (chosen)
 				type.append("-").append(set.getKey());
 			all &= chosen;
-			edit.putBoolean(RANDOM_USE_SET_PREFIX + set.getKey(), chosen);
+			edit.putBoolean(getUsePref(set.getKey()), chosen);
 		}
 		edit.putBoolean(RANDOM_ALL_CARDS_PREF, all);
 		strs.add(type.toString());

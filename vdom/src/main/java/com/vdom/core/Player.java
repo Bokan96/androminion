@@ -75,6 +75,7 @@ public abstract class Player {
     protected CardList faithfulHound;
     protected CardList ghost;
     protected CardList cargoShip;
+    protected ArrayList<BlockadeEffect> blockade;
     protected ArrayList<ArrayList<Card>> research;
     protected int sinisterPlotTokens = 0;
     protected ArrayList<ArrayList<Card>> church;
@@ -93,6 +94,17 @@ public abstract class Player {
     public Player controlPlayer = this;
     public boolean controlled = false;
     
+    /** A card that is set aside with Blockade until the player's next turn */
+    static class BlockadeEffect {
+        final Card card;
+        /** The players who gain a Curse with each copy of the card that they gain in their turn */
+        final ArrayList<Player> attacked = new ArrayList<Player>();
+
+        BlockadeEffect(Card card) {
+            this.card = card;
+        }
+    }
+
     static class DurationEffect {
     	public int numTurnsLeft;
     	public Card effect;
@@ -406,6 +418,7 @@ public abstract class Player {
         faithfulHound = new CardList(this, "Faithful Hound");
         ghost = new CardList(this, "Ghost");
         cargoShip = new CardList(this, "Cargo Ship");
+        blockade = new ArrayList<BlockadeEffect>();
         research = new ArrayList<ArrayList<Card>>();
         church = new ArrayList<ArrayList<Card>>();
         boonsForCleanup = new CardList(this, "Boons");
@@ -1092,6 +1105,9 @@ public abstract class Player {
         }
         for (Card card : cargoShip) {
             allCards.add(card);
+        }
+        for (BlockadeEffect effect : blockade) {
+            allCards.add(effect.card);
         }
         for (ArrayList<Card> curResearch : research) {
         	allCards.addAll(curResearch);
@@ -2287,6 +2303,18 @@ public abstract class Player {
 		Pass
 	}
 	
+	public static enum InvestmentOption {
+        AddGold,
+        TrashForVictoryTokens
+    }
+
+    public static enum CrystalBallOption {
+        Trash,
+        Discard,
+        Play,
+        KeepOnDeck
+    }
+
 	public static enum TransportOption {
         ExileActionFromSupply,
         TopdeckActionFromExile
@@ -3090,4 +3118,37 @@ public abstract class Player {
     public abstract Card[] sirMichael_attack_cardsToKeep(MoveContext context);
 
     public abstract Card dameNatalie_cardToObtain(MoveContext context);
+
+    // Seaside and Prosperity, second edition
+
+    public abstract Card blockade_cardToObtain(MoveContext context);
+
+    public abstract boolean sailor_shouldPlay(MoveContext context, Card card);
+
+    public abstract Card sailor_cardToTrash(MoveContext context);
+
+    public abstract boolean pirate_shouldPlay(MoveContext context);
+
+    public abstract Card pirate_treasureToObtain(MoveContext context);
+
+    public abstract Card anvil_treasureToDiscard(MoveContext context);
+
+    public abstract Card anvil_cardToObtain(MoveContext context);
+
+    public abstract boolean clerk_shouldPlay(MoveContext context);
+
+    public abstract Card clerk_attack_cardToPutBackOnDeck(MoveContext context);
+
+    public abstract Card investment_cardToTrash(MoveContext context);
+
+    public abstract InvestmentOption investment_chooseOption(MoveContext context);
+
+    public abstract Card tiara_treasureToPlay(MoveContext context);
+
+    public abstract CrystalBallOption crystalBall_chooseOption(MoveContext context, Card card);
+
+    /** @param context of the player who has played War Chest, which isn't the one who names the card */
+    public abstract Card warChest_cardToName(MoveContext context);
+
+    public abstract Card warChest_cardToObtain(MoveContext context);
 }

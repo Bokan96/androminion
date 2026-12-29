@@ -183,7 +183,7 @@ public class CardSet {
 				} else {
 					List<Expansion> expansions = new ArrayList<Expansion>();
 					for (Expansion expansion : Expansion.values()) {
-						if (expansion.isAggregate() || !expansion.isPlayable() ||
+						if (expansion.isAggregate() || !expansion.isInThisGame() ||
 								(randomExcludedExpansions != null && randomExcludedExpansions.contains(expansion)))
 							continue;
 						expansions.add(expansion);
@@ -215,7 +215,7 @@ public class CardSet {
 					possibleExpansions = randomExpansions.toArray(new Expansion[randomExpansions.size()]);
 				}
 				for (Expansion expansion : possibleExpansions) {
-					if (!expansion.isPlayable() || randomExcludedExpansions != null && randomExcludedExpansions.contains(expansion))
+					if (!expansion.isInThisGame() || randomExcludedExpansions != null && randomExcludedExpansions.contains(expansion))
 						continue;
 					kingdomCardsByExpansion.add(new ArrayList<Card>(expansion.getKingdomCards()));
 				}
@@ -273,6 +273,10 @@ public class CardSet {
 		ArrayList<Card> possibleCards = new ArrayList<Card>();
 		for (List<Card> cards : kingdomCardsByExpansion) {
 			possibleCards.addAll(cards);
+		}
+		if (!Game.savedBefore116) {
+			// The editions of an expansion share most of their cards, but each card must only be drawn once
+			possibleCards = new ArrayList<Card>(new LinkedHashSet<Card>(possibleCards));
 		}
 		shuffle(possibleCards);
 		
@@ -417,7 +421,8 @@ public class CardSet {
 		int numKingdomCards = 0;
 		for (Expansion e : Expansion.values()) {
 			if (e.isAggregate()) continue;
-			if (e == Expansion.Base || e == Expansion.Intrigue) continue;
+			if (e == Expansion.Base || e == Expansion.Intrigue || !e.isInThisGame()) continue;
+			if (!Game.savedBefore116 && (e == Expansion.Seaside || e == Expansion.Prosperity)) continue;
 			numKingdomCards += e.getKingdomCards().size();
 		}
 		int numSidewaysCards = Cards.eventsCards.size() + Cards.projectCards.size() + Cards.landmarkCards.size() + Cards.wayCards.size();

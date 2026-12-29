@@ -73,6 +73,16 @@ public class MoveContext {
     public boolean wayOfTheSealPlayed = false;
     public int merchantGuildEffects = 0;
     public ArrayList<Card> frogCards = new ArrayList<>();
+    /** How many gained Durations may still be played because of Sailors */
+    public int sailorEffects = 0;
+    public int tiarasPlayed = 0;
+    public int collectionsPlayed = 0;
+    /** Cards that were named for War Chests in this turn */
+    public ArrayList<Card> warChestNamed = new ArrayList<Card>();
+    /** For Corsair, which trashes only the first of them */
+    public boolean silverOrGoldPlayed = false;
+    /** The next card gained because of Blockade is set aside */
+    boolean blockadeSetsAside = false;
 
     public enum PileSelection {DISCARD,HAND,DECK,ANY};
     public PileSelection hermitTrashCardPile = PileSelection.ANY;

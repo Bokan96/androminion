@@ -656,6 +656,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setHauntedWoodsAttacks(game.hauntedWoodsAttacks(player))
                 .setEnchantressAttacks(!context.enchantressAlreadyAffected && game.enchantressAttacks(player))
                 .setGatekeeperAttacks(game.gatekeeperAttacks(player))
+                .setCorsairAttacks(!context.silverOrGoldPlayed && game.corsairAttacks(player))
+                .setBlockadedCards(arrayListToIntArr(game.getBlockadedCards(player)))
                 .setHasDeluded(hasDeluded)
                 .setHasEnvious(hasEnvious)
                 .setHasLostInTheWoods(hasLostInTheWoods)
@@ -1165,6 +1167,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             extras.add(game.swampHagAttacks(event.getPlayer()));
             extras.add(game.hauntedWoodsAttacks(event.getPlayer()));
             extras.add(game.enchantressAttacks(event.getPlayer()));
+            extras.add(game.corsairAttacks(event.getPlayer()));
+            extras.add(game.getBlockadedCards(event.getPlayer()));
         } else if (event.getType() == EventType.TurnEnd) {
             clearPlayedCards();
             

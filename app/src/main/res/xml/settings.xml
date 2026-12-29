@@ -223,6 +223,20 @@
                 android:entries="@array/pref_intrigue_editions"
                 android:entryValues="@array/pref_intrigue_edition_keys"
                 android:defaultValue="@string/pref_intrigue_cards_default" />
+            <ListPreference
+                android:key="seaside_edition"
+                android:title="@string/pref_seaside_edition_title"
+                android:summary="%s"
+                android:entries="@array/pref_seaside_editions"
+                android:entryValues="@array/pref_seaside_edition_keys"
+                android:defaultValue="@string/pref_seaside_cards_default" />
+            <ListPreference
+                android:key="prosperity_edition"
+                android:title="@string/pref_prosperity_edition_title"
+                android:summary="%s"
+                android:entries="@array/pref_prosperity_editions"
+                android:entryValues="@array/pref_prosperity_edition_keys"
+                android:defaultValue="@string/pref_prosperity_cards_default" />
             <SwitchPreferenceCompat
                 android:key="old_rules"
                 android:title="@string/old_rules_pref_title"

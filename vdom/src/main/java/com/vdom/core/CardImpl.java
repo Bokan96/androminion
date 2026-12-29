@@ -526,7 +526,10 @@ public class CardImpl implements Card, Comparable<Card>{
     	return getTypes(null);
     }
         
+    private static final Type[] CURSE_AND_TREASURE = {Type.Curse, Type.Treasure};
+
     public Type[] getTypes(Player player) {
+        Type[] types = kind == Cards.Kind.Curse && Cards.curseIsTreasure ? CURSE_AND_TREASURE : this.types;
         if (player == null || (!player.hasProject(Cards.capitalism) && (player.getInheritance() == null || !this.equals(Cards.estate)))) {
             return types;
         }
@@ -645,6 +648,8 @@ public class CardImpl implements Card, Comparable<Card>{
 
     @Override
     public int getAddGold() {
+        if (kind == Cards.Kind.Curse)
+            return Cards.curseIsTreasure ? 1 : 0;
         return addGold;
     }
 
@@ -764,7 +769,7 @@ public class CardImpl implements Card, Comparable<Card>{
         } else if (this.equals(Cards.silver) || this.equals(Cards.gold)) {
             context.addCoins(context.envious ? 1 : addGold, responsible, playContext);
         } else {
-            context.addCoins(addGold, responsible, playContext);
+            context.addCoins(getAddGold(), responsible, playContext);
         }
         //+Potion
         if (providePotion()) {
@@ -891,6 +896,13 @@ public class CardImpl implements Card, Comparable<Card>{
         	followInstructions(game, context, this, currentPlayer, isThronedPlay);
         }
     
+        if (equals(Cards.silver) || equals(Cards.gold)) {
+            // Two Corsairs also trash only one card. It has given its Coins by now, and playing it again still would.
+            if (!context.silverOrGoldPlayed && game.corsairAttacks(currentPlayer))
+                currentPlayer.trashFromPlay(this, Cards.corsair, context);
+            context.silverOrGoldPlayed = true;
+        }
+
         if (isAction || is(Type.Night)) {
         	// Don't broadcast card played event for non-action Treasures
 	        event = new GameEvent(GameEvent.EventType.PlayedCard, (MoveContext) context);
@@ -1336,6 +1348,9 @@ public class CardImpl implements Card, Comparable<Card>{
         case Crown:
             treasure = currentPlayer.controlPlayer.crown_treasureToPlay(context);
             break;
+        case Tiara:
+            treasure = currentPlayer.controlPlayer.tiara_treasureToPlay(context);
+            break;
         default:
         	break;
     	}
@@ -1348,6 +1363,8 @@ public class CardImpl implements Card, Comparable<Card>{
             
             if (this.kind == Cards.Kind.Counterfeit) {
                 currentPlayer.trashFromPlay(treasure, this, context);
+            } else if (cardToPlay.is(Type.Duration, currentPlayer) && !Game.savedBefore116) {
+                multiplyCard(cardToPlay);
             }
     	}
     }
