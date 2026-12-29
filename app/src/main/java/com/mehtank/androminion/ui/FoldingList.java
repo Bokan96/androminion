@@ -4,6 +4,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.text.Html;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -19,7 +20,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.Fonts;
 
 /** A long text as a list of its sections. A tap on a heading opens or closes the text below it. */
 public final class FoldingList {
@@ -68,7 +68,7 @@ public final class FoldingList {
 		name.setText(trim(Html.fromHtml(title)));
 		name.setTextColor(CardView.getThemeColor(context, R.attr.accentColor));
 		name.setTextSize(17);
-		name.setTypeface(Fonts.getHeading(context, true));
+		name.setTypeface(Typeface.DEFAULT_BOLD);
 		header.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 		final TextView arrow = new TextView(context);
 		arrow.setTextColor(CardView.getThemeColor(context, R.attr.tableMutedTextColor));

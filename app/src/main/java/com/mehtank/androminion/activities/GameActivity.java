@@ -284,7 +284,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			}
 		});
 
-		appearance = getAppearance();
+		appearance = ThemeSetter.getAppearance(this);
 
 		guestMode = getIntent().getBooleanExtra(NetPlay.EXTRA_GUEST, false);
 		ArrayList<String> guests = getIntent().getStringArrayListExtra(NetPlay.EXTRA_GUESTS);
@@ -402,15 +402,9 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		splash.setBackground(TableBackground.get(this));
 	}
 
-	private String getAppearance() {
-		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-		return ThemeSetter.getAppearance(this)
-				+ prefs.getBoolean("card_counts", true) + prefs.getBoolean("vp_counter", true);
-	}
-
 	/** If it is necessary after a change of the settings, builds the screen again and continues the game there. */
 	private boolean restartForAppearance() {
-		if (!gameRunning || restoring || GameRecord.getCurrent() == null || getAppearance().equals(appearance))
+		if (!gameRunning || restoring || GameRecord.getCurrent() == null || ThemeSetter.getAppearance(this).equals(appearance))
 			return false;
 		applyOptions();
 		recreate();

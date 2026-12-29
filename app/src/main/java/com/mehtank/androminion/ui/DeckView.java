@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
 import android.text.SpannableStringBuilder;
@@ -18,10 +19,8 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.Fonts;
 import com.vdom.comms.GameStatus.JourneyTokenState;
 
 public class DeckView extends RelativeLayout implements OnLongClickListener {
@@ -101,10 +100,6 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	private static final int TINT_CORNER_DP = 5, TINT_GAP_DP = 1, TINT_PADDING_DP = 6;
 	private int tint = Color.TRANSPARENT;
 
-	private boolean showCardCounts = true;
-	private boolean showVp = false;
-
-	
 
 	public DeckView(Context context) {
 		this(context, null);
@@ -154,15 +149,6 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 				onColumnsChange.run();
 		});
 
-        if(!PreferenceManager.getDefaultSharedPreferences(context).getBoolean("card_counts", true)) {
-            showCardCounts = false;
-            counts.setVisibility(GONE);
-        }
-        
-        if(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("vp_counter", true)) {
-            showVp = true;
-        }
-        
         TypedValue typedValue = new TypedValue();
 		context.getTheme().resolveAttribute(R.attr.stashTextColor, typedValue, true);
 		stashColor = typedValue.data;
@@ -240,7 +226,7 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		if (showColor) // the color of the player's tokens on the piles; only behind the name, not in the whole column
 			nameText.setSpan(new BackgroundColorSpan(color), 0, nameText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 		name.setText(nameText);
-		name.setTypeface(Fonts.getText(getContext(), highlight));
+		name.setTypeface(highlight ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
 		name.setTextColor(highlight && !showColor ? accentColor : textColor);
 		
 		if (pt != 0) {
@@ -370,24 +356,22 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
         	treasureChest.setVisibility(GONE);
         }
         
-        if(showCardCounts) {
-        	Context c = getContext();
-        	// The other players: cards in hand, with Stashes in their colour, and all their cards. Your own row only has
-        	// the points: your deck and discard pile are in the top bar, and you see your hand.
-        	countsHand.setText(String.valueOf(handSize));
-        	setPileNumberSize(countsHand, COUNT_TEXT_DP);
-        	countsStashes.setText(stashesInHand > 0 ? "(" + stashesInHand + ")" : "");
-        	countsHand.setContentDescription(String.format(c.getString(R.string.status_hand_size), handSize)
-        			+ (stashesInHand > 0 ? ", " + String.format(c.getString(R.string.status_hand_stashes), stashesInHand) : ""));
-        	countsCards.setText(String.valueOf(numCards));
-        	setPileNumberSize(countsCards, COUNT_TEXT_DP);
-        	countsCards.setContentDescription(String.format(c.getString(R.string.status_total_cards), numCards));
-        	countsVp.setVisibility(showVp ? VISIBLE : GONE);
-        	countsVp.setContentDescription(String.format(c.getString(R.string.status_vp), vp));
-        	vpChange.set(vp, known && showVp);
-        	countsHand.setVisibility(ownRow ? GONE : VISIBLE);
-        	countsCards.setVisibility(ownRow ? GONE : VISIBLE);
-        }
+        Context c = getContext();
+        // The other players: cards in hand, with Stashes in their colour, and all their cards. Your own row only has
+        // the points: your deck and discard pile are in the top bar, and you see your hand.
+        countsHand.setText(String.valueOf(handSize));
+        setPileNumberSize(countsHand, COUNT_TEXT_DP);
+        countsStashes.setText(stashesInHand > 0 ? "(" + stashesInHand + ")" : "");
+        countsHand.setContentDescription(String.format(c.getString(R.string.status_hand_size), handSize)
+        		+ (stashesInHand > 0 ? ", " + String.format(c.getString(R.string.status_hand_stashes), stashesInHand) : ""));
+        countsCards.setText(String.valueOf(numCards));
+        setPileNumberSize(countsCards, COUNT_TEXT_DP);
+        countsCards.setContentDescription(String.format(c.getString(R.string.status_total_cards), numCards));
+        countsVp.setContentDescription(String.format(c.getString(R.string.status_vp), vp));
+        countsVp.setVisibility(VISIBLE); // not before the first numbers
+        vpChange.set(vp, known);
+        countsHand.setVisibility(ownRow ? GONE : VISIBLE);
+        countsCards.setVisibility(ownRow ? GONE : VISIBLE);
 	}
 	
 	/** The size of the numbers on the symbols of a row */
@@ -418,8 +402,8 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	 */
 	public int[] getColumns() {
 		Paint bold = new Paint(name.getPaint());
-		bold.setTypeface(Fonts.getText(getContext(), true));
-		return new int[] { (int) Math.ceil(bold.measureText(nameStr)) + 1, showCardCounts && !ownRow ? getTextWidth(countsStashes) : 0,
+		bold.setTypeface(Typeface.DEFAULT_BOLD);
+		return new int[] { (int) Math.ceil(bold.measureText(nameStr)) + 1, !ownRow ? getTextWidth(countsStashes) : 0,
 				vpChange.isOpen() ? Math.max(changeWidth, getTextWidth(vpChangeText)) : 0 };
 	}
 
@@ -495,18 +479,14 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		StringBuilder sb = new StringBuilder();
 		sb.append(String.format(c.getString(R.string.status_turn_number), turns, (isCurrentTurn ? c.getString(R.string.status_current_turn) : "")));
 		sb.append("\n\n");
-		if(showCardCounts) {
-			sb.append(String.format(c.getString(R.string.status_deck_size), deckSize, (this.stashOnDeck ? c.getString(R.string.status_stash_on_deck) : "")) + "\n");
-			sb.append(String.format(c.getString(R.string.status_hand_size), handSize) + "\n");
-			if (stashesInHand > 0) {
-				sb.append(String.format(c.getString(R.string.status_hand_stashes), stashesInHand) + "\n");
-			}
-			sb.append(String.format(c.getString(R.string.status_total_cards), numCards) + "\n");
-			if (showVp) {
-				sb.append(String.format(c.getString(R.string.status_vp), vp) + "\n");
-			}
-			sb.append("\n");
+		sb.append(String.format(c.getString(R.string.status_deck_size), deckSize, (this.stashOnDeck ? c.getString(R.string.status_stash_on_deck) : "")) + "\n");
+		sb.append(String.format(c.getString(R.string.status_hand_size), handSize) + "\n");
+		if (stashesInHand > 0) {
+			sb.append(String.format(c.getString(R.string.status_hand_stashes), stashesInHand) + "\n");
 		}
+		sb.append(String.format(c.getString(R.string.status_total_cards), numCards) + "\n");
+		sb.append(String.format(c.getString(R.string.status_vp), vp) + "\n");
+		sb.append("\n");
 		if (hasMinusOneCoinToken)
 			sb.append(c.getString(R.string.status_has_minus_coin_token) + "\n");
 		if (hasMinusOneCardToken)

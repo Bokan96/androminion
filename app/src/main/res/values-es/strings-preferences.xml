@@ -20,7 +20,6 @@
 	<string name="settings_vibration_summary">Al elegir una carta o tener que decidir, y cuando empieza tu turno</string>
 	<string name="settings_vibration_is_on">Vibración activada</string>
 	<string name="settings_vibration_is_off">Vibración desactivada</string>
-	<string name="settings_players">Jugadores</string>
 	<string name="settings_editions">Ediciones</string>
 	<string name="settings_folder">Carpeta con imágenes de cartas</string>
 	<string name="settings_folder_summary">Para las cartas sin imagen en la aplicación</string>
@@ -98,10 +97,6 @@
 	<string name="showenglishnames_pref_title">Mostrar nombres en inglés también</string>
 	<string name="showenglishnames_pref_summary">Después del nombre de la carta</string>
 	<string name="next_game_pref_title">Para los juegos subsiguientes</string>
-	<string name="card_counts_pref_title">Numero de cartas</string>
-	<string name="card_counts_pref_summary">Cartas de los demás jugadores en la mano y en total</string>
-	<string name="vp_counter_pref_title">Contador de Puntos de Victoria</string>
-	<string name="vp_counter_pref_summary">Mostrar PV de los jugadores durante el juego</string>
 
 	<string name="logging_pref_title">Registros del juego</string>
 	<string name="testing_pref_title">Depuración</string>
@@ -130,11 +125,6 @@
 	<string name="type_strip_pref_summary">El color del tipo de carta, a la izquierda de cada casilla</string>
 	<string name="moving_cards_pref_title">Cartas en movimiento</string>
 	<string name="moving_cards_pref_summary">Las cartas se deslizan entre tu mano, la mesa, tu mazo y el desecho, y las Acciones se balancean al jugarlas</string>
-	<string name="font_pref_title">Fuente</string>
-	<string name="font_standard">Estándar</string>
-	<string name="button_style_pref_title">Estilo de los botones</string>
-	<string name="button_style_frame">Marco de carta</string>
-	<string name="button_style_classic">Clásico</string>
 	<string name="settings_cards">Cartas</string>
 	<string name="style_options_title">Opciones de %1$s</string>
 	<string name="minimal_icons_pref_title">Iconos de las cartas</string>

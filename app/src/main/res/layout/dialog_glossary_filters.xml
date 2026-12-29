@@ -17,7 +17,6 @@
         android:text="@string/glossary_filters"
         android:textColor="?attr/tableTextColor"
         android:textSize="20sp"
-        android:fontFamily="?attr/headingFont"
         android:textStyle="bold" />
 
     <ScrollView

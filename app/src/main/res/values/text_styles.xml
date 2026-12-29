@@ -4,12 +4,11 @@
     <style name="style_cardview_name">
         <item name="android:textSize">15sp</item>
         <item name="android:textColor">?attr/tableTextColor</item>
-        <item name="android:fontFamily">?attr/titleFont</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:ellipsize">end</item>
     </style>
 
     <style name="style_cardview_cost">
-        <item name="android:fontFamily">?attr/numberFont</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:gravity">center</item>
@@ -61,7 +60,6 @@
     </style>
 
     <style name="style_cardview_count">
-        <item name="android:fontFamily">?attr/numberFont</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">?attr/tableTextColor</item>
         <item name="android:includeFontPadding">false</item>

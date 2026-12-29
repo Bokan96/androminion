@@ -45,6 +45,8 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 12.0b</h3>
+		* Fewer options in Settings, Appearance: buttons always have the card frame, texts are in the font of your phone, and the card counts and victory points of all players are always shown <br>
 		<h3>Version 11.9b</h3>
 		* Forge: while you select cards to trash, the cards you can gain for them are highlighted <br>
 		* Coppers show what they give after Coppersmith <br>
@@ -53,7 +55,7 @@
 		<h3>Version 11.8b</h3>
 		* New sounds for selecting, trashing and shuffling cards, attacks, the start of your turn, winning and losing <br>
 		<h3>Version 11.7b</h3>
-		* New look for buttons and boxes, like the frame of a card; the old one is “Classic” in Settings, Appearance <br>
+		* New look for buttons and boxes, like the frame of a card <br>
 		* 39 more presets with the new cards of Seaside and Prosperity; the editions in Settings, Card rules decide which ones you see <br>
 		* Presets always have the Platinum, Colony and Shelters that belong to them <br>
 		* Cutpurse is back in custom games with Seaside\'s second edition <br>
@@ -105,7 +107,6 @@
 		* Sharper pictures of the basic cards, Base, Intrigue, Seaside, Alchemy and Prosperity <br>
 		* Glossary: the 18 new cards of the second editions of Seaside and Prosperity, not playable yet <br>
 		* Glossary: clearer filters, also by art and for removed cards, and groups by expansion or edition <br>
-		* Font: choose Dominion in Settings, Appearance for letters like those on the cards <br>
 		* The names of cards are in the middle <br>
 		* Two more tables: Stone and Damask <br>
 		* Presets tell what their expansion is about <br>

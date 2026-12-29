@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.AttributeSet;
@@ -15,7 +16,6 @@ import java.util.ArrayList;
 import androidx.core.content.ContextCompat;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.Fonts;
 import com.vdom.api.Card;
 import com.vdom.core.Type;
 
@@ -41,7 +41,6 @@ public class SymbolsView extends View {
     private static final float[] TEXT_SIZE = { 0.62f, 0.5f, 0.62f, 0.62f, 0.62f, 0.56f };
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final float numberScale;
     private final int gap;
     private final int fullSize;
     private final int maxRows;
@@ -61,8 +60,7 @@ public class SymbolsView extends View {
         fullSize = a.getDimensionPixelSize(R.styleable.SymbolsView_symbolSize, 0);
         maxRows = a.getInt(R.styleable.SymbolsView_maxSymbolRows, 1);
         a.recycle();
-        paint.setTypeface(Fonts.getNumber(context));
-        numberScale = Fonts.getNumberScale(context);
+        paint.setTypeface(Typeface.DEFAULT_BOLD);
         paint.setTextAlign(Paint.Align.CENTER);
     }
 
@@ -146,7 +144,7 @@ public class SymbolsView extends View {
             symbol.setBounds(x, y, x + width, y + height);
             symbol.draw(canvas);
             if (amounts[i] != 1 || i == COINS && coinsChange || i == POINTS) {
-                paint.setTextSize(size * TEXT_SIZE[i] * numberScale);
+                paint.setTextSize(size * TEXT_SIZE[i]);
                 paint.setColor(ContextCompat.getColor(getContext(), i == POINTS ? R.color.symbolVpText : R.color.coinText));
                 String number = String.valueOf(amounts[i]).replace('-', '\u2212');
                 float textX = x + width * TEXT_X[i];

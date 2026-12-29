@@ -8,6 +8,7 @@ import java.util.Map;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
@@ -24,7 +25,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.Fonts;
 
 /**
  * Cards over the darkened game, each card once with its number, in one or more sections such as a player's cards or
@@ -267,7 +267,7 @@ class PileDialog extends Dialog {
             heading.setText(title);
             heading.setTextSize(20);
             heading.setTextColor(LIGHT_TEXT);
-            heading.setTypeface(Fonts.getTitle(context));
+            heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             heading.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             headingParams.topMargin = content.getChildCount() == 0 && allTitle == null ? 0 : dp(24);

@@ -42,21 +42,6 @@
             android:entries="@array/theme_names"
             android:entryValues="@array/theme_keys"
             android:defaultValue="@string/pref_theme_default" />
-        <!-- See util/ThemeSetter.java -->
-        <ListPreference
-            android:key="font"
-            android:title="@string/font_pref_title"
-            android:summary="%s"
-            android:entries="@array/font_names"
-            android:entryValues="@array/font_keys"
-            android:defaultValue="standard" />
-        <ListPreference
-            android:key="button_style"
-            android:title="@string/button_style_pref_title"
-            android:summary="%s"
-            android:entries="@array/button_style_names"
-            android:entryValues="@array/button_style_keys"
-            android:defaultValue="frame" />
         <!-- See util/TableBackground.java -->
         <com.mehtank.androminion.ui.TablePreference
             android:widgetLayout="@layout/preference_table_preview"
@@ -130,20 +115,6 @@
                 android:key="moving_cards"
                 android:title="@string/moving_cards_pref_title"
                 android:summary="@string/moving_cards_pref_summary"
-                android:defaultValue="true" />
-        </PreferenceCategory>
-        <PreferenceCategory
-            android:title="@string/settings_players">
-            <SwitchPreferenceCompat
-                android:key="card_counts"
-                android:title="@string/card_counts_pref_title"
-                android:summary="@string/card_counts_pref_summary"
-                android:defaultValue="true" />
-            <SwitchPreferenceCompat
-                android:key="vp_counter"
-                android:title="@string/vp_counter_pref_title"
-                android:summary="@string/vp_counter_pref_summary"
-                android:dependency="card_counts"
                 android:defaultValue="true" />
         </PreferenceCategory>
     </PreferenceScreen>

@@ -19,7 +19,6 @@ import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.Fonts;
 
 /**
  * A number on a coin or another symbol, in the middle of it. Android centres a line of text by the height of the font,
@@ -39,22 +38,9 @@ public class NumberView extends AppCompatTextView {
 
     public NumberView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        super.setTextSize(TypedValue.COMPLEX_UNIT_PX, getTextSize() * Fonts.getNumberScale(context));
         TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.NumberView);
         outline = a.getColor(R.styleable.NumberView_outlineColor, Color.TRANSPARENT);
         a.recycle();
-    }
-
-    /** All sizes are for the standard font. In a font with low digits, they are larger, so that they look the same. */
-    @Override
-    public void setTextSize(int unit, float size) {
-        super.setTextSize(unit, size * Fonts.getNumberScale(getContext()));
-    }
-
-    @Override
-    public void setTextAppearance(Context context, int style) {
-        super.setTextAppearance(context, style);
-        super.setTextSize(TypedValue.COMPLEX_UNIT_PX, getTextSize() * Fonts.getNumberScale(context));
     }
 
     /** @return a picture of a coin with this number, as large as the cost on a card is in relation to its coin */

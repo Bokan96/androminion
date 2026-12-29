@@ -564,7 +564,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             islands[i] = cardArrToIntArr(p.getIsland().toArray()); // face up, so every player sees them
             taverns[i] = cardArrToIntArr(p.getTavern().sort(new Util.CardTavernComparator()));
             exiles[i] = cardArrToIntArr(p.getExile().sort(new Util.CardExileComparator()));
-            vp[i] = Game.vpCounter ? p.getVPs() : 0;
+            vp[i] = p.getVPs();
             pirates[i] = p.getPirateShipTreasure();
             victoryTokens[i] = p.getVictoryTokens();
             debtTokens[i] = p.getDebtTokenCount();

@@ -139,8 +139,6 @@ public class Game {
     public static boolean disableAi = false; //only for testing
     public static boolean controlAi = false; //only for testing
     public static boolean maskPlayerNames = false;
-    public static boolean vpCounter = false; // report vp counts to remote players during the game
-    public boolean vpCounterInGame = false;
 
     public static final HashSet<GameEvent.EventType> showEvents = new HashSet<GameEvent.EventType>();
     public static final HashSet<String> showPlayers = new HashSet<String>();
@@ -2231,7 +2229,6 @@ public class Game {
         turnPause = 0;
         sortCards = false;
         maskPlayerNames = false;
-        vpCounter = false;
         actionChains = false;
         suppressRedundantReactions = false;
         chanceForPlatColony = -1;
@@ -2257,7 +2254,6 @@ public class Game {
         String paceArg = "-pace";
         String turnPauseArg = "-turnpause";
         String maskPlayerNamesArg = "-masknames";
-        String vpCounterArg = "-vpcounter";
         String sortCardsArg = "-sortcards";
         String actionChainsArg = "-actionchains";
         String suppressRedundantReactionsArg = "-suppressredundantreactions";
@@ -2302,8 +2298,6 @@ public class Game {
                     sortCards = true;
                 } else if (arg.toLowerCase().equals(maskPlayerNamesArg)) {
                     maskPlayerNames = true;
-                } else if (arg.toLowerCase().equals(vpCounterArg)) {
-                    vpCounter = true;
                 } else if (arg.toLowerCase().equals(actionChainsArg)) {
                     actionChains = true;
                 } else if (arg.toLowerCase().equals(suppressRedundantReactionsArg)) {

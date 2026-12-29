@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The look "Card frame" of buttons, boxes and windows, see ui/FrameDrawable.java. "Classic" is in styles.xml. -->
+<!-- The look of buttons, boxes and windows, like the frame of a card, see ui/FrameDrawable.java. The one for old versions of Android is in styles.xml. -->
 <resources>
 
     <style name="Look.Frame">

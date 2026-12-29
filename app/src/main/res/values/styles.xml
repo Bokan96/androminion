@@ -124,59 +124,17 @@
         <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
     </style>
 
-    <!-- One of these looks of buttons and boxes is laid over the theme, see ThemeSetter -->
+    <!-- The look of buttons and boxes that is laid over the theme, see ThemeSetter -->
     <style name="Look" />
 
-    <!-- Flat, with thin lines. The other one is in look_frame.xml. -->
-    <style name="Look.Classic">
+    <!-- Flat, with thin lines, for Android before 7.0. All others have the one in look_frame.xml. -->
+    <style name="Look.Flat">
         <item name="buttonBackground">@drawable/button_outline</item>
         <item name="buttonPrimaryBackground">@drawable/button_primary</item>
         <item name="buttonToggleBackground">@drawable/button_toggle</item>
         <item name="buttonPress">@null</item>
         <item name="boxBackground">@drawable/section</item>
         <item name="popupBoxBackground">@drawable/popup</item>
-    </style>
-
-    <!-- One of these fonts is laid over the theme, see ThemeSetter -->
-    <style name="Font" />
-
-    <!-- The font of the phone -->
-    <style name="Font.Standard">
-        <item name="titleFont">sans-serif-medium</item>
-        <item name="headingFont">@null</item>
-        <item name="numberFont">@null</item>
-        <item name="logoFont">serif</item>
-        <item name="numberScale">1</item>
-    </style>
-
-    <!-- Free fonts that look like the ones on the cards: Trajan Pro, Minion Pro and Times New Roman -->
-    <style name="Font.Dominion">
-        <item name="titleFont">@font/cinzel</item>
-        <item name="headingFont">@font/cinzel</item>
-        <item name="numberFont">@font/crimson_pro</item>
-        <item name="logoFont">@font/cinzel</item>
-        <item name="numberScale">1.2</item>
-        <item name="android:fontFamily">@font/tinos</item>
-        <item name="actionBarStyle">@style/Widget.Dominion.ActionBar</item>
-        <item name="chipStyle">@style/Widget.Dominion.Chip</item>
-    </style>
-
-    <style name="Widget.Dominion.ActionBar" parent="Widget.AppCompat.ActionBar.Solid">
-        <item name="titleTextStyle">@style/TextAppearance.Dominion.ActionBar.Title</item>
-    </style>
-
-    <style name="TextAppearance.Dominion.ActionBar.Title" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
-        <item name="fontFamily">@font/cinzel</item>
-        <item name="android:fontFamily">@font/cinzel</item>
-    </style>
-
-    <style name="Widget.Dominion.Chip" parent="Widget.MaterialComponents.Chip.Action">
-        <item name="android:textAppearance">@style/TextAppearance.Dominion.Chip</item>
-    </style>
-
-    <style name="TextAppearance.Dominion.Chip" parent="TextAppearance.MaterialComponents.Chip">
-        <item name="fontFamily">@font/tinos</item>
-        <item name="android:fontFamily">@font/tinos</item>
     </style>
 
     <!-- Buttons: gold for the main action, an outline for everything else -->
@@ -246,7 +204,6 @@
 
     <!-- Names of card areas such as "Played" or "Trash" -->
     <style name="TextAppearance.Tabletop.Header" parent="TextAppearance.AppCompat">
-        <item name="android:fontFamily">?attr/headingFont</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">?attr/tableMutedTextColor</item>
@@ -274,7 +231,6 @@
         <item name="android:paddingLeft">0dp</item>
         <item name="android:paddingRight">0dp</item>
         <item name="android:paddingTop">0dp</item>
-        <item name="android:fontFamily">?attr/headingFont</item>
         <item name="android:textColor">?attr/accentColor</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
@@ -339,7 +295,6 @@
     <style name="GlossaryFilterHeading">
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginBottom">2dp</item>
-        <item name="android:fontFamily">?attr/headingFont</item>
         <item name="android:textColor">?attr/accentColor</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>

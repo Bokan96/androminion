@@ -44,7 +44,6 @@ import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.SoundEffects;
-import com.mehtank.androminion.util.ThemeSetter;
 
 /**
  * One page of the settings: the list of all sections, or the settings of one section. All of them are in
@@ -78,7 +77,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         addFlags();
 
         // The screen that is open has to change, too
-        for (String key : new String[] { "theme", "font", ThemeSetter.LOOK_PREF, "userlang" }) {
+        for (String key : new String[] { "theme", "userlang" }) {
             Preference preference = findPreference(key);
             if (preference != null) {
                 preference.setOnPreferenceChangeListener((p, value) -> {
@@ -100,10 +99,6 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 return false; // it has been saved without the spaces
             });
         }
-
-        Preference look = findPreference(ThemeSetter.LOOK_PREF);
-        if (look != null)
-            look.setVisible(ThemeSetter.hasLooks());
 
         Preference englishNames = findPreference("showenglishnames");
         if (englishNames != null)
@@ -332,7 +327,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         private final float density;
         private final Path path = new Path();
         private final RectF rect = new RectF();
-        /** Or null for the classic look */
+        /** Or null before Android 7.0, see ThemeSetter */
         private final Drawable frame;
 
         Panels(View view) {

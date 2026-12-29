@@ -20,7 +20,6 @@
 	<string name="settings_vibration_summary">选择卡牌、需要决定以及您的回合开始时</string>
 	<string name="settings_vibration_is_on">震动开</string>
 	<string name="settings_vibration_is_off">震动关</string>
-	<string name="settings_players">玩家</string>
 	<string name="settings_editions">版本</string>
 	<string name="settings_folder">卡牌图片文件夹</string>
 	<string name="settings_folder_summary">用于应用中没有图片的卡牌</string>
@@ -98,8 +97,6 @@
 	<string name="showenglishnames_pref_title">同时显示英语原名</string>
 	<string name="showenglishnames_pref_summary">在中文译名后加上英文原名（推荐！）</string>
 	<string name="next_game_pref_title">游戏内选项（在之后的游戏中生效）</string>
-	<string name="card_counts_pref_title">查看卡组</string>
-	<string name="card_counts_pref_summary">其他玩家的手牌数和总卡数</string>
 
 	<string name="logging_pref_title">游戏日志</string>
 	<string name="testing_pref_title">调试</string>
@@ -128,11 +125,6 @@
 	<string name="type_strip_pref_summary">每张卡片左侧显示卡牌类型的颜色</string>
 	<string name="moving_cards_pref_title">卡牌移动</string>
 	<string name="moving_cards_pref_summary">卡牌在手牌、桌面、牌库和废牌堆之间滑动，打出行动卡时会轻微晃动</string>
-	<string name="font_pref_title">字体</string>
-	<string name="font_standard">标准</string>
-	<string name="button_style_pref_title">按钮样式</string>
-	<string name="button_style_frame">卡牌边框</string>
-	<string name="button_style_classic">经典</string>
 	<string name="settings_cards">卡牌</string>
 	<string name="style_options_title">%1$s选项</string>
 	<string name="minimal_icons_pref_title">卡牌图标</string>

@@ -28,7 +28,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/prince_header"
-            android:fontFamily="?attr/headingFont"
             android:textAppearance="@style/TextAppearance.Tabletop.Header" />
 
         <com.mehtank.androminion.ui.CardRowView
@@ -50,7 +49,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/archive_header"
-            android:fontFamily="?attr/headingFont"
             android:textAppearance="@style/TextAppearance.Tabletop.Header" />
 
         <com.mehtank.androminion.ui.CardRowView
@@ -72,7 +70,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/crypt_header"
-            android:fontFamily="?attr/headingFont"
             android:textAppearance="@style/TextAppearance.Tabletop.Header" />
 
         <com.mehtank.androminion.ui.CardRowView
@@ -94,7 +91,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/inheritance_header"
-            android:fontFamily="?attr/headingFont"
             android:textAppearance="@style/TextAppearance.Tabletop.Header" />
 
         <com.mehtank.androminion.ui.CardRowView
@@ -116,7 +112,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/blackMarket_header"
-            android:fontFamily="?attr/headingFont"
             android:textAppearance="@style/TextAppearance.Tabletop.Header" />
 
         <com.mehtank.androminion.ui.CardRowView

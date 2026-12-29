@@ -20,7 +20,6 @@
 	<string name="settings_vibration_summary">Kada izaberete kartu ili treba nešto da odlučite, i kada počne vaš potez</string>
 	<string name="settings_vibration_is_on">Vibracija uključena</string>
 	<string name="settings_vibration_is_off">Vibracija isključena</string>
-	<string name="settings_players">Igrači</string>
 	<string name="settings_editions">Izdanja</string>
 	<string name="settings_folder">Folder sa slikama karata</string>
 	<string name="settings_folder_summary">Za karte koje u aplikaciji nemaju sliku</string>
@@ -98,10 +97,6 @@
 	<string name="showenglishnames_pref_title">Prikaži i engleska imena</string>
 	<string name="showenglishnames_pref_summary">U detaljima karte, posle imena</string>
 	<string name="next_game_pref_title">Od sledeće partije</string>
-	<string name="card_counts_pref_title">Broj karata</string>
-	<string name="card_counts_pref_summary">Karte drugih igrača u ruci i ukupno</string>
-	<string name="vp_counter_pref_title">Brojač bodova</string>
-	<string name="vp_counter_pref_summary">Pobedonosni bodovi svih igrača tokom partije</string>
 
 	<string name="logging_pref_title">Dnevnik igre</string>
 	<string name="testing_pref_title">Probne opcije</string>
@@ -130,11 +125,6 @@
 	<string name="type_strip_pref_summary">Boja vrste karte, levo na svakoj pločici</string>
 	<string name="moving_cards_pref_title">Karte koje se kreću</string>
 	<string name="moving_cards_pref_summary">Karte klize između ruke, stola, špila i otpada, a Akcije se zanjišu kada se odigraju</string>
-	<string name="font_pref_title">Font</string>
-	<string name="font_standard">Standardni</string>
-	<string name="button_style_pref_title">Izgled dugmadi</string>
-	<string name="button_style_frame">Okvir karte</string>
-	<string name="button_style_classic">Klasičan</string>
 	<string name="settings_cards">Karte</string>
 	<string name="style_options_title">Opcije stila „%1$s”</string>
 	<string name="minimal_icons_pref_title">Ikonice na kartama</string>

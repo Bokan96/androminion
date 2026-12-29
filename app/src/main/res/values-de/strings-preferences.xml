@@ -20,7 +20,6 @@
 	<string name="settings_vibration_summary">Wenn du eine Karte wählst oder etwas entscheiden musst, und wenn dein Zug beginnt</string>
 	<string name="settings_vibration_is_on">Vibration an</string>
 	<string name="settings_vibration_is_off">Vibration aus</string>
-	<string name="settings_players">Spieler</string>
 	<string name="settings_editions">Editionen</string>
 	<string name="settings_folder">Ordner mit Kartenbildern</string>
 	<string name="settings_folder_summary">Für Karten, die in der App kein Bild haben</string>
@@ -98,10 +97,6 @@
 	<string name="showenglishnames_pref_title">Englische Karten</string>
 	<string name="showenglishnames_pref_summary">Zeige auch den englischen Kartennamen an, wenn die Spache nicht Englisch ist.</string>
 	<string name="next_game_pref_title">Beim Nächsten Spiel</string>
-	<string name="card_counts_pref_title">Anzahl der Karten zeigen</string>
-	<string name="card_counts_pref_summary">Karten der anderen Spieler auf der Hand und insgesamt</string>
-	<string name="vp_counter_pref_title">Siegpunktezähler</string>
-	<string name="vp_counter_pref_summary">Zeige im Spiel immer die Siegpunkte jedes Spielers</string>
 
 	<string name="logging_pref_title">Logbuch</string>
 	<string name="testing_pref_title">Testmodus</string>
@@ -130,11 +125,6 @@
 	<string name="type_strip_pref_summary">Die Farbe des Kartentyps, links auf jeder Kachel</string>
 	<string name="moving_cards_pref_title">Karten in Bewegung</string>
 	<string name="moving_cards_pref_summary">Karten gleiten zwischen Hand, Tisch, Nachziehstapel und Müll, und gespielte Aktionen wackeln kurz</string>
-	<string name="font_pref_title">Schriftart</string>
-	<string name="font_standard">Standard</string>
-	<string name="button_style_pref_title">Stil der Knöpfe</string>
-	<string name="button_style_frame">Kartenrahmen</string>
-	<string name="button_style_classic">Klassisch</string>
 	<string name="settings_cards">Karten</string>
 	<string name="style_options_title">Optionen für %1$s</string>
 	<string name="minimal_icons_pref_title">Kartensymbole</string>

@@ -20,7 +20,6 @@ import android.view.animation.DecelerateInterpolator;
 import androidx.core.graphics.ColorUtils;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.Fonts;
 import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.HapticFeedback.AlertType;
 
@@ -43,7 +42,6 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Typeface normalFont, boldFont;
     private final Path path = new Path();
     private final float density;
     private final int mutedColor, accentColor, panelColor;
@@ -116,9 +114,6 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         mutedColor = CardView.getThemeColor(context, R.attr.tableMutedTextColor);
         accentColor = CardView.getThemeColor(context, R.attr.accentColor);
         panelColor = CardView.getThemeColor(context, R.attr.panelColor);
-        normalFont = Fonts.getText(context, false);
-        boldFont = Fonts.getText(context, true);
-        text.setTypeface(normalFont);
         line.setStrokeJoin(Paint.Join.ROUND);
         line.setStrokeCap(Paint.Cap.ROUND);
         text.setTextSize(12 * getResources().getDisplayMetrics().scaledDensity);
@@ -360,14 +355,14 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
                 : getResources().getQuantityString(R.plurals.final_turns, reached, reached);
         if (held >= 0) {
             text.setColor(accentColor);
-            text.setTypeface(boldFont);
+            text.setTypeface(Typeface.DEFAULT_BOLD);
         }
         float width = text.measureText(label);
         float labelLeft = Math.max(left, Math.min(right - width, x(held >= 0 ? held : progress, right) - width / 2));
         text.setTextAlign(Paint.Align.LEFT);
         canvas.drawText(label, labelLeft, baseline, text);
         text.setColor(mutedColor);
-        text.setTypeface(normalFont);
+        text.setTypeface(Typeface.DEFAULT);
         if (labelLeft > left + text.measureText("1") + dp(8))
             canvas.drawText("1", left, baseline, text);
     }
@@ -383,7 +378,7 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
         Arrays.sort(order, (a, b) -> Float.compare(ends[a], ends[b]));
         float size = text.getTextSize();
         text.setTextSize(size * 1.15f);
-        text.setTypeface(boldFont);
+        text.setTypeface(Typeface.DEFAULT_BOLD);
         float widest = Math.max(text.measureText(String.valueOf(max)), text.measureText(String.valueOf(min)));
         float step = Math.min(text.getTextSize() * 1.3f, (bottom - top) / Math.max(1, order.length - 1));
         float[] places = new float[order.length];
@@ -409,7 +404,7 @@ public class PointsGraphView extends View implements ViewTreeObserver.OnPreDrawL
             canvas.drawText(number, edge, places[i] + text.getTextSize() / 3, text);
         }
         text.setTextSize(size);
-        text.setTypeface(normalFont);
+        text.setTypeface(Typeface.DEFAULT);
     }
 
     private float x(float turn, float right) {

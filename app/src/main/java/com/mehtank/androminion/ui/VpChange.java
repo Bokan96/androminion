@@ -4,6 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
@@ -12,7 +13,6 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.util.Fonts;
 
 /**
  * The victory points in a player's row. When they change, the difference first shows next to them, e.g. "+6". Then the
@@ -100,7 +100,7 @@ class VpChange {
         }
         change.setText((difference < 0 ? "\u2212" : "+") + Math.abs(difference));
         change.setTextColor(difference > 0 ? wonColor : lostColor);
-        change.setTypeface(Fonts.getText(change.getContext(), true));
+        change.setTypeface(Typeface.DEFAULT_BOLD);
     }
 
     private void count() {

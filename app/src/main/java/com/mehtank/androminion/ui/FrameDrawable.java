@@ -28,7 +28,7 @@ import androidx.annotation.Nullable;
 import com.mehtank.androminion.R;
 
 /**
- * The frame of buttons, boxes and windows in the look "Card frame": a double line with corners that are cut out in an
+ * The frame of buttons, boxes and windows: a double line with corners that are cut out in an
  * arc, like the title of a card. It is made for drawables in XML, see frame_button.xml. Android can do that from 7.0 on.
  */
 public class FrameDrawable extends Drawable {

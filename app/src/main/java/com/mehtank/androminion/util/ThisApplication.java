@@ -19,7 +19,7 @@ public class ThisApplication extends Application
 			"errata_shuffling", "errata_possessor_tokens", "chatvibeon", "show_action_bar", "show_game_log", "exitonback", "autodownload",
 			"show_statusbar", "wiggle_actions", "randomDefaultNonKingdomCards", "randomCombineSidewaysCards", "randomNumberEvents",
 			"randomNumberProjects", "randomNumberLandmarks", "randomNumberWays", "randomSidewaysCardsWithExpansion", "randomLimitExpansions",
-			"randomExpansionAllocation" };
+			"randomExpansionAllocation", "font", "button_style", "card_counts", "vp_counter" };
 
 	/** The player may have chosen something in an older version that doesn't exist any more. */
 	private void replaceOldSettings() {

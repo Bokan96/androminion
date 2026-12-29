@@ -1,5 +1,16 @@
 # Changelog
 
+## 12.0b (2026-12-29)
+
+Fewer settings for the appearance.
+
+### Removed
+- **Button style:** buttons and boxes always have the frame of a card. The flat look from before 11.7b is only left for Android 5 and 6, which can't draw the frame (`Look.Flat` in `styles.xml`).
+- **Font:** all texts are in the font of the phone. The font Dominion is gone, and with it Cinzel, Crimson Pro and Tinos.
+- **Players:** the number of cards and the victory points of every player are always shown. This is also how it was without a change in the settings. The engine always sends the points, so a game that was started without them shows them as soon as it is continued (`RemotePlayer`).
+
+What was chosen for these settings before is deleted when the app starts (`util/ThisApplication.java`).
+
 ## 11.9b (2026-12-29)
 
 Help with Forge and Coppersmith, and a quieter shuffle.

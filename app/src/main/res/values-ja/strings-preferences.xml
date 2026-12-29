@@ -20,7 +20,6 @@
 	<string name="settings_vibration_summary">カードを選ぶとき、決定が必要なとき、自分のターンが始まるとき</string>
 	<string name="settings_vibration_is_on">振動 オン</string>
 	<string name="settings_vibration_is_off">振動 オフ</string>
-	<string name="settings_players">プレイヤー</string>
 	<string name="settings_editions">エディション</string>
 	<string name="pref_base_set_edtion_title">基本セットの版</string>
 	<string-array name="pref_base_set_editions">
@@ -100,11 +99,6 @@
     <string name="type_strip_pref_summary">各タイルの左側にカードの種類の色を表示</string>
     <string name="moving_cards_pref_title">カードの移動</string>
     <string name="moving_cards_pref_summary">手札、場、山札、廃棄置き場の間をカードが滑るように動き、アクションはプレイ時に少し揺れる</string>
-    <string name="font_pref_title">フォント</string>
-    <string name="font_standard">標準</string>
-    <string name="button_style_pref_title">ボタンのデザイン</string>
-    <string name="button_style_frame">カードの枠</string>
-    <string name="button_style_classic">クラシック</string>
     <string name="settings_cards">カード</string>
     <string name="style_options_title">%1$sのオプション</string>
     <string name="minimal_icons_pref_title">カードのアイコン</string>

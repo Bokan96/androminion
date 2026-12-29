@@ -93,7 +93,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/played_header"
-                    android:fontFamily="?attr/headingFont"
                     android:textAppearance="@style/TextAppearance.Tabletop.Header"
                     android:visibility="gone" />
 
@@ -123,7 +122,6 @@
             android:gravity="center"
             android:text="@string/your_turn"
             android:textColor="?attr/accentColor"
-            android:fontFamily="?attr/headingFont"
             android:textSize="20sp"
             android:textStyle="bold"
             android:visibility="gone" />
