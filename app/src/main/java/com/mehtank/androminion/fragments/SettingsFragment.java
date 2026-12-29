@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
@@ -41,9 +42,12 @@ import com.mehtank.androminion.ui.FrameDrawable;
 import com.mehtank.androminion.ui.TablePreference;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.CardImages;
+import com.mehtank.androminion.util.ExpansionIcons;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.SoundEffects;
+import com.mehtank.androminion.util.ThemeSetter;
+import com.vdom.core.Expansion;
 
 /**
  * One page of the settings: the list of all sections, or the settings of one section. All of them are in
@@ -52,6 +56,7 @@ import com.mehtank.androminion.util.SoundEffects;
 public class SettingsFragment extends PreferenceFragmentCompat {
     private static final String FOLDER = "pref_game_directory";
     private static final int MAX_WIDTH_DP = 640;
+    private static final int EXPANSION_ICON_DP = 22;
 
     private final ActivityResultLauncher<Intent> folderChooser = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -75,6 +80,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         removeIconSpace(getPreferenceScreen());
         adjustStyles();
         addFlags();
+        addExpansionIcons();
 
         // The screen that is open has to change, too
         for (String key : new String[] { "theme", "userlang" }) {
@@ -102,7 +108,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
         Preference englishNames = findPreference("showenglishnames");
         if (englishNames != null)
-            englishNames.setVisible(!"en".equals(getResources().getConfiguration().locale.getLanguage()));
+            englishNames.setVisible(!ThemeSetter.isEnglish(requireContext()));
 
         // So that the player hears how loud it is
         for (String key : new String[] { "sound_effects", "sound_volume" }) {
@@ -135,6 +141,31 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         for (int i = 0; i < names.length; i++)
             names[i] = flags[i] + "\u2002" + names[i];
         languages.setEntries(names);
+    }
+
+    /** The symbol of the expansion in front of its editions, of the edition that is chosen, and of the one with the Black Market */
+    private void addExpansionIcons() {
+        for (String key : new String[] { "base_set_edition", "intrigue_edition", "seaside_edition", "prosperity_edition" }) {
+            ListPreference editions = findPreference(key);
+            if (editions == null)
+                return; // another page
+            showExpansionIcon(editions, Expansion.valueOf(editions.getValue()));
+            editions.setOnPreferenceChangeListener((p, value) -> {
+                showExpansionIcon(p, Expansion.valueOf(value.toString()));
+                return true;
+            });
+        }
+        showExpansionIcon(findPreference("black_market_count"), Expansion.Promo);
+        // This one is on the same panel, so its text is in line with theirs
+        findPreference("old_rules").setIconSpaceReserved(findPreference("base_set_edition").getIcon() != null);
+    }
+
+    private void showExpansionIcon(Preference preference, Expansion expansion) {
+        Drawable icon = ExpansionIcons.get(requireContext(), expansion, EXPANSION_ICON_DP);
+        if (icon == null) // the app can be built without them
+            return;
+        icon.setTint(Panels.getColor(requireContext(), R.attr.accentColor));
+        preference.setIcon(icon);
     }
 
     @Override
@@ -232,13 +263,13 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         requireActivity().setTitle(getPreferenceScreen().getTitle());
         if (getPreferenceScreen().getKey() == null) // only the sections have one
             showSummaries();
-        SoundEffects.open(requireContext());
     }
 
     @Override
-    public void onStop() {
-        super.onStop();
-        SoundEffects.close();
+    public boolean onPreferenceTreeClick(@NonNull Preference preference) {
+        if (!"sound_effects".equals(preference.getKey())) // this one has the sound for the volume
+            SoundEffects.click(requireContext());
+        return super.onPreferenceTreeClick(preference);
     }
 
     // ------------------------------------------------------------------ the list of sections
@@ -312,6 +343,16 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         list.setPadding(side, 0, side, Math.round(16 * density));
         list.setClipToPadding(false);
         list.addItemDecoration(new Panels(list));
+        list.addOnChildAttachStateChangeListener(new RecyclerView.OnChildAttachStateChangeListener() {
+            @Override
+            public void onChildViewAttachedToWindow(@NonNull View row) { // not the sound of the phone as well, see onPreferenceTreeClick()
+                row.setSoundEffectsEnabled(!SoundEffects.isOn(row.getContext()));
+            }
+
+            @Override
+            public void onChildViewDetachedFromWindow(@NonNull View row) {
+            }
+        });
         return list;
     }
 
@@ -332,8 +373,8 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
         Panels(View view) {
             density = view.getResources().getDisplayMetrics().density;
-            fill.setColor(getColor(view, R.attr.panelColor));
-            line.setColor(getColor(view, R.attr.tileBorderColor));
+            fill.setColor(getColor(view.getContext(), R.attr.panelColor));
+            line.setColor(getColor(view.getContext(), R.attr.tileBorderColor));
             line.setStyle(Paint.Style.STROKE);
             line.setStrokeWidth(density);
             TypedValue box = new TypedValue();
@@ -342,9 +383,9 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             frame = background instanceof FrameDrawable ? background : null;
         }
 
-        private static int getColor(View view, int attribute) {
+        private static int getColor(Context context, int attribute) {
             TypedValue value = new TypedValue();
-            view.getContext().getTheme().resolveAttribute(attribute, value, true);
+            context.getTheme().resolveAttribute(attribute, value, true);
             return value.data;
         }
 

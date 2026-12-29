@@ -47,6 +47,9 @@
 <![CDATA[
 		<h3>Verzija 12.0b</h3>
 		* Manje opcija u Podešavanjima, Izgled: dugmad uvek imaju okvir karte, tekstovi su u fontu vašeg telefona, a broj karata i bodovi svih igrača uvek se vide <br>
+		* Dugmad u menijima imaju zvuk <br>
+		* Otvorena karta ispod slike ima i tekst na vašem jeziku; posebna opcija za to više ne postoji <br>
+		* Podešavanja, Pravila karata: simboli proširenja <br>
 		<h3>Verzija 11.9b</h3>
 		* Oružarnica: dok birate karte koje eliminišete, istaknute su one koje za njih možete da uzmete <br>
 		* Bakrenjaci pokazuju koliko daju posle Kazandžije <br>

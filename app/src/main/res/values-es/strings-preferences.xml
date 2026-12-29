@@ -89,8 +89,7 @@
 	<string name="showimages_pref_title">Descripción de cartas</string>
 	<string-array name="showimages_names">
 		<item>Solo texto</item>
-		<item>Solo imagen</item>
-		<item>Imagen y texto</item>
+		<item>Imagen</item>
 	</string-array>
 	<string name="wikilink_pref_title">Enlace de más información</string>
 	<string name="wikilink_pref_summary">En detalles. Va al wiki de DominionStrategy (no afiliado con Androminion). Puede terminar el juego si memoria RAM está baja.</string>

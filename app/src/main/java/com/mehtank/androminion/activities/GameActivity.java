@@ -21,7 +21,6 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
 import android.graphics.Color;
-import android.media.AudioManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -268,7 +267,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		// }
 
 		SoundEffects.open(this);
-		setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
 		gt = (GameTable) findViewById(R.id.gameTable);
 		splash = findViewById(R.id.splash);

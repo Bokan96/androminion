@@ -15,6 +15,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.ui.PlayerSpinner;
+import com.mehtank.androminion.util.SoundEffects;
 
 /**
  * The choices for a player on the start screen: the computer players in two columns, the hardest first, then the
@@ -95,7 +96,13 @@ class PlayerPickerDialog {
 
     private void choice(LinearLayout row, final String item) {
         String label = choices.label(item);
-        ToggleButton button = new ToggleButton(context, null, 0, R.style.Widget_Tabletop_Toggle);
+        ToggleButton button = new ToggleButton(context, null, 0, R.style.Widget_Tabletop_Toggle) {
+            @Override
+            public void playSoundEffect(int effect) {
+                if (!SoundEffects.click(getContext()))
+                    super.playSoundEffect(effect);
+            }
+        };
         button.setTextOn(label);
         button.setTextOff(label);
         button.setChecked(item.equals(current));

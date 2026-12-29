@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /**
@@ -69,6 +70,7 @@ OnStartGameListener {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        SoundEffects.click(this);
         switch (item.getItemId()) {
             case android.R.id.home:
                 if (!mStartGameFragment.goBack())

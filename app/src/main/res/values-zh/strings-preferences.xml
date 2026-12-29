@@ -89,8 +89,7 @@
 	<string name="showimages_pref_title">卡片描述</string>
 	<string-array name="showimages_names">
 		<item>仅文字</item>
-		<item>仅图片</item>
-		<item>文字和图片</item>
+		<item>图片</item>
 	</string-array>
 	<string name="wikilink_pref_title">更多信息链接</string>
 	<string name="wikilink_pref_summary">这里有详尽的卡片信息。将会重定向到~DominionStrategy wiki~（这是一个不属于~Androminion~的外部网站）。如果手机内存较低可能会导致游戏退出。</string>

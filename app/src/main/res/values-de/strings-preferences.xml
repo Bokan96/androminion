@@ -89,8 +89,7 @@
 	<string name="showimages_pref_title">Karten Beschreibung</string>
 	<string-array name="showimages_names">
 		<item>nur Text</item>
-		<item>nur Bild</item>
-		<item>Bild und Text</item>
+		<item>Bild</item>
 	</string-array>
 	<string name="wikilink_pref_title">Wiki Link</string>
 	<string name="wikilink_pref_summary">in den Karten Beschreibung. Öffnet das DominionStrategy Wiki im Browser. (Das Spiel kann im Hintergrund beendet werden).</string>

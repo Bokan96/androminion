@@ -35,6 +35,7 @@ import com.mehtank.androminion.util.CardEdition;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.CardStatus;
+import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
@@ -566,7 +567,7 @@ public class GlossaryList {
             final Item item = holder.item;
             view.setContentDescription(item.card.name);
             // The images are in English
-            boolean isEnglish = "en".equals(view.getResources().getConfiguration().locale.getLanguage());
+            boolean isEnglish = ThemeSetter.isEnglish(view.getContext());
             TextView name = holder.itemView.findViewById(R.id.cardName);
             name.setVisibility(isEnglish ? View.GONE : View.VISIBLE);
             name.setText(item.card.name);

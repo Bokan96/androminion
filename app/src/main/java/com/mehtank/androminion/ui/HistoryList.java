@@ -26,6 +26,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.GameHistory;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
 import com.vdom.api.GameType;
 import com.vdom.comms.MyCard;
@@ -101,7 +102,7 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
         if (isOpen)
             showDetails(row, game);
         row.rematch.setOnClickListener(v -> listener.onRematch(game));
-        row.itemView.setOnClickListener(v -> {
+        SoundEffects.setOnClickListener(row.itemView, v -> {
             if (!open.remove(game))
                 open.add(game);
             notifyItemChanged(row.getBindingAdapterPosition(), this); // the same view, so that it doesn't fade

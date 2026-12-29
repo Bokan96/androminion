@@ -89,8 +89,7 @@
 	<string name="showimages_pref_title">Detalji karte</string>
 	<string-array name="showimages_names">
 		<item>Samo tekst</item>
-		<item>Samo slika</item>
-		<item>Slika i tekst</item>
+		<item>Slika</item>
 	</string-array>
 	<string name="wikilink_pref_title">Link ka Dominion wiki</string>
 	<string name="wikilink_pref_summary">Otvara stranicu o karti u pregledaču (na engleskom)</string>

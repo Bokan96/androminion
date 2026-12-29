@@ -39,6 +39,7 @@ import com.mehtank.androminion.util.CardStatus;
 import com.mehtank.androminion.util.CheckableEx;
 import com.mehtank.androminion.util.FileManager;
 import com.mehtank.androminion.util.PlayerAdapter;
+import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
@@ -963,7 +964,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             return false;
         }
 
-        boolean isEnglish = "en".equals(getResources().getConfiguration().locale.getLanguage());
+        boolean isEnglish = ThemeSetter.isEnglish(getContext());
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
         String details = prefs.getString("showimages", getContext().getString(R.string.showimages_pref_default)); // see showimages_keys
         boolean wikilink = prefs.getBoolean("wikilink", false);
@@ -975,11 +976,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         }
 
         Drawable image = "Desc".equals(details) ? null : loadCardImage(card);
-        // The name is on the image, but in English
+        // The name and the text are on the image, but in English
         String name = image != null && isEnglish ? null : showEnglishName ? card.name + " (" + englishName + ")" : card.name;
 
         String type = null, text = "";
-        if (image == null || "Both".equals(details)) {
+        if (image == null || !isEnglish) {
             type = GetCardTypeString(card);
             if (card.expansion != null && card.expansion.length() != 0)
                 type += " (" + Strings.getCardExpansion(Cards.cardNameToCard.get(card.originalSafeName)) + ")";

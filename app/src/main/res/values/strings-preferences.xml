@@ -89,8 +89,7 @@
 	<string name="showimages_pref_title">Card details</string>
 	<string-array name="showimages_names">
 		<item>Text only</item>
-		<item>Image only</item>
-		<item>Image and text</item>
+		<item>Image</item>
 	</string-array>
 	<string name="wikilink_pref_title">Link to the Dominion wiki</string>
 	<string name="wikilink_pref_summary">Opens the page about the card in your browser</string>

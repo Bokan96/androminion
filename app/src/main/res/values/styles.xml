@@ -32,6 +32,7 @@
         <item name="android:textColorPrimary">@color/dark_text</item>
         <item name="android:textColorSecondary">@color/dark_textMuted</item>
         <item name="android:windowBackground">@drawable/table_dark</item>
+        <item name="viewInflaterClass">com.mehtank.androminion.util.ButtonSounds</item>
         <item name="buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyleToggle">@style/Widget.Tabletop.Toggle</item>
@@ -73,6 +74,7 @@
         <item name="android:textColorPrimary">@color/midnight_text</item>
         <item name="android:textColorSecondary">@color/midnight_textMuted</item>
         <item name="android:windowBackground">@drawable/table_midnight</item>
+        <item name="viewInflaterClass">com.mehtank.androminion.util.ButtonSounds</item>
         <item name="buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyleToggle">@style/Widget.Tabletop.Toggle</item>
@@ -115,6 +117,7 @@
         <item name="android:windowBackground">@drawable/table_light</item>
         <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="viewInflaterClass">com.mehtank.androminion.util.ButtonSounds</item>
         <item name="buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyleToggle">@style/Widget.Tabletop.Toggle</item>

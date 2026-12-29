@@ -2,9 +2,17 @@
 
 ## 12.0b (2026-12-29)
 
-Fewer settings for the appearance.
+Fewer settings for the appearance, and sounds for the buttons in the menus.
+
+### Added
+- **Buttons have a sound** on all screens outside of the game: the one for selecting a card. It follows the settings for sound effects and volume (`util/ButtonSounds.java`, `SoundEffects.click()`). Tabs, the rows in the settings, in What's new and in the history, and the arrow for going back have it, too.
+- **Settings, Card rules:** each expansion has its symbol, which changes with the edition where there are two.
+
+### Changed
+- **Opened cards:** with Image, the name, the types and the text are below the picture in every language but English, because the pictures are in English. Phones in a language that the app doesn't have count as English.
 
 ### Removed
+- **Card details "Image and text":** Text only and Image are left. In English, whoever had chosen both has the image now.
 - **Button style:** buttons and boxes always have the frame of a card. The flat look from before 11.7b is only left for Android 5 and 6, which can't draw the frame (`Look.Flat` in `styles.xml`).
 - **Font:** all texts are in the font of the phone. The font Dominion is gone, and with it Cinzel, Crimson Pro and Tinos.
 - **Players:** the number of cards and the victory points of every player are always shown. This is also how it was without a change in the settings. The engine always sends the points, so a game that was started without them shows them as soon as it is continued (`RemotePlayer`).

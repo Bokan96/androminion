@@ -20,6 +20,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.SoundEffects;
 
 /** A long text as a list of its sections. A tap on a heading opens or closes the text below it. */
 public final class FoldingList {
@@ -86,7 +87,7 @@ public final class FoldingList {
 		list.addView(text, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
 		setOpen(text, arrow, open);
-		header.setOnClickListener(v -> setOpen(text, arrow, text.getVisibility() != View.VISIBLE));
+		SoundEffects.setOnClickListener(header, v -> setOpen(text, arrow, text.getVisibility() != View.VISIBLE));
 	}
 
 	private static void setOpen(TextView text, TextView arrow, boolean open) {

@@ -7,6 +7,8 @@ import android.view.accessibility.AccessibilityEvent;
 
 import androidx.appcompat.widget.AppCompatSpinner;
 
+import com.mehtank.androminion.util.SoundEffects;
+
 /**
  * A player's field on the start screen: a spinner whose choices open in a picker of the start screen's own, see
  * PlayerPickerDialog, instead of the spinner's long list. Everything else stays a spinner's: the chosen item, its
@@ -37,9 +39,11 @@ public class PlayerSpinner extends AppCompatSpinner {
 
     @Override
     public boolean performClick() {
+        boolean clicked = SoundEffects.click(getContext());
         if (picker == null)
             return super.performClick();
-        playSoundEffect(SoundEffectConstants.CLICK);
+        if (!clicked)
+            playSoundEffect(SoundEffectConstants.CLICK);
         sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_CLICKED);
         picker.pick(this);
         return true;

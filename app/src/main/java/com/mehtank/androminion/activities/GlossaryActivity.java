@@ -53,6 +53,7 @@ import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.CardStatus;
 import com.mehtank.androminion.util.ExpansionIcons;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
 import com.vdom.core.Cards;
@@ -130,6 +131,7 @@ public class GlossaryActivity extends AppCompatActivity {
         tabLayout.setTabIconTint(tabLayout.getTabTextColors()); // the symbols in the colours of the names
         new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
             tab.setText(getTitle(expansions.get(position)));
+            SoundEffects.setOnClickListener(tab.view, null);
             Drawable icon = getIcon(expansions.get(position), 18);
             if (icon != null)
                 tab.setIcon(icon);
@@ -452,7 +454,13 @@ public class GlossaryActivity extends AppCompatActivity {
     private Chip addChip(ChipGroup group, String text, boolean checked, CompoundButton.OnCheckedChangeListener listener) {
         int accent = getThemeColor(R.attr.accentColor);
         int[][] states = { { android.R.attr.state_checked }, {} };
-        Chip chip = new Chip(this);
+        Chip chip = new Chip(this) {
+            @Override
+            public void playSoundEffect(int effect) {
+                if (!SoundEffects.click(getContext()))
+                    super.playSoundEffect(effect);
+            }
+        };
         chip.setText(text);
         chip.setCheckable(true);
         chip.setCheckedIconVisible(false);
@@ -539,6 +547,7 @@ public class GlossaryActivity extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
+        SoundEffects.click(this);
         finish();
         return true;
     }

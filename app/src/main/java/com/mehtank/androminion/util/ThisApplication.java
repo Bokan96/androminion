@@ -36,6 +36,8 @@ public class ThisApplication extends Application
 			edit.putString("viewstyle", style);
 		if ("androminion-light-darkbar".equals(prefs.getString("theme", null)))
 			edit.putString("theme", "androminion-light");
+		if ("Both".equals(prefs.getString("showimages", null))) // the image has the text in all languages but English now
+			edit.putString("showimages", "Image");
 		if (prefs.getBoolean("quick_play", false))
 			edit.putBoolean("auto_treasures", true);
 		if (prefs.contains("black_market_count") && !Arrays.asList(getResources().getStringArray(R.array.black_market_counts))
@@ -76,6 +78,7 @@ public class ThisApplication extends Application
 		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);
 		registerActivityLifecycleCallbacks(new SystemBarPadding());
+		registerActivityLifecycleCallbacks(new SoundEffects.Screens());
 		Thread.setDefaultUncaughtExceptionHandler((thread, e) -> {
 			try {
 				String report = ErrorReport.save(getApplicationContext(), e);

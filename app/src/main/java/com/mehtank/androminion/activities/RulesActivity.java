@@ -12,6 +12,7 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.ui.FoldingList;
 import com.mehtank.androminion.ui.GuideTips;
 import com.mehtank.androminion.ui.Strings;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /** How to Play: the rules in sections, and the switch for the tips during the game */
@@ -50,6 +51,7 @@ public class RulesActivity extends AppCompatActivity {
 
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
+		SoundEffects.click(this);
 		if (item.getItemId() == android.R.id.home) {
 			finish(); // back to the menu or to the game
 			return true;

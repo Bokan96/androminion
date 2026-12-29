@@ -1,6 +1,5 @@
 package com.mehtank.androminion.activities;
 
-import android.media.AudioManager;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -13,6 +12,7 @@ import androidx.preference.PreferenceScreen;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.SettingsFragment;
 import com.mehtank.androminion.ui.Strings;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /**
@@ -27,7 +27,6 @@ public class SettingsActivity extends AppCompatActivity implements PreferenceFra
         // For the cards that show how the card styles look. A running game keeps using it, so it must not be this activity.
         Strings.initContext(getApplicationContext().createConfigurationContext(getResources().getConfiguration()));
         setContentView(R.layout.activity_settings);
-        setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
         ActionBar bar = getSupportActionBar();
         if (bar != null)
@@ -50,6 +49,7 @@ public class SettingsActivity extends AppCompatActivity implements PreferenceFra
     /** Goes back to the sections, to the menu or to the game. Without this, Android always goes to the menu and closes the game. */
     @Override
     public boolean onSupportNavigateUp() {
+        SoundEffects.click(this);
         if (!getSupportFragmentManager().popBackStackImmediate())
             finish();
         return true;

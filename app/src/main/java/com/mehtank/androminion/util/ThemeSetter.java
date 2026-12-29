@@ -1,5 +1,6 @@
 package com.mehtank.androminion.util;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 
@@ -62,6 +63,12 @@ public class ThemeSetter {
 	public static String getAppearance(Context context) {
 		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
 		return prefs.getString("theme", "") + prefs.getString("userlang", "");
+	}
+
+	/** @return whether the texts are in English, also because the app doesn't have the language of the phone */
+	public static boolean isEnglish(Context context) {
+		String language = context.getResources().getConfiguration().locale.getLanguage();
+		return "en".equals(language) || !Arrays.asList(context.getResources().getStringArray(R.array.userlang_keys)).contains(language);
 	}
 
 	public static void setLanguage(Context context) {

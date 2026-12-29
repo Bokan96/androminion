@@ -14,6 +14,7 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
@@ -77,8 +78,8 @@ public class CardStylePreference extends ListPreference {
                 setValue(value);
             notifyChanged(); // a radio button changes on its own, the others don't
         };
-        name.setOnClickListener(choose);
-        style.setOnClickListener(choose);
+        SoundEffects.setOnClickListener(name, choose);
+        SoundEffects.setOnClickListener(style, choose);
         return style;
     }
 

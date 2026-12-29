@@ -13,6 +13,7 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.AboutFragment;
 import com.mehtank.androminion.fragments.CreditsFragment;
 import com.mehtank.androminion.fragments.WhatsnewFragment;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.compat.TabInfo;
 import com.mehtank.androminion.util.compat.ViewPagerAdapter;
@@ -44,6 +45,7 @@ public class AboutActivity extends AppCompatActivity {
 		TabLayout mTabLayout = findViewById(R.id.tablayout);
 		new TabLayoutMediator(mTabLayout, mViewPager, (tab, position) -> {
 			tab.setText(list.get(position).getTextId());
+			SoundEffects.setOnClickListener(tab.view, null);
 		}).attach();
 
 		ActionBar bar = getSupportActionBar();
@@ -57,6 +59,7 @@ public class AboutActivity extends AppCompatActivity {
 
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
+		SoundEffects.click(this);
 		if (item.getItemId() == android.R.id.home) {
 			finish(); // back to the menu or to the game
 			return true;

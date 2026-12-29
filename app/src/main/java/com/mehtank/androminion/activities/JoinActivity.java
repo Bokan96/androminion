@@ -29,6 +29,7 @@ import com.mehtank.androminion.netplay.NetPlay;
 import com.mehtank.androminion.netplay.Relay;
 import com.mehtank.androminion.netplay.TcpLink;
 import com.mehtank.androminion.server.GameNotifications;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /**
@@ -161,7 +162,13 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
             label.setTextSize(16);
             label.setTextColor(name.getCurrentTextColor());
             row.addView(label, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            Button join = new Button(this);
+            Button join = new Button(this) {
+                @Override
+                public void playSoundEffect(int effect) {
+                    if (!SoundEffects.click(getContext()))
+                        super.playSoundEffect(effect);
+                }
+            };
             join.setText(R.string.join_button);
             join.setOnClickListener(v -> join(() -> TcpLink.connect(game.address, game.port)));
             row.addView(join);

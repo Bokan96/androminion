@@ -26,6 +26,7 @@ import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.netplay.NetPlay;
 import com.mehtank.androminion.util.GameHistory;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.compat.TabInfo;
 import com.mehtank.androminion.util.compat.ViewPagerAdapter;
@@ -83,6 +84,7 @@ public class StatisticsActivity extends AppCompatActivity {
         TabLayout mTabLayout = findViewById(R.id.tablayout);
         new TabLayoutMediator(mTabLayout, mViewPager, (tab, position) -> {
             tab.setText(list.get(position).getTextId());
+            SoundEffects.setOnClickListener(tab.view, null);
         }).attach();
     }
 
@@ -95,6 +97,7 @@ public class StatisticsActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        SoundEffects.click(this);
         int id = item.getItemId();
         if (id == android.R.id.home) {
             finish(); // back to the menu or to the game
