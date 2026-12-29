@@ -296,7 +296,7 @@
     <string name="ai_style_earl">Выбирает действия по цене и держит баланс</string>
     <string name="ai_style_patrick">Выбирает стратегию для каждого королевства</string>
     <string name="ai_style_mary">Покупает атаки и мало денег</string>
-    <string name="ai_style_chuck">Покупает почти наугад самое дорогое, что может</string>
+    <string name="ai_style_bakula">Просто весёлый парень</string>
     <string name="ai_style_bill">Большие деньги: сокровища и одна карта добора</string>
     <string name="ai_style_vera">Сначала атаки, потом деньги</string>
     <string name="ai_style_otto">Строит движок: деревни, добор карт, +покупка</string>

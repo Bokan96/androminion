@@ -314,7 +314,7 @@
     <string name="ai_style_earl">値段でアクションを選び、バランスを取る</string>
     <string name="ai_style_patrick">王国ごとに戦略を選ぶ</string>
     <string name="ai_style_mary">アタックを買い、お金は少なめ</string>
-    <string name="ai_style_chuck">ほぼランダムに、買える一番高いカードを買う</string>
+    <string name="ai_style_bakula">ただの面白いやつ</string>
     <string name="ai_style_bill">ビッグマネー：財宝とドローカード1種</string>
     <string name="ai_style_vera">まずアタック、それからお金</string>
     <string name="ai_style_otto">エンジンを組む：村、ドロー、+購入</string>

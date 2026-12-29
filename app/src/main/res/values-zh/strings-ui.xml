@@ -314,7 +314,7 @@
     <string name="ai_style_earl">按价格选行动卡，保持平衡</string>
     <string name="ai_style_patrick">为每个王国选择一种策略</string>
     <string name="ai_style_mary">买攻击卡，钱买得少</string>
-    <string name="ai_style_chuck">几乎随机，买得起的最贵的牌</string>
+    <string name="ai_style_bakula">就是个搞笑的家伙</string>
     <string name="ai_style_bill">大钱流：财宝和一张抽牌卡</string>
     <string name="ai_style_vera">先攻击，再买钱</string>
     <string name="ai_style_otto">构建引擎：村庄、抽牌、+购买</string>

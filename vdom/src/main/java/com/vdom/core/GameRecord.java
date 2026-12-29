@@ -154,7 +154,12 @@ public class GameRecord {
     }
 
     public String[] getArgs() {
-        return args.clone();
+        String[] args = this.args.clone();
+        for (int i = 0; i < args.length; i++) {
+            if (args[i].equals("Chuck (AI)")) // his name before version 11.7b
+                args[i] = "Bakula (AI)";
+        }
+        return args;
     }
 
     /** @return whether the game was started with the old rule of Mint. It goes on with it, as its choices only fit to that. */

@@ -68,7 +68,7 @@ public class DominionServer extends Service {
                 "Drew (AI)", VDomPlayerDrew.class.getName(),
                 "Earl (AI)", VDomPlayerEarl.class.getName(),
                 "Mary (AI)", VDomPlayerMary.class.getName(),
-                "Chuck (AI)", VDomPlayerChuck.class.getName(),
+                "Bakula (AI)", VDomPlayerChuck.class.getName(),
                 "Sarah (AI)", VDomPlayerSarah.class.getName(),
                 "Patrick (AI)", VDomPlayerPatrick.class.getName(),
                 "Bill (AI)", VDomPlayerBill.class.getName(),

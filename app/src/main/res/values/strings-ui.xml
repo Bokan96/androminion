@@ -543,7 +543,7 @@
     <string name="ai_style_earl">Picks Actions by their price and keeps them balanced</string>
     <string name="ai_style_patrick">Chooses a strategy for each Kingdom</string>
     <string name="ai_style_mary">Buys Attacks and little money</string>
-    <string name="ai_style_chuck">Buys almost at random, the most expensive he can</string>
+    <string name="ai_style_bakula">Just a funny guy</string>
     <string name="ai_style_bill">Big Money: Treasures and one card that draws</string>
     <string name="ai_style_vera">Attacks first, then money</string>
     <string name="ai_style_otto">Builds an engine: villages, card draw, +Buy</string>

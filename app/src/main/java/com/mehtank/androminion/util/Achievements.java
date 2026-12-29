@@ -91,7 +91,8 @@ public class Achievements {
         new Achievement(Expansion.Menagerie, "menagerie_ways", R.string.achievements_menagerie_ways, R.drawable.ic_ach_horse),
     };
 
-    private static final String[] AI_PLAYERS = { "Chuck", "Drew", "Earl", "Mary", "Patrick", "Sarah", "Bill", "Vera", "Otto", "Gus" };
+    /** Chuck was the name of Bakula before version 11.7b */
+    private static final String[] AI_PLAYERS = { "Bakula", "Chuck", "Drew", "Earl", "Mary", "Patrick", "Sarah", "Bill", "Vera", "Otto", "Gus" };
 
     private static final String SHOW_ALL_KEY = "show_all_achievements";
     public static final String WIN_STREAK_PLAYER_KEY = "win_streak_player";

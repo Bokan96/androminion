@@ -11,6 +11,7 @@ import com.vdom.core.GetCardsInGameOptions;
 import com.vdom.core.MoveContext;
 import com.vdom.core.Type;
 
+/** Buys almost at random. The players know him as Bakula, and before version 11.7b as Chuck. */
 public class VDomPlayerChuck extends BasePlayer  {
     protected final Random rand = Game.newRandom();
     
@@ -29,7 +30,7 @@ public class VDomPlayerChuck extends BasePlayer  {
     
     @Override
     public String getPlayerName(boolean maskName) {
-        return maskName ? "Player " + (playerNumber + 1) : "Chuck";
+        return maskName ? "Player " + (playerNumber + 1) : "Bakula";
     }
     
     @Override

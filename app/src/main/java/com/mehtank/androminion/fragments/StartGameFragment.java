@@ -172,7 +172,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	/**
 	 * How strong the computer players are, 1 to 5 stars: from a round robin of 2517 two-player games among all ten, both
 	 * seating orders, random Kingdoms from all sets with Events and the like (2026-12-22). Win rates: Vera 63%,
-	 * Otto 61%, Bill 61%, Drew 57%, Sarah 55%, Earl 53%, Patrick 45%, Gus 42%, Chuck 32%, Mary 29%.
+	 * Otto 61%, Bill 61%, Drew 57%, Sarah 55%, Earl 53%, Patrick 45%, Gus 42%, Bakula 32%, Mary 29%.
 	 * Stars: 60% and more 5, from 55% 4, from 48% 3, from 40% 2, below 1.
 	 */
 	private static final Map<String, Integer> STRENGTH = new HashMap<String, Integer>();
@@ -187,14 +187,14 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		STRENGTH.put("Earl (AI)", 3);
 		STRENGTH.put("Patrick (AI)", 2);
 		STRENGTH.put("Gus (AI)", 2);
-		STRENGTH.put("Chuck (AI)", 1);
+		STRENGTH.put("Bakula (AI)", 1);
 		STRENGTH.put("Mary (AI)", 1);
 		STYLE.put("Sarah (AI)", R.string.ai_style_sarah);
 		STYLE.put("Drew (AI)", R.string.ai_style_drew);
 		STYLE.put("Earl (AI)", R.string.ai_style_earl);
 		STYLE.put("Patrick (AI)", R.string.ai_style_patrick);
 		STYLE.put("Mary (AI)", R.string.ai_style_mary);
-		STYLE.put("Chuck (AI)", R.string.ai_style_chuck);
+		STYLE.put("Bakula (AI)", R.string.ai_style_bakula);
 		STYLE.put("Bill (AI)", R.string.ai_style_bill);
 		STYLE.put("Vera (AI)", R.string.ai_style_vera);
 		STYLE.put("Otto (AI)", R.string.ai_style_otto);
@@ -215,12 +215,12 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		return label.toString();
 	}
 
-	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Chuck (AI)", "Sarah (AI)", "Patrick (AI)",
+	public static final String[] PLAYERTYPES = { "Drew (AI)", "Earl (AI)", "Mary (AI)", "Bakula (AI)", "Sarah (AI)", "Patrick (AI)",
 			"Bill (AI)", "Vera (AI)", "Otto (AI)", "Gus (AI)", Player.RANDOM_AI, };
 
 	/** The computer players in the players' picker, the hardest first: by stars, then by the win rates above */
 	private static final String[] BY_STRENGTH = { "Vera (AI)", "Otto (AI)", "Bill (AI)", "Drew (AI)", "Sarah (AI)",
-			"Earl (AI)", "Patrick (AI)", "Gus (AI)", "Chuck (AI)", "Mary (AI)" };
+			"Earl (AI)", "Patrick (AI)", "Gus (AI)", "Bakula (AI)", "Mary (AI)" };
 
 	/** @return how a player's choice is shown, e.g. "Earl ★★★☆☆" or "Person (local)" */
 	private String playerLabel(String item) {
@@ -914,7 +914,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	/** Selects the player that was used last time, or nobody */
 	private void selectPlayer(Spinner spinner, ArrayAdapter<String> adapter, String pref) {
-		int position = adapter.getPosition(mPrefs.getString(pref, getString(R.string.none_game_start)));
+		String player = mPrefs.getString(pref, getString(R.string.none_game_start));
+		int position = adapter.getPosition(player.equals("Chuck (AI)") ? "Bakula (AI)" : player); // his name before version 11.7b
 		// "None" is saved in the language of that time, so it isn't found after changing the language. It is the last item.
 		spinner.setSelection(position >= 0 ? position : adapter.getCount() - 1);
 	}
