@@ -2,6 +2,7 @@
 <!-- A pile as a short tile for the Minimal style: the name on top, cost, any tokens and the pile count below.
      No symbols for what the card gives. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardBox"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -71,12 +72,13 @@
             android:layout_width="wrap_content"
             android:layout_height="16sp"
             android:layout_marginLeft="2dp"
-            android:background="@drawable/coin"
+            android:background="@drawable/trade_route_token"
             android:minWidth="16sp"
             android:paddingLeft="2dp"
             android:paddingRight="2dp"
-            android:textColor="@color/coinText"
-            android:visibility="gone" />
+            android:textColor="@android:color/white"
+            android:visibility="gone"
+            app:outlineColor="#2A1A0E" />
 
         <com.mehtank.androminion.ui.NumberView
             android:id="@+id/embargos"

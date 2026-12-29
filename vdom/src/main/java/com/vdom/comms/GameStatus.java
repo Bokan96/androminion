@@ -85,6 +85,7 @@ public class GameStatus implements Serializable {
     public int[] embargos;
     public int[] pileVpTokens;
     public int[] pileDebtTokens;
+    /** 1 for a Victory pile that still has its token; for Trade Route itself, how many tokens it has got from them */
     public int[] pileTradeRouteTokens;
     public int[][][] tokens;
     public int[][] perPlayerTokens;

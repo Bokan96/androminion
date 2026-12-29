@@ -27,7 +27,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.CardGroup;
 import com.vdom.comms.GameStatus;
+import com.vdom.comms.MyCard;
 
 /**
  * Cards that glide from where they were to where they are now, when the table shows a new status: from the hand to the
@@ -37,12 +39,13 @@ import com.vdom.comms.GameStatus;
  * place until it arrives. What glides is a picture of the tile above the whole window, so taps go through it.
  * When several cards are played one after the other, such as all Treasures, the rest of the hand stays where it is and
  * only closes up after the last of them, so that each one leaves from its own place.
+ * The token of a Victory pile rolls to Trade Route in the same way.
  *
  * For each status, GameTable calls before(), then changes the table, then after(). That compares the cards that are
  * still on the screen with the new ones. The cards start with the next frame, when the new ones have their places.
  */
 class CardFlights {
-    private static final long FLY_MS = 240, SHIFT_MS = 200;
+    private static final long FLY_MS = 240, SHIFT_MS = 200, ROLL_MS = 520;
     /** Between the cards of one hand: those that come, and those that go, which are quicker */
     private static final long COME_MS = 40, GO_MS = 15, NEW_HAND_MS = 110;
     /** How long the hand waits for another card to be played before it closes up: longer than the engine takes */
@@ -99,6 +102,8 @@ class CardFlights {
         /** The icon of the top bar that the card glides into, or null */
         PileIcon pile;
         private boolean expected;
+        /** Whether this is a token on its way to Trade Route, which rolls once around */
+        boolean isToken;
 
         private ImageView ghost;
         private ValueAnimator animator;
@@ -131,8 +136,6 @@ class CardFlights {
             ghost.setScaleType(ImageView.ScaleType.FIT_XY);
             ghost.setImageBitmap(picture);
             ghost.layout(0, 0, picture.getWidth(), picture.getHeight());
-            ghost.setPivotX(0);
-            ghost.setPivotY(0);
             ghost.setAlpha(0f); // not 0, which would mean ImageView.setAlpha(int)
             getSky().getOverlay().add(ghost);
             running.add(this);
@@ -142,7 +145,7 @@ class CardFlights {
             }
 
             animator = ValueAnimator.ofFloat(0, 1);
-            animator.setDuration(FLY_MS);
+            animator.setDuration(isToken ? ROLL_MS : FLY_MS);
             animator.setStartDelay(delay);
             animator.setInterpolator(EASE);
             animator.addUpdateListener(a -> show(start, (Float) a.getAnimatedValue()));
@@ -168,8 +171,10 @@ class CardFlights {
             float y = start.exactCenterY() + (end.exactCenterY() - start.exactCenterY()) * part;
             ghost.setScaleX(scale);
             ghost.setScaleY(scale);
-            ghost.setTranslationX(x - width / 2);
-            ghost.setTranslationY(y - picture.getHeight() * scale / 2);
+            ghost.setTranslationX(x - picture.getWidth() / 2f);
+            ghost.setTranslationY(y - picture.getHeight() / 2f);
+            if (isToken)
+                ghost.setRotation(end.left < start.left ? -360 * part : 360 * part);
             // Out of an icon and into one, the card fades
             float alpha = 1;
             if (startsSmall)
@@ -193,6 +198,8 @@ class CardFlights {
                 pile.arrive();
             else if (pile != null)
                 pile.bump();
+            if (isToken && tokensOnWay > 0)
+                showTokensOnWay(tokensOnWay - 1);
         }
     }
 
@@ -211,7 +218,11 @@ class CardFlights {
 
     /** What was on the screen before the status that comes next, or null if nothing has to glide */
     private List<Old> oldHand, oldPlayed;
-    private int[] oldOwned, oldTrash;
+    private int[] oldOwned, oldTrash, oldTokens;
+    /** Tokens that Trade Route has got, but that are still rolling there or about to */
+    private int tokensOnWay;
+    /** The tokens of the piles since the last status, see GameStatus.pileTradeRouteTokens */
+    private int[] tokens;
     /** The cards that the rows show since the last status, and whose cards are in play */
     private int[] lastHand = {}, lastPlayed = {};
     /** The cards of oldPlayed */
@@ -287,14 +298,16 @@ class CardFlights {
         shifts.clear();
         finish(null);
         release();
+        showTokensOnWay(0);
     }
 
     /**
      * Before the table shows another status
      * @param on whether cards glide at all
      * @param owned all cards of the person who looks at the table
+     * @param tokens see GameStatus.pileTradeRouteTokens
      */
-    void before(boolean on, int[] owned, int[] trashPile) {
+    void before(boolean on, int[] owned, int[] trashPile, int[] tokens) {
         if (!on || quiet) {
             finish(null);
             oldHand = oldPlayed = null;
@@ -309,6 +322,7 @@ class CardFlights {
             shownPlayed[i] = oldPlayed.get(i).id;
         oldOwned = owned;
         oldTrash = trashPile;
+        oldTokens = tokens;
     }
 
     private static List<Old> getOld(CardRowView row) {
@@ -340,9 +354,13 @@ class CardFlights {
         if (!added)
             finish(playedRow);
 
+        tokens = gs.pileTradeRouteTokens;
         boolean on = oldHand != null;
         waiting.clear();
         shifts.clear();
+        tokensOnWay = 0;
+        for (Flight flight : running)
+            tokensOnWay += flight.isToken ? 1 : 0;
         if (on && !tooFast) {
             plan(gs, hand, played, startsWith(played, shownPlayed), newHand && mine, mine, viewer, owned);
         } else {
@@ -355,6 +373,7 @@ class CardFlights {
                     deck.bump();
             }
         }
+        tellTokensOnWay();
         if (!waiting.isEmpty() || !shifts.isEmpty())
             startWithNextFrame(); // the notes are kept until then, for a status that may still come before it
         else
@@ -509,6 +528,19 @@ class CardFlights {
             }
         }
 
+        // The first card of a Victory pile brings its token to Trade Route
+        int tradeRoute = getTradeRoute();
+        for (int i = 0; tradeRoute >= 0 && oldTokens != null && i < oldTokens.length && i < tokens.length; i++) {
+            CardView pile = i != tradeRoute && oldTokens[i] > tokens[i] ? findPile(i) : null;
+            if (pile == null)
+                continue;
+            Rect place = token(i).get();
+            Flight flight = add(at(place), token(tradeRoute));
+            flight.picture = pictureOf(pile.getTradeRouteToken()); // the tile still has it
+            flight.isToken = true;
+            tokensOnWay++;
+        }
+
         number = 0;
         for (int i : come) {
             if (!newHand && count(owned, hand[i]) > count(oldOwned, hand[i]))
@@ -526,6 +558,36 @@ class CardFlights {
         flight.to = to;
         waiting.add(flight);
         return flight;
+    }
+
+    /** @return the number of the card Trade Route, or -1 if the game doesn't have it */
+    private static int getTradeRoute() {
+        for (MyCard card : GameTableViews.cardsInPlay) {
+            if (CardView.isTradeRoute(card))
+                return card.id;
+        }
+        return -1;
+    }
+
+    /** The piles need to know it before their next layout */
+    private void tellTokensOnWay() {
+        for (GridView grid : piles) {
+            if (grid.getAdapter() instanceof CardGroup)
+                ((CardGroup) grid.getAdapter()).setTokensOnWay(tokensOnWay);
+        }
+    }
+
+    /** One or all have arrived, without another layout */
+    private void showTokensOnWay(int number) {
+        boolean arrived = number < tokensOnWay;
+        tokensOnWay = number;
+        tellTokensOnWay();
+        int card = arrived ? getTradeRoute() : -1;
+        CardView tile = card < 0 ? null : findPile(card);
+        if (tile == null || tokens == null || card >= tokens.length)
+            return;
+        tile.setPileTradeRouteTokens(tokens[card], number);
+        tile.popTradeRouteToken();
     }
 
     /** The hand has kept the places of the cards that were played, see HOLD_MS: now the others move together */
@@ -627,6 +689,15 @@ class CardFlights {
         };
     }
 
+    /** The token on a pile */
+    private Place token(int card) {
+        return () -> {
+            CardView pile = findPile(card);
+            View token = onBoard(pile).get() == null ? null : pile.getTradeRouteToken();
+            return token == null || token.getVisibility() == View.GONE || token.getWidth() == 0 ? null : placeOf(token);
+        };
+    }
+
     /** Just outside the screen, at the height of another place */
     private Place beside(Place place, boolean right) {
         return () -> {
@@ -691,11 +762,13 @@ class CardFlights {
         return place;
     }
 
-    private static Bitmap pictureOf(View tile) {
-        if (tile.getWidth() == 0 || tile.getHeight() == 0)
+    private static Bitmap pictureOf(View view) {
+        if (view.getWidth() == 0 || view.getHeight() == 0)
             return null;
-        Bitmap picture = Bitmap.createBitmap(tile.getWidth(), tile.getHeight(), Bitmap.Config.ARGB_8888);
-        tile.draw(new Canvas(picture));
+        Bitmap picture = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(picture);
+        canvas.translate(-view.getScrollX(), -view.getScrollY()); // the token is a text of one line, which Android scrolls
+        view.draw(canvas);
         return picture;
     }
 

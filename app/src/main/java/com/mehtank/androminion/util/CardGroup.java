@@ -94,6 +94,16 @@ public class CardGroup extends BaseAdapter {
     /** Whether a pile without cards gets the red cross; not where a 0 means that a player has none of the card */
     private boolean markEmpty = true;
 
+    private int tokensOnWay;
+
+    /**
+     * The tiles show it when they are laid out again
+     * @param number how many tokens are still rolling to Trade Route, see CardView.setPileTradeRouteTokens()
+     */
+    public void setTokensOnWay(int number) {
+        tokensOnWay = number;
+    }
+
     /** See setGains() */
     private int[] gains;
 
@@ -278,7 +288,7 @@ public class CardGroup extends BaseAdapter {
             if (pileDebtTokens != null)
                 cv.setPileDebtTokens(pileDebtTokens[cs.c.id]);
             if (pileTradeRouteTokens != null)
-                cv.setPileTradeRouteTokens(pileTradeRouteTokens[cs.c.id]);
+                cv.setPileTradeRouteTokens(pileTradeRouteTokens[cs.c.id], tokensOnWay);
             if (tokens != null)
             	cv.setTokens(tokens[cs.c.id], players, perPlayerTokens[cs.c.id]);
         } catch (ArrayIndexOutOfBoundsException e) {

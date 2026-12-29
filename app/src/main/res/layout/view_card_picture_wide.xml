@@ -87,12 +87,13 @@
                 style="@style/style_cardview_cost"
                 android:layout_width="wrap_content"
                 android:layout_height="18sp"
-                android:background="@drawable/coin"
+                android:background="@drawable/trade_route_token"
                 android:minWidth="18sp"
                 android:paddingLeft="3dp"
                 android:paddingRight="3dp"
-                android:textColor="@color/coinText"
-                android:visibility="gone" />
+                android:textColor="@android:color/white"
+                android:visibility="gone"
+                app:outlineColor="#2A1A0E" />
 
             <com.mehtank.androminion.ui.NumberView
                 android:id="@+id/embargos"

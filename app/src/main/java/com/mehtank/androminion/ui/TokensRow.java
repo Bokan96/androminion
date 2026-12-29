@@ -5,7 +5,10 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.LinearLayout;
 
-/** The tokens on a low, narrow tile, side by side. Where they don't fit, each one covers a part of the one before it. */
+/**
+ * The tokens on a low, narrow tile, side by side. Where they don't fit, they first move closer together, then each one
+ * covers a part of the one before it. A single one that is still too wide gets smaller.
+ */
 public class TokensRow extends LinearLayout {
     private static final float GAP_DP = 3;
 
@@ -15,15 +18,17 @@ public class TokensRow extends LinearLayout {
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        int gap = Math.round(GAP_DP * getResources().getDisplayMetrics().density);
         int shown = 0, width = 0;
         for (int i = 0; i < getChildCount(); i++) {
             if (measure(i) > 0) {
                 shown++;
-                width += gap + getChildAt(i).getMeasuredWidth();
+                width += getChildAt(i).getMeasuredWidth();
             }
         }
         int tooWide = width - MeasureSpec.getSize(widthMeasureSpec);
+        int gap = Math.round(GAP_DP * getResources().getDisplayMetrics().density);
+        if (shown > 0)
+            gap = Math.max(0, Math.min(gap, -tooWide / shown));
         int overlap = shown > 1 && tooWide > 0 ? (tooWide + shown - 2) / (shown - 1) : 0; // rounded up
         boolean first = true;
         for (int i = 0; i < getChildCount(); i++) {
@@ -32,6 +37,13 @@ public class TokensRow extends LinearLayout {
             first &= empty;
         }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        for (int i = 0; i < getChildCount(); i++) {
+            View token = getChildAt(i);
+            if (token instanceof NumberView && token.getVisibility() != GONE && token.getMeasuredWidth() < token.getMeasuredHeight()) {
+                int size = MeasureSpec.makeMeasureSpec(token.getMeasuredWidth(), MeasureSpec.EXACTLY);
+                token.measure(size, size);
+            }
+        }
     }
 
     /** @return how wide the token wants to be, 0 for one that isn't there */

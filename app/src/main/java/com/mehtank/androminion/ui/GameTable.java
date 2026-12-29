@@ -2305,7 +2305,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param newHand whether the player has just drawn the hand for the next turn
      */
     private void showStatus(GameStatus gs, boolean newHand) {
-        flights.before(cardsMove(), getAllCards(viewer), trashPile);
+        flights.before(cardsMove(), getAllCards(viewer), trashPile, lastPileTradeRouteTokens);
         for (int i=0; i<players.getCount(); i++) {
         	int color = GameTable.getPlayerTextBackgroundColor(getContext(), i);
         	boolean showColor = hasTokens(i, gs.tokens);

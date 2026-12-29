@@ -753,14 +753,44 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         }
     }
 
-    public void setPileTradeRouteTokens(int val) {
+    /**
+     * A Victory pile has one token or none, Trade Route itself all that it has got, with their number.
+     * @param onWay how many of them are still rolling to Trade Route, see CardFlights: they don't count yet
+     */
+    public void setPileTradeRouteTokens(int val, int onWay) {
         numPileTradeRouteTokens = val;
-        if (val != 0) {
-            pileTradeRouteTokens.setText("     ");
-            pileTradeRouteTokens.setVisibility(VISIBLE);
-        } else {
-            pileTradeRouteTokens.setVisibility(GONE);
+        boolean collects = isTradeRoute(state.c);
+        int shown = collects ? Math.max(0, val - onWay) : val;
+        pileTradeRouteTokens.setText(collects ? String.valueOf(shown) : "");
+        // With a number, it is as large as the coin with the cost
+        android.view.ViewGroup.LayoutParams size = pileTradeRouteTokens.getLayoutParams();
+        int height = collects ? cost.getLayoutParams().height : embargos.getLayoutParams().height;
+        if (size.height != height) {
+            size.height = height;
+            pileTradeRouteTokens.setMinimumWidth(height);
+            pileTradeRouteTokens.setMinWidth(height);
+            pileTradeRouteTokens.requestLayout();
         }
+        pileTradeRouteTokens.setVisibility(val == 0 ? GONE : shown == 0 ? INVISIBLE : VISIBLE); // the first one needs its place
+    }
+
+    static boolean isTradeRoute(MyCard card) {
+        return card != null && Cards.tradeRoute.getSafeName().equals(card.originalSafeName);
+    }
+
+    /** @return the picture of the token, whether it can be seen or not */
+    View getTradeRouteToken() {
+        return pileTradeRouteTokens;
+    }
+
+    /** Another token has arrived at Trade Route: the number grows a little and shrinks back to its size */
+    void popTradeRouteToken() {
+        if (!isShown() || !animationsOn())
+            return;
+        pileTradeRouteTokens.animate().cancel();
+        pileTradeRouteTokens.setScaleX(POP_SCALE);
+        pileTradeRouteTokens.setScaleY(POP_SCALE);
+        pileTradeRouteTokens.animate().scaleX(1).scaleY(1).setDuration(POP_MS).start();
     }
 
     public void setTokens(int[][] newTokens, PlayerAdapter players, int[] perPlayerTokens) {

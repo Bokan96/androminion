@@ -485,7 +485,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             embargos[i] = context.getEmbargos(intToCard(i));
             pileVpTokens[i] = context.getPileVpTokens(intToCard(i));
             pileDebtTokens[i] = context.getPileDebtTokens(intToCard(i));
-            pileTradeRouteTokens[i] = context.getPileTradeRouteTokens(intToCard(i));
+            pileTradeRouteTokens[i] = intToCard(i).equals(Cards.tradeRoute) ? game.tradeRouteValue : context.getPileTradeRouteTokens(intToCard(i));
             
             costs[i] = intToCard(i).getCost(context);
         }
