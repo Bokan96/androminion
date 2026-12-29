@@ -51,6 +51,20 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 11.6b</h3>
+		<b>Igra</b> <br>
+		* 18 novih karata drugih izdanja Obale i Prosperiteta može da se igra; izdanje izaberite u Podešavanjima, Pravila karata <br>
+		* Računarski igrači koriste Puteve i bolje biraju kod više karata <br>
+		* Poništi je dugme na stolu <br>
+		* Trgovački put pokazuje svoje novčiće, a njegovi žetoni su točkovi koji se kotrljaju do njegove gomile <br>
+		* Kontrabanda precrtava imenovanu gomilu <br>
+		* Igrajte ponovo sa kartama neke ranije partije, iz Statistike, Istorija <br>
+		<b>Onlajn</b> <br>
+		* Obaveštenje kada je vaš potez, a vi ste u drugoj aplikaciji <br>
+		* Pozovite druge linkom koji otvara igru <br>
+		<b>Za nove igrače</b> <br>
+		* Saveti tokom prve igre <br>
+		* Kako se igra ima svoju stranu: dodirnite ? u glavnom meniju <br>
 		<h3>Verzija 11.5b</h3>
 		<b>Igra</b> <br>
 		* Karte klize na svoje mesto, a ikonica špila ili eliminisanih karata se poveća da ih primi <br>

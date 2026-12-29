@@ -1,5 +1,40 @@
 # Changelog
 
+## 11.6b (2026-12-29)
+
+18 new cards, computer players that use more of their cards, a guide for the first game, and easier online games.
+
+### Added
+- **The 18 new cards of the second editions can be played:** Astrolabe, Monkey, Sea Chart, Blockade, Sailor, Tide Pools, Corsair, Pirate and Sea Witch of Seaside, and Anvil, Clerk, Investment, Tiara, Charlatan, Collection, Crystal Ball, Magnate and War Chest of Prosperity. Computer players buy and use them, and the numbers on the icons and the labels in the players' rows work for them too.
+  - Settings, Card rules has a choice for each of the two expansions: the cards of the first edition, of the second, or all of them, which is the default. The chosen expansions of a custom game stay chosen (`util/Editions.java`).
+  - The cards' texts are in English and Serbian, the questions in all languages.
+- **Undo** is also a button on the table, left of the deck icon. It shows only when there is something to take back, and not in online games. If the bar is too narrow, Undo stays in the menu.
+- **Play again** in an opened game of the History starts a new game with the same kingdom cards.
+- **"It's your turn":** when an online game waits for you and another app is in front, a notification says so, and a tap on it opens the table. Guests now have a small permanent notification during an online game, as the host already had, because Android soon stops apps in the background (`server/GameNotifications.java`, `server/GuestService.java`).
+- **A link for the invitation:** Share in the lobby sends a link with the code in it. A tap opens Androminion and joins the game, or shows the code if the app isn't installed. The relay has a small page for it (`relay/src/invite.ts`), and its address stays out of the repository.
+- **Tips during the first game:** a new installation asks "Do you know Dominion?", and if not, eight short tips come during the game, each once and next to the place it is about. The table stays usable while a tip shows (`ui/GuideTips.java`, `ui/TipView.java`).
+- **How to Play** is a page with sections instead of one long window. It opens from the "?" in the main menu and from the menu of a game, and has a switch for the tips.
+- **Error reports:** after a crash, the next start offers to share a report with the error, the version of the app and the model of the phone. Nothing is sent by itself (`util/ErrorReport.java`).
+
+### Changed
+- **Computer players** (`core/WayPlan.java`, `core/BasePlayer.java`):
+  - They use Ways: a card is played as a Way when that brings more than the card itself, e.g. when no Action is left for the others.
+  - Better choices with Transmogrify, Church, Druid, Duplicate, Exorcist and Way of the Rat.
+  - Measured against their choices in 11.5b, with the same cards. In games with a Way (about 11,500 for each player), they now win this much instead of 50%: Mary 53.6, Chuck 53.2, Sarah 52.8, Drew 52.4, Vera 51.4, Otto 50.6, Earl 50.5, Bill 50.0, Patrick 50.0, Gus 49.9 (within the error of 0.1 to 0.6). In random games with all expansions they win 50.0 to 50.6%, as most of these cards are rare there.
+  - A game that was saved before goes on with the choices they made then.
+- **Cards of the other players** start from the number of cards in their hand when they are played, not from their name.
+- **Players' rows:** the ">" between the labels is gone, so more of them fit. A line still separates two turns.
+- **Trade Route** shows how many coins it gives now, in the hand and in play. Its tokens are small wagon wheels instead of coins. With the first card from a Victory pile, that pile's wheel rolls to the pile of Trade Route, where a larger wheel has the number of tokens on it.
+- **Contraband:** the named pile is greyed out and gets a red cross for the rest of the turn.
+- A new installation no longer begins with What's new, which stays under About.
+
+### Fixed
+- **Church and Mastermind:** when one of them had nothing to do at the start of a turn, because the hand was empty or had no Action, the other cards that should have done something then were skipped.
+- The tokens on the Treasure and Victory piles were covered by the card's name. They now get closer together or smaller where they don't fit, so the pile's number is never cut off (`ui/TokensRow.java`).
+- **Several people on one device:** a new game, a restart or Undo took ten seconds unless it was the first person's turn, because the old game still waited for the others. And after an Undo that goes back to somebody else, the app now asks to pass the device first.
+- A question with an empty hand left a gap at the bottom and pushed the top row of piles off the screen.
+- The readme says what the app sends, and when.
+
 ## 11.5b (2026-12-28)
 
 Cards that move, clearer questions and sharper pictures.

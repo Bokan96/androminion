@@ -51,6 +51,20 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 11.6b</h3>
+		<b>Game</b> <br>
+		* The 18 new cards of the second editions of Seaside and Prosperity can be played; choose the edition in Settings, Card rules <br>
+		* Computer players use Ways, and choose better with several cards <br>
+		* Undo is a button on the table <br>
+		* Trade Route shows its coins, and its tokens are wheels that roll to its pile <br>
+		* Contraband crosses out the named pile <br>
+		* Play a past game\'s cards again, from Statistics, History <br>
+		<b>Online</b> <br>
+		* A notification when it\'s your turn and you are in another app <br>
+		* Invite others with a link that opens the game <br>
+		<b>For new players</b> <br>
+		* Tips during the first game <br>
+		* How to Play has its own page: tap the ? in the main menu <br>
 		<h3>Version 11.5b</h3>
 		<b>Game</b> <br>
 		* Cards glide to where they go, and the deck or the trash opens up for them <br>
@@ -392,7 +406,7 @@
 <p>Gained cards are added to your discard pile. Your discard pile is shuffled into your deck (draw pile) when it\'s empty and you need cards from it. This cycles your new cards into your expanding deck.</p>
 <h3>Gameplay</h3>
 <p>Each player usually starts with 7 Copper and 3 Estate cards shuffled into their deck and draws 5 cards from it to their hand to start. A random player takes the first turn.</p>
-<p>Each turn consist of three phases: Action, Buy, and Clean-up (ABC). A player starts each turn with $0 (Coins), 1 +Action, and 1 +Buy.</p>
+<p>Each turn consists of three phases: Action, Buy, and Clean-up (ABC). A player starts each turn with $0 (Coins), 1 +Action, and 1 +Buy.</p>
 <p><b>Action phase:</b> you may play 1 Action card from your hand to follow its instructions. These often form the bulk of the strategy in a given game; see how you can get them to synergize to win. Some cards grant additional +Actions that will allow you play more Action cards. (Instructions below a dividing line happen at a different time; follow them when indicated).</p>
 <p><b>Buy phase:</b> you first play any desired Treasure cards from your hand; these usually give you $* to spend that turn. Then you may buy a card from the Supply costing up to the $* you have. If you have additional +Buys and enough $* you can buy more cards. You can also buy Events or Projects when present.</p>
 <p><b>Clean-up phase:</b> you discard all remaining cards from your hand and appropriate cards from play, then draw 5 cards from your deck for your next turn.</p>
