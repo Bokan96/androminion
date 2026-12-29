@@ -3,6 +3,7 @@ package com.vdom.core;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -200,39 +201,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
     }
 
     private Card getFromTable(MoveContext context, SelectCardOptions sco, boolean getPlaceholder) {
-        sco.fromTable();
-        Card[] cards = context.getCardsInGame(sco.applyOptionsToPile ? GetCardsInGameOptions.Placeholders : GetCardsInGameOptions.TopOfPiles);
-
-        for (Card card : cards) {
-        	if (card.is(Type.Project) && context.player.getProjectsBought().size() >= Game.numProjectCubes)
-        		continue;
-        	boolean hasTokens = context.game.getPlayerSupplyTokens(card, context.getPlayer()).size() > 0;
-            if ((sco.allowEmpty || !context.game.isPileEmpty(card))) {
-                if (   sco.checkValid(card, card.getCost(context), card.is(Type.Victory, context.player), context)
-                	&& (!(sco.noTokens && hasTokens))
-                    && (   (!context.cantBuy.contains(card) && (context.getPlayer().getDebtTokenCount() == 0 && (context.canBuyActions || !card.is(Type.Action)) &&(context.canBuyCards || (card.is(Type.Event) || card.is(Type.Project)))))
-                        || !sco.pickType.equals(PickType.BUY))
-                    && !(  !sco.allowNonSupply && !Cards.isSupplyCard(card)
-                         && sco.actionType != null
-                         && sco.actionType.equals(ActionType.GAIN) ) )
-                {
-                    //TODO SPLITPILES When the variablecardpile syncing to the UI is refactored this should not be necessary anymore.
-                    //Swap cards for the placeholdercards because on UI side piles always have the id of the placeholder, not the actual top card
-                    if (!card.isPlaceholderCard()) {
-                        CardPile pile = game.getPile(card);
-                        if (pile.topCard().equals(card)) {
-                            card = game.getPile(card).placeholderCard();
-                        }
-                    }
-                    sco.addValidCard(cardToInt(card));
-                    /*For Swindler: Default=Curse if Cost=0 */
-                    if(card.equals(Cards.curse))
-                    {
-                       sco.defaultCardSelected = cardToInt(card);
-                    }
-                }
-            }
-        }
+        addCardsFromTable(context, sco, null);
 
         if (sco.getAllowedCardCount() == 0) {
             // No cards fit the filter, so return early
@@ -255,6 +224,49 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             pickedCard = game.getPile(pickedCard).placeholderCard();
         }
         return pickedCard;
+    }
+
+    /**
+     * Allows all cards on the table that fit the options.
+     * @param costs gets the cost of each of these cards; may be null
+     */
+    private void addCardsFromTable(MoveContext context, SelectCardOptions sco, HashMap<Integer, Integer> costs) {
+        sco.fromTable();
+        Card[] cards = context.getCardsInGame(sco.applyOptionsToPile ? GetCardsInGameOptions.Placeholders : GetCardsInGameOptions.TopOfPiles);
+
+        for (Card card : cards) {
+        	if (card.is(Type.Project) && context.player.getProjectsBought().size() >= Game.numProjectCubes)
+        		continue;
+        	boolean hasTokens = context.game.getPlayerSupplyTokens(card, context.getPlayer()).size() > 0;
+            if ((sco.allowEmpty || !context.game.isPileEmpty(card))) {
+                if (   sco.checkValid(card, card.getCost(context), card.is(Type.Victory, context.player), context)
+                	&& (!(sco.noTokens && hasTokens))
+                    && (   (!context.cantBuy.contains(card) && (context.getPlayer().getDebtTokenCount() == 0 && (context.canBuyActions || !card.is(Type.Action)) &&(context.canBuyCards || (card.is(Type.Event) || card.is(Type.Project)))))
+                        || !sco.pickType.equals(PickType.BUY))
+                    && !(  !sco.allowNonSupply && !Cards.isSupplyCard(card)
+                         && sco.actionType != null
+                         && sco.actionType.equals(ActionType.GAIN) ) )
+                {
+                    int cost = card.getCost(context);
+                    //TODO SPLITPILES When the variablecardpile syncing to the UI is refactored this should not be necessary anymore.
+                    //Swap cards for the placeholdercards because on UI side piles always have the id of the placeholder, not the actual top card
+                    if (!card.isPlaceholderCard()) {
+                        CardPile pile = game.getPile(card);
+                        if (pile.topCard().equals(card)) {
+                            card = game.getPile(card).placeholderCard();
+                        }
+                    }
+                    sco.addValidCard(cardToInt(card));
+                    if (costs != null)
+                        costs.put(cardToInt(card), cost);
+                    /*For Swindler: Default=Curse if Cost=0 */
+                    if(card.equals(Cards.curse))
+                    {
+                       sco.defaultCardSelected = cardToInt(card);
+                    }
+                }
+            }
+        }
     }
 
     public int selectInt(MoveContext context, Card responsible, int maxInt) {
@@ -1542,6 +1554,8 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         SelectCardOptions sco = new SelectCardOptions().setPassable()
                 .setPickType(PickType.TRASH).setActionType(ActionType.TRASH)
                 .setCardResponsible(Cards.forge);
+        sco.gainCosts = new HashMap<Integer, Integer>();
+        addCardsFromTable(context, getForgeGain(-1), sco.gainCosts);
         return getFromHand(context, sco);
     }
 
@@ -1550,9 +1564,12 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(context.isQuickPlay() && shouldAutoPlay_forge_cardToObtain(context, exactCost)) {
             return super.forge_cardToObtain(context, exactCost);
         }
-        SelectCardOptions sco = new SelectCardOptions().exactCost(exactCost, 0, 0)
-                .setActionType(ActionType.GAIN).setCardResponsible(Cards.forge);
-        return getFromTable(context, sco);
+        return getFromTable(context, getForgeGain(exactCost));
+    }
+
+    /** @param exactCost the cost of the cards that were trashed, or -1 for any cost */
+    private static SelectCardOptions getForgeGain(int exactCost) {
+        return new SelectCardOptions().exactCost(exactCost, 0, 0).setActionType(ActionType.GAIN).setCardResponsible(Cards.forge);
     }
 
     @Override

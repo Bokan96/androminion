@@ -110,8 +110,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     CardGroup parent;
     private CardState state;
 
-    /** Whether the player can pick this card right now. NONE means there is nothing to pick. */
-    public enum Choice { NONE, ALLOWED, NOT_ALLOWED }
+    /**
+     * Whether the player can pick this card right now. NONE means there is nothing to pick, and GAINABLE that the player
+     * gets such a card for those that are selected now, see SelectCardOptions.gainCosts.
+     */
+    public enum Choice { NONE, ALLOWED, NOT_ALLOWED, GAINABLE }
 
     /**
      * Information about a card type opened, onTable, indicator, order
@@ -404,7 +407,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private void updateTile() {
         if (state.opened) {
             tile.setBorder(getThemeColor(R.attr.selectedColor), SELECTED_BORDER_DP);
-        } else if (gained) {
+        } else if (gained || state.choice == Choice.GAINABLE) {
             tile.setBorder(getThemeColor(R.attr.accentColor), GAINED_BORDER_DP);
         } else if (specialBorderColor != 0) {
             tile.setBorder(specialBorderColor, 2);

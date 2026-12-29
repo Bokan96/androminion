@@ -1260,10 +1260,22 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             for (int i = 0; i < group.getCount(); i++) {
                 CardState cs = (CardState) group.getItem(i);
                 cs.choice = nothingToChoose ? CardView.Choice.NONE
-                        : isAcceptable(cs, group) ? CardView.Choice.ALLOWED : CardView.Choice.NOT_ALLOWED;
+                        : isAcceptable(cs, group) ? CardView.Choice.ALLOWED
+                        : isGainable(cs, group) ? CardView.Choice.GAINABLE : CardView.Choice.NOT_ALLOWED;
             }
             group.notifyDataSetChanged();
         }
+    }
+
+    /** @return whether the player gets a card from this pile for the ones that are selected now, with Forge */
+    private boolean isGainable(CardState cs, CardGroup group) {
+        if (sco.gainCosts == null || group == hand || group == played)
+            return false;
+        int total = 0;
+        for (CardInfo ci : openedCards)
+            total += getCardCost(ci.cs.c);
+        Integer cost = sco.gainCosts.get(cs.c.id);
+        return cost != null && cost == total;
     }
 
 	/**
@@ -1474,6 +1486,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             ci.parent.updateState(ci.pos, cs);
         }
         openedCards.clear();
+        if (sco.gainCosts != null)
+            updateChoices();
 
         canClick = false;
         canSelect();
@@ -1701,7 +1715,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             pass.setVisibility(INVISIBLE);
 
         updateChoices();
-        if (sco.fromTable) {
+        if (sco.fromTable || sco.gainCosts != null) {
             boardScroll.post(() -> boardScroll.smoothScrollTo(0, 0));
         }
         selectButtonState();
@@ -2760,8 +2774,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 doubleTapAt = SystemClock.uptimeMillis();
             }
         }
-        // Picking a card can rule out others, e.g. when all cards have to be the same
-        if (sco.same)
+        // Picking a card can rule out others, e.g. when all cards have to be the same, or change what they are worth
+        if (sco.same || sco.gainCosts != null)
             updateChoices();
         if (sco.ordered)
             for(int i=0;i < openedCards.size(); i++) {

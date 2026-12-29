@@ -2,6 +2,7 @@ package com.vdom.comms;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import com.vdom.api.Card;
 import com.vdom.core.Cards;
@@ -107,6 +108,11 @@ public class SelectCardOptions implements Serializable {
     /** The player that the choice is about, if it isn't the one who chooses */
     public String playerName = null;
     public ArrayList<Integer> allowedCards = new ArrayList<Integer>();
+    /**
+     * For Forge: the piles that a card can be gained from, with the cost of that card. The table marks those that cost as
+     * much as the cards that are selected. Null for all other choices.
+     */
+    public HashMap<Integer, Integer> gainCosts = null;
 
     //public SelectCardOptions setType(SelectType s) {selectType = s; return this;}
     public SelectCardOptions setHeader(String s) {header = s; return this;}
