@@ -16,6 +16,8 @@
 	<string name="settings_volume">Jačina</string>
 	<string name="settings_sound_on">Zvuk uključen, jačina %1$d%%</string>
 	<string name="settings_sound_off">Zvuk isključen</string>
+	<string name="settings_music">Muzika</string>
+	<string name="settings_music_on">Muzika u pozadini</string>
 	<string name="settings_vibration_on">Vibriraj</string>
 	<string name="settings_vibration_summary">Kada izaberete kartu ili treba nešto da odlučite, i kada počne vaš potez</string>
 	<string name="settings_vibration_is_on">Vibracija uključena</string>

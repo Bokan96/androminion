@@ -140,6 +140,23 @@
                 app:showSeekBarValue="true" />
         </PreferenceCategory>
         <PreferenceCategory
+            android:title="@string/settings_music">
+            <SwitchPreferenceCompat
+                android:key="music"
+                android:title="@string/settings_music_on"
+                android:defaultValue="true" />
+            <SeekBarPreference
+                android:key="music_volume"
+                android:title="@string/settings_volume"
+                android:dependency="music"
+                android:max="100"
+                android:defaultValue="50"
+                app:min="5"
+                app:seekBarIncrement="5"
+                app:showSeekBarValue="true"
+                app:updatesContinuously="true" />
+        </PreferenceCategory>
+        <PreferenceCategory
             android:title="@string/vibescreen_pref_title">
             <SwitchPreferenceCompat
                 android:key="allvibeson"

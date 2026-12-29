@@ -16,6 +16,8 @@
 	<string name="settings_volume">Громкость</string>
 	<string name="settings_sound_on">Звук включён, громкость %1$d%%</string>
 	<string name="settings_sound_off">Звук выключен</string>
+	<string name="settings_music">Музыка</string>
+	<string name="settings_music_on">Фоновая музыка</string>
 	<string name="settings_vibration_on">Вибрировать</string>
 	<string name="settings_vibration_is_on">Вибрация включена</string>
 	<string name="settings_vibration_is_off">Вибрация выключена</string>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Coin tokens of Pirate Ship: a doubloon on crossbones. Their number is written on it, in the middle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportHeight="36"
+    android:viewportWidth="36" >
+
+    <!-- The bones, with a dark edge -->
+    <path
+        android:pathData="M6,7L30,29M30,7L6,29"
+        android:strokeColor="#1C1712"
+        android:strokeWidth="5.6" />
+    <path
+        android:fillColor="#1C1712"
+        android:pathData="M4,5.8a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0zM1.3,8.5a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0zM25,30.2a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0zM27.7,27.5a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0zM25,5.8a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0zM27.7,8.5a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0zM4,30.2a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0zM1.3,27.5a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0z" />
+    <path
+        android:pathData="M6,7L30,29M30,7L6,29"
+        android:strokeColor="@color/symbolCard"
+        android:strokeWidth="3.6" />
+    <path
+        android:fillColor="@color/symbolCard"
+        android:pathData="M5,5.8a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0zM2.3,8.5a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0zM26,30.2a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0zM28.7,27.5a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0zM26,5.8a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0zM28.7,8.5a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0zM5,30.2a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0zM2.3,27.5a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z" />
+    <!-- The coin -->
+    <path
+        android:fillColor="@color/coin"
+        android:pathData="M6.8,18a11.2,11.2 0 1 0 22.4,0a11.2,11.2 0 1 0 -22.4,0z"
+        android:strokeColor="@color/coinEdge"
+        android:strokeWidth="1.7" />
+    <path
+        android:pathData="M26.9,18L26.76,19.59M26.36,21.04L25.68,22.49M24.82,23.72L23.68,24.85M22.45,25.71L21,26.38M19.55,26.76L17.95,26.9M16.45,26.76L14.91,26.35M13.55,25.71L12.24,24.79M11.18,23.72L10.27,22.41M9.64,21.04L9.23,19.5M9.1,18L9.24,16.41M9.64,14.96L10.32,13.51M11.18,12.28L12.32,11.15M13.55,10.29L15,9.62M16.45,9.24L18.05,9.1M19.55,9.24L21.09,9.65M22.45,10.29L23.76,11.21M24.82,12.28L25.73,13.59M26.36,14.96L26.77,16.5"
+        android:strokeAlpha="0.75"
+        android:strokeColor="@color/coinEdge"
+        android:strokeWidth="0.9" />
+</vector>

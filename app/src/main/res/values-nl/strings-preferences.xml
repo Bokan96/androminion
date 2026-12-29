@@ -16,6 +16,8 @@
 	<string name="settings_volume">Volume</string>
 	<string name="settings_sound_on">Geluid aan, volume %1$d%%</string>
 	<string name="settings_sound_off">Geluid uit</string>
+	<string name="settings_music">Muziek</string>
+	<string name="settings_music_on">Achtergrondmuziek</string>
 	<string name="settings_vibration_on">Trillen</string>
 	<string name="settings_vibration_is_on">Trillen aan</string>
 	<string name="settings_vibration_is_off">Trillen uit</string>

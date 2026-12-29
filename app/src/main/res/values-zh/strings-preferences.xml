@@ -16,6 +16,8 @@
 	<string name="settings_volume">音量</string>
 	<string name="settings_sound_on">声音开，音量 %1$d%%</string>
 	<string name="settings_sound_off">声音关</string>
+	<string name="settings_music">音乐</string>
+	<string name="settings_music_on">背景音乐</string>
 	<string name="settings_vibration_on">震动</string>
 	<string name="settings_vibration_summary">选择卡牌、需要决定以及您的回合开始时</string>
 	<string name="settings_vibration_is_on">震动开</string>

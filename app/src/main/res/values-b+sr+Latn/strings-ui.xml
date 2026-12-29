@@ -47,9 +47,11 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Verzija 12.2b</h3>
+		* Mirna muzika u pozadini; prekidač i jačina su u Podešavanjima, Zvuk i vibracija <br>
 		* Nov spisak igrača pre igre: „+“ dodaje igrača, a krstić ga uklanja <br>
 		* Otključana dostignuća pojavljuju se uz zlatni pečat na vrhu stola i tih zvuk <br>
 		* Podešavanja, Izgled, Sto: nasumičan sto za svaku igru <br>
+		* Gusarski brod: dublon s ukrštenim kostima pokazuje igračeve žetone novčića <br>
 		<h3>Verzija 12.1b</h3>
 		* Karta koja vas nešto pita je istaknuta, umesto da joj ime stoji u pitanju <br>
 		* Nema više pitanja „Da li ste sigurni?“: izbor možete da vratite pomoću „Poništi potez“ (osim u igrama preko interneta) <br>

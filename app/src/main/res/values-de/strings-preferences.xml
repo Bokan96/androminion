@@ -16,6 +16,8 @@
 	<string name="settings_volume">Lautstärke</string>
 	<string name="settings_sound_on">Ton an, Lautstärke %1$d%%</string>
 	<string name="settings_sound_off">Ton aus</string>
+	<string name="settings_music">Musik</string>
+	<string name="settings_music_on">Hintergrundmusik</string>
 	<string name="settings_vibration_on">Vibrieren</string>
 	<string name="settings_vibration_summary">Wenn du eine Karte wählst oder etwas entscheiden musst, und wenn dein Zug beginnt</string>
 	<string name="settings_vibration_is_on">Vibration an</string>

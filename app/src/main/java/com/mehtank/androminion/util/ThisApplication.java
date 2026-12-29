@@ -79,6 +79,7 @@ public class ThisApplication extends Application
 		ThemeSetter.setLanguage(this);
 		registerActivityLifecycleCallbacks(new SystemBarPadding());
 		registerActivityLifecycleCallbacks(new SoundEffects.Screens());
+		registerActivityLifecycleCallbacks(new Music(this));
 		Thread.setDefaultUncaughtExceptionHandler((thread, e) -> {
 			try {
 				String report = ErrorReport.save(getApplicationContext(), e);

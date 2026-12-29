@@ -216,15 +216,13 @@
                 android:maxLines="1"
                 android:visibility="gone" />
 
-            <TextView
+            <com.mehtank.androminion.ui.NumberView
                 android:id="@+id/pirates"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:background="@drawable/pirates"
-                android:textColor="#ffff00"
-                android:textSize="14sp"
-                android:maxLines="1"
+                style="@style/PlayerCount"
+                android:layout_width="26dp"
+                android:layout_marginLeft="4dp"
+                android:background="@drawable/symbol_pirate"
+                android:textColor="@color/coinText"
                 android:visibility="gone" />
 
             <TextView

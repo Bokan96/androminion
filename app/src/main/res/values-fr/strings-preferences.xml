@@ -16,6 +16,8 @@
 	<string name="settings_volume">Volume</string>
 	<string name="settings_sound_on">Son activé, volume %1$d%%</string>
 	<string name="settings_sound_off">Son désactivé</string>
+	<string name="settings_music">Musique</string>
+	<string name="settings_music_on">Musique de fond</string>
 	<string name="settings_vibration_on">Vibrer</string>
 	<string name="settings_vibration_summary">Quand vous choisissez une carte ou devez décider, et au début de votre tour</string>
 	<string name="settings_vibration_is_on">Vibrations activées</string>

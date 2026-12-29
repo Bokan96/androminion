@@ -16,6 +16,8 @@
 	<string name="settings_volume">音量</string>
 	<string name="settings_sound_on">サウンド オン、音量 %1$d%%</string>
 	<string name="settings_sound_off">サウンド オフ</string>
+	<string name="settings_music">音楽</string>
+	<string name="settings_music_on">BGM</string>
 	<string name="settings_vibration_on">振動させる</string>
 	<string name="settings_vibration_summary">カードを選ぶとき、決定が必要なとき、自分のターンが始まるとき</string>
 	<string name="settings_vibration_is_on">振動 オン</string>

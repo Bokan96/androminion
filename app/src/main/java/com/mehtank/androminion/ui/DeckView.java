@@ -230,7 +230,9 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 		name.setTextColor(highlight && !showColor ? accentColor : textColor);
 		
 		if (pt != 0) {
-			pirates.setText(" " + pt + " ");
+			pirates.setText(String.valueOf(pt));
+			setPileNumberSize(pirates, COUNT_TEXT_DP);
+			pirates.setContentDescription(String.format(getContext().getString(R.string.status_pirate_tokens), pt));
 			pirates.setVisibility(VISIBLE);
 		} else {
 			pirates.setText("");

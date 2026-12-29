@@ -16,6 +16,8 @@
 	<string name="settings_volume">Volume</string>
 	<string name="settings_sound_on">Sound on, volume %1$d%%</string>
 	<string name="settings_sound_off">Sound off</string>
+	<string name="settings_music">Music</string>
+	<string name="settings_music_on">Background music</string>
 	<string name="settings_vibration_on">Vibrate</string>
 	<string name="settings_vibration_summary">When you select a card or have to decide, and when your turn starts</string>
 	<string name="settings_vibration_is_on">Vibration on</string>
