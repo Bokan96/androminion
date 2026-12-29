@@ -478,7 +478,8 @@ public class DeckView extends RelativeLayout implements OnLongClickListener {
 	public boolean onLongClick(View view) {
 		
 		TextView textView = new TextView(view.getContext());
-		textView.setPadding(15, 0, 15, 5);
+		int side = Math.round(24 * getResources().getDisplayMetrics().density); // under the title
+		textView.setPadding(side, side / 3, side, 0);
 		textView.setText(getDescription());
 		new AlertDialog.Builder(view.getContext())
 		.setTitle(nameStr)
