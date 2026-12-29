@@ -28,7 +28,7 @@ import com.mehtank.androminion.util.CardGroup;
 import com.vdom.comms.MyCard;
 
 /**
- * Shows which cards a player gained or revealed, or where a card went, as small labels next to the player's name. The
+ * Shows which cards a player gained, trashed or revealed, or where a card went, as small labels next to the player's name. The
  * icon in front of the card says what happened to it, and a tap on the label shows the card.
  * The labels stay until the end of that player's next turn, so that nobody has to look them up in the log. A line
  * separates those of different turns, and those of earlier turns are paler.
@@ -38,8 +38,8 @@ public class CardAnimator {
 
 	public static enum ShowCardType {
 		OBTAINED(R.drawable.ic_label_gained),
-		/** Has no label: the card itself is shown, see CardNotice */
-		TRASHED(0),
+		/** The card itself is shown, too, see CardNotice */
+		TRASHED(R.drawable.ic_label_trashed),
 		REVEALED(R.drawable.ic_label_revealed),
 		ON_DECK(R.drawable.ic_label_on_deck),
 		/** Also exiled, or put onto a mat */

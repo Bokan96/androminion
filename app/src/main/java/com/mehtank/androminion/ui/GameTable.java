@@ -247,29 +247,31 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         lastTimeClockStarted = System.currentTimeMillis();
     }
 
-    /** What the players have gained in the last turns, and the starts of those turns, while a game is being restored */
-    private final ArrayList<OldGain> oldGains = new ArrayList<OldGain>();
+    /** What the players have gained and trashed in the last turns, and the starts of those turns, while a game is being restored */
+    private final ArrayList<OldLabel> oldLabels = new ArrayList<OldLabel>();
     private int oldTurns;
 
     /** The start of a player's turn if there is no card */
-    private static class OldGain {
+    private static class OldLabel {
         final int player;
         final MyCard card;
+        final CardAnimator.ShowCardType type;
 
-        OldGain(int player, MyCard card) {
+        OldLabel(int player, MyCard card, CardAnimator.ShowCardType type) {
             this.player = player;
             this.card = card;
+            this.type = type;
         }
     }
 
     /** Keeps the turns that the labels of the players can still be from, see CardAnimator.newTurn(), also with extra turns */
     private void addOldTurn(int player) {
-        oldGains.add(new OldGain(player, null));
+        oldLabels.add(new OldLabel(player, null, null));
         oldTurns++;
         while (oldTurns > 4 * players.getCount()) {
             do
-                oldGains.remove(0);
-            while (oldGains.get(0).card != null);
+                oldLabels.remove(0);
+            while (oldLabels.get(0).card != null);
             oldTurns--;
         }
     }
@@ -364,13 +366,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         countsShown = false; // the numbers of the continued game come next, all at once
         trashShown = -1;
         showWhoPlays();
-        for (OldGain old : oldGains) {
+        for (OldLabel old : oldLabels) {
             if (old.card == null)
                 animator.newTurn(deckStatus, old.player, true);
             else
-                animator.showCard(deckStatus.getChildAt(old.player), old.card, CardAnimator.ShowCardType.OBTAINED, true);
+                animator.showCard(deckStatus.getChildAt(old.player), old.card, old.type, true);
         }
-        oldGains.clear();
+        oldLabels.clear();
         oldTurns = 0;
     }
 
@@ -930,7 +932,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         // The rows are used again, so the cards gained in the last game have to go first
         for (int i = 0; i < deckStatus.getChildCount(); i++)
             animator.clear(deckStatus.getChildAt(i));
-        oldGains.clear();
+        oldLabels.clear();
         oldTurns = 0;
         flights.beQuiet();
         deckIcon.reset();
@@ -2545,8 +2547,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /**
-     * A label next to the player's name for a card that went somewhere other than to the discard pile or the trash.
-     * Cards gained or revealed have theirs from showCard(), and those that others mustn't see come without the card.
+     * A label next to the player's name for a card that went somewhere other than to the discard pile.
+     * Cards gained, trashed or revealed have theirs from showCard(), and those that others mustn't see come without the card.
      */
     private void showMoved(Event event) {
         if (event.t != Event.EType.STATUS || event.gameEventType == null || event.c == null || event.i < 0)
@@ -2668,11 +2670,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         View anchor = deckStatus.getChildAt(player);
         if (isOld) {
-            if (type == CardAnimator.ShowCardType.OBTAINED)
-                oldGains.add(new OldGain(player, c));
+            if (type == CardAnimator.ShowCardType.OBTAINED || type == CardAnimator.ShowCardType.TRASHED)
+                oldLabels.add(new OldLabel(player, c, type));
         } else if (type == CardAnimator.ShowCardType.TRASHED) {
             flights.noteTrashed(card, player);
             cardNotice.showTrashed(players.getItem(player).name, c);
+            if (anchor != null)
+                animator.showCard(anchor, c, type, false);
             if (isPerson(player))
                 SoundEffects.play(top, SoundEffects.Sound.TRASH);
         } else if (anchor != null) {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In front of a card that a player has trashed: a bin, see CardAnimator -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="12dp"
+    android:height="12dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24" >
+
+    <path
+        android:pathData="M3.5,6.5h17 M9,6v-3h6v3 M6,7l1,14h10l1,-14 M12,11v6"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+
+</vector>
