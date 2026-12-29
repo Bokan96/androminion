@@ -1,6 +1,7 @@
 package com.vdom.core;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -978,11 +979,10 @@ public class CardImplAdventures extends CardImpl {
 	}
 
 	protected void raid(MoveContext context) {
-		for (Card card : context.player.playedCards) {
-			if (card.equals(Cards.silver)) {
-				context.player.gainNewCard(Cards.silver, this, context);
-			}
-		}
+		// Counted first: gaining one can put more cards in play
+		int silvers = Collections.frequency(context.player.playedCards.toArrayList(), Cards.silver);
+		for (int i = 0; i < silvers; i++)
+			context.player.gainNewCard(Cards.silver, this, context);
 		for (Player targetPlayer : context.game.getPlayersInTurnOrder()) {
 			if (targetPlayer != context.player) {
 				MoveContext targetContext = new MoveContext(context.game, targetPlayer);
