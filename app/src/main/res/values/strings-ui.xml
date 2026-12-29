@@ -46,10 +46,13 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Version 11.7b</h3>
+		* New look for buttons and boxes, like the frame of a card; the old one is “Classic” in Settings, Appearance <br>
 		* 39 more presets with the new cards of Seaside and Prosperity; the editions in Settings, Card rules decide which ones you see <br>
 		* Presets always have the Platinum, Colony and Shelters that belong to them <br>
 		* Cutpurse is back in custom games with Seaside\'s second edition <br>
-		* Wishing Well and Mystic show how many of each card are in your deck <br>
+		* Wishing Well and Mystic show how many of each card are in your deck, in two columns and without “None” <br>
+		* Trashed cards have a label in the player\'s row, too <br>
+		* Chuck is now Bakula, just a funny guy <br>
 		* The tips during the first game point at what they are about <br>
 		* Statistics: an opened game shows its preset, Rematch plays its cards again, and the page with wins and losses is gone <br>
 		* A question no longer covers the end of the game log <br>

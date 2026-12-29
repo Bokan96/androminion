@@ -2,23 +2,27 @@
 
 ## 11.7b (2026-12-29)
 
-Presets for the second editions of Seaside and Prosperity, tips that point at things, and clearer questions.
+Buttons with the frame of a card, presets for the second editions of Seaside and Prosperity, and tips that point at things.
 
 ### Added
+- **A new look for buttons, boxes and windows, "Card frame":** a double line and cut corners, like the title of a card, in the colours of each theme. Pressed buttons go down a little. Settings, Appearance, Button style has the old look as "Classic". The new one needs Android 7.0; older versions keep the old one (`ui/FrameDrawable.java`, `values/look_frame.xml`).
+- **Trashed cards** have a label with a bin in the player's row, as gained and revealed ones do. They are back when an unfinished game is continued, too (`ui/CardAnimator.java`).
 - **39 presets with the new cards of Seaside and Prosperity**, from the current Dominion Companion: newer versions of 38 presets, such as High Seas, Beginners and Pirate Bay, and Otter Chaos, which is new. They are listed under Seaside 2E and Prosperity 2E, as those of Base 2E and Intrigue 2E are.
   - The edition of each expansion in Settings, Card rules decides which ones are shown: those of the first edition, of the second, or both. Eight presets of the first edition have no newer version and none of the removed cards, so they are shown with both (`util/Editions.java`).
   - The Companion has 15 more sets with these cards, but they also need cards that this game doesn't have.
-- **Wishing Well and Mystic** show how many of each card are in the deck, next to its name. When the deck is empty, the numbers are those of the discard pile, which becomes the deck (`Player.getCountToDraw`).
+- **Wishing Well and Mystic** show how many of each card are in the deck, next to its name. When the deck is empty, the numbers are those of the discard pile, which becomes the deck (`Player.getCountToDraw`). The list no longer has "None", and it has two columns when there are more than three cards.
 - **The preset's name** in an opened game of the History. Older games are recognised by their cards (`CardSet.findPreset`).
 
 ### Changed
 - **The tips during the first game point at what they are about:** the icons for Actions and Buys, the costs on the cards, the deck, the points, the Provinces and so on are drawn larger in a gentle pulse, with an arrow from the text. Without the phone's animations they are only larger. The Actions and Buys of a turn have a tip of their own now, so there are nine (`ui/TipView.java`, `ui/GuideTips.java`).
 - **Statistics** has two pages, History and Achievements. The one with wins and losses is gone. "Rematch" is the new name of "Play again with these cards".
+- **Chuck**, the computer player that buys almost at random, is now called **Bakula**.
 
 ### Fixed
 - **A question's panel covered the end of the game log**, also when it was folded. Now it is hidden while the log is open, and comes back as it was.
 - **Raid** could end a game with an error when a gained Silver put a card into play.
 - **Presets that are made with Platinum and Colony or with Shelters** only had them by chance, although the start page promised them. Now they always have them, and the ones that are made without them never do.
+- **The title in the main menu** was cut off on narrow phones with the Dominion font.
 - **Cutpurse** was missing in custom games with the second edition of Seaside, which it is a part of.
 - Games that were saved before go on as they were started.
 

@@ -46,10 +46,13 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Verzija 11.7b</h3>
+		* Novi izgled dugmadi i okvira, kao okvir karte; stari je „Klasičan“ u Podešavanjima, Izgled <br>
 		* Još 39 gotovih setova sa novim kartama Obale i Prosperiteta; koje vidite, zavisi od izdanja u Podešavanjima, Pravila karata <br>
 		* Gotovi setovi uvek imaju Platinu, Koloniju i Skloništa koji im pripadaju <br>
 		* Secikesa je opet u prilagođenim igrama sa drugim izdanjem Obale <br>
-		* Bunar želja i Mistik pokazuju koliko kojih karata ima u vašem špilu <br>
+		* Bunar želja i Mistik pokazuju koliko kojih karata ima u vašem špilu, u dve kolone i bez „Ništa“ <br>
+		* I eliminisane karte imaju oznaku u redu igrača <br>
+		* Chuck se sada zove Bakula, samo jedan smešan lik <br>
 		* Saveti tokom prve igre pokazuju na ono o čemu govore <br>
 		* Statistika: otvorena partija pokazuje ime gotovog seta, Revanš igra ponovo sa istim kartama, a strane sa pobedama i porazima više nema <br>
 		* Pitanje više ne prekriva kraj dnevnika igre <br>
