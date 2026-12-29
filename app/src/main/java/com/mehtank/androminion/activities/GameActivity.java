@@ -639,7 +639,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 					.show();
 			return true;
 		} else if (id == R.id.rules_menu) {
-			gt.showRules();
+			startActivity(new Intent(this, RulesActivity.class));
+			return true;
 		} else if (id == R.id.settings_menu) {
 			startActivity(new Intent(this, SettingsActivity.class));
 			return true;

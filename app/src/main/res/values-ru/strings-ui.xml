@@ -10,6 +10,22 @@
         <!-- Game table -->
         <string name="obtained">%1$s получено</string>
         <string name="card_gained_from">%1$s получено от игрока %2$s</string>
+        <string name="guide_question">Вы знакомы с Dominion?</string>
+        <string name="guide_question_text">Если нет, короткие подсказки объяснят игру во время первой партии.</string>
+        <string name="guide_yes">Показать подсказки</string>
+        <string name="guide_no">Я знаю игру</string>
+        <string name="guide_next">Понятно</string>
+        <string name="guide_stop">Больше без подсказок</string>
+        <string name="guide_switch">Подсказки во время игры</string>
+        <string name="guide_switch_text">Восемь коротких подсказок для первой партии. Каждая появляется один раз, когда нужна.</string>
+        <string name="guide_hand">Это ваша рука. После каждого хода вы берёте пять новых карт.\nЗа ход можно сыграть одно Действие, а затем купить одну карту.</string>
+        <string name="guide_treasures">Казна, например Медь, — это ваши деньги. Эта кнопка разыгрывает её всю.</string>
+        <string name="guide_hold">Эти десять карт в каждой партии разные. Удерживайте карту, чтобы увидеть её крупно и прочитать, что она делает.</string>
+        <string name="guide_buy">Монета на карте — её цена. Коснитесь карты, на которую хватает денег, затем кнопки «Купить». Серебро — хорошее начало.</string>
+        <string name="guide_discard">Купленные и сыгранные карты уходят в сброс. Когда колода заканчивается, сброс перемешивается и становится вашей колодой, так что новые карты скоро придут.\nЗдесь видны все ваши карты.</string>
+        <string name="guide_players">Одна строка на игрока: что он только что сделал, его очки и число карт. Коснитесь строки, чтобы увидеть все карты этого игрока.</string>
+        <string name="guide_actions">У вас есть карта действия. Коснитесь её, затем кнопки «Играть». За ход можно сыграть одну, но некоторые действия позволяют сыграть ещё.</string>
+        <string name="guide_end">Игра заканчивается, когда кончаются Провинции или пусты три стопки. Побеждает тот, у кого больше победных очков, поэтому покупайте Провинции, когда есть 8 монет.</string>
         <string name="CorsairAttacks">Corsair: первое Серебро или Золото будет выброшено</string>
         <string name="BlockadeAttacks">Blockade: вместе с картой %1$s вы получаете Проклятие</string>
         <string name="investment_option_trash">Выбросить эту карту: +1 жетон ПО за каждое разное Сокровище в руке</string>
@@ -193,6 +209,8 @@
 
     <string name="continue_menu">Продолжить</string>
     <string name="continue_turn">Ход %1$s</string>
+    <string name="rules_title">Как играть</string>
+    <string name="rules_menu">Как играть</string>
     <string name="glossary_menu">Список карт</string>
     <string name="loading_game">Загрузка игры…</string>
     <string name="cannot_continue">Эту игру нельзя продолжить. Вероятно, приложение с тех пор обновилось.</string>

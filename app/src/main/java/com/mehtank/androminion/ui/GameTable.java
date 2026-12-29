@@ -161,6 +161,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     Button select, pass;
     private float selectTextSize;
     private TurnBanner turnBanner;
+    /** For somebody's first game */
+    private GuideTips guide;
     String indicator;
     private GameLogView gameLog;
     TextView latestTurn;
@@ -619,6 +621,43 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         flights = new CardFlights(top, this, (CardRowView) findViewById(R.id.handGV), playedGV, deckIcon, trashIcon, deckStatus,
                 new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, prizePileGV, nonSupplyPileGV, eventPileGV });
 
+        guide = new GuideTips(top, new GuideTips.Table() {
+            @Override
+            public View getPlace(GuideTips.Tip tip) {
+                switch (tip) {
+                case TREASURES:
+                    return select;
+                case HOLD:
+                    return supplyPileGV;
+                case BUY:
+                    return supply;
+                case DISCARD:
+                    return deckButton;
+                case PLAYERS:
+                    return deckStatus;
+                case END:
+                    return vpPileGV;
+                default: // Hand and Actions
+                    return findViewById(R.id.handGV);
+                }
+            }
+
+            @Override
+            public View getBottomPanel() {
+                return tr;
+            }
+
+            @Override
+            public boolean hasDiscarded() {
+                return myDiscard.length > 0;
+            }
+
+            @Override
+            public int getTurn() {
+                return viewer < players.getCount() ? players.getItem(viewer).turns : 0;
+            }
+        });
+
         arrangeForWidth();
     }
 
@@ -692,55 +731,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             undoButton.setVisibility(visibility);
     }
 
-    public void showRules() {
-    	LinearLayout ll = new LinearLayout(getContext());
-		ll.setOrientation(LinearLayout.VERTICAL);
-		ll.setGravity(Gravity.CENTER);
-
-		TextView textView = new TextView(getContext());
-		//textView.setPadding(15, 0, 15, 5);
-		textView.setPadding(30, 10, 30, 5);
-		textView.setText(Html.fromHtml(Strings.replaceCoinsString(getContext().getString(R.string.rules))));
-		ll.addView(textView);
-		
-		TextView titlev = new TextView(getContext());
-		titlev.setText(getContext().getString(R.string.rules_title));
-		titlev.setPadding(10, 10, 10, 10);
-		titlev.setTextSize(20);
-		titlev.setGravity(Gravity.CENTER);
-		
-		TextView rulesLinkView = new TextView(getContext());
-		rulesLinkView.setPadding(30, 10, 30, 10);
-		rulesLinkView.setTextSize(20);
-		String rulesText = "<a href=\"" + getContext().getString(R.string.rules_official_url) + "\">" + getContext().getString(R.string.rules_official) + "</a>";
-		rulesLinkView.setClickable(true);
-		rulesLinkView.setMovementMethod(LinkMovementMethod.getInstance());
-		rulesLinkView.setText(android.text.Html.fromHtml(rulesText));
-		ll.addView(rulesLinkView);
-		
-		TextView wikiLinkView = new TextView(getContext());
-		wikiLinkView.setPadding(30, 10, 30, 10);
-		wikiLinkView.setTextSize(20);
-		String wikiText = "<a href=\"http://wiki.dominionstrategy.com/index.php/Dominion\">" + getContext().getString(R.string.rules_wiki) + "</a>";
-		wikiLinkView.setClickable(true);
-		wikiLinkView.setMovementMethod(LinkMovementMethod.getInstance());
-		wikiLinkView.setText(android.text.Html.fromHtml(wikiText));
-		ll.addView(wikiLinkView);
-		
-		ScrollView sv = new ScrollView(getContext());
-		sv.addView(ll);
-		
-		AlertDialog ad = new AlertDialog.Builder(getContext())
-		//.setTitle(title)
-		.setCustomTitle(titlev)
-		.setView(sv)
-		.setPositiveButton(android.R.string.ok, null)
-		.show();
-		ad.getButton(AlertDialog.BUTTON_POSITIVE).setGravity(Gravity.CENTER);
-        
-    }
-
-
     /**
      * Turn log view on or off
      */
@@ -749,8 +739,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         flights.stop();
         gameLog.setVisibility(open ? VISIBLE : GONE);
         logButton.setActivated(open);
-        if (open)
+        if (open) {
+            guide.hide();
             gameLog.showLatest();
+        }
         showBottomBar();
     }
 
@@ -815,6 +807,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * @param players Names of players
      */
     public void newGame(MyCard[] cards, String[] players, List<Card> druidBoons, Card wayOfTheMouseCard) {
+        guide.hide();
         GameTableViews.clearCards();
         openedCards.clear();
         moneyPile.clear();
@@ -1460,6 +1453,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             return;
         } else
             return;
+        guide.hide();
         // we accepted or declined => remove selection markers, make buttons invisible
         for (CardInfo ci : openedCards) {
             CardState cs = ci.cs;
@@ -1614,6 +1608,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             boardScroll.post(() -> boardScroll.smoothScrollTo(0, 0));
         }
         selectButtonState();
+        if (usualStep)
+            guide.onStep(sco, turnBanner.getVisibility() == VISIBLE);
     }
 
     /**

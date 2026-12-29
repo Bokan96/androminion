@@ -10,6 +10,22 @@
 	<!-- Game table -->
 	<string name="obtained">%1$s gepakt</string>
 	<string name="card_gained_from">%1$s gekregen van %2$s</string>
+	<string name="guide_question">Ken je Dominion?</string>
+	<string name="guide_question_text">Zo niet, dan leggen korte tips het spel uit terwijl je het voor het eerst speelt.</string>
+	<string name="guide_yes">Toon tips</string>
+	<string name="guide_no">Ik ken het</string>
+	<string name="guide_next">Begrepen</string>
+	<string name="guide_stop">Geen tips meer</string>
+	<string name="guide_switch">Tips tijdens het spel</string>
+	<string name="guide_switch_text">Acht korte tips voor een eerste spel. Elke tip komt één keer, wanneer je hem nodig hebt.</string>
+	<string name="guide_hand">Dit is je hand. Na elke beurt trek je vijf nieuwe kaarten.\nIn een beurt kun je één Actie spelen en daarna één kaart kopen.</string>
+	<string name="guide_treasures">Geldkaarten zoals Koper zijn je geld. Deze knop speelt ze allemaal.</string>
+	<string name="guide_hold">Deze tien kaarten zijn in elk spel anders. Houd een kaart ingedrukt om hem groot te zien en te lezen wat hij doet.</string>
+	<string name="guide_buy">De munt op een kaart is de prijs. Tik op een kaart die je kunt betalen en dan op de knop Koop. Zilver is een goed begin.</string>
+	<string name="guide_discard">Wat je koopt en speelt, gaat naar je aflegstapel. Als je trekstapel op is, wordt die geschud en is dat je nieuwe trekstapel. Zo trek je je nieuwe kaarten snel.\nHier zie je al je kaarten.</string>
+	<string name="guide_players">Eén rij per speler: wat die net deed, de punten en het aantal kaarten. Tik op een rij om alle kaarten van die speler te zien.</string>
+	<string name="guide_actions">Je hebt nu een Actiekaart. Tik erop en dan op de knop Speel. Je mag er één per beurt spelen, maar met sommige Acties mag je er meer spelen.</string>
+	<string name="guide_end">Het spel eindigt als de Provincies op zijn of drie stapels leeg zijn. De meeste overwinningspunten winnen, dus koop Provincies als je 8 munten hebt.</string>
 	<string name="CorsairAttacks">Corsair: je eerste Zilver of Goud wordt vernietigd</string>
 	<string name="BlockadeAttacks">Blockade: bij %1$s krijg je een Vloek</string>
 	<string name="investment_option_trash">Vernietig deze kaart: +1 Overwinningsfiche per verschillende Schat in je hand</string>
@@ -196,6 +212,8 @@
 
     <string name="continue_menu">Doorgaan</string>
     <string name="continue_turn">Beurt %1$s</string>
+    <string name="rules_title">Speluitleg</string>
+    <string name="rules_menu">Speluitleg</string>
     <string name="glossary_menu">Kaartoverzicht</string>
     <string name="loading_game">Je spel wordt geladen…</string>
     <string name="cannot_continue">Dit spel kan niet worden voortgezet. De app is waarschijnlijk intussen bijgewerkt.</string>

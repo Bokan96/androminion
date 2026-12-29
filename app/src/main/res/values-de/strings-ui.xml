@@ -170,6 +170,22 @@
 	<string name="toast_mountainPassNoBid">Gebigskpass: Kein Gebot</string>
 	<string name="obtained">%1$s gekauft</string>
 	<string name="card_gained_from">%1$s von %2$s erhalten</string>
+	<string name="guide_question">Kennst du Dominion?</string>
+	<string name="guide_question_text">Falls nicht, erklären dir kurze Tipps das Spiel, während du es zum ersten Mal spielst.</string>
+	<string name="guide_yes">Tipps zeigen</string>
+	<string name="guide_no">Ich kenne es</string>
+	<string name="guide_next">Verstanden</string>
+	<string name="guide_stop">Keine Tipps mehr</string>
+	<string name="guide_switch">Tipps während des Spiels</string>
+	<string name="guide_switch_text">Acht kurze Tipps für das erste Spiel. Jeder kommt einmal, wenn du ihn brauchst.</string>
+	<string name="guide_hand">Das ist deine Hand. Nach jedem Zug ziehst du fünf neue Karten.\nIn einem Zug kannst du eine Aktion spielen und dann eine Karte kaufen.</string>
+	<string name="guide_treasures">Geldkarten wie Kupfer sind dein Geld. Diese Taste spielt alle aus.</string>
+	<string name="guide_hold">Diese zehn Karten sind in jedem Spiel andere. Halte eine Karte gedrückt, um sie groß zu sehen und ihren Text zu lesen.</string>
+	<string name="guide_buy">Die Münze auf einer Karte ist ihr Preis. Tippe auf eine Karte, die du dir leisten kannst, und dann auf Kaufen. Silber ist ein guter Anfang.</string>
+	<string name="guide_discard">Was du kaufst und spielst, kommt auf deinen Ablagestapel. Ist dein Nachziehstapel leer, wird er gemischt und zum neuen Nachziehstapel. So ziehst du deine neuen Karten bald.\nHier siehst du alle deine Karten.</string>
+	<string name="guide_players">Eine Zeile für jeden Spieler: was gerade passiert ist, die Punkte und die Anzahl der Karten. Tippe auf eine Zeile, um alle Karten dieses Spielers zu sehen.</string>
+	<string name="guide_actions">Du hast jetzt eine Aktionskarte. Tippe sie an und dann auf Spielen. Pro Zug darfst du eine spielen, aber manche Aktionen erlauben dir weitere.</string>
+	<string name="guide_end">Das Spiel endet, wenn es keine Provinzen mehr gibt oder drei Stapel leer sind. Die meisten Siegpunkte gewinnen. Kaufe also Provinzen, wenn du 8 Geld hast.</string>
 	<string name="CorsairAttacks">Corsair: Dein erstes Silber oder Gold wird entsorgt</string>
 	<string name="BlockadeAttacks">Blockade: %1$s bringt einen Fluch mit</string>
 	<string name="investment_option_trash">Entsorge diese Karte: +1 Punktemarker pro unterschiedlicher Geldkarte auf der Hand</string>
@@ -280,6 +296,8 @@
 
     <string name="continue_menu">Weiterspielen</string>
     <string name="continue_turn">Zug %1$s</string>
+    <string name="rules_title">Spielanleitung</string>
+    <string name="rules_menu">Spielanleitung</string>
     <string name="glossary_menu">Kartenlexikon</string>
     <string name="loading_game">Dein Spiel wird geladen…</string>
     <string name="cannot_continue">Dieses Spiel kann nicht fortgesetzt werden. Wahrscheinlich wurde die App seitdem aktualisiert.</string>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How to Play: a switch for the tips, and the rules in sections, see RulesActivity -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="16dp"
+    android:paddingLeft="@dimen/page_side_padding"
+    android:paddingRight="@dimen/page_side_padding"
+    android:paddingTop="12dp" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" >
+
+        <LinearLayout style="@style/Section" >
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/tipsSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/guide_switch"
+                android:textColor="?attr/tableTextColor"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/guide_switch_text"
+                android:textColor="?attr/tableMutedTextColor"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/rules"
+            style="@style/Section"
+            android:paddingTop="4dp" />
+    </LinearLayout>
+</ScrollView>

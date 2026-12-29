@@ -161,6 +161,22 @@
     <string name="toast_quitconfirm">もう一度クリックすると終了.</string>
     <string name="obtained">%1$s を獲得した</string>
     <string name="card_gained_from">%2$s から %1$s を受け取った</string>
+    <string name="guide_question">ドミニオンを知っていますか？</string>
+    <string name="guide_question_text">初めての方には、遊びながら短いヒントでルールを説明します。</string>
+    <string name="guide_yes">ヒントを見る</string>
+    <string name="guide_no">知っている</string>
+    <string name="guide_next">わかった</string>
+    <string name="guide_stop">ヒントを終了</string>
+    <string name="guide_switch">ゲーム中のヒント</string>
+    <string name="guide_switch_text">初めてのゲームのための8つの短いヒント。必要なときに1回ずつ表示されます。</string>
+    <string name="guide_hand">これがあなたの手札です。ターンが終わるたびに新しいカードを5枚引きます。\n1ターンに、アクションを1枚使い、その後カードを1枚買えます。</string>
+    <string name="guide_treasures">銅貨などの財宝はあなたのお金です。このボタンですべて使います。</string>
+    <string name="guide_hold">この10枚のカードはゲームごとに変わります。カードを長押しすると、大きく表示して効果を読めます。</string>
+    <string name="guide_buy">カードのコインは値段です。買えるカードをタップし、次に「購入」ボタンを押します。最初は銀貨がおすすめです。</string>
+    <string name="guide_discard">買ったカードや使ったカードは捨て札になります。山札がなくなると、捨て札を混ぜて新しい山札にします。新しいカードもすぐに引けます。\nここで自分の全カードを見られます。</string>
+    <string name="guide_players">プレイヤーごとに1行：直前の行動、得点、カードの枚数です。行をタップすると、そのプレイヤーの全カードを見られます。</string>
+    <string name="guide_actions">アクションカードが手札にあります。タップしてから「プレイ」ボタンを押します。1ターンに1枚使えますが、追加で使えるようになるカードもあります。</string>
+    <string name="guide_end">属州がなくなるか、3つの山が空になるとゲーム終了です。勝利点が最も多い人の勝ちなので、8コインあれば属州を買いましょう。</string>
     <string name="CorsairAttacks">Corsair：最初に使う銀貨か金貨が廃棄されます</string>
     <string name="BlockadeAttacks">Blockade：%1$s を獲得すると呪いも獲得します</string>
     <string name="investment_option_trash">このカードを廃棄：手札の異なる財宝1種類につき +1 勝利点トークン</string>
@@ -212,6 +228,8 @@
 
     <string name="continue_menu">続ける</string>
     <string name="continue_turn">ターン %1$s</string>
+    <string name="rules_title">遊び方</string>
+    <string name="rules_menu">遊び方</string>
     <string name="glossary_menu">カード一覧</string>
     <string name="loading_game">ゲームを読み込んでいます…</string>
     <string name="cannot_continue">このゲームは続けられません。アプリが更新された可能性があります。</string>

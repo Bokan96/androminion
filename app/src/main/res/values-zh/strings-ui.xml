@@ -111,6 +111,22 @@
     <string name="toast_mountainPassNoBid">山口：没有出价</string>
     <string name="obtained">获取 %1$s</string>
     <string name="card_gained_from">从 %2$s 获得 %1$s</string>
+    <string name="guide_question">您玩过领土（Dominion）吗？</string>
+    <string name="guide_question_text">如果没有，第一次游戏时会有简短的提示为您讲解。</string>
+    <string name="guide_yes">显示提示</string>
+    <string name="guide_no">我会玩</string>
+    <string name="guide_next">知道了</string>
+    <string name="guide_stop">不再提示</string>
+    <string name="guide_switch">游戏中的提示</string>
+    <string name="guide_switch_text">第一次游戏的八条简短提示，每条只在需要时出现一次。</string>
+    <string name="guide_hand">这是您的手牌。每回合结束后您会抽五张新牌。\n每回合可以打出一张行动卡，然后购买一张卡牌。</string>
+    <string name="guide_treasures">铜币等宝藏就是您的钱。此按钮会打出全部宝藏。</string>
+    <string name="guide_hold">这十张卡牌每局都不同。长按任意卡牌可放大查看并阅读其效果。</string>
+    <string name="guide_buy">卡牌上的硬币是它的价格。点按您买得起的卡牌，再点按“购买”。银币是不错的开始。</string>
+    <string name="guide_discard">您购买和打出的卡牌会进入弃牌堆。牌库抽完后，弃牌堆会洗牌并成为新的牌库，所以很快就能抽到新卡。\n在这里可以查看您的全部卡牌。</string>
+    <string name="guide_players">每位玩家一行：刚做了什么、分数以及卡牌数量。点按某一行可查看该玩家的全部卡牌。</string>
+    <string name="guide_actions">您现在有一张行动卡。点按它，再点按“打出”。每回合可以打出一张，但有些行动卡可让您打出更多。</string>
+    <string name="guide_end">行省被买完或三个牌堆变空时，游戏结束。胜利分最多者获胜，所以有 8 金币时就购买行省。</string>
     <string name="CorsairAttacks">Corsair：你打出的第一张银币或金币会被废弃</string>
     <string name="BlockadeAttacks">Blockade：获得%1$s时还会获得一张诅咒</string>
     <string name="investment_option_trash">废弃这张卡：手牌中每有一种不同的财宝，+1 分数指示物</string>
@@ -212,6 +228,8 @@
 
     <string name="continue_menu">继续游戏</string>
     <string name="continue_turn">第 %1$s 回合</string>
+    <string name="rules_title">玩法说明</string>
+    <string name="rules_menu">玩法说明</string>
     <string name="glossary_menu">卡片图鉴</string>
     <string name="loading_game">正在载入游戏…</string>
     <string name="cannot_continue">无法继续这局游戏。应用可能已经更新。</string>

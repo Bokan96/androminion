@@ -13,10 +13,8 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.RelativeSizeSpan;
 import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
-import android.widget.LinearLayout;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -26,8 +24,8 @@ import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
-import com.mehtank.androminion.fragments.WhatsnewFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
+import com.mehtank.androminion.ui.GuideTips;
 import com.mehtank.androminion.util.ErrorReport;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.Updates;
@@ -114,14 +112,11 @@ OnStartGameListener {
             edit.putString("LastVersion", getString(R.string.version));
             edit.commit();
 
-            View v = LayoutInflater.from(this).inflate(R.layout.fragment_whatsnew, null);
-            WhatsnewFragment.addVersions(this, (LinearLayout) v.findViewById(R.id.whatsnew));
-
             new AlertDialog.Builder(this)
-                    .setView(v)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .setTitle(R.string.app_name)
-                    .create()
+                    .setTitle(R.string.guide_question)
+                    .setMessage(R.string.guide_question_text)
+                    .setPositiveButton(R.string.guide_yes, (dialog, which) -> GuideTips.setOn(this, true))
+                    .setNegativeButton(R.string.guide_no, null)
                     .show();
         }
         if (savedInstanceState == null)
@@ -193,6 +188,10 @@ OnStartGameListener {
             startActivity(new Intent(this, HostLobbyActivity.class).putStringArrayListExtra(HostLobbyActivity.EXTRA_RESUME, guests));
         else
             startActivity(new Intent(this, GameActivity.class).putExtra(GameActivity.EXTRA_CONTINUE, true));
+    }
+
+    public void onClickRules(View view) {
+        startActivity(new Intent(this, RulesActivity.class));
     }
 
     public void onClickJoin(View view) {

@@ -137,6 +137,17 @@
                 android:text="@string/exit_menu"
                 android:textColor="?attr/tableMutedTextColor" />
         </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/but_rules"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|right"
+            android:layout_margin="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/rules_menu"
+            android:onClick="onClickRules"
+            android:src="@drawable/ic_menu_rules" />
     </FrameLayout>
 
 </ScrollView>

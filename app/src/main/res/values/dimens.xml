@@ -14,4 +14,7 @@
          big ones when the player wants bigger text, so a height of 48sp would not grow along with the text. -->
     <dimen name="tile_unit">10sp</dimen>
 
+    <!-- The box of a tip in somebody's first game, see TipView -->
+    <dimen name="guide_tip_width">292dp</dimen>
+
 </resources>
