@@ -1378,6 +1378,11 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
     @Override
     public int selectOption(MoveContext context, Card card, Object[] options) {
+        return selectOption(context, card, options, null);
+    }
+
+    @Override
+    protected int selectOption(MoveContext context, Card card, Object[] options, int[] counts) {
         /* choose from options */
         if (options.length == 1) {
             return 0;
@@ -1385,7 +1390,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
 
         Event p = new Event(EType.GETOPTION)
                 .setCard(card)
-                .setObject(new EventObject(options));
+                .setObject(new EventObject(options).setCounts(counts));
         p = query(context, p, EType.OPTION);
         if (p == null)
             return -1;

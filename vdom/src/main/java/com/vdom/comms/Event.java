@@ -40,6 +40,8 @@ public class Event implements Serializable{
         public Card[] cs; // for choosing from a set of cards
         public int[] is;
         public Object[] os;
+        /** How many there are of each option, or null. Not a part of GameRecord.getChecksum(). */
+        public int[] counts;
         public NewGame ng; // new game
         public SelectCardOptions sco; // select card options
 
@@ -70,6 +72,11 @@ public class Event implements Serializable{
         // of Object?
         public EventObject(Object[] o) {
             this.os = o;
+        }
+
+        public EventObject setCounts(int[] counts) {
+            this.counts = counts;
+            return this;
         }
     }
 

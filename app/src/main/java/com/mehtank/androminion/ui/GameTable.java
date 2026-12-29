@@ -20,10 +20,13 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.res.Resources;
 import android.text.Html;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.text.method.LinkMovementMethod;
+import android.text.style.ForegroundColorSpan;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -1493,7 +1496,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         }
         else {
         	String header = Strings.getSelectOptionHeader(e.c, e.o.os);
-        	selectString(header, options, Strings.getRevealedCards(e.c, e.o.os, header), Event.EType.OPTION);
+        	selectString(header, options, e.o.counts, Strings.getRevealedCards(e.c, e.o.os, header), Event.EType.OPTION);
         }
     }
 
@@ -1508,9 +1511,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      *
      * @param title Message to the user about what to choose
      * @param options Options that the user has
+     * @param counts how many there are of each, or less than 0 to show none; or null
      * @param cards the cards that the question is about
      */
-    public void selectString(String title, String[] options, List<Card> cards, Event.EType eventType) {
+    public void selectString(String title, String[] options, int[] counts, List<Card> cards, Event.EType eventType) {
         /*
          * TODO(matt): Because we got rid of the STRING event, we need to handle this differently
          * for each eventType we're passed in (it could be OPTION or BOOLEAN).  But I think all of
@@ -1524,8 +1528,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         */
         HapticFeedback.vibrate(getContext(),AlertType.SELECT);
         CharSequence[] answers = new CharSequence[options.length];
-        for (int i = 0; i < options.length; i++)
+        for (int i = 0; i < options.length; i++) {
             answers[i] = playerNames.colorOnPanel(options[i]);
+            if (counts != null && counts.length == options.length && counts[i] >= 0) {
+                SpannableStringBuilder text = new SpannableStringBuilder(answers[i]).append("  ×").append(String.valueOf(counts[i]));
+                text.setSpan(new ForegroundColorSpan(CardView.getThemeColor(top, R.attr.accentColor)), answers[i].length(), text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                answers[i] = text;
+            }
+        }
         new SelectStringView(top, playerNames.colorOnPanel(title), answers, cards, eventType);
     }
 
@@ -1546,7 +1556,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         String[] options = new String[2];
         options[0] = strings[1];
         options[1] = strings[2];
-        selectString(header, options, Strings.getRevealedCards(cardResponsible, extras, strings), Event.EType.BOOLEAN);
+        selectString(header, options, null, Strings.getRevealedCards(cardResponsible, extras, strings), Event.EType.BOOLEAN);
     }
 
     /**

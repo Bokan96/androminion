@@ -1142,6 +1142,11 @@ public abstract class Player {
         return deck.isEmpty() ? getDistinctCards() : new HashSet<Card>(deck.toArrayList());
     }
 
+    /** @return how many of this card there are in the deck, or if it is empty, in the discard pile that becomes the deck */
+    public int getCountToDraw(Card card) {
+        return Collections.frequency((deck.isEmpty() ? discard : deck).toArrayList(), card);
+    }
+
     public Map<Object, Integer> getVictoryCardCounts() {
         final HashSet<String> distinctCards = new HashSet<String>();
         final Map<Object, Integer> allCardCounts = new HashMap<Object, Integer>();

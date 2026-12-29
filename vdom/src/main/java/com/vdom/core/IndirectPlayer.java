@@ -50,6 +50,11 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
     public static final String OPTION_STASH_POSITION = "PLACESTASHPOS";
 
     abstract protected int selectOption(MoveContext context, Card card, Object[] options);
+
+    /** @param counts how many there are of each option, or -1 where that makes no sense; or null */
+    protected int selectOption(MoveContext context, Card card, Object[] options, int[] counts) {
+        return selectOption(context, card, options);
+    }
     abstract protected int[] orderCards(MoveContext context, int[] cards);
 
     /**
@@ -1014,12 +1019,19 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(context.isQuickPlay() && shouldAutoPlay_wishingWell_cardGuess(context)) {
             return super.wishingWell_cardGuess(context, cardList);
         }
+        return nameCardToDraw(context, Cards.wishingWell, cardList);
+    }
+
+    /** Asks for a card that could be on top of the deck, and says how many there are of each */
+    private Card nameCardToDraw(MoveContext context, Card responsible, ArrayList<Card> cardList) {
         ArrayList<Card> options = new ArrayList<Card>();
         options.add(null);
-        for (Card c : cardList) {
-            options.add(c);
-        }
-        return options.get(selectOption(context, Cards.wishingWell, options.toArray()));
+        options.addAll(cardList);
+        int[] counts = new int[options.size()];
+        counts[0] = -1;
+        for (int i = 1; i < counts.length; i++)
+            counts[i] = context.getPlayer().getCountToDraw(options.get(i));
+        return options.get(selectOption(context, responsible, options.toArray(), counts));
     }
 
     @Override
@@ -2522,12 +2534,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(context.isQuickPlay() && shouldAutoPlay_wishingWell_cardGuess(context)) {
             return super.mystic_cardGuess(context, cardList);
         }
-        ArrayList<Card> options = new ArrayList<Card>();
-        options.add(null);
-        for (Card c : cardList) {
-            options.add(c);
-        }
-        return options.get(selectOption(context, Cards.mystic, options.toArray()));
+        return nameCardToDraw(context, Cards.mystic, cardList);
     }
 
     @Override
