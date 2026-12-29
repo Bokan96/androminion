@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A person in the list of players. All these icons get their colour from the start screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24" >
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,12c2.3,0 4.2,-1.9 4.2,-4.2S14.3,3.6 12,3.6S7.8,5.5 7.8,7.8S9.7,12 12,12zM12,14c-3,0 -8.4,1.5 -8.4,4.4v2h16.8v-2C20.4,15.5 15,14 12,14z" />
+</vector>

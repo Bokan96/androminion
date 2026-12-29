@@ -403,7 +403,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return getThemeColor(getContext(), attribute);
     }
 
-    static int getThemeColor(Context context, int attribute) {
+    public static int getThemeColor(Context context, int attribute) {
         TypedValue value = new TypedValue();
         context.getTheme().resolveAttribute(attribute, value, true);
         return value.data;
@@ -524,7 +524,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     }
 
     /** @return whether the system plays animations; they can be turned off in the developer options */
-    static boolean animationsOn(Context context) {
+    public static boolean animationsOn(Context context) {
         return Settings.Global.getFloat(context.getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1) > 0;
     }
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A computer player that is drawn when the game starts: a die -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportHeight="24"
+    android:viewportWidth="24" >
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M6,3.4h12a2.6,2.6 0,0 1,2.6 2.6v12a2.6,2.6 0,0 1,-2.6 2.6h-12a2.6,2.6 0,0 1,-2.6 -2.6v-12a2.6,2.6 0,0 1,2.6 -2.6z M8.2,6.6a1.6,1.6 0,1 0,0 3.2a1.6,1.6 0,1 0,0 -3.2z M15.8,6.6a1.6,1.6 0,1 0,0 3.2a1.6,1.6 0,1 0,0 -3.2z M12,10.4a1.6,1.6 0,1 0,0 3.2a1.6,1.6 0,1 0,0 -3.2z M8.2,14.2a1.6,1.6 0,1 0,0 3.2a1.6,1.6 0,1 0,0 -3.2z M15.8,14.2a1.6,1.6 0,1 0,0 3.2a1.6,1.6 0,1 0,0 -3.2z" />
+</vector>

@@ -28,6 +28,7 @@ import androidx.core.graphics.ColorUtils;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.Achievements.Achievement;
 import com.mehtank.androminion.util.ExpansionIcons;
+import com.mehtank.androminion.util.SoundEffects;
 
 /**
  * An achievement that was just unlocked, at the top of the table: a golden seal with a ribbon is pressed on, a frame
@@ -114,6 +115,7 @@ public class AchievementNotice extends FrameLayout {
         } else {
             setProgress(1);
         }
+        SoundEffects.play(getContext(), SoundEffects.Sound.ACHIEVEMENT);
         shownSince = SystemClock.uptimeMillis();
         stay();
     }

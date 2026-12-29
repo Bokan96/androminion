@@ -2,13 +2,20 @@
 
 ## 12.2b (2026-12-29)
 
-A new announcement for achievements, and a table that changes with every game.
+A new list of players before a game, a new announcement for achievements, and a table that changes with every game.
 
 ### Added
 - **Settings, Appearance, Table:** "Random for each game". Every new game, also a rematch, gets felt, wood, stone or damask, but never the same as the last one. A game that continues keeps its table. Choosing it changes the table of the open game at once, choosing it again does so again (`TableBackground.startGame()`, `drawAnother()`). Plain isn't among them.
+- **A quiet sound for achievements:** the seal is pressed on, then four small bells. It follows the settings for sound effects. The stamp is by rubberduck (CC0, OpenGameArt), the bells are made for this app.
 
 ### Changed
+- **Players:** the page before a game lists only those who play. You are the first, "+" adds a player, a tap on a player changes them, and the cross takes them out (`PlayerSeats`). Before, there were always six numbered places, and the empty ones said "None". The players of the last game are still there the next time. The name of a removed person comes back with the next person you add.
+- **Random players** have a box of their own below the list. While it is ticked, the list is greyed out.
 - **Achievements** are announced at the top of the table instead of in a small box of Android: a golden seal with a ribbon and the symbol of the achievement, and a frame like that of a card that unrolls from it, with the symbol of the expansion (`AchievementNotice`, `SealDrawable`). Several at once follow one another, one that comes while another app is open waits, and a tap closes it.
+
+### Fixed
+- After changing the language, "You" stayed in the old one until the nickname was changed.
+- With large text on a small phone, the choices for a player lost their stars, and "Person (local)" and "Person (online)" looked the same. Their text is smaller there now.
 
 ## 12.1b (2026-12-29)
 

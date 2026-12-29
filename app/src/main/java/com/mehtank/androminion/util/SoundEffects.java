@@ -38,7 +38,9 @@ public class SoundEffects {
         ATTACK(R.raw.sfx_attack, 500),
         TURN(R.raw.sfx_turn, 500),
         WIN(R.raw.sfx_win, 0),
-        LOSE(R.raw.sfx_lose, 0);
+        LOSE(R.raw.sfx_lose, 0),
+        /** An achievement is unlocked: its seal is pressed on, then small bells */
+        ACHIEVEMENT(R.raw.sfx_achievement, 0);
 
         private final int file;
         /** When the same thing happens several times within this time, it's only heard once */

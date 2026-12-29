@@ -71,7 +71,10 @@
         <string name="select_gametype">Выбор типа игры</string>
         <string name="select_players">Выбор игроков</string>
         <string name="player">Игрок </string>
-        <string name="none_game_start">Нет</string>
+        <string name="random_players_box">Случайные игроки</string>
+        <string name="player_add">Добавить игрока</string>
+        <string name="player_change">Изменить игрока</string>
+        <string name="player_remove">Убрать: %1$s</string>
         <string name="player_person">Человек (локально)</string>
         <string name="name_taken">Это имя уже занято.</string>
         <string name="pass_device">Передайте устройство: %1$s</string>

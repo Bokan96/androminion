@@ -47,7 +47,8 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Version 12.2b</h3>
-		* Unlocked achievements appear on a golden seal at the top of the table <br>
+		* New list of players before a game: “+” adds one, the cross takes one out <br>
+		* Unlocked achievements appear on a golden seal at the top of the table, with a quiet sound <br>
 		* Settings, Appearance, Table: a random table for each game <br>
 		<h3>Version 12.1b</h3>
 		* The card that asks you something is highlighted, instead of its name in the question <br>
@@ -261,6 +262,7 @@
     <string name="random_expansions">Expansions</string>
     <string name="select_players">Players</string>
 	<string name="random_players">Random</string>
+	<string name="random_players_box">Random players</string>
 	<string name="probability_2_players">Chance of 2 players</string>
 	<string name="probability_3_4_players">Chance of 3–4 players</string>
 	<string name="probability_5_6_players">Chance of 5–6 players</string>
@@ -273,7 +275,9 @@
     <string name="card_set_shelters">Shelters</string>
     <string name="card_set_no_shelters">No Shelters</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
-    <string name="none_game_start">None</string>
+    <string name="player_add">Add a player</string>
+    <string name="player_change">Change player</string>
+    <string name="player_remove">Remove %1$s</string>
     <string name="player_person">Person (local)</string>
     <string name="name_taken">This name is already taken.</string>
     <string name="pass_device">Pass the device to %1$s</string>

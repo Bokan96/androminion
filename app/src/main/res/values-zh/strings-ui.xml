@@ -91,7 +91,10 @@
     <string name="card_set_shelters">避难所</string>
     <string name="card_set_no_shelters">没有避难所</string>
     <string name="card_set_card_options">%1$s（%2$s）</string>
-    <string name="none_game_start">不使用</string>
+    <string name="random_players_box">随机玩家</string>
+    <string name="player_add">添加玩家</string>
+    <string name="player_change">更换玩家</string>
+    <string name="player_remove">移除%1$s</string>
     <string name="player_person">真人（本地）</string>
     <string name="name_taken">这个名字已被使用。</string>
     <string name="pass_device">请把设备交给 %1$s</string>

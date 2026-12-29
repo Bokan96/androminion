@@ -70,7 +70,10 @@
 	<string name="select_gametype">Speltype</string>
 	<string name="select_players">Aantal spelers</string>
 	<string name="player">Speler </string>
-	<string name="none_game_start">Geen</string>
+	<string name="random_players_box">Willekeurige spelers</string>
+	<string name="player_add">Speler toevoegen</string>
+	<string name="player_change">Speler wijzigen</string>
+	<string name="player_remove">%1$s verwijderen</string>
 	<string name="player_person">Persoon (lokaal)</string>
 	<string name="name_taken">Deze naam is al in gebruik.</string>
 	<string name="pass_device">Geef het apparaat aan %1$s</string>

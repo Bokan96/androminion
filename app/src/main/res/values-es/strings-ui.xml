@@ -159,7 +159,10 @@
     <string name="card_set_shelters">Cobijos</string>
     <string name="card_set_no_shelters">Sin Cobijos</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
-    <string name="none_game_start">Ninguno</string>
+    <string name="random_players_box">Jugadores aleatorios</string>
+    <string name="player_add">Añadir un jugador</string>
+    <string name="player_change">Cambiar de jugador</string>
+    <string name="player_remove">Quitar: %1$s</string>
     <string name="player_person">Persona (local)</string>
     <string name="name_taken">Este nombre ya está en uso.</string>
     <string name="pass_device">Pasa el dispositivo a %1$s</string>

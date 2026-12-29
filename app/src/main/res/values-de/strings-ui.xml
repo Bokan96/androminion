@@ -150,7 +150,10 @@
 	<string name="card_set_no_plat_colony">Kein Platin/Kolonie</string>
 	<string name="card_set_shelters">Unterschlüpfe</string>
 	<string name="card_set_no_shelters">Keine Unterschlüpfe</string>
-	<string name="none_game_start">Keiner</string>
+	<string name="random_players_box">Zufällige Spieler</string>
+	<string name="player_add">Spieler hinzufügen</string>
+	<string name="player_change">Spieler ändern</string>
+	<string name="player_remove">%1$s entfernen</string>
 	<string name="player_person">Person (lokal)</string>
 	<string name="name_taken">Dieser Name ist schon vergeben.</string>
 	<string name="pass_device">Gib das Gerät an %1$s weiter</string>

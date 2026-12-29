@@ -143,7 +143,10 @@
     <string name="player">プレイヤー </string>
     <string name="you">あなた</string>
     <string name="start_game">ゲーム開始!</string>
-    <string name="none_game_start">None</string>
+    <string name="random_players_box">ランダムなプレイヤー</string>
+    <string name="player_add">プレイヤーを追加</string>
+    <string name="player_change">プレイヤーを変更</string>
+    <string name="player_remove">%1$sを外す</string>
     <string name="player_person">人間（ローカル）</string>
     <string name="name_taken">この名前はすでに使われています。</string>
     <string name="pass_device">%1$s さんに端末を渡してください</string>

@@ -47,7 +47,8 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Verzija 12.2b</h3>
-		* Otključana dostignuća pojavljuju se uz zlatni pečat na vrhu stola <br>
+		* Nov spisak igrača pre igre: „+“ dodaje igrača, a krstić ga uklanja <br>
+		* Otključana dostignuća pojavljuju se uz zlatni pečat na vrhu stola i tih zvuk <br>
 		* Podešavanja, Izgled, Sto: nasumičan sto za svaku igru <br>
 		<h3>Verzija 12.1b</h3>
 		* Karta koja vas nešto pita je istaknuta, umesto da joj ime stoji u pitanju <br>
@@ -192,6 +193,7 @@
     <string name="random_expansions">Ekspanzije</string>
     <string name="select_players">Igrači</string>
 	<string name="random_players">Nasumično</string>
+	<string name="random_players_box">Nasumični igrači</string>
 	<string name="probability_2_players">Verovatnoća za 2 igrača</string>
 	<string name="probability_3_4_players">Verovatnoća za 3–4 igrača</string>
 	<string name="probability_5_6_players">Verovatnoća za 5–6 igrača</string>
@@ -204,7 +206,9 @@
     <string name="card_set_shelters">Skloništa</string>
     <string name="card_set_no_shelters">Bez Skloništa</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
-    <string name="none_game_start">Niko</string>
+    <string name="player_add">Dodaj igrača</string>
+    <string name="player_change">Promeni igrača</string>
+    <string name="player_remove">Ukloni: %1$s</string>
     <string name="player_person">Osoba (lokalno)</string>
     <string name="name_taken">Ovo ime je već zauzeto.</string>
     <string name="pass_device">Uređaj preuzima %1$s</string>

@@ -528,10 +528,34 @@
                         style="@style/Section.Title"
                         android:text="@string/select_players" />
 
+                    <!-- The players, see StartGameFragment.showSeats(), and the button that adds one -->
+                    <LinearLayout
+                        android:id="@+id/seats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="vertical" >
+
+                        <ImageButton
+                            android:id="@+id/butAddPlayer"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/button_add"
+                            android:contentDescription="@string/player_add"
+                            android:src="@drawable/ic_add"
+                            android:tint="?attr/colorAccent" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/Section" >
+
                     <CheckBox
                         android:id="@+id/checkboxRandomPlayers"
                         style="@style/Option.Check"
-                        android:text="@string/random_players" />
+                        android:text="@string/random_players_box" />
 
                     <LinearLayout
                         android:id="@+id/linearLayoutRandomPlayers"
@@ -583,119 +607,6 @@
                                 android:layout_weight="1" />
 
                         </LinearLayout>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearLayoutPlayer1"
-                        style="@style/Option.Row" >
-
-                        <TextView
-                            android:id="@+id/txtPlayer1"
-                            style="@style/Option.Label"
-                            android:minWidth="76dp"
-                            android:text="@string/player" />
-
-                        <TextView
-                            android:id="@+id/txtPlayer1Name"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:paddingLeft="8dp"
-                            android:text="@string/you"
-                            android:textColor="?attr/tableTextColor"
-                            android:textSize="16sp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearLayoutPlayer2"
-                        style="@style/Option.Row" >
-
-                        <TextView
-                            android:id="@+id/txtPlayer2"
-                            style="@style/Option.Label"
-                            android:minWidth="76dp"
-                            android:text="@string/player" />
-
-                        <!-- As high as the chosen player needs: a computer player has a line on how it plays -->
-                        <com.mehtank.androminion.ui.PlayerSpinner
-                            android:id="@+id/spPlayer2"
-                            style="@style/Option.Value"
-                            android:layout_height="wrap_content"
-                            android:minHeight="48dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearLayoutPlayer3"
-                        style="@style/Option.Row" >
-
-                        <TextView
-                            android:id="@+id/txtPlayer3"
-                            style="@style/Option.Label"
-                            android:minWidth="76dp"
-                            android:text="@string/player" />
-
-                        <com.mehtank.androminion.ui.PlayerSpinner
-                            android:id="@+id/spPlayer3"
-                            style="@style/Option.Value"
-                            android:layout_height="wrap_content"
-                            android:minHeight="48dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearLayoutPlayer4"
-                        style="@style/Option.Row" >
-
-                        <TextView
-                            android:id="@+id/txtPlayer4"
-                            style="@style/Option.Label"
-                            android:minWidth="76dp"
-                            android:text="@string/player" />
-
-                        <com.mehtank.androminion.ui.PlayerSpinner
-                            android:id="@+id/spPlayer4"
-                            style="@style/Option.Value"
-                            android:layout_height="wrap_content"
-                            android:minHeight="48dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearLayoutPlayer5"
-                        style="@style/Option.Row" >
-
-                        <TextView
-                            android:id="@+id/txtPlayer5"
-                            style="@style/Option.Label"
-                            android:minWidth="76dp"
-                            android:text="@string/player" />
-
-                        <com.mehtank.androminion.ui.PlayerSpinner
-                            android:id="@+id/spPlayer5"
-                            style="@style/Option.Value"
-                            android:layout_height="wrap_content"
-                            android:minHeight="48dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearLayoutPlayer6"
-                        style="@style/Option.Row" >
-
-                        <TextView
-                            android:id="@+id/txtPlayer6"
-                            style="@style/Option.Label"
-                            android:minWidth="76dp"
-                            android:text="@string/player" />
-
-                        <com.mehtank.androminion.ui.PlayerSpinner
-                            android:id="@+id/spPlayer6"
-                            style="@style/Option.Value"
-                            android:layout_height="wrap_content"
-                            android:minHeight="48dp" />
 
                     </LinearLayout>
 

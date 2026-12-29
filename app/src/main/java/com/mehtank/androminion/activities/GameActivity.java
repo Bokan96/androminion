@@ -335,7 +335,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 	public static String getOwnerName(Context context, boolean withOthers) {
 		String name = PreferenceManager.getDefaultSharedPreferences(context).getString("name", "").trim();
 		if (!withOthers)
-			return name.isEmpty() ? context.getString(R.string.you) : name;
+			return name.isEmpty() || isDefaultName(context, name) ? context.getString(R.string.you) : name;
 		return name.isEmpty() || isDefaultName(context, name) ? context.getString(R.string.player) + " 1" : name;
 	}
 

@@ -3,6 +3,7 @@ package com.mehtank.androminion.fragments;
 import java.util.List;
 
 import android.content.Context;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,14 +13,14 @@ import android.widget.TextView;
 import android.widget.ToggleButton;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.widget.TextViewCompat;
 
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.ui.PlayerSpinner;
 import com.mehtank.androminion.util.SoundEffects;
 
 /**
  * The choices for a player on the start screen: the computer players in two columns, the hardest first, then the
- * people, then nobody. The current choice has a gold frame. A long press on a computer player shows how it plays.
+ * people. The current choice has a gold frame. A long press on a computer player shows how it plays.
  */
 class PlayerPickerDialog {
     /** What the start screen knows about the choices */
@@ -31,30 +32,34 @@ class PlayerPickerDialog {
         String description(String item);
     }
 
+    interface Listener {
+        void onChosen(String player);
+    }
+
     private final Context context;
-    private final PlayerSpinner spinner;
+    private final Listener listener;
     private final Choices choices;
     private final String current;
     private AlertDialog dialog;
 
     /**
+     * @param current the player that is changed, or null for a new one
      * @param computers the computer players in their order, Random last
      * @param people the people's choices
-     * @param none the choice for no player
      */
-    static void show(Context context, PlayerSpinner spinner, Choices choices, List<String> computers, List<String> people,
-            String none) {
-        new PlayerPickerDialog(context, spinner, choices).build(computers, people, none);
+    static void show(Context context, int title, String current, Choices choices, List<String> computers, List<String> people,
+            Listener listener) {
+        new PlayerPickerDialog(context, current, choices, listener).build(title, computers, people);
     }
 
-    private PlayerPickerDialog(Context context, PlayerSpinner spinner, Choices choices) {
+    private PlayerPickerDialog(Context context, String current, Choices choices, Listener listener) {
         this.context = context;
-        this.spinner = spinner;
+        this.current = current;
         this.choices = choices;
-        this.current = (String) spinner.getSelectedItem();
+        this.listener = listener;
     }
 
-    private void build(List<String> computers, List<String> people, String none) {
+    private void build(int title, List<String> computers, List<String> people) {
         LinearLayout page = new LinearLayout(context);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(12), dp(4), dp(12), dp(12));
@@ -70,13 +75,10 @@ class PlayerPickerDialog {
         row = row(page);
         for (String item : people)
             choice(row, item);
-        row = row(page);
-        ((LinearLayout.LayoutParams) row.getLayoutParams()).topMargin = dp(12);
-        choice(row, none);
 
         ScrollView scroll = new ScrollView(context);
         scroll.addView(page);
-        dialog = new AlertDialog.Builder(context).setTitle(spinner.getPrompt()).setView(scroll).create();
+        dialog = new AlertDialog.Builder(context).setTitle(title).setView(scroll).create();
         dialog.show();
     }
 
@@ -107,9 +109,10 @@ class PlayerPickerDialog {
         button.setTextOff(label);
         button.setChecked(item.equals(current));
         button.setMaxLines(1);
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(button, 9, 14, 1, TypedValue.COMPLEX_UNIT_SP);
         button.setOnClickListener(v -> {
-            select(item);
             dialog.dismiss();
+            listener.onChosen(item);
         });
         final String description = choices.description(item);
         if (description != null) {
@@ -142,15 +145,5 @@ class PlayerPickerDialog {
 
     private int dp(int dp) {
         return Math.round(dp * context.getResources().getDisplayMetrics().density);
-    }
-
-    /** Chooses an item of the spinner's adapter, as the spinner's own list would: its listener hears of it */
-    private void select(String item) {
-        for (int i = 0; i < spinner.getCount(); i++) {
-            if (item.equals(spinner.getItemAtPosition(i))) {
-                spinner.setSelection(i);
-                return;
-            }
-        }
     }
 }
