@@ -69,6 +69,8 @@ public class TablePreference extends ListPreference {
                 .setTitle(getTitle())
                 .setAdapter(tables, (dialog, position) -> {
                     String value = keys[position].toString();
+                    if (value.equals(TableBackground.RANDOM))
+                        TableBackground.drawAnother(getContext()); // the game that is open gets another table at once
                     if (callChangeListener(value))
                         setValue(value);
                     notifyChanged();

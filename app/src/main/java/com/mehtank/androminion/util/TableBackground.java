@@ -1,13 +1,20 @@
 package com.mehtank.androminion.util;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -15,6 +22,8 @@ import android.graphics.drawable.LayerDrawable;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
@@ -23,10 +32,17 @@ import com.mehtank.androminion.R;
 /**
  * The background of the game table, in the setting "Table": the colours of the theme, plain or with a subtle texture
  * of felt, wood, stone or damask on them. The textures are only light and shadow, so they take the colours of every theme. They are
- * made here, always the same, and repeat without a visible seam.
+ * made here, always the same, and repeat without a visible seam. With "Random", every new game gets one of them.
  */
 public final class TableBackground {
-    public static final String PLAIN = "plain", FELT = "felt", WOOD = "wood", STONE = "stone", DAMASK = "damask";
+    public static final String PLAIN = "plain", FELT = "felt", WOOD = "wood", STONE = "stone", DAMASK = "damask", RANDOM = "random";
+
+    /** What "Random" chooses from */
+    private static final String[] TEXTURES = { FELT, WOOD, STONE, DAMASK };
+
+    private static final String PREF = "table_background";
+    /** The one that "Random" has chosen for this game */
+    private static final String PREF_DRAWN = "table_background_drawn";
 
     /** Made the first time they are needed; they don't depend on the theme */
     private static Bitmap felt, wood, stone, damask;
@@ -36,14 +52,42 @@ public final class TableBackground {
 
     /** @return the background of the table, as the settings say */
     public static Drawable get(Context context) {
-        return get(context, PreferenceManager.getDefaultSharedPreferences(context).getString("table_background", PLAIN), 1);
+        return get(context, getStyle(PreferenceManager.getDefaultSharedPreferences(context)), 1);
+    }
+
+    /** @return the table that is shown: with "Random", the one of this game */
+    private static String getStyle(SharedPreferences prefs) {
+        String style = prefs.getString(PREF, PLAIN);
+        return RANDOM.equals(style) ? prefs.getString(PREF_DRAWN, FELT) : style;
+    }
+
+    /** With "Random", a new game gets another table than the last one. A game that continues keeps its table. */
+    public static void startGame(Context context) {
+        if (RANDOM.equals(PreferenceManager.getDefaultSharedPreferences(context).getString(PREF, PLAIN)))
+            drawAnother(context);
+    }
+
+    /** Chooses the table for "Random", but not the one that is shown now */
+    public static void drawAnother(Context context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        List<String> styles = new ArrayList<String>(Arrays.asList(TEXTURES));
+        styles.remove(getStyle(prefs));
+        prefs.edit().putString(PREF_DRAWN, styles.get(new Random().nextInt(styles.size()))).apply();
     }
 
     /**
-     * @param style one of the values of the setting
+     * @param style one of the values of the setting; "Random" shows a strip of each table that it chooses from
      * @param scale 1 as on the table, less for a preview, which shows more of the pattern
      */
     public static Drawable get(Context context, String style, float scale) {
+        if (RANDOM.equals(style)) {
+            Drawable[] tables = new Drawable[TEXTURES.length];
+            for (int i = 0; i < tables.length; i++)
+                tables[i] = get(context, TEXTURES[i], scale);
+            TypedValue line = new TypedValue();
+            context.getTheme().resolveAttribute(R.attr.tableMutedTextColor, line, true);
+            return new Strips(tables, line.data, context.getResources().getDisplayMetrics().density);
+        }
         TypedValue value = new TypedValue();
         context.getTheme().resolveAttribute(R.attr.tableBackground, value, true);
         Drawable colours = ContextCompat.getDrawable(context, value.resourceId);
@@ -68,6 +112,55 @@ public final class TableBackground {
                 return getDamask();
             default:
                 return null;
+        }
+    }
+
+    /** Slanted strips of several tables next to each other, with a thin line in between */
+    private static class Strips extends Drawable {
+        private static final float SLANT = 0.3f;
+        private final Drawable[] tables;
+        private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path strip = new Path();
+
+        Strips(Drawable[] tables, int lineColor, float lineWidth) {
+            this.tables = tables;
+            line.setColor(lineColor);
+            line.setStrokeWidth(lineWidth);
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            Rect b = getBounds();
+            float lean = SLANT * b.height() / 2, width = (float) b.width() / tables.length;
+            for (int i = 0; i < tables.length; i++) {
+                float from = i == 0 ? b.left - lean : b.left + i * width, to = i == tables.length - 1 ? b.right + lean : b.left + (i + 1) * width;
+                strip.reset();
+                strip.moveTo(from + lean, b.top);
+                strip.lineTo(to + lean, b.top);
+                strip.lineTo(to - lean, b.bottom);
+                strip.lineTo(from - lean, b.bottom);
+                strip.close();
+                canvas.save();
+                canvas.clipPath(strip);
+                tables[i].setBounds(b);
+                tables[i].draw(canvas);
+                canvas.restore();
+                if (i > 0)
+                    canvas.drawLine(from + lean, b.top, from - lean, b.bottom, line);
+            }
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter filter) {
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.OPAQUE;
         }
     }
 

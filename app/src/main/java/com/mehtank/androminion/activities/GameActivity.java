@@ -51,11 +51,13 @@ import androidx.preference.PreferenceManager;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.server.GameNotifications;
 import com.mehtank.androminion.server.DominionServer;
+import com.mehtank.androminion.ui.AchievementNotice;
 import com.mehtank.androminion.ui.BottomInputView;
 import com.mehtank.androminion.ui.GameTable;
 import com.mehtank.androminion.ui.GameTableViews;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.fragments.StartGameFragment;
+import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.TableBackground;
@@ -294,6 +296,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			gt.setReplayAllowed(false);
 		}
 		if (guestMode) {
+			if (savedInstanceState == null)
+				TableBackground.startGame(this);
 			startGuest();
 			return;
 		}
@@ -393,7 +397,12 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		startGameWhenServerReady(command);
 	}
 
-	/** The table as the settings say: plain, felt or wood, see TableBackground. Also behind a pass of the device. */
+	/** An achievement that the owner of the device has just unlocked */
+	public void showAchievement(Achievements.Achievement achievement) {
+		((AchievementNotice) findViewById(R.id.achievementNotice)).show(achievement);
+	}
+
+	/** The table as the settings say, see TableBackground. Also behind a pass of the device. */
 	private void showTableBackground() {
 		getWindow().setBackgroundDrawable(TableBackground.get(this));
 		passCover.setBackground(TableBackground.get(this));
@@ -590,6 +599,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	/** Connecting before the server is listening fails, so wait for it if necessary. */
 	private void startGameWhenServerReady(ArrayList<String> command) {
+		if (!command.contains(GameRecord.CONTINUE))
+			TableBackground.startGame(this);
 		closeQuestionPanels();
 		Runnable start = () -> handle(new Event(EType.STARTGAME).setObject(new EventObject(command.toArray(new String[0]))));
 		if (serverReady) {
@@ -783,6 +794,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			// startup
 			case NEWGAME:
 				NewGame ng = e.o.ng;
+				showTableBackground(); // a new game can have another one
 				splash();
 
 				saveLastCards(ng.cards, ng.druidBoons);

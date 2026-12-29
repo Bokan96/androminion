@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="fill_parent"
-    android:layout_height="fill_parent" >
+    android:layout_height="fill_parent"
+    android:clipChildren="false" >
 
     <com.mehtank.androminion.ui.GameTable
         android:id="@+id/gameTable"
@@ -54,6 +55,8 @@
         android:textColor="?attr/tableTextColor"
         android:textSize="17sp"
         android:visibility="gone" />
+
+    <include layout="@layout/view_achievement_notice" />
 
     <include
         android:id="@+id/splash"

@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
-import android.widget.Toast;
 
 import androidx.preference.PreferenceManager;
 
@@ -98,12 +97,21 @@ public class Achievements {
     public static final String WIN_STREAK_PLAYER_KEY = "win_streak_player";
     public static final String WIN_STREAK_COUNT_KEY = "win_streak_count";
 
-    SharedPreferences prefs;
-    Context context;
+    /** Hears about an achievement that was just unlocked */
+    public interface Listener {
+        void onUnlocked(Achievement achievement);
+    }
+
+    private final SharedPreferences prefs;
+    private final Listener listener;
 
     public Achievements(Context context) {
-        this.context = context;
+        this(context, achievement -> {});
+    }
+
+    public Achievements(Context context, Listener listener) {
         this.prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        this.listener = listener;
     }
 
     public void resetAchievements() {
@@ -129,7 +137,7 @@ public class Achievements {
             Editor editor = prefs.edit();
             editor.putBoolean(key, true);
             editor.commit();
-            Toast.makeText(context, context.getString(R.string.achievements_menu)+ "!!!\n" + context.getString(achievement.text), Toast.LENGTH_SHORT).show();
+            listener.onUnlocked(achievement);
         }
     }
 

@@ -65,6 +65,7 @@
         <item>Hout</item>
         <item>Steen</item>
         <item>Damast</item>
+        <item>Willekeurig per spel</item>
     </string-array>
     <string name="type_strip_pref_title">Kleurstrook</string>
     <string name="type_strip_pref_summary">De kleur van het kaarttype, links op elke tegel</string>

@@ -87,6 +87,7 @@
 	<string name="achievements_show_unlocked">Alleen behaalde</string>
 	<string name="achievements_empty">Nog niets behaald. ‘Alles tonen’ laat zien wat er is.</string>
 	<string name="achievements_done">Behaald</string>
+	<string name="achievement_unlocked">Prestatie behaald</string>
 	<string name="history_menu">Geschiedenis</string>
 	<string name="history_won">Gewonnen</string>
 	<string name="history_lost">Verloren</string>

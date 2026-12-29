@@ -119,6 +119,7 @@
 	    <item>Holz</item>
 	    <item>Stein</item>
 	    <item>Damast</item>
+	    <item>Zufällig bei jedem Spiel</item>
 	</string-array>
 	<string name="type_strip_pref_title">Farbstreifen</string>
 	<string name="type_strip_pref_summary">Die Farbe des Kartentyps, links auf jeder Kachel</string>

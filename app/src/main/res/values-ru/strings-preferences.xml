@@ -65,6 +65,7 @@
         <item>Дерево</item>
         <item>Камень</item>
         <item>Дамаст</item>
+        <item>Случайный для каждой игры</item>
     </string-array>
     <string name="type_strip_pref_title">Цветная полоса</string>
     <string name="type_strip_pref_summary">Цвет типа карты слева на каждой плитке</string>

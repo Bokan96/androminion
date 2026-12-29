@@ -9,6 +9,7 @@
         <item name="buttonPress">@animator/button_press</item>
         <item name="boxBackground">@drawable/frame_box</item>
         <item name="popupBoxBackground">@drawable/frame_popup</item>
+        <item name="noticeBackground">@drawable/frame_notice</item>
         <item name="panelBackground">@drawable/frame_panel</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.Frame.Dialog</item>
         <item name="android:alertDialogTheme">@style/ThemeOverlay.Frame.Dialog.Platform</item>

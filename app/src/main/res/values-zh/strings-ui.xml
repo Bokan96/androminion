@@ -26,6 +26,7 @@
     <string name="achievements_show_unlocked">仅显示已达成</string>
     <string name="achievements_empty">尚未达成任何成就。点击“显示全部”查看所有成就。</string>
     <string name="achievements_done">已达成</string>
+    <string name="achievement_unlocked">成就达成</string>
     <string name="history_menu">历史</string>
     <string name="history_won">胜利</string>
     <string name="history_lost">失败</string>

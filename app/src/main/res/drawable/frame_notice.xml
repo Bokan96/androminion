@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Something special that has just happened, in the look Look.Frame: with the golden lines of a button that is on -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="24"
+    class="com.mehtank.androminion.ui.FrameDrawable"
+    app:frameColors="?attr/frameOn"
+    app:frameCorner="8dp"
+    app:frameLineWidth="1.5dp" />

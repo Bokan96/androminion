@@ -119,6 +119,7 @@
 	    <item>Madera</item>
 	    <item>Piedra</item>
 	    <item>Damasco</item>
+	    <item>Aleatoria en cada partida</item>
 	</string-array>
 	<string name="type_strip_pref_title">Franja de color</string>
 	<string name="type_strip_pref_summary">El color del tipo de carta, a la izquierda de cada casilla</string>

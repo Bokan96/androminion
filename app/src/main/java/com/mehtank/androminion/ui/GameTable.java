@@ -564,7 +564,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         animator = new CardAnimator();
 
         try {
-            achievements = new Achievements(top);
+            achievements = new Achievements(top, top::showAchievement);
         }
         catch(Exception e) {
             e.printStackTrace();

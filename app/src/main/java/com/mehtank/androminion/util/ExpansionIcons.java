@@ -49,6 +49,11 @@ public class ExpansionIcons {
         return drawable;
     }
 
+    /** @return the symbol of the expansion's second edition if it has one, see get() */
+    public static Drawable getNewest(Context context, Expansion expansion, float heightDp) {
+        return get(context, expansion == Expansion.Base ? Expansion.Base2E : expansion == Expansion.Intrigue ? Expansion.Intrigue2E : expansion, heightDp);
+    }
+
     /** Both editions together have the symbol of the second edition */
     private static String getFileName(Expansion expansion) {
         if (expansion == Expansion.BaseAll)

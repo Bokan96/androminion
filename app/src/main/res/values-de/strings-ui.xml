@@ -26,6 +26,7 @@
 	<string name="achievements_show_unlocked">Nur erreichte</string>
 	<string name="achievements_empty">Noch nichts erreicht. „Alle zeigen“ listet auf, was es gibt.</string>
 	<string name="achievements_done">Erreicht</string>
+	<string name="achievement_unlocked">Erfolg erreicht</string>
 	<string name="history_menu">Verlauf</string>
 	<string name="history_won">Gewonnen</string>
 	<string name="history_lost">Verloren</string>

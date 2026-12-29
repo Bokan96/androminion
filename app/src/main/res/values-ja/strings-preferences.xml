@@ -94,6 +94,7 @@
         <item>木目</item>
         <item>石</item>
         <item>ダマスク</item>
+        <item>ゲームごとにランダム</item>
     </string-array>
     <string name="type_strip_pref_title">カラーストライプ</string>
     <string name="type_strip_pref_summary">各タイルの左側にカードの種類の色を表示</string>

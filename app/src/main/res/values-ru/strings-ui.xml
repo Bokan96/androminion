@@ -88,6 +88,7 @@
         <string name="achievements_show_unlocked">Только полученные</string>
         <string name="achievements_empty">Пока ничего не получено. «Показать все» покажет, что есть.</string>
         <string name="achievements_done">Получено</string>
+        <string name="achievement_unlocked">Достижение получено</string>
         <string name="history_menu">История</string>
         <string name="history_won">Победа</string>
         <string name="history_lost">Поражение</string>

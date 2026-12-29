@@ -119,6 +119,7 @@
 	    <item>Drvo</item>
 	    <item>Kamen</item>
 	    <item>Damast</item>
+	    <item>Nasumičan za svaku igru</item>
 	</string-array>
 	<string name="type_strip_pref_title">Traka u boji</string>
 	<string name="type_strip_pref_summary">Boja vrste karte, levo na svakoj pločici</string>

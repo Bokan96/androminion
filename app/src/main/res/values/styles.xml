@@ -138,6 +138,7 @@
         <item name="buttonPress">@null</item>
         <item name="boxBackground">@drawable/section</item>
         <item name="popupBoxBackground">@drawable/popup</item>
+        <item name="noticeBackground">@drawable/notice</item>
     </style>
 
     <!-- Buttons: gold for the main action, an outline for everything else -->

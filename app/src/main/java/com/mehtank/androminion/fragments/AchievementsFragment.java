@@ -88,8 +88,7 @@ public class AchievementsFragment extends Fragment {
 		TextView heading = (TextView) inflater.inflate(R.layout.view_statistics_heading, list, false);
 		heading.setText(expansion == null ? getString(R.string.achievements_general) : Strings.getExpansionName(expansion));
 		// Base and Intrigue have the symbols of their second editions, as in the glossary
-		Drawable symbol = ExpansionIcons.get(requireContext(), expansion == Expansion.Base ? Expansion.Base2E
-				: expansion == Expansion.Intrigue ? Expansion.Intrigue2E : expansion, ICON_DP);
+		Drawable symbol = ExpansionIcons.getNewest(requireContext(), expansion, ICON_DP);
 		if (symbol != null) {
 			symbol.setTint(heading.getCurrentTextColor());
 			heading.setCompoundDrawables(symbol, null, null, null);

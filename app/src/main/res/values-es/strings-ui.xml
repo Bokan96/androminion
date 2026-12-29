@@ -27,6 +27,7 @@
     <string name="achievements_show_unlocked">Solo conseguidos</string>
     <string name="achievements_empty">Aún no has conseguido ninguno. «Mostrar todos» enseña los que hay.</string>
     <string name="achievements_done">Conseguido</string>
+    <string name="achievement_unlocked">Logro conseguido</string>
     <string name="history_menu">Historial</string>
     <string name="history_won">Victoria</string>
     <string name="history_lost">Derrota</string>

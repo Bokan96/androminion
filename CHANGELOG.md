@@ -1,5 +1,15 @@
 # Changelog
 
+## 12.2b (2026-12-29)
+
+A new announcement for achievements, and a table that changes with every game.
+
+### Added
+- **Settings, Appearance, Table:** "Random for each game". Every new game, also a rematch, gets felt, wood, stone or damask, but never the same as the last one. A game that continues keeps its table. Choosing it changes the table of the open game at once, choosing it again does so again (`TableBackground.startGame()`, `drawAnother()`). Plain isn't among them.
+
+### Changed
+- **Achievements** are announced at the top of the table instead of in a small box of Android: a golden seal with a ribbon and the symbol of the achievement, and a frame like that of a card that unrolls from it, with the symbol of the expansion (`AchievementNotice`, `SealDrawable`). Several at once follow one another, one that comes while another app is open waits, and a tap closes it.
+
 ## 12.1b (2026-12-29)
 
 Questions don't name the card that asks them any more, it is highlighted instead, and nothing asks "Are you sure?".

@@ -27,6 +27,7 @@
     <string name="achievements_show_unlocked">Only unlocked</string>
     <string name="achievements_empty">Nothing unlocked yet. \"Show all\" lists what there is.</string>
     <string name="achievements_done">Unlocked</string>
+    <string name="achievement_unlocked">Achievement unlocked</string>
     <string name="history_menu">History</string>
     <string name="history_won">Won</string>
     <string name="history_lost">Lost</string>
@@ -45,6 +46,9 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 12.2b</h3>
+		* Unlocked achievements appear on a golden seal at the top of the table <br>
+		* Settings, Appearance, Table: a random table for each game <br>
 		<h3>Version 12.1b</h3>
 		* The card that asks you something is highlighted, instead of its name in the question <br>
 		* No more “Are you sure?”: Undo takes a choice back (not in online games) <br>

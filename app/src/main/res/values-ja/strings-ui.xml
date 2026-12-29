@@ -26,6 +26,7 @@
     <string name="achievements_show_unlocked">達成済みのみ</string>
     <string name="achievements_empty">まだ達成したものはありません。「すべて表示」で一覧を見られます。</string>
     <string name="achievements_done">達成済み</string>
+    <string name="achievement_unlocked">業績達成</string>
     <string name="history_menu">履歴</string>
     <string name="history_won">勝利</string>
     <string name="history_lost">敗北</string>
