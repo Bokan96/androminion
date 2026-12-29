@@ -520,6 +520,13 @@
     <string name="network_hosting_channel">Network game</string>
     <string name="network_hosting_title">Network game in progress</string>
     <string name="network_hosting_text">Other phones play on this one. Keep Androminion open until the game is over.</string>
+    <string name="network_guest_text">Keeps you connected to the other players until the game is over.</string>
+    <string name="waiting_channel">Your turn</string>
+    <string name="waiting_turn">It\'s your turn</string>
+    <string name="waiting_choice">The game waits for your choice</string>
+    <string name="waiting_start">The game has started</string>
+    <string name="waiting_text">Tap to go to the table.</string>
+    <string name="invite_in_game">You\'re already in a network game. Leave it before you join another one.</string>
     <string name="lobby_title">Network game</string>
     <string name="lobby_how">How the others join</string>
     <string name="lobby_wifi">On the same Wi-Fi: under Join a game, %1$s\'s game shows up by itself.</string>
@@ -527,8 +534,8 @@
     <string name="lobby_code">Over the internet, with the code: %1$s</string>
     <string name="lobby_code_making">Getting a code for the internet…</string>
     <string name="lobby_code_failed">No internet code: the relay can\'t be reached.</string>
-    <string name="lobby_share">Share the code</string>
-    <string name="lobby_share_text">Join my Androminion game: Join a game › code %1$s</string>
+    <string name="lobby_share">Send an invitation</string>
+    <string name="lobby_share_text">Join my game of Androminion: %2$s\nOr in the app: Join a game › code %1$s</string>
     <string name="lobby_players">Players</string>
     <string name="lobby_seat">Player %1$d: %2$s</string>
     <string name="lobby_waiting">waiting…</string>

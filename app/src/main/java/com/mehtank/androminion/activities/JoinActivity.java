@@ -3,9 +3,12 @@ package com.mehtank.androminion.activities;
 import java.io.IOException;
 import java.util.LinkedHashMap;
 
+import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -25,6 +28,7 @@ import com.mehtank.androminion.netplay.NetGames;
 import com.mehtank.androminion.netplay.NetPlay;
 import com.mehtank.androminion.netplay.Relay;
 import com.mehtank.androminion.netplay.TcpLink;
+import com.mehtank.androminion.server.GameNotifications;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /**
@@ -33,6 +37,8 @@ import com.mehtank.androminion.util.ThemeSetter;
  */
 public class JoinActivity extends AppCompatActivity implements GuestSession.Listener, NetGames.Listener {
     private static final String PREF_NAME = "network_name";
+    /** From an invitation, see InviteActivity: the code of the game to join */
+    static final String EXTRA_CODE = "code";
 
     private NetGames.Discovery discovery;
     private final LinkedHashMap<String, NetGames.Game> games = new LinkedHashMap<String, NetGames.Game>();
@@ -42,6 +48,9 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
     private View choices, status;
     private GuestSession session;
     private boolean openedGame;
+    /** The host has started the game while this screen was in the background: the table opens when it is back */
+    private boolean gameWaits;
+    private boolean inFront;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,6 +91,34 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
 
         discovery = NetGames.discover(this, this);
         showGames();
+
+        String invited = getIntent().getStringExtra(EXTRA_CODE);
+        if (invited != null && !NetPlay.relayUrl().isEmpty()) {
+            code.setText(invited);
+            if (savedInstanceState == null && !last.isEmpty())
+                joinWithCode();
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        inFront = true;
+        GameNotifications.hideWaiting(this);
+        if (gameWaits)
+            openGame();
+    }
+
+    @Override
+    protected void onStop() {
+        inFront = false;
+        super.onStop();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        NetPlay.showGuestNotification();
     }
 
     private void leave() {
@@ -160,7 +197,10 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
         final GuestSession joining = new GuestSession(player, NetPlay.version(this), connector);
         session = joining;
         joining.setListener(this);
-        NetPlay.setGuest(joining);
+        NetPlay.setGuest(this, joining);
+        // For the notification that it's this person's turn; needed from Android 13 on
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, 1);
         new Thread(() -> {
             try {
                 joining.connect();
@@ -171,6 +211,8 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
     }
 
     private void failed(String message) {
+        gameWaits = false;
+        GameNotifications.hideWaiting(this);
         NetPlay.leaveGuest();
         session = null;
         statusText.setText(message);
@@ -213,10 +255,22 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
         runOnUiThread(() -> {
             if (isFinishing() || session == null)
                 return;
-            openedGame = true;
-            startActivity(new Intent(this, GameActivity.class).putExtra(NetPlay.EXTRA_GUEST, true));
-            finish();
+            if (inFront) {
+                openGame();
+            } else { // Android doesn't let an app open a screen from the background
+                gameWaits = true;
+                GameNotifications.showWaiting(this, R.string.waiting_start);
+            }
         });
+    }
+
+    private void openGame() {
+        gameWaits = false;
+        if (session == null)
+            return;
+        openedGame = true;
+        startActivity(new Intent(this, GameActivity.class).putExtra(NetPlay.EXTRA_GUEST, true));
+        finish();
     }
 
     @Override

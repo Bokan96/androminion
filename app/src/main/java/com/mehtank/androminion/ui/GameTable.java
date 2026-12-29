@@ -660,6 +660,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         return turnBar;
     }
 
+    /** @return whether it is the turn of the person whose cards are on the screen */
+    public boolean isViewersTurn() {
+        return myTurn;
+    }
+
     public boolean hasCardsInHand() {
         return hand.getCount() > 0;
     }

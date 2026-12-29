@@ -144,7 +144,7 @@ public class HostLobbyActivity extends AppCompatActivity implements HostSession.
         share.setVisibility(View.VISIBLE);
         share.setOnClickListener(v -> {
             Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(Intent.EXTRA_TEXT, getString(R.string.lobby_share_text, room));
+                    .putExtra(Intent.EXTRA_TEXT, getString(R.string.lobby_share_text, room, NetPlay.inviteLink(room)));
             startActivity(Intent.createChooser(send, getString(R.string.lobby_share)));
         });
     }

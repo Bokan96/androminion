@@ -50,6 +50,7 @@ import androidx.lifecycle.Lifecycle;
 import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.server.GameNotifications;
 import com.mehtank.androminion.server.DominionServer;
 import com.mehtank.androminion.ui.BottomInputView;
 import com.mehtank.androminion.ui.GameTable;
@@ -508,6 +509,22 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 	}
 
+	/** Whether the table is on the screen: if not, a network game says with a notification that it waits, see ask() */
+	private boolean inFront;
+
+	@Override
+	protected void onStart() {
+		super.onStart();
+		inFront = true;
+		GameNotifications.hideWaiting(this);
+	}
+
+	@Override
+	protected void onStop() {
+		inFront = false;
+		super.onStop();
+	}
+
 	@Override
 	protected void onPause() {
 		super.onPause();
@@ -657,6 +674,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		disconnect();
 		stopServer();
 		if (isFinishing()) { // not when the screen is only built again
+			GameNotifications.hideWaiting(this);
 			if (!remoteNames.isEmpty()) {
 				NetPlay.stopHosting(Frame.BYE_ENDED);
 				NetPlay.hostingDone(this);
@@ -913,6 +931,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	/** Asks the person in a seat. If somebody else has the device, they pass it on first. */
 	private void ask(Event question, int seat) {
+		if (!inFront && (guestMode || !remoteNames.isEmpty()))
+			GameNotifications.showWaiting(this, gt.isViewersTurn() ? R.string.waiting_turn : R.string.waiting_choice);
 		if (seat != activeSeat && seat < seats.size()) {
 			pendingQuestion = question;
 			pendingSeat = seat;
@@ -1305,9 +1325,11 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 		@Override
 		public void onEnded(String reason) {
+			NetPlay.guestDone();
 			runOnUiThread(() -> {
 				linkLost = false;
 				showNetworkNotice();
+				GameNotifications.hideWaiting(top);
 				if (gotQuit || finalShown || isFinishing())
 					return; // the game is over anyway
 				gotQuit = true;

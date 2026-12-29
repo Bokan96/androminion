@@ -448,6 +448,13 @@
     <string name="network_hosting_channel">Partida en red</string>
     <string name="network_hosting_title">Partida en red en curso</string>
     <string name="network_hosting_text">Otros móviles juegan a través de este. Mantén Androminion abierto hasta que termine la partida.</string>
+    <string name="network_guest_text">Te mantiene conectado con los demás jugadores hasta que termine la partida.</string>
+    <string name="waiting_channel">Tu turno</string>
+    <string name="waiting_turn">Es tu turno</string>
+    <string name="waiting_choice">La partida espera tu decisión</string>
+    <string name="waiting_start">La partida ha empezado</string>
+    <string name="waiting_text">Toca para ir a la mesa.</string>
+    <string name="invite_in_game">Ya estás en una partida en red. Sal de ella antes de unirte a otra.</string>
     <string name="lobby_title">Partida en red</string>
     <string name="lobby_how">Cómo se unen los demás</string>
     <string name="lobby_wifi">En la misma Wi-Fi: en «Unirse a una partida» aparece sola la partida de %1$s.</string>
@@ -455,8 +462,8 @@
     <string name="lobby_code">Por internet, con el código: %1$s</string>
     <string name="lobby_code_making">Obteniendo un código para internet…</string>
     <string name="lobby_code_failed">Sin código de internet: no se puede conectar con el servidor de enlace.</string>
-    <string name="lobby_share">Compartir el código</string>
-    <string name="lobby_share_text">Únete a mi partida de Androminion: Unirse a una partida › código %1$s</string>
+    <string name="lobby_share">Enviar una invitación</string>
+    <string name="lobby_share_text">Únete a mi partida de Androminion: %2$s\nO en la aplicación: Unirse a una partida › código %1$s</string>
     <string name="lobby_players">Jugadores</string>
     <string name="lobby_seat">Jugador %1$d: %2$s</string>
     <string name="lobby_waiting">esperando…</string>

@@ -451,6 +451,13 @@
     <string name="network_hosting_channel">Mrežna igra</string>
     <string name="network_hosting_title">Mrežna igra je u toku</string>
     <string name="network_hosting_text">Drugi telefoni igraju preko ovog. Ne zatvarajte Androminion dok se partija ne završi.</string>
+    <string name="network_guest_text">Održava vašu vezu sa ostalim igračima do kraja partije.</string>
+    <string name="waiting_channel">Vaš potez</string>
+    <string name="waiting_turn">Vi ste na potezu</string>
+    <string name="waiting_choice">Igra čeka vašu odluku</string>
+    <string name="waiting_start">Partija je počela</string>
+    <string name="waiting_text">Dodirnite da odete za sto.</string>
+    <string name="invite_in_game">Već ste u mrežnoj igri. Napustite je pre nego što se pridružite drugoj.</string>
     <string name="lobby_title">Mrežna igra</string>
     <string name="lobby_how">Kako se drugi pridružuju</string>
     <string name="lobby_wifi">Na istom Wi-Fi-ju: pod „Pridruži se igri” partija igrača %1$s se pojavljuje sama.</string>
@@ -458,8 +465,8 @@
     <string name="lobby_code">Preko interneta, sa kodom: %1$s</string>
     <string name="lobby_code_making">Pravi se kod za internet…</string>
     <string name="lobby_code_failed">Nema koda za internet: posrednički server nije dostupan.</string>
-    <string name="lobby_share">Podeli kod</string>
-    <string name="lobby_share_text">Pridruži se mojoj partiji Androminiona: Pridruži se igri › kod %1$s</string>
+    <string name="lobby_share">Pošalji pozivnicu</string>
+    <string name="lobby_share_text">Pridruži se mojoj partiji Androminiona: %2$s\nIli u aplikaciji: Pridruži se igri › kod %1$s</string>
     <string name="lobby_players">Igrači</string>
     <string name="lobby_seat">Igrač %1$d: %2$s</string>
     <string name="lobby_waiting">čeka se…</string>

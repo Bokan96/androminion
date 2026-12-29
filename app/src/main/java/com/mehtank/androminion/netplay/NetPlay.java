@@ -15,6 +15,7 @@ import android.content.pm.PackageManager;
 
 import com.mehtank.androminion.BuildConfig;
 import com.mehtank.androminion.server.DominionServer;
+import com.mehtank.androminion.server.GuestService;
 
 /**
  * The network game of this phone, if there is one: as the host or as a guest. It lives as long as the app, so that the
@@ -36,6 +37,7 @@ public final class NetPlay {
     private static NetGames.Announcement announcement;
     private static Relay.Host relay;
     private static GuestSession guest;
+    private static Context app;
 
     /** @return the relay's address, or "" if this version of the app has none */
     public static String relayUrl() {
@@ -108,6 +110,11 @@ public final class NetPlay {
         return host;
     }
 
+    /** @return the invitation to the game with this code, see InviteActivity */
+    public static String inviteLink(String code) {
+        return relayUrl() + "/join/" + code;
+    }
+
     /** @return the relay's code of the hosted game, or null */
     public static synchronized String relayCode() {
         return relay == null ? null : relay.getCode();
@@ -149,10 +156,35 @@ public final class NetPlay {
         return guest;
     }
 
-    public static synchronized void setGuest(GuestSession session) {
+    /** This phone joins a game. The app keeps running in the background until it leaves, see GuestService. */
+    public static synchronized void setGuest(Context context, GuestSession session) {
         if (guest != null && guest != session)
             guest.leave();
         guest = session;
+        app = context.getApplicationContext();
+        showGuestNotification();
+    }
+
+    /** Also again when the person has allowed notifications in the meantime */
+    public static synchronized void showGuestNotification() {
+        if (guest == null || app == null)
+            return;
+        try {
+            app.startService(new Intent(app, GuestService.class));
+        } catch (IllegalStateException e) {
+            // Android doesn't allow it from the background: the game works without
+        }
+    }
+
+    /** The network game is over for this guest, even if the scores are still on the screen */
+    public static synchronized void guestDone() {
+        if (app != null)
+            app.stopService(new Intent(app, GuestService.class));
+    }
+
+    /** @return whether this phone is in a network game, as the host or as a guest */
+    public static synchronized boolean isPlaying() {
+        return host != null || guest != null && !guest.isEnded();
     }
 
     /** Leaves the game this phone has joined */
@@ -161,6 +193,7 @@ public final class NetPlay {
         synchronized (NetPlay.class) {
             session = guest;
             guest = null;
+            guestDone();
         }
         if (session != null)
             session.leave();

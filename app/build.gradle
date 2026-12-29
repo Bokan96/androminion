@@ -18,6 +18,11 @@ def updateKey = localProperties.getProperty('update.key', '')
 // Debug builds can use another relay, such as `npx wrangler dev` on this PC (http://10.0.2.2:8787 from the emulator)
 def debugRelayUrl = localProperties.getProperty('relay.debug.url', relayUrl)
 
+// For the invitation links in the manifest; without a relay, a name that never exists
+static String relayHost(String url) {
+    return (url ? new URI(url).host : null) ?: 'relay.invalid'
+}
+
 // The key for release builds: from the file that signing.properties in local.properties names, kept outside the
 // repository, or else from the environment (SIGNING_STORE_PASSWORD and so on) with keystore.jks next to this file.
 def signingProperties = new Properties()
@@ -74,6 +79,7 @@ android {
         versionCode versionCodeEnv
         versionName versionNameEnv
         buildConfigField "String", "RELAY_URL", "\"${relayUrl}\""
+        manifestPlaceholders.relayHost = relayHost(relayUrl)
         buildConfigField "String", "UPDATE_KEY", "\"${updateKey}\""
     }
 
@@ -102,6 +108,7 @@ android {
         }
         debug {
             buildConfigField "String", "RELAY_URL", "\"${debugRelayUrl}\""
+            manifestPlaceholders.relayHost = relayHost(debugRelayUrl)
         }
         applicationVariants.all { variant ->
             variant.outputs.each { output->

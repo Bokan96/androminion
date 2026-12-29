@@ -19,7 +19,11 @@
  * The first download, for people without the app: GET /get/<DOWNLOAD_KEY> sends the newest APK. The key is another
  * secret of this Worker, and the link is only for those who are given it: with any other key, the answer is the same
  * as for an address that doesn't exist, and search engines are told not to list it.
+ *
+ * Invitations: GET /join/<code> opens the app, or shows a page with the code, see invite.ts.
  */
+
+import { assetLinks, invitePage } from "./invite";
 
 export interface Env {
   ROOMS: DurableObjectNamespace;
@@ -146,6 +150,15 @@ export default {
       if (apk)
         return apk;
     }
+
+    if (parts.length === 2 && parts[0] === "join") {
+      const page = invitePage(request, parts[1]);
+      if (page)
+        return page;
+    }
+
+    if (url.pathname === "/.well-known/assetlinks.json")
+      return assetLinks();
 
     if (request.method === "POST" && parts.length === 1 && parts[0] === "rooms") {
       // A new room, under a word that no other room has now

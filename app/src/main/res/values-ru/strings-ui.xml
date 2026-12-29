@@ -292,6 +292,13 @@
     <string name="network_hosting_channel">Сетевая игра</string>
     <string name="network_hosting_title">Идёт сетевая игра</string>
     <string name="network_hosting_text">Другие телефоны играют через этот. Не закрывайте Androminion до конца игры.</string>
+    <string name="network_guest_text">Поддерживает связь с другими игроками до конца игры.</string>
+    <string name="waiting_channel">Ваш ход</string>
+    <string name="waiting_turn">Ваш ход</string>
+    <string name="waiting_choice">Игра ждёт вашего выбора</string>
+    <string name="waiting_start">Игра началась</string>
+    <string name="waiting_text">Нажмите, чтобы перейти к столу.</string>
+    <string name="invite_in_game">Вы уже в сетевой игре. Покиньте её, прежде чем присоединиться к другой.</string>
     <string name="lobby_title">Сетевая игра</string>
     <string name="lobby_how">Как присоединятся другие</string>
     <string name="lobby_wifi">В той же сети Wi-Fi: в «Присоединиться к игре» игра %1$s появится сама.</string>
@@ -299,8 +306,8 @@
     <string name="lobby_code">Через интернет, по коду: %1$s</string>
     <string name="lobby_code_making">Получение кода для интернета…</string>
     <string name="lobby_code_failed">Нет кода для интернета: сервер-ретранслятор недоступен.</string>
-    <string name="lobby_share">Поделиться кодом</string>
-    <string name="lobby_share_text">Присоединяйтесь к моей игре в Androminion: Присоединиться к игре › код %1$s</string>
+    <string name="lobby_share">Отправить приглашение</string>
+    <string name="lobby_share_text">Присоединяйтесь к моей игре в Androminion: %2$s\nИли в приложении: Присоединиться к игре › код %1$s</string>
     <string name="lobby_players">Игроки</string>
     <string name="lobby_seat">Игрок %1$d: %2$s</string>
     <string name="lobby_waiting">ожидание…</string>

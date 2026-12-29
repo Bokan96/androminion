@@ -63,10 +63,44 @@
         <activity android:name=".activities.AboutActivity"  />
         <activity android:name=".activities.HostLobbyActivity" />
         <activity android:name=".activities.JoinActivity" />
+        <!-- An invitation to a network game, see InviteActivity. The relay confirms that its links belong to the app. -->
+        <activity
+            android:name=".activities.InviteActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" >
+            <intent-filter android:autoVerify="true" >
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="${relayHost}"
+                    android:pathPrefix="/join/"
+                    android:scheme="https" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="join"
+                    android:scheme="androminion" />
+            </intent-filter>
+        </activity>
 
         <service
             android:name=".server.DominionServer"
             android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <service
+            android:name=".server.GuestService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
         <!-- The downloaded update, for Android's installer -->

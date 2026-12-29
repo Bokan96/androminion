@@ -295,6 +295,13 @@
     <string name="network_hosting_channel">Netwerkspel</string>
     <string name="network_hosting_title">Netwerkspel bezig</string>
     <string name="network_hosting_text">Andere telefoons spelen via deze. Houd Androminion open tot het spel voorbij is.</string>
+    <string name="network_guest_text">Houdt je verbonden met de andere spelers tot het spel is afgelopen.</string>
+    <string name="waiting_channel">Jij bent aan de beurt</string>
+    <string name="waiting_turn">Jij bent aan de beurt</string>
+    <string name="waiting_choice">Het spel wacht op jouw keuze</string>
+    <string name="waiting_start">Het spel is begonnen</string>
+    <string name="waiting_text">Tik om naar de tafel te gaan.</string>
+    <string name="invite_in_game">Je zit al in een netwerkspel. Verlaat het voordat je aan een ander spel meedoet.</string>
     <string name="lobby_title">Netwerkspel</string>
     <string name="lobby_how">Zo doen de anderen mee</string>
     <string name="lobby_wifi">Op dezelfde wifi: onder Meedoen met een spel verschijnt het spel van %1$s vanzelf.</string>
@@ -302,8 +309,8 @@
     <string name="lobby_code">Via internet, met de code: %1$s</string>
     <string name="lobby_code_making">Code voor internet ophalen…</string>
     <string name="lobby_code_failed">Geen internetcode: de relayserver is niet bereikbaar.</string>
-    <string name="lobby_share">Code delen</string>
-    <string name="lobby_share_text">Speel mee met mijn Androminion-spel: Meedoen met een spel › code %1$s</string>
+    <string name="lobby_share">Uitnodiging sturen</string>
+    <string name="lobby_share_text">Speel mee met mijn Androminion-spel: %2$s\nOf in de app: Meedoen met een spel › code %1$s</string>
     <string name="lobby_players">Spelers</string>
     <string name="lobby_seat">Speler %1$d: %2$s</string>
     <string name="lobby_waiting">wachten…</string>

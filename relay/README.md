@@ -12,6 +12,14 @@ It is a Cloudflare Worker with one Durable Object per room, on Cloudflare's free
 - The Durable Object uses the WebSocket hibernation API, so a waiting room costs nothing.
 - When the host leaves, its guests are closed with code 4001. A room ends 10 minutes after its host has left (or, if the host never connects, 10 minutes after it was made), or 12 hours after it was made.
 
+## Invitations
+
+The lobby shares a link with the code in it, `https://androminion-relay.<your subdomain>.workers.dev/join/SUN` (`src/invite.ts`):
+
+- On a phone with the app, the link opens the app, which joins the game by itself if the person has given their name before.
+- Android only lets the app open the links because the relay confirms it: `GET /.well-known/assetlinks.json` names the app's package and the SHA-256 fingerprint of its signing certificate. If you sign the app with your own key, put your fingerprint into `src/invite.ts`; `apksigner verify --print-certs` shows it.
+- Without the app, or in a browser inside another app, the link shows a small page with the code and a button that opens the app (`androminion://join/SUN`). The page doesn't say whether the room exists, and it doesn't lead to the download below.
+
 ## Updates
 
 The relay also keeps the app's releases, privately, so that the app can update itself (`app/.../util/Updates.java`):
