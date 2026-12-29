@@ -40,12 +40,8 @@ public abstract class BottomInputView extends RelativeLayout implements OnClickL
 		top.getTheme().resolveAttribute(R.attr.panelBackground, background, true);
 		setBackgroundResource(background.resourceId);
 		setClickable(true); // don't let taps through to the cards below
-		FrameLayout.LayoutParams position = new FrameLayout.LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-		// Keep the hand visible, it often matters for the choice. An empty one needs no room.
-		View hand = top.findViewById(R.id.myCardView);
-		if (hand != null && hand.isShown() && top.hasCardsInHand())
-			position.bottomMargin = ((View) hand.getParent()).getHeight() - hand.getTop();
-		setLayoutParams(position);
+		setLayoutParams(new FrameLayout.LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+		keepHandFree();
 		TextView title = (TextView) findViewById(R.id.title);
 		title.setText(header);
 		title.setOnClickListener(this);
@@ -61,6 +57,24 @@ public abstract class BottomInputView extends RelativeLayout implements OnClickL
 			setTranslationY(COME_DP * getResources().getDisplayMetrics().density);
 			animate().alpha(1).translationY(0).setDuration(COME_MS).setInterpolator(new DecelerateInterpolator()).start();
 		}
+	}
+
+	/** Keeps the hand visible, it often matters for the choice. An empty one needs no room. */
+	private void keepHandFree() {
+		View hand = top.findViewById(R.id.myCardView);
+		int space = hand != null && hand.getVisibility() == VISIBLE && top.hasCardsInHand() ? ((View) hand.getParent()).getHeight() - hand.getTop() : 0;
+		FrameLayout.LayoutParams position = (FrameLayout.LayoutParams) getLayoutParams();
+		if (position.bottomMargin == space)
+			return;
+		position.bottomMargin = space;
+		setLayoutParams(position);
+	}
+
+	/** @param hidden while the log is open: it is as large as the table, and the panel would be in front of its end */
+	public void setHiddenByLog(boolean hidden) {
+		setVisibility(hidden ? INVISIBLE : VISIBLE);
+		if (!hidden)
+			post(this::keepHandFree); // the hand can have changed in the meantime
 	}
 
 	/**

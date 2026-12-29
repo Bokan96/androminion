@@ -747,6 +747,11 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             gameLog.showLatest();
         }
         showBottomBar();
+        top.hideQuestionPanels(open);
+    }
+
+    public boolean isLogOpen() {
+        return gameLog.getVisibility() == VISIBLE;
     }
 
     /** Shows the buttons and the hand, or after the game its buttons. While the log is open, only a button that closes it. */

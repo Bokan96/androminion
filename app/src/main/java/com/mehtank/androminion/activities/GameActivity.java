@@ -694,6 +694,16 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	public void addView(View v) {
 		topView.addView(v);
+		if (v instanceof BottomInputView && gt.isLogOpen())
+			((BottomInputView) v).setHiddenByLog(true);
+	}
+
+	/** Questions wait behind the open log, and are there again when it is closed */
+	public void hideQuestionPanels(boolean hidden) {
+		for (int i = 0; i < topView.getChildCount(); i++) {
+			if (topView.getChildAt(i) instanceof BottomInputView)
+				((BottomInputView) topView.getChildAt(i)).setHiddenByLog(hidden);
+		}
 	}
 
 	/** @param topEdge where a panel with a question begins, in the window, or 0 when there is none, see GameTable.setPanel() */
