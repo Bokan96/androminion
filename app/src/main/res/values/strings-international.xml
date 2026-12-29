@@ -25,6 +25,6 @@
 		\nDominionator
 		\nKokyett</string>
     <string name="font_credits" translatable="false">\nCinzel: The Cinzel Project Authors, Natanael Gama\nCrimson Pro: The Crimson Pro Project Authors\nTinos: The Tinos Project Authors\nSIL Open Font License 1.1 (openfontlicense.org)</string>
-    <string name="sound_credits" translatable="false">\nKenney (www.kenney.nl), CC0:\nCasino Audio, RPG Audio, Interface Sounds</string>
+    <string name="sound_credits" translatable="false">\nKenney (www.kenney.nl):\nCasino Audio, RPG Audio, Interface Sounds, Music Jingles\nLuckius: Various Paper Sound Effects\nartisticdude: RPG Sound Pack\nFupi: Win Jingle\nCC0 (creativecommons.org), opengameart.org</string>
 
 </resources>

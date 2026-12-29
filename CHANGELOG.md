@@ -1,5 +1,13 @@
 # Changelog
 
+## 11.8b (2026-12-29)
+
+New sounds.
+
+### Changed
+- **Seven new sound effects:** selecting a card, trashing, shuffling, an attack on you, the start of your turn, winning and losing. Playing cards, Treasures, gaining and buying sound as before. All are CC0: card sounds and jingles by Kenney, ripped paper by Luckius, a sword by artisticdude and a bass guitar by Fupi (OpenGameArt).
+- **The new sounds are Opus files** without metadata, each with the settings that suit it. Together they have 29 KB, instead of 67 KB for the ones they replace (Ogg Vorbis).
+
 ## 11.7b (2026-12-29)
 
 Buttons with the frame of a card, presets for the second editions of Seaside and Prosperity, and tips that point at things.

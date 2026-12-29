@@ -45,6 +45,8 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 11.8b</h3>
+		* New sounds for selecting, trashing and shuffling cards, attacks, the start of your turn, winning and losing <br>
 		<h3>Version 11.7b</h3>
 		* New look for buttons and boxes, like the frame of a card; the old one is “Classic” in Settings, Appearance <br>
 		* 39 more presets with the new cards of Seaside and Prosperity; the editions in Settings, Card rules decide which ones you see <br>
