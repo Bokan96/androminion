@@ -106,6 +106,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private static final String FAVORITES_PREF = "favoritePresets";
 	/** The presets that can be played with the editions chosen in the settings, in their usual order */
 	private final ArrayList<GameType> mPresets = new ArrayList<GameType>();
+	/** What each of them is listed under, see Editions.getPresetExpansions() */
+	private final HashMap<GameType, List<Expansion>> mPresetExpansions = new HashMap<GameType, List<Expansion>>();
 	/** The groups in the first list: FAVORITES or the name of an expansion */
 	private final ArrayList<String> mPresetGroups = new ArrayList<String>();
 	private ArrayAdapter<String> mPresetGroupAdapter;
@@ -440,10 +442,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		}
 
 		// Fill card set spinners
-		// These two have presets for each edition
-		ArrayList<Expansion> blackListedExpansions = new ArrayList<Expansion>(Editions.getOthers(getActivity(), Expansion.Base));
-		blackListedExpansions.addAll(Editions.getOthers(getActivity(), Expansion.Intrigue));
-		setUpPresets(blackListedExpansions);
+		setUpPresets();
 
 		// The choices of the last custom game
 		boolean all = mPrefs.getBoolean(RANDOM_ALL_CARDS_PREF, true);
@@ -635,21 +634,17 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	}
 
 	/** Fills the two lists of presets and chooses the preset of the last game. */
-	private void setUpPresets(List<Expansion> blackListedExpansions) {
+	private void setUpPresets() {
 		mPresets.clear();
-		TypeLoop: for (GameType type : GameType.values()) {
+		mPresetExpansions.clear();
+		for (GameType type : GameType.values()) {
 			if (type == GameType.Specified || type.name().startsWith("Random") || type.getExpansions().isEmpty())
 				continue;
-			for (Expansion expansion : type.getExpansions()) {
-				if (blackListedExpansions.contains(expansion))
-					continue TypeLoop;
-			}
-			// The others only have presets of the first edition: some don't need its removed cards
-			for (Card card : CardSet.getCardSet(type, -1).getCards()) {
-				if (Editions.isLeftOut(getActivity(), card))
-					continue TypeLoop;
-			}
+			List<Expansion> expansions = Editions.getPresetExpansions(getActivity(), type);
+			if (expansions == null)
+				continue;
 			mPresets.add(type);
+			mPresetExpansions.put(type, expansions);
 		}
 		// The expansions of the presets, each with its symbol
 		mPresetGroupAdapter = new ArrayAdapter<String>(getActivity(), android.R.layout.simple_spinner_item, new ArrayList<String>()) {
@@ -782,17 +777,18 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		final Expansion expansion = Expansion.valueOf(group);
 		ArrayList<GameType> mixed = new ArrayList<GameType>();
 		for (GameType type : mPresets) {
-			if (type.getExpansions().contains(expansion))
-				(type.getExpansions().size() == 1 ? alone : mixed).add(type);
+			List<Expansion> expansions = mPresetExpansions.get(type);
+			if (expansions.contains(expansion))
+				(expansions.size() == 1 ? alone : mixed).add(type);
 		}
 		Collections.sort(mixed, (a, b) -> getFirstOtherExpansion(a, expansion) - getFirstOtherExpansion(b, expansion));
 		alone.addAll(mixed);
 		return alone;
 	}
 
-	private static int getFirstOtherExpansion(GameType type, Expansion expansion) {
+	private int getFirstOtherExpansion(GameType type, Expansion expansion) {
 		int first = Integer.MAX_VALUE;
-		for (Expansion other : type.getExpansions()) {
+		for (Expansion other : mPresetExpansions.get(type)) {
 			if (other != expansion)
 				first = Math.min(first, other.ordinal());
 		}
@@ -800,13 +796,13 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	}
 
 	/** @return the group of a preset that isn't a favourite: its newest expansion, e.g. Seaside for Base and Seaside */
-	private static String getMainGroup(GameType type) {
-		return Collections.max(type.getExpansions()).name();
+	private String getMainGroup(GameType type) {
+		return Collections.max(mPresetExpansions.get(type)).name();
 	}
 
 	/** @return e.g. "Reach for Tomorrow + Base" in the group Seaside, "Reach for Tomorrow · Base + Seaside" in the favourites */
 	private String getPresetLabel(GameType type, String group) {
-		ArrayList<Expansion> others = new ArrayList<Expansion>(type.getExpansions());
+		ArrayList<Expansion> others = new ArrayList<Expansion>(mPresetExpansions.get(type));
 		boolean favorites = FAVORITES.equals(group);
 		if (!favorites)
 			others.remove(Expansion.valueOf(group));

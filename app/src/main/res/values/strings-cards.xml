@@ -1265,7 +1265,7 @@
     <string name="Summon_desc">Gain an Action card costing up to $4. Set it aside. If you do, then at the start of your next turn, play it.</string>
     
 
-    <!-- Seaside, second edition: only in the glossary so far -->
+    <!-- Seaside, second edition -->
     <string name="Astrolabe_name">Astrolabe</string>
     <string name="Astrolabe_desc"></string>
     <string name="Monkey_name">Monkey</string>
@@ -1285,7 +1285,7 @@
     <string name="SeaWitch_name">Sea Witch</string>
     <string name="SeaWitch_desc">Each other player gains a Curse. At the start of your next turn, discard 2 cards after drawing.</string>
 
-    <!-- Prosperity, second edition: only in the glossary so far -->
+    <!-- Prosperity, second edition -->
     <string name="Anvil_name">Anvil</string>
     <string name="Anvil_desc">You may discard a Treasure to gain a card costing up to $4.</string>
     <string name="Clerk_name">Clerk</string>

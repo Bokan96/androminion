@@ -48,6 +48,8 @@ public enum GameType {
     ReachForTomorrow2("Reach for Tomorrow", Expansion.Seaside, Expansion.Base2E), Repetition2("Repetition", Expansion.Seaside, Expansion.Base2E), GiveAndTake2("Give and Take", Expansion.Seaside, Expansion.Base2E),
     // Intrigue 2E and Seaside
     AStarToSteerBy("A Star to Steer By", Expansion.Seaside, Expansion.Intrigue2E), ShorePatrol("Shore Patrol", Expansion.Seaside, Expansion.Intrigue2E), BridgeCrossing("Bridge Crossing", Expansion.Seaside, Expansion.Intrigue2E),
+    // Seaside 2E
+    HighSeas2("High Seas", Expansion.Seaside2E), BuriedTreasure2("Buried Treasure", Expansion.Seaside2E), ReachForTomorrow3("Reach for Tomorrow", Expansion.Seaside2E, Expansion.Base2E), Repetition3("Repetition", Expansion.Seaside2E, Expansion.Base2E), AStarToSteerBy2("A Star to Steer By", Expansion.Seaside2E, Expansion.Intrigue2E), ShorePatrol2("Shore Patrol", Expansion.Seaside2E, Expansion.Intrigue2E),
     
     // Alchemy
     // Base and Alchemy
@@ -60,6 +62,8 @@ public enum GameType {
     Servants2("Servants", Expansion.Alchemy, Expansion.Intrigue2E), SecretResearch2("Secret Research", Expansion.Alchemy, Expansion.Intrigue2E), PoolsToolsAndFools2("Pools, Tools, and Fools", Expansion.Alchemy, Expansion.Intrigue2E),
     // Seaside and Alchemy
     Forewarned("Forewarned", Expansion.Alchemy, Expansion.Seaside), GummedUp("Gummed Up", Expansion.Alchemy, Expansion.Seaside),
+    // Alchemy and Seaside 2E
+    GummedUp2("Gummed Up", Expansion.Alchemy, Expansion.Seaside2E),
 
     // Prosperity
     Beginners("Beginners", Expansion.Prosperity), FriendlyInteractive("Friendly Interactive", Expansion.Prosperity), BigActions("Big Actions", Expansion.Prosperity),
@@ -73,8 +77,12 @@ public enum GameType {
     PathsToVictory2("Paths to Victory", Expansion.Prosperity, Expansion.Intrigue2E), AllAlongTheWatchtower2("All Along the Watchtower", Expansion.Prosperity, Expansion.Intrigue2E), LuckySeven2("Lucky Seven", Expansion.Prosperity, Expansion.Intrigue2E),
     // Seaside and Prosperity
     ExplodingKingdom("Exploding Kingdom", Expansion.Prosperity, Expansion.Seaside), PirateBay("Pirate Bay", Expansion.Prosperity, Expansion.Seaside),
+    // Prosperity 2E
+    Beginners2("Beginners", Expansion.Prosperity2E), FriendlyInteractive2("Friendly Interactive", Expansion.Prosperity2E), BiggestMoney3("Biggest Money", Expansion.Prosperity2E, Expansion.Base2E), TheKingsArmy3("The King's Army", Expansion.Prosperity2E, Expansion.Base2E), PathsToVictory3("Paths to Victory", Expansion.Prosperity2E, Expansion.Intrigue2E), PirateBay2("Pirate Bay", Expansion.Prosperity2E, Expansion.Seaside2E),
     // Alchemy and Prosperity
     CountingContest("Counting Contest", Expansion.Alchemy, Expansion.Prosperity), LowerLearning("Lower Learning", Expansion.Alchemy, Expansion.Prosperity),
+    // Alchemy and Prosperity 2E
+    LowerLearning2("Lower Learning", Expansion.Alchemy, Expansion.Prosperity2E),
 
     // Cornucopia
     // Base and Cornucopia
@@ -87,6 +95,8 @@ public enum GameType {
     LastLaughs2("Last Laughs", Expansion.Cornucopia, Expansion.Intrigue2E), TheSpiceOfLife2("The Spice of Life", Expansion.Cornucopia, Expansion.Intrigue2E), SmallVictories2("Small Victories", Expansion.Cornucopia, Expansion.Intrigue2E),
     // Seaside and Cornucopia
     Collector("Collector", Expansion.Cornucopia, Expansion.Seaside), Collider("Collider", Expansion.Cornucopia, Expansion.Seaside),
+    // Cornucopia and Seaside 2E
+    Collector2("Collector", Expansion.Cornucopia, Expansion.Seaside2E),
     // Alchemy and Cornucopia
     ClownCollege("Clown College", Expansion.Cornucopia, Expansion.Alchemy), WineAndDine("Wine & Dine", Expansion.Cornucopia, Expansion.Alchemy),
     // Prosperity and Cornucopia
@@ -123,10 +133,14 @@ public enum GameType {
     Prophecy2("Prophecy", Expansion.DarkAges, Expansion.Intrigue2E), Invasion2("Invasion", Expansion.DarkAges, Expansion.Intrigue2E),
     // Dark Ages and Seaside
     WateryGraves("Watery Graves", Expansion.DarkAges, Expansion.Seaside), Peasants("Peasants", Expansion.DarkAges, Expansion.Seaside),
+    // Dark Ages and Seaside 2E
+    WateryGraves2("Watery Graves", Expansion.DarkAges, Expansion.Seaside2E),
     // Dark Ages and Alchemy
     Infestations("Infestations", Expansion.DarkAges, Expansion.Alchemy), Lamentations("Lamentations", Expansion.DarkAges, Expansion.Alchemy),
     // Dark Ages and Prosperity
     OneMansTrash("One Man's Trash", Expansion.DarkAges, Expansion.Prosperity), HonorAmongThieves("Honor Among Thieves", Expansion.DarkAges, Expansion.Prosperity),
+    // Dark Ages and Prosperity 2E
+    OneMansTrash2("One Man's Trash", Expansion.DarkAges, Expansion.Prosperity2E), HonorAmongThieves2("Honor Among Thieves", Expansion.DarkAges, Expansion.Prosperity2E),
     // Dark Ages and Cornucopia
     DarkCarnival("Dark Carnival", Expansion.DarkAges, Expansion.Cornucopia), ToTheVictor("To The Victor", Expansion.DarkAges, Expansion.Cornucopia),
     // Dark Ages and Hinterlands
@@ -143,10 +157,14 @@ public enum GameType {
     NameThatCard2("Name that Card", Expansion.Guilds, Expansion.Intrigue2E), TricksOfTheTrade2("Tricks of the Trade", Expansion.Guilds, Expansion.Intrigue2E), DecisionsDecisions2("Decisions, Decisions", Expansion.Guilds, Expansion.Intrigue2E),
     // Seaside and Guilds
     GhostsAndTaxes("Ghosts & Taxes", Expansion.Guilds, Expansion.Seaside), IslandBuilder("Island Builder", Expansion.Guilds, Expansion.Seaside),
+    // Guilds and Seaside 2E
+    IslandBuilder2("Island Builder", Expansion.Guilds, Expansion.Seaside2E),
     // Alchemy and Guilds
     Illuminati("Illuminati", Expansion.Guilds, Expansion.Alchemy), TonicsAndToxins("Tonics & Toxins", Expansion.Guilds, Expansion.Alchemy),
     // Prosperity and Guilds
     Quarrymen("Quarrymen", Expansion.Guilds, Expansion.Prosperity), MetalAndMeat("Metal & Meat", Expansion.Guilds, Expansion.Prosperity), PennyPinching("Penny Pinching", Expansion.Guilds, Expansion.Prosperity),
+    // Guilds and Prosperity 2E
+    Quarrymen2("Quarrymen", Expansion.Guilds, Expansion.Prosperity2E),
     // Guilds and Cornucopia
     Misfortune("Misfortune", Expansion.Guilds, Expansion.Cornucopia), BakingContest("Baking Contest", Expansion.Guilds, Expansion.Cornucopia),
     // Hinterlands and Guilds
@@ -166,10 +184,14 @@ public enum GameType {
     RoyaltyFactory2("Royalty Factory", Expansion.Adventures, Expansion.Intrigue2E), MastersOfFinance2("Masters of Finance", Expansion.Adventures, Expansion.Intrigue2E),
     // Adventures and Seaside
     PrinceOfOrange("Prince of Orange", Expansion.Adventures, Expansion.Seaside), GiftsAndMathoms("Gifts and Mathoms", Expansion.Adventures, Expansion.Seaside),
+    // Adventures and Seaside 2E
+    PrinceOfOrange2("Prince of Orange", Expansion.Adventures, Expansion.Seaside2E), GiftsAndMathoms2("Gifts and Mathoms", Expansion.Adventures, Expansion.Seaside2E),
     // Adventures and Alchemy
     HastePotion("Haste Potion", Expansion.Adventures, Expansion.Alchemy), Cursecatchers("Cursecatchers", Expansion.Adventures, Expansion.Alchemy),
     // Adventures and Prosperity
     LastWillAndMonument("Last Will and Monument", Expansion.Adventures, Expansion.Prosperity), ThinkBig("Think Big", Expansion.Adventures, Expansion.Prosperity),
+    // Adventures and Prosperity 2E
+    LastWillAndMonument2("Last Will and Monument", Expansion.Adventures, Expansion.Prosperity2E), ThinkBig2("Think Big", Expansion.Adventures, Expansion.Prosperity2E),
     // Adventures and Cornucopia
     TheHerosReturn("The Hero's Return", Expansion.Adventures, Expansion.Cornucopia), SeacraftAndWitchcraft("Seacraft and Witchcraft", Expansion.Adventures, Expansion.Cornucopia),
     // Adventures and Hinterlands
@@ -191,10 +213,14 @@ public enum GameType {
     DeliciousTorture2("Delicious Torture", Expansion.Empires, Expansion.Intrigue2E), BuddySystem2("Buddy System", Expansion.Empires, Expansion.Intrigue2E),
     // Empires and Seaside
     BoxedIn("Boxed In", Expansion.Empires, Expansion.Seaside), KingOfTheSea("King of the Sea", Expansion.Empires, Expansion.Seaside),
+    // Empires and Seaside 2E
+    KingOfTheSea2("King of the Sea", Expansion.Empires, Expansion.Seaside2E),
     // Empires and Alchemy
     Collectors("Collectors", Expansion.Empires, Expansion.Alchemy),
     // Empires and Prosperity
     BigTime("Big Time", Expansion.Empires, Expansion.Prosperity), GildedGates("Gilded Gates", Expansion.Empires, Expansion.Prosperity),
+    // Empires and Prosperity 2E
+    BigTime2("Big Time", Expansion.Empires, Expansion.Prosperity2E), GildedGates2("Gilded Gates", Expansion.Empires, Expansion.Prosperity2E),
     // Empires and Cornucopia
     Zookeepers("Zookeepers", Expansion.Empires, Expansion.Cornucopia),
     // Empires and Hinterlands
@@ -214,10 +240,14 @@ public enum GameType {
     ShadowyFigures("Shadowy Figures", Expansion.Nocturne, Expansion.Intrigue2E), ImpendingDoom("Impending Doom", Expansion.Nocturne, Expansion.Intrigue2E),
     // Nocturne and Seaside
     TheNewBlack("The New Black", Expansion.Nocturne, Expansion.Seaside), ForbiddenIsle("Forbidden Isle", Expansion.Nocturne, Expansion.Seaside),
+    // Nocturne and Seaside 2E
+    TheNewBlack2("The New Black", Expansion.Nocturne, Expansion.Seaside2E), ForbiddenIsle2("Forbidden Isle", Expansion.Nocturne, Expansion.Seaside2E),
     // Nocturne and Alchemy
     NightmareFuel("Nightmare Fuel", Expansion.Nocturne, Expansion.Alchemy),
     // Nocturne and Prosperity
     TreasuresOfTheNight("Treasures of the Night", Expansion.Nocturne, Expansion.Prosperity), DayAtTheRaces("Day at the Races", Expansion.Nocturne, Expansion.Prosperity),
+    // Nocturne and Prosperity 2E
+    TreasuresOfTheNight2("Treasures of the Night", Expansion.Nocturne, Expansion.Prosperity2E), DayAtTheRaces2("Day at the Races", Expansion.Nocturne, Expansion.Prosperity2E),
     // Nocturne and Cornucopia and Guilds
     TheEndlessFair("The Endless Fair", Expansion.Nocturne, Expansion.Cornucopia, Expansion.Guilds), HappyChaos("Happy Chaos", Expansion.Nocturne, Expansion.Cornucopia, Expansion.Guilds),
     // Nocturne and Hinterlands
@@ -237,10 +267,14 @@ public enum GameType {
     MementoMori("Memento Mori", Expansion.Renaissance, Expansion.Intrigue2E), ClockworkCourt("Clockwork Court", Expansion.Renaissance, Expansion.Intrigue2E),
     // Renaissance and Seaside
     FreeShipping("Free Shipping", Expansion.Renaissance, Expansion.Seaside), DiggingForTreasure("Digging for Treasure", Expansion.Renaissance, Expansion.Seaside),
+    // Renaissance and Seaside 2E
+    FreeShipping2("Free Shipping", Expansion.Renaissance, Expansion.Seaside2E), DiggingForTreasure2("Digging for Treasure", Expansion.Renaissance, Expansion.Seaside2E),
     // Renaissance and Alchemy
     PeekABoo("Peek-a-boo", Expansion.Renaissance, Expansion.Alchemy),
     // Renaissance and Prosperity
     DreamersOfDreams("Dreamers of Dreams", Expansion.Renaissance, Expansion.Prosperity), MoversAndShakers("Movers and Shakers", Expansion.Renaissance, Expansion.Prosperity),
+    // Renaissance and Prosperity 2E
+    DreamersOfDreams2("Dreamers of Dreams", Expansion.Renaissance, Expansion.Prosperity2E), MoversAndShakers2("Movers and Shakers", Expansion.Renaissance, Expansion.Prosperity2E),
     // Renaissance and Cornucopia and Guilds
     ComboCorner("Combo Corner", Expansion.Renaissance, Expansion.Cornucopia, Expansion.Guilds), FillingTheCoffers("Filling the Coffers", Expansion.Renaissance, Expansion.Cornucopia, Expansion.Guilds),
     // Renaissance and Hinterlands
@@ -262,10 +296,14 @@ public enum GameType {
     DogAndPonyShow("Dog & Pony Show", Expansion.Menagerie, Expansion.Intrigue2E), Explosions("Explosions", Expansion.Menagerie, Expansion.Intrigue2E),
     // Menagerie and Seaside
     Innsmouth("Innsmouth", Expansion.Menagerie, Expansion.Seaside), Ruritania("Ruritania", Expansion.Menagerie, Expansion.Seaside),
+    // Menagerie and Seaside 2E
+    Innsmouth2("Innsmouth", Expansion.Menagerie, Expansion.Seaside2E), Ruritania2("Ruritania", Expansion.Menagerie, Expansion.Seaside2E),
     // Menagerie and Alchemy
     ClassOf20("Class of '20", Expansion.Menagerie, Expansion.Alchemy),
     // Menagerie and Prosperity
     LimitedTimeOffer("Limited Time Offer", Expansion.Menagerie, Expansion.Prosperity), BirthOfANation("Birth of a Nation", Expansion.Menagerie, Expansion.Prosperity),
+    // Menagerie and Prosperity 2E
+    LimitedTimeOffer2("Limited Time Offer", Expansion.Menagerie, Expansion.Prosperity2E), OtterChaos("Otter Chaos", Expansion.Menagerie, Expansion.Prosperity2E),
     // Menagerie and Cornucopia and Guilds
     LivingInExile("Living in Exile", Expansion.Menagerie, Expansion.Cornucopia, Expansion.Guilds), ThrillOfTheHunt("Thrill of the Hunt", Expansion.Menagerie, Expansion.Cornucopia, Expansion.Guilds),
     // Menagerie and Hinterlands
@@ -298,6 +336,11 @@ public enum GameType {
         return name;
     }
     
+    /** @return the name in the enumeration without the number at its end, which versions with other editions' cards have */
+    public String getNameOfAllVersions() {
+        return name().replaceFirst("[23]$", "");
+    }
+
     public List<Expansion> getExpansions() {
     	return expansions;
     }

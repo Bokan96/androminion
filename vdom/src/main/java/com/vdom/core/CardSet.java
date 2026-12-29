@@ -786,6 +786,13 @@ public class CardSet {
 		// Seaside & Intrigue 2E
 		CardSetMap.put(GameType.AStarToSteerBy, new CardSet(new Card[]{Cards.secretPassage, Cards.diplomat, Cards.swindler, Cards.wishingWell, Cards.courtier, Cards.lookout, Cards.treasureMap, Cards.ghostShip, Cards.haven, Cards.outpost}));
 		CardSetMap.put(GameType.ShorePatrol, new CardSet(new Card[]{Cards.patrol, Cards.replace, Cards.shantyTown, Cards.tradingPost, Cards.pawn, Cards.island, Cards.wharf, Cards.cutpurse, Cards.lighthouse, Cards.warehouse}));
+		// Seaside 2E
+		CardSetMap.put(GameType.HighSeas2, new CardSet(new Card[]{Cards.bazaar, Cards.blockade, Cards.caravan, Cards.corsair, Cards.haven, Cards.island, Cards.lookout, Cards.pirate, Cards.warehouse, Cards.wharf}));
+		CardSetMap.put(GameType.BuriedTreasure2, new CardSet(new Card[]{Cards.astrolabe, Cards.cutpurse, Cards.fishingVillage, Cards.lighthouse, Cards.monkey, Cards.outpost, Cards.sailor, Cards.seaChart, Cards.tactician, Cards.treasureMap}));
+		CardSetMap.put(GameType.ReachForTomorrow3, new CardSet(new Card[]{Cards.artisan, Cards.cellar, Cards.councilRoom, Cards.cutpurse, Cards.lookout, Cards.monkey, Cards.seaWitch, Cards.treasureMap, Cards.vassal, Cards.village}));
+		CardSetMap.put(GameType.Repetition3, new CardSet(new Card[]{Cards.caravan, Cards.festival, Cards.harbinger, Cards.militia, Cards.outpost, Cards.pirate, Cards.remodel, Cards.seaChart, Cards.treasury, Cards.workshop}));
+		CardSetMap.put(GameType.AStarToSteerBy2, new CardSet(new Card[]{Cards.bazaar, Cards.courtier, Cards.diplomat, Cards.lookout, Cards.monkey, Cards.secretPassage, Cards.swindler, Cards.tidePools, Cards.treasureMap, Cards.wishingWell}));
+		CardSetMap.put(GameType.ShorePatrol2, new CardSet(new Card[]{Cards.cutpurse, Cards.island, Cards.lighthouse, Cards.patrol, Cards.pawn, Cards.replace, Cards.seaChart, Cards.shantyTown, Cards.tradingPost, Cards.warehouse}));
 		CardSetMap.put(GameType.BridgeCrossing, new CardSet(new Card[]{Cards.lurker, Cards.nobles, Cards.duke, Cards.conspirator, Cards.bridge, Cards.salvager, Cards.embargo, Cards.smugglers, Cards.nativeVillage, Cards.treasury}));
 		
 		// Alchemy
@@ -808,6 +815,8 @@ public class CardSet {
 		// Alchemy & Seaside
 		CardSetMap.put(GameType.Forewarned, new CardSet(new Card[] { Cards.apothecary, Cards.golem, Cards.possession, Cards.scryingPool, Cards.transmute, Cards.cutpurse, Cards.embargo, Cards.ghostShip, Cards.nativeVillage, Cards.treasureMap }));
 		CardSetMap.put(GameType.GummedUp, new CardSet(new Card[] { Cards.apprentice, Cards.familiar, Cards.herbalist, Cards.philosophersStone, Cards.vineyard, Cards.ambassador, Cards.haven, Cards.seaHag, Cards.smugglers, Cards.warehouse }));
+		// Alchemy and Seaside 2E
+		CardSetMap.put(GameType.GummedUp2, new CardSet(new Card[]{Cards.apprentice, Cards.familiar, Cards.haven, Cards.herbalist, Cards.philosophersStone, Cards.sailor, Cards.seaChart, Cards.seaWitch, Cards.vineyard, Cards.warehouse}));
 				
 		// Prosperity		
 		CardSetMap.put(GameType.Beginners, new CardSet(new Card[]{Cards.bank, Cards.countingHouse, Cards.expand, Cards.goons, Cards.monument, Cards.rabble, Cards.royalSeal, Cards.venture, Cards.watchTower, Cards.workersVillage}, null, UseOptionalCards.Use));
@@ -832,9 +841,18 @@ public class CardSet {
 		// Prosperity & Seaside
 		CardSetMap.put(GameType.ExplodingKingdom, new CardSet(new Card[]{Cards.bishop, Cards.city, Cards.grandMarket, Cards.kingsCourt, Cards.quarry, Cards.fishingVillage, Cards.lookout, Cards.outpost, Cards.tactician, Cards.wharf}, null, UseOptionalCards.Use));
 		CardSetMap.put(GameType.PirateBay, new CardSet(new Card[]{Cards.expand, Cards.hoard, Cards.mint, Cards.tradeRoute, Cards.watchTower, Cards.bazaar, Cards.lighthouse, Cards.pirateShip, Cards.smugglers, Cards.warehouse}, null, UseOptionalCards.Use));
+		// Prosperity 2E
+		CardSetMap.put(GameType.Beginners2, new CardSet(new Card[]{Cards.bank, Cards.clerk, Cards.crystalBall, Cards.expand, Cards.magnate, Cards.monument, Cards.rabble, Cards.tiara, Cards.watchTower, Cards.workersVillage}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.FriendlyInteractive2, new CardSet(new Card[]{Cards.bishop, Cards.city, Cards.collection, Cards.forge, Cards.hoard, Cards.peddler, Cards.tiara, Cards.vault, Cards.warChest, Cards.workersVillage}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.BiggestMoney3, new CardSet(new Card[]{Cards.artisan, Cards.bank, Cards.crystalBall, Cards.grandMarket, Cards.harbinger, Cards.laboratory, Cards.mine, Cards.mint, Cards.moneyLender, Cards.tiara}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.TheKingsArmy3, new CardSet(new Card[]{Cards.bureaucrat, Cards.collection, Cards.councilRoom, Cards.expand, Cards.kingsCourt, Cards.merchant, Cards.moat, Cards.rabble, Cards.vault, Cards.village}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.PathsToVictory3, new CardSet(new Card[]{Cards.baron, Cards.bishop, Cards.collection, Cards.harem, Cards.magnate, Cards.monument, Cards.pawn, Cards.peddler, Cards.shantyTown, Cards.upgrade}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.PirateBay2, new CardSet(new Card[]{Cards.astrolabe, Cards.corsair, Cards.charlatan, Cards.hoard, Cards.investment, Cards.magnate, Cards.mint, Cards.monkey, Cards.nativeVillage, Cards.treasury}, null, UseOptionalCards.Use));
 		// Prosperity & Alchemy
 		CardSetMap.put(GameType.CountingContest, new CardSet(new Card[]{Cards.bank, Cards.countingHouse, Cards.hoard, Cards.goons, Cards.rabble, Cards.quarry, Cards.philosophersStone, Cards.golem, Cards.herbalist, Cards.apothecary}, null, UseOptionalCards.Use));
 		CardSetMap.put(GameType.LowerLearning, new CardSet(new Card[]{Cards.talisman, Cards.mint, Cards.bishop, Cards.workersVillage, Cards.peddler, Cards.vault, Cards.familiar, Cards.apprentice, Cards.university, Cards.vineyard}, null, UseOptionalCards.Use));
+		// Alchemy and Prosperity 2E
+		CardSetMap.put(GameType.LowerLearning2, new CardSet(new Card[]{Cards.apprentice, Cards.anvil, Cards.bishop, Cards.charlatan, Cards.familiar, Cards.mint, Cards.peddler, Cards.university, Cards.vault, Cards.workersVillage}, null, UseOptionalCards.Use));
 
 		// Cornucopia & Base
 		CardSetMap.put(GameType.BountyOfTheHunt, new CardSet(new Card[]{Cards.harvest, Cards.hornOfPlenty, Cards.huntingParty, Cards.menagerie, Cards.tournament, Cards.cellar, Cards.festival, Cards.militia, Cards.moneyLender, Cards.smithy}));
@@ -854,6 +872,8 @@ public class CardSet {
 		CardSetMap.put(GameType.SmallVictories2, new CardSet(new Card[]{Cards.conspirator, Cards.duke, Cards.harem, Cards.pawn, Cards.secretPassage, Cards.fortuneTeller, Cards.hamlet, Cards.huntingParty, Cards.remake, Cards.tournament}));
 		// Cornucopia & Seaside
 		CardSetMap.put(GameType.Collector, new CardSet(new Card[]{Cards.fairgrounds, Cards.farmingVillage, Cards.fortuneTeller, Cards.harvest, Cards.huntingParty, Cards.embargo, Cards.fishingVillage, Cards.merchantShip, Cards.navigator, Cards.smugglers}));
+		// Cornucopia and Seaside 2E
+		CardSetMap.put(GameType.Collector2, new CardSet(new Card[]{Cards.blockade, Cards.fairgrounds, Cards.farmingVillage, Cards.fishingVillage, Cards.fortuneTeller, Cards.harvest, Cards.huntingParty, Cards.merchantShip, Cards.smugglers, Cards.tidePools}));
 		CardSetMap.put(GameType.Collider, new CardSet(new Card[]{Cards.menagerie, Cards.hornOfPlenty, Cards.horseTraders, Cards.jester, Cards.tournament, Cards.lighthouse, Cards.salvager, Cards.treasureMap, Cards.treasury, Cards.warehouse}));
 		// Cornucopia & Alchemy
 		CardSetMap.put(GameType.ClownCollege, new CardSet(new Card[]{Cards.jester, Cards.remake, Cards.harvest, Cards.horseTraders, Cards.menagerie, Cards.university, Cards.golem, Cards.alchemist, Cards.philosophersStone, Cards.familiar}));
@@ -908,6 +928,8 @@ public class CardSet {
 		CardSetMap.put(GameType.Invasion2, new CardSet(new Card[]{Cards.diplomat, Cards.harem, Cards.swindler, Cards.torturer, Cards.upgrade, Cards.beggar, Cards.marauder, Cards.rogue, Cards.squire, Cards.urchin}));
 		// Dark Ages and Seaside
 		CardSetMap.put(GameType.WateryGraves, new CardSet(new Card[]{Cards.count, Cards.graverobber, Cards.hermit, Cards.scavenger, Cards.urchin, Cards.nativeVillage, Cards.pirateShip, Cards.salvager, Cards.treasureMap, Cards.treasury}, null, UseOptionalCards.DontUse, UseOptionalCards.Use));
+		// Dark Ages and Seaside 2E
+		CardSetMap.put(GameType.WateryGraves2, new CardSet(new Card[]{Cards.count, Cards.corsair, Cards.graverobber, Cards.hermit, Cards.nativeVillage, Cards.rats, Cards.salvager, Cards.scavenger, Cards.treasureMap, Cards.treasury}, null, UseOptionalCards.DontUse, UseOptionalCards.Use));
 		CardSetMap.put(GameType.Peasants, new CardSet(new Card[]{Cards.deathCart, Cards.feodum, Cards.poorHouse, Cards.urchin, Cards.vagrant, Cards.fishingVillage, Cards.haven, Cards.island, Cards.lookout, Cards.warehouse}, null, UseOptionalCards.DontUse, UseOptionalCards.Use));
 		// Dark Ages and Alchemy
 		CardSetMap.put(GameType.Infestations, new CardSet(new Card[]{Cards.armory, Cards.cultist, Cards.feodum, Cards.marketSquare, Cards.rats, Cards.wanderingMinstrel, Cards.apprentice, Cards.scryingPool, Cards.transmute, Cards.vineyard}));
@@ -915,6 +937,9 @@ public class CardSet {
 		// Dark Ages and Prosperity
 		CardSetMap.put(GameType.OneMansTrash, new CardSet(new Card[]{Cards.counterfeit, Cards.forager, Cards.graverobber, Cards.marketSquare, Cards.rogue, Cards.city, Cards.grandMarket, Cards.monument, Cards.talisman, Cards.venture}, null, UseOptionalCards.Use, UseOptionalCards.Use));
 		CardSetMap.put(GameType.HonorAmongThieves, new CardSet(new Card[]{Cards.banditCamp, Cards.procession, Cards.rebuild, Cards.rogue, Cards.squire, Cards.forge, Cards.hoard, Cards.peddler, Cards.quarry, Cards.watchTower}, null, UseOptionalCards.Use, UseOptionalCards.Use));
+		// Dark Ages and Prosperity 2E
+		CardSetMap.put(GameType.OneMansTrash2, new CardSet(new Card[]{Cards.anvil, Cards.city, Cards.counterfeit, Cards.crystalBall, Cards.forager, Cards.magnate, Cards.marketSquare, Cards.pillage, Cards.squire, Cards.warChest}, null, UseOptionalCards.Use, UseOptionalCards.Use));
+		CardSetMap.put(GameType.HonorAmongThieves2, new CardSet(new Card[]{Cards.banditCamp, Cards.collection, Cards.forge, Cards.hoard, Cards.marauder, Cards.procession, Cards.quarry, Cards.rogue, Cards.squire, Cards.watchTower}, null, UseOptionalCards.Use, UseOptionalCards.Use));
 		// Dark Ages and Cornucopia
 		CardSetMap.put(GameType.DarkCarnival, new CardSet(new Card[]{Cards.bandOfMisfits, Cards.cultist, Cards.fortress, Cards.hermit, Cards.junkDealer, Cards.virtualKnight, Cards.fairgrounds, Cards.hamlet, Cards.hornOfPlenty, Cards.menagerie}, null, UseOptionalCards.DontUse, UseOptionalCards.Use));
 		CardSetMap.put(GameType.ToTheVictor, new CardSet(new Card[]{Cards.banditCamp, Cards.counterfeit, Cards.deathCart, Cards.marauder, Cards.pillage, Cards.sage, Cards.harvest, Cards.huntingParty, Cards.remake, Cards.tournament}, null, UseOptionalCards.DontUse, UseOptionalCards.Use));
@@ -942,11 +967,15 @@ public class CardSet {
 		// Guilds and Seaside
 		CardSetMap.put(GameType.GhostsAndTaxes, new CardSet(new Card[]{Cards.butcher, Cards.candlestickMaker, Cards.herald, Cards.soothsayer, Cards.taxman, Cards.cutpurse, Cards.ghostShip, Cards.haven, Cards.outpost, Cards.smugglers}));
 		CardSetMap.put(GameType.IslandBuilder, new CardSet(new Card[]{Cards.baker, Cards.doctor, Cards.merchantGuild, Cards.plaza, Cards.stonemason, Cards.island, Cards.nativeVillage, Cards.salvager, Cards.tactician, Cards.treasury}));
+		// Guilds and Seaside 2E
+		CardSetMap.put(GameType.IslandBuilder2, new CardSet(new Card[]{Cards.advisor, Cards.baker, Cards.island, Cards.merchantGuild, Cards.nativeVillage, Cards.plaza, Cards.salvager, Cards.seaChart, Cards.stonemason, Cards.treasury}));
 		// Guilds and Alchemy
 		CardSetMap.put(GameType.Illuminati, new CardSet(new Card[]{Cards.butcher, Cards.herald, Cards.masterpiece, Cards.merchantGuild, Cards.stonemason, Cards.apprentice, Cards.golem, Cards.philosophersStone, Cards.scryingPool, Cards.university}));
 		CardSetMap.put(GameType.TonicsAndToxins, new CardSet(new Card[]{Cards.baker, Cards.candlestickMaker, Cards.doctor, Cards.plaza, Cards.soothsayer, Cards.alchemist, Cards.familiar, Cards.herbalist, Cards.transmute, Cards.vineyard}));
 		// Guilds and Prosperity
 		CardSetMap.put(GameType.Quarrymen, new CardSet(new Card[]{Cards.baker, Cards.merchantGuild, Cards.soothsayer, Cards.stonemason, Cards.taxman, Cards.mountebank, Cards.city, Cards.expand, Cards.grandMarket, Cards.quarry}, null, UseOptionalCards.Use));
+		// Guilds and Prosperity 2E
+		CardSetMap.put(GameType.Quarrymen2, new CardSet(new Card[]{Cards.baker, Cards.butcher, Cards.candlestickMaker, Cards.charlatan, Cards.city, Cards.expand, Cards.grandMarket, Cards.merchantGuild, Cards.quarry, Cards.soothsayer}, null, UseOptionalCards.Use));
 		CardSetMap.put(GameType.MetalAndMeat, new CardSet(new Card[]{Cards.butcher, Cards.candlestickMaker, Cards.plaza, Cards.stonemason, Cards.taxman, Cards.forge, Cards.kingsCourt, Cards.monument, Cards.venture, Cards.watchTower}, null, UseOptionalCards.Use));
 		CardSetMap.put(GameType.PennyPinching, new CardSet(new Card[]{Cards.advisor, Cards.doctor, Cards.herald, Cards.journeyman, Cards.merchantGuild, Cards.bank, Cards.countingHouse, Cards.goons, Cards.peddler, Cards.royalSeal}, null, UseOptionalCards.Use));
 		// Guilds and Cornucopia
@@ -977,12 +1006,18 @@ public class CardSet {
 		// Adventures and Seaside
 		CardSetMap.put(GameType.PrinceOfOrange, new CardSet(new Card[] { Cards.amulet, Cards.dungeon, Cards.hauntedWoods, Cards.page, Cards.swampHag, Cards.caravan, Cards.fishingVillage, Cards.merchantShip, Cards.tactician, Cards.treasureMap, Cards.mission}));
 		CardSetMap.put(GameType.GiftsAndMathoms, new CardSet(new Card[] { Cards.bridgeTroll, Cards.caravanGuard, Cards.hireling, Cards.lostCity, Cards.messenger, Cards.ambassador, Cards.embargo, Cards.haven, Cards.salvager, Cards.smugglers, Cards.expedition, Cards.quest}));
+		// Adventures and Seaside 2E
+		CardSetMap.put(GameType.PrinceOfOrange2, new CardSet(new Card[]{Cards.amulet, Cards.astrolabe, Cards.caravan, Cards.dungeon, Cards.fishingVillage, Cards.hauntedWoods, Cards.merchantShip, Cards.page, Cards.sailor, Cards.swampHag, Cards.mission}));
+		CardSetMap.put(GameType.GiftsAndMathoms2, new CardSet(new Card[]{Cards.blockade, Cards.bridgeTroll, Cards.caravanGuard, Cards.haven, Cards.hireling, Cards.lostCity, Cards.messenger, Cards.sailor, Cards.salvager, Cards.smugglers, Cards.expedition, Cards.quest}));
 		// Adventures and Alchemy
 		CardSetMap.put(GameType.HastePotion, new CardSet(new Card[] { Cards.magpie, Cards.messenger, Cards.port, Cards.royalCarriage, Cards.treasureTrove, Cards.apprentice, Cards.scryingPool, Cards.transmute, Cards.university, Cards.vineyard, Cards.potion, Cards.plan}));
 		CardSetMap.put(GameType.Cursecatchers, new CardSet(new Card[] { Cards.amulet, Cards.bridgeTroll, Cards.caravanGuard, Cards.peasant, Cards.ratcatcher, Cards.apothecary, Cards.familiar, Cards.golem, Cards.herbalist, Cards.philosophersStone, Cards.potion, Cards.save, Cards.trade}));
 		// Adventures and Prosperity
 		CardSetMap.put(GameType.LastWillAndMonument, new CardSet(new Card[] { Cards.coinOfTheRealm, Cards.dungeon, Cards.messenger, Cards.relic, Cards.treasureTrove, Cards.bishop, Cards.countingHouse, Cards.monument, Cards.rabble, Cards.vault, Cards.inheritance}, null, UseOptionalCards.Use));
 		CardSetMap.put(GameType.ThinkBig, new CardSet(new Card[] { Cards.distantLands, Cards.giant, Cards.hireling, Cards.miser, Cards.storyteller, Cards.contraband, Cards.expand, Cards.hoard, Cards.kingsCourt, Cards.peddler, Cards.ball, Cards.ferry}, null, UseOptionalCards.Use));
+		// Adventures and Prosperity 2E
+		CardSetMap.put(GameType.LastWillAndMonument2, new CardSet(new Card[]{Cards.bishop, Cards.coinOfTheRealm, Cards.collection, Cards.dungeon, Cards.magnate, Cards.messenger, Cards.monument, Cards.relic, Cards.treasureTrove, Cards.vault, Cards.inheritance}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.ThinkBig2, new CardSet(new Card[]{Cards.distantLands, Cards.expand, Cards.giant, Cards.hireling, Cards.hoard, Cards.kingsCourt, Cards.miser, Cards.peddler, Cards.storyteller, Cards.warChest, Cards.ball, Cards.ferry}, null, UseOptionalCards.Use));
 		// Adventures and Cornucopia
 		CardSetMap.put(GameType.TheHerosReturn, new CardSet(new Card[] { Cards.artificer, Cards.miser, Cards.page, Cards.ranger, Cards.relic, Cards.fairgrounds, Cards.farmingVillage, Cards.horseTraders, Cards.jester, Cards.menagerie}));
 		CardSetMap.put(GameType.SeacraftAndWitchcraft, new CardSet(new Card[] { Cards.peasant, Cards.storyteller, Cards.swampHag, Cards.transmogrify, Cards.wineMerchant, Cards.fortuneTeller, Cards.hamlet, Cards.hornOfPlenty, Cards.tournament, Cards.youngWitch, Cards.ferry, Cards.seaway}, Cards.guide));
@@ -1014,11 +1049,16 @@ public class CardSet {
 		// Empires and Seaside
 		CardSetMap.put(GameType.BoxedIn, new CardSet(new Card[] { Cards.virtualCastle, Cards.chariotRace, Cards.virtualEncampmentPlunder, Cards.enchantress, Cards.virtualGladiatorFortune, Cards.salvager, Cards.smugglers, Cards.tactician, Cards.warehouse, Cards.wharf, Cards.wall, Cards.tax}));
 		CardSetMap.put(GameType.KingOfTheSea, new CardSet(new Card[] { Cards.archive, Cards.farmersMarket, Cards.overlord, Cards.temple, Cards.wildHunt, Cards.explorer, Cards.haven, Cards.nativeVillage, Cards.pirateShip, Cards.seaHag, Cards.delve, Cards.fountain}));
+		// Empires and Seaside 2E
+		CardSetMap.put(GameType.KingOfTheSea2, new CardSet(new Card[]{Cards.archive, Cards.corsair, Cards.farmersMarket, Cards.haven, Cards.nativeVillage, Cards.overlord, Cards.pirate, Cards.seaWitch, Cards.temple, Cards.wildHunt, Cards.delve, Cards.fountain}));
 		// Empires and Alchemy
 		CardSetMap.put(GameType.Collectors, new CardSet(new Card[] { Cards.cityQuarter, Cards.crown, Cards.virtualEncampmentPlunder, Cards.enchantress, Cards.farmersMarket, Cards.apothecary, Cards.apprentice, Cards.herbalist, Cards.transmute, Cards.university, Cards.colonnade, Cards.museum}));
 		// Empires and Prosperity
 		CardSetMap.put(GameType.BigTime, new CardSet(new Card[] { Cards.capital, Cards.virtualGladiatorFortune, Cards.virtualPatricianEmporium, Cards.royalBlacksmith, Cards.villa, Cards.bank, Cards.forge, Cards.grandMarket, Cards.loan, Cards.royalSeal, Cards.dominate, Cards.obelisk}, null,UseOptionalCards.Use, UseOptionalCards.DontUse));
 		CardSetMap.put(GameType.GildedGates, new CardSet(new Card[] { Cards.chariotRace, Cards.cityQuarter, Cards.virtualEncampmentPlunder, Cards.groundskeeper, Cards.wildHunt, Cards.bishop, Cards.monument, Cards.mint, Cards.peddler, Cards.talisman, Cards.basilica, Cards.palace}, null,UseOptionalCards.Use, UseOptionalCards.DontUse));
+		// Empires and Prosperity 2E
+		CardSetMap.put(GameType.BigTime2, new CardSet(new Card[]{Cards.bank, Cards.capital, Cards.forge, Cards.virtualGladiatorFortune, Cards.grandMarket, Cards.investment, Cards.virtualPatricianEmporium, Cards.royalBlacksmith, Cards.tiara, Cards.villa, Cards.dominate, Cards.obelisk}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.GildedGates2, new CardSet(new Card[]{Cards.anvil, Cards.chariotRace, Cards.cityQuarter, Cards.collection, Cards.virtualEncampmentPlunder, Cards.groundskeeper, Cards.mint, Cards.peddler, Cards.warChest, Cards.wildHunt, Cards.basilica, Cards.palace}, null, UseOptionalCards.Use));
 		// Empires and Cornucopia
 		CardSetMap.put(GameType.Zookeepers, new CardSet(new Card[] { Cards.overlord, Cards.sacrifice, Cards.virtualSettlersBustlingVillage, Cards.villa, Cards.wildHunt, Cards.fairgrounds, Cards.horseTraders, Cards.menagerie, Cards.jester, Cards.tournament, Cards.annex, Cards.colonnade}));
 		CardSetMap.put(GameType.CashFlow, new CardSet(new Card[] { Cards.virtualCastle, Cards.cityQuarter, Cards.engineer, Cards.virtualGladiatorFortune, Cards.royalBlacksmith, Cards.baker, Cards.butcher, Cards.doctor, Cards.herald, Cards.soothsayer, Cards.baths, Cards.mountainPass}));
@@ -1045,11 +1085,17 @@ public class CardSet {
 		// Nocturne and Seaside
 		CardSetMap.put(GameType.TheNewBlack, new CardSet(new Card[] { Cards.cobbler, Cards.denOfSin, Cards.ghostTown, Cards.raider, Cards.secretCave, Cards.caravan, Cards.haven, Cards.merchantShip, Cards.outpost, Cards.tactician}));
 		CardSetMap.put(GameType.ForbiddenIsle, new CardSet(new Card[] { Cards.blessedVillage, Cards.cemetery, Cards.idol, Cards.tracker, Cards.tragicHero, Cards.fishingVillage, Cards.ghostShip, Cards.lookout, Cards.salvager, Cards.treasureMap}));
+		// Nocturne and Seaside 2E
+		CardSetMap.put(GameType.TheNewBlack2, new CardSet(new Card[]{Cards.caravan, Cards.cobbler, Cards.corsair, Cards.denOfSin, Cards.ghostTown, Cards.merchantShip, Cards.raider, Cards.sailor, Cards.secretCave, Cards.tactician}));
+		CardSetMap.put(GameType.ForbiddenIsle2, new CardSet(new Card[]{Cards.bazaar, Cards.blessedVillage, Cards.cemetery, Cards.idol, Cards.monkey, Cards.pirate, Cards.salvager, Cards.tracker, Cards.tragicHero, Cards.tidePools}));
 		// Nocturne and Alchemy
 		CardSetMap.put(GameType.NightmareFuel, new CardSet(new Card[] { Cards.bard, Cards.blessedVillage, Cards.cemetery, Cards.sacredGrove, Cards.skulk, Cards.tracker, Cards.alchemist, Cards.apprentice, Cards.transmute, Cards.vineyard}));
 		// Nocturne and Prosperity
 		CardSetMap.put(GameType.TreasuresOfTheNight, new CardSet(new Card[] { Cards.crypt, Cards.guardian, Cards.nightWatchman, Cards.raider, Cards.vampire, Cards.bank, Cards.contraband, Cards.loan, Cards.royalSeal, Cards.venture}));
 		CardSetMap.put(GameType.DayAtTheRaces, new CardSet(new Card[] { Cards.blessedVillage, Cards.cemetery, Cards.druid, Cards.tormentor, Cards.tragicHero, Cards.bishop, Cards.peddler, Cards.talisman, Cards.tradeRoute, Cards.watchTower}, null, UseOptionalCards.Random, UseOptionalCards.DontUse, new Card[] { Cards.theSwampsGift, Cards.theRiversGift, Cards.theForestsGift }));
+		// Nocturne and Prosperity 2E
+		CardSetMap.put(GameType.TreasuresOfTheNight2, new CardSet(new Card[]{Cards.charlatan, Cards.crypt, Cards.crystalBall, Cards.guardian, Cards.investment, Cards.nightWatchman, Cards.raider, Cards.tiara, Cards.vampire, Cards.warChest}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.DayAtTheRaces2, new CardSet(new Card[]{Cards.anvil, Cards.bishop, Cards.blessedVillage, Cards.cemetery, Cards.clerk, Cards.druid, Cards.peddler, Cards.tormentor, Cards.tragicHero, Cards.watchTower}, null, UseOptionalCards.Use, UseOptionalCards.DontUse, new Card[]{Cards.theSwampsGift, Cards.theRiversGift, Cards.theForestsGift}));
 		// Nocturne and Cornucopia and Guilds
 		CardSetMap.put(GameType.TheEndlessFair, new CardSet(new Card[] { Cards.devilsWorkshop, Cards.exorcist, Cards.monastery, Cards.pixie, Cards.shepherd, Cards.baker, Cards.fairgrounds, Cards.farmingVillage, Cards.fortuneTeller, Cards.merchantGuild}));
 		CardSetMap.put(GameType.HappyChaos, new CardSet(new Card[] { Cards.blessedVillage, Cards.changeling, Cards.fool, Cards.faithfulHound, Cards.sacredGrove, Cards.doctor, Cards.harvest, Cards.herald, Cards.jester, Cards.masterpiece}));
@@ -1078,11 +1124,17 @@ public class CardSet {
 		// Renaissance and Seaside
 		CardSetMap.put(GameType.FreeShipping, new CardSet(new Card[] { Cards.actingTroupe, Cards.cargoShip, Cards.lackeys, Cards.research, Cards.spices, Cards.embargo, Cards.island, Cards.outpost, Cards.smugglers, Cards.wharf, Cards.innovation}));
 		CardSetMap.put(GameType.DiggingForTreasure, new CardSet(new Card[] { Cards.borderGuard, Cards.flagBearer, Cards.inventor, Cards.sculptor, Cards.swashbuckler, Cards.caravan, Cards.nativeVillage, Cards.salvager, Cards.tactician, Cards.treasureMap, Cards.cropRotation, Cards.silos}));
+		// Renaissance and Seaside 2E
+		CardSetMap.put(GameType.FreeShipping2, new CardSet(new Card[]{Cards.actingTroupe, Cards.blockade, Cards.cargoShip, Cards.island, Cards.lackeys, Cards.outpost, Cards.research, Cards.smugglers, Cards.spices, Cards.wharf, Cards.innovation}));
+		CardSetMap.put(GameType.DiggingForTreasure2, new CardSet(new Card[]{Cards.astrolabe, Cards.borderGuard, Cards.caravan, Cards.flagBearer, Cards.inventor, Cards.nativeVillage, Cards.salvager, Cards.sculptor, Cards.swashbuckler, Cards.treasureMap, Cards.cropRotation, Cards.silos}));
 		// Renaissance and Alchemy
 		CardSetMap.put(GameType.PeekABoo, new CardSet(new Card[] { Cards.cargoShip, Cards.improve, Cards.lackeys, Cards.patron, Cards.sculptor, Cards.silkMerchant, Cards.alchemist, Cards.apothecary, Cards.golem, Cards.scryingPool, Cards.cathedral}));
 		// Renaissance and Prosperity
 		CardSetMap.put(GameType.DreamersOfDreams, new CardSet(new Card[] { Cards.cargoShip, Cards.oldWitch, Cards.priest, Cards.scepter, Cards.scholar, Cards.expand, Cards.monument, Cards.vault, Cards.watchTower, Cards.workersVillage, Cards.academy}, null, UseOptionalCards.Use));
 		CardSetMap.put(GameType.MoversAndShakers, new CardSet(new Card[] { Cards.hideout, Cards.patron, Cards.research, Cards.treasurer, Cards.villain, Cards.bank, Cards.city, Cards.grandMarket, Cards.loan, Cards.rabble, Cards.capitalism, Cards.citadel}, null, UseOptionalCards.Use));
+		// Renaissance and Prosperity 2E
+		CardSetMap.put(GameType.DreamersOfDreams2, new CardSet(new Card[]{Cards.cargoShip, Cards.charlatan, Cards.monument, Cards.oldWitch, Cards.priest, Cards.scepter, Cards.scholar, Cards.vault, Cards.watchTower, Cards.workersVillage, Cards.academy}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.MoversAndShakers2, new CardSet(new Card[]{Cards.bank, Cards.city, Cards.grandMarket, Cards.hideout, Cards.investment, Cards.patron, Cards.rabble, Cards.research, Cards.treasurer, Cards.villain, Cards.capitalism, Cards.citadel}, null, UseOptionalCards.Use));
 		// Renaissance and Cornucopia and Guilds
 		CardSetMap.put(GameType.ComboCorner, new CardSet(new Card[] { Cards.ducat, Cards.experiment, Cards.hideout, Cards.sculptor, Cards.seer, Cards.herald, Cards.hornOfPlenty, Cards.horseTraders, Cards.jester, Cards.stonemason, Cards.canal}));
 		CardSetMap.put(GameType.FillingTheCoffers, new CardSet(new Card[] { Cards.priest, Cards.recruiter, Cards.spices, Cards.swashbuckler, Cards.treasurer, Cards.baker, Cards.butcher, Cards.menagerie, Cards.merchantGuild, Cards.plaza, Cards.cityGate, Cards.starChart}));
@@ -1114,10 +1166,16 @@ public class CardSet {
 		// Menagerie and Seaside
 		CardSetMap.put(GameType.Innsmouth, new CardSet(new Card[] { Cards.animalFair, Cards.barge, Cards.coven, Cards.fisherman, Cards.sheepdog, Cards.caravan, Cards.explorer, Cards.fishingVillage, Cards.haven, Cards.treasureMap, Cards.wayOfTheGoat, Cards.invest}));
 		CardSetMap.put(GameType.Ruritania, new CardSet(new Card[] { Cards.bountyHunter, Cards.cavalry, Cards.falconer, Cards.sleigh, Cards.villageGreen, Cards.lookout, Cards.smugglers, Cards.outpost, Cards.tactician, Cards.warehouse, Cards.wayOfTheMonkey, Cards.alliance}));
+		// Menagerie and Seaside 2E
+		CardSetMap.put(GameType.Innsmouth2, new CardSet(new Card[]{Cards.animalFair, Cards.barge, Cards.caravan, Cards.coven, Cards.fishingVillage, Cards.groom, Cards.lighthouse, Cards.pirate, Cards.sheepdog, Cards.tidePools, Cards.invest, Cards.wayOfTheGoat}));
+		CardSetMap.put(GameType.Ruritania2, new CardSet(new Card[]{Cards.astrolabe, Cards.bountyHunter, Cards.cavalry, Cards.falconer, Cards.outpost, Cards.sleigh, Cards.tactician, Cards.tidePools, Cards.villageGreen, Cards.warehouse, Cards.alliance, Cards.wayOfTheMonkey}));
 		// Menagerie and Alchemy
 		CardSetMap.put(GameType.ClassOf20, new CardSet(new Card[] { Cards.cavalry, Cards.coven, Cards.huntingLodge, Cards.kiln, Cards.livery, Cards.snowyVillage, Cards.wayfarer, Cards.transmute, Cards.vineyard, Cards.university, Cards.wayOfTheOwl, Cards.delay}));
 		// Menagerie and Prosperity
 		CardSetMap.put(GameType.LimitedTimeOffer, new CardSet(new Card[] { Cards.destrier, Cards.displace, Cards.fisherman, Cards.supplies, Cards.wayfarer, Cards.grandMarket, Cards.mint, Cards.peddler, Cards.talisman, Cards.workersVillage, Cards.wayOfTheFrog, Cards.desperation}, null, UseOptionalCards.Use));
+		// Menagerie and Prosperity 2E
+		CardSetMap.put(GameType.LimitedTimeOffer2, new CardSet(new Card[]{Cards.anvil, Cards.destrier, Cards.displace, Cards.fisherman, Cards.grandMarket, Cards.mint, Cards.peddler, Cards.supplies, Cards.wayfarer, Cards.workersVillage, Cards.desperation, Cards.wayOfTheFrog}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.OtterChaos, new CardSet(new Card[]{Cards.animalFair, Cards.camelTrain, Cards.city, Cards.clerk, Cards.mastermind, Cards.monument, Cards.paddock, Cards.quarry, Cards.stockpile, Cards.warChest, Cards.reap, Cards.wayOfTheOtter}, null, UseOptionalCards.Use));
 		CardSetMap.put(GameType.BirthOfANation, new CardSet(new Card[] { Cards.animalFair, Cards.camelTrain, Cards.mastermind, Cards.paddock, Cards.stockpile, Cards.city, Cards.monument, Cards.quarry, Cards.rabble, Cards.tradeRoute, Cards.wayOfTheOtter, Cards.reap}, null, UseOptionalCards.Use));
 		// Menagerie and Cornucopia and Guilds
 		CardSetMap.put(GameType.LivingInExile, new CardSet(new Card[] { Cards.gatekeeper, Cards.hostelry, Cards.livery, Cards.scrap, Cards.stockpile, Cards.fairgrounds, Cards.hamlet, Cards.jester, Cards.journeyman, Cards.taxman, Cards.wayOfTheMule, Cards.enclave}));

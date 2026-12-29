@@ -299,6 +299,7 @@
 
   <string name="LimitedTimeOffer_gametype">Limited Time Offer</string>
   <string name="BirthOfANation_gametype">Birth of a Nation</string>
+  <string name="OtterChaos_gametype">Otter Chaos</string>
 
   <string name="LivingInExile_gametype">Living in Exile</string>
   <string name="ThrillOfTheHunt_gametype">Thrill of the Hunt</string>

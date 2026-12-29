@@ -189,12 +189,8 @@ public class Strings {
         String gametype = gametypeCache.get(g);
         if (gametype==null){
             try {
-            	String idPrefix = g.toString();
-            	if (idPrefix.endsWith("2")) {
-            		idPrefix = idPrefix.substring(0, idPrefix.length() - 1);
-            	}
                 Resources r = context.getResources();
-                int id = r.getIdentifier(idPrefix + "_gametype", "string", context.getPackageName());
+                int id = r.getIdentifier(g.getNameOfAllVersions() + "_gametype", "string", context.getPackageName());
                 gametype = r.getString(id);
             }
             catch(Exception e) {

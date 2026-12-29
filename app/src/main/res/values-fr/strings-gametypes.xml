@@ -299,6 +299,7 @@
 
   <string name="LimitedTimeOffer_gametype">Offre d\'une durée limitée</string>
   <string name="BirthOfANation_gametype">Naissance d\'une nation</string>
+  <string name="OtterChaos_gametype">Chaos de loutres</string>
 
   <string name="LivingInExile_gametype">Vivre en exil</string>
   <string name="ThrillOfTheHunt_gametype">Le frisson de la chasse</string>

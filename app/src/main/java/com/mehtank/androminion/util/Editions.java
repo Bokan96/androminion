@@ -1,5 +1,6 @@
 package com.mehtank.androminion.util;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -9,6 +10,8 @@ import android.content.Context;
 import androidx.preference.PreferenceManager;
 
 import com.vdom.api.Card;
+import com.vdom.api.GameType;
+import com.vdom.core.CardSet;
 import com.vdom.core.Expansion;
 
 /** The expansions with a second edition here: the settings choose which of their cards new games are played with. */
@@ -65,5 +68,40 @@ public class Editions {
             return chosen == editions[2] ? Collections.<Expansion>emptyList() : Collections.singletonList(chosen == editions[0] ? editions[1] : editions[0]);
         }
         return Collections.emptyList();
+    }
+
+    /**
+     * @return the expansions that a preset is listed under with the editions chosen in the settings, or null if it is
+     *         left out. Presets are made for the first or the second edition, but some work with both.
+     */
+    public static List<Expansion> getPresetExpansions(Context context, GameType type) {
+        List<Expansion> listed = new ArrayList<Expansion>();
+        for (Expansion edition : type.getExpansions()) {
+            Expansion first = getFirst(edition);
+            if (getOthers(context, first).contains(edition)) {
+                if (edition != first || !isForBothEditions(type, first))
+                    return null;
+                edition = get(context, first);
+            }
+            listed.add(edition);
+        }
+        return listed;
+    }
+
+    /** @return whether a preset of the first edition needs none of its removed cards and has no version of its own for the second one */
+    private static boolean isForBothEditions(GameType type, Expansion first) {
+        for (Card card : CardSet.getCardSet(type, -1).getCards()) {
+            if (card.getExpansion() == first && CardStatus.isRemoved(card))
+                return false;
+        }
+        for (GameType other : GameType.values()) {
+            if (!other.getNameOfAllVersions().equals(type.getNameOfAllVersions()))
+                continue;
+            for (Expansion edition : other.getExpansions()) {
+                if (edition != first && getFirst(edition) == first)
+                    return false;
+            }
+        }
+        return true;
     }
 }
