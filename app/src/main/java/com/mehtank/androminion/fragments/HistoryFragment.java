@@ -32,7 +32,7 @@ public class HistoryFragment extends Fragment {
         empty.setTypeface(Fonts.getText(requireContext(), true)); // a sentence, not a heading
         RecyclerView list = page.findViewById(R.id.games);
         list.setLayoutManager(new LinearLayoutManager(requireContext()));
-        list.setAdapter(new HistoryList(games, game -> ((StatisticsActivity) requireActivity()).playAgain(game)));
+        list.setAdapter(new HistoryList(games, game -> ((StatisticsActivity) requireActivity()).rematch(game)));
         return page;
     }
 }

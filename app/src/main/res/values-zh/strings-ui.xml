@@ -18,12 +18,7 @@
     <!-- Statistics Activity -->
     <string name="statisticsactivity_title">统计信息</string>
     <string name="resetstatistics_menu">重置统计数据</string>
-    <string name="win_loss_menu">胜负记录</string>
-    <string name="win_loss_games">%2$d局中胜%1$d局</string>
-    <string name="win_loss_streak">%1$d连胜</string>
-    <string name="win_loss_players">%1$d人局</string>
-    <string name="win_loss_ai">电脑玩家</string>
-    <string name="win_loss_empty">已完成的对局会在此统计。</string>
+    <string name="computer_players">电脑玩家</string>
     <string name="achievements_count">%1$d/%2$d</string>
     <string name="achievements_menu">成就</string>
     <string name="achievements_general">通用</string>
@@ -37,9 +32,8 @@
     <string name="history_winner">胜者：%1$s</string>
     <string name="history_empty">已完成的对局会列在此处。</string>
         <string-array name="reset_choices">
-        <item>重置统计数据</item>
-        <item>重置成就</item>
         <item>重置历史</item>
+        <item>重置成就</item>
     </string-array>
     <string name="reset">重置</string>
 
@@ -309,7 +303,7 @@
     <string name="restart_menu">重新开始游戏</string>
     <string name="restart_confirm">用相同的卡片和玩家重新开始这局游戏？当前游戏将结束。</string>
     <string name="undo_menu">撤销</string>
-    <string name="history_play_again">用这些卡牌再玩一次</string>
+    <string name="history_rematch">再来一局</string>
     <string name="error_report_title">Androminion 因错误而关闭</string>
     <string name="error_report_text">您可以分享错误报告，其中包含错误信息、应用版本和手机型号，不会自动发送任何内容。</string>
     <string name="error_report_share">分享报告</string>

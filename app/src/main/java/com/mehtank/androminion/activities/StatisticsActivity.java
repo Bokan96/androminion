@@ -21,7 +21,6 @@ import com.google.android.material.tabs.TabLayoutMediator;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.AchievementsFragment;
 import com.mehtank.androminion.fragments.HistoryFragment;
-import com.mehtank.androminion.fragments.WinlossFragment;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.fragments.StartGameFragment;
@@ -34,7 +33,7 @@ import com.mehtank.androminion.util.compat.ViewPagerAdapter;
 import java.util.ArrayList;
 
 /**
- * This activity just shows three tabs: how often everyone won, the games that were played, and achievements.
+ * This activity just shows two tabs: the games that were played, and achievements.
  * 
  * Rewrite to support actionbar, tabs and swipe gestures (backwards compatible
  * to API8).
@@ -52,7 +51,7 @@ public class StatisticsActivity extends AppCompatActivity {
             });
 
     /** Opens the start page with the cards of a past game; the players are chosen there. */
-    public void playAgain(GameHistory.Game game) {
+    public void rematch(GameHistory.Game game) {
         startPage.launch(new Intent(this, StartGameActivity.class)
                 .putExtra(StartGameFragment.EXTRA_CARDS, (game.setup.isEmpty() ? game.cards : game.setup).toArray(new String[0]))
                 .putExtra(StartGameFragment.EXTRA_SHOWN, game.cards.toArray(new String[0])));
@@ -75,7 +74,6 @@ public class StatisticsActivity extends AppCompatActivity {
         }
 
         ArrayList<TabInfo> list = new ArrayList<>();
-        list.add(new TabInfo(WinlossFragment.class, R.string.win_loss_menu));
         list.add(new TabInfo(HistoryFragment.class, R.string.history_menu));
         list.add(new TabInfo(AchievementsFragment.class, R.string.achievements_menu));
 
@@ -109,34 +107,27 @@ public class StatisticsActivity extends AppCompatActivity {
     }
 
     private AlertDialog buildResetDialog(final Context context) {
-        final boolean[] choices = {true, true, true};
+        final boolean[] choices = {true, true};
         class choiceListenerClass implements DialogInterface.OnMultiChoiceClickListener, DialogInterface.OnClickListener {
-            private boolean resetStats = choices[0];
+            private boolean resetHistory = choices[0];
             private boolean resetAchievements = choices[1];
-            private boolean resetHistory = choices[2];
             private AlertDialog mDialog;
 
             @Override
             public void onClick(DialogInterface dialog, int which, boolean isChecked) {
                 if (which == 0) {
-                    resetStats = isChecked;
+                    resetHistory = isChecked;
                 } else if (which == 1) {
                     resetAchievements = isChecked;
-                } else if (which == 2) {
-                    resetHistory = isChecked;
                 }
                 Button ResetButton = mDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                ResetButton.setEnabled(resetStats || resetAchievements || resetHistory);
+                ResetButton.setEnabled(resetHistory || resetAchievements);
             }
 
             @Override
             public void onClick(DialogInterface dialog, int i) {
-                final Achievements achievements = new Achievements(context);
-                if (resetStats) {
-                    achievements.resetStats();
-                }
                 if (resetAchievements) {
-                    achievements.resetAchievements();
+                    new Achievements(context).resetAchievements();
                 }
                 if (resetHistory) {
                     GameHistory.clear(context);

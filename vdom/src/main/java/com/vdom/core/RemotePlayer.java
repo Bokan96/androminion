@@ -50,6 +50,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
     /** The cards that every player has got since their last turn */
     private final HashMap<Player, ArrayList<Card>> newCards = new HashMap<Player, ArrayList<Card>>();
     private MyCard[] myCardsInPlay;
+    /** See NewGame */
+    private String preset;
     private List<Card> druidBoons;
     private Card wayOfTheMouseCard;
 
@@ -368,6 +370,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         	druidBoons = context.game.druidBoons;
         }
         wayOfTheMouseCard = context.game.wayOfTheMouseCard;
+        preset = !context.cardsSpecifiedOnStartup() && CardSet.isPreset(context.getGameType()) ? context.getGameType().name() : null;
     }
 
     /** A status that only has what the log of the app needs. A full one is a lot of work for something nobody sees. */
@@ -1442,7 +1445,9 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 players[allPlayers.indexOf(p)] = p.getPlayerName();
 
             //	try {
-            comm.put_ts(new Event(EType.NEWGAME).setObject(new EventObject(new NewGame(myCardsInPlay, players, druidBoons, wayOfTheMouseCard))));
+            NewGame newGame = new NewGame(myCardsInPlay, players, druidBoons, wayOfTheMouseCard);
+            newGame.preset = preset;
+            comm.put_ts(new Event(EType.NEWGAME).setObject(new EventObject(newGame)));
             sendTableAfterJoin(); // before a question that waits for this join goes on, see query()
             playerJoined();
             //	} catch (Exception e1) {

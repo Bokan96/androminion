@@ -94,12 +94,7 @@
 	<string name="history_lost">Verloren</string>
 	<string name="history_winner">Winnaar: %1$s</string>
 	<string name="history_empty">Hier staan je voltooide spellen.</string>
-	<string name="win_loss_menu">Winst/verlies historie</string>
-	<string name="win_loss_games">%1$d van %2$d gewonnen</string>
-	<string name="win_loss_streak">%1$d op rij</string>
-	<string name="win_loss_players">Met %1$d spelers</string>
-	<string name="win_loss_ai">Computerspelers</string>
-	<string name="win_loss_empty">Hier worden je voltooide spellen geteld.</string>
+	<string name="computer_players">Computerspelers</string>
 	<string name="achievements_count">%1$d van %2$d</string>
 	<string name="quit_menu">Hoofdmenu</string>
 	<string name="toast_quitconfirm">Tik nogmaals om af te sluiten.</string>
@@ -293,7 +288,7 @@
     <string name="restart_menu">Spel opnieuw starten</string>
     <string name="restart_confirm">Dit spel opnieuw beginnen met dezelfde kaarten en spelers? Het huidige spel eindigt.</string>
     <string name="undo_menu">Ongedaan maken</string>
-    <string name="history_play_again">Opnieuw spelen met deze kaarten</string>
+    <string name="history_rematch">Revanche</string>
     <string name="error_report_title">Androminion is door een fout gesloten</string>
     <string name="error_report_text">Je kunt een rapport delen over wat er misging. Het bevat de fout, de versie van de app en het model van je telefoon; er wordt niets vanzelf verstuurd.</string>
     <string name="error_report_share">Rapport delen</string>

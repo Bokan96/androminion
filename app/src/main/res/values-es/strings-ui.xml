@@ -19,12 +19,7 @@
     <!-- Statistics Activity -->
     <string name="statisticsactivity_title">Estadisticas</string>
     <string name="resetstatistics_menu">Reiniciar Estadisticas</string>
-    <string name="win_loss_menu">Récord de Victorias/Derrotas</string>
-    <string name="win_loss_games">Ganadas: %1$d de %2$d</string>
-    <string name="win_loss_streak">%1$d seguidas</string>
-    <string name="win_loss_players">Con %1$d jugadores</string>
-    <string name="win_loss_ai">Jugadores del ordenador</string>
-    <string name="win_loss_empty">Aquí se cuentan tus partidas terminadas.</string>
+    <string name="computer_players">Jugadores del ordenador</string>
     <string name="achievements_count">%1$d de %2$d</string>
     <string name="achievements_menu">Logros</string>
     <string name="achievements_general">Generales</string>
@@ -39,9 +34,8 @@
     <string name="history_empty">Aquí aparecen tus partidas terminadas.</string>
 
     <string-array name="reset_choices">
-        <item>Reiniciar estadisticas</item>
-        <item>Reiniciar logros</item>
         <item>Reiniciar historial</item>
+        <item>Reiniciar logros</item>
     </string-array>
 
     <string name="reset">Reiniciar</string>
@@ -444,7 +438,7 @@
     <string name="restart_menu">Reiniciar partida</string>
     <string name="restart_confirm">¿Empezar de nuevo esta partida con las mismas cartas y jugadores? La partida actual termina.</string>
     <string name="undo_menu">Deshacer</string>
-    <string name="history_play_again">Jugar de nuevo con estas cartas</string>
+    <string name="history_rematch">Revancha</string>
     <string name="error_report_title">Un error cerró Androminion</string>
     <string name="error_report_text">Puedes compartir un informe sobre lo que falló. Contiene el error, la versión de la aplicación y el modelo del teléfono; nada se envía por sí solo.</string>
     <string name="error_report_share">Compartir informe</string>

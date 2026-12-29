@@ -18,12 +18,7 @@
 	<!-- Statistics Activity -->
 	<string name="statisticsactivity_title">Statistiken</string>
 	<string name="resetstatistics_menu">Statistiken zurücksetzen</string>
-	<string name="win_loss_menu">Siege/Verluste</string>
-	<string name="win_loss_games">%1$d von %2$d gewonnen</string>
-	<string name="win_loss_streak">%1$d in Folge</string>
-	<string name="win_loss_players">Mit %1$d Spielern</string>
-	<string name="win_loss_ai">Computerspieler</string>
-	<string name="win_loss_empty">Hier werden deine beendeten Spiele gezählt.</string>
+	<string name="computer_players">Computerspieler</string>
 	<string name="achievements_count">%1$d von %2$d</string>
 	<string name="achievements_menu">Erfolge</string>
 	<string name="achievements_general">Allgemein</string>
@@ -37,9 +32,8 @@
 	<string name="history_winner">Sieg: %1$s</string>
 	<string name="history_empty">Hier stehen deine beendeten Spiele.</string>
 	<string-array name="reset_choices">
-		<item>Statistik zurücksetzten</item>
-		<item>Erfolge zurücksetzten</item>
 		<item>Verlauf zurücksetzen</item>
+		<item>Erfolge zurücksetzten</item>
 	</string-array>
 	<string name="reset">Reset</string>
 
@@ -377,7 +371,7 @@
     <string name="restart_menu">Spiel neu starten</string>
     <string name="restart_confirm">Dieses Spiel mit denselben Karten und Spielern neu beginnen? Das laufende Spiel endet.</string>
     <string name="undo_menu">Rückgängig</string>
-    <string name="history_play_again">Nochmal mit diesen Karten spielen</string>
+    <string name="history_rematch">Revanche</string>
     <string name="error_report_title">Androminion wurde durch einen Fehler beendet</string>
     <string name="error_report_text">Du kannst einen Bericht darüber teilen, was schiefging. Er enthält den Fehler, die App-Version und das Telefonmodell; nichts wird von selbst gesendet.</string>
     <string name="error_report_share">Bericht teilen</string>

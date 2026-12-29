@@ -700,6 +700,39 @@ public class CardSet {
 		return CardSetMap;
 	}
 
+	/** @return whether this type has its own cards, instead of drawing them */
+	public static boolean isPreset(GameType type) {
+		CardSet set = CardSetMap.get(type);
+		return set != null && !set.isRandom;
+	}
+
+	/**
+	 * @param names the safe names of the Kingdom cards, Events and the like of a game
+	 * @return the preset with these cards, or null
+	 */
+	public static GameType findPreset(Collection<String> names) {
+		for (GameType type : GameType.values()) {
+			if (!isPreset(type))
+				continue;
+			CardSet set = CardSetMap.get(type);
+			Set<String> others = new HashSet<String>(names);
+			others.remove(Cards.virtualRuins.getSafeName()); // they come with other cards, as the Potion does
+			boolean hasAll = true;
+			for (Card card : set.cards)
+				hasAll &= others.remove(card.getSafeName()) || card.equals(Cards.potion);
+			if (set.baneCard != null)
+				others.remove(set.baneCard.getSafeName());
+			// Without a card for them in the preset, these two draw one of their own
+			int drawn = (set.baneCard == null && set.cards.contains(Cards.youngWitch) ? 1 : 0)
+					+ (set.wayOfTheMouseCard == null && set.cards.contains(Cards.wayOfTheMouse) ? 1 : 0);
+			if (set.wayOfTheMouseCard != null)
+				others.remove(set.wayOfTheMouseCard.getSafeName());
+			if (hasAll && others.size() <= drawn)
+				return type;
+		}
+		return null;
+	}
+
 	public boolean isRandom() {
 		return isRandom;
 	}

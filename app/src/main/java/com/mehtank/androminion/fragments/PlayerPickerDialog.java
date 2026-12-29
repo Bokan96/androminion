@@ -58,7 +58,7 @@ class PlayerPickerDialog {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(12), dp(4), dp(12), dp(12));
 
-        heading(page, R.string.win_loss_ai);
+        heading(page, R.string.computer_players);
         LinearLayout row = null;
         for (String item : computers) { // two in a row; an odd last one, Random, fills its row
             if (row == null || row.getChildCount() == 2)

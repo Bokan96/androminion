@@ -794,7 +794,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 				splash();
 
 				saveLastCards(ng.cards, ng.druidBoons);
-				gt.newGame(ng.cards, ng.players, ng.druidBoons, ng.wayOfTheMouseCard);
+				gt.newGame(ng.cards, ng.players, ng.druidBoons, ng.wayOfTheMouseCard, ng.preset);
 				gt.setPeople(getSeatNames());
 				gameRunning = true;
 

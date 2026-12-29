@@ -7,10 +7,12 @@ import java.util.List;
 import java.util.Set;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.format.DateUtils;
 import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,8 +27,10 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.GameHistory;
 import com.vdom.api.Card;
+import com.vdom.api.GameType;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
+import com.vdom.core.Expansion;
 import com.vdom.core.RemotePlayer;
 
 /**
@@ -39,34 +43,35 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
     private static final int CARDS_PER_ROW = 5;
 
     static class Row extends RecyclerView.ViewHolder {
-        final TextView result, date, points, length;
+        final TextView result, date, points, preset, length;
         final ViewGroup details, graph;
         final LinearLayout cards;
-        final View playAgain;
+        final View rematch;
 
         Row(View view) {
             super(view);
             result = view.findViewById(R.id.result);
             date = view.findViewById(R.id.date);
             points = view.findViewById(R.id.points);
+            preset = view.findViewById(R.id.preset);
             details = view.findViewById(R.id.details);
             graph = view.findViewById(R.id.graph);
             cards = view.findViewById(R.id.cards);
             length = view.findViewById(R.id.length);
-            playAgain = view.findViewById(R.id.playAgain);
+            rematch = view.findViewById(R.id.rematch);
         }
     }
 
-    public interface OnPlayAgainListener {
+    public interface OnRematchListener {
         /** The player wants a new game with the cards of this one */
-        void onPlayAgain(GameHistory.Game game);
+        void onRematch(GameHistory.Game game);
     }
 
     private final List<GameHistory.Game> games;
-    private final OnPlayAgainListener listener;
+    private final OnRematchListener listener;
     private final Set<GameHistory.Game> open = new HashSet<GameHistory.Game>();
 
-    public HistoryList(List<GameHistory.Game> games, OnPlayAgainListener listener) {
+    public HistoryList(List<GameHistory.Game> games, OnRematchListener listener) {
         this.games = games;
         this.listener = listener;
     }
@@ -95,7 +100,7 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
         row.graph.removeAllViews();
         if (isOpen)
             showDetails(row, game);
-        row.playAgain.setOnClickListener(v -> listener.onPlayAgain(game));
+        row.rematch.setOnClickListener(v -> listener.onRematch(game));
         row.itemView.setOnClickListener(v -> {
             if (!open.remove(game))
                 open.add(game);
@@ -140,6 +145,10 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
 
     private static void showDetails(Row row, GameHistory.Game game) {
         Context context = row.itemView.getContext();
+        GameType preset = game.getPreset();
+        row.preset.setVisibility(preset != null ? View.VISIBLE : View.GONE);
+        if (preset != null)
+            row.preset.setText(getPresetName(context, preset));
         if (game.points.length > 0) {
             PointsGraphView graph = new PointsGraphView(context);
             graph.setPoints(game.points);
@@ -151,6 +160,18 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
             turns = Math.max(turns, player.turns);
         row.length.setText(context.getResources().getQuantityString(R.plurals.final_turns, turns, turns) + "  \u00b7  "
                 + context.getString(R.string.final_game_time, DateUtils.formatElapsedTime(game.playTime / 1000)));
+    }
+
+    /** @return e.g. "Preset: High Seas · Seaside 2E" */
+    private static CharSequence getPresetName(Context context, GameType preset) {
+        SpannableStringBuilder text = new SpannableStringBuilder(context.getString(R.string.game_type_preset)).append(": ");
+        int start = text.length();
+        text.append(Strings.getGameTypeName(preset));
+        text.setSpan(new ForegroundColorSpan(CardView.getThemeColor(context, R.attr.accentColor)), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new StyleSpan(Typeface.BOLD), start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        for (Expansion expansion : preset.getExpansions())
+            text.append("  \u00b7  ").append(Strings.getExpansionName(expansion).replace(' ', '\u00a0'));
+        return text;
     }
 
     /** The names of the cards in boxes of the same size, the Kingdom cards first, then Events and the like in rows of their own */

@@ -18,12 +18,7 @@
     <!-- Statistics Activity -->
     <string name="statisticsactivity_title">統計</string>
     <string name="resetstatistics_menu">統計のリセット</string>
-    <string name="win_loss_menu">勝利/敗北 記録</string>
-    <string name="win_loss_games">%2$d回中%1$d勝</string>
-    <string name="win_loss_streak">%1$d連勝中</string>
-    <string name="win_loss_players">%1$d人プレイ</string>
-    <string name="win_loss_ai">コンピュータプレイヤー</string>
-    <string name="win_loss_empty">終了したゲームがここに記録されます。</string>
+    <string name="computer_players">コンピュータプレイヤー</string>
     <string name="achievements_count">%2$d個中%1$d個</string>
     <string name="achievements_menu">業績</string>
     <string name="achievements_general">全般</string>
@@ -37,9 +32,8 @@
     <string name="history_winner">勝者: %1$s</string>
     <string name="history_empty">終了したゲームがここに表示されます。</string>
         <string-array name="reset_choices">
-        <item>統計のリセット</item>
-        <item>業績のリセット</item>
         <item>履歴のリセット</item>
+        <item>業績のリセット</item>
     </string-array>
     <string name="reset">リセット</string>
 
@@ -309,7 +303,7 @@
     <string name="restart_menu">ゲームをやり直す</string>
     <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>
     <string name="undo_menu">元に戻す</string>
-    <string name="history_play_again">このカードでもう一度プレイ</string>
+    <string name="history_rematch">再戦</string>
     <string name="error_report_title">エラーでAndrominionが終了しました</string>
     <string name="error_report_text">問題のレポートを共有できます。内容はエラー、アプリのバージョン、端末の機種です。自動では何も送信されません。</string>
     <string name="error_report_share">レポートを共有</string>

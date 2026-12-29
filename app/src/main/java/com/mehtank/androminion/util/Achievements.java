@@ -1,10 +1,6 @@
 package com.mehtank.androminion.util;
 
-import java.text.Collator;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Map;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -109,48 +105,14 @@ public class Achievements {
         this.prefs = PreferenceManager.getDefaultSharedPreferences(context);
     }
 
-    public void resetStats() {
-        ArrayList<String> prefsToClear = new ArrayList<String>();
-
-        Map<String, ?> all = prefs.getAll();
-        Iterator<String> keys = all.keySet().iterator();
-        while(keys.hasNext()) {
-            String key = keys.next();
-            if(key.startsWith("wins_") || key.startsWith("losses_")) {
-                prefsToClear.add(key);
-            }
-            if(key.startsWith("p2wins_") || key.startsWith("p2losses_")) {
-                prefsToClear.add(key);
-            }
-            if(key.startsWith("p3wins_") || key.startsWith("p3losses_")) {
-                prefsToClear.add(key);
-            }
-            if(key.startsWith("p4wins_") || key.startsWith("p4losses_")) {
-                prefsToClear.add(key);
-            }
-            if(key.startsWith("p5wins_") || key.startsWith("p5losses_")) {
-                prefsToClear.add(key);
-            }
-            if(key.startsWith("p6wins_") || key.startsWith("p6losses_")) {
-                prefsToClear.add(key);
-            }
-        }
-
-        if(prefsToClear.size() > 0) {
-            Editor editor = prefs.edit();
-            editor.remove(WIN_STREAK_COUNT_KEY);
-            editor.remove(WIN_STREAK_PLAYER_KEY);
-            for(String pref : prefsToClear)
-                editor.remove(pref);
-            editor.commit();
-        }
-    }
-
     public void resetAchievements() {
     	Editor editor = prefs.edit();
         for (Achievement achievement : ALL) {
         	editor.remove(achievement.key);
         }
+        // The one for ten wins in a row starts from zero, too
+        editor.remove(WIN_STREAK_PLAYER_KEY);
+        editor.remove(WIN_STREAK_COUNT_KEY);
         editor.commit();
     }
 
@@ -183,41 +145,11 @@ public class Achievements {
         String winStreakPlayer = prefs.getString(WIN_STREAK_PLAYER_KEY, "");
         int winStreakCount = prefs.getInt(WIN_STREAK_COUNT_KEY, 0);
 
-        String numPlayersPrefix = "p" + allPlayers.size();
-        for(int i=0; i < allPlayers.size(); i++) {
-            String name = getSafeName(allPlayers.get(i));
-            int totalWins = prefs.getInt("wins_" + name, 0);
-            int totalLosses = prefs.getInt("losses_" + name, 0);
-            int numPlayersWins = prefs.getInt(numPlayersPrefix + "wins_" + name, 0);
-            int numPlayersLosses = prefs.getInt(numPlayersPrefix + "losses_" + name, 0);
-            boolean won = false;
-            for(int j=0; j < winners.size(); j++) {
-                if(winners.get(j).intValue() == i) {
-                    won = true;
-                    totalWins++;
-                    numPlayersWins++;
-                    break;
-                }
-            }
-            if(!won) {
-                if(allPlayers.get(i).equals(winStreakPlayer)) {
-                    winStreakPlayer = "";
-                    winStreakCount = 0;
-                    Editor editor = prefs.edit();
-                    editor.putString(WIN_STREAK_PLAYER_KEY, winStreakPlayer);
-                    editor.putInt(WIN_STREAK_COUNT_KEY, winStreakCount);
-                    editor.commit();
-                }
-                totalLosses++;
-                numPlayersLosses++;
-            }
-
-            Editor editor = prefs.edit();
-            editor.putInt("wins_" + name, totalWins);
-            editor.putInt("losses_" + name, totalLosses);
-            editor.putInt(numPlayersPrefix + "wins_" + name, numPlayersWins);
-            editor.putInt(numPlayersPrefix + "losses_" + name, numPlayersLosses);
-            editor.commit();
+        int streakSeat = allPlayers.indexOf(winStreakPlayer);
+        if (streakSeat >= 0 && !winners.contains(streakSeat)) {
+            winStreakPlayer = "";
+            winStreakCount = 0;
+            prefs.edit().putString(WIN_STREAK_PLAYER_KEY, winStreakPlayer).putInt(WIN_STREAK_COUNT_KEY, winStreakCount).commit();
         }
 
         for(int j=0; j < winners.size(); j++) {
@@ -240,69 +172,6 @@ public class Achievements {
         if(winStreakCount >= 10) {
             achieved("win10inarow");
         }
-    }
-
-    public ArrayList<String> getAllPlayers() {
-        ArrayList<String> players = new ArrayList<String>();
-
-        Map<String, ?> all = prefs.getAll();
-        Iterator<String> keys = all.keySet().iterator();
-        while(keys.hasNext()) {
-            String key = keys.next();
-            if(key.startsWith("wins_")) {
-                String name = key.substring("wins_".length());
-                if(!players.contains(name)) {
-                    players.add(name);
-                }
-            }
-            if(key.startsWith("losses_")) {
-                String name = key.substring("losses_".length());
-                if(!players.contains(name)) {
-                    players.add(name);
-                }
-            }
-        }
-
-        Collections.sort(players, Collator.getInstance());
-        return players;
-    }
-
-    public int getTotalWins(String player) {
-        return prefs.getInt("wins_" + player, 0);
-    }
-
-    public int getPlayerWins(String player, int numPlayers) {
-        String numPlayersPrefix = "p" + numPlayers;
-        return prefs.getInt(numPlayersPrefix + "wins_" + player, 0);
-    }
-
-    public int getTotalLosses(String player) {
-        return prefs.getInt("losses_" + player, 0);
-    }
-
-    public int getPlayerLosses(String player, int numPlayers) {
-        String numPlayersPrefix = "p" + numPlayers;
-        return prefs.getInt(numPlayersPrefix + "losses_" + player, 0);
-    }
-
-    public int getWinStreak(String player) {
-    	if (getSafeName(prefs.getString(WIN_STREAK_PLAYER_KEY, "")).equals(getSafeName(player)))
-    		return prefs.getInt(WIN_STREAK_COUNT_KEY, 0);
-    	return 0;
-    }
-
-
-    public static String getSafeName(String name) {
-        if(name == null)
-            name = "";
-
-        StringBuilder sb = new StringBuilder();
-        for(char c : name.toCharArray()) {
-            if(Character.isLetterOrDigit(c)) {
-                sb.append(c);
-            }
-        }
-        return sb.toString();
     }
 
     public static boolean isHumanPlayer(String s) {

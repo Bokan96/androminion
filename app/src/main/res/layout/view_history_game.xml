@@ -44,6 +44,14 @@
         android:orientation="vertical"
         android:visibility="gone" >
 
+        <TextView
+            android:id="@+id/preset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="?attr/tableMutedTextColor"
+            android:textSize="14sp" />
+
         <FrameLayout
             android:id="@+id/graph"
             android:layout_width="match_parent"
@@ -69,11 +77,11 @@
             android:textSize="13sp" />
 
         <Button
-            android:id="@+id/playAgain"
+            android:id="@+id/rematch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="@string/history_play_again" />
+            android:text="@string/history_rematch" />
     </LinearLayout>
 
 </LinearLayout>

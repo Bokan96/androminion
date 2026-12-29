@@ -226,6 +226,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     boolean finalStatsReported = false;
     /** What the game is played with, for its history, see getKingdom() */
     private List<String> kingdom = new ArrayList<String>();
+    private String preset;
 
     double textScale = GameTableViews.textScale;
 
@@ -890,8 +891,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * A new game was stared, we are given the information about the game setup
      * @param cards Cards that are in play
      * @param players Names of players
+     * @param preset see NewGame
      */
-    public void newGame(MyCard[] cards, String[] players, List<Card> druidBoons, Card wayOfTheMouseCard) {
+    public void newGame(MyCard[] cards, String[] players, List<Card> druidBoons, Card wayOfTheMouseCard, String preset) {
+        this.preset = preset;
         guide.hide();
         GameTableViews.clearCards();
         openedCards.clear();
@@ -2272,6 +2275,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         if (gs.pointsHistory != null)
             game.points = gs.pointsHistory;
         game.cards.addAll(kingdom);
+        game.preset = preset;
         game.setup.addAll(GameActivity.getLastCards(top));
         GameHistory.add(top, game);
     }

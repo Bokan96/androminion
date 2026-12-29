@@ -18,6 +18,9 @@ import org.json.JSONObject;
 import android.content.Context;
 import android.util.AtomicFile;
 
+import com.vdom.api.GameType;
+import com.vdom.core.CardSet;
+
 /**
  * The games that were finished on this device, for the statistics: a private file with one game in each line, the newest
  * at the end. A line that can't be read is left out, so that the others stay.
@@ -56,9 +59,21 @@ public class GameHistory {
          */
         public final List<String> setup = new ArrayList<String>();
 
+        /** The name of the GameType, or null for other games and those before 11.7b */
+        public String preset;
+
         public Game(long ended, long playTime) {
             this.ended = ended;
             this.playTime = playTime;
+        }
+
+        /** @return the preset that was played, also if it was with "Rematch", or null */
+        public GameType getPreset() {
+            for (GameType type : GameType.values()) {
+                if (type.name().equals(preset))
+                    return type;
+            }
+            return CardSet.findPreset(cards);
         }
     }
 
@@ -136,7 +151,8 @@ public class GameHistory {
             points.put(turns);
         }
         return new JSONObject().put("ended", game.ended).put("time", game.playTime).put("players", players)
-                .put("points", points).put("cards", new JSONArray(game.cards)).put("setup", new JSONArray(game.setup)).toString();
+                .put("points", points).put("cards", new JSONArray(game.cards)).put("setup", new JSONArray(game.setup))
+                .putOpt("preset", game.preset).toString();
     }
 
     private static Game read(String line) throws JSONException {
@@ -164,6 +180,7 @@ public class GameHistory {
         JSONArray setup = json.optJSONArray("setup");
         for (int i = 0; setup != null && i < setup.length(); i++)
             game.setup.add(setup.getString(i));
+        game.preset = json.has("preset") ? json.getString("preset") : null;
         return game;
     }
 }

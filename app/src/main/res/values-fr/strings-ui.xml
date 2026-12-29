@@ -19,12 +19,7 @@
     <!-- Statistics Activity -->
     <string name="statisticsactivity_title">Statistiques</string>
     <string name="resetstatistics_menu">Réinitialiser Statistiques</string>
-    <string name="win_loss_menu">Gagnées/Perdues</string>
-    <string name="win_loss_games">Gagnées : %1$d sur %2$d</string>
-    <string name="win_loss_streak">%1$d d\'affilée</string>
-    <string name="win_loss_players">Avec %1$d joueurs</string>
-    <string name="win_loss_ai">Joueurs de l\'ordinateur</string>
-    <string name="win_loss_empty">Vos parties terminées sont comptées ici.</string>
+    <string name="computer_players">Joueurs de l\'ordinateur</string>
     <string name="achievements_count">%1$d sur %2$d</string>
     <string name="achievements_menu">Réussites</string>
     <string name="achievements_general">Général</string>
@@ -38,9 +33,8 @@
     <string name="history_winner">Vainqueur : %1$s</string>
     <string name="history_empty">Vos parties terminées apparaissent ici.</string>
         <string-array name="reset_choices">
-        <item>Réinitialiser statistiques</item>
-        <item>Réinitialiser réussites</item>
         <item>Réinitialiser l\'historique</item>
+        <item>Réinitialiser réussites</item>
     </string-array>
     <string name="reset">Réinitialiser</string>
 
@@ -441,7 +435,7 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <string name="restart_menu">Recommencer la partie</string>
     <string name="restart_confirm">Recommencer cette partie avec les mêmes cartes et joueurs ? La partie en cours se termine.</string>
     <string name="undo_menu">Annuler</string>
-    <string name="history_play_again">Rejouer avec ces cartes</string>
+    <string name="history_rematch">Revanche</string>
     <string name="error_report_title">Une erreur a fermé Androminion</string>
     <string name="error_report_text">Vous pouvez partager un rapport sur ce qui s\'est passé. Il contient l\'erreur, la version de l\'application et le modèle du téléphone ; rien n\'est envoyé tout seul.</string>
     <string name="error_report_share">Partager le rapport</string>

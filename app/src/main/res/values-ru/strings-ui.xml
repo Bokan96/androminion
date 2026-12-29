@@ -95,12 +95,7 @@
         <string name="history_lost">Поражение</string>
         <string name="history_winner">Победитель: %1$s</string>
         <string name="history_empty">Здесь появятся ваши законченные партии.</string>
-	<string name="win_loss_menu">Рекорды Побед/Пораж.</string>
-	<string name="win_loss_games">Победы: %1$d из %2$d</string>
-	<string name="win_loss_streak">подряд: %1$d</string>
-	<string name="win_loss_players">Игроков: %1$d</string>
-	<string name="win_loss_ai">Компьютерные игроки</string>
-	<string name="win_loss_empty">Здесь считаются ваши законченные партии.</string>
+	<string name="computer_players">Компьютерные игроки</string>
 	<string name="achievements_count">%1$d из %2$d</string>
         <string name="quit_menu">Главное меню</string>
         <string name="toast_quitconfirm">Нажмите еще раз, чтобы выйти.</string>
@@ -290,7 +285,7 @@
     <string name="restart_menu">Начать заново</string>
     <string name="restart_confirm">Начать эту партию заново с теми же картами и игроками? Текущая партия закончится.</string>
     <string name="undo_menu">Отменить ход</string>
-    <string name="history_play_again">Сыграть ещё раз с этими картами</string>
+    <string name="history_rematch">Реванш</string>
     <string name="error_report_title">Androminion закрылся из-за ошибки</string>
     <string name="error_report_text">Вы можете поделиться отчётом о том, что пошло не так. В нём ошибка, версия приложения и модель телефона; само ничего не отправляется.</string>
     <string name="error_report_share">Поделиться отчётом</string>

@@ -12,6 +12,8 @@ public class NewGame implements Serializable {
     public String[] players = null;
     public List<Card> druidBoons = null;
     public Card wayOfTheMouseCard = null;
+    /** The name of the GameType, or null if the cards were drawn or given */
+    public String preset = null;
 
     public NewGame(MyCard[] cards, String[] players, List<Card> druidBoons, Card wayOfTheMouseCard) {
         this.cards = cards;
