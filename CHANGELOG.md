@@ -1,5 +1,19 @@
 # Changelog
 
+## 11.7b (2026-12-29)
+
+Presets for the second editions of Seaside and Prosperity.
+
+### Added
+- **39 presets with the new cards of Seaside and Prosperity**, from the current Dominion Companion: newer versions of 38 presets, such as High Seas, Beginners and Pirate Bay, and Otter Chaos, which is new. They are listed under Seaside 2E and Prosperity 2E, as those of Base 2E and Intrigue 2E are.
+  - The edition of each expansion in Settings, Card rules decides which ones are shown: those of the first edition, of the second, or both. Eight presets of the first edition have no newer version and none of the removed cards, so they are shown with both (`util/Editions.java`).
+  - The Companion has 15 more sets with these cards, but they also need cards that this game doesn't have.
+
+### Fixed
+- **Presets that are made with Platinum and Colony or with Shelters** only had them by chance, although the start page promised them. Now they always have them, and the ones that are made without them never do.
+- **Cutpurse** was missing in custom games with the second edition of Seaside, which it is a part of.
+- Games that were saved before go on as they were started.
+
 ## 11.6b (2026-12-29)
 
 18 new cards, computer players that use more of their cards, a guide for the first game, and easier online games.
