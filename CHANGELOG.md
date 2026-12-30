@@ -4,6 +4,7 @@
 
 ### Changed
 - **Music:** both pieces are about half as loud (by 10 dB) at every position of the volume slider, which stays where it was (`Music.LOUDNESS`). The full slider is now about as loud as half of it was.
+- **Labels next to the players:** one that matches the label before it is counted, e.g. "Revealed hand ×2", instead of shown again. Until now, only cards were counted, and only within a turn. Now whole hands are, too, and the turns of the opponents that follow a player's turn count together, e.g. for two attacks in a row. A tap on a counted hand shows all of those hands (`CardAnimator.getSame()`).
 
 ### Fixed
 - **The language:** Play Treasures, Buy and other texts on the table could be in the phone's language instead of the one chosen in Settings. Android can go back to the phone's language without telling the app. Now every screen opens in the chosen language and keeps it (`AppActivity`, `ThemeSetter.withLanguage()`), and the texts of that button come from the same place as those of the button next to it (`Strings`).

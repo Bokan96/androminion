@@ -2803,8 +2803,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         int player = Integer.parseInt(s);
         String name = players.getItem(player).name;
         if (hand.length > 0 && !isOld)
-            animator.showRevealed(deckStatus.getChildAt(player), top.getString(R.string.label_revealed_hand),
-                    () -> new PileDialog(top, top.getString(R.string.pile_revealed_hand, name, hand.length), hand).show());
+            animator.showRevealed(deckStatus.getChildAt(player), top.getString(R.string.label_revealed_hand), hand, hands -> {
+                List<PileDialog.Section> sections = new ArrayList<PileDialog.Section>();
+                for (int j = 0; j < hands.size(); j++) {
+                    if (j == 0 || !Arrays.equals(hands.get(j), hands.get(j - 1))) // the same hand only once
+                        sections.add(new PileDialog.Section(top.getString(R.string.pile_revealed_hand, name, hands.get(j).length), hands.get(j)));
+                }
+                new PileDialog(top, sections).show();
+            });
         return top.getString(R.string.revealed, name + ": " + GameTableViews.cardsInPlay.get(i).name);
     }
     /**

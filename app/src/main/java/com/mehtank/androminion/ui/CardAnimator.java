@@ -1,6 +1,8 @@
 package com.mehtank.androminion.ui;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import android.content.Context;
@@ -31,7 +33,8 @@ import com.vdom.comms.MyCard;
  * Shows which cards a player gained, trashed or revealed, or where a card went, as small labels next to the player's name. The
  * icon in front of the card says what happened to it, and a tap on the label shows the card.
  * The labels stay until the end of that player's next turn, so that nobody has to look them up in the log. A line
- * separates those of different turns, and those of earlier turns are paler.
+ * separates those of different turns, and those of earlier turns are paler. When the same thing happens again, the label
+ * counts it, also in the turns of the others, but not from one turn of the player to the next: the first one goes sooner.
  */
 public class CardAnimator {
 	private static final String TAG = "CardAnimator";
@@ -70,24 +73,33 @@ public class CardAnimator {
 	/** Counts the turns of all players */
 	private int turn;
 
-	/** What a label says, and how many of the card in a row */
+	/** What a label says, and how many times in a row it happened */
 	private static class Shown {
 		final String name;
 		final ShowCardType type;
 		final TileDrawable tile;
-		/** The turn of the game in which it happened, and how many turns the player of this row had begun by then */
-		final int turn, ownTurn;
-		int count = 1;
+		/** How many turns the player of this row had begun by then */
+		final int ownTurn;
+		/** The turn of the game in which it happened, the last time */
+		int turn;
+		int count;
+		/** The cards of the hands, the newest one first, if it was a whole hand */
+		final List<int[]> hands = new ArrayList<int[]>();
 		boolean old, leaves;
 		Runnable noLongerNew;
 
-		Shown(String name, ShowCardType type, TileDrawable tile, int turn, int ownTurn) {
+		Shown(String name, ShowCardType type, TileDrawable tile, int ownTurn) {
 			this.name = name;
 			this.type = type;
 			this.tile = tile;
-			this.turn = turn;
 			this.ownTurn = ownTurn;
 		}
+	}
+
+	/** After a tap on the label for a revealed hand */
+	public interface HandsListener {
+		/** @param hands the newest one first */
+		void show(List<int[]> hands);
 	}
 
 	/**
@@ -96,33 +108,46 @@ public class CardAnimator {
 	 * @param isOld whether it happened before the game was interrupted. Then it is shown without animation.
 	 */
 	public void showCard(View player, MyCard card, ShowCardType type, boolean isOld) {
-		show(player, card.name, card, type, isOld, () -> {
+		show(player, card.name, card, type, isOld, null, label -> {
 			CardGroup group = new CardGroup(player.getContext(), false);
 			new CardView(player.getContext(), group, card).showDetails(false);
 		});
 	}
 
-	/** A single label for all cards that a player reveals together; a tap on it shows them */
-	public void showRevealed(View player, String text, Runnable onTap) {
-		show(player, text, null, ShowCardType.REVEALED, false, onTap);
+	/** A single label for all cards that a player reveals together; a tap on it shows them, and those of the hands before it */
+	public void showRevealed(View player, String text, int[] hand, HandsListener onTap) {
+		show(player, text, null, ShowCardType.REVEALED, false, hand, label -> {
+			onTap.show(((Shown) label.getTag()).hands);
+		});
 	}
 
-	/** @param card for the colours of the label, or null */
-	private void show(View player, String name, MyCard card, ShowCardType type, boolean isOld, Runnable onTap) {
+	/**
+	 * @param card for the colours of the label, or null
+	 * @param hand the cards of a whole hand, or null
+	 */
+	private void show(View player, String name, MyCard card, ShowCardType type, boolean isOld, int[] hand, View.OnClickListener onTap) {
 		if (player == null)
 			return;
 		final LinearLayout labels = (LinearLayout) player.findViewById(R.id.labels);
-		TextView last = getLast(labels, type);
-		final boolean again = card != null && last != null && ((Shown) last.getTag()).name.equals(name) && ((Shown) last.getTag()).turn == turn;
-		final TextView label = again ? last : makeLabel(player.getContext(), name, card, type, turn, getOwnTurn(labels));
+		TextView same = getSame(labels, name, type);
+		final boolean again = same != null;
+		final TextView label = again ? same : makeLabel(player.getContext(), name, card, type, getOwnTurn(labels));
 		final Shown shown = (Shown) label.getTag();
+		shown.turn = turn;
+		shown.count++;
+		if (hand != null)
+			shown.hands.add(0, hand);
 		if (!again) {
-			label.setOnClickListener(v -> onTap.run());
+			label.setOnClickListener(onTap);
 			label.setOnLongClickListener(v -> player.performLongClick());
+		} else if (shown.old) { // it belongs to this turn now
+			shown.old = false;
+			if (isOld)
+				label.setAlpha(1);
 		}
 		change(labels, () -> {
 			if (again) {
-				label.setText(name + " \u00d7" + ++shown.count);
+				label.setText(name + " \u00d7" + shown.count);
 				labels.removeView(label); // to the end, where it stays in sight
 			}
 			// As high as the row, so that it is easy to tap
@@ -235,11 +260,18 @@ public class CardAnimator {
 		return null;
 	}
 
-	/** @return the newest label for this kind of event, or null */
-	private static TextView getLast(LinearLayout labels, ShowCardType type) {
+	/**
+	 * @return the label that says the same, if it is the newest one, or in this turn the newest one for this kind of event:
+	 *         the player can reveal and discard in turns, for example. Otherwise null.
+	 */
+	private TextView getSame(LinearLayout labels, String name, ShowCardType type) {
 		for (int i = labels.getChildCount() - 1; i >= 0; i--) {
-			if (((Shown) labels.getChildAt(i).getTag()).type == type)
-				return (TextView) labels.getChildAt(i);
+			TextView label = (TextView) labels.getChildAt(i);
+			Shown shown = (Shown) label.getTag();
+			if (shown.leaves || shown.ownTurn != getOwnTurn(labels))
+				return null; // so are all before it
+			if (shown.type == type)
+				return shown.name.equals(name) && (shown.turn == turn || i == labels.getChildCount() - 1) ? label : null;
 		}
 		return null;
 	}
@@ -358,7 +390,7 @@ public class CardAnimator {
 		}
 	}
 
-	private static TextView makeLabel(Context context, String name, MyCard card, ShowCardType type, int turn, int ownTurn) {
+	private static TextView makeLabel(Context context, String name, MyCard card, ShowCardType type, int ownTurn) {
 		TextView label = new TextView(context);
 		label.setTextAppearance(context, R.style.style_cardview_name);
 		label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
@@ -376,7 +408,7 @@ public class CardAnimator {
 			tile.setCard(color, color, color);
 			tile.setBorder(CardView.getThemeColor(context, R.attr.tileBorderColor), 1);
 		}
-		label.setTag(new Shown(name, type, tile, turn, ownTurn));
+		label.setTag(new Shown(name, type, tile, ownTurn));
 		if (type.icon != 0) {
 			Drawable icon = ContextCompat.getDrawable(context, type.icon).mutate();
 			icon.setTint(label.getCurrentTextColor());
