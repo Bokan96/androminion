@@ -15,7 +15,8 @@ import com.mehtank.androminion.R;
 
 /**
  * The notifications of a network game: a quiet one that stays while the game runs, so that Android doesn't stop the app
- * in the background, and one with a sound when the game waits for this person and the table isn't on the screen.
+ * in the background, and one with a sound when the game waits for this person and the table isn't on the screen. Also one
+ * after an update.
  * Everything fails quietly: the game works without them.
  */
 public final class GameNotifications {
@@ -24,6 +25,8 @@ public final class GameNotifications {
     private static final String CHANNEL_WAITING = "waiting";
     private static final int RUNNING = 1;
     private static final int WAITING = 2;
+    private static final String CHANNEL_UPDATED = "updated";
+    private static final int UPDATED = 3;
 
     private GameNotifications() {
     }
@@ -61,6 +64,22 @@ public final class GameNotifications {
 
     public static void hideWaiting(Context context) {
         manager(context).cancel(WAITING);
+    }
+
+    /** Without a sound: the app has updated itself, which has closed it */
+    public static void showUpdated(Context context, String version) {
+        try {
+            manager(context).notify(UPDATED, builder(context, CHANNEL_UPDATED, R.string.update_channel, NotificationManager.IMPORTANCE_LOW)
+                    .setContentTitle(context.getString(R.string.update_done, version))
+                    .setContentText(context.getString(R.string.update_done_text))
+                    .setAutoCancel(true).build());
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Can't show that the app is updated", e);
+        }
+    }
+
+    public static void hideUpdated(Context context) {
+        manager(context).cancel(UPDATED);
     }
 
     private static NotificationManager manager(Context context) {

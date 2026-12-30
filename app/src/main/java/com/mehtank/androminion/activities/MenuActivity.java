@@ -26,6 +26,7 @@ import androidx.preference.PreferenceManager;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.fragments.StartGameFragment.OnStartGameListener;
+import com.mehtank.androminion.server.GameNotifications;
 import com.mehtank.androminion.ui.GuideTips;
 import com.mehtank.androminion.util.ErrorReport;
 import com.mehtank.androminion.util.ThemeSetter;
@@ -248,6 +249,7 @@ OnStartGameListener {
         updateContinueButton();
         checkForUpdate();
         Updates.resume(this); // back from allowing the app to install the update
+        GameNotifications.hideUpdated(this); // it's open again
         Fragment page = getSupportFragmentManager().findFragmentById(R.id.fragment_content);
         if (mTwoColums && page instanceof StartGameFragment && ((StartGameFragment) page).isOutdated())
             getSupportFragmentManager().beginTransaction().replace(R.id.fragment_content, createStartGameFragment()).commit();

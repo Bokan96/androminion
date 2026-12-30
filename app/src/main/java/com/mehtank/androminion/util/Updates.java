@@ -1,6 +1,7 @@
 package com.mehtank.androminion.util;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,18 +15,26 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInstaller;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
+import android.util.Log;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.preference.PreferenceManager;
 
@@ -41,9 +50,10 @@ import okhttp3.ResponseBody;
 /**
  * Keeps the app up to date without an app store: the relay (see relay/README.md) knows the newest release and sends
  * its APK, but only to the app, which sends the key UPDATE_KEY. The app looks once a day, and on request on the About
- * page; a newer version is downloaded, checked against its SHA-256 and handed to Android's installer. It is signed with
- * the same key, so the saved game and the settings stay. From Android 8 on, the app asks for the permission to install
- * apps before the download, see start(), so that the new version is installed as soon as it is there.
+ * page; a newer version is downloaded, checked against its SHA-256 and installed. It is signed with the same key, so the
+ * saved game and the settings stay. From Android 8 on, the app needs the permission to install apps, which it asks for
+ * before the download, see start(). With it, Android 12 and later install the update without a question, see
+ * installQuietly(); before that, Android's installer asks each time.
  */
 public final class Updates {
     /** A release that the relay has */
@@ -70,6 +80,7 @@ public final class Updates {
         void onResult(Release newer, String error);
     }
 
+    private static final String TAG = "Updates";
     private static final long DAY_MS = 24 * 60 * 60 * 1000L;
     /** The release waiting for the permission to install apps, and since when, see start() and resume() */
     private static final String PREF_PENDING = "update_pending", PREF_PENDING_SINCE = "update_pending_since";
@@ -178,7 +189,7 @@ public final class Updates {
             askToInstall(activity, release);
     }
 
-    /** @return whether Android lets the app open its installer; before Android 8 the installer itself asks */
+    /** @return whether Android lets the app install apps; before Android 8 the installer itself asks */
     private static boolean mayInstall(Activity activity) {
         return Build.VERSION.SDK_INT < 26 || activity.getPackageManager().canRequestPackageInstalls();
     }
@@ -288,15 +299,99 @@ public final class Updates {
         }, "Update download").start();
     }
 
-    /**
-     * Android's installer replaces the app. The permission was asked for before the download; if it was taken back
-     * meanwhile, it is asked for again, and the downloaded file is installed when the player comes back.
-     */
+    /** The permission was asked for before the download; if it was taken back meanwhile, it is asked for again */
     private static void install(Activity activity, File file, Release release) {
-        if (!mayInstall(activity)) {
+        if (!mayInstall(activity))
             askToInstall(activity, release);
-            return;
-        }
+        else if (Build.VERSION.SDK_INT >= 31)
+            installQuietly(activity, file, release);
+        else
+            openInstaller(activity, file);
+    }
+
+    /**
+     * Without a question: Android allows this to an app that updates itself and has the permission to install apps. It closes the app for that, and
+     * UpdatedReceiver then says that the new version is there. If Android wants to ask after all, its question opens,
+     * and if this way fails, its installer does.
+     */
+    @RequiresApi(31)
+    private static void installQuietly(Activity activity, File file, Release release) {
+        final Context app = activity.getApplicationContext();
+        final AlertDialog note = new AlertDialog.Builder(activity).setCancelable(false)
+                .setMessage(activity.getString(R.string.update_installing, release.name)).show();
+        final String action = app.getPackageName() + ".INSTALL_STATUS";
+        final BroadcastReceiver status = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent result) {
+                int code = result.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+                if (note.isShowing() && !activity.isDestroyed())
+                    note.dismiss();
+                if (code == PackageInstaller.STATUS_PENDING_USER_ACTION) { // the answer comes here, too
+                    Intent question = result.getParcelableExtra(Intent.EXTRA_INTENT);
+                    if (question != null)
+                        activity.startActivity(question);
+                    return;
+                }
+                app.unregisterReceiver(this);
+                if (code != PackageInstaller.STATUS_SUCCESS && code != PackageInstaller.STATUS_FAILURE_ABORTED) {
+                    Log.w(TAG, "Not installed: " + result.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
+                    if (!activity.isDestroyed())
+                        openInstaller(activity, file);
+                }
+            }
+        };
+        ContextCompat.registerReceiver(app, status, new IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED);
+        new Thread(() -> {
+            PackageInstaller installer = app.getPackageManager().getPackageInstaller();
+            int id = 0;
+            try {
+                PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                params.setAppPackageName(app.getPackageName());
+                params.setSize(file.length());
+                params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+                id = installer.createSession(params);
+                try (PackageInstaller.Session session = installer.openSession(id)) {
+                    try (InputStream in = new FileInputStream(file); OutputStream out = session.openWrite("app", 0, file.length())) {
+                        byte[] buffer = new byte[64 * 1024];
+                        int read;
+                        while ((read = in.read(buffer)) > 0)
+                            out.write(buffer, 0, read);
+                        session.fsync(out);
+                    }
+                    session.commit(PendingIntent.getBroadcast(app, id, new Intent(action).setPackage(app.getPackageName()),
+                            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE).getIntentSender());
+                }
+            } catch (IOException | RuntimeException e) {
+                Log.w(TAG, "Can't install", e);
+                if (id != 0) {
+                    try {
+                        installer.abandonSession(id);
+                    } catch (RuntimeException gone) {
+                        Log.w(TAG, "The session is over", gone);
+                    }
+                }
+                activity.runOnUiThread(() -> {
+                    app.unregisterReceiver(status);
+                    if (activity.isDestroyed())
+                        return;
+                    note.dismiss();
+                    openInstaller(activity, file);
+                });
+            }
+        }, "Update installation").start();
+    }
+
+    /** Once a release is installed, its file isn't needed any more */
+    static void removeDownloads(Context context) {
+        File[] files = new File(context.getCacheDir(), "updates").listFiles();
+        for (File file : files == null ? new File[0] : files)
+            file.delete();
+    }
+
+    /**
+     * Android's installer replaces the app, after its own question.
+     */
+    private static void openInstaller(Activity activity, File file) {
         Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".updates", file);
         Intent intent = new Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -308,7 +403,7 @@ public final class Updates {
     }
 
     private static String sha256(File file) {
-        try (InputStream in = new java.io.FileInputStream(file)) {
+        try (InputStream in = new FileInputStream(file)) {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             byte[] buffer = new byte[64 * 1024];
             int read;

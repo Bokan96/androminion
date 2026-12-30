@@ -13,6 +13,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Updates: the app downloads the new version and hands it to Android's installer, see util/Updates.java -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <supports-screens
         android:anyDensity="true"
@@ -105,6 +106,13 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
         <!-- The downloaded update, for Android's installer -->
+        <receiver
+            android:name=".util.UpdatedReceiver"
+            android:exported="false" >
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.updates"
