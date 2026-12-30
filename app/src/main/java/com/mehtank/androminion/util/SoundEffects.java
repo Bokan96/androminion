@@ -36,7 +36,7 @@ public class SoundEffects {
     private static final String TAG = "SoundEffects";
 
     public enum Sound {
-        /** A Treasure lands on the table, after the sound for all of them. Very quiet, and the first to make way. */
+        /** A Treasure of the player or any card of an opponent lands on the table. Very quiet, and the first to make way. */
         PLACE(40, R.raw.sfx_play, R.raw.sfx_play_2, R.raw.sfx_play_3),
         /** The player selects a card, or presses a button outside of the game */
         SELECT(30, R.raw.sfx_select),
@@ -46,10 +46,8 @@ public class SoundEffects {
         OPEN(150, R.raw.sfx_open),
         /** Two cards never sound exactly the same: three pitches */
         PLAY(90, R.raw.sfx_play, R.raw.sfx_play_2, R.raw.sfx_play_3),
-        /** The player plays Treasures, usually many at once */
-        COINS(400, R.raw.sfx_coins),
         GAIN(150, R.raw.sfx_gain, R.raw.sfx_gain_2, R.raw.sfx_gain_3),
-        BUY(300, R.raw.sfx_buy),
+        BUY(300, R.raw.sfx_coins),
         TRASH(300, R.raw.sfx_trash),
         SHUFFLE(1000, R.raw.sfx_shuffle),
         /** Somebody attacks the player */

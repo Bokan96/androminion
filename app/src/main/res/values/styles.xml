@@ -189,8 +189,12 @@
         <item name="android:stateListAnimator">?attr/buttonPress</item>
     </style>
 
+    <!-- Below the top bar, which stays in sight, and so also below the camera -->
     <style name="Widget.Tabletop.OverflowMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
         <item name="android:popupBackground">?attr/popupBoxBackground</item>
+        <item name="overlapAnchor">false</item>
+        <item name="android:dropDownHorizontalOffset">-8dp</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
     </style>
 
     <style name="Widget.Tabletop.Spinner" parent="Widget.AppCompat.Spinner">

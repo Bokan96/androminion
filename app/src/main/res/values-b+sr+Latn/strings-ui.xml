@@ -46,6 +46,10 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 12.7b</h3>
+		* Meni ⋮ otvara se ispod gornje trake, koja ostaje vidljiva <br>
+		* Karte protivnika tiho se čuju kada padnu na sto, kao i vaša Blaga <br>
+		* Kupovina zvuči kao novčići, a dugme za igranje Blaga kao i svako drugo dugme <br>
 		<h3>Verzija 12.6b</h3>
 		* Brojevi na spisku vaših karata menjaju se postepeno dok se karte pomeraju <br>
 		* Prevlačenje prsta preko karata u ruci više ne prekida igru <br>

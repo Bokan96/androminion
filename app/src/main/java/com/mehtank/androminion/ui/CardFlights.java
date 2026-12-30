@@ -105,8 +105,8 @@ class CardFlights {
         private boolean expected;
         /** Whether this is a token on its way to Trade Route, which rolls once around */
         boolean isToken;
-        /** Whether this is the viewer's own Treasure on its way to the table, where it makes a quiet sound */
-        boolean isTreasure;
+        /** Whether this is an opponent's card or the viewer's Treasure on its way to the table, where it makes a quiet sound */
+        boolean isHeard;
 
         private ImageView ghost;
         private ValueAnimator animator;
@@ -201,7 +201,7 @@ class CardFlights {
                 pile.arrive();
             else if (pile != null)
                 pile.bump();
-            if (isTreasure)
+            if (isHeard)
                 SoundEffects.play(top, SoundEffects.Sound.PLACE);
             if (isToken && tokensOnWay > 0)
                 showTokensOnWay(tokensOnWay - 1);
@@ -376,6 +376,8 @@ class CardFlights {
                     trash.bump();
                 if (bringsGain(viewer))
                     deck.bump();
+                if (added && played.length > shownPlayed.length)
+                    SoundEffects.play(top, SoundEffects.Sound.PLACE);
             }
         }
         tellTokensOnWay();
@@ -457,7 +459,7 @@ class CardFlights {
             Old fromHand = mine ? take(gone, played[i]) : null;
             fromMyHand |= fromHand != null;
             Flight flight = add(fromHand != null ? at(fromHand.place) : handOf(gs.whoseTurn), null).into(playedRow, i);
-            flight.isTreasure = mine && GameTableViews.intToMyCard(played[i]).isTreasure;
+            flight.isHeard = !mine || GameTableViews.intToMyCard(played[i]).isTreasure;
             if (fromHand != null)
                 flight.picture = fromHand.takePicture().picture;
             else if (mine)

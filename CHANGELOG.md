@@ -1,5 +1,13 @@
 # Changelog
 
+## 12.7b (2026-12-30)
+
+### Changed
+- **The ⋮ menu** opens below the top bar, with a gap to the right edge, instead of on top of the bar. So the bar and the camera stay clear, also in Statistics.
+- **Opponents' cards** make the same quiet sound as your Treasures when they land on the table, also without animations or with very fast opponents (`SoundEffects.Sound.PLACE`).
+- **Buying** has the sound of coins that Play Treasures had. The sound that buying had is gone.
+- **Playing Treasures:** the button sounds like any other button, and then each Treasure lands with its quiet sound, as before. The same goes for a single Treasure.
+
 ## 12.6b (2026-12-30)
 
 ### Changed

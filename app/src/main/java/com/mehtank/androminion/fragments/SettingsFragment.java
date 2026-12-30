@@ -117,7 +117,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             Preference preference = findPreference(key);
             if (preference != null && rootKey != null) {
                 preference.setOnPreferenceChangeListener((p, value) -> {
-                    getListView().post(() -> SoundEffects.play(requireContext(), SoundEffects.Sound.COINS));
+                    getListView().post(() -> SoundEffects.play(requireContext(), SoundEffects.Sound.BUY));
                     return true;
                 });
             }
