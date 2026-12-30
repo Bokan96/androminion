@@ -7,6 +7,11 @@
 - **Buying with a double tap:** the second tap has to come within 300 ms, as long as Android's own double tap, instead of 400 ms. Two single taps bought cards by accident.
 
 ### Fixed
+- **Leaving the game by accident:** a swipe over the hand from the edge of the screen was Android's gesture for Back, and the second one within three seconds led to the main menu. Over the hand and its buttons, a swipe now only scrolls the cards. Back works everywhere else, as before.
+- **Sounds lost their beginning** after a few seconds of silence, above all the one for your turn: phones switch their audio output off then, and it takes a moment to come back. While a screen of the app is open, a loop that can't be heard now keeps it on (`SoundEffects.stayAwake()`, `sfx_silence.wav`). Behind other apps it stops.
+- **After an error**, the main menu offers the report at once. Until now, when Android opened the menu again by itself, it said nothing until a later start. The report now also covers what the app can't notice itself, e.g. that Android closed it because it needed too much memory (`ErrorReport.takeFromAndroid()`, Android 11 and later).
+- **Memory:** the connection between the engine and the table kept everything it had sent until the end of the game, up to 50 MB in a long one. Now it's less than 1 MB (`Comms.SendingThread`).
+- **An error while something is sent to the table** no longer closes the app: the table opens again where the game was.
 - **The sound of opening cards** came late. It's now played before the card's image is loaded, and the recording begins without the 80 ms in which it slowly swelled.
 - **The language:** when the phone switched to dark mode or another text size during a game, new texts such as the question before "Restart Game" were in the phone's language instead of the one chosen in Settings.
 

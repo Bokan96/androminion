@@ -387,9 +387,13 @@ public class Comms {
 
         private LinkedBlockingQueue<Event> toSendQueue = new LinkedBlockingQueue<Event>();
         private class SendingThread extends Thread {
+            /** Both streams keep every object until then: without it, that is up to 50 MB in a long game */
+            private static final int FORGET_AFTER = 50;
+
             @Override
             public void run() {
                 Event toSend;
+                int sent = 0;
                 while (true) {
                     try {
                         toSend = toSendQueue.take();
@@ -399,8 +403,11 @@ public class Comms {
                     debug("sending event " + toSend.toString());
                     boolean isLast = toSend.t == EType.KILLSENDER;
                     try {
-                        if (!isLast)
+                        if (!isLast) {
+                            if (++sent % FORGET_AFTER == 0)
+                                oos.reset();
                             oos.writeObject(toSend);
+                        }
                         if (isLast || toSendQueue.isEmpty())
                             oos.flush();
                     } catch (IOException e) {
@@ -410,11 +417,26 @@ public class Comms {
                             injectNullReceived();
                             parent.sendErrorHandler(e);
                         }
+                    } catch (RuntimeException e) {
+                        // The engine has changed something while it was being sent, and what comes next can't be read.
+                        // The app then connects again and goes on where it was, see GameActivity.lostConnection().
+                        e.printStackTrace();
+                        closeSocket();
                     }
                     if (isLast)
                         break;
                 } // while (true)
                 debug("sending thread dying");
+            }
+        }
+
+        private void closeSocket() {
+            Socket client = pclient;
+            try {
+                if (client != null)
+                    client.close();
+            } catch (IOException e) {
+                // it is closed anyway
             }
         }
 

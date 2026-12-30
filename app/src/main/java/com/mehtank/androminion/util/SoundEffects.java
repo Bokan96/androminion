@@ -29,6 +29,8 @@ import com.mehtank.androminion.activities.StatisticsActivity;
  * Screens. The game keeps them from its beginning to its end, also behind other apps.
  * They are heard at once: the files begin without a silence and have 48 kHz, the rate of nearly all phones. Android
  * plays other rates, and so other speeds, with a delay.
+ * After a few seconds without a sound, the phone switches its audio output off, and then loses the beginning of the next
+ * sound. So a loop that nobody hears keeps it on while a screen of the app is open, see stayAwake().
  */
 public class SoundEffects {
     private static final String TAG = "SoundEffects";
@@ -73,6 +75,11 @@ public class SoundEffects {
 
     private static SoundPool pool;
     private static int users;
+    /** Screens of the app that are open. Behind other apps, the audio output may be switched off. */
+    private static int screens;
+    /** The loop that nobody hears, and its stream while it is played, or 0 */
+    private static int silence, awake;
+    private static final int FIRST_PRIORITY = 100, FOREVER = -1;
     /** PLACE, compared to PLAY */
     private static final float QUIET = 0.15f;
     /** A screen that closes sooner than this after a button does so because of the button */
@@ -84,15 +91,18 @@ public class SoundEffects {
         users++;
         if (pool != null)
             return;
-        pool = new SoundPool.Builder().setMaxStreams(5)
+        pool = new SoundPool.Builder().setMaxStreams(6) // with the silence
                 .setAudioAttributes(new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_GAME)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build())
                 .build();
+        Context app = context.getApplicationContext();
+        pool.setOnLoadCompleteListener((loaded, id, status) -> stayAwake(app));
+        silence = pool.load(app, R.raw.sfx_silence, 1);
         for (Sound sound : Sound.values()) {
             for (int i = 0; i < sound.files.length; i++)
-                sound.ids[i] = pool.load(context.getApplicationContext(), sound.files[i], 1); // in the background
+                sound.ids[i] = pool.load(app, sound.files[i], 1); // in the background
         }
     }
 
@@ -102,6 +112,20 @@ public class SoundEffects {
             return;
         pool.release();
         pool = null;
+        awake = 0;
+    }
+
+    /** Keeps the audio output on while a screen of the app is open and sounds are on, or lets it go */
+    private static synchronized void stayAwake(Context context) {
+        if (pool == null)
+            return;
+        boolean wanted = screens > 0 && isOn(context);
+        if (wanted && awake == 0) {
+            awake = pool.play(silence, 1, 1, FIRST_PRIORITY, FOREVER, 1); // 0 until it is loaded
+        } else if (!wanted && awake != 0) {
+            pool.stop(awake);
+            awake = 0;
+        }
     }
 
     /** Keeps the sounds loaded for every screen, and lets the volume keys change their volume */
@@ -114,10 +138,14 @@ public class SoundEffects {
         @Override
         public void onActivityStarted(@NonNull Activity activity) {
             open(activity);
+            screens++;
+            stayAwake(activity);
         }
 
         @Override
         public void onActivityStopped(@NonNull Activity activity) {
+            screens--;
+            stayAwake(activity);
             close();
         }
 
@@ -205,6 +233,7 @@ public class SoundEffects {
         if (now - sound.lastPlayed < sound.pause)
             return;
         sound.lastPlayed = now;
+        stayAwake(context); // sounds can have been switched on since the screen has opened
 
         float volume = PreferenceManager.getDefaultSharedPreferences(context).getInt("sound_volume", 70) / 100f;
         volume *= volume; // half way on the slider should sound half as loud

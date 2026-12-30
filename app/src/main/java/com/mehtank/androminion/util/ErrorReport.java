@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
@@ -12,12 +13,18 @@ import java.util.Date;
 import java.util.Locale;
 
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.AlertDialog;
+import android.app.ApplicationExitInfo;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
+
+import androidx.annotation.RequiresApi;
+import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
 
@@ -28,6 +35,8 @@ import com.mehtank.androminion.R;
 public class ErrorReport {
     /** A chat app takes no longer texts; the start is what matters */
     private static final int MAX_LENGTH = 30000;
+    /** When the app had ended the last time that offer() has looked */
+    private static final String LAST_EXIT_PREF = "last_exit";
 
     private static File getFile(Context context) {
         return new File(context.getFilesDir(), "error_report.txt");
@@ -37,17 +46,59 @@ public class ErrorReport {
     static String save(Context context, Throwable error) {
         StringWriter trace = new StringWriter();
         error.printStackTrace(new PrintWriter(trace, true)); // with the kind of error and its causes
-        String report = "Androminion " + getVersion(context) + ", Android " + Build.VERSION.RELEASE + " (" + Build.VERSION.SDK_INT + "), "
-                + Build.MANUFACTURER + " " + Build.MODEL + "\n"
-                + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(new Date()) + "\n\n" + trace;
-        if (report.length() > MAX_LENGTH)
-            report = report.substring(0, MAX_LENGTH);
+        String report = write(context, new Date(), trace.toString());
         try (FileOutputStream out = new FileOutputStream(getFile(context))) {
             out.write(report.getBytes(StandardCharsets.UTF_8));
         } catch (IOException e) {
             // the app is closing anyway
         }
         return report;
+    }
+
+    private static String write(Context context, Date date, String error) {
+        String report = "Androminion " + getVersion(context) + ", Android " + Build.VERSION.RELEASE + " (" + Build.VERSION.SDK_INT + "), "
+                + Build.MANUFACTURER + " " + Build.MODEL + "\n"
+                + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(date) + "\n\n" + error;
+        return report.length() > MAX_LENGTH ? report.substring(0, MAX_LENGTH) : report;
+    }
+
+    /**
+     * Not every end of the app is an error that save() gets to see: Android also closes apps that hang or need too much
+     * memory, and it remembers why.
+     * @return the report about the last such end while the app was on the screen, each one only once, or null
+     */
+    @RequiresApi(Build.VERSION_CODES.R)
+    private static String takeFromAndroid(Context context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        long seen = prefs.getLong(LAST_EXIT_PREF, 0), newest = seen;
+        String report = null;
+        for (ApplicationExitInfo exit : context.getSystemService(ActivityManager.class).getHistoricalProcessExitReasons(null, 0, 10)) {
+            newest = Math.max(newest, exit.getTimestamp());
+            int reason = exit.getReason();
+            boolean closed = reason == ApplicationExitInfo.REASON_CRASH_NATIVE || reason == ApplicationExitInfo.REASON_ANR
+                    || reason == ApplicationExitInfo.REASON_CRASH && seen > 0
+                    || exit.getImportance() <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
+                    && (reason == ApplicationExitInfo.REASON_LOW_MEMORY || reason == ApplicationExitInfo.REASON_SIGNALED
+                    || reason == ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE);
+            if (closed && report == null && exit.getTimestamp() > seen)
+                report = write(context, new Date(exit.getTimestamp()), exit + "\n\n" + getTrace(exit));
+        }
+        prefs.edit().putLong(LAST_EXIT_PREF, newest).apply();
+        return report;
+    }
+
+    /** @return what Android has kept about it, as far as it is text */
+    @RequiresApi(Build.VERSION_CODES.R)
+    private static String getTrace(ApplicationExitInfo exit) {
+        byte[] bytes = new byte[MAX_LENGTH];
+        int length = 0;
+        try (InputStream in = exit.getTraceInputStream()) {
+            for (int read = 0; in != null && read >= 0 && length < bytes.length; read = in.read(bytes, length, bytes.length - length))
+                length += read;
+        } catch (IOException e) {
+            // then without it
+        }
+        return new String(bytes, 0, length, StandardCharsets.ISO_8859_1).replaceAll("[^\\x20-\\x7e\\n]+", " ");
     }
 
     private static String getVersion(Context context) {
@@ -78,6 +129,14 @@ public class ErrorReport {
     /** After an error, asks once whether to share the report. */
     public static void offer(Activity activity) {
         String report = take(activity);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            String other = takeFromAndroid(activity);
+            report = report == null ? other : report;
+        }
+        share(activity, report);
+    }
+
+    private static void share(Activity activity, String report) {
         if (report == null)
             return;
         new AlertDialog.Builder(activity)

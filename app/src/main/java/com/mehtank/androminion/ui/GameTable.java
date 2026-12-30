@@ -49,6 +49,7 @@ import android.widget.Toast;
 import android.widget.ToggleButton;
 
 
+import androidx.core.view.ViewCompat;
 import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
@@ -578,6 +579,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         supply = findViewById(R.id.supply);
         initTable();
         tr = (LinearLayout) findViewById(R.id.tr);
+        // Over the hand and its buttons, a swipe from the edge of the screen isn't Android's gesture for Back: whoever
+        // scrolls the hand would leave the game with the second one. Android allows this for 200dp.
+        tr.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+                ViewCompat.setSystemGestureExclusionRects(v, Collections.singletonList(new Rect(0, 0, right - left, bottom - top))));
         boardScroll = (ScrollView) findViewById(R.id.boardScroll);
         board = (ViewGroup) findViewById(R.id.board);
         board.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {

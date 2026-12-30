@@ -123,8 +123,7 @@ OnStartGameListener {
                     .setOnCancelListener(dialog -> SoundEffects.back(this))
                     .show();
         }
-        if (savedInstanceState == null)
-            ErrorReport.offer(this);
+        ErrorReport.offer(this); // also when Android opens the menu again because an error has closed the game
     }
 
     private Fragment createStartGameFragment() {

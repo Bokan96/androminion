@@ -84,7 +84,7 @@ public class ThisApplication extends Application
 			try {
 				String report = ErrorReport.save(getApplicationContext(), e);
 				FileManager.appendRootFile(getApplicationContext(), "crashes.txt", (report + "\n\n").getBytes(StandardCharsets.UTF_8));
-			} catch (Exception ignored) {
+			} catch (Throwable ignored) { // also when there is no memory left
 			}
 
 			if (defaultUncaughtHandler != null)

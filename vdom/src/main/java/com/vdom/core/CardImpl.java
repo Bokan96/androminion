@@ -61,7 +61,8 @@ public class CardImpl implements Card, Comparable<Card>{
 
     static int maxNameLen;    // across all cards
     
-    private ArrayList<Card> multiplyingCards;
+    /** Not for the app: the engine can change it while the card is being sent, see Comms */
+    private transient ArrayList<Card> multiplyingCards;
     
     // Implementation (mutable)
     private Integer id;

@@ -48,7 +48,8 @@
 <![CDATA[
 		<h3>Version 12.6b</h3>
 		* The numbers in the list of your cards count while the cards move <br>
-		* The sound of opening cards is heard at once <br>
+		* Swiping over your hand no longer leaves the game <br>
+		* Sounds no longer lose their beginning, and the sound of opening cards is heard at once <br>
 		* Buying with a double tap needs a quicker second tap <br>
 		* The game stays in your language when the phone changes to dark mode or another text size <br>
 		<h3>Version 12.5b</h3>
