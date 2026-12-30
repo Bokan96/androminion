@@ -476,7 +476,7 @@
     <string name="SirVander_name">Sir Vander</string>
     <string name="SirVander_desc">Tous vos adversaires dévoilent les 2 premières cartes de leur deck, écartent l\'une d\'elle coûtant de $3 à $6 et défaussent le reste. Si un Chevalier est écarté ainsi, écartez cette carte-ci.\n\nLorsque vous écartez cette Sir Vander, recevez une carte Or.</string>
     <string name="VirtualKnight_name">Chevaliers</string>
-    <string name="VirtualKnight_desc" />
+    <string name="VirtualKnight_desc">Cette pile contient 10 Chevaliers différents, mélangés. Seule la carte du dessus est face visible, et elle seule peut être reçue ou achetée.</string>
     
     <string name="Advisor_name">Conseiller</string>
     <string name="Advisor_desc">Dévoilez les 3 premières cartes de votre deck. Le joueur à votre gauche choisit l\'une d\'entre elles. Défaussez cette carte. Prenez les autres cartes en main.</string>

@@ -13,8 +13,11 @@ import com.mehtank.androminion.R;
 import com.mehtank.androminion.ui.CardView;
 import com.mehtank.androminion.ui.CardView.CardState;
 import com.mehtank.androminion.ui.Strings;
+import com.vdom.api.Card;
 import com.vdom.comms.GameStatus;
 import com.vdom.comms.MyCard;
+import com.vdom.core.Cards;
+import com.vdom.core.Expansion;
 import com.vdom.core.Type;
 
 /**
@@ -126,6 +129,20 @@ public class CardGroup extends BaseAdapter {
      */
     public void setGains(int[] gains) {
         this.gains = gains;
+    }
+
+    /** Whether a tile has the symbol of the card's expansion where a pile has its number of cards */
+    private boolean showsExpansions;
+
+    public void setShowsExpansions(boolean shows) {
+        showsExpansions = shows;
+    }
+
+    /** @return the card's expansion, in the edition that the settings have for new games, or null */
+    private Expansion getExpansion(MyCard card) {
+        Card known = showsExpansions ? Cards.cardNameToCard.get(card.originalSafeName) : null;
+        return known == null || known.getExpansion() == null ? null
+                : Editions.get(top, Editions.getFirst(known.getExpansion()));
     }
 
     private float squeeze;
@@ -271,6 +288,7 @@ public class CardGroup extends BaseAdapter {
             cv = (CardView) origView;
         }
         cv.setState(cs);
+        cv.setExpansion(getExpansion(cs.c));
         cv.setSqueeze(squeeze);
         cv.setGained(gains != null && cs.c.id < gains.length && gains[cs.c.id] > 0);
         try {

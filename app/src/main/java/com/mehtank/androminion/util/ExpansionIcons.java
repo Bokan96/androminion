@@ -33,6 +33,15 @@ public class ExpansionIcons {
      *         the app has none
      */
     public static Drawable get(Context context, Expansion expansion, float heightDp) {
+        return get(context, expansion, heightDp, true);
+    }
+
+    /** @return the symbol without space beside it, for a place of its own, see get() */
+    public static Drawable getNarrow(Context context, Expansion expansion, float heightDp) {
+        return get(context, expansion, heightDp, false);
+    }
+
+    private static Drawable get(Context context, Expansion expansion, float heightDp, boolean inBox) {
         Bitmap bitmap = expansion == null ? null : load(context, getFileName(expansion));
         if (bitmap == null)
             return null;
@@ -40,6 +49,8 @@ public class ExpansionIcons {
         int boxWidth = Math.round(height * BOX_RATIO);
         float scale = Math.min((float) height / bitmap.getHeight(), (float) boxWidth / bitmap.getWidth());
         int width = Math.max(1, Math.round(bitmap.getWidth() * scale)), shownHeight = Math.max(1, Math.round(bitmap.getHeight() * scale));
+        if (!inBox)
+            boxWidth = width;
         Bitmap box = Bitmap.createBitmap(boxWidth, height, Bitmap.Config.ARGB_8888);
         new Canvas(box).drawBitmap(Bitmap.createScaledBitmap(bitmap, width, shownHeight, true),
                 (boxWidth - width) / 2f, (height - shownHeight) / 2f, new Paint(Paint.FILTER_BITMAP_FLAG));

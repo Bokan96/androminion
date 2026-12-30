@@ -47,7 +47,12 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Verzija 12.4b</h3>
-		* Zvuci se čuju odmah, a dodir na karte na stolu računa se malo ranije <br>
+		* Zvuci se čuju odmah; poništavanje izbora, povratak i otvaranje karata imaju svoj zvuk, a svako Blago tiho legne na sto <br>
+		* Sto za igru zauzima ceo ekran, a „Poništi potez“ je sada u meniju ⋮ <br>
+		* Igrači pre igre: prevucite ih u redosled koji želite, a nasumični igrači se lakše podešavaju <br>
+		* Igre po izboru: na kartama je simbol njihove ekspanzije <br>
+		* Podešavanja, Izgled, Detalji karte: karta za probu i slike karata sa prevedenim tekstom <br>
+		* Od Androida 12 ažuriranja se instaliraju bez pitanja kada Androminion ima dozvolu za instaliranje <br>
 		<h3>Verzija 12.3b</h3>
 		* Muzika se menja kada igra počne i kada se posle nje vratite u glavni meni, a tiša je dok se prikazuju rezultati <br>
 		<h3>Verzija 12.2b</h3>
@@ -181,7 +186,6 @@
     <string name="start_none">Nijedna</string>
     <string name="start_extras">Dodaci</string>
     <string name="start_sideways">Događaji i slično</string>
-    <string name="start_no_sideways">Izabrane ekspanzije ih nemaju</string>
     <string name="start_platinum_colony">Platina i Kolonija</string>
     <string name="start_shelters">Skloništa</string>
     <string name="extra_auto">Auto</string>
@@ -200,9 +204,10 @@
     <string name="select_players">Igrači</string>
 	<string name="random_players">Nasumično</string>
 	<string name="random_players_box">Nasumični igrači</string>
-	<string name="probability_2_players">Verovatnoća za 2 igrača</string>
-	<string name="probability_3_4_players">Verovatnoća za 3–4 igrača</string>
-	<string name="probability_5_6_players">Verovatnoća za 5–6 igrača</string>
+	<string name="players_chosen">Izbor igrača</string>
+	<string name="random_players_number">Broj igrača, uključujući vas</string>
+	<string name="random_players_text">Ostali su nasumični kompjuterski igrači. Ako izaberete više brojeva, za svaku igru se izvlači jedan od njih.</string>
+	<string name="seat_order_hint">Zadržite i prevucite igrača da promenite redosled poteza. Ko počinje, određuje se nasumično.</string>
 	<string name="player">Igrač </string>
     <string name="you">Igrač</string>
     <string name="start_game">Počni igru!</string>
@@ -215,7 +220,7 @@
     <string name="player_add">Dodaj igrača</string>
     <string name="player_change">Promeni igrača</string>
     <string name="player_remove">Ukloni: %1$s</string>
-    <string name="player_person">Osoba (lokalno)</string>
+    <string name="player_person">Lokalno</string>
     <string name="name_taken">Ovo ime je već zauzeto.</string>
     <string name="pass_device">Uređaj preuzima %1$s</string>
     <string name="pass_device_tap">Dodirni da vidiš svoje karte</string>
@@ -513,7 +518,7 @@
 
     <!-- Network play -->
     <string name="join_menu">Pridruži se igri</string>
-    <string name="player_network_person">Osoba (onlajn)</string>
+    <string name="player_network_person">Onlajn</string>
     <string name="player_group_people">Osobe</string>
     <string name="network_one_per_phone">U mrežnoj igri svaka osoba igra na svom telefonu. Izaberite ili osobe na ovom telefonu ili osobe na drugim telefonima.</string>
     <string name="network_hosting_channel">Mrežna igra</string>
@@ -576,6 +581,10 @@
     <string name="update_none">Imate najnoviju verziju.</string>
     <string name="update_failed">Provera ažuriranja nije uspela: %1$s</string>
     <string name="update_downloading">Preuzimanje verzije %1$s…</string>
+    <string name="update_installing">Instaliranje verzije %1$s… Androminion se zatvara kada se završi. Zatim ga samo ponovo otvorite.</string>
+    <string name="update_channel">Ažuriranja</string>
+    <string name="update_done">Androminion %1$s je instaliran</string>
+    <string name="update_done_text">Dodirnite da ga otvorite.</string>
     <string name="update_download_failed">Preuzimanje nije uspelo: %1$s</string>
     <string name="update_damaged">Preuzeta datoteka je oštećena. Pokušajte ponovo.</string>
     <string name="update_allow">Za ažuriranje dozvolite Androminionu da instalira aplikacije na sledećem ekranu i vratite se. Preuzimanje tada počinje samo.</string>

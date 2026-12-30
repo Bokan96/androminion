@@ -61,13 +61,21 @@
 
     <!-- Options of the card styles, see settings.xml -->
     <string name="table_background_pref_title">Tafel</string>
+    <string name="card_tap_to_preview">Tik voor een voorbeeld</string>
+    <string name="credits_fonts">Lettertypen</string>
+    <string name="card_preview_next">Andere kaart</string>
+    <string-array name="showimages_names">
+        <item>Alleen tekst</item>
+        <item>Afbeelding</item>
+        <item>Vertaalde afbeelding</item>
+    </string-array>
     <string-array name="table_background_names">
         <item>Effen</item>
         <item>Vilt</item>
         <item>Hout</item>
         <item>Steen</item>
         <item>Damast</item>
-        <item>Willekeurig per spel</item>
+        <item>Willekeurig</item>
     </string-array>
     <string name="type_strip_pref_title">Kleurstrook</string>
     <string name="type_strip_pref_summary">De kleur van het kaarttype, links op elke tegel</string>

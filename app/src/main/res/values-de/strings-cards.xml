@@ -476,7 +476,7 @@
     <string name="SirVander_name">Sir Vander</string>
     <string name="SirVander_desc">Jeder Mitspieler muss die obersten beiden Karten seines Nachziehstapels aufdecken, eine davon entsorgen, die 3 bis 6 Geld kostet und die übrigen aufgedeckten Karten ablegen. Wenn dadurch ein Ritter entsorgt wird, entsorge Sir Vander. \nWenn du diese Karte entsorgst, nimm ein Gold.</string>
     <string name="VirtualKnight_name">Ritter</string>
-    <string name="VirtualKnight_desc"/>
+    <string name="VirtualKnight_desc">Dieser Stapel besteht aus 10 verschiedenen, gemischten Rittern. Nur die oberste Karte liegt offen, und nur sie kann gekauft oder genommen werden.</string>
     
     <string name="Advisor_name">Berater</string>
     <string name="Advisor_desc">Decke die 3 obersten Karten vom Nachziehstapel auf. Dein linker Nachbar wählt eine davon aus, die du dann ablegst. Die anderen Karten nimmst du auf die Hand.</string>

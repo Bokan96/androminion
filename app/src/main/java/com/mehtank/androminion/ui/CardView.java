@@ -37,6 +37,8 @@ import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.CardStatus;
 import com.mehtank.androminion.util.CheckableEx;
+import com.mehtank.androminion.util.Editions;
+import com.mehtank.androminion.util.ExpansionIcons;
 import com.mehtank.androminion.util.FileManager;
 import com.mehtank.androminion.util.PlayerAdapter;
 import com.mehtank.androminion.util.ThemeSetter;
@@ -383,6 +385,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         if ("viewstyle-images".equals(style) && picturesAvailable)
             return CardGroup.Layout.PICTURE;
         return notAPile ? CardGroup.Layout.SQUARE_LOW : CardGroup.Layout.SQUARE;
+    }
+
+    /** @return the layout for Events and the like on the start page, where they are wider than high */
+    public static CardGroup.Layout getWideLayout(Context context) {
+        CardGroup.Layout layout = getSmallPileLayout(context, true);
+        return layout == CardGroup.Layout.PICTURE ? CardGroup.Layout.PICTURE_WIDE : layout;
     }
 
     /** See CardGroup.setSqueeze() */
@@ -732,9 +740,31 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         countLeft.animate().scaleX(1).scaleY(1).setDuration(POP_MS).start();
     }
 
+    private static final int EXPANSION_DP = 15;
+    /** The expansion whose symbol the tile has, or null */
+    private Expansion expansion;
+
+    /** Shows the symbol of the card's expansion where a pile has its number of cards, or not with null */
+    public void setExpansion(Expansion expansion) {
+        if (countLeft == null || expansion == null && this.expansion == null)
+            return;
+        Drawable symbol = expansion == null ? null : ExpansionIcons.getNarrow(getContext(), expansion, EXPANSION_DP);
+        this.expansion = symbol == null ? null : expansion;
+        if (symbol != null)
+            symbol.setTint(countLeft.getCurrentTextColor()); // which depends on the picture behind it
+        countLeft.setText("");
+        countLeft.setCompoundDrawables(symbol, null, null, null);
+        countLeft.setContentDescription(symbol == null ? null : Strings.getExpansionName(Editions.getFirst(expansion)));
+        updateCount();
+    }
+
     private void updateCount() {
         if (countLeft == null)
             return; // not a pile
+        if (expansion != null) {
+            countLeft.setVisibility(VISIBLE);
+            return;
+        }
         // A small tile has no room for both the pile count and the number of a choice in order, nor has a wide tile
         // in a row of five. A selected tile without a number keeps its count.
         boolean isSmallSquare = layout.id == R.layout.view_card_square || layout == CardGroup.Layout.PICTURE
@@ -960,11 +990,15 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
      * @return false if there is no card
      */
     public boolean showDetails(boolean inGlossary) {
-        MyCard card = getCard();
-        if (card == null) {
+        if (getCard() == null)
             return false;
-        }
+        new CardPreview(getContext(), getDetails(inGlossary)).show();
+        return true;
+    }
 
+    /** @return what CardPreview shows of this card, as it is set: its text, its image, or its image with the text in the app's language */
+    CardPreview.Details getDetails(boolean inGlossary) {
+        MyCard card = getCard();
         boolean isEnglish = ThemeSetter.isEnglish(getContext());
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
         String details = prefs.getString("showimages", getContext().getString(R.string.showimages_pref_default)); // see showimages_keys
@@ -977,11 +1011,19 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         }
 
         Drawable image = "Desc".equals(details) ? null : loadCardImage(card);
-        // The name and the text are on the image, but in English
-        String name = image != null && isEnglish ? null : showEnglishName ? card.name + " (" + englishName + ")" : card.name;
+        Card engineCard = Cards.cardNameToCard.get(card.originalSafeName);
+        boolean translated = false;
+        if (CardDetailsPreference.TRANSLATED.equals(details) && !isEnglish && engineCard != null && image instanceof BitmapDrawable
+                && CardImages.find(getContext(), card) != null) { // other images can look different
+            image = new BitmapDrawable(getResources(), TranslatedCard.get(getContext(), engineCard, GetCardTypeString(card), ((BitmapDrawable) image).getBitmap()));
+            translated = true;
+        }
+        // The name and the text are on the image, but mostly in English
+        String name = translated ? showEnglishName ? englishName : null
+                : image != null && isEnglish ? null : showEnglishName ? card.name + " (" + englishName + ")" : card.name;
 
         String type = null, text = "";
-        if (image == null || !isEnglish) {
+        if (image == null || !isEnglish && !translated) {
             type = GetCardTypeString(card);
             if (card.expansion != null && card.expansion.length() != 0)
                 type += " (" + Strings.getCardExpansion(Cards.cardNameToCard.get(card.originalSafeName)) + ")";
@@ -994,11 +1036,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         String link = wikilink ? "http://wiki.dominionstrategy.com/index.php/" + englishName.replace(" ", "_") : null;
         String bundled = inGlossary && image != null ? CardImages.find(getContext(), card) : null;
         String source = bundled == null ? null : CardImages.getSource(getContext(), bundled);
-        Card engineCard = Cards.cardNameToCard.get(card.originalSafeName);
         String status = inGlossary && engineCard != null ? CardStatus.describe(getContext(), engineCard) : null;
         String notes = source == null ? status : status == null ? source : status + "\n" + source;
-        new CardPreview(getContext(), card, image, name, type, text, link, notes).show();
-        return true;
+        return new CardPreview.Details(card, image, name, type, text, link, notes);
     }
 
     /**
@@ -1243,6 +1283,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
                 cardType += " - " + context.getString(R.string.type_attack);
             }
 
+            if (c.isDoom) {
+                cardType += " - " + context.getString(R.string.type_doom);
+            }
+
             if (c.isSpirit) {
                 cardType += " - " + context.getString(R.string.type_spirit);
             }
@@ -1320,7 +1364,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
             cardType += context.getString(R.string.type_state);
         } else if (Cards.cardNameToCard.get(c.originalSafeName) != null && Cards.cardNameToCard.get(c.originalSafeName).is(Type.Artifact)) {
             cardType += context.getString(R.string.type_artifact);
-        } else if (c.name.equalsIgnoreCase("hovel")) {
+        } else if ("Hovel".equals(c.originalSafeName)) {
             cardType += context.getString(R.string.type_reaction) + " - " + context.getString(R.string.type_shelter);
         } else if (c.isCurse) {
             cardType += context.getString(R.string.type_curse);

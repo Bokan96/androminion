@@ -69,9 +69,9 @@
 
     <string name="pref_viewstyle_title">ユーザーインタフェーススタイル</string>
     <string-array name="viewstyle_names">
+		<item>画像</item>
 		<item>コンパクト</item>
 		<item>ミニマル</item>
-		<item>画像</item>
 		<item>タイル（ルール文つき）</item>
     </string-array>
     <string name="showenglishnames_pref_title">英語名の表示</string>
@@ -90,13 +90,21 @@
     <string name="old_rules_pref_summary">初版のルール：仮面舞踏会、鉱山、金貸し、玉座の間、支配、シャッフル</string>
     <!-- Options of the card styles, see settings.xml -->
     <string name="table_background_pref_title">テーブル</string>
+    <string name="card_tap_to_preview">タップで表示</string>
+    <string name="credits_fonts">フォント</string>
+    <string name="card_preview_next">別のカード</string>
+    <string-array name="showimages_names">
+        <item>テキストのみ</item>
+        <item>画像</item>
+        <item>翻訳した画像</item>
+    </string-array>
     <string-array name="table_background_names">
         <item>無地</item>
         <item>フェルト</item>
         <item>木目</item>
         <item>石</item>
         <item>ダマスク</item>
-        <item>ゲームごとにランダム</item>
+        <item>ランダム</item>
     </string-array>
     <string name="type_strip_pref_title">カラーストライプ</string>
     <string name="type_strip_pref_summary">各タイルの左側にカードの種類の色を表示</string>

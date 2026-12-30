@@ -649,10 +649,23 @@ public class Strings {
     }
 
     public static String getFullCardDescription(Card c) {
+        String ret = getRules(c);
+        if (c.getLinkedStates() != null) {
+            for (Card state : c.getLinkedStates())
+                ret += "\n\n" + Strings.format(R.string.card_linked_stateArtifact, Strings.getCardName(state), Strings.getCardDescription(state));
+        }
+        return ret;
+    }
+
+    /** @return what is written on the card, without the states and artifacts that it gives */
+    static String getRules(Card c) {
         String ret = Strings.getCardDescription(c);
 
         if (c.equals(Cards.curse)) {
             ret = Strings.format(R.string.vp_single, "" + c.getVictoryPoints()) + "\n" + ret;
+        }
+        if (c.equals(Cards.miserable) || c.equals(Cards.twiceMiserable)) {
+            ret = Strings.format(R.string.vp_multiple, c.equals(Cards.miserable) ? "-2" : "-4");
         }
         if (c.is(Type.Victory)) {
             if (c.getVictoryPoints() > 1)
@@ -715,14 +728,6 @@ public class Strings {
             else if (c.getAddVictoryTokens() > 0) ret = Strings.format(R.string.card_victory_token_single, "" + c.getAddVictoryTokens()) + "\n" + ret;
         }
         
-        if (c.getLinkedStates() != null) {
-    		Card[] states = c.getLinkedStates();
-    		for (Card state : states) {
-	    		String stateName = Strings.getCardName(state);
-	    		String stateDesc = Strings.getCardDescription(state);
-	    		ret += "\n\n" + Strings.format(R.string.card_linked_stateArtifact, stateName, stateDesc);
-    		}
-    	}
         return ret;
     }
 

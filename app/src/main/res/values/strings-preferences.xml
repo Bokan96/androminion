@@ -83,15 +83,19 @@
 
 	<string name="pref_viewstyle_title">Card style</string>
 	<string-array name="viewstyle_names">
+		<item>Images</item>
 		<item>Condensed</item>
 		<item>Minimal</item>
-		<item>Images</item>
 		<item>Tiles with rules text</item>
 	</string-array>
 	<string name="showimages_pref_title">Card details</string>
+	<string name="card_tap_to_preview">Tap to preview</string>
+	<string name="credits_fonts">Fonts</string>
+	<string name="card_preview_next">Another card</string>
 	<string-array name="showimages_names">
 		<item>Text only</item>
 		<item>Image</item>
+		<item>Translated image</item>
 	</string-array>
 	<string name="wikilink_pref_title">Link to the Dominion wiki</string>
 	<string name="wikilink_pref_summary">Opens the page about the card in your browser</string>
@@ -121,7 +125,7 @@
 	    <item>Wood</item>
 	    <item>Stone</item>
 	    <item>Damask</item>
-	    <item>Random for each game</item>
+	    <item>Random</item>
 	</string-array>
 	<string name="type_strip_pref_title">Color strip</string>
 	<string name="type_strip_pref_summary">The color of the card type, on the left of each tile</string>

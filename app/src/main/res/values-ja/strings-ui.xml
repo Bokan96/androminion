@@ -124,7 +124,6 @@
     <string name="start_none">なし</string>
     <string name="start_extras">追加カード</string>
     <string name="start_sideways">イベントなど</string>
-    <string name="start_no_sideways">選んだ拡張にはありません</string>
     <string name="start_platinum_colony">白金貨と植民地</string>
     <string name="start_shelters">避難所</string>
     <string name="extra_auto">自動</string>
@@ -144,10 +143,14 @@
     <string name="you">あなた</string>
     <string name="start_game">ゲーム開始!</string>
     <string name="random_players_box">ランダムなプレイヤー</string>
+    <string name="players_chosen">プレイヤーを選ぶ</string>
+    <string name="random_players_number">プレイヤー数（自分を含む）</string>
+    <string name="random_players_text">ほかのプレイヤーはランダムなコンピューターです。複数の人数を選ぶと、ゲームごとにその中から1つが選ばれます。</string>
+    <string name="seat_order_hint">プレイヤーを長押ししてドラッグすると、手番の順番を変えられます。最初のプレイヤーはランダムに決まります。</string>
     <string name="player_add">プレイヤーを追加</string>
     <string name="player_change">プレイヤーを変更</string>
     <string name="player_remove">%1$sを外す</string>
-    <string name="player_person">人間（ローカル）</string>
+    <string name="player_person">ローカル</string>
     <string name="name_taken">この名前はすでに使われています。</string>
     <string name="pass_device">%1$s さんに端末を渡してください</string>
     <string name="pass_device_tap">タップして手札を表示</string>
@@ -324,7 +327,7 @@
 
     <!-- Network play -->
     <string name="join_menu">ゲームに参加</string>
-    <string name="player_network_person">人間（オンライン）</string>
+    <string name="player_network_person">オンライン</string>
     <string name="player_group_people">人間</string>
     <string name="network_one_per_phone">ネットワーク対戦では、各自が自分のスマホでプレイします。このスマホの人か、別のスマホの人のどちらかを選んでください。</string>
     <string name="network_hosting_channel">ネットワーク対戦</string>
@@ -387,6 +390,10 @@
     <string name="update_none">最新バージョンです。</string>
     <string name="update_failed">アップデートを確認できませんでした：%1$s</string>
     <string name="update_downloading">バージョン %1$s をダウンロード中…</string>
+    <string name="update_installing">バージョン %1$s をインストール中… 完了すると Androminion は閉じます。もう一度開いてください。</string>
+    <string name="update_channel">アップデート</string>
+    <string name="update_done">Androminion %1$s をインストールしました</string>
+    <string name="update_done_text">タップして開きます。</string>
     <string name="update_download_failed">ダウンロードに失敗しました：%1$s</string>
     <string name="update_damaged">ダウンロードしたファイルが破損しています。もう一度お試しください。</string>
     <string name="update_allow">更新するには、次の画面で Androminion にアプリのインストールを許可して戻ってください。ダウンロードが自動的に始まります。</string>

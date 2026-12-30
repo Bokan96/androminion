@@ -83,15 +83,19 @@
 
 	<string name="pref_viewstyle_title">卡片样式</string>
 	<string-array name="viewstyle_names">
+		<item>图片卡片</item>
 		<item>紧凑卡片</item>
 		<item>极简卡片</item>
-		<item>图片卡片</item>
 		<item>带规则文字的卡片</item>
 	</string-array>
 	<string name="showimages_pref_title">卡片描述</string>
+	<string name="card_tap_to_preview">点按预览</string>
+	<string name="credits_fonts">字体</string>
+	<string name="card_preview_next">换一张</string>
 	<string-array name="showimages_names">
 		<item>仅文字</item>
 		<item>图片</item>
+		<item>翻译后的图片</item>
 	</string-array>
 	<string name="wikilink_pref_title">更多信息链接</string>
 	<string name="wikilink_pref_summary">这里有详尽的卡片信息。将会重定向到~DominionStrategy wiki~（这是一个不属于~Androminion~的外部网站）。如果手机内存较低可能会导致游戏退出。</string>
@@ -121,7 +125,7 @@
 	    <item>木纹</item>
 	    <item>石头</item>
 	    <item>锦缎</item>
-	    <item>每局随机</item>
+	    <item>随机</item>
 	</string-array>
 	<string name="type_strip_pref_title">颜色条</string>
 	<string name="type_strip_pref_summary">每张卡片左侧显示卡牌类型的颜色</string>

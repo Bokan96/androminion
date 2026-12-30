@@ -38,6 +38,7 @@ import androidx.preference.TwoStatePreference;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.ui.CardDetailsPreference;
 import com.mehtank.androminion.ui.CardStylePreference;
 import com.mehtank.androminion.ui.FrameDrawable;
 import com.mehtank.androminion.ui.TablePreference;
@@ -215,9 +216,11 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             styles.setValue("viewstyle-minimal");
         }
 
+        adjustDetails();
         showStyleOptions(styles, styles.getValue(), getPreferences().getBoolean("one_line_names", false));
         styles.setOnPreferenceChangeListener((p, value) -> {
             showStyleOptions(styles, value.toString(), getPreferences().getBoolean("one_line_names", false));
+            showStyleExamples(styles);
             return true;
         });
         Preference oneLine = findPreference("one_line_names");
@@ -255,7 +258,21 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     /** The examples of the styles show an option once it is saved, after its change listener */
     private void showStyleExamples(ListPreference styles) {
-        getListView().post(() -> ((CardStylePreference) styles).refresh());
+        getListView().post(() -> {
+            ((CardStylePreference) styles).refresh();
+            this.<CardDetailsPreference>findPreference("showimages").refresh();
+        });
+    }
+
+    /** The images are in English. Only in other languages they can have their texts translated, see TranslatedCard. */
+    private void adjustDetails() {
+        ListPreference details = findPreference("showimages");
+        if (!ThemeSetter.isEnglish(requireContext()) && CardImages.isAvailable(requireContext()))
+            return;
+        details.setEntries(Arrays.copyOf(details.getEntries(), 2));
+        details.setEntryValues(Arrays.copyOf(details.getEntryValues(), 2));
+        if (CardDetailsPreference.TRANSLATED.equals(details.getValue()))
+            details.setValue(CardDetailsPreference.IMAGE);
     }
 
     @Override

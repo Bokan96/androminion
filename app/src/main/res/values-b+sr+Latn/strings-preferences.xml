@@ -83,15 +83,19 @@
 
 	<string name="pref_viewstyle_title">Prikaz karata</string>
 	<string-array name="viewstyle_names">
+		<item>Slike</item>
 		<item>Sažeto</item>
 		<item>Minimalno</item>
-		<item>Slike</item>
 		<item>Pločice sa tekstom pravila</item>
 	</string-array>
 	<string name="showimages_pref_title">Detalji karte</string>
+	<string name="card_tap_to_preview">Dodirnite za prikaz</string>
+	<string name="credits_fonts">Fontovi</string>
+	<string name="card_preview_next">Druga karta</string>
 	<string-array name="showimages_names">
 		<item>Samo tekst</item>
 		<item>Slika</item>
+		<item>Slika sa prevodom</item>
 	</string-array>
 	<string name="wikilink_pref_title">Link ka Dominion wiki</string>
 	<string name="wikilink_pref_summary">Otvara stranicu o karti u pregledaču (na engleskom)</string>
@@ -121,7 +125,7 @@
 	    <item>Drvo</item>
 	    <item>Kamen</item>
 	    <item>Damast</item>
-	    <item>Nasumičan za svaku igru</item>
+	    <item>Nasumično</item>
 	</string-array>
 	<string name="type_strip_pref_title">Traka u boji</string>
 	<string name="type_strip_pref_summary">Boja vrste karte, levo na svakoj pločici</string>

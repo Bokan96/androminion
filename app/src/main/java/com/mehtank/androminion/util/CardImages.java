@@ -113,6 +113,11 @@ public class CardImages {
         return find(context, card.originalSafeName);
     }
 
+    /** @return whether the app has an image of this card */
+    public static boolean has(Context context, Card card) {
+        return find(context, card.getSafeName()) != null;
+    }
+
     private static synchronized String find(Context context, String safeName) {
         if (!found.containsKey(safeName))
             found.put(safeName, search(context, safeName));

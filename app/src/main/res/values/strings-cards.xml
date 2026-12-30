@@ -476,7 +476,7 @@
     <string name="SirVander_name">Sir Vander</string>
     <string name="SirVander_desc">Each other player reveals the top 2 cards of his deck, trashes one of them costing from $3 to $6, and discards the rest. If a Knight is trashed by this, trash this card. When you trash this, gain a Gold.</string>
     <string name="VirtualKnight_name">Knights</string>
-    <string name="VirtualKnight_desc"/>
+    <string name="VirtualKnight_desc">This pile has 10 different Knights, shuffled. Only the top card is face up, and only that one can be gained or bought.</string>
     
     <string name="Advisor_name">Advisor</string>
     <string name="Advisor_desc">Reveal the top 3 cards of your deck. The player to your left chooses one of them. Discard that card and put the rest into your hand.</string>

@@ -83,15 +83,19 @@
 
 	<string name="pref_viewstyle_title">Style de carte</string>
 	<string-array name="viewstyle_names">
+		<item>Images</item>
 		<item>Compact</item>
 		<item>Minimal</item>
-		<item>Images</item>
 		<item>Tuiles avec le texte des règles</item>
 	</string-array>
 	<string name="showimages_pref_title">Description de la carte</string>
+	<string name="card_tap_to_preview">Toucher pour voir</string>
+	<string name="credits_fonts">Polices</string>
+	<string name="card_preview_next">Autre carte</string>
 	<string-array name="showimages_names">
 		<item>Texte seul</item>
 		<item>Image</item>
+		<item>Image traduite</item>
 	</string-array>
 	<string name="wikilink_pref_title">Lien vers plus d\'info</string>
 	<string name="wikilink_pref_summary">Dirige vers le wiki DominionStrategy (non-affilié à Androminion) pour plus de détails. Peut provoquer l\'arrêt du jeu si la RAM est faible.</string>
@@ -121,7 +125,7 @@
 	    <item>Bois</item>
 	    <item>Pierre</item>
 	    <item>Damas</item>
-	    <item>Aléatoire à chaque partie</item>
+	    <item>Aléatoire</item>
 	</string-array>
 	<string name="type_strip_pref_title">Bande de couleur</string>
 	<string name="type_strip_pref_summary">La couleur du type de carte, à gauche de chaque tuile</string>

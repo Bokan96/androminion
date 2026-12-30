@@ -72,10 +72,14 @@
         <string name="select_players">Выбор игроков</string>
         <string name="player">Игрок </string>
         <string name="random_players_box">Случайные игроки</string>
+        <string name="players_chosen">Выбрать игроков</string>
+        <string name="random_players_number">Число игроков, включая вас</string>
+        <string name="random_players_text">Остальные — случайные компьютерные игроки. Если выбрать несколько чисел, для каждой игры одно из них выпадает случайно.</string>
+        <string name="seat_order_hint">Удерживайте и перетащите игрока, чтобы изменить порядок ходов. Кто начинает, решает случай.</string>
         <string name="player_add">Добавить игрока</string>
         <string name="player_change">Изменить игрока</string>
         <string name="player_remove">Убрать: %1$s</string>
-        <string name="player_person">Человек (локально)</string>
+        <string name="player_person">Локально</string>
         <string name="name_taken">Это имя уже занято.</string>
         <string name="pass_device">Передайте устройство: %1$s</string>
         <string name="pass_device_tap">Нажмите, чтобы увидеть свои карты</string>
@@ -189,7 +193,6 @@
         <string name="start_none">Ни одного</string>
         <string name="start_extras">Дополнительно</string>
         <string name="start_sideways">События и подобное</string>
-        <string name="start_no_sideways">В выбранных дополнениях их нет</string>
         <string name="start_platinum_colony">Платина и Колония</string>
         <string name="start_shelters">Убежища</string>
         <string name="extra_auto">Авто</string>
@@ -306,7 +309,7 @@
 
     <!-- Network play -->
     <string name="join_menu">Присоединиться к игре</string>
-    <string name="player_network_person">Человек (онлайн)</string>
+    <string name="player_network_person">Онлайн</string>
     <string name="player_group_people">Люди</string>
     <string name="network_one_per_phone">В сетевой игре каждый играет на своём телефоне. Выберите либо людей на этом телефоне, либо людей на других телефонах.</string>
     <string name="network_hosting_channel">Сетевая игра</string>
@@ -369,6 +372,10 @@
     <string name="update_none">У Вас последняя версия.</string>
     <string name="update_failed">Не удалось проверить обновления: %1$s</string>
     <string name="update_downloading">Загрузка версии %1$s…</string>
+    <string name="update_installing">Установка версии %1$s… По окончании Androminion закроется. Просто откройте его снова.</string>
+    <string name="update_channel">Обновления</string>
+    <string name="update_done">Androminion %1$s установлен</string>
+    <string name="update_done_text">Нажмите, чтобы открыть.</string>
     <string name="update_download_failed">Загрузка не удалась: %1$s</string>
     <string name="update_damaged">Загруженный файл повреждён. Попробуйте ещё раз.</string>
     <string name="update_allow">Чтобы обновить, разрешите Androminion устанавливать приложения на следующем экране и вернитесь. Загрузка начнётся сама.</string>

@@ -61,13 +61,21 @@
 
     <!-- Options of the card styles, see settings.xml -->
     <string name="table_background_pref_title">Стол</string>
+    <string name="card_tap_to_preview">Нажмите для просмотра</string>
+    <string name="credits_fonts">Шрифты</string>
+    <string name="card_preview_next">Другая карта</string>
+    <string-array name="showimages_names">
+        <item>Только текст</item>
+        <item>Изображение</item>
+        <item>Переведённое изображение</item>
+    </string-array>
     <string-array name="table_background_names">
         <item>Простой</item>
         <item>Сукно</item>
         <item>Дерево</item>
         <item>Камень</item>
         <item>Дамаст</item>
-        <item>Случайный для каждой игры</item>
+        <item>Случайный</item>
     </string-array>
     <string name="type_strip_pref_title">Цветная полоса</string>
     <string name="type_strip_pref_summary">Цвет типа карты слева на каждой плитке</string>

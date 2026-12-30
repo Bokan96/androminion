@@ -476,7 +476,7 @@
     <string name="SirVander_name">Sir Vander</string>
     <string name="SirVander_desc">Cada jugador (menos tú) revela las 2 cartas superiores de su mazo, elimina una que cueste entre $3 y $6 y descarta el resto. Si al hacerlo eliminara una carta de Caballero, elimina esta carta.\nCuando elimines esta carta, gana una carta de Oro.</string>
     <string name="VirtualKnight_name">Caballeros</string>
-    <string name="VirtualKnight_desc"/>
+    <string name="VirtualKnight_desc">Este montón tiene 10 Caballeros diferentes, barajados. Sólo la carta de encima está boca arriba, y sólo esa se puede ganar o comprar.</string>
     
     <string name="Advisor_name">Asesor</string>
     <string name="Advisor_desc">Revela las 3 cartas superiores de tu mazo. El jugador de tu izquierda elige una. Descártala y pon el resto en tu mano.</string>

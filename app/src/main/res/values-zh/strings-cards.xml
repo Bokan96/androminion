@@ -477,7 +477,7 @@
     <string name="SirVander_name">范德爵士</string>
     <string name="SirVander_desc">其他玩家须展示牌堆顶的两张卡，废弃其中一张价值(3)到(6)的卡，丢弃其它卡。若一张【骑士】因此被废弃，废弃这张卡。废弃这张卡时，获取一张&lt;黄金&gt;。</string>
     <string name="VirtualKnight_name">骑士</string>
-    <string name="VirtualKnight_desc"/>
+    <string name="VirtualKnight_desc">这个补给堆有10张不同的&lt;骑士&gt;，已洗匀。只有顶端的卡正面朝上，也只有它可以被获得或是购买。</string>
     
     <string name="Advisor_name">顾问</string>
     <string name="Advisor_desc">展示你牌库顶的三张卡。你左边的玩家选择一张。丢弃它，将其它卡置入手牌。</string>

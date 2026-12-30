@@ -83,15 +83,19 @@
 
 	<string name="pref_viewstyle_title">Estilo de cartas</string>
 	<string-array name="viewstyle_names">
+		<item>Imágenes</item>
 		<item>Compacto</item>
 		<item>Mínimo</item>
-		<item>Imágenes</item>
 		<item>Fichas con texto de reglas</item>
 	</string-array>
 	<string name="showimages_pref_title">Descripción de cartas</string>
+	<string name="card_tap_to_preview">Toca para ver</string>
+	<string name="credits_fonts">Fuentes</string>
+	<string name="card_preview_next">Otra carta</string>
 	<string-array name="showimages_names">
 		<item>Solo texto</item>
 		<item>Imagen</item>
+		<item>Imagen traducida</item>
 	</string-array>
 	<string name="wikilink_pref_title">Enlace de más información</string>
 	<string name="wikilink_pref_summary">En detalles. Va al wiki de DominionStrategy (no afiliado con Androminion). Puede terminar el juego si memoria RAM está baja.</string>
@@ -121,7 +125,7 @@
 	    <item>Madera</item>
 	    <item>Piedra</item>
 	    <item>Damasco</item>
-	    <item>Aleatoria en cada partida</item>
+	    <item>Aleatoria</item>
 	</string-array>
 	<string name="type_strip_pref_title">Franja de color</string>
 	<string name="type_strip_pref_summary">El color del tipo de carta, a la izquierda de cada casilla</string>

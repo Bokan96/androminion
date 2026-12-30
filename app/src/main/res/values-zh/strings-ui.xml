@@ -62,7 +62,6 @@
     <string name="start_none">无</string>
     <string name="start_extras">附加内容</string>
     <string name="start_sideways">事件等</string>
-    <string name="start_no_sideways">所选扩展中没有</string>
     <string name="start_platinum_colony">白金和殖民地</string>
     <string name="start_shelters">避难所</string>
     <string name="extra_auto">自动</string>
@@ -79,9 +78,6 @@
     <string name="swap_card_hint">点击卡牌可替换</string>
     <string name="select_players">选择玩家</string>
 	<string name="random_players">随机</string>
-	<string name="probability_2_players">两人游戏概率</string>
-	<string name="probability_3_4_players">三或四人游戏概率</string>
-	<string name="probability_5_6_players">五或六人游戏概率</string>
 	<string name="player">玩家</string>
     <string name="you">你</string>
     <string name="start_game">开始游戏！</string>
@@ -92,10 +88,14 @@
     <string name="card_set_no_shelters">没有避难所</string>
     <string name="card_set_card_options">%1$s（%2$s）</string>
     <string name="random_players_box">随机玩家</string>
+    <string name="players_chosen">选择玩家</string>
+    <string name="random_players_number">玩家人数（包括你）</string>
+    <string name="random_players_text">其他玩家是随机的电脑玩家。如果选择多个人数，每局会从中随机抽取一个。</string>
+    <string name="seat_order_hint">按住并拖动玩家可改变行动顺序。先手随机决定。</string>
     <string name="player_add">添加玩家</string>
     <string name="player_change">更换玩家</string>
     <string name="player_remove">移除%1$s</string>
-    <string name="player_person">真人（本地）</string>
+    <string name="player_person">本地</string>
     <string name="name_taken">这个名字已被使用。</string>
     <string name="pass_device">请把设备交给 %1$s</string>
     <string name="pass_device_tap">点击查看你的牌</string>
@@ -324,7 +324,7 @@
 
     <!-- Network play -->
     <string name="join_menu">加入游戏</string>
-    <string name="player_network_person">真人（在线）</string>
+    <string name="player_network_person">在线</string>
     <string name="player_group_people">真人</string>
     <string name="network_one_per_phone">在网络游戏中，每个人都用自己的手机玩。请选择本机上的人，或其他手机上的人。</string>
     <string name="network_hosting_channel">网络游戏</string>
@@ -387,6 +387,10 @@
     <string name="update_none">您使用的是最新版本。</string>
     <string name="update_failed">无法检查更新：%1$s</string>
     <string name="update_downloading">正在下载版本 %1$s…</string>
+    <string name="update_installing">正在安装版本 %1$s… 完成后 Androminion 会关闭，重新打开即可。</string>
+    <string name="update_channel">更新</string>
+    <string name="update_done">已安装 Androminion %1$s</string>
+    <string name="update_done_text">点按即可打开。</string>
     <string name="update_download_failed">下载失败：%1$s</string>
     <string name="update_damaged">下载的文件已损坏。请重试。</string>
     <string name="update_allow">要更新，请在下一个屏幕上允许 Androminion 安装应用，然后返回。下载会自动开始。</string>

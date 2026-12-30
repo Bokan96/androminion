@@ -93,7 +93,7 @@
         <PreferenceCategory
             android:key="section_cards"
             android:title="@string/settings_cards">
-            <ListPreference
+            <com.mehtank.androminion.ui.CardDetailsPreference
                 android:key="showimages"
                 android:title="@string/showimages_pref_title"
                 android:summary="%s"

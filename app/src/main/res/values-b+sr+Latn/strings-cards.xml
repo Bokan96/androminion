@@ -476,7 +476,7 @@
     <string name="SirVander_name">Ser Vander</string>
     <string name="SirVander_desc">Svi drugi igrači otkrivaju gornje 2 karte svog špila, eliminišu jednu koja košta od $3 do $6 i odbacuju ostalo. Ako se tako eliminiše Vitez, eliminišite i ovu kartu. Kada eliminišete ovu kartu, uzmite Zlatnik.</string>
     <string name="VirtualKnight_name">Vitezovi</string>
-    <string name="VirtualKnight_desc"/>
+    <string name="VirtualKnight_desc">Ova gomila ima 10 različitih, izmešanih Vitezova. Licem nagore je samo gornja karta. Može da se uzme ili kupi samo ona.</string>
     
     <string name="Advisor_name">Savetodavac</string>
     <string name="Advisor_desc">Otkrijte gornje 3 karte svog špila. Igrač levo od vas bira jednu od njih. Nju odbacite, a ostale stavite u ruku.</string>

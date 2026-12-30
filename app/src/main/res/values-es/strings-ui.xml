@@ -129,7 +129,6 @@
     <string name="start_none">Ninguna</string>
     <string name="start_extras">Extras</string>
     <string name="start_sideways">Eventos y similares</string>
-    <string name="start_no_sideways">Las expansiones elegidas no tienen</string>
     <string name="start_platinum_colony">Platino y Colonia</string>
     <string name="start_shelters">Cobijos</string>
     <string name="extra_auto">Auto</string>
@@ -147,9 +146,6 @@
     <string name="random_expansions">Expansiones</string>
     <string name="select_players">Jugadores</string>
     <string name="random_players">Al azar</string>
-	<string name="probability_2_players">Probabilidad de 2 jugadores</string>
-	<string name="probability_3_4_players">Probabilidad de 3–4 jugadores</string>
-	<string name="probability_5_6_players">Probabilidad de 5–6 jugadores</string>
     <string name="player">Jugador </string>
     <string name="you">Tú</string>
     <string name="start_game">Iniciar Juego!</string>
@@ -160,10 +156,14 @@
     <string name="card_set_no_shelters">Sin Cobijos</string>
     <string name="card_set_card_options">%1$s (%2$s)</string>
     <string name="random_players_box">Jugadores aleatorios</string>
+    <string name="players_chosen">Elegir jugadores</string>
+    <string name="random_players_number">Número de jugadores, contándote a ti</string>
+    <string name="random_players_text">Los demás son jugadores del ordenador al azar. Si eliges varios números, se sortea uno de ellos para cada partida.</string>
+    <string name="seat_order_hint">Mantén pulsado un jugador y arrástralo para cambiar el orden de los turnos. Quién empieza se decide al azar.</string>
     <string name="player_add">Añadir un jugador</string>
     <string name="player_change">Cambiar de jugador</string>
     <string name="player_remove">Quitar: %1$s</string>
-    <string name="player_person">Persona (local)</string>
+    <string name="player_person">Local</string>
     <string name="name_taken">Este nombre ya está en uso.</string>
     <string name="pass_device">Pasa el dispositivo a %1$s</string>
     <string name="pass_device_tap">Toca para ver tus cartas</string>
@@ -459,7 +459,7 @@
 
     <!-- Network play -->
     <string name="join_menu">Unirse a una partida</string>
-    <string name="player_network_person">Persona (en línea)</string>
+    <string name="player_network_person">En línea</string>
     <string name="player_group_people">Personas</string>
     <string name="network_one_per_phone">En una partida en red, cada persona juega en su propio móvil. Elige personas en este móvil o personas en otros móviles.</string>
     <string name="network_hosting_channel">Partida en red</string>
@@ -522,6 +522,10 @@
     <string name="update_none">Tienes la versión más reciente.</string>
     <string name="update_failed">No se pudo buscar actualizaciones: %1$s</string>
     <string name="update_downloading">Descargando la versión %1$s…</string>
+    <string name="update_installing">Instalando la versión %1$s… Androminion se cierra al terminar. Después, solo tienes que volver a abrirlo.</string>
+    <string name="update_channel">Actualizaciones</string>
+    <string name="update_done">Androminion %1$s está instalado</string>
+    <string name="update_done_text">Toca para abrirlo.</string>
     <string name="update_download_failed">La descarga falló: %1$s</string>
     <string name="update_damaged">El archivo descargado está dañado. Inténtalo de nuevo.</string>
     <string name="update_allow">Para actualizar, permite que Androminion instale aplicaciones en la siguiente pantalla y vuelve. La descarga empezará sola.</string>

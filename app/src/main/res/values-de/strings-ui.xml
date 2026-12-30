@@ -125,7 +125,6 @@
 	<string name="start_none">Keine</string>
 	<string name="start_extras">Extras</string>
 	<string name="start_sideways">Ereignisse und Ähnliches</string>
-	<string name="start_no_sideways">Die gewählten Erweiterungen haben keine</string>
 	<string name="start_platinum_colony">Platin &amp; Kolonie</string>
 	<string name="start_shelters">Unterschlupf</string>
 	<string name="extra_auto">Auto</string>
@@ -151,10 +150,14 @@
 	<string name="card_set_shelters">Unterschlüpfe</string>
 	<string name="card_set_no_shelters">Keine Unterschlüpfe</string>
 	<string name="random_players_box">Zufällige Spieler</string>
+	<string name="players_chosen">Spieler wählen</string>
+	<string name="random_players_number">Anzahl der Spieler, du eingeschlossen</string>
+	<string name="random_players_text">Die anderen sind zufällige Computerspieler. Wählst du mehrere Zahlen, wird für jedes Spiel eine davon ausgelost.</string>
+	<string name="seat_order_hint">Halte und ziehe einen Spieler, um die Zugreihenfolge zu ändern. Wer beginnt, wird ausgelost.</string>
 	<string name="player_add">Spieler hinzufügen</string>
 	<string name="player_change">Spieler ändern</string>
 	<string name="player_remove">%1$s entfernen</string>
-	<string name="player_person">Person (lokal)</string>
+	<string name="player_person">Lokal</string>
 	<string name="name_taken">Dieser Name ist schon vergeben.</string>
 	<string name="pass_device">Gib das Gerät an %1$s weiter</string>
 	<string name="pass_device_tap">Tippen, um deine Karten zu zeigen</string>
@@ -392,7 +395,7 @@
 
     <!-- Network play -->
     <string name="join_menu">Spiel beitreten</string>
-    <string name="player_network_person">Person (online)</string>
+    <string name="player_network_person">Online</string>
     <string name="player_group_people">Personen</string>
     <string name="network_one_per_phone">Im Netzwerkspiel spielt jede Person an ihrem eigenen Handy. Wähle entweder Personen an diesem Handy oder an anderen Handys.</string>
     <string name="network_hosting_channel">Netzwerkspiel</string>
@@ -455,6 +458,10 @@
     <string name="update_none">Du hast die neueste Version.</string>
     <string name="update_failed">Suche nach Updates fehlgeschlagen: %1$s</string>
     <string name="update_downloading">Version %1$s wird geladen…</string>
+    <string name="update_installing">Version %1$s wird installiert… Androminion schließt sich, wenn sie fertig ist. Öffne es dann einfach wieder.</string>
+    <string name="update_channel">Updates</string>
+    <string name="update_done">Androminion %1$s ist installiert</string>
+    <string name="update_done_text">Zum Öffnen tippen.</string>
     <string name="update_download_failed">Der Download ist fehlgeschlagen: %1$s</string>
     <string name="update_damaged">Die geladene Datei ist beschädigt. Bitte versuche es noch einmal.</string>
     <string name="update_allow">Erlaube Androminion auf dem nächsten Bildschirm, Apps zu installieren, und komm zurück. Der Download startet dann von selbst.</string>

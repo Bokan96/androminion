@@ -23,6 +23,7 @@
     <string-array name="showimages_keys" tools:ignore="MissingTranslation">
         <item>Desc</item>
         <item>Image</item>
+        <item>Translated</item>
     </string-array>
     <string-array name="table_background_keys" tools:ignore="MissingTranslation">
         <item>plain</item>

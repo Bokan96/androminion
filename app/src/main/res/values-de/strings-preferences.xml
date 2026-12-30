@@ -83,15 +83,19 @@
 
 	<string name="pref_viewstyle_title">Darstellung der Karten</string>
 	<string-array name="viewstyle_names">
+		<item>Bilder</item>
 		<item>Kompakt</item>
 		<item>Minimal</item>
-		<item>Bilder</item>
 		<item>Kacheln mit Regeltext</item>
 	</string-array>
 	<string name="showimages_pref_title">Karten Beschreibung</string>
+	<string name="card_tap_to_preview">Tippen für Vorschau</string>
+	<string name="credits_fonts">Schriften</string>
+	<string name="card_preview_next">Andere Karte</string>
 	<string-array name="showimages_names">
 		<item>nur Text</item>
 		<item>Bild</item>
+		<item>Übersetztes Bild</item>
 	</string-array>
 	<string name="wikilink_pref_title">Wiki Link</string>
 	<string name="wikilink_pref_summary">in den Karten Beschreibung. Öffnet das DominionStrategy Wiki im Browser. (Das Spiel kann im Hintergrund beendet werden).</string>
@@ -121,7 +125,7 @@
 	    <item>Holz</item>
 	    <item>Stein</item>
 	    <item>Damast</item>
-	    <item>Zufällig bei jedem Spiel</item>
+	    <item>Zufällig</item>
 	</string-array>
 	<string name="type_strip_pref_title">Farbstreifen</string>
 	<string name="type_strip_pref_summary">Die Farbe des Kartentyps, links auf jeder Kachel</string>

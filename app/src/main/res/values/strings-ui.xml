@@ -47,7 +47,12 @@
     <string name="whatsnew_fork">
 <![CDATA[
 		<h3>Version 12.4b</h3>
-		* Sounds are heard at once, and taps on the cards of the table count a little sooner <br>
+		* Sounds are heard at once; deselecting, going back and opening cards have their own, and each Treasure lands with a quiet tap <br>
+		* The game table covers the whole screen; Undo is now in the ⋮ menu <br>
+		* Players before a game: drag them into the order you want, and random players are easier to set up <br>
+		* Custom games: the cards show the symbol of their expansion <br>
+		* Settings, Appearance, Card details: a card to try them with; in other languages than English, also card images with translated texts <br>
+		* From Android 12 on, updates install without a question once Androminion may install apps <br>
 		<h3>Version 12.3b</h3>
 		* The music changes when a game starts and when you go back to the main menu after it, and is quieter while the scores are shown <br>
 		<h3>Version 12.2b</h3>
@@ -250,7 +255,6 @@
     <string name="start_none">None</string>
     <string name="start_extras">Extras</string>
     <string name="start_sideways">Events and similar</string>
-    <string name="start_no_sideways">The chosen expansions have none</string>
     <string name="start_platinum_colony">Platinum &amp; Colony</string>
     <string name="start_shelters">Shelters</string>
     <string name="extra_auto">Auto</string>
@@ -269,9 +273,10 @@
     <string name="select_players">Players</string>
 	<string name="random_players">Random</string>
 	<string name="random_players_box">Random players</string>
-	<string name="probability_2_players">Chance of 2 players</string>
-	<string name="probability_3_4_players">Chance of 3–4 players</string>
-	<string name="probability_5_6_players">Chance of 5–6 players</string>
+	<string name="players_chosen">Choose players</string>
+	<string name="random_players_number">Number of players, including you</string>
+	<string name="random_players_text">The others are random computer players. If you choose several numbers, one of them is drawn for each game.</string>
+	<string name="seat_order_hint">Hold and drag a player to change the order of turns. Who begins is drawn at random.</string>
 	<string name="player">Player </string>
     <string name="you">You</string>
     <string name="start_game">Start game!</string>
@@ -284,7 +289,7 @@
     <string name="player_add">Add a player</string>
     <string name="player_change">Change player</string>
     <string name="player_remove">Remove %1$s</string>
-    <string name="player_person">Person (local)</string>
+    <string name="player_person">Local</string>
     <string name="name_taken">This name is already taken.</string>
     <string name="pass_device">Pass the device to %1$s</string>
     <string name="pass_device_tap">Tap to show your cards</string>
@@ -582,7 +587,7 @@
 
     <!-- Network play -->
     <string name="join_menu">Join a game</string>
-    <string name="player_network_person">Person (online)</string>
+    <string name="player_network_person">Online</string>
     <string name="player_group_people">People</string>
     <string name="network_one_per_phone">In a network game each person plays on their own phone. Choose either people on this phone or people on other phones.</string>
     <string name="network_hosting_channel">Network game</string>
@@ -645,6 +650,10 @@
     <string name="update_none">You have the newest version.</string>
     <string name="update_failed">Couldn\'t check for updates: %1$s</string>
     <string name="update_downloading">Downloading version %1$s…</string>
+    <string name="update_installing">Installing version %1$s… Androminion closes when it\'s done. Then just open it again.</string>
+    <string name="update_channel">Updates</string>
+    <string name="update_done">Androminion %1$s is installed</string>
+    <string name="update_done_text">Tap to open it.</string>
     <string name="update_download_failed">The download failed: %1$s</string>
     <string name="update_damaged">The downloaded file is damaged. Please try again.</string>
     <string name="update_allow">To update, allow Androminion to install apps on the next screen and come back. The download then starts by itself.</string>

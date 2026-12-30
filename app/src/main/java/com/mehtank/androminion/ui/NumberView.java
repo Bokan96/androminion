@@ -66,7 +66,7 @@ public class NumberView extends AppCompatTextView {
     @Override
     protected void onDraw(Canvas canvas) {
         Layout layout = getLayout();
-        if (layout == null || layout.getLineCount() != 1) {
+        if (layout == null || layout.getLineCount() != 1 || length() == 0) { // without a number, it can have a symbol
             super.onDraw(canvas);
             return;
         }
