@@ -102,7 +102,6 @@ class CardPreview extends Dialog {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        SoundEffects.play(context, SoundEffects.Sound.OPEN);
         FullScreen.hideOverTable(this, context);
         setOnCancelListener(dialog -> SoundEffects.back(context)); // silent in the game
         frame = new FrameLayout(context) {

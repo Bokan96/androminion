@@ -46,6 +46,11 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 12.6b</h3>
+		* Brojevi na spisku vaših karata menjaju se postepeno dok se karte pomeraju <br>
+		* Zvuk otvaranja karata čuje se odmah <br>
+		* Za kupovinu dvostrukim dodirom drugi dodir mora da bude brži <br>
+		* Igra ostaje na vašem jeziku kada telefon pređe na tamni režim ili drugu veličinu teksta <br>
 		<h3>Verzija 12.5b</h3>
 		* Putujući trgovac pokazuje nižu cenu već dok igrate Akcije; kada karta pita šta da eliminišete ili dobijete, vidi se cena u tom trenutku <br>
 		* Blaga su zlatne boje; samo Bakrenjak, Srebrnjak, Zlatnik i Platina imaju boju svog metala <br>

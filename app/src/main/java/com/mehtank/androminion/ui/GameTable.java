@@ -141,7 +141,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** The pile picked last, and when: a quick second tap on it buys it, see onCardClick() */
     private CardState doubleTapCard;
     private long doubleTapAt;
-    private static final long DOUBLE_TAP_MS = 400;
+    private static final long DOUBLE_TAP_MS = 300; // as long as Android's own; with more, two single taps bought cards
     /** The counter of the last explanation, and when it closed: a second tap on that counter only closes it */
     private View tipCounter;
     private long tipClosedAt;

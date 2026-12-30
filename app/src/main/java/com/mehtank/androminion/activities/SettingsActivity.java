@@ -31,8 +31,7 @@ public class SettingsActivity extends AppCompatActivity implements PreferenceFra
         ThemeSetter.setTheme(this);
         ThemeSetter.setLanguage(this);
         super.onCreate(savedInstanceState);
-        // For the cards that show how the card styles look. A running game keeps using it, so it must not be this activity.
-        Strings.initContext(getApplicationContext().createConfigurationContext(getResources().getConfiguration()));
+        Strings.initContext(this); // for the cards that show how the card styles look
         setContentView(R.layout.activity_settings);
 
         ActionBar bar = getSupportActionBar();

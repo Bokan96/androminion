@@ -21,6 +21,7 @@ import com.vdom.players.VDomPlayerVera;
 
 import android.app.Service;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Binder;
 import android.os.IBinder;
 import android.util.Log;
@@ -53,6 +54,13 @@ public class DominionServer extends Service {
     public IBinder onBind(Intent intent) {
         // The activity talks to the server over a socket. It only binds to keep the server running.
         return new Binder();
+    }
+
+    /** Dark mode or another text size, for example: Android then goes back to the phone's language */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        ThemeSetter.setLanguage(this);
     }
 
     @Override

@@ -1,5 +1,15 @@
 # Changelog
 
+## 12.6b (2026-12-30)
+
+### Changed
+- **List of your cards:** when the cards join or split, their numbers count from the old to the new one while they move, instead of changing at once (`PileDialog.count()`).
+- **Buying with a double tap:** the second tap has to come within 300 ms, as long as Android's own double tap, instead of 400 ms. Two single taps bought cards by accident.
+
+### Fixed
+- **The sound of opening cards** came late. It's now played before the card's image is loaded, and the recording begins without the 80 ms in which it slowly swelled.
+- **The language:** when the phone switched to dark mode or another text size during a game, new texts such as the question before "Restart Game" were in the phone's language instead of the one chosen in Settings.
+
 ## 12.5b (2026-12-30)
 
 ### Changed

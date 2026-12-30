@@ -615,6 +615,13 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 	}
 
+	/** Dark mode or another text size, for example: Android then goes back to the phone's language */
+	@Override
+	public void onConfigurationChanged(Configuration newConfig) {
+		super.onConfigurationChanged(newConfig);
+		ThemeSetter.setLanguage(this);
+	}
+
 	private boolean serverReady = false;
 	private Runnable whenServerReady = null;
 
@@ -1339,7 +1346,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		guest.setListener(guestListener);
 		Music.gameStarts(false);
 		// The engine's service does this on the host; a guest has none, and the table needs it for the card texts
-		Strings.initContext(getApplicationContext().createConfigurationContext(getResources().getConfiguration()));
+		Strings.initContext(this);
 		((TextView) findViewById(R.id.splashText)).setText(R.string.join_connecting); // not how to start a game
 		gotQuit = false;
 		int generation = ++startGeneration;

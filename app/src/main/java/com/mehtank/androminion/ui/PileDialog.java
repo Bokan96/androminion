@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import android.animation.ValueAnimator;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
@@ -32,8 +33,8 @@ import com.mehtank.androminion.util.SoundEffects;
  * Cards over the darkened game, each card once with its number, in one or more sections such as a player's cards or
  * the trash. Your own cards open all together under a framed title; a tap on it splits them into your deck, your
  * discard pile, your hand and your Island mat, and another tap puts them together again. Each time every card moves
- * between its place among all the cards and its place in the parts, see moveFrom(). A tap on a card shows its
- * details, a tap anywhere else closes the list.
+ * between its place among all the cards and its place in the parts, and its number counts on the way, see moveFrom().
+ * A tap on a card shows its details, a tap anywhere else closes the list.
  */
 class PileDialog extends Dialog {
     /** On the darkened screen, the text is light in every theme, see CardPreview */
@@ -71,6 +72,8 @@ class PileDialog extends Dialog {
     /** The cards' tiles and the headings now shown, to slide them when the view changes */
     private final List<CardView> tiles = new ArrayList<CardView>();
     private final List<View> headings = new ArrayList<View>();
+    /** Counts the numbers of the cards that move */
+    private ValueAnimator counting;
 
     /** @param context has the colours of the theme, unlike the dialog's own */
     PileDialog(Context context, String title, int[] cards) {
@@ -152,6 +155,8 @@ class PileDialog extends Dialog {
         Map<View, int[]> before = new HashMap<View, int[]>();
         List<CardView> oldTiles = new ArrayList<CardView>(tiles);
         List<View> oldHeadings = new ArrayList<View>(headings);
+        if (counting != null)
+            counting.cancel();
         page.getOverlay().clear();
         for (CardView tile : oldTiles)
             before.put(tile, placeOf(tile));
@@ -197,9 +202,12 @@ class PileDialog extends Dialog {
      * Every card moves between the two views. Splitting, each card's tiles in the parts come out of its tile among all
      * the cards; putting them together, the tile among all the cards comes from the first of them, and the others
      * move onto it and fade there. Headings fade out and in. A card that wasn't there before grows in its place.
+     * On the way, each number counts from what it was to what the card's tile has at the end, also on the cards that
+     * fade there, so that no number jumps.
      */
     private void moveFrom(List<CardView> oldTiles, List<View> oldHeadings, Map<View, int[]> before) {
         Map<Integer, List<CardView>> oldByCard = byCard(oldTiles), newByCard = byCard(tiles);
+        Map<CardView, int[]> numbers = new HashMap<CardView, int[]>(); // from, to
         for (Map.Entry<Integer, List<CardView>> entry : newByCard.entrySet()) {
             List<CardView> olds = oldByCard.get(entry.getKey());
             List<CardView> news = entry.getValue();
@@ -212,7 +220,9 @@ class PileDialog extends Dialog {
                     tile.animate().alpha(1).scaleX(1).scaleY(1).setDuration(MOVE_MS).setInterpolator(EASE).start();
                     continue;
                 }
-                int[] from = before.get(olds.get(Math.min(i, olds.size() - 1)));
+                CardView old = olds.get(Math.min(i, olds.size() - 1));
+                numbers.put(tile, new int[] { old.getCountLeft(), tile.getCountLeft() });
+                int[] from = before.get(old);
                 int[] to = placeOf(tile);
                 tile.setTranslationX(from[0] - to[0]);
                 tile.setTranslationY(from[1] - to[1]);
@@ -234,6 +244,7 @@ class PileDialog extends Dialog {
                 if (target != null) { // it has just been moved back to where it came from, see above
                     to[0] -= Math.round(target.getTranslationX());
                     to[1] -= Math.round(target.getTranslationY());
+                    numbers.put(ghost, new int[] { ghost.getCountLeft(), numbers.get(target)[1] });
                 }
                 fadeAbove(overlay, ghost, from[0] - origin[0], from[1] - origin[1]);
                 ghost.animate().translationX(to[0] - from[0]).translationY(to[1] - from[1]).setDuration(MOVE_MS)
@@ -241,6 +252,7 @@ class PileDialog extends Dialog {
                                 .withEndAction(() -> overlay.remove(ghost)).start()).start();
             }
         }
+        count(numbers);
         for (View heading : oldHeadings) {
             int[] from = before.get(heading);
             fadeAbove(overlay, heading, from[0] - origin[0], from[1] - origin[1]);
@@ -251,6 +263,23 @@ class PileDialog extends Dialog {
             heading.setAlpha(0);
             heading.animate().alpha(1).setStartDelay(MOVE_MS / 3).setDuration(MOVE_MS).start();
         }
+    }
+
+    /** @param numbers the first and the last number of each tile that moves */
+    private void count(Map<CardView, int[]> numbers) {
+        counting = ValueAnimator.ofFloat(0, 1).setDuration(MOVE_MS);
+        counting.setInterpolator(EASE);
+        ValueAnimator.AnimatorUpdateListener listener = animation -> {
+            for (Map.Entry<CardView, int[]> entry : numbers.entrySet()) {
+                int from = entry.getValue()[0], to = entry.getValue()[1];
+                int number = Math.round(from + (to - from) * (Float) animation.getAnimatedValue());
+                if (number != entry.getKey().getCountLeft())
+                    entry.getKey().setCountLeft(number);
+            }
+        };
+        counting.addUpdateListener(listener);
+        listener.onAnimationUpdate(counting); // already in the first picture
+        counting.start();
     }
 
     /** Shows a view that is no longer in the list where it was, above the list, so that it can move and fade there */

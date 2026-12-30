@@ -42,6 +42,7 @@ import com.mehtank.androminion.util.ExpansionIcons;
 import com.mehtank.androminion.util.FileManager;
 import com.mehtank.androminion.util.PlayerAdapter;
 import com.mehtank.androminion.util.ThemeSetter;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
@@ -692,6 +693,12 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         debtCost.setVisibility(GONE);
     }
 
+    /** @return the number that the tile shows */
+    int getCountLeft() {
+        CharSequence number = countLeft.getText();
+        return number.length() == 0 ? 0 : Integer.parseInt(number.toString());
+    }
+
     public void setCountLeft(int s) {
         countLeft.setText(String.valueOf(s));
         updateCount();
@@ -982,6 +989,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     public boolean showDetails(boolean inGlossary) {
         if (getCard() == null)
             return false;
+        SoundEffects.play(getContext(), SoundEffects.Sound.OPEN); // before the image is loaded, which takes a moment
         new CardPreview(getContext(), getDetails(inGlossary)).show();
         return true;
     }

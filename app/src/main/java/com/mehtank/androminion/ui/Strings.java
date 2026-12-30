@@ -13,6 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.text.TextUtils;
 
@@ -86,8 +87,11 @@ public class Strings {
     private static Set<String> simpleActionStrings;
     private static Context context;
 
+    /** @param c in the language of the texts. They keep it, also when Android sets c back to the phone's language. */
     public static void initContext(Context c) {
-        context = c;
+        Configuration language = new Configuration();
+        language.setLocale(c.getResources().getConfiguration().locale);
+        context = c.getApplicationContext().createConfigurationContext(language);
         nameCache = new HashMap<Card, String>();
         descriptionCache = new HashMap<Card, String>();
         expansionCache = new HashMap<Expansion, String>();

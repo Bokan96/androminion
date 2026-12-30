@@ -46,6 +46,11 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 12.6b</h3>
+		* The numbers in the list of your cards count while the cards move <br>
+		* The sound of opening cards is heard at once <br>
+		* Buying with a double tap needs a quicker second tap <br>
+		* The game stays in your language when the phone changes to dark mode or another text size <br>
 		<h3>Version 12.5b</h3>
 		* Peddler shows its lower cost while you play Actions; when a card asks what to trash or gain, you see what it costs at that moment <br>
 		* Treasures such as Hoard, Collection and Loan are golden; only Copper, Silver, Gold and Platinum have the colour of their metal <br>

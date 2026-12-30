@@ -70,6 +70,7 @@ public class CardDetailsPreference extends ListPreference {
     }
 
     private void showSample() {
+        SoundEffects.play(getContext(), SoundEffects.Sound.OPEN); // before the image is loaded
         final Card[] shown = { sample };
         CardPreview preview = new CardPreview(getContext(), makeView(sample).getDetails(false));
         preview.setNext(() -> {
