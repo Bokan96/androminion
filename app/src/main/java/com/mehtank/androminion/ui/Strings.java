@@ -15,6 +15,7 @@ import java.util.regex.Pattern;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.util.Log;
 import android.text.TextUtils;
 
 
@@ -83,8 +84,6 @@ public class Strings {
     static HashMap<Card, String> boonShortTextCache = new HashMap<Card, String>();
     static HashMap<Card, String> wayShortNameCache = new HashMap<Card, String>();
     static HashMap<Card, String> wayShortTextCache = new HashMap<Card, String>();
-    private static Map<String, String> actionStringMap;
-    private static Set<String> simpleActionStrings;
     private static Context context;
 
     /** @param c in the language of the texts. They keep it, also when Android sets c back to the phone's language. */
@@ -101,7 +100,6 @@ public class Strings {
         boonShortTextCache = new HashMap<Card, String>();
         wayShortNameCache = new HashMap<Card, String>();
         wayShortTextCache = new HashMap<Card, String>();
-        initActionStrings();
     }
     
     private static String getTrashString() {
@@ -1442,7 +1440,8 @@ public class Strings {
         } else if (option instanceof Integer) {
             return "" + option;
         }
-        throw new RuntimeException("I got passed an option object that I don't understand!: " + option.toString());
+        Log.e(TAG, "No text for the option " + option);
+        return option.toString();
     }
 
     /**
@@ -1774,8 +1773,10 @@ public class Strings {
         if (strings[1] != null) {
             return strings;
         }
-        throw new RuntimeException("I got passed a card that I don't know how to create a boolean "
-                                   + "option for!: " + cardName);
+        Log.e(TAG, "No texts for the two options of " + cardName);
+        strings[1] = cardName;
+        strings[2] = getString(R.string.pass);
+        return strings;
     }
 
     public static String combineCardNames(Object[] cards) {
@@ -2052,7 +2053,8 @@ public class Strings {
             }
             return str;
         }
-        throw new RuntimeException("SelectCardOptions isn't from table or from hand or from played...");
+        Log.e(TAG, "No text for where to choose cards for " + header);
+        return header;
     }
     
     private static String getTypesString(Type[] types) {
@@ -2187,225 +2189,232 @@ public class Strings {
         return null;
     }
 
-    private static void initActionStrings() {
-        if (simpleActionStrings != null) return;
-        simpleActionStrings = new HashSet<String>(Arrays.asList(
-            getCardName(Cards.altar),
-            getCardName(Cards.ambassador),
-            getCardName(Cards.apprentice),
-            getCardName(Cards.armory),
-            getCardName(Cards.borderVillage),
-            getCardName(Cards.butcher),
-            getCardName(Cards.catacombs),
-            getCardName(Cards.cellar),
-            getCardName(Cards.chapel),
-            getCardName(Cards.counterfeit),
-            getCardName(Cards.dameAnna),
-            getCardName(Cards.dameNatalie),
-            getCardName(Cards.deathCart),
-            getCardName(Cards.develop),
-            getCardName(Cards.diplomat),
-            getCardName(Cards.doctor),
-            getCardName(Cards.embassy),
-            getCardName(Cards.expand),
-            getCardName(Cards.farmland),
-            getCardName(Cards.feast),
-            getCardName(Cards.forager),
-            getCardName(Cards.forge),
-            getCardName(Cards.graverobber),
-            getCardName(Cards.governor),
-            getCardName(Cards.haggler),
-            getCardName(Cards.hermit),
-            getCardName(Cards.hornOfPlenty),
-            getCardName(Cards.horseTraders),
-            getCardName(Cards.inn),
-            getCardName(Cards.ironworks),
-            getCardName(Cards.jackOfAllTrades),
-            getCardName(Cards.journeyman),
-            getCardName(Cards.junkDealer),
-            getCardName(Cards.messenger),
-            getCardName(Cards.mill),
-            getCardName(Cards.oasis),
-            getCardName(Cards.plaza),
-            getCardName(Cards.poacher),
-            getCardName(Cards.quest),
-            getCardName(Cards.rats),
-            getCardName(Cards.rebuild),
-            getCardName(Cards.remake),
-            getCardName(Cards.remodel),
-            getCardName(Cards.replace),
-            getCardName(Cards.salvager),
+    /** The cards whose question says what they do with a card, in the usual words, see getActionString() */
+    private static final Set<String> SIMPLE_ACTIONS = getSafeNames(
+            Cards.altar,
+            Cards.ambassador,
+            Cards.apprentice,
+            Cards.armory,
+            Cards.borderVillage,
+            Cards.butcher,
+            Cards.catacombs,
+            Cards.cellar,
+            Cards.chapel,
+            Cards.counterfeit,
+            Cards.dameAnna,
+            Cards.dameNatalie,
+            Cards.deathCart,
+            Cards.develop,
+            Cards.diplomat,
+            Cards.doctor,
+            Cards.embassy,
+            Cards.expand,
+            Cards.farmland,
+            Cards.feast,
+            Cards.forager,
+            Cards.forge,
+            Cards.graverobber,
+            Cards.governor,
+            Cards.haggler,
+            Cards.hermit,
+            Cards.hornOfPlenty,
+            Cards.horseTraders,
+            Cards.inn,
+            Cards.ironworks,
+            Cards.jackOfAllTrades,
+            Cards.journeyman,
+            Cards.junkDealer,
+            Cards.messenger,
+            Cards.mill,
+            Cards.oasis,
+            Cards.plaza,
+            Cards.poacher,
+            Cards.quest,
+            Cards.rats,
+            Cards.rebuild,
+            Cards.remake,
+            Cards.remodel,
+            Cards.replace,
+            Cards.salvager,
             /* secretChamber isn't simple, causes error in getActionString() */
-            getCardName(Cards.spiceMerchant),
-            getCardName(Cards.squire),
-            getCardName(Cards.stables),
-            getCardName(Cards.steward),
-            getCardName(Cards.stonemason),
-            getCardName(Cards.storeroom),
-            getCardName(Cards.torturer),
-            getCardName(Cards.tradeRoute),
-            getCardName(Cards.trader),
-            getCardName(Cards.tradingPost),
-            getCardName(Cards.transmute),
-            getCardName(Cards.upgrade),
-            getCardName(Cards.warehouse),
-            getCardName(Cards.workshop),
-            getCardName(Cards.youngWitch),
+            Cards.spiceMerchant,
+            Cards.squire,
+            Cards.stables,
+            Cards.steward,
+            Cards.stonemason,
+            Cards.storeroom,
+            Cards.torturer,
+            Cards.tradeRoute,
+            Cards.trader,
+            Cards.tradingPost,
+            Cards.transmute,
+            Cards.upgrade,
+            Cards.warehouse,
+            Cards.workshop,
+            Cards.youngWitch,
             /*Seaside and Prosperity, second edition*/
-            getCardName(Cards.blockade),
-            getCardName(Cards.sailor),
-            getCardName(Cards.tidePools),
-            getCardName(Cards.pirate),
-            getCardName(Cards.seaWitch),
-            getCardName(Cards.anvil),
-            getCardName(Cards.investment),
+            Cards.blockade,
+            Cards.sailor,
+            Cards.tidePools,
+            Cards.pirate,
+            Cards.seaWitch,
+            Cards.anvil,
+            Cards.investment,
             /*Adventures*/
-            getCardName(Cards.amulet),
-            getCardName(Cards.artificer),
-            getCardName(Cards.bonfire),
-            getCardName(Cards.dungeon),
-            getCardName(Cards.fugitive),
-            getCardName(Cards.hero),
-            getCardName(Cards.ratcatcher),
-            getCardName(Cards.raze),
-            getCardName(Cards.storyteller),
-            getCardName(Cards.soldier),
-            getCardName(Cards.trade),
-            getCardName(Cards.transmogrify),
+            Cards.amulet,
+            Cards.artificer,
+            Cards.bonfire,
+            Cards.dungeon,
+            Cards.fugitive,
+            Cards.hero,
+            Cards.ratcatcher,
+            Cards.raze,
+            Cards.storyteller,
+            Cards.soldier,
+            Cards.trade,
+            Cards.transmogrify,
             /*Adventures Events*/
-            getCardName(Cards.alms),
-            getCardName(Cards.ball),
-            getCardName(Cards.inheritance),
-            getCardName(Cards.pilgrimage),
-            getCardName(Cards.seaway),
+            Cards.alms,
+            Cards.ball,
+            Cards.inheritance,
+            Cards.pilgrimage,
+            Cards.seaway,
             /*Empires*/
-            getCardName(Cards.charm),
-            getCardName(Cards.engineer),
-            getCardName(Cards.forum),
-            getCardName(Cards.gladiator),
-            getCardName(Cards.opulentCastle),
-            getCardName(Cards.sacrifice),
-            getCardName(Cards.smallCastle),
-            getCardName(Cards.temple),
+            Cards.charm,
+            Cards.engineer,
+            Cards.forum,
+            Cards.gladiator,
+            Cards.opulentCastle,
+            Cards.sacrifice,
+            Cards.smallCastle,
+            Cards.temple,
             /*Empires Events*/
-            getCardName(Cards.advance),
-            getCardName(Cards.banquet),
-            getCardName(Cards.donate),
-            getCardName(Cards.ritual),
-            getCardName(Cards.saltTheEarth),
+            Cards.advance,
+            Cards.banquet,
+            Cards.donate,
+            Cards.ritual,
+            Cards.saltTheEarth,
             /*Empires Landmarks*/
-            getCardName(Cards.arena),
+            Cards.arena,
             /*Nocturne*/
-            getCardName(Cards.bat),
-            getCardName(Cards.cemetery),
-            getCardName(Cards.cobbler),
-            getCardName(Cards.conclave),
-            getCardName(Cards.crypt),
-            getCardName(Cards.devilsWorkshop),
-            getCardName(Cards.exorcist),
-            getCardName(Cards.fear),
-            getCardName(Cards.goat),
-            getCardName(Cards.hauntedMirror),
-            getCardName(Cards.haunting),
-            getCardName(Cards.imp),
-            getCardName(Cards.locusts),
-            getCardName(Cards.monastery),
-            getCardName(Cards.pooka),
-            getCardName(Cards.poverty),
-            getCardName(Cards.secretCave),
-            getCardName(Cards.theFlamesGift),
-            getCardName(Cards.theWindsGift),
-            getCardName(Cards.tragicHero),
-            getCardName(Cards.shepherd),
-            getCardName(Cards.vampire),
-            getCardName(Cards.wish),
-            getCardName(Cards.zombieApprentice),
-            getCardName(Cards.zombieMason),
+            Cards.bat,
+            Cards.cemetery,
+            Cards.cobbler,
+            Cards.conclave,
+            Cards.crypt,
+            Cards.devilsWorkshop,
+            Cards.exorcist,
+            Cards.fear,
+            Cards.goat,
+            Cards.hauntedMirror,
+            Cards.haunting,
+            Cards.imp,
+            Cards.locusts,
+            Cards.monastery,
+            Cards.pooka,
+            Cards.poverty,
+            Cards.secretCave,
+            Cards.theFlamesGift,
+            Cards.theWindsGift,
+            Cards.tragicHero,
+            Cards.shepherd,
+            Cards.vampire,
+            Cards.wish,
+            Cards.zombieApprentice,
+            Cards.zombieMason,
             /*Renaissance*/
-            getCardName(Cards.cathedral),
-            getCardName(Cards.cityGate),
-            getCardName(Cards.cropRotation),
-            getCardName(Cards.hideout),
-            getCardName(Cards.improve),
-            getCardName(Cards.inventor),
-            getCardName(Cards.priest),
-            getCardName(Cards.recruiter),
-            getCardName(Cards.research),
-            getCardName(Cards.sculptor),
-            getCardName(Cards.sewers),
-            getCardName(Cards.treasurer),
+            Cards.cathedral,
+            Cards.cityGate,
+            Cards.cropRotation,
+            Cards.hideout,
+            Cards.improve,
+            Cards.inventor,
+            Cards.priest,
+            Cards.recruiter,
+            Cards.research,
+            Cards.sculptor,
+            Cards.sewers,
+            Cards.treasurer,
             /*Menagerie*/
-            getCardName(Cards.animalFair),
-            getCardName(Cards.banish),
-            getCardName(Cards.bargain),
-            getCardName(Cards.bountyHunter),
-            getCardName(Cards.camelTrain),
-            getCardName(Cards.delay),
-            getCardName(Cards.demand),
-            getCardName(Cards.displace),
-            getCardName(Cards.enhance),
-            getCardName(Cards.falconer),
-            getCardName(Cards.goatherd),
-            getCardName(Cards.groom),
-            getCardName(Cards.hostelry),
-            getCardName(Cards.invest),
-            getCardName(Cards.pursue),
-            getCardName(Cards.sanctuary),
-            getCardName(Cards.scrap),
-            getCardName(Cards.toil),
-            getCardName(Cards.transport),
-            getCardName(Cards.wayOfTheButterfly),
-            getCardName(Cards.wayOfTheGoat),
-            getCardName(Cards.wayOfTheRat),
+            Cards.animalFair,
+            Cards.banish,
+            Cards.bargain,
+            Cards.bountyHunter,
+            Cards.camelTrain,
+            Cards.delay,
+            Cards.demand,
+            Cards.displace,
+            Cards.enhance,
+            Cards.falconer,
+            Cards.goatherd,
+            Cards.groom,
+            Cards.hostelry,
+            Cards.invest,
+            Cards.pursue,
+            Cards.sanctuary,
+            Cards.scrap,
+            Cards.toil,
+            Cards.transport,
+            Cards.wayOfTheButterfly,
+            Cards.wayOfTheGoat,
+            Cards.wayOfTheRat,
             /*Promo*/
-            getCardName(Cards.dismantle),
-            getCardName(Cards.sauna),
+            Cards.dismantle,
+            Cards.sauna,
             /*Promo Events*/
-            getCardName(Cards.summon)
-            
-        ));
-        actionStringMap = new HashMap<String, String>();
-        actionStringMap.put(getCardName(Cards.bureaucrat), getString(R.string.bureaucrat_part));
-        actionStringMap.put(getCardName(Cards.bandOfMisfits), getString(R.string.part_play));
-        actionStringMap.put(getCardName(Cards.ferry), getString(R.string.part_move_token_minus_2_cost));
-        actionStringMap.put(getCardName(Cards.courtyard),
-                            Strings.format(R.string.courtyard_part_top_of_deck,
-                                           getCardName(Cards.courtyard)));
-        actionStringMap.put(getCardName(Cards.contraband), getString(R.string.contraband_part));
-        actionStringMap.put(getCardName(Cards.embargo), getString(R.string.embargo_part));
-        actionStringMap.put(getCardName(Cards.followers), getString(R.string.followers_part));
-        actionStringMap.put(getCardName(Cards.ghostShip), getString(R.string.ghostship_part));
-        actionStringMap.put(getCardName(Cards.goons), getString(R.string.goons_part));
-        actionStringMap.put(getCardName(Cards.hauntedCastle), getString(R.string.hauntedcastle_part));
-        actionStringMap.put(getCardName(Cards.haven), getString(R.string.haven_part));
-        actionStringMap.put(getCardName(Cards.gear), getString(R.string.gear_part));
-        actionStringMap.put(getCardName(Cards.island), getString(R.string.island_part));
-        actionStringMap.put(getCardName(Cards.pathfinding), getString(R.string.part_move_token_plus_one_card));
-        actionStringMap.put(getCardName(Cards.prince), format(R.string.card_to_set_aside, getCardName(Cards.prince)));
-        actionStringMap.put(getCardName(Cards.kingsCourt), getString(R.string.kings_court_part));
-        actionStringMap.put(getCardName(Cards.legionary), getString(R.string.legionary_part));
-        actionStringMap.put(getCardName(Cards.lostArts), getString(R.string.part_move_token_plus_one_action));
-        actionStringMap.put(getCardName(Cards.mandarin), getString(R.string.mandarin_part));
-        actionStringMap.put(getCardName(Cards.margrave), format(R.string.cards_to_keep, getCardName(Cards.margrave)));
-        actionStringMap.put(getCardName(Cards.mastermind), getString(R.string.kings_court_part));
-        actionStringMap.put(getCardName(Cards.militia), format(R.string.cards_to_keep, getCardName(Cards.militia)));
-        actionStringMap.put(getCardName(Cards.mint), getString(R.string.mint_part));
-        actionStringMap.put(getCardName(Cards.overlord), getString(R.string.part_play));
-        actionStringMap.put(getCardName(Cards.saboteur), getString(R.string.saboteur_part));
-        actionStringMap.put(getCardName(Cards.save), getString(R.string.save_part));
-        actionStringMap.put(getCardName(Cards.sirMichael), format(R.string.cards_to_keep, getCardName(Cards.sirMichael)));
-        actionStringMap.put(getCardName(Cards.tax), getString(R.string.tax_part));
-        actionStringMap.put(getCardName(Cards.theSkysGift), getString(R.string.the_skys_gift_part));
-        actionStringMap.put(getCardName(Cards.throneRoom), getString(R.string.throne_room_part));
-        actionStringMap.put(getCardName(Cards.disciple), getString(R.string.throne_room_part));
-        actionStringMap.put(getCardName(Cards.crown), getString(R.string.throne_room_part));
-        actionStringMap.put(getCardName(Cards.tiara), getString(R.string.throne_room_part));
-        actionStringMap.put(getCardName(Cards.clerk), format(R.string.cards_to_topdeck, getCardName(Cards.clerk)));
-        actionStringMap.put(getCardName(Cards.tournament), getString(R.string.select_prize));
-        actionStringMap.put(getCardName(Cards.training), getString(R.string.part_move_token_plus_one_coin));
-        actionStringMap.put(getCardName(Cards.university), getString(R.string.university_part));
-        actionStringMap.put(getCardName(Cards.urchin), format(R.string.cards_to_keep, getCardName(Cards.urchin)));
-        actionStringMap.put(getCardName(Cards.captain), getString(R.string.part_play));
+            Cards.summon
+    );
+
+    /** The words for other cards. %1$s in them stands for the name of the card. */
+    private static final Map<String, Integer> ACTION_TEXTS = new HashMap<String, Integer>();
+    static {
+        ACTION_TEXTS.put(Cards.bureaucrat.getSafeName(), R.string.bureaucrat_part);
+        ACTION_TEXTS.put(Cards.bandOfMisfits.getSafeName(), R.string.part_play);
+        ACTION_TEXTS.put(Cards.ferry.getSafeName(), R.string.part_move_token_minus_2_cost);
+        ACTION_TEXTS.put(Cards.courtyard.getSafeName(), R.string.courtyard_part_top_of_deck);
+        ACTION_TEXTS.put(Cards.contraband.getSafeName(), R.string.contraband_part);
+        ACTION_TEXTS.put(Cards.embargo.getSafeName(), R.string.embargo_part);
+        ACTION_TEXTS.put(Cards.followers.getSafeName(), R.string.followers_part);
+        ACTION_TEXTS.put(Cards.ghostShip.getSafeName(), R.string.ghostship_part);
+        ACTION_TEXTS.put(Cards.goons.getSafeName(), R.string.goons_part);
+        ACTION_TEXTS.put(Cards.hauntedCastle.getSafeName(), R.string.hauntedcastle_part);
+        ACTION_TEXTS.put(Cards.haven.getSafeName(), R.string.haven_part);
+        ACTION_TEXTS.put(Cards.gear.getSafeName(), R.string.gear_part);
+        ACTION_TEXTS.put(Cards.island.getSafeName(), R.string.island_part);
+        ACTION_TEXTS.put(Cards.pathfinding.getSafeName(), R.string.part_move_token_plus_one_card);
+        ACTION_TEXTS.put(Cards.prince.getSafeName(), R.string.card_to_set_aside);
+        ACTION_TEXTS.put(Cards.kingsCourt.getSafeName(), R.string.kings_court_part);
+        ACTION_TEXTS.put(Cards.legionary.getSafeName(), R.string.legionary_part);
+        ACTION_TEXTS.put(Cards.lostArts.getSafeName(), R.string.part_move_token_plus_one_action);
+        ACTION_TEXTS.put(Cards.mandarin.getSafeName(), R.string.mandarin_part);
+        ACTION_TEXTS.put(Cards.margrave.getSafeName(), R.string.cards_to_keep);
+        ACTION_TEXTS.put(Cards.mastermind.getSafeName(), R.string.kings_court_part);
+        ACTION_TEXTS.put(Cards.militia.getSafeName(), R.string.cards_to_keep);
+        ACTION_TEXTS.put(Cards.mint.getSafeName(), R.string.mint_part);
+        ACTION_TEXTS.put(Cards.overlord.getSafeName(), R.string.part_play);
+        ACTION_TEXTS.put(Cards.saboteur.getSafeName(), R.string.saboteur_part);
+        ACTION_TEXTS.put(Cards.save.getSafeName(), R.string.save_part);
+        ACTION_TEXTS.put(Cards.sirMichael.getSafeName(), R.string.cards_to_keep);
+        ACTION_TEXTS.put(Cards.tax.getSafeName(), R.string.tax_part);
+        ACTION_TEXTS.put(Cards.theSkysGift.getSafeName(), R.string.the_skys_gift_part);
+        ACTION_TEXTS.put(Cards.throneRoom.getSafeName(), R.string.throne_room_part);
+        ACTION_TEXTS.put(Cards.disciple.getSafeName(), R.string.throne_room_part);
+        ACTION_TEXTS.put(Cards.crown.getSafeName(), R.string.throne_room_part);
+        ACTION_TEXTS.put(Cards.tiara.getSafeName(), R.string.throne_room_part);
+        ACTION_TEXTS.put(Cards.clerk.getSafeName(), R.string.cards_to_topdeck);
+        ACTION_TEXTS.put(Cards.tournament.getSafeName(), R.string.select_prize);
+        ACTION_TEXTS.put(Cards.training.getSafeName(), R.string.part_move_token_plus_one_coin);
+        ACTION_TEXTS.put(Cards.university.getSafeName(), R.string.university_part);
+        ACTION_TEXTS.put(Cards.urchin.getSafeName(), R.string.cards_to_keep);
+        ACTION_TEXTS.put(Cards.captain.getSafeName(), R.string.part_play);
+    }
+
+    /** These names are the same in all languages: the player can choose another one while the app is running. */
+    private static Set<String> getSafeNames(Card... cards) {
+        Set<String> names = new HashSet<String>();
+        for (Card card : cards)
+            names.add(card.getSafeName());
+        return names;
     }
 
     public static String getActionCardText(SelectCardOptions sco) {
@@ -2414,16 +2423,13 @@ public class Strings {
         // over a network, and then deserialized.  So we use the card name string throughout this
         // method.
         String cardName = getCardName(sco.cardResponsible);
-        if (simpleActionStrings.contains(cardName)) {
+        if (SIMPLE_ACTIONS.contains(sco.cardResponsible.getSafeName())) {
             return getActionString(sco);
         }
 
-        String actionString = actionStringMap.get(cardName);
-        if (actionString != null) {
-        	if (actionString.contains("%1$s")) {
-        		return format(actionString, cardName);
-        	}
-            return actionString;
+        Integer actionText = ACTION_TEXTS.get(sco.cardResponsible.getSafeName());
+        if (actionText != null) {
+            return format(actionText, cardName);
         }
 
         // Here we just have special cases, where there is more than one possible string for a
@@ -2554,7 +2560,9 @@ public class Strings {
             }
         }
         
-        throw new RuntimeException("Found a card in getActionCardText that I don't know how to handle yet: " + cardName);
+        // A missing text is no reason to end the game
+        Log.e(TAG, "No text for the question of " + cardName);
+        return sco.actionType == null ? "" : getActionString(sco);
     }
 
     /** Where some of a player's points come from: the copies of a card, or the victory tokens */

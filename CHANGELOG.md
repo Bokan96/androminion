@@ -5,6 +5,10 @@
 ### Changed
 - **Volume sliders** for sounds and music move in steps of 5, also with a finger. A volume saved between two steps moves to the nearer one (`VolumePreference`).
 
+### Fixed
+- **A game ended with an error** when a card asked for a card, e.g. Investment, after the language had been changed in Settings without closing the app. The app kept the names of these cards in the first language. It now uses names that are the same in all languages (`Strings.SIMPLE_ACTIONS`, `ACTION_TEXTS`).
+- **A question without a text** no longer ends the game. It shows a plain text instead.
+
 ## 12.9b (2026-12-30)
 
 ### Added
