@@ -20,37 +20,41 @@ import com.mehtank.androminion.activities.GameActivity;
 /**
  * The sounds of the game and of the buttons on all other screens. They are loaded while a screen of the app is open, see
  * Screens. The game keeps them from its beginning to its end, also behind other apps.
+ * They are heard at once: the files begin without a silence and have 48 kHz, the rate of nearly all phones. Android
+ * plays other rates, and so other speeds, with a delay.
  */
 public class SoundEffects {
     private static final String TAG = "SoundEffects";
 
     public enum Sound {
         /** The player selects a card, or presses a button outside of the game */
-        SELECT(R.raw.sfx_select, 30),
-        PLAY(R.raw.sfx_play, 90),
+        SELECT(30, R.raw.sfx_select),
+        /** Two cards never sound exactly the same: three pitches */
+        PLAY(90, R.raw.sfx_play, R.raw.sfx_play_2, R.raw.sfx_play_3),
         /** The player plays Treasures, usually many at once */
-        COINS(R.raw.sfx_coins, 400),
-        GAIN(R.raw.sfx_gain, 150),
-        BUY(R.raw.sfx_buy, 300),
-        TRASH(R.raw.sfx_trash, 300),
-        SHUFFLE(R.raw.sfx_shuffle, 1000),
+        COINS(400, R.raw.sfx_coins),
+        GAIN(150, R.raw.sfx_gain, R.raw.sfx_gain_2, R.raw.sfx_gain_3),
+        BUY(300, R.raw.sfx_buy),
+        TRASH(300, R.raw.sfx_trash),
+        SHUFFLE(1000, R.raw.sfx_shuffle),
         /** Somebody attacks the player */
-        ATTACK(R.raw.sfx_attack, 500),
-        TURN(R.raw.sfx_turn, 500),
-        WIN(R.raw.sfx_win, 0),
-        LOSE(R.raw.sfx_lose, 0),
-        /** An achievement is unlocked: its seal is pressed on, then small bells */
-        ACHIEVEMENT(R.raw.sfx_achievement, 0);
+        ATTACK(500, R.raw.sfx_attack),
+        TURN(500, R.raw.sfx_turn),
+        WIN(0, R.raw.sfx_win),
+        LOSE(0, R.raw.sfx_lose),
+        /** An achievement is unlocked: its seal is pressed on after 100 ms, as on the screen, then small bells */
+        ACHIEVEMENT(0, R.raw.sfx_achievement);
 
-        private final int file;
+        /** One of them is played */
+        private final int[] files, ids;
         /** When the same thing happens several times within this time, it's only heard once */
         private final int pause;
-        private int id;
         private long lastPlayed;
 
-        Sound(int file, int pause) {
-            this.file = file;
+        Sound(int pause, int... files) {
             this.pause = pause;
+            this.files = files;
+            ids = new int[files.length];
         }
     }
 
@@ -67,8 +71,10 @@ public class SoundEffects {
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build())
                 .build();
-        for (Sound sound : Sound.values())
-            sound.id = pool.load(context.getApplicationContext(), sound.file, 1); // in the background
+        for (Sound sound : Sound.values()) {
+            for (int i = 0; i < sound.files.length; i++)
+                sound.ids[i] = pool.load(context.getApplicationContext(), sound.files[i], 1); // in the background
+        }
     }
 
     public static synchronized void close() {
@@ -147,9 +153,7 @@ public class SoundEffects {
 
         float volume = PreferenceManager.getDefaultSharedPreferences(context).getInt("sound_volume", 70) / 100f;
         volume *= volume; // half way on the slider should sound half as loud
-        // Two cards never sound exactly the same
-        float speed = sound == Sound.PLAY || sound == Sound.GAIN ? 0.94f + (float) Math.random() * 0.12f : 1;
         Log.v(TAG, sound + " " + volume);
-        pool.play(sound.id, volume, volume, sound.ordinal(), 0, speed);
+        pool.play(sound.ids[(int) (Math.random() * sound.ids.length)], volume, volume, sound.ordinal(), 0, 1);
     }
 }

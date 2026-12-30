@@ -1,5 +1,15 @@
 # Changelog
 
+## 12.4b (2026-12-30)
+
+Sounds are heard at once.
+
+### Changed
+- **Sound effects** begin without the silence or the quiet noise that some of them had: trash 240 ms, coins 100 ms, selecting 60 ms, gaining 40 ms, losing 25 ms. Shuffling is half as long and begins louder. Their loudness is the same as before.
+- **All sounds have 48 kHz**, the rate of nearly all phones; Android plays other rates with a delay. Playing and gaining a card have three ready-made pitches instead of a changing speed (`SoundEffects`). Together the files are a quarter smaller.
+- **Buying and playing cards** are heard with the button, not only when the game has answered (`GameTable.playChoiceSound()`).
+- **Taps on the cards of the table** count as soon as the finger is lifted. Android's grids wait for 64 ms (`BoardGridView.tap()`).
+
 ## 12.3b (2026-12-30)
 
 The music follows the game.

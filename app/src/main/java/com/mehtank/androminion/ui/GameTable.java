@@ -136,6 +136,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private PopupWindow tip;
     /** The card a person has just bought, see playSound() */
     private String boughtCard;
+    /** The sound that a button has played already, see playSound() */
+    private SoundEffects.Sound playedSound;
     /** The pile picked last, and when: a quick second tap on it buys it, see onCardClick() */
     private CardState doubleTapCard;
     private long doubleTapAt;
@@ -1593,6 +1595,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 cards[i] = ci.cs.c.id;
             }
 
+            playChoiceSound();
             PickType type = sco.getPickType();
             if (openedCards.size() == 0 && (type == PickType.SELECT_WITH_ALL || type == PickType.PLAY_IN_ORDER || type == PickType.PLAY)) {
                 // Hack to notify that "All" was selected
@@ -1605,6 +1608,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         } else if (b == pass) { // Nothing: an empty selection. Undo can take it back.
             if (!sco.isPassable() || SystemClock.uptimeMillis() - askedAt < IGNORE_MS)
                 return;
+            playedSound = null;
             top.handle(new Event(Event.EType.CARD).setInteger(0));
         } else
             return;
@@ -2592,6 +2596,24 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         flights.after(gs, newHand, viewer, getAllCards(viewer));
     }
 
+    /** Buying and playing cards are heard with the button, not only when the game has answered */
+    private void playChoiceSound() {
+        playedSound = null;
+        if (sco.isBuyPhase)
+            playedSound = SoundEffects.Sound.BUY;
+        else if (sco.isActionPhase || sco.isTreasurePhase || sco.isNightPhase)
+            playedSound = (openedCards.isEmpty() ? sco.isTreasurePhase : openedCards.get(0).cs.c.isTreasure) ? SoundEffects.Sound.COINS : SoundEffects.Sound.PLAY;
+        if (playedSound != null)
+            SoundEffects.play(top, playedSound);
+    }
+
+    /** @param sound of the answer to a choice, unless the button has played it, see playChoiceSound() */
+    private void playAnswerSound(SoundEffects.Sound sound) {
+        if (playedSound != sound)
+            SoundEffects.play(top, sound);
+        playedSound = null;
+    }
+
     /** Plays the sound for something that the player does, or that happens to them. Other players' turns are silent. */
     private void playSound(Event event, Object[] objects) {
         if (event.gameEventType == null || event.s == null)
@@ -2603,7 +2625,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         switch (event.gameEventType) {
             case PlayingCard:
                 if (isPlayer && event.c != null)
-                    SoundEffects.play(top, event.c.is(Type.Treasure) ? SoundEffects.Sound.COINS : SoundEffects.Sound.PLAY);
+                    playAnswerSound(event.c.is(Type.Treasure) ? SoundEffects.Sound.COINS : SoundEffects.Sound.PLAY);
                 break;
             case DeckReplenished:
                 if (isPlayer)
@@ -2611,7 +2633,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 break;
             case BuyingCard:
                 if (isPlayer && event.c != null) {
-                    SoundEffects.play(top, SoundEffects.Sound.BUY);
+                    playAnswerSound(SoundEffects.Sound.BUY);
                     boughtCard = event.c.getName(); // its gain follows, without the sound for gaining
                 }
                 break;
