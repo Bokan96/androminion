@@ -103,7 +103,7 @@ class CardPreview extends Dialog {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         FullScreen.hideOverTable(this, context);
-        setOnCancelListener(dialog -> SoundEffects.back(context)); // silent in the game
+        setOnCancelListener(dialog -> SoundEffects.cardsClosed(context));
         frame = new FrameLayout(context) {
             @Override
             protected void onConfigurationChanged(Configuration newConfig) {
@@ -160,8 +160,7 @@ class CardPreview extends Dialog {
         page.setGravity(Gravity.CENTER);
         page.setPadding(dp(24), dp(24), dp(24), dp(next != null ? NEXT_MARGIN_DP + 64 : 24));
         page.setOnClickListener(v -> cancel());
-        if (FullScreen.getGame(context) == null)
-            SoundEffects.noPhoneSound(page);
+        SoundEffects.noPhoneSound(page);
 
         LinearLayout texts = page;
         if (image != null) {

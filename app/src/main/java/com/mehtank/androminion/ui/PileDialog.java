@@ -106,6 +106,7 @@ class PileDialog extends Dialog {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         SoundEffects.play(context, SoundEffects.Sound.OPEN);
+        setOnCancelListener(dialog -> SoundEffects.cardsClosed(context));
         FullScreen.hideOverTable(this, context);
         getWindow().setDimAmount(DIM);
 
@@ -115,7 +116,8 @@ class PileDialog extends Dialog {
         // below the game's top bar; a list without one is centred
         page.setGravity(allTitle != null ? Gravity.CENTER_HORIZONTAL : Gravity.CENTER);
         page.setPadding(dp(16), allTitle != null ? topBarBottom + dp(TOP_DP) : dp(24), dp(16), dp(24));
-        page.setOnClickListener(v -> dismiss());
+        page.setOnClickListener(v -> cancel());
+        SoundEffects.noPhoneSound(page);
         // Cards move between the rows and the parts, so nothing may cut them off on the way
         page.setClipChildren(false);
         page.setClipToPadding(false);
@@ -138,7 +140,8 @@ class PileDialog extends Dialog {
         ScrollView scroll = new ScrollView(context);
         scroll.setFillViewport(true);
         scroll.setVerticalScrollBarEnabled(false);
-        scroll.setOnClickListener(v -> dismiss());
+        scroll.setOnClickListener(v -> cancel());
+        SoundEffects.noPhoneSound(scroll);
         scroll.addView(page, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         setContentView(scroll, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }

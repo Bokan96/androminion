@@ -46,6 +46,8 @@ public class HostLobbyActivity extends AppActivity implements HostSession.Listen
     /** Player 2 to 6 in order: the number of a seat for someone on another phone, or a computer player's label */
     private List<Object> others = new ArrayList<Object>();
     private boolean started;
+    /** How many have joined, as the page shows it */
+    private int joined;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -156,6 +158,12 @@ public class HostLobbyActivity extends AppActivity implements HostSession.Listen
             return;
         seatsView.removeAllViews();
         List<String> names = session.getGuestNames();
+        int there = 0;
+        for (String name : names)
+            there += name != null ? 1 : 0;
+        if (there > joined)
+            SoundEffects.play(this, SoundEffects.Sound.JOIN);
+        joined = there;
         addRow(getString(R.string.lobby_seat, 1, session.getHostName()), false);
         for (int player = 0; player < others.size(); player++) {
             Object other = others.get(player);

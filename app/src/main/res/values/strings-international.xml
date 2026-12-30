@@ -24,7 +24,7 @@
 		\nEiko Wagenknecht
 		\nDominionator
 		\nKokyett</string>
-    <string name="sound_credits" translatable="false">\nKenney (www.kenney.nl):\nCasino Audio, RPG Audio, Interface Sounds, Music Jingles\nLuckius: Various Paper Sound Effects\nartisticdude: RPG Sound Pack\nFupi: Win Jingle\nrubberduck: 100 CC0 metal and wood SFX\ntinysized: Fantasy Sound Effects\nRandomMind: The Old Tower Inn, The Bard\'s Tale\nCC0 (creativecommons.org), opengameart.org</string>
+    <string name="sound_credits" translatable="false">\nKenney (www.kenney.nl):\nCasino Audio, RPG Audio, Interface Sounds, Music Jingles\nLuckius: Various Paper Sound Effects\nartisticdude: RPG Sound Pack\nFupi: Win Jingle\nrubberduck: 100 CC0 SFX, 100 CC0 metal and wood SFX, 80 CC0 RPG SFX\nStarNinjas: 10 Book Page Flips\nHaelDB: Card Game sounds\ntinysized: Fantasy Sound Effects\nRandomMind: The Old Tower Inn, The Bard\'s Tale\nCC0 (creativecommons.org), opengameart.org</string>
     <string name="font_credits" translatable="false">\nCinzel: The Cinzel Project Authors, Natanael Gama\nTinos: The Tinos Project Authors\nSIL Open Font License 1.1 (openfontlicense.org)</string>
 
 </resources>

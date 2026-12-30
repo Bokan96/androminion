@@ -36,24 +36,50 @@ import com.mehtank.androminion.activities.StatisticsActivity;
 public class SoundEffects {
     private static final String TAG = "SoundEffects";
 
+    /** The later ones are more important, if too many are played at once */
     public enum Sound {
         /** A Treasure of the player or any card of an opponent lands on the table. Very quiet, and the first to make way. */
         PLACE(40, R.raw.sfx_play, R.raw.sfx_play_2, R.raw.sfx_play_3),
+        /** Cards come into the player's hand from the deck */
+        DRAW(300, R.raw.sfx_draw),
+        /** The player discards cards, but not at the end of the turn */
+        DISCARD(300, R.raw.sfx_discard),
         /** The player selects a card, or presses a button that has no sound of its own */
         SELECT(30, R.raw.sfx_select),
         /** The opposite, a little lower: the player takes back a selection, switches something off, or goes back */
         DESELECT(30, R.raw.sfx_select_low),
         /** The details of a card or a list of cards open */
         OPEN(150, R.raw.sfx_open),
+        /** They close */
+        CLOSE(150, R.raw.sfx_close),
         /** Two cards never sound exactly the same: three pitches */
         PLAY(90, R.raw.sfx_play, R.raw.sfx_play_2, R.raw.sfx_play_3),
         GAIN(150, R.raw.sfx_gain, R.raw.sfx_gain_2, R.raw.sfx_gain_3),
+        /** A card of the player is set aside or exiled, or put on a mat */
+        ASIDE(300, R.raw.sfx_aside),
+        /** The player gets Coffers or Villagers */
+        TOKEN(300, R.raw.sfx_token),
+        /** The player gets Victory point tokens */
+        POINTS(300, R.raw.sfx_points),
         BUY(300, R.raw.sfx_coins),
         TRASH(300, R.raw.sfx_trash),
         SHUFFLE(1000, R.raw.sfx_shuffle),
+        /** The last card of a supply pile is gone */
+        EMPTY(300, R.raw.sfx_empty),
+        BOON(300, R.raw.sfx_boon),
+        HEX(300, R.raw.sfx_hex),
+        /** The player gains a Curse */
+        CURSE(300, R.raw.sfx_curse),
         /** Somebody attacks the player */
         ATTACK(500, R.raw.sfx_attack),
+        /** Somebody's attack doesn't affect the player, e.g. because of Moat */
+        BLOCK(500, R.raw.sfx_block),
+        /** Somebody has joined the player's online game */
+        JOIN(500, R.raw.sfx_join),
+        UNDO(150, R.raw.sfx_undo),
         TURN(500, R.raw.sfx_turn),
+        /** The game is over, and the scores follow in a moment */
+        OVER(500, R.raw.sfx_over),
         WIN(0, R.raw.sfx_win),
         LOSE(0, R.raw.sfx_lose),
         /** An achievement is unlocked: its seal is pressed on after 100 ms, as on the screen, then small bells */
@@ -208,9 +234,14 @@ public class SoundEffects {
         return "back".equals(button.getTag());
     }
 
-    /** An entry of the game's ⋮ menu was chosen */
-    public static void menuChosen(Context context, boolean goesBack) {
-        press(context, goesBack ? Sound.DESELECT : Sound.SELECT);
+    /** An entry of the game's ⋮ menu was chosen, which sounds like a button or has a sound of its own */
+    public static void menuChosen(Context context, Sound sound) {
+        press(context, sound);
+    }
+
+    /** The details of a card or a list of cards close, in the menus and in the game */
+    public static void cardsClosed(Context context) {
+        press(context, Sound.CLOSE);
     }
 
     /** The ⋮ menu. Its button makes no sound, see styles.xml. */

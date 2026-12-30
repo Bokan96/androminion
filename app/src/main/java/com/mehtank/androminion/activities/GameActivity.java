@@ -701,7 +701,8 @@ public class GameActivity extends AppActivity implements EventHandler {
 	public boolean onOptionsItemSelected(MenuItem item) {
 		super.onOptionsItemSelected(item);
 		int id = item.getItemId();
-		SoundEffects.menuChosen(this, id == R.id.undo_menu || id == R.id.quit_menu);
+		SoundEffects.menuChosen(this, id == R.id.undo_menu ? SoundEffects.Sound.UNDO
+				: id == R.id.quit_menu ? SoundEffects.Sound.DESELECT : SoundEffects.Sound.SELECT);
 		if (id == R.id.startgame_menu) {
 			startNewGame();
 			return true;

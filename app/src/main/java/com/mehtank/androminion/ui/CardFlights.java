@@ -230,6 +230,8 @@ class CardFlights {
     private int[] tokens;
     /** The cards that the rows show since the last status, and whose cards are in play */
     private int[] lastHand = {}, lastPlayed = {};
+    /** All cards that the viewer had then */
+    private int[] lastOwned = {};
     /** The cards of oldPlayed */
     private int[] shownPlayed = {};
     private int playedBy;
@@ -359,6 +361,9 @@ class CardFlights {
         if (!added)
             finish(playedRow);
 
+        if (!quiet && (newHand && mine && hand.length > 0 || hasDrawn(hand, owned)))
+            SoundEffects.play(top, SoundEffects.Sound.DRAW);
+
         tokens = gs.pileTradeRouteTokens;
         boolean on = oldHand != null;
         waiting.clear();
@@ -391,7 +396,17 @@ class CardFlights {
             playedBy = gs.whoseTurn;
         lastHand = hand;
         lastPlayed = played;
+        lastOwned = owned;
         quiet = false;
+    }
+
+    /** @return whether a card is new in the viewer's hand, but not one that was gained or came from another player */
+    private boolean hasDrawn(int[] hand, int[] owned) {
+        for (int card : hand) {
+            if (count(hand, card) > count(lastHand, card) && count(owned, card) <= count(lastOwned, card))
+                return true;
+        }
+        return false;
     }
 
     private void forget() {

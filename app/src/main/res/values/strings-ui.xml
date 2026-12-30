@@ -48,6 +48,7 @@
 <![CDATA[
 		<h3>Version 12.9b</h3>
 		* Every button in a game has a sound: Skip, End turn, answers to questions, the ⋮ menu and others <br>
+		* New sounds: cards drawn, discarded or set aside, blocked attacks, Curses, tokens, Boons and Hexes, an empty pile, Undo, the end of the game, and someone joining online <br>
 		* Answers such as +2 Cards or +1 Action show the icons from the cards, with the number on them <br>
 		* The music is another 20% quieter <br>
 		<h3>Version 12.8b</h3>

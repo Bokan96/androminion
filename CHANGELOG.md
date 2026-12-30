@@ -2,6 +2,9 @@
 
 ## 12.9b (not released yet)
 
+### Added
+- **14 new sounds** for what was silent until now: you draw cards, discard them (not at the end of a turn), or set them aside, exile them or put them on a mat; you block an attack; you gain a Curse; you get Victory point tokens, Coffers or Villagers; you receive a Boon or a Hex; a supply pile runs out; the game is over; Undo; card details or a list of cards close; and somebody joins your online game. Together they have 43 KB. All are CC0: Kenney, tinysized, artisticdude, rubberduck, StarNinjas and HaelDB (OpenGameArt).
+
 ### Changed
 - **Buttons in a game** all have the sound of the buttons in the menus. Until now, many of them were silent: Skip, End turn, the answers to questions, Accept, the entries of the ⋮ menu and its windows, the counters in the top bar, All cards, the tips of the first game, and Replay and Main Menu after a game. Skip, Cancel and others that go back or decline have the lower sound (`SoundEffects.click(View)`, `setGoesBack()`). Buttons with a sound of their own, such as Buy with its coins, keep only that one.
 - **The phone's own click** no longer plays on top of the app's sound when you tap a card, a pile or a label on the table.

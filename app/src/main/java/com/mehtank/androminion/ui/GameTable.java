@@ -2069,6 +2069,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     public void showEnd() {
         turnRuns = false;
         Music.gameEnds();
+        SoundEffects.play(top, SoundEffects.Sound.OVER);
         List<String> reasons = new ArrayList<String>();
         for (MyCard card : GameTableViews.cardsInPlay) {
             boolean province = card.originalSafeName.equals(Cards.province.getSafeName());
@@ -2554,6 +2555,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         if (gs.exiles != null)
             exiles = gs.exiles;
         if (gs.emptyPiles != null) {
+            if (countsShown && gs.emptyPiles.length > emptyPiles.length)
+                SoundEffects.play(top, SoundEffects.Sound.EMPTY);
             emptyPiles = gs.emptyPiles;
             pilesToEnd = gs.pilesToEnd;
         }
@@ -2659,7 +2662,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         playedSound = null;
     }
 
-    /** Plays the sound for something that the player does, or that happens to them. Of other players, only the cards they play are heard, quietly. */
+    /** Plays the sound for something that the player does, or that happens to them. Of other players, only the cards they play are heard, quietly. See also CardFlights for drawn cards. */
     private void playSound(GameStatus gs, Event event, Object[] objects) {
         if (event.gameEventType == null || event.s == null)
             return;
@@ -2688,7 +2691,36 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 break;
             case CardObtained: // a gained card has its sound in showCard(), this one was passed by another player
                 if (isPlayer && event.t == Event.EType.STATUS)
-                    SoundEffects.play(top, SoundEffects.Sound.GAIN);
+                    SoundEffects.play(top, Cards.curse.equals(event.c) ? SoundEffects.Sound.CURSE : SoundEffects.Sound.GAIN);
+                break;
+            case PlayerDefended: // the attack itself isn't reported then
+                if (isPlayer)
+                    SoundEffects.play(top, SoundEffects.Sound.BLOCK);
+                break;
+            case CardDiscarded: // not at the end of a turn
+                if (isPlayer)
+                    SoundEffects.play(top, SoundEffects.Sound.DISCARD);
+                break;
+            case CardSetAside:
+            case CardSetAsidePrivate:
+            case CardSetAsideOnTavernMat:
+            case CardSetAsideOnIslandMat:
+            case CardExiled:
+                if (isPlayer)
+                    SoundEffects.play(top, SoundEffects.Sound.ASIDE);
+                break;
+            case VPTokensObtained:
+                if (isPlayer)
+                    SoundEffects.play(top, SoundEffects.Sound.POINTS);
+                break;
+            case GuildsTokenObtained:
+            case VillagersTokensObtained:
+                if (isPlayer)
+                    SoundEffects.play(top, SoundEffects.Sound.TOKEN);
+                break;
+            case ReceivingBoonHex:
+                if (isPlayer && event.c != null)
+                    SoundEffects.play(top, event.c.is(Type.Hex) ? SoundEffects.Sound.HEX : SoundEffects.Sound.BOON);
                 break;
             case PlayerAttacking:
                 if (!isPlayer && objects != null && objects.length > 1 && people.contains(objects[1]))
@@ -2855,7 +2887,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 if (c.originalSafeName.equals(boughtCard))
                     boughtCard = null; // the buy had its own sound
                 else
-                    SoundEffects.play(top, SoundEffects.Sound.GAIN);
+                    SoundEffects.play(top, c.originalSafeName.equals(Cards.curse.getSafeName()) ? SoundEffects.Sound.CURSE : SoundEffects.Sound.GAIN);
             }
         }
 
