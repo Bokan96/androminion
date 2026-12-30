@@ -1,5 +1,10 @@
 # Changelog
 
+## 13.0b (not released yet)
+
+### Changed
+- **Volume sliders** for sounds and music move in steps of 5, also with a finger. A volume saved between two steps moves to the nearer one (`VolumePreference`).
+
 ## 12.9b (2026-12-30)
 
 ### Added

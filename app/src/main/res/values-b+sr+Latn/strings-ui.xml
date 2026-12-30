@@ -46,6 +46,8 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 13.0b</h3>
+		* Jačina zvukova i muzike menja se u koracima od 5% <br>
 		<h3>Verzija 12.9b</h3>
 		* Svako dugme u partiji ima zvuk: „Preskoči“, „Kraj poteza“, odgovori na pitanja, meni ⋮ i druga <br>
 		* Novi zvuci: izvučene, odbačene ili izdvojene karte, odbijeni napadi, Kletve, žetoni, Blagodeti i Uroci, prazna gomila, „Poništi potez“, kraj partije i pridruživanje online partiji <br>

@@ -129,7 +129,7 @@
                 android:key="sound_effects"
                 android:title="@string/settings_sound_effects_on"
                 android:defaultValue="true" />
-            <SeekBarPreference
+            <com.mehtank.androminion.ui.VolumePreference
                 android:key="sound_volume"
                 android:title="@string/settings_volume"
                 android:dependency="sound_effects"
@@ -145,7 +145,7 @@
                 android:key="music"
                 android:title="@string/settings_music_on"
                 android:defaultValue="true" />
-            <SeekBarPreference
+            <com.mehtank.androminion.ui.VolumePreference
                 android:key="music_volume"
                 android:title="@string/settings_volume"
                 android:dependency="music"

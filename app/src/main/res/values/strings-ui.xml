@@ -46,6 +46,8 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 13.0b</h3>
+		* The volume of sounds and music changes in steps of 5% <br>
 		<h3>Version 12.9b</h3>
 		* Every button in a game has a sound: Skip, End turn, answers to questions, the ⋮ menu and others <br>
 		* New sounds: cards drawn, discarded or set aside, blocked attacks, Curses, tokens, Boons and Hexes, an empty pile, Undo, the end of the game, and someone joining online <br>
