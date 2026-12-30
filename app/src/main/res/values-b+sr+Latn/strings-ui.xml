@@ -46,6 +46,8 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 12.3b</h3>
+		* Muzika se menja kada igra počne i kada se posle nje vratite u glavni meni, a tiša je dok se prikazuju rezultati <br>
 		<h3>Verzija 12.2b</h3>
 		* Mirna muzika u pozadini; prekidač i jačina su u Podešavanjima, Zvuk i vibracija <br>
 		* Nov spisak igrača pre igre: „+“ dodaje igrača, a krstić ga uklanja <br>

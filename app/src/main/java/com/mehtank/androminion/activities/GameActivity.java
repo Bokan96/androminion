@@ -59,6 +59,7 @@ import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.util.Achievements;
 import com.mehtank.androminion.util.GameOptions;
+import com.mehtank.androminion.util.Music;
 import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.TableBackground;
 import com.mehtank.androminion.util.ThemeSetter;
@@ -599,8 +600,10 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 	/** Connecting before the server is listening fails, so wait for it if necessary. */
 	private void startGameWhenServerReady(ArrayList<String> command) {
-		if (!command.contains(GameRecord.CONTINUE))
+		boolean isNew = !command.contains(GameRecord.CONTINUE);
+		if (isNew)
 			TableBackground.startGame(this);
+		Music.gameStarts(isNew);
 		closeQuestionPanels();
 		Runnable start = () -> handle(new Event(EType.STARTGAME).setObject(new EventObject(command.toArray(new String[0]))));
 		if (serverReady) {
@@ -685,6 +688,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		disconnect();
 		stopServer();
 		if (isFinishing()) { // not when the screen is only built again
+			Music.gameLeft();
 			GameNotifications.hideWaiting(this);
 			if (!remoteNames.isEmpty()) {
 				NetPlay.stopHosting(Frame.BYE_ENDED);
@@ -1281,6 +1285,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 			return;
 		}
 		guest.setListener(guestListener);
+		Music.gameStarts(false);
 		// The engine's service does this on the host; a guest has none, and the table needs it for the card texts
 		Strings.initContext(getApplicationContext().createConfigurationContext(getResources().getConfiguration()));
 		((TextView) findViewById(R.id.splashText)).setText(R.string.join_connecting); // not how to start a game

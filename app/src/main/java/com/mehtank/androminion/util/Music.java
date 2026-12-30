@@ -22,8 +22,9 @@ import com.mehtank.androminion.R;
 
 /**
  * The quiet music in the background. It plays while a screen of the app is open, also from one screen to the next, and
- * stops behind other apps. The pieces take turns, with a pause between them; which one comes first is random. It never
- * interrupts what another app plays, such as the player's own music.
+ * stops behind other apps. The pieces take turns, with a pause between them; which one comes first is random. A game
+ * starts with the next piece, the music is quieter while the scores are shown, and after that the menu has the next one.
+ * It never interrupts what another app plays, such as the player's own music.
  */
 public class Music implements Application.ActivityLifecycleCallbacks, SharedPreferences.OnSharedPreferenceChangeListener,
         AudioManager.OnAudioFocusChangeListener {
@@ -32,7 +33,10 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
     public static final int DEFAULT_VOLUME = 50;
     /** Both by RandomMind, CC0: The Old Tower Inn, The Bard's Tale */
     private static final int[] PIECES = { R.raw.music_inn, R.raw.music_bard };
-    private static final int FADE_IN_MS = 2500, FADE_OUT_MS = 350, STEP_MS = 40;
+    private static final int FADE_IN_MS = 2500, FADE_OUT_MS = 350, FADE_TO_NEXT_MS = 1000, STEP_MS = 40;
+    /** After the end of a game, and how long it takes to get there */
+    private static final float QUIET = 0.55f;
+    private static final int QUIET_MS = 1200;
     /** Between two pieces */
     private static final int PAUSE_MS = 12000;
     /** While another app says something, such as a navigation app */
@@ -55,13 +59,85 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
     private int screens;
     /** From 0 to 1: how far the music has been faded in, and where that goes */
     private float fade, fadeTo;
+    /** From QUIET to 1, on top of that */
+    private float level = 1, levelTo = 1;
     private boolean hasFocus, ducked;
+    /** During a call, for example: the system says when it is over */
+    private boolean interrupted;
+    /** Whether the piece has begun: if it hasn't, it is the next one already */
+    private boolean heard;
+    /** While the piece fades out because the next one takes its place */
+    private boolean changing;
+    private boolean inGame;
+    private static Music instance;
 
     public Music(Context context) {
+        instance = this;
         this.context = context.getApplicationContext();
         prefs = PreferenceManager.getDefaultSharedPreferences(this.context);
         audio = (AudioManager) this.context.getSystemService(Context.AUDIO_SERVICE);
         prefs.registerOnSharedPreferenceChangeListener(this);
+    }
+
+    /**
+     * A game starts with the next piece.
+     * @param isNew false for a game that goes on. If it was on the screen already, e.g. after Undo, so does its music.
+     */
+    public static void gameStarts(boolean isNew) {
+        if (instance == null)
+            return;
+        if (isNew || !instance.inGame)
+            instance.change();
+        instance.inGame = true;
+        instance.setLevel(1);
+    }
+
+    /** The scores are shown with quieter music */
+    public static void gameEnds() {
+        if (instance != null)
+            instance.setLevel(QUIET);
+    }
+
+    /** The menu has the next piece after a game that is over. One that can go on leaves its music there. */
+    public static void gameLeft() {
+        if (instance == null)
+            return;
+        if (instance.levelTo < 1)
+            instance.change();
+        instance.inGame = false;
+        instance.setLevel(1);
+    }
+
+    private void setLevel(float level) {
+        levelTo = level;
+        if (player == null || !player.isPlaying())
+            this.level = level;
+        else if (!changing || level < 1) // the last piece doesn't get louder before it goes
+            postStep();
+    }
+
+    /** Fades to the next piece */
+    private void change() {
+        if (player != null && prepared && player.isPlaying()) {
+            changing = true;
+            fadeTo = 0;
+            postStep();
+        } else if (heard) {
+            next(0);
+        } else if (player == null) { // the pause between two pieces
+            handler.removeCallbacks(again);
+            handler.post(again);
+        }
+    }
+
+    /** The next piece begins after this time, or as soon as there can be music again */
+    private void next(int pause) {
+        close();
+        changing = false;
+        heard = false;
+        level = levelTo;
+        piece = (piece + 1) % PIECES.length;
+        handler.postDelayed(again, pause);
     }
 
     private boolean isWanted() {
@@ -96,7 +172,7 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
 
     /** Goes on where it stopped, or begins */
     private void start() {
-        if (!isWanted() || !takeFocus())
+        if (changing || interrupted || !isWanted() || !takeFocus())
             return;
         fadeTo = 1;
         if (player == null)
@@ -117,16 +193,13 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
         }
         next.setOnPreparedListener(p -> {
             prepared = true;
-            if (isWanted() && hasFocus)
+            if (isWanted() && hasFocus && !interrupted)
                 play();
         });
-        next.setOnCompletionListener(p -> {
-            close();
-            piece = (piece + 1) % PIECES.length;
-            handler.postDelayed(again, PAUSE_MS);
-        });
+        next.setOnCompletionListener(p -> next(changing ? 0 : PAUSE_MS));
         next.setOnErrorListener((p, what, extra) -> {
             Log.w(TAG, "error " + what + " " + extra);
+            changing = false;
             close();
             return true;
         });
@@ -140,7 +213,12 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
         handler.removeCallbacks(again);
         setVolume();
         player.start();
+        heard = true;
         Log.v(TAG, "plays piece " + piece + " from " + player.getCurrentPosition());
+        postStep();
+    }
+
+    private void postStep() {
         handler.removeCallbacks(step);
         handler.post(step);
     }
@@ -149,11 +227,11 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
     private void stop() {
         handler.removeCallbacks(again);
         fadeTo = 0;
-        handler.removeCallbacks(step);
-        handler.post(step);
+        postStep();
         audio.abandonAudioFocus(this);
         hasFocus = false;
         ducked = false;
+        interrupted = false;
     }
 
     private void close() {
@@ -172,21 +250,33 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
         public void run() {
             if (player == null || !prepared)
                 return;
-            fade = fadeTo > fade ? Math.min(fadeTo, fade + (float) STEP_MS / FADE_IN_MS) : Math.max(fadeTo, fade - (float) STEP_MS / FADE_OUT_MS);
+            fade = near(fade, fadeTo, fadeTo > fade ? FADE_IN_MS : changing && isWanted() ? FADE_TO_NEXT_MS : FADE_OUT_MS);
+            if (!changing || levelTo < level)
+                level = near(level, levelTo, Math.round(QUIET_MS / (1 - QUIET)));
             setVolume();
-            if (fade != fadeTo) {
+            if (fade == 0 && fadeTo == 0) {
+                if (changing) {
+                    next(0);
+                } else if (player.isPlaying()) {
+                    player.pause();
+                    Log.v(TAG, "stops at " + player.getCurrentPosition());
+                }
+            } else if (fade != fadeTo || !changing && level != levelTo) {
                 handler.postDelayed(this, STEP_MS);
-            } else if (fade == 0 && player.isPlaying()) {
-                player.pause();
-                Log.v(TAG, "stops at " + player.getCurrentPosition());
             }
         }
     };
 
+    /** @return the value after one step to its goal; from 0 to 1 it takes this time */
+    private static float near(float value, float goal, int time) {
+        float change = (float) STEP_MS / time;
+        return goal > value ? Math.min(goal, value + change) : Math.max(goal, value - change);
+    }
+
     private void setVolume() {
         if (player == null)
             return;
-        float volume = prefs.getInt(VOLUME_PREF, DEFAULT_VOLUME) / 100f * fade * (ducked ? DUCKED : 1);
+        float volume = prefs.getInt(VOLUME_PREF, DEFAULT_VOLUME) / 100f * fade * level * (ducked ? DUCKED : 1);
         volume *= volume; // half way on the slider should sound half as loud
         player.setVolume(volume, volume);
     }
@@ -217,6 +307,7 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
         switch (change) {
         case AudioManager.AUDIOFOCUS_GAIN: // back after a call, or after another app has spoken
             ducked = false;
+            interrupted = false;
             hasFocus = true;
             if (isWanted())
                 start();
@@ -226,9 +317,10 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
             setVolume();
             break;
         case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT:
+            interrupted = true;
             fadeTo = 0;
             handler.removeCallbacks(again);
-            handler.post(step);
+            postStep();
             break;
         case AudioManager.AUDIOFOCUS_LOSS: // the player has started other music: it starts again with the next visit
             stop();

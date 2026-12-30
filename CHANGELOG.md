@@ -1,5 +1,12 @@
 # Changelog
 
+## 12.3b (2026-12-30)
+
+The music follows the game.
+
+### Changed
+- **Background music:** a game starts with the other piece, also a rematch or one that is continued from the menu. At the end of a game the music gets quieter (by 10 dB, from the "Game over" banner on), and after the scores the main menu has the other piece at the normal volume. The pieces fade into each other in about a second (`Music.gameStarts()`, `gameEnds()`, `gameLeft()`). Undo, a new theme and leaving an unfinished game don't change the piece.
+
 ## 12.2b (2026-12-30)
 
 Music in the background, a new list of players before a game, a new announcement for achievements, and a table that changes with every game.

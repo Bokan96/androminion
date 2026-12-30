@@ -59,6 +59,7 @@ import com.mehtank.androminion.util.GameHistory;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.HapticFeedback;
 import com.mehtank.androminion.util.HapticFeedback.AlertType;
+import com.mehtank.androminion.util.Music;
 import com.mehtank.androminion.util.PlayerAdapter;
 import com.mehtank.androminion.util.PlayerSummary;
 import com.mehtank.androminion.util.SoundEffects;
@@ -2021,6 +2022,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     /** The game is over, and the scores follow in a moment, see RemotePlayer.END_PAUSE: a banner says so, and why. */
     public void showEnd() {
         turnRuns = false;
+        Music.gameEnds();
         List<String> reasons = new ArrayList<String>();
         for (MyCard card : GameTableViews.cardsInPlay) {
             boolean province = card.originalSafeName.equals(Cards.province.getSafeName());
@@ -2098,6 +2100,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         try {
             if(!finalStatsReported) {
                 finalStatsReported = true;
+                Music.gameEnds();
                 boolean personWon = false;
                 for (int i : winners)
                     personWon |= isPerson(i);
