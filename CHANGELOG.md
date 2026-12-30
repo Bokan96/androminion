@@ -5,6 +5,9 @@
 ### Changed
 - **Music:** both pieces are about half as loud (by 10 dB) at every position of the volume slider, which stays where it was (`Music.LOUDNESS`). The full slider is now about as loud as half of it was.
 
+### Fixed
+- **The language:** Play Treasures, Buy and other texts on the table could be in the phone's language instead of the one chosen in Settings. Android can go back to the phone's language without telling the app. Now every screen opens in the chosen language and keeps it (`AppActivity`, `ThemeSetter.withLanguage()`), and the texts of that button come from the same place as those of the button next to it (`Strings`).
+
 ## 12.7b (2026-12-30)
 
 ### Changed

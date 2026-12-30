@@ -1894,7 +1894,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         } else {
             canSelect();
             if (openedCards.size() == 1)
-                setButtonText(top.getString(R.string.button_with_card, select.getText().toString().trim(), openedCards.get(0).cs.c.name));
+                setButtonText(Strings.format(R.string.button_with_card, select.getText().toString().trim(), openedCards.get(0).cs.c.name));
         }
     }
 
@@ -1925,41 +1925,41 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         switch (key) {
             case SELECT:
             case SELECT_IN_ORDER:
-                text = top.getString(R.string.select_button);
+                text = Strings.getString(R.string.select_button);
                 break;
             case SELECT_WITH_ALL:
-                text = top.getString(R.string.play_treasures_button);
+                text = Strings.getString(R.string.play_treasures_button);
                 break;
             case PLAY:
             case PLAY_IN_ORDER:
-                text = top.getString(R.string.play_button);
+                text = Strings.getString(R.string.play_button);
                 break;
             case BUY:
-                text = top.getString(R.string.buy_button);
+                text = Strings.getString(R.string.buy_button);
                 break;
             case DISCARD:
-                text = top.getString(R.string.discard_button);
+                text = Strings.getString(R.string.discard_button);
                 break;
             case KEEP:
-                text = top.getString(R.string.keep_button);
+                text = Strings.getString(R.string.keep_button);
                 break;
             case GIVE:
-                text = top.getString(R.string.give_button);
+                text = Strings.getString(R.string.give_button);
                 break;
             case TRASH:
-                text = top.getString(R.string.trash_button);
+                text = Strings.getString(R.string.trash_button);
                 break;
             case EXILE:
-                text = top.getString(R.string.exile_button);
+                text = Strings.getString(R.string.exile_button);
                 break;
             case UPGRADE:
-                text = top.getString(R.string.upgrade_button);
+                text = Strings.getString(R.string.upgrade_button);
                 break;
             case MINT:
-                text = top.getString(R.string.mint_button);
+                text = Strings.getString(R.string.mint_button);
                 break;
             case SWINDLE:
-                text = top.getString(R.string.swindle_button);
+                text = Strings.getString(R.string.swindle_button);
                 break;
             default:
                 text = "";

@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.view.MenuItem;
 
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
@@ -21,7 +20,7 @@ import com.mehtank.androminion.util.ThemeSetter;
  *
  * Rewrite to support actionbar (backwards compatible to API7).
  */
-public class StartGameActivity extends AppCompatActivity implements
+public class StartGameActivity extends AppActivity implements
 OnStartGameListener {
     private static final String TAG = "StartGameActivity";
 

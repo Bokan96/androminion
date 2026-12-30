@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -22,7 +21,7 @@ import com.mehtank.androminion.util.ThemeSetter;
 /**
  * Shows the list of sections, and the settings of a section after a click on it.
  */
-public class SettingsActivity extends AppCompatActivity implements PreferenceFragmentCompat.OnPreferenceStartScreenCallback {
+public class SettingsActivity extends AppActivity implements PreferenceFragmentCompat.OnPreferenceStartScreenCallback {
     /** 1 in a section, 0 in the list of them */
     private int depth;
 

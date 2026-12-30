@@ -5,7 +5,6 @@ import android.view.MenuItem;
 import android.widget.LinearLayout;
 
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
 import com.mehtank.androminion.R;
@@ -16,7 +15,7 @@ import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /** How to Play: the rules in sections, and the switch for the tips during the game */
-public class RulesActivity extends AppCompatActivity {
+public class RulesActivity extends AppActivity {
 	private static final String WIKI = "http://wiki.dominionstrategy.com/index.php/Dominion";
 	private static final int OPEN_SECTIONS = 2;
 	private static final float LINE_SPACE_DP = 8;

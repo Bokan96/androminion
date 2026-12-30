@@ -18,7 +18,6 @@ import android.widget.Button;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
@@ -40,7 +39,7 @@ import com.vdom.core.GameRecord;
  * Start screen of the application, showing a menu.
  *
  */
-public class MenuActivity extends AppCompatActivity implements
+public class MenuActivity extends AppActivity implements
 OnStartGameListener {
     private static final String TAG = "MenuActivity";
 

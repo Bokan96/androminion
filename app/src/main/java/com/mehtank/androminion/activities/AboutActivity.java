@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.MenuItem;
 
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.tabs.TabLayout;
@@ -26,7 +25,7 @@ import java.util.ArrayList;
  * Rewrite to support actionbar, tabs and swipe gestures (backwards compatible
  * to API7).
  */
-public class AboutActivity extends AppCompatActivity {
+public class AboutActivity extends AppActivity {
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		ThemeSetter.setTheme(this);

@@ -14,7 +14,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.tabs.TabLayout;
@@ -40,7 +39,7 @@ import java.util.ArrayList;
  * Rewrite to support actionbar, tabs and swipe gestures (backwards compatible
  * to API8).
  */
-public class StatisticsActivity extends AppCompatActivity {
+public class StatisticsActivity extends AppActivity {
     /** The start page for a new game with the cards of a past one. The game then opens above the main menu. */
     private final ActivityResultLauncher<Intent> startPage = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), result -> {

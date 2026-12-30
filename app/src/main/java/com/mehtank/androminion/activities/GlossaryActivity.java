@@ -30,7 +30,6 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.widget.TextViewCompat;
@@ -64,7 +63,7 @@ import com.vdom.core.Type;
  * Shows all cards of the game, with a tab for each expansion. A search, or the filters for cost, type, status, pictures
  * and expansion, show the matching cards of all expansions instead.
  */
-public class GlossaryActivity extends AppCompatActivity {
+public class GlossaryActivity extends AppActivity {
     /** The types that the filters always show. The others come after a tap, if they have at least MIN_CARDS cards. */
     private static final List<Type> COMMON_TYPES = Arrays.asList(Type.Action, Type.Attack, Type.Treasure, Type.Event, Type.Duration,
             Type.Victory, Type.Reaction);

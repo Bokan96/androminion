@@ -71,20 +71,44 @@ public class ThemeSetter {
 		return "en".equals(language) || !Arrays.asList(context.getResources().getStringArray(R.array.userlang_keys)).contains(language);
 	}
 
-	public static void setLanguage(Context context) {
-		SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(context);
-		Configuration config = context.getResources().getConfiguration();
-
-		String lang = settings.getString("userlang", "default");
-		if("default".equals(lang)){
+	/** @return the language from the settings, in the script of the app's texts */
+	private static Locale getLanguage(Context context) {
+		String lang = PreferenceManager.getDefaultSharedPreferences(context).getString("userlang", "default");
+		if ("default".equals(lang))
 			lang = DefaultLocale.getLanguage();
-		}
 		// The Serbian texts are in Latin script. Android would look for Cyrillic ones on its own.
-		boolean isSerbian = "sr".equals(lang);
-		if (!config.locale.getLanguage().equals(lang) || isSerbian && !"Latn".equals(config.locale.getScript())) {
-			Locale locale = isSerbian ? Locale.forLanguageTag("sr-Latn") : new Locale(lang);
-			Locale.setDefault(locale);
-			config.locale = locale;
+		return "sr".equals(lang) ? Locale.forLanguageTag("sr-Latn") : new Locale(lang);
+	}
+
+	/** @return whether the texts are the same in both: only the country may be another one */
+	private static boolean isSameLanguage(Locale locale, Locale language) {
+		return locale.getLanguage().equals(language.getLanguage())
+				&& (language.getScript().isEmpty() || language.getScript().equals(locale.getScript()));
+	}
+
+	/**
+	 * For a screen that is about to open, see AppActivity.
+	 *
+	 * @return the context in the language from the settings. It keeps it, whatever Android changes later. After
+	 *         setLanguage() alone, Android can go back to the phone's language without telling the screen.
+	 */
+	public static Context withLanguage(Context context) {
+		Locale language = getLanguage(context);
+		if (isSameLanguage(DefaultLocale, language))
+			return context;
+		Configuration config = new Configuration();
+		config.fontScale = 0; // as in the phone: older versions of Android begin with 1
+		config.setLocale(language);
+		return context.createConfigurationContext(config);
+	}
+
+	public static void setLanguage(Context context) {
+		Locale language = getLanguage(context);
+		if (!isSameLanguage(Locale.getDefault(), language))
+			Locale.setDefault(language);
+		Configuration config = context.getResources().getConfiguration();
+		if (!isSameLanguage(config.locale, language)) {
+			config.locale = language;
 			context.getResources().updateConfiguration(config, context.getResources().getDisplayMetrics());
 		}
 	}

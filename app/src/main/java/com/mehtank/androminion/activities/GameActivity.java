@@ -46,7 +46,6 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.lifecycle.Lifecycle;
 import androidx.preference.PreferenceManager;
@@ -129,7 +128,7 @@ import androidx.core.view.WindowInsetsCompat;
  * first seat, the cards on the table from the person who has the device, see Seat.
  */
 
-public class GameActivity extends AppCompatActivity implements EventHandler {
+public class GameActivity extends AppActivity implements EventHandler {
 	private static final String TAG = "GameActivity";
 
 	private GameActivity top = this;
@@ -263,6 +262,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		ThemeSetter.setTheme(this);
 		ThemeSetter.setLanguage(this);
 		super.onCreate(savedInstanceState);
+		Strings.initContext(this); // the table needs its texts from the beginning, also without the engine's service
 
 		topView = (FrameLayout) getLayoutInflater().inflate(R.layout.activity_game, null);
 		setContentView(topView);
@@ -1352,8 +1352,6 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 		guest.setListener(guestListener);
 		Music.gameStarts(false);
-		// The engine's service does this on the host; a guest has none, and the table needs it for the card texts
-		Strings.initContext(this);
 		((TextView) findViewById(R.id.splashText)).setText(R.string.join_connecting); // not how to start a game
 		gotQuit = false;
 		int generation = ++startGeneration;

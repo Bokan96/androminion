@@ -18,7 +18,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.StartGameFragment;
@@ -34,7 +33,7 @@ import com.mehtank.androminion.util.ThemeSetter;
  *
  * To continue a saved network game, the lobby only lets in the people of that game (EXTRA_RESUME).
  */
-public class HostLobbyActivity extends AppCompatActivity implements HostSession.Listener {
+public class HostLobbyActivity extends AppActivity implements HostSession.Listener {
     /** The names of the people on other phones of a saved game, which goes on once they have joined */
     public static final String EXTRA_RESUME = "resume";
 

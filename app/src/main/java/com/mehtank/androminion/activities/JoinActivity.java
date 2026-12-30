@@ -18,7 +18,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.preference.PreferenceManager;
 
 import com.mehtank.androminion.R;
@@ -36,7 +35,7 @@ import com.mehtank.androminion.util.ThemeSetter;
  * Joins a network game: one found on this Wi-Fi, or one with the relay's code, a word of 3 letters. Then it waits for
  * the host to start and opens the table as a guest.
  */
-public class JoinActivity extends AppCompatActivity implements GuestSession.Listener, NetGames.Listener {
+public class JoinActivity extends AppActivity implements GuestSession.Listener, NetGames.Listener {
     private static final String PREF_NAME = "network_name";
     /** From an invitation, see InviteActivity: the code of the game to join */
     static final String EXTRA_CODE = "code";
