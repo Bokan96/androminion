@@ -1,6 +1,6 @@
 # Changelog
 
-## 12.9b (not released yet)
+## 12.9b (2026-12-30)
 
 ### Added
 - **14 new sounds** for what was silent until now: you draw cards, discard them (not at the end of a turn), or set them aside, exile them or put them on a mat; you block an attack; you gain a Curse; you get Victory point tokens, Coffers or Villagers; you receive a Boon or a Hex; a supply pile runs out; the game is over; Undo; card details or a list of cards close; and somebody joins your online game. Together they have 43 KB. All are CC0: Kenney, tinysized, artisticdude, rubberduck, StarNinjas and HaelDB (OpenGameArt).
