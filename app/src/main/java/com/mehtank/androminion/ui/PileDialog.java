@@ -25,6 +25,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.FullScreen;
+import com.mehtank.androminion.util.SoundEffects;
 
 /**
  * Cards over the darkened game, each card once with its number, in one or more sections such as a player's cards or
@@ -41,8 +43,8 @@ class PileDialog extends Dialog {
     private static final long MOVE_MS = 380;
     /** Fast at first, slow at the end, as Material moves things */
     private static final Interpolator EASE = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
-    /** Where the framed title is: below the status bar and the game's top bar */
-    private static final int TOP_DP = 96;
+    /** The framed title is this far below the game's top bar */
+    private static final int TOP_DP = 10;
 
     /** A heading and its cards, as the engine sends them, already sorted like the hand */
     static class Section {
@@ -61,6 +63,7 @@ class PileDialog extends Dialog {
     /** The framed title of all the cards, or null: then the sections are simply shown */
     private final String allTitle;
     private final int[] all;
+    private final int topBarBottom;
     private boolean split;
     private LinearLayout page, content;
     /** The cards' tiles and the headings now shown, to slide them when the view changes */
@@ -69,40 +72,44 @@ class PileDialog extends Dialog {
 
     /** @param context has the colours of the theme, unlike the dialog's own */
     PileDialog(Context context, String title, int[] cards) {
-        this(context, Collections.singletonList(new Section(title, cards)), null, null);
+        this(context, Collections.singletonList(new Section(title, cards)));
     }
 
     PileDialog(Context context, List<Section> sections) {
-        this(context, sections, null, null);
+        this(context, sections, null, null, 0);
     }
 
     /**
      * All the cards under a framed title, which splits them into these parts; empty parts are left out
      * @param allTitle e.g. "All cards (10)"
+     * @param topBarBottom see GameTable.getTopBarBottom()
      */
-    static PileDialog splittable(Context context, String allTitle, int[] all, List<Section> parts) {
-        return new PileDialog(context, parts, allTitle, all);
+    static PileDialog splittable(Context context, String allTitle, int[] all, List<Section> parts, int topBarBottom) {
+        return new PileDialog(context, parts, allTitle, all, topBarBottom);
     }
 
-    private PileDialog(Context context, List<Section> sections, String allTitle, int[] all) {
+    private PileDialog(Context context, List<Section> sections, String allTitle, int[] all, int topBarBottom) {
         super(context, R.style.CardPreview);
         this.context = context;
         this.sections = sections;
         this.allTitle = allTitle;
         this.all = all;
+        this.topBarBottom = topBarBottom;
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SoundEffects.play(context, SoundEffects.Sound.OPEN);
+        FullScreen.hideOverTable(this, context);
         getWindow().setDimAmount(DIM);
 
         page = new LinearLayout(context);
         page.setOrientation(LinearLayout.VERTICAL);
         // A framed title stays where it is when the cards split below it, so the list starts at the same height,
-        // below the status bar and the game's top bar; a list without one is centred
+        // below the game's top bar; a list without one is centred
         page.setGravity(allTitle != null ? Gravity.CENTER_HORIZONTAL : Gravity.CENTER);
-        page.setPadding(dp(16), allTitle != null ? dp(TOP_DP) : dp(24), dp(16), dp(24));
+        page.setPadding(dp(16), allTitle != null ? topBarBottom + dp(TOP_DP) : dp(24), dp(16), dp(24));
         page.setOnClickListener(v -> dismiss());
         // Cards move between the rows and the parts, so nothing may cut them off on the way
         page.setClipChildren(false);

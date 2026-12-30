@@ -102,8 +102,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private ViewGroup board;
     private View turnBar;
     private View logButton;
-    /** Next to the piles, when there is a choice to take back and enough space, see showUndo() */
-    private View undoButton;
     /** Your deck and discard pile in the top bar, and their cards from the last status */
     private TextView deckButton, trashButton;
     private PileIcon deckIcon, trashIcon;
@@ -138,6 +136,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     private String boughtCard;
     /** The sound that a button has played already, see playSound() */
     private SoundEffects.Sound playedSound;
+    /** The player has just played Treasures with the button: each one only makes a quiet sound on the table */
+    private boolean treasuresPlaying;
     /** The pile picked last, and when: a quick second tap on it buys it, see onCardClick() */
     private CardState doubleTapCard;
     private long doubleTapAt;
@@ -587,9 +587,10 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         turnBar = findViewById(R.id.turnBar);
         logButton = findViewById(R.id.logButton);
         logButton.setOnClickListener(v -> logToggle());
-        undoButton = findViewById(R.id.undoButton);
-        undoButton.setOnClickListener(v -> top.undo());
-        turnBar.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> v.post(this::showUndo));
+        turnBar.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (left != oldLeft || right != oldRight || bottom - top != oldBottom - oldTop)
+                v.post(this.top::placeTopBar);
+        });
         deckButton = (TextView) findViewById(R.id.myDeck);
         deckButton.setOnClickListener(v -> showDeckAndDiscard());
         deckIcon = new PileIcon(deckButton);
@@ -713,7 +714,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         turnBar.setBackground(null);
         ((TextView) turnBar.findViewById(R.id.turnTitle)).setTextColor(textColor);
         ((ImageView) logButton).setColorFilter(textColor);
-        ((ImageView) undoButton).setColorFilter(textColor);
         return turnBar;
     }
 
@@ -726,27 +726,53 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         return hand.getCount() > 0;
     }
 
-    /** @return whether the button for Undo is in the top bar. Otherwise it is in the menu. */
-    public boolean hasUndoButton() {
-        return undoButton.getVisibility() == VISIBLE;
+    /** @return where the top bar ends, from the top edge of the screen */
+    int getTopBarBottom() {
+        int[] place = new int[2];
+        turnBar.getLocationInWindow(place);
+        return place[1] + turnBar.getHeight();
     }
 
-    /** Shows the button for Undo while there is a choice to take back, if everything else in the top bar leaves room for it. */
-    private void showUndo() {
-        int free = turnBar.getWidth() - turnBar.getPaddingLeft() - turnBar.getPaddingRight();
-        ViewGroup bar = (ViewGroup) turnBar;
-        for (int i = 0; i < bar.getChildCount(); i++) {
-            View view = bar.getChildAt(i);
-            if (view == undoButton || view.getId() == R.id.turnTitle || view.getVisibility() == GONE)
-                continue;
-            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) view.getLayoutParams();
-            free -= view.getWidth() + lp.leftMargin + lp.rightMargin;
+    /** The width of a number in the top bar, see the style TurnNumber */
+    private static final int NUMBER_DP = 36;
+    /** The narrow space between the numbers of the top bar, for a camera next to them */
+    private static final int TIGHT_DP = 4;
+
+    /**
+     * The numbers of the top bar are on its left side and the icons on its right side. Moves the numbers together if
+     * that helps.
+     * @param camera the part of the screen that the camera takes up
+     * @return whether the camera is in between, whatever happens in this game
+     */
+    public boolean leavesRoomFor(Rect camera) {
+        if (turnBar.getHeight() == 0 || camera.bottom > turnBar.getHeight())
+            return false;
+        int[] place = new int[2];
+        logButton.getLocationInWindow(place);
+        // The deck and the trash are left of the log, but not before the game has begun
+        int icons = place[0] - ((LinearLayout.LayoutParams) logButton.getLayoutParams()).leftMargin;
+        for (View icon : new View[] { deckButton, trashButton }) {
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) icon.getLayoutParams();
+            icons -= lp.leftMargin + lp.width + lp.rightMargin;
         }
-        // Not next to "Game over", see showTitle()
-        boolean playing = turnBar.findViewById(R.id.turnActions).getVisibility() == VISIBLE;
-        int visibility = playing && top.canUndo() && free >= undoButton.getLayoutParams().width ? VISIBLE : GONE;
-        if (undoButton.getVisibility() != visibility)
-            undoButton.setVisibility(visibility);
+        icons += ((LinearLayout.LayoutParams) deckButton.getLayoutParams()).leftMargin; // the camera can be there
+        turnBar.getLocationInWindow(place);
+        boolean potions = false;
+        for (MyCard card : GameTableViews.cardsInPlay)
+            potions |= card.originalSafeName.equals(Cards.potion.getSafeName());
+        int count = potions ? 4 : 3;
+        float density = getResources().getDisplayMetrics().density;
+        int normal = getResources().getDimensionPixelSize(R.dimen.margin_supply), tight = Math.round(TIGHT_DP * density);
+        int number = Math.round(NUMBER_DP * density), space = camera.left - place[0] - count * number;
+        boolean isTight = space < (count - 1) * normal && space >= (count - 1) * tight;
+        for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins }) {
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) turnBar.findViewById(id).getLayoutParams();
+            if (lp.rightMargin != (isTight ? tight : normal)) {
+                lp.rightMargin = isTight ? tight : normal;
+                turnBar.requestLayout();
+            }
+        }
+        return space >= (count - 1) * tight && camera.right <= icons;
     }
 
     /** @return what a tip of the first game mentions, see TipView.Targets */
@@ -980,6 +1006,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         setVisibleIfUsed(prizePileGV, prizePile);
         arrangeExtraPiles();
 
+        top.placeTopBar(); // which now knows whether there are Potions
         // done setting up, remove splash screen
         top.nosplash();
         gameTime = 0;
@@ -1016,7 +1043,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         view.setVisibility(cards.getCount() > 0 ? VISIBLE : GONE);
     }
 
-    /** Shows a text in the top bar instead of what is left of the turn. */
     /** Pads the title so that its text is in the middle of the screen: as much on one side as the other side takes */
     private final View.OnLayoutChangeListener centerTitle = (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
         int[] place = new int[2];
@@ -1028,13 +1054,19 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             v.post(() -> v.setPadding(padLeft, 0, padRight, 0));
     };
 
+    /** Shows a text in the top bar instead of what is left of the turn. */
     private void showTitle(String title) {
         final TextView titleView = (TextView) turnBar.findViewById(R.id.turnTitle);
         titleView.setText(title);
-        // In the middle of the screen, not of the space left of the log button and the menu: see centerTitle
-        titleView.setGravity(Gravity.CENTER);
         titleView.removeOnLayoutChangeListener(centerTitle);
-        titleView.addOnLayoutChangeListener(centerTitle);
+        if (top.isCameraInTopBar()) {
+            titleView.setGravity(Gravity.START | Gravity.CENTER_VERTICAL); // the camera is in the middle
+            titleView.setPadding(0, 0, 0, 0);
+        } else {
+            // In the middle of the screen, not of the space left of the log button and the menu: see centerTitle
+            titleView.setGravity(Gravity.CENTER);
+            titleView.addOnLayoutChangeListener(centerTitle);
+        }
         titleView.requestLayout();
         for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.turnPotions, R.id.myDeck, R.id.trashPile })
             turnBar.findViewById(id).setVisibility(GONE);
@@ -1149,12 +1181,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 new PileDialog(top, shown).show();
             return;
         }
-        PileDialog.splittable(top, context.getString(R.string.pile_all, all.length), all, parts).show();
+        PileDialog.splittable(top, context.getString(R.string.pile_all, all.length), all, parts, getTopBarBottom()).show();
     }
 
     private static final float PILE_TEXT_DP = 15;
 
     private void showPile(TextView button, int count, int description) {
+        SoundEffects.noPhoneSound(button);
         button.setVisibility(VISIBLE);
         button.setText(String.valueOf(count));
         DeckView.setPileNumberSize(button, PILE_TEXT_DP);
@@ -1191,7 +1224,6 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         turnNumbers = numbers;
         String warning = getEndWarning();
         setTextOrHide((TextView) findViewById(R.id.turnEffects), effects.isEmpty() || warning.isEmpty() ? effects + warning : effects + "\n" + warning);
-        turnBar.post(this::showUndo); // when the numbers have their new width
     }
 
     /** Provinces or Colonies that are left with this many cards, or fewer, bring the end of the game near */
@@ -1609,6 +1641,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             if (!sco.isPassable() || SystemClock.uptimeMillis() - askedAt < IGNORE_MS)
                 return;
             playedSound = null;
+            treasuresPlaying = false;
             top.handle(new Event(Event.EType.CARD).setInteger(0));
         } else
             return;
@@ -2439,7 +2472,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             return;
         }
         setPlayerName(gs);
-        playSound(event, objects);
+        playSound(gs, event, objects);
         showMoved(event);
         if (event.gameEventType == EventType.CardDiscarded && event.c != null && event.s.endsWith(": "))
             cardNotice.showDiscarded(event.s.substring(0, event.s.length() - 2), event.c);
@@ -2603,6 +2636,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             playedSound = SoundEffects.Sound.BUY;
         else if (sco.isActionPhase || sco.isTreasurePhase || sco.isNightPhase)
             playedSound = (openedCards.isEmpty() ? sco.isTreasurePhase : openedCards.get(0).cs.c.isTreasure) ? SoundEffects.Sound.COINS : SoundEffects.Sound.PLAY;
+        treasuresPlaying = playedSound == SoundEffects.Sound.COINS;
         if (playedSound != null)
             SoundEffects.play(top, playedSound);
     }
@@ -2615,7 +2649,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
     }
 
     /** Plays the sound for something that the player does, or that happens to them. Other players' turns are silent. */
-    private void playSound(Event event, Object[] objects) {
+    private void playSound(GameStatus gs, Event event, Object[] objects) {
         if (event.gameEventType == null || event.s == null)
             return;
         List<String> people = getPeople();
@@ -2624,11 +2658,17 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             isPlayer |= event.s.startsWith(person + ": ");
         switch (event.gameEventType) {
             case PlayingCard:
-                if (isPlayer && event.c != null)
-                    playAnswerSound(event.c.is(Type.Treasure) ? SoundEffects.Sound.COINS : SoundEffects.Sound.PLAY);
+                if (!isPlayer || event.c == null)
+                    break;
+                if (!event.c.is(Type.Treasure))
+                    playAnswerSound(SoundEffects.Sound.PLAY);
+                else if (!treasuresPlaying)
+                    playAnswerSound(SoundEffects.Sound.COINS);
+                else if (!cardsMove()) // otherwise when the card has arrived, see CardFlights
+                    SoundEffects.play(top, SoundEffects.Sound.PLACE);
                 break;
             case DeckReplenished:
-                if (isPlayer)
+                if (isPlayer && !isFirstTurn(gs, event.s))
                     SoundEffects.play(top, SoundEffects.Sound.SHUFFLE);
                 break;
             case BuyingCard:
@@ -2648,6 +2688,15 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             default:
                 break;
         }
+    }
+
+    /** @return whether the player that the text begins with hasn't come to the second turn: every deck is new then */
+    private boolean isFirstTurn(GameStatus gs, String text) {
+        for (int i = 0; i < players.getCount() && gs.turnCounts != null && i < gs.turnCounts.length; i++) {
+            if (text.startsWith(players.getItem(i).name + ": "))
+                return gs.turnCounts[i] <= 1;
+        }
+        return false;
     }
 
     /**
@@ -2819,7 +2868,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                 return;
             }
             HapticFeedback.vibrate(getContext(), AlertType.CLICK);
-            SoundEffects.play(top, SoundEffects.Sound.SELECT);
+            SoundEffects.play(top, SoundEffects.Sound.DESELECT);
             for(int i=0;i<openedCards.size();i++){
                 CardInfo ci = openedCards.get(i);
                 if(ci.cs == clickedCard.getState() && ci.pos == position) { // this is the card we clicked

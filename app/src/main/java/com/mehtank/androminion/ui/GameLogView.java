@@ -32,6 +32,7 @@ import android.widget.TextView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
 import com.vdom.api.GameEvent.EventType;
 import com.vdom.comms.Event;
@@ -379,6 +380,7 @@ public class GameLogView extends ListView {
             FrameLayout frame = new FrameLayout(context);
             final CardView card = new CardView(context, group, entry.getKey());
             card.setOnClickListener(v -> card.onLongClick(card)); // the details
+            SoundEffects.noPhoneSound(card);
             frame.addView(card, new FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
             if (entry.getValue() > 1) {
                 TextView count = new NumberView(context);

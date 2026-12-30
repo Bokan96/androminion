@@ -25,6 +25,7 @@ import com.mehtank.androminion.fragments.StartGameFragment;
 import com.mehtank.androminion.netplay.Frame;
 import com.mehtank.androminion.netplay.HostSession;
 import com.mehtank.androminion.netplay.NetPlay;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 
 /**
@@ -91,6 +92,7 @@ public class HostLobbyActivity extends AppCompatActivity implements HostSession.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                SoundEffects.back(HostLobbyActivity.this);
                 cancel();
             }
         });

@@ -17,6 +17,7 @@ import androidx.preference.ListPreference;
 import androidx.preference.PreferenceViewHolder;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.TableBackground;
 
 /**
@@ -76,6 +77,7 @@ public class TablePreference extends ListPreference {
                     notifyChanged();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
+                .setOnCancelListener(dialog -> SoundEffects.back(getContext()))
                 .show();
     }
 }

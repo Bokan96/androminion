@@ -32,6 +32,7 @@ import com.mehtank.androminion.util.ThemeSetter;
 import com.mehtank.androminion.util.Updates;
 
 import com.mehtank.androminion.netplay.NetPlay;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.core.GameRecord;
 
 /**
@@ -118,6 +119,7 @@ OnStartGameListener {
                     .setMessage(R.string.guide_question_text)
                     .setPositiveButton(R.string.guide_yes, (dialog, which) -> GuideTips.setOn(this, true))
                     .setNegativeButton(R.string.guide_no, null)
+                    .setOnCancelListener(dialog -> SoundEffects.back(this))
                     .show();
         }
         if (savedInstanceState == null)

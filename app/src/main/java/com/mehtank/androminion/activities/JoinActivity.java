@@ -86,6 +86,7 @@ public class JoinActivity extends AppCompatActivity implements GuestSession.List
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                SoundEffects.back(JoinActivity.this);
                 leave();
             }
         });

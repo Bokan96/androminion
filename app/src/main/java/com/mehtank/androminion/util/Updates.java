@@ -163,7 +163,8 @@ public final class Updates {
         new AlertDialog.Builder(activity)
                 .setMessage(activity.getString(R.string.update_available_size, release.name, Math.max(1, Math.round(release.size / 1e6))))
                 .setPositiveButton(R.string.update_install, (dialog, which) -> start(activity, release))
-                .setNegativeButton(R.string.update_later, null).show();
+                .setNegativeButton(R.string.update_later, null)
+                .setOnCancelListener(dialog -> SoundEffects.back(activity)).show();
     }
 
     /**
@@ -195,7 +196,8 @@ public final class Updates {
                         prefs.edit().remove(PREF_PENDING).apply();
                         Toast.makeText(activity, R.string.update_not_allowed, Toast.LENGTH_LONG).show();
                     }
-                }).setNegativeButton(android.R.string.cancel, null).show();
+                }).setNegativeButton(android.R.string.cancel, null)
+                .setOnCancelListener(dialog -> SoundEffects.back(activity)).show();
     }
 
     /**

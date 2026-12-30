@@ -78,7 +78,7 @@ class PlayerPickerDialog {
 
         ScrollView scroll = new ScrollView(context);
         scroll.addView(page);
-        dialog = new AlertDialog.Builder(context).setTitle(title).setView(scroll).create();
+        dialog = new AlertDialog.Builder(context).setTitle(title).setView(scroll).setOnCancelListener(d -> SoundEffects.back(context)).create();
         dialog.show();
     }
 
@@ -101,7 +101,7 @@ class PlayerPickerDialog {
         ToggleButton button = new ToggleButton(context, null, 0, R.style.Widget_Tabletop_Toggle) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };
@@ -137,7 +137,7 @@ class PlayerPickerDialog {
         style.setText(description);
         style.setTextSize(15);
         style.setVisibility(View.VISIBLE);
-        final AlertDialog panel = new AlertDialog.Builder(context).setView(panelView).create();
+        final AlertDialog panel = new AlertDialog.Builder(context).setView(panelView).setOnCancelListener(d -> SoundEffects.back(context)).create();
         panel.setCanceledOnTouchOutside(true);
         panelView.setOnClickListener(v -> panel.dismiss());
         panel.show();

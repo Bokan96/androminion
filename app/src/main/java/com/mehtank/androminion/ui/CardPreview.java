@@ -23,6 +23,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.FullScreen;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.comms.MyCard;
 
 /**
@@ -67,6 +69,9 @@ class CardPreview extends Dialog {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SoundEffects.play(context, SoundEffects.Sound.OPEN);
+        FullScreen.hideOverTable(this, context);
+        setOnCancelListener(dialog -> SoundEffects.back(context)); // silent in the game
         getWindow().setDimAmount(image != null && hasText() ? DIM_WITH_TEXT : DIM);
         scroll = new ScrollView(context) {
             @Override
@@ -90,7 +95,9 @@ class CardPreview extends Dialog {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER);
         page.setPadding(dp(24), dp(24), dp(24), dp(24));
-        page.setOnClickListener(v -> dismiss());
+        page.setOnClickListener(v -> cancel());
+        if (FullScreen.getGame(context) == null)
+            SoundEffects.noPhoneSound(page);
 
         LinearLayout texts = page;
         if (image != null) {

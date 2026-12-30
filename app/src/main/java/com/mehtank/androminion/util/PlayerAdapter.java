@@ -60,6 +60,7 @@ public class PlayerAdapter extends ArrayAdapter<PlayerSummary> {
 		}
 		ps = getItem(pos);
 		final int player = pos;
+		SoundEffects.noPhoneSound(dv);
 		dv.setOnClickListener(v -> {
 			if (rowClickListener != null)
 				rowClickListener.onRowClick(player);

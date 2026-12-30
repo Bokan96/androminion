@@ -12,6 +12,7 @@ import android.widget.LinearLayout;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.comms.MyCard;
 
 /**
@@ -61,6 +62,7 @@ final class CardTiles {
             view.setCountLeft(entry.getValue());
             view.hideCost();
             view.setOnClickListener(v -> view.onLongClick(view)); // the details
+            SoundEffects.noPhoneSound(view);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(tileWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.leftMargin = row.getChildCount() == 0 ? 0 : gap;
             row.addView(view, lp);

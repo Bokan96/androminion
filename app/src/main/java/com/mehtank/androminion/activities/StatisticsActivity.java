@@ -97,8 +97,11 @@ public class StatisticsActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        SoundEffects.click(this);
         int id = item.getItemId();
+        if (id == android.R.id.home)
+            SoundEffects.back(this);
+        else
+            SoundEffects.click(this);
         if (id == android.R.id.home) {
             finish(); // back to the menu or to the game
         } else if (id == R.id.resetstatistics_menu) {
@@ -147,6 +150,7 @@ public class StatisticsActivity extends AppCompatActivity {
         AlertDialog.Builder builder = new AlertDialog.Builder(context)
                 .setTitle(R.string.reset)
                 .setNegativeButton(android.R.string.cancel, null)
+                .setOnCancelListener(dialog -> SoundEffects.back(context))
                 .setMultiChoiceItems(R.array.reset_choices, choices, choiceListener)
                 .setPositiveButton(R.string.reset, choiceListener);
         AlertDialog dialog = builder.create();

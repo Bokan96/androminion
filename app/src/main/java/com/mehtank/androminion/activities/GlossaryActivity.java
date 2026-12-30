@@ -92,6 +92,7 @@ public class GlossaryActivity extends AppCompatActivity {
     private final OnBackPressedCallback clearOnBack = new OnBackPressedCallback(false) {
         @Override
         public void handleOnBackPressed() {
+            SoundEffects.back(GlossaryActivity.this);
             clearSearch();
         }
     };
@@ -293,7 +294,7 @@ public class GlossaryActivity extends AppCompatActivity {
         final List<Chip> chips = new ArrayList<Chip>();
 
         // Back, or a tap next to it, closes it without a change
-        final AlertDialog dialog = new AlertDialog.Builder(this).setView(view).create();
+        final AlertDialog dialog = new AlertDialog.Builder(this).setView(view).setOnCancelListener(d -> SoundEffects.back(this)).create();
         show.setOnClickListener(v -> {
             filter.setFilters(edit);
             showFilterButton();
@@ -457,7 +458,7 @@ public class GlossaryActivity extends AppCompatActivity {
         Chip chip = new Chip(this) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };
@@ -547,7 +548,7 @@ public class GlossaryActivity extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
-        SoundEffects.click(this);
+        SoundEffects.back(this);
         finish();
         return true;
     }

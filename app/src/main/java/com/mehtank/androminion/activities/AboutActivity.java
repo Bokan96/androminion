@@ -59,8 +59,8 @@ public class AboutActivity extends AppCompatActivity {
 
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
-		SoundEffects.click(this);
 		if (item.getItemId() == android.R.id.home) {
+			SoundEffects.back(this);
 			finish(); // back to the menu or to the game
 			return true;
 		}

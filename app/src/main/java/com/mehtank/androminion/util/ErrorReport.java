@@ -87,6 +87,7 @@ public class ErrorReport {
                         new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Androminion")
                                 .putExtra(Intent.EXTRA_TEXT, report), activity.getString(R.string.error_report_share))))
                 .setNegativeButton(R.string.error_report_dismiss, null)
+                .setOnCancelListener(dialog -> SoundEffects.back(activity))
                 .show();
     }
 }

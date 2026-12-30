@@ -34,6 +34,7 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroupAdapter;
+import androidx.preference.TwoStatePreference;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mehtank.androminion.R;
@@ -267,8 +268,14 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     @Override
     public boolean onPreferenceTreeClick(@NonNull Preference preference) {
-        if (!"sound_effects".equals(preference.getKey())) // this one has the sound for the volume
+        boolean isOff = preference instanceof TwoStatePreference && !((TwoStatePreference) preference).isChecked();
+        if ("sound_effects".equals(preference.getKey())) {
+            // this one has the sound for the volume
+        } else if (isOff) {
+            SoundEffects.back(requireContext());
+        } else {
             SoundEffects.click(requireContext());
+        }
         return super.onPreferenceTreeClick(preference);
     }
 

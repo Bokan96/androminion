@@ -18,7 +18,7 @@ import androidx.appcompat.widget.SwitchCompat;
 
 /**
  * Makes the buttons of all layouts and windows, so that they have the sound of the app instead of the phone's, see
- * SoundEffects.click(). The themes in styles.xml name this class as their viewInflaterClass. Buttons that are made in
+ * SoundEffects.click(View). The themes in styles.xml name this class as their viewInflaterClass. Buttons that are made in
  * code have to do the same on their own.
  */
 public class ButtonSounds extends AppCompatViewInflater {
@@ -29,7 +29,7 @@ public class ButtonSounds extends AppCompatViewInflater {
         return new AppCompatButton(context, attrs) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };
@@ -41,7 +41,7 @@ public class ButtonSounds extends AppCompatViewInflater {
         return new AppCompatImageButton(context, attrs) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };
@@ -53,7 +53,7 @@ public class ButtonSounds extends AppCompatViewInflater {
         return new AppCompatToggleButton(context, attrs) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };
@@ -65,7 +65,7 @@ public class ButtonSounds extends AppCompatViewInflater {
         return new AppCompatRadioButton(context, attrs) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };
@@ -77,7 +77,7 @@ public class ButtonSounds extends AppCompatViewInflater {
         return new AppCompatCheckBox(context, attrs) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };
@@ -90,7 +90,7 @@ public class ButtonSounds extends AppCompatViewInflater {
         return new AppCompatTextView(context, attrs) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };
@@ -118,7 +118,7 @@ public class ButtonSounds extends AppCompatViewInflater {
         return new SwitchCompat(context, attrs) {
             @Override
             public void playSoundEffect(int effect) {
-                if (!SoundEffects.click(getContext()))
+                if (!SoundEffects.click(this))
                     super.playSoundEffect(effect);
             }
         };

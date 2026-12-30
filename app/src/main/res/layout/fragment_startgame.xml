@@ -628,6 +628,7 @@
 
         <Button
             android:id="@+id/butBack"
+            android:tag="back"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_marginRight="8dp"

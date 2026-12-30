@@ -70,9 +70,9 @@ OnStartGameListener {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        SoundEffects.click(this);
         switch (item.getItemId()) {
             case android.R.id.home:
+                SoundEffects.back(this);
                 if (!mStartGameFragment.goBack())
                     finish();
                 return true;

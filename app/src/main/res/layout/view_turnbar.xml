@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The actions, buys and coins that are left, your deck and discard pile, and the button for the log.
      All numbers are in one line, in the middle of their icons, and the icons are drawn for that.
-     It is in the app bar if there is one. -->
+     It is in the app bar if there is one. The phone's camera can be in the middle, see GameActivity.placeTopBar(). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/turnBar"
     android:layout_width="match_parent"
@@ -49,18 +49,6 @@
         android:maxLines="1"
         android:text="@string/app_name"
         android:textSize="19sp" />
-
-    <!-- Only when there is a choice to take back and enough space, see GameTable.showUndo() -->
-
-    <ImageButton
-        android:id="@+id/undoButton"
-        android:layout_width="40dp"
-        android:layout_height="44dp"
-        android:background="@drawable/button_icon"
-        android:contentDescription="@string/undo_menu"
-        android:src="@drawable/ic_undo"
-        android:tint="?attr/tableTextColor"
-        android:visibility="gone" />
 
     <!-- Your deck and discard pile together, and the trash, with their number of cards. A tap shows their cards, see
          GameTable.setPiles(). -->

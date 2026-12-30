@@ -201,8 +201,10 @@ public class HistoryList extends RecyclerView.Adapter<HistoryList.Row> {
             TextView box = (TextView) LayoutInflater.from(context).inflate(R.layout.view_card_name, row, false);
             Card card = Cards.cardNameToCard.get(names.get(i));
             box.setText(card == null ? names.get(i) : Strings.getCardName(card));
-            if (card != null)
+            if (card != null) {
+                SoundEffects.noPhoneSound(box);
                 box.setOnClickListener(v -> showCard(context, card));
+            }
             row.addView(box);
         }
     }

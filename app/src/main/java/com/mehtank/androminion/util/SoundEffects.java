@@ -3,19 +3,26 @@ package com.mehtank.androminion.util;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.SoundPool;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
+import android.widget.Checkable;
 
 import androidx.annotation.NonNull;
 import androidx.preference.PreferenceManager;
 
+import com.google.android.material.chip.Chip;
 import com.mehtank.androminion.R;
-import com.mehtank.androminion.activities.GameActivity;
+import com.mehtank.androminion.activities.AboutActivity;
+import com.mehtank.androminion.activities.GlossaryActivity;
+import com.mehtank.androminion.activities.RulesActivity;
+import com.mehtank.androminion.activities.SettingsActivity;
+import com.mehtank.androminion.activities.StartGameActivity;
+import com.mehtank.androminion.activities.StatisticsActivity;
 
 /**
  * The sounds of the game and of the buttons on all other screens. They are loaded while a screen of the app is open, see
@@ -27,8 +34,14 @@ public class SoundEffects {
     private static final String TAG = "SoundEffects";
 
     public enum Sound {
+        /** A Treasure lands on the table, after the sound for all of them. Very quiet, and the first to make way. */
+        PLACE(40, R.raw.sfx_play, R.raw.sfx_play_2, R.raw.sfx_play_3),
         /** The player selects a card, or presses a button outside of the game */
         SELECT(30, R.raw.sfx_select),
+        /** The opposite, a little lower: the player takes back a selection, switches something off, or goes back */
+        DESELECT(30, R.raw.sfx_select_low),
+        /** The details of a card or a list of cards open */
+        OPEN(150, R.raw.sfx_open),
         /** Two cards never sound exactly the same: three pitches */
         PLAY(90, R.raw.sfx_play, R.raw.sfx_play_2, R.raw.sfx_play_3),
         /** The player plays Treasures, usually many at once */
@@ -60,6 +73,12 @@ public class SoundEffects {
 
     private static SoundPool pool;
     private static int users;
+    /** PLACE, compared to PLAY */
+    private static final float QUIET = 0.15f;
+    /** A screen that closes sooner than this after a button does so because of the button */
+    private static final long SAME_TAP_MS = 500;
+    /** The last sound of a button */
+    private static long clickedAt;
 
     public static synchronized void open(Context context) {
         users++;
@@ -102,8 +121,16 @@ public class SoundEffects {
             close();
         }
 
+        /** Android's own way back, which no button tells about. These pages only close when the player goes back. */
+        @Override
+        public void onActivityPaused(@NonNull Activity activity) {
+            if (activity.isFinishing() && (activity instanceof StartGameActivity || activity instanceof SettingsActivity
+                    || activity instanceof GlossaryActivity || activity instanceof StatisticsActivity
+                    || activity instanceof AboutActivity || activity instanceof RulesActivity))
+                backUnlessHeard(activity);
+        }
+
         @Override public void onActivityResumed(@NonNull Activity activity) {}
-        @Override public void onActivityPaused(@NonNull Activity activity) {}
         @Override public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {}
         @Override public void onActivityDestroyed(@NonNull Activity activity) {}
     }
@@ -118,13 +145,41 @@ public class SoundEffects {
      * @return false if there was none, so that the phone can play its sound for buttons
      */
     public static boolean click(Context context) {
-        for (Context c = context; c instanceof ContextWrapper; c = ((ContextWrapper) c).getBaseContext()) {
-            if (c instanceof GameActivity)
-                return false;
-        }
-        if (!isOn(context))
+        return click(context, Sound.SELECT);
+    }
+
+    /** The same for a button that goes back or cancels, and for Android's way back */
+    public static boolean back(Context context) {
+        return click(context, Sound.DESELECT);
+    }
+
+    /** For a page or a window that closes, unless a button has just made its sound */
+    public static void backUnlessHeard(Context context) {
+        if (SystemClock.uptimeMillis() - clickedAt > SAME_TAP_MS)
+            back(context);
+    }
+
+    /**
+     * The sound of a button from a layout or a window. It's lower for one that goes back, which has the tag "back" or
+     * is the "no" of a window, and for one that has just been switched off.
+     */
+    public static boolean click(View button) {
+        boolean goesBack = button.getId() == android.R.id.button2 || "back".equals(button.getTag());
+        boolean isOff = button instanceof Checkable && !((Checkable) button).isChecked()
+                && !(button instanceof Chip && !((Chip) button).isCheckable());
+        return click(button.getContext(), goesBack || isOff ? Sound.DESELECT : Sound.SELECT);
+    }
+
+    /** For a view that opens cards or closes them, which has a sound of its own: the phone's sound isn't heard as well */
+    public static void noPhoneSound(View view) {
+        view.setSoundEffectsEnabled(!isOn(view.getContext()));
+    }
+
+    private static boolean click(Context context, Sound sound) {
+        if (FullScreen.getGame(context) != null || !isOn(context))
             return false;
-        play(context, Sound.SELECT);
+        clickedAt = SystemClock.uptimeMillis();
+        play(context, sound);
         return true;
     }
 
@@ -153,6 +208,8 @@ public class SoundEffects {
 
         float volume = PreferenceManager.getDefaultSharedPreferences(context).getInt("sound_volume", 70) / 100f;
         volume *= volume; // half way on the slider should sound half as loud
+        if (sound == Sound.PLACE)
+            volume *= QUIET;
         Log.v(TAG, sound + " " + volume);
         pool.play(sound.ids[(int) (Math.random() * sound.ids.length)], volume, volume, sound.ordinal(), 0, 1);
     }

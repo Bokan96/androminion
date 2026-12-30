@@ -21,6 +21,7 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -77,8 +78,14 @@ import com.mehtank.androminion.netplay.Frame;
 import com.mehtank.androminion.netplay.GuestSession;
 import com.mehtank.androminion.netplay.HostSession;
 import com.mehtank.androminion.netplay.NetPlay;
+import com.mehtank.androminion.util.FullScreen;
 import com.vdom.core.GameRecord;
 import com.vdom.core.VDomServer;
+
+import androidx.core.graphics.Insets;
+import androidx.core.view.DisplayCutoutCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 /**
  * How all this works:
@@ -257,6 +264,8 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 
 		topView = (FrameLayout) getLayoutInflater().inflate(R.layout.activity_game, null);
 		setContentView(topView);
+		FullScreen.hideStatusBar(getWindow());
+		ViewCompat.setOnApplyWindowInsetsListener(getWindow().getDecorView(), this::applyInsets);
 
 		/*
 		 * Disable Strict mode (quick fix to make it run with targetSDKversion
@@ -446,7 +455,43 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		}
 	}
 
-	/** The player wants to go back. Only leaves the game when that happens twice. */
+	/** The part of the screen that the camera takes up at the top, or empty */
+	private final Rect camera = new Rect();
+	/** Whether the top bar is next to the camera, and so at the top of the screen. Otherwise it is below it. */
+	private boolean besideCamera;
+
+	/** @return whether the camera is within the top bar */
+	public boolean isCameraInTopBar() {
+		return besideCamera && !camera.isEmpty();
+	}
+
+	/** Moves the top bar next to the camera or below it, when that changes: with its size, or with Potions in the game */
+	public void placeTopBar() {
+		if (besideCamera != gt.leavesRoomFor(camera))
+			ViewCompat.requestApplyInsets(getWindow().getDecorView());
+	}
+
+	/** The table also has the height of the clock, which is hidden, and of the camera, unless that would cover an icon */
+	private WindowInsetsCompat applyInsets(View decor, WindowInsetsCompat insets) {
+		DisplayCutoutCompat cutout = insets.getDisplayCutout();
+		camera.setEmpty();
+		int below = 0;
+		if (cutout != null && cutout.getSafeInsetTop() > 0) {
+			below = cutout.getSafeInsetTop();
+			for (Rect part : cutout.getBoundingRects()) {
+				if (part.top < below)
+					camera.union(part);
+			}
+		}
+		besideCamera = gt.leavesRoomFor(camera);
+		int top = besideCamera ? 0 : below;
+		Insets sides = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
+		return ViewCompat.onApplyWindowInsets(decor, new WindowInsetsCompat.Builder(insets)
+				.setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, top, 0, 0))
+				.setInsets(WindowInsetsCompat.Type.displayCutout(), Insets.of(sides.left, top, sides.right, sides.bottom))
+				.build());
+	}
+
 	/**
 	 * Starts a new game with the cards and the players of the current or the last game, with a new shuffle. The engine
 	 * ends a game that is still running.
@@ -506,6 +551,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		finish();
 	}
 
+	/** The player wants to go back. Only leaves the game when that happens twice. */
 	private void leaveGame() {
 		long now = System.currentTimeMillis();
 		if (now - lastBackClick < 3000) // 3 seconds
@@ -627,7 +673,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		boolean network = guestMode || !remoteNames.isEmpty();
 		menu.findItem(R.id.startgame_menu).setVisible(!gameRunning && !restoring && !network);
 		menu.findItem(R.id.restart_menu).setVisible(gameRunning && !restoring && !network);
-		menu.findItem(R.id.undo_menu).setVisible(canUndo() && !gt.hasUndoButton());
+		menu.findItem(R.id.undo_menu).setVisible(canUndo());
 		return super.onPrepareOptionsMenu(menu);
 	}
 

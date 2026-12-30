@@ -58,6 +58,7 @@ import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.ui.CardView;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.GameOptions;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.GameType;
 import com.vdom.core.CardSet;
 import com.vdom.core.Cards;
@@ -360,6 +361,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mBackToGameType = new OnBackPressedCallback(false) {
 			@Override
 			public void handleOnBackPressed() {
+				SoundEffects.back(requireContext());
 				showPage(false);
 			}
 		};
@@ -498,6 +500,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 				.setMessage(getString(R.string.replace_game, "" + game.getTurn()))
 				.setPositiveButton(R.string.start_game, (dialog, button) -> onClick(mStartGame))
 				.setNegativeButton(android.R.string.cancel, null)
+				.setOnCancelListener(dialog -> SoundEffects.back(getActivity()))
 				.show();
 	}
 
@@ -517,11 +520,13 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		CardGroup cards = new CardGroup(getActivity(), false).setLayout(layout);
 		GridView grid = (GridView) mView.findViewById(id);
 		grid.setAdapter(cards);
+		SoundEffects.noPhoneSound(grid);
 		grid.setOnItemClickListener(new OnItemClickListener() {
 			@Override
 			public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 				if (mGameType == TypeOptions.RANDOM && mRandomKingdom != null) {
 					// A custom game: the card is swapped for another one
+					SoundEffects.click(requireContext());
 					mRandomKingdom.swap(Cards.cardNameToCard.get(((CardView.CardState) cards.getItem(position)).c.originalSafeName));
 					showRandomPreview();
 				} else {

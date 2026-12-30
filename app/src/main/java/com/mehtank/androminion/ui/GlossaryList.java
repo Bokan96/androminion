@@ -35,6 +35,7 @@ import com.mehtank.androminion.util.CardEdition;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.CardStatus;
+import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
@@ -535,6 +536,7 @@ public class GlossaryList {
             }
             final Holder holder = new Holder(view);
             if (kind != HEADING) {
+                SoundEffects.noPhoneSound(view);
                 view.setOnClickListener(v -> {
                     CardView card = new CardView(context, null, holder.item.card);
                     card.showDetails(true);

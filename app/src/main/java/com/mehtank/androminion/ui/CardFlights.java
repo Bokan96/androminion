@@ -28,6 +28,7 @@ import android.widget.LinearLayout;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.comms.GameStatus;
 import com.vdom.comms.MyCard;
 
@@ -104,6 +105,8 @@ class CardFlights {
         private boolean expected;
         /** Whether this is a token on its way to Trade Route, which rolls once around */
         boolean isToken;
+        /** Whether this is the viewer's own Treasure on its way to the table, where it makes a quiet sound */
+        boolean isTreasure;
 
         private ImageView ghost;
         private ValueAnimator animator;
@@ -198,6 +201,8 @@ class CardFlights {
                 pile.arrive();
             else if (pile != null)
                 pile.bump();
+            if (isTreasure)
+                SoundEffects.play(top, SoundEffects.Sound.PLACE);
             if (isToken && tokensOnWay > 0)
                 showTokensOnWay(tokensOnWay - 1);
         }
@@ -452,6 +457,7 @@ class CardFlights {
             Old fromHand = mine ? take(gone, played[i]) : null;
             fromMyHand |= fromHand != null;
             Flight flight = add(fromHand != null ? at(fromHand.place) : handOf(gs.whoseTurn), null).into(playedRow, i);
+            flight.isTreasure = mine && GameTableViews.intToMyCard(played[i]).isTreasure;
             if (fromHand != null)
                 flight.picture = fromHand.takePicture().picture;
             else if (mine)
