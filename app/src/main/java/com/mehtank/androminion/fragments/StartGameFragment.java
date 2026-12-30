@@ -14,10 +14,9 @@ import java.util.Collections;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
-import android.text.style.RelativeSizeSpan;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.TypedValue;
@@ -29,11 +28,9 @@ import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
-import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.ToggleButton;
@@ -56,6 +53,7 @@ import com.mehtank.androminion.netplay.NetPlay;
 import com.mehtank.androminion.activities.GameActivity;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.ui.CardView;
+import com.mehtank.androminion.ui.DragList;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.GameOptions;
 import com.mehtank.androminion.util.SoundEffects;
@@ -63,6 +61,7 @@ import com.vdom.api.GameType;
 import com.vdom.core.CardSet;
 import com.vdom.core.Cards;
 import com.vdom.core.Expansion;
+import com.vdom.core.Game;
 import com.vdom.core.Player;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
@@ -81,10 +80,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private static final String RANDOM_NUM_SIDEWAYS_CARDS_PREF = "randomNumSidewaysCards";
 	private static final String RANDOM_USE_SET_PREFIX = "randomUse";
 	private static final String RANDOM_PLAYERS = "randomPlayers";
-	private static final String PROBABILITY_PLAYERS_PREFIX = "probabilityPlayers";
+	/** How many players a game with random ones can have, e.g. "2,3,4": one of them is drawn. Until 12.3b, there were chances instead. */
+	private static final String RANDOM_PLAYER_NUMBERS = "randomPlayerNumbers", PROBABILITY_PLAYERS_PREFIX = "probabilityPlayers";
+	private static final int MIN_PLAYERS = 2, MAX_PLAYERS = 6;
 	private static final int DEFAULT_SIDEWAYS = 2;
 	private static final int KINGDOM_SIZE = 10;
-	private static final int MAX_PLAYERS_PROBABILITY_SEEKBAR = 10;
 
 	// Views
 	View mView;
@@ -120,15 +120,12 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private View mRandomPreviewButtons;
 	/** The extras of a custom game: how many Events and the like, and whether Platinum and Shelters are in it */
 	private RadioGroup mSidewaysChoice, mPlatColonyChoice, mSheltersChoice;
-	private TextView mSidewaysLabel;
 	private TextView mExpansionsTitle;
 	/** The buttons of the expansions that a custom game can use */
 	Map<Expansion, ToggleButton> completeSets;
-	CheckBox mRandomPlayersCheckbox;
-	LinearLayout mRandomPlayersLayout;
-	SeekBar mProbability_2_players;
-	SeekBar mProbability_3_4_players;
-	SeekBar mProbability_5_6_players;
+	/** The list of players or random ones, and how many those can be: the buttons for MIN_PLAYERS to MAX_PLAYERS */
+	private RadioGroup mPlayersChoice;
+	private ViewGroup mPlayerNumbers;
 	private PlayerSeats mSeats;
 
 	private CardGroup mPresetCards;
@@ -207,7 +204,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	private static final String[] BY_STRENGTH = { "Vera (AI)", "Otto (AI)", "Bill (AI)", "Drew (AI)", "Sarah (AI)",
 			"Earl (AI)", "Patrick (AI)", "Gus (AI)", "Bakula (AI)", "Mary (AI)" };
 
-	/** @return how a player's choice is shown, e.g. "Earl ★★★☆☆" or "Person (local)" */
+	/** @return how a player's choice is shown, e.g. "Earl ★★★☆☆" or "Local" */
 	private String playerLabel(String item) {
 		if (Player.RANDOM_AI.equals(item))
 			return getString(R.string.random_players);
@@ -226,10 +223,10 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		return text == null ? null : getString(text);
 	}
 
-	private PlayerSeats newSeats(ViewGroup list) {
+	private PlayerSeats newSeats(DragList list) {
 		ArrayList<String> computers = new ArrayList<String>(Arrays.asList(BY_STRENGTH));
 		computers.add(Player.RANDOM_AI);
-		return new PlayerSeats(list, new PlayerPickerDialog.Choices() {
+		return new PlayerSeats(list, mView.findViewById(R.id.seatsHint), new PlayerPickerDialog.Choices() {
 			@Override
 			public String label(String item) {
 				return playerLabel(item);
@@ -295,7 +292,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mSidewaysChoice = (RadioGroup) mView.findViewById(R.id.choiceSideways);
 		mPlatColonyChoice = (RadioGroup) mView.findViewById(R.id.choicePlatinumColony);
 		mSheltersChoice = (RadioGroup) mView.findViewById(R.id.choiceShelters);
-		mSidewaysLabel = (TextView) mView.findViewById(R.id.sidewaysLabel);
 		mExpansionsTitle = (TextView) mView.findViewById(R.id.expansionsTitle);
 		mView.findViewById(R.id.butAllExpansions).setOnClickListener(v -> selectExpansions(true));
 		mView.findViewById(R.id.butNoExpansion).setOnClickListener(v -> selectExpansions(false));
@@ -312,11 +308,11 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			}
 		});
 
-		mRandomPlayersCheckbox = (CheckBox) mView.findViewById(R.id.checkboxRandomPlayers);
-		mRandomPlayersLayout = (LinearLayout) mView.findViewById(R.id.linearLayoutRandomPlayers);
-		mProbability_2_players = (SeekBar) mView.findViewById(R.id.seekBar_2_Players);
-		mProbability_3_4_players = (SeekBar) mView.findViewById(R.id.seekBar_3_4_Players);
-		mProbability_5_6_players = (SeekBar) mView.findViewById(R.id.seekBar_5_6_Players);
+		mPlayersChoice = (RadioGroup) mView.findViewById(R.id.choicePlayers);
+		int side = (int) (10 * getResources().getDisplayMetrics().density); // long names take two lines
+		for (int i = 0; i < mPlayersChoice.getChildCount(); i++)
+			mPlayersChoice.getChildAt(i).setPadding(side, 0, side, 0);
+		mPlayerNumbers = (ViewGroup) mView.findViewById(R.id.randomPlayerNumbers);
 
 		// Init prefs
 		mPrefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
@@ -369,8 +365,12 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 		mPresetCards = newCardGrid(R.id.presetCards, CardView.getSmallPileLayout(getActivity(), false));
 		mPresetCardsGrid = mView.findViewById(R.id.presetCards);
-		mPresetExtras = newCardGrid(R.id.presetExtras, CardView.getSmallPileLayout(getActivity(), true));
+		mPresetExtras = newCardGrid(R.id.presetExtras, CardView.getWideLayout(getActivity()));
 		mPresetExtrasGrid = mView.findViewById(R.id.presetExtras);
+		mPresetCardsGrid.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+			if (right - left != oldRight - oldLeft)
+				v.post(this::arrangeExtras);
+		});
 
 		mBasis = getBasis();
 
@@ -424,17 +424,14 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		check(mPlatColonyChoice, chanceToPos(mPrefs.getInt(PLAT_COLONY_PREF, -1)));
 		check(mSheltersChoice, chanceToPos(mPrefs.getInt(SHELTERS_PREF, -1)));
 
-		mRandomPlayersCheckbox.setChecked(mPrefs.getBoolean(RANDOM_PLAYERS, false));
-		mProbability_2_players.setMax(MAX_PLAYERS_PROBABILITY_SEEKBAR);
-		mProbability_3_4_players.setMax(MAX_PLAYERS_PROBABILITY_SEEKBAR);
-		mProbability_5_6_players.setMax(MAX_PLAYERS_PROBABILITY_SEEKBAR);
-		mProbability_2_players.setProgress(mPrefs.getInt(PROBABILITY_PLAYERS_PREFIX + "_2", MAX_PLAYERS_PROBABILITY_SEEKBAR));
-		mProbability_3_4_players.setProgress(mPrefs.getInt(PROBABILITY_PLAYERS_PREFIX + "_3_4", MAX_PLAYERS_PROBABILITY_SEEKBAR));
-		mProbability_5_6_players.setProgress(mPrefs.getInt(PROBABILITY_PLAYERS_PREFIX + "_5_6", MAX_PLAYERS_PROBABILITY_SEEKBAR));
-		
+		check(mPlayersChoice, mPrefs.getBoolean(RANDOM_PLAYERS, false) ? 1 : 0);
+		List<String> numbers = Arrays.asList(getPlayerNumbersPref().split(","));
+		for (int i = 0; i < mPlayerNumbers.getChildCount(); i++)
+			((ToggleButton) mPlayerNumbers.getChildAt(i)).setChecked(numbers.contains(String.valueOf(MIN_PLAYERS + i)));
+
 		initListeners();
 
-		mSeats = newSeats((ViewGroup) mView.findViewById(R.id.seats));
+		mSeats = newSeats((DragList) mView.findViewById(R.id.seats));
 
 		mOptionsReady = true; // now all options have their values
 		updateVisibility();
@@ -505,7 +502,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	}
 
 	private boolean namesAreRight() {
-		return mRandomPlayersCheckbox.isChecked() || mSeats.checkNames();
+		return hasRandomPlayers() || mSeats.checkNames();
 	}
 
 	/** @return false if this already is the first page */
@@ -800,14 +797,34 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			extras.add(makePreviewCard(bane, true));
 		Collections.sort(cards, new MyCard.CardCostNameComparator());
 
+		// In a custom game, each card shows where it comes from. The presets are listed by their expansions.
+		mPresetCards.setShowsExpansions(mGameType == TypeOptions.RANDOM);
+		mPresetExtras.setShowsExpansions(mGameType == TypeOptions.RANDOM);
 		mPresetCards.clear();
 		for (MyCard c : cards)
 			mPresetCards.addCard(c);
 		mPresetExtras.clear();
 		for (MyCard c : extras)
 			mPresetExtras.addCard(c);
+		arrangeExtras();
 		mGameCards.setText(notes);
 		updateVisibility();
+	}
+
+	/** Events and the like are wider than high, as the real cards are, and in the middle below the others: two take up as much space as three of those */
+	private void arrangeExtras() {
+		GridView cards = (GridView) mPresetCardsGrid, extras = (GridView) mPresetExtrasGrid;
+		int count = mPresetExtras.getCount();
+		if (count == 0 || cards.getWidth() == 0)
+			return;
+		int columns = count <= 3 ? count : count == 4 ? 2 : 3;
+		int gap = getResources().getDimensionPixelSize(R.dimen.margin_cards);
+		int card = (cards.getWidth() - (cards.getNumColumns() - 1) * gap) / cards.getNumColumns();
+		int width = (3 * card + gap) / 2;
+		extras.setNumColumns(columns);
+		ViewGroup.LayoutParams lp = extras.getLayoutParams();
+		lp.width = columns * width + (columns - 1) * gap;
+		extras.setLayoutParams(lp);
 	}
 
 	private static MyCard makePreviewCard(Card card, boolean isBane) {
@@ -828,12 +845,13 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	}
 
 	private void initListeners() {
-		mRandomPlayersCheckbox.setOnClickListener(new OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				updatePlayersVisibility();
-			}
-		});
+		mPlayersChoice.setOnCheckedChangeListener((group, id) -> updatePlayersVisibility());
+		for (int i = 0; i < mPlayerNumbers.getChildCount(); i++) {
+			((ToggleButton) mPlayerNumbers.getChildAt(i)).setOnCheckedChangeListener((button, checked) -> {
+				if (getPlayerNumbers().isEmpty())
+					button.setChecked(true); // one of them has to stay
+			});
+		}
 		// Another choice draws the cards of a custom game again
 		for (ToggleButton button : completeSets.values())
 			button.setOnCheckedChangeListener((b, checked) -> refreshRandomPreview());
@@ -889,13 +907,6 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		mStartGame.setEnabled(possible);
 
 		boolean sideways = hasSidewaysCards();
-		SpannableStringBuilder label = new SpannableStringBuilder(getString(R.string.start_sideways));
-		if (!sideways && possible) {
-			int start = label.length();
-			label.append("\n").append(getString(R.string.start_no_sideways));
-			label.setSpan(new RelativeSizeSpan(0.85f), start, label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-		}
-		mSidewaysLabel.setText(label);
 		for (int i = 0; i < mSidewaysChoice.getChildCount(); i++)
 			mSidewaysChoice.getChildAt(i).setEnabled(sideways);
 		mSidewaysChoice.setAlpha(sideways ? 1 : 0.4f);
@@ -928,8 +939,35 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 	}
 
 	private void updatePlayersVisibility() {
-		mRandomPlayersLayout.setVisibility(mRandomPlayersCheckbox.isChecked() ? View.VISIBLE : View.GONE);
-		mSeats.setEnabled(!mRandomPlayersCheckbox.isChecked());
+		boolean random = hasRandomPlayers();
+		mView.findViewById(R.id.chosenPlayers).setVisibility(random ? View.GONE : View.VISIBLE);
+		mView.findViewById(R.id.randomPlayers).setVisibility(random ? View.VISIBLE : View.GONE);
+	}
+
+	private boolean hasRandomPlayers() {
+		return getChecked(mPlayersChoice) == 1;
+	}
+
+	/** @return how many players a game with random ones can have */
+	private List<Integer> getPlayerNumbers() {
+		ArrayList<Integer> numbers = new ArrayList<Integer>();
+		for (int i = 0; i < mPlayerNumbers.getChildCount(); i++) {
+			if (((ToggleButton) mPlayerNumbers.getChildAt(i)).isChecked())
+				numbers.add(MIN_PLAYERS + i);
+		}
+		return numbers;
+	}
+
+	/** @return the numbers of the last game. Those that had a chance in an older version still have one. */
+	private String getPlayerNumbersPref() {
+		String numbers = mPrefs.getString(RANDOM_PLAYER_NUMBERS, "");
+		if (!numbers.isEmpty())
+			return numbers;
+		for (int i = MIN_PLAYERS; i <= MAX_PLAYERS; i++) {
+			if (mPrefs.getInt(PROBABILITY_PLAYERS_PREFIX + (i == 2 ? "_2" : i <= 4 ? "_3_4" : "_5_6"), 1) > 0)
+				numbers += (numbers.isEmpty() ? "" : ",") + i;
+		}
+		return numbers.isEmpty() ? "2,3,4" : numbers;
 	}
 
 	/**
@@ -1042,53 +1080,18 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 			break;
 		}
 
-		edit.putBoolean(RANDOM_PLAYERS, mRandomPlayersCheckbox.isChecked());
-		edit.putInt(PROBABILITY_PLAYERS_PREFIX + "_2", mProbability_2_players.getProgress());
-		edit.putInt(PROBABILITY_PLAYERS_PREFIX + "_3_4", mProbability_3_4_players.getProgress());
-		edit.putInt(PROBABILITY_PLAYERS_PREFIX + "_5_6", mProbability_5_6_players.getProgress());
+		List<Integer> numbers = getPlayerNumbers();
+		edit.putBoolean(RANDOM_PLAYERS, hasRandomPlayers());
+		edit.putString(RANDOM_PLAYER_NUMBERS, TextUtils.join(",", numbers));
 
-		String str = HUMANPLAYER;
-		strs.add(str);
-
-		if (mRandomPlayersCheckbox.isChecked()) {
-			str = Player.RANDOM_AI;
-
-			Random rn = new Random();
-			int max = mProbability_2_players.getProgress() + (2 * mProbability_3_4_players.getProgress()) + (2 * mProbability_5_6_players.getProgress());
-			int aiPlayers = 0;
-			if (max <= 0) {
-				aiPlayers = rn.nextInt(4) + 1;
-			} else {
-				aiPlayers = 1;
-				int value = rn.nextInt(max);
-
-				for (int i = 2; i <= 6; i++) {
-					SeekBar seekBar;
-					if (i == 2) {
-						seekBar = mProbability_2_players;
-					} else if (i <= 4) {
-						seekBar = mProbability_3_4_players;
-					} else {
-						seekBar = mProbability_5_6_players;
-					}
-
-					if (seekBar.getProgress() == 0) {
-						continue;
-					}
-					if (value < seekBar.getProgress()) {
-						aiPlayers = i - 1;
-						break;
-					}
-					value -= seekBar.getProgress();
-				}
-			}
-
-			for (int i = 1; i <= aiPlayers; i++) {
-				strs.add(str);
-			}
-
+		strs.add(HUMANPLAYER);
+		if (hasRandomPlayers()) {
+			int players = numbers.get(new Random().nextInt(numbers.size()));
+			for (int i = 1; i < players; i++)
+				strs.add(Player.RANDOM_AI);
 		} else {
 			strs.addAll(mSeats.getPlayers());
+			strs.add(Game.SEAT_ORDER_ARG);
 		}
 
 		strs.addAll(GameOptions.get(getActivity()));

@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -518,7 +519,11 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		command.add(StartGameFragment.HUMANPLAYER);
 		// The computer players are known by their names. A nickname can't be one of them, see SettingsFragment.
 		List<String> computerPlayers = Arrays.asList(StartGameFragment.PLAYERTYPES);
-		for (String playerName : names) {
+		// In the same order, from the owner on. Who begins is drawn again.
+		List<String> order = new ArrayList<String>(Arrays.asList(names));
+		if (!seats.isEmpty() && order.contains(seats.get(0).name))
+			Collections.rotate(order, -order.indexOf(seats.get(0).name));
+		for (String playerName : order) {
 			if (computerPlayers.contains(playerName + " (AI)"))
 				command.add(playerName + " (AI)");
 			for (int i = 1; i < seats.size(); i++) {
@@ -526,6 +531,7 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 					command.add(StartGameFragment.PERSON_PREFIX + playerName);
 			}
 		}
+		command.add(Game.SEAT_ORDER_ARG);
 		command.addAll(GameOptions.get(this));
 
 		command.add("-cards=" + TextUtils.join("-", getLastCards(this)));

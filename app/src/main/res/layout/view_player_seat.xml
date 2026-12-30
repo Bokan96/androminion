@@ -8,6 +8,17 @@
     android:minHeight="60dp"
     android:orientation="horizontal" >
 
+    <!-- Only when there are players that can change places, see PlayerSeats -->
+    <ImageView
+        android:id="@+id/seatGrip"
+        android:layout_width="16dp"
+        android:layout_height="48dp"
+        android:importantForAccessibility="no"
+        android:scaleType="center"
+        android:src="@drawable/ic_grip"
+        android:tint="?attr/tableMutedTextColor"
+        android:visibility="invisible" />
+
     <ImageView
         android:id="@+id/seatIcon"
         android:layout_width="26dp"
@@ -38,6 +49,7 @@
             android:inputType="textCapWords"
             android:minHeight="44dp"
             android:saveEnabled="false"
+            android:selectAllOnFocus="true"
             android:textSize="16sp"
             android:visibility="gone" />
 

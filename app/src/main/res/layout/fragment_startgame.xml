@@ -73,7 +73,8 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- The cards of a preset. The second grid has events and the like. -->
+                    <!-- The cards of a preset. The second grid has Events and the like, which are wider: see
+                         StartGameFragment.arrangeExtras(). -->
 
                     <com.mehtank.androminion.ui.BoardGridView
                         android:id="@+id/presetCards"
@@ -87,10 +88,9 @@
                     <com.mehtank.androminion.ui.BoardGridView
                         android:id="@+id/presetExtras"
                         style="@style/CardGrid"
-                        android:layout_marginLeft="-8dp"
-                        android:layout_marginRight="-8dp"
+                        android:layout_gravity="center_horizontal"
                         android:layout_marginTop="8dp"
-                        android:numColumns="5"
+                        android:numColumns="2"
                         android:visibility="gone" />
 
                     <!-- Below the cards of a random game -->
@@ -521,93 +521,157 @@
                 android:visibility="gone" >
 
                 <LinearLayout
-                    style="@style/Section" >
+                    style="@style/Section"
+                    android:clipChildren="false" >
 
                     <TextView
                         android:id="@+id/titlePlayers"
                         style="@style/Section.Title"
                         android:text="@string/select_players" />
 
-                    <!-- The players, see StartGameFragment.showSeats(), and the button that adds one -->
+                    <!-- Either the list of players or random ones -->
+                    <RadioGroup
+                        android:id="@+id/choicePlayers"
+                        style="@style/Option.Choices"
+                        android:baselineAligned="false"
+                        android:layout_width="match_parent"
+                        android:layout_marginBottom="12dp" >
+
+                        <RadioButton
+                            android:id="@+id/playersChosen"
+                            style="@style/Option.Choice"
+                            android:layout_height="48dp"
+                            android:includeFontPadding="false"
+                            android:maxLines="2"
+                            android:text="@string/players_chosen" />
+
+                        <RadioButton
+                            android:id="@+id/playersRandom"
+                            style="@style/Option.Choice"
+                            android:layout_height="48dp"
+                            android:includeFontPadding="false"
+                            android:maxLines="2"
+                            android:layout_marginLeft="6dp"
+                            android:text="@string/random_players_box" />
+                    </RadioGroup>
+
                     <LinearLayout
-                        android:id="@+id/seats"
+                        android:id="@+id/chosenPlayers"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:clipChildren="false"
                         android:orientation="vertical" >
 
-                        <ImageButton
-                            android:id="@+id/butAddPlayer"
+                        <!-- The players, see PlayerSeats, and the button that adds one -->
+                        <com.mehtank.androminion.ui.DragList
+                            android:id="@+id/seats"
                             android:layout_width="match_parent"
-                            android:layout_height="60dp"
+                            android:layout_height="wrap_content"
+                            android:clipChildren="false"
+                            android:orientation="vertical" >
+
+                            <ImageButton
+                                android:id="@+id/butAddPlayer"
+                                android:layout_width="match_parent"
+                                android:layout_height="60dp"
+                                android:layout_marginBottom="8dp"
+                                android:background="@drawable/button_add"
+                                android:contentDescription="@string/player_add"
+                                android:src="@drawable/ic_add"
+                                android:tint="?attr/colorAccent" />
+                        </com.mehtank.androminion.ui.DragList>
+
+                        <TextView
+                            android:id="@+id/seatsHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_marginBottom="8dp"
-                            android:background="@drawable/button_add"
-                            android:contentDescription="@string/player_add"
-                            android:src="@drawable/ic_add"
-                            android:tint="?attr/colorAccent" />
+                            android:text="@string/seat_order_hint"
+                            android:textColor="?attr/tableMutedTextColor"
+                            android:textSize="14sp"
+                            android:visibility="gone" />
                     </LinearLayout>
 
-                </LinearLayout>
-
-                <LinearLayout
-                    style="@style/Section" >
-
-                    <CheckBox
-                        android:id="@+id/checkboxRandomPlayers"
-                        style="@style/Option.Check"
-                        android:text="@string/random_players_box" />
-
                     <LinearLayout
-                        android:id="@+id/linearLayoutRandomPlayers"
+                        android:id="@+id/randomPlayers"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical" >
+                        android:orientation="vertical"
+                        android:visibility="gone" >
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/random_players_number"
+                            android:textColor="?attr/tableTextColor"
+                            android:textSize="16sp" />
 
                         <LinearLayout
-                            style="@style/Option.Row" >
+                            android:id="@+id/randomPlayerNumbers"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" >
 
-                            <TextView
-                                style="@style/Option.Label"
-                                android:text="@string/probability_2_players" />
-
-                            <SeekBar
-                                android:id="@+id/seekBar_2_Players"
+                            <ToggleButton
+                                android:id="@+id/playerNumber2"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1" />
+                                android:layout_weight="1"
+                                android:minWidth="0dp"
+                                android:textOff="2"
+                                android:textOn="2" />
 
-                        </LinearLayout>
-
-                        <LinearLayout
-                            style="@style/Option.Row" >
-
-                            <TextView
-                                style="@style/Option.Label"
-                                android:text="@string/probability_3_4_players" />
-
-                            <SeekBar
-                                android:id="@+id/seekBar_3_4_Players"
+                            <ToggleButton
+                                android:id="@+id/playerNumber3"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1" />
+                                android:layout_marginLeft="6dp"
+                                android:layout_weight="1"
+                                android:minWidth="0dp"
+                                android:textOff="3"
+                                android:textOn="3" />
 
-                        </LinearLayout>
-
-                        <LinearLayout
-                            style="@style/Option.Row" >
-
-                            <TextView
-                                style="@style/Option.Label"
-                                android:text="@string/probability_5_6_players" />
-
-                            <SeekBar
-                                android:id="@+id/seekBar_5_6_Players"
+                            <ToggleButton
+                                android:id="@+id/playerNumber4"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1" />
+                                android:layout_marginLeft="6dp"
+                                android:layout_weight="1"
+                                android:minWidth="0dp"
+                                android:textOff="4"
+                                android:textOn="4" />
 
+                            <ToggleButton
+                                android:id="@+id/playerNumber5"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="6dp"
+                                android:layout_weight="1"
+                                android:minWidth="0dp"
+                                android:textOff="5"
+                                android:textOn="5" />
+
+                            <ToggleButton
+                                android:id="@+id/playerNumber6"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="6dp"
+                                android:layout_weight="1"
+                                android:minWidth="0dp"
+                                android:textOff="6"
+                                android:textOn="6" />
                         </LinearLayout>
 
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/random_players_text"
+                            android:textColor="?attr/tableMutedTextColor"
+                            android:textSize="14sp" />
                     </LinearLayout>
 
                 </LinearLayout>

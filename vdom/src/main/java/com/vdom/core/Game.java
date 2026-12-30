@@ -61,6 +61,9 @@ public class Game {
      * default class loader should be used.
      */
     static ArrayList<String[]> playerClassesAndJars = new ArrayList<String[]>();
+    /** The players take their turns in the order of the start command. Otherwise their seats are drawn, too. */
+    public static final String SEAT_ORDER_ARG = "-seatorder";
+    private static boolean seatOrder;
     /**
      * The card set to use for the game.
      *
@@ -1995,6 +1998,7 @@ public class Game {
         GAME_TYPE_WINS.clear();
         gameTypeStats.clear();
         playerClassesAndJars.clear();
+        seatOrder = false;
         playerCache.clear();
         numRandomEvents = 0;
         numRandomProjects = 0;
@@ -2036,7 +2040,9 @@ public class Game {
             }
 
             if (arg.startsWith("-")) {
-                if (arg.toLowerCase().equals(debugArg)) {
+                if (arg.toLowerCase().equals(SEAT_ORDER_ARG)) {
+                    seatOrder = true;
+                } else if (arg.toLowerCase().equals(debugArg)) {
                     debug = true;
                     if (showEvents.isEmpty()) {
                         for (GameEvent.EventType eventType : GameEvent.EventType.values()) {
@@ -3210,9 +3216,11 @@ public class Game {
             cardsTrashedLastTurn[i] = new ArrayList<Card>();
         }
 
+        if (isRandom && seatOrder && numPlayers > 0) // only who begins is random
+            Collections.rotate(playerClassesAndJars, -rand.nextInt(numPlayers));
         ArrayList<String[]> randomize = new ArrayList<String[]>();
         while (!playerClassesAndJars.isEmpty()) {
-            if(isRandom) {
+            if(isRandom && !seatOrder) {
                 randomize.add(playerClassesAndJars.remove(rand.nextInt(playerClassesAndJars.size())));
             } else {
                 randomize.add(playerClassesAndJars.remove(0));
