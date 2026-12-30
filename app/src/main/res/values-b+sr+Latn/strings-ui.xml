@@ -46,6 +46,9 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 12.5b</h3>
+		* Putujući trgovac pokazuje nižu cenu već dok igrate Akcije; kada karta pita šta da eliminišete ili dobijete, vidi se cena u tom trenutku <br>
+		* Blaga su zlatne boje; samo Bakrenjak, Srebrnjak, Zlatnik i Platina imaju boju svog metala <br>
 		<h3>Verzija 12.4b</h3>
 		* Zvuci se čuju odmah; poništavanje izbora, povratak i otvaranje karata imaju svoj zvuk, a svako Blago tiho legne na sto <br>
 		* Sto za igru zauzima ceo ekran, a „Poništi potez“ je sada u meniju ⋮ <br>

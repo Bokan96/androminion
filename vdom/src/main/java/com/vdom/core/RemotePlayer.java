@@ -20,6 +20,7 @@ import com.vdom.comms.GameStatus.JourneyTokenState;
 import com.vdom.comms.MyCard;
 import com.vdom.comms.NewGame;
 import com.vdom.comms.SelectCardOptions;
+import com.vdom.comms.SelectCardOptions.PickType;
 
 /**
  * Class that you can use to play remotely.
@@ -471,6 +472,22 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
         return points;
     }
 
+    /** @return what the cards will cost in the Buy phase of this turn if there are no more Actions, see GameStatus.buyCosts */
+    private int[] getBuyCosts(MoveContext context, int[] costs) {
+        if (context.phase != MoveContext.TurnPhase.Action || context.blackMarketBuyPhase || game.getCurrentPlayer() != context.getPlayer())
+            return null;
+        int[] buyCosts = new int[costs.length];
+        for (int i = 0; i < costs.length; i++)
+            buyCosts[i] = intToCard(i).getCost(context, true);
+        return java.util.Arrays.equals(costs, buyCosts) ? null : buyCosts;
+    }
+
+    /** @return whether the answer depends on what cards cost now, as for Workshop and Remodel. Peddler still costs 8 then. */
+    private static boolean asksForCost(Event question) {
+        SelectCardOptions sco = question.o == null ? null : question.o.sco;
+        return sco != null && !sco.isActionPhase && (sco.fromTable || sco.pickType == PickType.TRASH || sco.pickType == PickType.UPGRADE);
+    }
+
     public Event fullStatusPacket(MoveContext context, Player player, boolean isFinal) {
         if (player == null)
             player = context.getPlayer();
@@ -652,6 +669,7 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
                 .setTokens(tokens)
                 .setPerPlayerTokens(perPlayerTokens)
                 .setCosts(costs)
+                .setBuyCosts(isFinal ? null : getBuyCosts(context, costs))
                 .setHand(cardArrToIntArr(handCards))
                 .setHandCoins(handCoins)
                 .setHandPoints(getPointsNow(handCards, shownPlayer))
@@ -887,6 +905,8 @@ public class RemotePlayer extends IndirectPlayer implements GameEventListener, E
             // With the options that were changed last. The checksum stays, it was made before that the first time, too.
             status = fullStatusPacket(context, null, false);
         }
+        if (asksForCost(tosend))
+            status.o.gs.setBuyCosts(null);
         if (record != null)
             record.setTurn(getTurnCount());
         synchronized (this) {

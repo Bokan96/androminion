@@ -97,21 +97,6 @@
         <item name="cardSecondColor">@color/cardVictory</item>
     </style>
 
-    <style name="CardView.Treasure.Victory.Copper" parent="">
-        <item name="cardColor">@color/cardCopper</item>
-        <item name="cardSecondColor">@color/cardVictory</item>
-    </style>
-
-    <style name="CardView.Treasure.Victory.Silver" parent="">
-        <item name="cardColor">@color/cardSilver</item>
-        <item name="cardSecondColor">@color/cardVictory</item>
-    </style>
-
-    <style name="CardView.Treasure.Victory.Gold" parent="">
-        <item name="cardColor">@color/cardGold</item>
-        <item name="cardSecondColor">@color/cardVictory</item>
-    </style>
-
     <style name="CardView.Victory" parent="">
         <item name="cardColor">@color/cardVictory</item>
     </style>

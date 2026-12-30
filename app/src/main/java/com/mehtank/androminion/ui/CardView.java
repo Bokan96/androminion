@@ -596,26 +596,16 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         } else if (c.isTreasure && c.isAction) {
             return R.style.CardView_Treasure_Action;
         } else if (c.isTreasure) {
-            if (c.isVictory) {
-                switch (c.gold) {
-                    case 1:
-                        return R.style.CardView_Treasure_Victory_Copper;
-                    case 2:
-                        return R.style.CardView_Treasure_Victory_Silver;
-                    case 3:
-                        return R.style.CardView_Treasure_Victory_Gold;
-                    default:
-                        return R.style.CardView_Treasure_Victory;
-                }
-            }
-            switch (c.gold) {
-                case 1:
+            if (c.isVictory)
+                return R.style.CardView_Treasure_Victory;
+            switch (c.originalSafeName) { // the others have the colour of Treasures, whatever they are worth
+                case "Copper":
                     return R.style.CardView_Treasure_Copper;
-                case 2:
+                case "Silver":
                     return R.style.CardView_Treasure_Silver;
-                case 3:
+                case "Gold":
                     return R.style.CardView_Treasure_Gold;
-                case 5:
+                case "Platinum":
                     return R.style.CardView_Treasure_Platinum;
                 default:
                     return R.style.CardView_Treasure;

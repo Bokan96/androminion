@@ -90,6 +90,8 @@ public class GameStatus implements Serializable {
     public int[][][] tokens;
     public int[][] perPlayerTokens;
     public int[] costs;
+    /** What the cards will cost in the Buy phase, during the Actions before it, or null if that's the same: Peddler */
+    public int[] buyCosts;
     public int[] deckSizes;
     public boolean[] stashOnDeck;
     public int[] handSizes;
@@ -160,6 +162,7 @@ public class GameStatus implements Serializable {
     public GameStatus setTokens(int[][][] is) {tokens = is; return this;};
     public GameStatus setPerPlayerTokens(int[][] is) {perPlayerTokens = is; return this;};
     public GameStatus setCosts(int[] is) {costs = is; return this;};
+    public GameStatus setBuyCosts(int[] is) {buyCosts = is; return this;};
     public GameStatus setDeckSizes(int[] is) {deckSizes = is; return this;};
     public GameStatus setStashOnDeck(boolean[] is) {stashOnDeck = is; return this;};
     public GameStatus setHandSizes(int[] is) {handSizes = is; return this;};

@@ -1,5 +1,13 @@
 # Changelog
 
+## 12.5b (2026-12-30)
+
+### Changed
+- **Peddler** shows during the Action phase what it will cost in the Buy phase, so its cost goes down with each Action you play (`GameStatus.buyCosts`). The rules are the same: until the Buy phase it costs 8, and that's what the table shows when a card asks what to trash or to gain, e.g. Remodel.
+
+### Fixed
+- **Treasures** such as Hoard, Collection, Royal Seal and Harem were grey like Silver, and Loan, Talisman or Venture brown like Copper, because the colour came from their worth. Now only Copper, Silver, Gold and Platinum have the colour of their metal, and all other Treasures are golden.
+
 ## 12.4b (2026-12-30)
 
 Sounds are heard at once and there are more of them, a table on the whole screen, a clearer page for the players, and card images with translated texts.

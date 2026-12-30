@@ -2612,7 +2612,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         this.lastPileTradeRouteTokens = gs.pileTradeRouteTokens;
         this.lastTokens = gs.tokens;
         this.lastPerPlayerTokens = gs.perPlayerTokens;
-        costs = gs.costs;
+        costs = gs.buyCosts != null ? gs.buyCosts : gs.costs;
 
 
         for (GameStatus.UpdateCardInfo uci : gs.cardUpdates) {
