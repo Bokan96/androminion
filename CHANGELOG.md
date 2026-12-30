@@ -2,13 +2,32 @@
 
 ## 12.4b (2026-12-30)
 
-Sounds are heard at once.
+Sounds are heard at once and there are more of them, a table on the whole screen, a clearer page for the players, and card images with translated texts.
+
+### Added
+- **Settings, Appearance, Card details, "Translated image":** in all languages but English, the card's image with its name, rules and types in the app's language (`TranslatedCard`). Only the English letters are erased, so the paper, the numbers for the cost and the symbols stay. The fonts are Cinzel for names and types and Tinos for the rules, both under the SIL Open Font License, reduced to Latin and Cyrillic letters (36 KB each).
+- **A card to try the card details with**, at the right of that setting and in the chosen style: "Tap to preview". The preview has a button for another random card, which slides in (`CardDetailsPreference`, `CardPreview.setNext()`).
+- **Players can be reordered:** drag one by the grip, or hold and drag (`DragList`). They sit at the table in this order; who begins is still random (`Game.SEAT_ORDER_ARG`).
+- **Custom games:** the cards show the symbol of their expansion at the lower right.
+- **More sounds:** a turned page when card details or a list of cards open ("book page" by tinysized, CC0, OpenGameArt), a lower tone for deselecting and for going back in the menus, and a very quiet tap for each Treasure that lands after "Play Treasures".
+- **A text for Knights** ("10 different Knights, shuffled"), and the points of Miserable and Twice Miserable. They had none.
 
 ### Changed
+- **The game table covers the whole screen**, without the clock and the battery (`FullScreen`). The top bar keeps the camera's place free. A swipe down from the top edge shows the clock for a moment.
+- **Undo** is the first entry of the ⋮ menu instead of a button in the top bar.
+- **Players:** "Choose players" and "Random players" are two buttons at the top. For random players you choose the numbers of players that are allowed, instead of a probability for each number. "Person (local)" and "Person (online)" are "Local" and "Online", without a second line below the name, and new persons are called "Player 2" and so on until you rename them.
+- **Custom games:** Events, Landmarks and the like are wide tiles in the middle below the ten kingdom cards. The note that the chosen expansions have none is gone.
+- **Updates** install without a question from Android 12 on, once Androminion may install apps (`Updates.installQuietly()`). A notification tells you when the new version is ready. The update to this version still asks, because the old version installs it.
+- **Lists of cards:** with "All cards", the cards of a group land on their pile and only then disappear, in 0.3 seconds. They flew to the pile's old place before.
+- **Shuffling** isn't heard when the game starts and during your first turn.
+- **Settings, Appearance:** "Images" is the first card style, and the table "Random for each game" is called "Random".
 - **Sound effects** begin without the silence or the quiet noise that some of them had: trash 240 ms, coins 100 ms, selecting 60 ms, gaining 40 ms, losing 25 ms. Shuffling is half as long and begins louder. Their loudness is the same as before.
 - **All sounds have 48 kHz**, the rate of nearly all phones; Android plays other rates with a delay. Playing and gaining a card have three ready-made pitches instead of a changing speed (`SoundEffects`). Together the files are a quarter smaller.
 - **Buying and playing cards** are heard with the button, not only when the game has answered (`GameTable.playChoiceSound()`).
 - **Taps on the cards of the table** count as soon as the finger is lifted. Android's grids wait for 64 ms (`BoardGridView.tap()`).
+
+### Fixed
+- The types of Hovel were missing in all languages but English, and Vampire wasn't called Doom.
 
 ## 12.3b (2026-12-30)
 

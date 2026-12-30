@@ -44,6 +44,22 @@
             android:textColor="?attr/tableTextColor"
             android:textSize="15sp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/credits_fonts"
+            android:textColor="?attr/accentColor"
+            android:textSize="17sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:text="@string/font_credits"
+            android:textColor="?attr/tableTextColor"
+            android:textSize="15sp" />
+
     </LinearLayout>
 
 </ScrollView>

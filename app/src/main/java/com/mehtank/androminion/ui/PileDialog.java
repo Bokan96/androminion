@@ -40,7 +40,9 @@ class PileDialog extends Dialog {
     private static final int LIGHT_TEXT = 0xFFF3EADB;
     private static final float DIM = 0.85f;
     private static final int MAX_WIDTH_DP = 560;
-    private static final long MOVE_MS = 380;
+    private static final long MOVE_MS = 260;
+    /** Cards that join others stay until they have arrived, then they fade quickly */
+    private static final long FADE_MS = 60;
     /** Fast at first, slow at the end, as Material moves things */
     private static final Interpolator EASE = new PathInterpolator(0.4f, 0f, 0.2f, 1f);
     /** The framed title is this far below the game's top bar */
@@ -194,7 +196,7 @@ class PileDialog extends Dialog {
     /**
      * Every card moves between the two views. Splitting, each card's tiles in the parts come out of its tile among all
      * the cards; putting them together, the tile among all the cards comes from the first of them, and the others
-     * move into it and fade. Headings fade out and in. A card that wasn't there before grows in its place.
+     * move onto it and fade there. Headings fade out and in. A card that wasn't there before grows in its place.
      */
     private void moveFrom(List<CardView> oldTiles, List<View> oldHeadings, Map<View, int[]> before) {
         Map<Integer, List<CardView>> oldByCard = byCard(oldTiles), newByCard = byCard(tiles);
@@ -218,7 +220,7 @@ class PileDialog extends Dialog {
             }
         }
 
-        // The old tiles that no new tile came from move into their card's new tile and fade, above the list
+        // The old tiles that no new tile came from move above the list onto their card's new tile, and fade there
         int[] origin = placeOf(page);
         ViewGroupOverlay overlay = page.getOverlay();
         for (Map.Entry<Integer, List<CardView>> entry : oldByCard.entrySet()) {
@@ -227,10 +229,16 @@ class PileDialog extends Dialog {
             for (int i = news == null ? 0 : news.size(); i < olds.size(); i++) {
                 CardView ghost = olds.get(i);
                 int[] from = before.get(ghost);
-                int[] to = news == null ? from : placeOf(news.get(news.size() - 1));
+                CardView target = news == null ? null : news.get(news.size() - 1);
+                int[] to = target == null ? from : placeOf(target);
+                if (target != null) { // it has just been moved back to where it came from, see above
+                    to[0] -= Math.round(target.getTranslationX());
+                    to[1] -= Math.round(target.getTranslationY());
+                }
                 fadeAbove(overlay, ghost, from[0] - origin[0], from[1] - origin[1]);
-                ghost.animate().translationX(to[0] - from[0]).translationY(to[1] - from[1]).alpha(0)
-                        .setDuration(MOVE_MS).setInterpolator(EASE).withEndAction(() -> overlay.remove(ghost)).start();
+                ghost.animate().translationX(to[0] - from[0]).translationY(to[1] - from[1]).setDuration(MOVE_MS)
+                        .setInterpolator(EASE).withEndAction(() -> ghost.animate().alpha(0).setDuration(FADE_MS)
+                                .withEndAction(() -> overlay.remove(ghost)).start()).start();
             }
         }
         for (View heading : oldHeadings) {
