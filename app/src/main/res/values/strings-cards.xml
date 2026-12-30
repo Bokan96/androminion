@@ -884,13 +884,13 @@
     <string name="TheEarthsGift_shortDesc">May discard Treasure for card up to $4</string>
     <string name="TheFieldsGift_name">The Field\'s Gift</string>
     <string name="TheFieldsGift_desc">(Keep this until Clean-up.)</string>
-    <string name="TheFieldsGift_shortDesc">+Action, +$1</string>
+    <string name="TheFieldsGift_shortDesc">+1 Action, +$1</string>
     <string name="TheFlamesGift_name">The Flame\'s Gift</string>
     <string name="TheFlamesGift_desc">You may trash a card from your hand.</string>
     <string name="TheFlamesGift_shortDesc">May trash card</string>
     <string name="TheForestsGift_name">The Forest\'s Gift</string>
     <string name="TheForestsGift_desc">(Keep this until Clean-up.)</string>
-    <string name="TheForestsGift_shortDesc">+Buy, +$1</string>
+    <string name="TheForestsGift_shortDesc">+1 Buy, +$1</string>
     <string name="TheMoonsGift_name">The Moon\'s Gift</string>
     <string name="TheMoonsGift_desc">Look through your discard pile. You may put a card from it onto your deck.</string>
     <string name="TheMoonsGift_shortDesc">Card from discard onto deck</string>
@@ -1175,7 +1175,7 @@
     <string name="WayOfTheFrog_name">Way of the Frog</string>
     <string name="WayOfTheFrog_shortName">Frog</string>
     <string name="WayOfTheFrog_desc">When you discard this from play this turn, put it onto your deck.</string>
-    <string name="WayOfTheFrog_shortDesc">+Action, top-deck during Clean-up</string>
+    <string name="WayOfTheFrog_shortDesc">+1 Action, top-deck during Clean-up</string>
     <string name="WayOfTheGoat_name">Way of the Goat</string>
     <string name="WayOfTheGoat_shortName">Goat</string>
     <string name="WayOfTheGoat_desc">Trash a card from your hand.</string>
@@ -1187,7 +1187,7 @@
     <string name="WayOfTheMole_name">Way of the Mole</string>
     <string name="WayOfTheMole_shortName">Mole</string>
     <string name="WayOfTheMole_desc">Discard your hand. +3 Cards.</string>
-    <string name="WayOfTheMole_shortDesc">+Action, discard hand, +3 Cards</string>
+    <string name="WayOfTheMole_shortDesc">+1 Action, discard hand, +3 Cards</string>
     <string name="WayOfTheMonkey_name">Way of the Monkey</string>
     <string name="WayOfTheMonkey_shortName">Monkey</string>
     <string name="WayOfTheMonkey_desc"></string>

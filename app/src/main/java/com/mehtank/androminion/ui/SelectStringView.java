@@ -3,6 +3,7 @@ package com.mehtank.androminion.ui;
 import java.util.List;
 
 import android.os.SystemClock;
+import android.text.Layout;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -23,8 +24,8 @@ import com.vdom.core.RemotePlayer;
 
 /**
  * A question with a few answers, one button for each: next to each other if there are two short ones, otherwise below
- * each other, and a list of cards has two columns if there are many. If the question is about a card that was just revealed, that card is there too; holding it shows its
- * details, as everywhere.
+ * each other, and in two columns if there are more than three cards or short answers. If the question is about a card that
+ * was just revealed, that card is there too; holding it shows its details, as everywhere.
  */
 public class SelectStringView extends BottomInputView {
     /** The panel can come up under a finger that is tapping something else, e.g. the pile it buys from */
@@ -36,7 +37,7 @@ public class SelectStringView extends BottomInputView {
 
     private LinearLayout page;
     private boolean answered;
-    private final int columns;
+    private int columns;
 
     /**
      * @param areCards whether the options are cards with their numbers. More than three of them are in two columns.
@@ -87,7 +88,7 @@ public class SelectStringView extends BottomInputView {
         LinearLayout answers = new LinearLayout(top);
         Button[] buttons = new Button[options.length];
         float half = (width - px(GAP_DP)) / 2f - 2 * px(16); // without the padding of the button
-        boolean across = options.length == 2;
+        boolean allShort = true;
         for (int i = 0; i < options.length; i++) {
             final int position = i;
             Button button = buttons[i] = ButtonSounds.newButton(top);
@@ -98,8 +99,11 @@ public class SelectStringView extends BottomInputView {
                 answered = true;
                 answer(position, returnType);
             });
-            across = across && button.getPaint().measureText(options[i], 0, options[i].length()) <= half;
+            allShort = allShort && Layout.getDesiredWidth(options[i], button.getPaint()) <= half;
         }
+        boolean across = allShort && options.length == 2;
+        if (allShort && options.length > 3)
+            columns = 2;
         if (columns > 1) {
             addInColumns(answers, buttons, half);
             return answers;
@@ -122,7 +126,7 @@ public class SelectStringView extends BottomInputView {
         LinearLayout row = null;
         for (int i = 0; i < buttons.length; i++) {
             Button button = buttons[i];
-            float length = button.getPaint().measureText(button.getText(), 0, button.getText().length());
+            float length = Layout.getDesiredWidth(button.getText(), button.getPaint());
             if (length > space)
                 button.setTextSize(TypedValue.COMPLEX_UNIT_PX, button.getTextSize() * Math.max(SMALLEST_TEXT, space / length * 0.99f));
             if (i % columns == 0) {

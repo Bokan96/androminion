@@ -48,6 +48,8 @@
 <![CDATA[
 		<h3>Verzija 12.9b</h3>
 		* Svako dugme u partiji ima zvuk: „Preskoči“, „Kraj poteza“, odgovori na pitanja, meni ⋮ i druga <br>
+		* Odgovori kao što su +2 Karte ili +1 Akcija prikazuju ikonice sa karata, sa brojem na njima <br>
+		* Muzika je još 20% tiša <br>
 		<h3>Verzija 12.8b</h3>
 		* Muzika je otprilike upola tiša <br>
 		* Obaveštenja uz igrače koja se ponavljaju, npr. otkrivena ruka, broje se (×2, ×3) umesto da se nižu <br>

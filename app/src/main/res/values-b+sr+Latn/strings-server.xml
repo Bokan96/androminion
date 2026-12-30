@@ -299,7 +299,7 @@
 	
 	<string name="catacombs_header">Katakombe otkrivaju: %1$s</string>
 	<string name="catacombs_option_one">Stavite sve u ruku</string>
-	<string name="catacombs_option_two">Odbacite i +3 Karte</string>
+	<string name="catacombs_option_two">Odbacite ih, +3 Karte</string>
 	
 	<string name="tournament_reveal">Otkrijte Provinciju</string>
 	<string name="tournament_option_one">Ne otkrivajte Provinciju</string>
@@ -362,7 +362,7 @@
 	
 	<string name="hovel_option">Eliminišite Ćumez</string>
 	
-	<string name="pawn_one">Vucite kartu</string>
+	<string name="pawn_one">+1 Karta</string>
 	<string name="pawn_two">+1 Akcija</string>
 	<string name="pawn_three">+1 Kupovina</string>
 	<string name="pawn_four">+$1</string>
@@ -455,9 +455,9 @@
 	<string name="walledVillage_option_one">Vratite na špil</string>
 	<string name="walledVillage_option_two">Odbacite</string>
 	
-	<string name="governor_option_one">Svi vuku 1 (3) kartu</string>
+	<string name="governor_option_one">+3 Karte (ostali: +1 Karta)</string>
 	<string name="governor_option_two">Svi uzimaju Srebrnjak (Zlatnik)</string>
-	<string name="governor_option_three">Svi menjaju kartu za $1 ($2) skuplju</string>
+	<string name="governor_option_three">Zamenite kartu za $2 skuplju (ostali: $1)</string>
 		
 	
 	<string name="university_part">za uzimanje [Univerzitet]</string>
@@ -524,8 +524,8 @@
   <string name="reveal_gold">Otkrijte Zlatnik</string>
   <string name="reveal_plunder">Otkrijte Harač</string>
   <string name="hauntedcastle_part">za vraćanje na špil [Ukleti zamak]</string>
-  <string name="draw_three_add_token">Vucite 3 i dodajte žeton na gomilu</string>
-  <string name="gain_estate_and_tokens">Uzmite Imanje i žetone sa gomile</string>
+  <string name="draw_three_add_token">+3 Karte, dodajte 1 pobedonosni žeton na gomilu</string>
+  <string name="gain_estate_and_tokens">Uzmite Imanje i pobedonosne žetone sa gomile</string>
   <string name="tax_part">za 2 žetona duga [Porez]</string>
   <string name="mountainPass_query">Koliko duga nudite za 8 pobedonosnih žetona [Planinski prevoj]</string>
   <string name="mountainPass_high_bid_query">Koliko duga nudite za 8 pobedonosnih žetona (najviša ponuda: %1$s) [Planinski prevoj]</string>
@@ -551,7 +551,7 @@
   <string name="sinisterPlot_add_token">Dodajte žeton</string>
   <string name="sinisterPlot_remove_token_zero">Sklonite žetone (%1$s)</string>
   <string name="sinisterPlot_remove_tokens_one">Sklonite žeton za +%1$s Kartu</string>
-  <string name="sinisterPlot_remove_tokens_multiple">Sklonite žetone za karte (+%1$s)</string>
+  <string name="sinisterPlot_remove_tokens_multiple">Sklonite žetone za +%1$s Karte</string>
   <string name="starChart_query">Izaberite kartu koju stavljate na špil [%1$s]</string>
   <string name="set_aside_for_next_turn">Izdvojte za sledeći potez [%1$s]</string>
   <string name="take_artifact">Uzmite: %1$s</string>

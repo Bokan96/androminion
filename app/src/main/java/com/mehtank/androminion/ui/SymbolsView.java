@@ -26,21 +26,26 @@ import com.vdom.core.Type;
  */
 public class SymbolsView extends View {
     private static final int[] SYMBOLS = { R.drawable.symbol_card, R.drawable.symbol_action, R.drawable.symbol_buy,
-            R.drawable.coin, R.drawable.coinpotion, R.drawable.symbol_vp };
-    private static final int COINS = 3, POINTS = 5;
+            R.drawable.coin, R.drawable.coinpotion, R.drawable.symbol_vp, R.drawable.victorytokens };
+    /** The tokens for points are only in texts, see AmountSpan */
+    static final int CARDS = 0, ACTIONS = 1, BUYS = 2, COINS = 3, TOKENS = 6;
+    private static final int POINTS = 5;
     /** The symbol for the points is larger than the others: its width and height in relation to them */
     private static final float POINTS_WIDTH = 1.08f, POINTS_HEIGHT = 1.3f;
     /** Where the number is on it from top to bottom, see symbol_vp */
     private static final float POINTS_TEXT_Y = 16.6f / 36;
+    private static final float TOKENS_WIDTH = 0.9f;
     private static final int[] DESCRIPTIONS = { R.string.card_cards_multiple, R.string.card_actions_multiple,
             R.string.card_buys_multiple, R.string.card_coin_multiple };
     private static final int[] DESCRIPTIONS_MANY = { R.string.card_cards_many, R.string.card_actions_many,
             R.string.card_buys_many, R.string.card_coin_multiple };
     /** Where the number is from left to right, and its size. All numbers are in one line, in the middle of the symbols. */
-    private static final float[] TEXT_X = { 0.5f, 0.47f, 0.5f, 0.5f, 0.5f, 0.5f };
-    private static final float[] TEXT_SIZE = { 0.62f, 0.5f, 0.62f, 0.62f, 0.62f, 0.56f };
+    private static final float[] TEXT_X = { 0.5f, 0.47f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f };
+    private static final float[] TEXT_SIZE = { 0.62f, 0.5f, 0.62f, 0.62f, 0.62f, 0.56f, 0.62f };
+    /** How much of the width is empty next to the drawing */
+    private static final float[] MARGIN = { 0.13f, 0.1f, 0.07f, 0, 0, 0, 0 };
 
-    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint paint = makePaint();
     private final int gap;
     private final int fullSize;
     private final int maxRows;
@@ -60,8 +65,43 @@ public class SymbolsView extends View {
         fullSize = a.getDimensionPixelSize(R.styleable.SymbolsView_symbolSize, 0);
         maxRows = a.getInt(R.styleable.SymbolsView_maxSymbolRows, 1);
         a.recycle();
+    }
+
+    /** @return what draw() needs for the numbers */
+    static Paint makePaint() {
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         paint.setTypeface(Typeface.DEFAULT_BOLD);
         paint.setTextAlign(Paint.Align.CENTER);
+        return paint;
+    }
+
+    static int getWidth(int symbol, int size) {
+        return symbol == POINTS ? Math.round(size * POINTS_WIDTH) : symbol == TOKENS ? Math.round(size * TOKENS_WIDTH) : size;
+    }
+
+    static float getMargin(int symbol, int size) {
+        return MARGIN[symbol] * size;
+    }
+
+    static int getHeight(int symbol, int size) {
+        return symbol == POINTS ? Math.round(size * POINTS_HEIGHT) : size;
+    }
+
+    /** Draws a symbol with a number on it, which can be empty */
+    static void draw(Context context, Canvas canvas, int symbol, String number, int x, int y, int size, Paint paint) {
+        int width = getWidth(symbol, size), height = getHeight(symbol, size);
+        Drawable drawable = ContextCompat.getDrawable(context, SYMBOLS[symbol]);
+        drawable.setBounds(x, y, x + width, y + height);
+        drawable.draw(canvas);
+        if (number.isEmpty())
+            return;
+        paint.setTextSize(size * TEXT_SIZE[symbol]);
+        paint.setColor(ContextCompat.getColor(context, symbol == POINTS ? R.color.symbolVpText : R.color.coinText));
+        float textX = x + width * TEXT_X[symbol];
+        float baseline = y + height * (symbol == POINTS ? POINTS_TEXT_Y : 0.5f) + NumberView.getBaselineBelowMiddle(paint);
+        if (symbol == POINTS)
+            NumberView.drawOutline(canvas, number, textX, baseline, paint, ContextCompat.getColor(context, R.color.symbolVpOutline));
+        canvas.drawText(number, textX, baseline, paint);
     }
 
     /**
@@ -127,7 +167,7 @@ public class SymbolsView extends View {
     }
 
     private int getRowHeight() {
-        return showsPoints ? Math.round(size * POINTS_HEIGHT) : size;
+        return getHeight(showsPoints ? POINTS : COINS, size);
     }
 
     @Override
@@ -138,21 +178,9 @@ public class SymbolsView extends View {
                 continue;
             int x = position % columns * (size + gap);
             int row = position / columns * (getRowHeight() + gap);
-            int width = i == POINTS ? Math.round(size * POINTS_WIDTH) : size, height = i == POINTS ? getRowHeight() : size;
-            int y = row + (getRowHeight() - height) / 2;
-            Drawable symbol = getResources().getDrawable(SYMBOLS[i]);
-            symbol.setBounds(x, y, x + width, y + height);
-            symbol.draw(canvas);
-            if (amounts[i] != 1 || i == COINS && coinsChange || i == POINTS) {
-                paint.setTextSize(size * TEXT_SIZE[i]);
-                paint.setColor(ContextCompat.getColor(getContext(), i == POINTS ? R.color.symbolVpText : R.color.coinText));
-                String number = String.valueOf(amounts[i]).replace('-', '\u2212');
-                float textX = x + width * TEXT_X[i];
-                float baseline = y + height * (i == POINTS ? POINTS_TEXT_Y : 0.5f) + NumberView.getBaselineBelowMiddle(paint);
-                if (i == POINTS)
-                    NumberView.drawOutline(canvas, number, textX, baseline, paint, ContextCompat.getColor(getContext(), R.color.symbolVpOutline));
-                canvas.drawText(number, textX, baseline, paint);
-            }
+            int y = row + (getRowHeight() - getHeight(i, size)) / 2;
+            boolean hasNumber = amounts[i] != 1 || i == COINS && coinsChange || i == POINTS;
+            draw(getContext(), canvas, i, hasNumber ? String.valueOf(amounts[i]).replace('-', '\u2212') : "", x, y, size, paint);
             position++;
         }
     }

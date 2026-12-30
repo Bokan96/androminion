@@ -881,16 +881,16 @@
     
     <string name="TheEarthsGift_name">Don de la Terre</string>
     <string name="TheEarthsGift_desc">Vous pouvez défausser une carte Trésor pour recevoir une carte coûtant jusqu\'à $4.</string>
-    <string name="TheEarthsGift_shortDesc">Défausser 1 Trésor, +1 carte de $4 max</string>
+    <string name="TheEarthsGift_shortDesc">Défausser 1 Trésor, recevoir 1 carte de $4 max</string>
     <string name="TheFieldsGift_name">Don des Champs</string>
     <string name="TheFieldsGift_desc">(Conservez ceci jusqu\'à la phase Ajustement.)</string>
-    <string name="TheFieldsGift_shortDesc">+Action, +$1</string>
+    <string name="TheFieldsGift_shortDesc">+1 Action, +$1</string>
     <string name="TheFlamesGift_name">Don des Flammes</string>
     <string name="TheFlamesGift_desc">Vous pouvez écarter une carte de votre main.</string>
     <string name="TheFlamesGift_shortDesc">Pouvez écarter 1 carte</string>
     <string name="TheForestsGift_name">Don des Forêts</string>
     <string name="TheForestsGift_desc">(Conservez ceci jusqu\'à la phase Ajustement.)</string>
-    <string name="TheForestsGift_shortDesc">+Achat, +$1</string>
+    <string name="TheForestsGift_shortDesc">+1 Achat, +$1</string>
     <string name="TheMoonsGift_name">Don de la Lune</string>
     <string name="TheMoonsGift_desc">Consultez votre défausse. Vous pouvez en placer une carte sur votre deck.</string>
     <string name="TheMoonsGift_shortDesc">1 Carte Défausse vers Main</string>
@@ -1175,7 +1175,7 @@
     <string name="WayOfTheFrog_name">Voie de la Grenouille</string>
     <string name="WayOfTheFrog_shortName">Grenouille</string>
     <string name="WayOfTheFrog_desc">Quand vous défaussez cette carte de votre zone de jeu à ce tour, placez-la sur votre pioche.</string>
-    <string name="WayOfTheFrog_shortDesc">+Action, dessus pioche pendant Ajustement</string>
+    <string name="WayOfTheFrog_shortDesc">+1 Action, dessus pioche pendant Ajustement</string>
     <string name="WayOfTheGoat_name">Voie de la Chèvre</string>
     <string name="WayOfTheGoat_shortName">Chèvre</string>
     <string name="WayOfTheGoat_desc">Écartez une carte de votre main.</string>
@@ -1187,7 +1187,7 @@
     <string name="WayOfTheMole_name">Voie de la Taupe</string>
     <string name="WayOfTheMole_shortName">Taupe</string>
     <string name="WayOfTheMole_desc">Défaussez votre main. +3 Cartes.</string>
-    <string name="WayOfTheMole_shortDesc">+Action, defausser main, +3 cartes</string>
+    <string name="WayOfTheMole_shortDesc">+1 Action, defausser main, +3 cartes</string>
     <string name="WayOfTheMonkey_name">Voie du Singe</string>
     <string name="WayOfTheMonkey_shortName">Singe</string>
     <string name="WayOfTheMonkey_desc"></string>

@@ -455,9 +455,9 @@
 	<string name="walledVillage_option_one">Replacer sur le deck</string>
 	<string name="walledVillage_option_two">Défausser</string>
 	
-	<string name="governor_option_one">Chaque joueur pioche 1 (3) Carte(s)</string>
+	<string name="governor_option_one">+3 Cartes (les autres : +1 Carte)</string>
 	<string name="governor_option_two">Chaque joueur reçoit un Argent (Or)</string>
-	<string name="governor_option_three">Chaque joueur écarte une carte de sa main et reçoit une carte coûtant exactement 1 (2) de plus</string>
+	<string name="governor_option_three">Échanger une carte contre une coûtant $2 de plus (les autres : $1)</string>
 		
 	
 	<string name="university_part">recevoir [Université]</string>
@@ -524,7 +524,7 @@
   <string name="reveal_gold">Révéler un Or</string>
   <string name="reveal_plunder">Révéler un Saccage</string>
   <string name="hauntedcastle_part">replacer sur le deck [Château Hanté]</string>
-  <string name="draw_three_add_token">Tirer 3 cartes et ajouter un jeton PV à la pile</string>
+  <string name="draw_three_add_token">+3 Cartes, ajouter 1 jeton PV à la pile</string>
   <string name="gain_estate_and_tokens">Recevoir un Domaine et prendre les jetons PV de la pile</string>
   <string name="tax_part">taxer en plaçant sur sa pile 2 jetons Dette [Taxe]</string>
   <string name="mountainPass_query">Enchérissez sur de la Dette pour recevoir 8 jetons PV [Col]</string>
@@ -543,7 +543,7 @@
   <string name="ducat_trash_copper">Écarter un Cuivre de la main</string>
   <string name="improve_query">Écarter une carte en jeu pour une coûtant $1 de plus [%1$s]</string>
   <string name="oldWitch_trash_curse">Écarter une Malédiction de la main</string>
-  <string name="pageant_pay_coin_for_coffers">Payer $1 for +1 Coffre</string>
+  <string name="pageant_pay_coin_for_coffers">Payer $1 pour +1 Coffre</string>
   <string name="scepter_add_coins">+$2</string>
   <string name="scepter_replay_action">Rejouer une Action encore en jeu jouée ce tour</string>
   <string name="scepter_query">Sélectionner une carte à rejouer</string>

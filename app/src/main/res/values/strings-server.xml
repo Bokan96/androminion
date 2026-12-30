@@ -299,7 +299,7 @@
 	
 	<string name="catacombs_header">Catacombs revealed: %1$s</string>
 	<string name="catacombs_option_one">Put all in hand</string>
-	<string name="catacombs_option_two">Discard and +3 cards</string>
+	<string name="catacombs_option_two">Discard them, +3 Cards</string>
 	
 	<string name="tournament_reveal">Reveal Province</string>
 	<string name="tournament_option_one">Don\'t reveal Province</string>
@@ -362,7 +362,7 @@
 	
 	<string name="hovel_option">Trash Hovel</string>
 	
-	<string name="pawn_one">Draw a card</string>
+	<string name="pawn_one">+1 Card</string>
 	<string name="pawn_two">+1 Action</string>
 	<string name="pawn_three">+1 Buy</string>
 	<string name="pawn_four">+$1</string>
@@ -387,7 +387,7 @@
 
 	<string name="fools_gold_option_one">Trash for Gold</string>
 	
-	<string name="baron_option_one">Discard estate for +$4</string>
+	<string name="baron_option_one">Discard Estate for +$4</string>
 	<string name="baron_option_two">Gain Estate</string>
 	
 	<string name="native_village_option_one">Take cards from Native Village into hand</string>
@@ -455,9 +455,9 @@
 	<string name="walledVillage_option_one">Put back on deck</string>
 	<string name="walledVillage_option_two">Discard</string>
 	
-	<string name="governor_option_one">Each Player Draws 1 (3) Cards</string>
+	<string name="governor_option_one">+3 Cards (others: +1 Card)</string>
 	<string name="governor_option_two">Each Player Gains a Silver (Gold)</string>
-	<string name="governor_option_three">Each Player Upgrades exactly 1 (2) more</string>
+	<string name="governor_option_three">Trade a card for one costing $2 more (others: $1)</string>
 		
 	
 	<string name="university_part">gain [University]</string>
@@ -524,8 +524,8 @@
   <string name="reveal_gold">Reveal Gold</string>
   <string name="reveal_plunder">Reveal Plunder</string>
   <string name="hauntedcastle_part">put back on deck [Haunted Castle]</string>
-  <string name="draw_three_add_token">Draw 3 and add VP token to pile</string>
-  <string name="gain_estate_and_tokens">Gain Estate and take VP tokens from pile</string>
+  <string name="draw_three_add_token">+3 Cards, add 1 VP token to the pile</string>
+  <string name="gain_estate_and_tokens">Gain an Estate and the VP tokens from the pile</string>
   <string name="tax_part">put 2 debt tokens on [Tax]</string>
   <string name="mountainPass_query">Bid of Debt to take for 8 VP tokens [Mountain Pass]</string>
   <string name="mountainPass_high_bid_query">Bid of Debt to take for 8 VP tokens (High bid: %1$s) [Mountain Pass]</string>

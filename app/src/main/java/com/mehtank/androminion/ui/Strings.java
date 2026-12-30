@@ -348,6 +348,22 @@ public class Strings {
         return sb.toString();
     }
 
+    /** The signs for coins in the texts, see replaceCoinsString(): a circle with a number, an X or nothing */
+    static final String COIN_SIGN = "[\u24ea\u2460-\u2473\u3251-\u325f\u32b1-\u32bf\u24cd\u25ef]";
+
+    /** @return what is in the circle of a sign for coins */
+    static String getCoinNumber(char sign) {
+        if (sign == '\u24ea')
+            return "0";
+        if (sign == '\u24cd')
+            return "X";
+        if (sign >= '\u2460' && sign <= '\u2473')
+            return String.valueOf(sign - '\u2460' + 1);
+        if (sign >= '\u3251' && sign <= '\u325f')
+            return String.valueOf(sign - '\u3251' + 21);
+        return sign >= '\u32b1' && sign <= '\u32bf' ? String.valueOf(sign - '\u32b1' + 36) : "";
+    }
+
     static String getCoinsString(int coins) {
         if (coins == 0) {
             return CIRCLED_0;

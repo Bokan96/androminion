@@ -361,7 +361,7 @@
 	
 	<string name="hovel_option">Eliminar Casucha</string>
 	
-	<string name="pawn_one">Roba una carta</string>
+	<string name="pawn_one">+1 Carta</string>
 	<string name="pawn_two">+1 Acción</string>
 	<string name="pawn_three">+1 Compra</string>
 	<string name="pawn_four">+$1</string>
@@ -369,7 +369,7 @@
 	<string name="nobles_option_one">+3 Cartas</string>
 	<string name="nobles_option_two">+2 Acciones</string>
 
-	<string name="minion_option_one">+2 Coins</string>
+	<string name="minion_option_one">+$2</string>
 	<string name="minion_option_two">Descartar la mano, +4 Cartas</string>
 
 	<string name="spice_merchant_option_one">+2 Cartas y +1 Acción</string>
@@ -454,9 +454,9 @@
 	<string name="walledVillage_option_one">Poner encima del mazo</string>
 	<string name="walledVillage_option_two">Descartar</string>
 	
-	<string name="governor_option_one">Cada jugador roba 1 (3) Cartas</string>
+	<string name="governor_option_one">+3 Cartas (los demás: +1 Carta)</string>
 	<string name="governor_option_two">Cada jugador gana una Plata (Oro)</string>
-	<string name="governor_option_three">Cada jugador mejora por exactamente 1 (2) más</string>
+	<string name="governor_option_three">Cambiar una carta por otra que cueste $2 más (los demás: $1)</string>
 		
 
 	<!-- *** -->
@@ -525,7 +525,7 @@
   <string name="reveal_gold">Revelar Oro</string>
   <string name="reveal_plunder">Revelar Saqueo</string>
   <string name="hauntedcastle_part">devolver al mazo [Castillo Embrujado]</string>
-  <string name="draw_three_add_token">Robar 3 cartas y colocar una ficha de Victoria en el montón</string>
+  <string name="draw_three_add_token">+3 Cartas, colocar 1 ficha de Victoria en el montón</string>
   <string name="gain_estate_and_tokens">Ganar una Finca y tomar las fichas de Victoria del montón</string>
   <string name="tax_part">ponerle 2 marcadores de Deuda [Impuesto]</string>
   <string name="mountainPass_query">Oferta de Deuda para tomar para 8 fichas de Victoria [Puerto de Montaña]</string>

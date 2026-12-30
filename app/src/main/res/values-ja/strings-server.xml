@@ -216,7 +216,7 @@
 	
 	<string name="hovel_option">納屋を廃棄する</string>
 	
-	<string name="pawn_one">+1  カードを引く</string>
+	<string name="pawn_one">+1 カードを引く</string>
 	<string name="pawn_two">+1  アクション</string>
 	<string name="pawn_three">+1  カードを購入</string>
 	<string name="pawn_four">+(1) コイン</string>
@@ -277,9 +277,9 @@
 	<string name="walledVillage_option_one">デッキの一番上に戻す</string>
 	<string name="walledVillage_option_two">捨て札にする</string>
 	
-	<string name="governor_option_one">各プレイヤーは1枚(3枚)カードを引く</string>
+	<string name="governor_option_one">+3 カードを引く（他のプレイヤー：+1 カードを引く）</string>
 	<string name="governor_option_two">各プレイヤーは銀貨(金貨)を獲得する</string>
-	<string name="governor_option_three">各プレイヤーはちょうど1(2)高いカードにアップグレードする</string>
+	<string name="governor_option_three">カード1枚をちょうど$2高いカードと交換する（他のプレイヤー：$1）</string>
 
 	<!-- *** -->
 	<string name="university_part">獲得 [大学]</string>

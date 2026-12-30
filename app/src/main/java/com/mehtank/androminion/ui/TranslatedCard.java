@@ -57,8 +57,7 @@ final class TranslatedCard {
             R.string.card_victory_token_single, R.string.card_victory_tokens_multiple, R.string.card_victory_tokens_many,
             R.string.card_coffers_single, R.string.card_coffers_multiple, R.string.card_coffers_many,
             R.string.card_villager_single, R.string.card_villagers_multiple, R.string.card_villagers_many };
-    /** The signs for coins in the texts, see Strings.replaceCoinsString(): a circle with a number, an X or nothing */
-    private static final Pattern COIN = Pattern.compile("[\u24ea\u2460-\u2473\u3251-\u325f\u32b1-\u32bf\u24cd\u25ef]");
+    private static final Pattern COIN = Pattern.compile(Strings.COIN_SIGN);
     /** A coin stays on the same line as the signs around it */
     private static final Pattern COIN_WITH_SIGNS = Pattern.compile("([+\u2013-]?)(" + COIN.pattern() + ")([.,;:)]*)");
     /** A line that only separates two parts of the rules, or " - " between two sentences */
@@ -607,20 +606,8 @@ final class TranslatedCard {
         CoinSpan(Typeface font, String before, String coin, String after) {
             this.font = font;
             this.before = before;
-            this.number = getNumber(coin.charAt(0));
+            this.number = Strings.getCoinNumber(coin.charAt(0));
             this.after = after;
-        }
-
-        private static String getNumber(char sign) {
-            if (sign == '\u24ea')
-                return "0";
-            if (sign == '\u24cd')
-                return "X";
-            if (sign >= '\u2460' && sign <= '\u2473')
-                return String.valueOf(sign - '\u2460' + 1);
-            if (sign >= '\u3251' && sign <= '\u325f')
-                return String.valueOf(sign - '\u3251' + 21);
-            return sign >= '\u32b1' && sign <= '\u32bf' ? String.valueOf(sign - '\u32b1' + 36) : "";
         }
 
         @Override

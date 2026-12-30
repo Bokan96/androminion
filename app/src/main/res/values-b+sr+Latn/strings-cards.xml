@@ -884,13 +884,13 @@
     <string name="TheEarthsGift_shortDesc">Blago za kartu do $4</string>
     <string name="TheFieldsGift_name">Dar polja</string>
     <string name="TheFieldsGift_desc">(Zadržite ovu kartu do faze Odbacivanja.)</string>
-    <string name="TheFieldsGift_shortDesc">+Akcija, +$1</string>
+    <string name="TheFieldsGift_shortDesc">+1 Akcija, +$1</string>
     <string name="TheFlamesGift_name">Dar vatre</string>
     <string name="TheFlamesGift_desc">Možete da eliminišete kartu iz ruke.</string>
     <string name="TheFlamesGift_shortDesc">Možete eliminisati kartu</string>
     <string name="TheForestsGift_name">Dar šume</string>
     <string name="TheForestsGift_desc">(Zadržite ovu kartu do faze Odbacivanja.)</string>
-    <string name="TheForestsGift_shortDesc">+Kupovina, +$1</string>
+    <string name="TheForestsGift_shortDesc">+1 Kupovina, +$1</string>
     <string name="TheMoonsGift_name">Dar meseca</string>
     <string name="TheMoonsGift_desc">Pregledajte svoju gomilu odbačenih karata. Možete da stavite jednu kartu iz nje na svoj špil.</string>
     <string name="TheMoonsGift_shortDesc">Odbačena karta na špil</string>
@@ -1175,7 +1175,7 @@
     <string name="WayOfTheFrog_name">Žabin put</string>
     <string name="WayOfTheFrog_shortName">Žaba</string>
     <string name="WayOfTheFrog_desc">Kada odbacite ovu kartu iz igre u ovom potezu, stavite je na svoj špil.</string>
-    <string name="WayOfTheFrog_shortDesc">+Akcija, na špil pri odbacivanju</string>
+    <string name="WayOfTheFrog_shortDesc">+1 Akcija, na špil pri odbacivanju</string>
     <string name="WayOfTheGoat_name">Kozin put</string>
     <string name="WayOfTheGoat_shortName">Koza</string>
     <string name="WayOfTheGoat_desc">Eliminišite kartu iz ruke.</string>
@@ -1187,7 +1187,7 @@
     <string name="WayOfTheMole_name">Krtičin put</string>
     <string name="WayOfTheMole_shortName">Krtica</string>
     <string name="WayOfTheMole_desc">Odbacite sve karte iz ruke. +3 Karte.</string>
-    <string name="WayOfTheMole_shortDesc">+Akcija, odbacite ruku, +3 Karte</string>
+    <string name="WayOfTheMole_shortDesc">+1 Akcija, odbacite ruku, +3 Karte</string>
     <string name="WayOfTheMonkey_name">Majmunov put</string>
     <string name="WayOfTheMonkey_shortName">Majmun</string>
     <string name="WayOfTheMonkey_desc"></string>

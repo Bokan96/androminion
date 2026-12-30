@@ -5,6 +5,9 @@
 ### Changed
 - **Buttons in a game** all have the sound of the buttons in the menus. Until now, many of them were silent: Skip, End turn, the answers to questions, Accept, the entries of the ⋮ menu and its windows, the counters in the top bar, All cards, the tips of the first game, and Replay and Main Menu after a game. Skip, Cancel and others that go back or decline have the lower sound (`SoundEffects.click(View)`, `setGoesBack()`). Buttons with a sound of their own, such as Buy with its coins, keep only that one.
 - **The phone's own click** no longer plays on top of the app's sound when you tap a card, a pile or a label on the table.
+- **Answers with amounts**, e.g. those of Pawn, Steward, Nobles, Governor, Boons and Ways, show the icon that the cards have for cards, Actions, Buys and coins, with the number on it, instead of words. Victory point tokens have their green token. This works in all languages, and screen readers still read the words (`AmountSpan`). More than three short answers are in two columns.
+- **Texts of answers:** Pawn's first one is "+1 Card" instead of "Draw a card". Those of Governor, Wild Hunt and Catacombs are clearer.
+- **Music:** both pieces are another 20% quieter at every position of the volume slider (`Music.LOUDNESS`).
 
 ## 12.8b (2026-12-30)
 

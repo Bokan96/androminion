@@ -1730,14 +1730,14 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         HapticFeedback.vibrate(getContext(),AlertType.SELECT);
         CharSequence[] answers = new CharSequence[options.length];
         for (int i = 0; i < options.length; i++) {
-            answers[i] = playerNames.colorOnPanel(options[i]);
+            answers[i] = AmountSpan.addTo(top, playerNames.colorOnPanel(options[i]));
             if (counts != null && counts.length == options.length && counts[i] >= 0) {
                 SpannableStringBuilder text = new SpannableStringBuilder(answers[i]).append("  ×").append(String.valueOf(counts[i]));
                 text.setSpan(new ForegroundColorSpan(CardView.getThemeColor(top, R.attr.accentColor)), answers[i].length(), text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 answers[i] = text;
             }
         }
-        new SelectStringView(top, playerNames.colorOnPanel(title), answers, counts != null, cards, eventType);
+        new SelectStringView(top, AmountSpan.addTo(top, playerNames.colorOnPanel(title)), answers, counts != null, cards, eventType);
     }
 
     /**

@@ -277,7 +277,7 @@
 	
 	<string name="catacombs_header">Die Katakomben haben aufgedeckt: %1$s</string>
 	<string name="catacombs_option_one">Nimm die Karten auf die Hand</string>
-	<string name="catacombs_option_two">Lege die Karten ab und ziehe 3 Karten</string>
+	<string name="catacombs_option_two">Lege die Karten ab, +3 Karten</string>
 	
 	<string name="tournament_reveal">Provinz aufdecken</string>
 	<string name="tournament_option_one">Keine Provinz aufdecken</string>
@@ -433,9 +433,9 @@
 	<string name="walledVillage_option_one">Zurück auf den Nachziehstapel</string>
 	<string name="walledVillage_option_two">Ablegen</string>
 	
-	<string name="governor_option_one">+3 Karten (+1 Karte)</string>
+	<string name="governor_option_one">+3 Karten (andere: +1 Karte)</string>
 	<string name="governor_option_two">Nimm dir ein Gold (Silber)</string>
-	<string name="governor_option_three">Jeder Spieler darf um genau 2 (1) überbauen</string>
+	<string name="governor_option_three">Karte gegen eine tauschen, die $2 mehr kostet (andere: $1)</string>
 	
 	
 	<string name="university_part">Nimm </string>
@@ -498,8 +498,8 @@
 	<string name="reveal_gold">Gold aufdecken</string>
 	<string name="reveal_plunder">Diebesgut aufdecken</string>
 	<string name="hauntedcastle_part">Spukschloss: Auf den Nachziehstapel</string>
-	<string name="draw_three_add_token">+3 Karten</string>
-	<string name="gain_estate_and_tokens">Nimm Anwesen</string>
+	<string name="draw_three_add_token">+3 Karten, 1 Punktemarker auf den Stapel</string>
+	<string name="gain_estate_and_tokens">Nimm ein Anwesen und die Punktemarker vom Stapel</string>
 	<string name="tax_part">Steuer: Lege 2 Schuldenmarker auf</string>
 	<string name="mountainPass_query">Gebirgspass: Biete für 8 Punktemarker</string>
 	<string name="mountainPass_high_bid_query">Gebirgspass: Biete für 8 Punktemarker (Höchstgebot: %1$s)</string>

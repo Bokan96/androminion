@@ -341,7 +341,7 @@
 	
 	<string name="hovel_option">废弃&lt;茅舍&gt;</string>
 	
-	<string name="pawn_one">抽一张卡</string>
+	<string name="pawn_one">+1 手牌</string>
 	<string name="pawn_two">+1 行动</string>
 	<string name="pawn_three">+1 购买</string>
 	<string name="pawn_four">+(1) 现金</string>
@@ -434,9 +434,9 @@
 	<string name="walledVillage_option_one">放回牌堆顶</string>
 	<string name="walledVillage_option_two">丢弃</string>
 	
-	<string name="governor_option_one">每位玩家抽 1 （你抽3）张卡</string>
+	<string name="governor_option_one">+3 手牌（其他玩家：+1 手牌）</string>
 	<string name="governor_option_two">每位玩家获取一张&lt;银币&gt; （你获得&lt;黄金&gt;）</string>
-	<string name="governor_option_three">每位玩家升级一张手牌为价值恰好高(1) （你是(2)）的一张牌</string>
+	<string name="governor_option_three">升级一张手牌为价值恰好高$2的一张牌（其他玩家：$1）</string>
 		
 	
 	<string name="university_part">获取[大学]</string>
@@ -499,7 +499,7 @@
   <string name="reveal_gold">展示&lt;黄金&gt;</string>
   <string name="reveal_plunder">展示&lt;战利品&gt;</string>
   <string name="hauntedcastle_part">放回牌堆顶[鬼灵城堡]：</string>
-  <string name="draw_three_add_token">抽三张卡，放分数指示物</string>
+  <string name="draw_three_add_token">+3 手牌，在牌堆上放 1 分数指示物</string>
   <string name="gain_estate_and_tokens">获取&lt;房产&gt;，拿取分数指示物</string>
   <string name="tax_part">放置(2)个负债指示物[征税]</string>
   <string name="mountainPass_query">为(8)分数指示物出价[山口]</string>
