@@ -44,10 +44,6 @@
     <color name="cardVictory">#63BC63</color>
     <color name="cardShelter">#D9695A</color>
     <color name="cardTreasure">#E3C357</color>
-    <color name="cardCopper">#C98146</color>
-    <color name="cardSilver">#C4CCD4</color>
-    <color name="cardGold">#F0C63C</color>
-    <color name="cardPlatinum">#E9EEF2</color>
     <color name="cardPotion">#5CC4E8</color>
     <color name="cardCurse">#A97BDB</color>
     <color name="cardRuins">#A08C5F</color>

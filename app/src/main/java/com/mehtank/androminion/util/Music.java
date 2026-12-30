@@ -23,7 +23,7 @@ import com.mehtank.androminion.R;
 /**
  * The quiet music in the background. It plays while a screen of the app is open, also from one screen to the next, and
  * stops behind other apps. The pieces take turns, with a pause between them; which one comes first is random. A game
- * starts with the next piece, the music is quieter while the scores are shown, and after that the menu has the next one.
+ * starts with the next piece, the music is quieter while the scores are shown, and the menu after a game has the next one.
  * It never interrupts what another app plays, such as the player's own music.
  */
 public class Music implements Application.ActivityLifecycleCallbacks, SharedPreferences.OnSharedPreferenceChangeListener,
@@ -98,12 +98,11 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
             instance.setLevel(QUIET);
     }
 
-    /** The menu has the next piece after a game that is over. One that can go on leaves its music there. */
+    /** The menu has the next piece, whether the game is over or can go on */
     public static void gameLeft() {
         if (instance == null)
             return;
-        if (instance.levelTo < 1)
-            instance.change();
+        instance.change();
         instance.inGame = false;
         instance.setLevel(1);
     }

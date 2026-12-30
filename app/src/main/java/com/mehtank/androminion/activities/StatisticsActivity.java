@@ -11,6 +11,7 @@ import android.widget.Button;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -93,6 +94,12 @@ public class StatisticsActivity extends AppCompatActivity {
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.activity_statistics, menu);
         return true;
+    }
+
+    @Override
+    public boolean onMenuOpened(int featureId, @NonNull Menu menu) {
+        SoundEffects.menuOpened(this);
+        return super.onMenuOpened(featureId, menu);
     }
 
     @Override

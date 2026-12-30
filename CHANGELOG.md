@@ -7,6 +7,9 @@
 - **Opponents' cards** make the same quiet sound as your Treasures when they land on the table, also without animations or with very fast opponents (`SoundEffects.Sound.PLACE`).
 - **Buying** has the sound of coins that Play Treasures had. The sound that buying had is gone.
 - **Playing Treasures:** the button sounds like any other button, and then each Treasure lands with its quiet sound, as before. The same goes for a single Treasure.
+- **The log and the ⋮ menu** have the sound of a button during a game as well, and the lower one when the log closes (`SoundEffects.menuOpened()`).
+- **Music:** the main menu has the next piece after every game that you leave, not only after one that is over.
+- **Copper, Silver, Gold and Platinum** have the same golden colour as all other Treasures, instead of the colour of their metal.
 
 ## 12.6b (2026-12-30)
 

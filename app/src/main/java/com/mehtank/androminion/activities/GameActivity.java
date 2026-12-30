@@ -44,6 +44,7 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -688,6 +689,12 @@ public class GameActivity extends AppCompatActivity implements EventHandler {
 		menu.findItem(R.id.restart_menu).setVisible(gameRunning && !restoring && !network);
 		menu.findItem(R.id.undo_menu).setVisible(canUndo());
 		return super.onPrepareOptionsMenu(menu);
+	}
+
+	@Override
+	public boolean onMenuOpened(int featureId, @NonNull Menu menu) {
+		SoundEffects.menuOpened(this);
+		return super.onMenuOpened(featureId, menu);
 	}
 
 	@Override

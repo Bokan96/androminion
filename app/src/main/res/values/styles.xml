@@ -36,6 +36,7 @@
         <item name="buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyleToggle">@style/Widget.Tabletop.Toggle</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.Tabletop.OverflowButton</item>
         <item name="actionOverflowMenuStyle">@style/Widget.Tabletop.OverflowMenu</item>
         <item name="spinnerStyle">@style/Widget.Tabletop.Spinner</item>
         <item name="android:windowContentOverlay">@null</item>
@@ -78,6 +79,7 @@
         <item name="buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyleToggle">@style/Widget.Tabletop.Toggle</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.Tabletop.OverflowButton</item>
         <item name="actionOverflowMenuStyle">@style/Widget.Tabletop.OverflowMenu</item>
         <item name="spinnerStyle">@style/Widget.Tabletop.Spinner</item>
         <item name="android:windowContentOverlay">@null</item>
@@ -121,6 +123,7 @@
         <item name="buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyle">@style/Widget.Tabletop.Button</item>
         <item name="android:buttonStyleToggle">@style/Widget.Tabletop.Toggle</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.Tabletop.OverflowButton</item>
         <item name="actionOverflowMenuStyle">@style/Widget.Tabletop.OverflowMenu</item>
         <item name="spinnerStyle">@style/Widget.Tabletop.Spinner</item>
         <item name="android:windowContentOverlay">@null</item>
@@ -187,6 +190,11 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:stateListAnimator">?attr/buttonPress</item>
+    </style>
+
+    <!-- The app plays the sound when the menu opens, see SoundEffects.menuOpened() -->
+    <style name="Widget.Tabletop.OverflowButton" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:soundEffectsEnabled">false</item>
     </style>
 
     <!-- Below the top bar, which stays in sight, and so also below the camera -->

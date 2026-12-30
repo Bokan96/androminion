@@ -52,22 +52,6 @@
         <item name="cardColor">@color/cardTreasure</item>
     </style>
 
-    <style name="CardView.Treasure.Copper" parent="">
-        <item name="cardColor">@color/cardCopper</item>
-    </style>
-
-    <style name="CardView.Treasure.Silver" parent="">
-        <item name="cardColor">@color/cardSilver</item>
-    </style>
-
-    <style name="CardView.Treasure.Gold" parent="">
-        <item name="cardColor">@color/cardGold</item>
-    </style>
-
-    <style name="CardView.Treasure.Platinum" parent="">
-        <item name="cardColor">@color/cardPlatinum</item>
-    </style>
-
     <style name="CardView.Treasure.Potion" parent="">
         <item name="cardColor">@color/cardPotion</item>
     </style>

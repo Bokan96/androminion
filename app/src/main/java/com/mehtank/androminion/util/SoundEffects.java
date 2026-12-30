@@ -9,6 +9,7 @@ import android.media.SoundPool;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.SoundEffectConstants;
 import android.view.View;
 import android.widget.Checkable;
 
@@ -193,7 +194,17 @@ public class SoundEffects {
         boolean goesBack = button.getId() == android.R.id.button2 || "back".equals(button.getTag());
         boolean isOff = button instanceof Checkable && !((Checkable) button).isChecked()
                 && !(button instanceof Chip && !((Chip) button).isCheckable());
+        // The log opens and closes from the game, but with the sounds of the menus
+        boolean closesLog = button.getId() == R.id.closeLogButton || button.getId() == R.id.logButton && button.isActivated();
+        if (closesLog || button.getId() == R.id.logButton)
+            return press(button.getContext(), closesLog ? Sound.DESELECT : Sound.SELECT);
         return click(button.getContext(), goesBack || isOff ? Sound.DESELECT : Sound.SELECT);
+    }
+
+    /** The ⋮ menu, which has the sound of a button in the game as well. Its button makes none, see styles.xml. */
+    public static void menuOpened(Activity activity) {
+        if (!press(activity, Sound.SELECT))
+            activity.getWindow().getDecorView().playSoundEffect(SoundEffectConstants.CLICK);
     }
 
     /** For a view that opens cards or closes them, which has a sound of its own: the phone's sound isn't heard as well */
@@ -202,7 +213,11 @@ public class SoundEffects {
     }
 
     private static boolean click(Context context, Sound sound) {
-        if (FullScreen.getGame(context) != null || !isOn(context))
+        return FullScreen.getGame(context) == null && press(context, sound);
+    }
+
+    private static boolean press(Context context, Sound sound) {
+        if (!isOn(context))
             return false;
         clickedAt = SystemClock.uptimeMillis();
         play(context, sound);
