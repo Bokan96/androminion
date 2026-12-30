@@ -33,6 +33,8 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
     public static final int DEFAULT_VOLUME = 50;
     /** Both by RandomMind, CC0: The Old Tower Inn, The Bard's Tale */
     private static final int[] PIECES = { R.raw.music_inn, R.raw.music_bard };
+    /** Both pieces, compared to the sounds: with the whole slider they are about as loud as with half of it before 12.8b */
+    private static final float LOUDNESS = 0.3f;
     private static final int FADE_IN_MS = 2500, FADE_OUT_MS = 350, FADE_TO_NEXT_MS = 1000, STEP_MS = 40;
     /** After the end of a game, and how long it takes to get there */
     private static final float QUIET = 0.55f;
@@ -276,7 +278,7 @@ public class Music implements Application.ActivityLifecycleCallbacks, SharedPref
         if (player == null)
             return;
         float volume = prefs.getInt(VOLUME_PREF, DEFAULT_VOLUME) / 100f * fade * level * (ducked ? DUCKED : 1);
-        volume *= volume; // half way on the slider should sound half as loud
+        volume *= volume * LOUDNESS; // half way on the slider should sound half as loud
         player.setVolume(volume, volume);
     }
 

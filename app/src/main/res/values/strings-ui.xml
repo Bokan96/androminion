@@ -46,6 +46,8 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 12.8b</h3>
+		* The music is about half as loud <br>
 		<h3>Version 12.7b</h3>
 		* The ⋮ menu opens below the top bar, which stays in sight <br>
 		* Opponents\' cards land on the table with a quiet tap, like your Treasures <br>

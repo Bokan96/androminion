@@ -1,5 +1,10 @@
 # Changelog
 
+## 12.8b (2026-12-30)
+
+### Changed
+- **Music:** both pieces are about half as loud (by 10 dB) at every position of the volume slider, which stays where it was (`Music.LOUDNESS`). The full slider is now about as loud as half of it was.
+
 ## 12.7b (2026-12-30)
 
 ### Changed

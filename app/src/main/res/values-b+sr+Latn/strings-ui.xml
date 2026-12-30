@@ -46,6 +46,8 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 12.8b</h3>
+		* Muzika je otprilike upola tiša <br>
 		<h3>Verzija 12.7b</h3>
 		* Meni ⋮ otvara se ispod gornje trake, koja ostaje vidljiva <br>
 		* Karte protivnika tiho se čuju kada padnu na sto, kao i vaša Blaga <br>
