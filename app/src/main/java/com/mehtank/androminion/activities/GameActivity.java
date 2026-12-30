@@ -285,7 +285,7 @@ public class GameActivity extends AppActivity implements EventHandler {
 		gt = (GameTable) findViewById(R.id.gameTable);
 		splash = findViewById(R.id.splash);
 		passCover = findViewById(R.id.passDevice);
-		passCover.setOnClickListener(v -> takeDevice());
+		SoundEffects.setOnClickListener(passCover, v -> takeDevice());
 		setUpActionBar();
 
 		getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -701,6 +701,7 @@ public class GameActivity extends AppActivity implements EventHandler {
 	public boolean onOptionsItemSelected(MenuItem item) {
 		super.onOptionsItemSelected(item);
 		int id = item.getItemId();
+		SoundEffects.menuChosen(this, id == R.id.undo_menu || id == R.id.quit_menu);
 		if (id == R.id.startgame_menu) {
 			startNewGame();
 			return true;

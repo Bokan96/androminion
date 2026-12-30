@@ -39,7 +39,7 @@ public class SoundEffects {
     public enum Sound {
         /** A Treasure of the player or any card of an opponent lands on the table. Very quiet, and the first to make way. */
         PLACE(40, R.raw.sfx_play, R.raw.sfx_play_2, R.raw.sfx_play_3),
-        /** The player selects a card, or presses a button outside of the game */
+        /** The player selects a card, or presses a button that has no sound of its own */
         SELECT(30, R.raw.sfx_select),
         /** The opposite, a little lower: the player takes back a selection, switches something off, or goes back */
         DESELECT(30, R.raw.sfx_select_low),
@@ -166,18 +166,16 @@ public class SoundEffects {
         return PreferenceManager.getDefaultSharedPreferences(context).getBoolean("sound_effects", true);
     }
 
-    /**
-     * Plays the sound of a button, except in the game, where cards and buttons have sounds of their own.
-     *
-     * @return false if there was none, so that the phone can play its sound for buttons
-     */
-    public static boolean click(Context context) {
-        return click(context, Sound.SELECT);
+    /** Plays the sound of a button on a screen of the menus. Nothing is heard in the game, see click(View) for its buttons. */
+    public static void click(Context context) {
+        if (FullScreen.getGame(context) == null)
+            press(context, Sound.SELECT);
     }
 
     /** The same for a button that goes back or cancels, and for Android's way back */
-    public static boolean back(Context context) {
-        return click(context, Sound.DESELECT);
+    public static void back(Context context) {
+        if (FullScreen.getGame(context) == null)
+            press(context, Sound.DESELECT);
     }
 
     /** For a page or a window that closes, unless a button has just made its sound */
@@ -187,21 +185,35 @@ public class SoundEffects {
     }
 
     /**
-     * The sound of a button from a layout or a window. It's lower for one that goes back, which has the tag "back" or
-     * is the "no" of a window, and for one that has just been switched off.
+     * The sound of a button, in the menus and in the game. It's lower for one that goes back or declines, see
+     * setGoesBack(), for the "no" of a window, and for one that has just been switched off.
+     *
+     * @return false if there was none, so that the phone can play its sound for buttons
      */
     public static boolean click(View button) {
-        boolean goesBack = button.getId() == android.R.id.button2 || "back".equals(button.getTag());
+        if (!button.isSoundEffectsEnabled())
+            return true; // what it does has a sound of its own, see noPhoneSound()
+        boolean goesBack = button.getId() == android.R.id.button2 || goesBack(button);
         boolean isOff = button instanceof Checkable && !((Checkable) button).isChecked()
                 && !(button instanceof Chip && !((Chip) button).isCheckable());
-        // The log opens and closes from the game, but with the sounds of the menus
-        boolean closesLog = button.getId() == R.id.closeLogButton || button.getId() == R.id.logButton && button.isActivated();
-        if (closesLog || button.getId() == R.id.logButton)
-            return press(button.getContext(), closesLog ? Sound.DESELECT : Sound.SELECT);
-        return click(button.getContext(), goesBack || isOff ? Sound.DESELECT : Sound.SELECT);
+        return press(button.getContext(), goesBack || isOff ? Sound.DESELECT : Sound.SELECT);
     }
 
-    /** The ⋮ menu, which has the sound of a button in the game as well. Its button makes none, see styles.xml. */
+    /** In a layout, a button that goes back has the tag "back" */
+    public static void setGoesBack(View button, boolean goesBack) {
+        button.setTag(goesBack ? "back" : null);
+    }
+
+    private static boolean goesBack(View button) {
+        return "back".equals(button.getTag());
+    }
+
+    /** An entry of the game's ⋮ menu was chosen */
+    public static void menuChosen(Context context, boolean goesBack) {
+        press(context, goesBack ? Sound.DESELECT : Sound.SELECT);
+    }
+
+    /** The ⋮ menu. Its button makes no sound, see styles.xml. */
     public static void menuOpened(Activity activity) {
         if (!press(activity, Sound.SELECT))
             activity.getWindow().getDecorView().playSoundEffect(SoundEffectConstants.CLICK);
@@ -210,10 +222,6 @@ public class SoundEffects {
     /** For a view that opens cards or closes them, which has a sound of its own: the phone's sound isn't heard as well */
     public static void noPhoneSound(View view) {
         view.setSoundEffectsEnabled(!isOn(view.getContext()));
-    }
-
-    private static boolean click(Context context, Sound sound) {
-        return FullScreen.getGame(context) == null && press(context, sound);
     }
 
     private static boolean press(Context context, Sound sound) {
@@ -232,7 +240,7 @@ public class SoundEffects {
     public static void setOnClickListener(View view, View.OnClickListener listener) {
         view.setSoundEffectsEnabled(!isOn(view.getContext())); // not the phone's sound as well
         view.setOnClickListener(v -> {
-            click(v.getContext());
+            press(v.getContext(), goesBack(v) ? Sound.DESELECT : Sound.SELECT);
             if (listener != null)
                 listener.onClick(v);
         });

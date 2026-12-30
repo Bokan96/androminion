@@ -23,6 +23,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.util.SoundEffects;
 
 /**
  * One tip in front of the table: a box with the text and two buttons, a frame around the place that it is about, and an
@@ -94,6 +95,7 @@ class TipView extends FrameLayout implements ViewTreeObserver.OnPreDrawListener 
         textView.setContentDescription(text.toString().replace("\u00A0" + IconSpan.PLACE, "")); // the words say it without the icons
         findViewById(R.id.guideNext).setOnClickListener(v -> next.run());
         findViewById(R.id.guideStop).setOnClickListener(v -> stop.run());
+        SoundEffects.setGoesBack(findViewById(R.id.guideStop), true);
         if (isAnimated) {
             setAlpha(0);
             animate().alpha(1).setDuration(FADE_MS).start();

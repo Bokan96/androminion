@@ -125,7 +125,7 @@ class PileDialog extends Dialog {
             Button title = new Button(context, null, 0, R.style.Widget_Tabletop_Button);
             title.setText(allTitle);
             title.setTextSize(18);
-            title.setOnClickListener(v -> toggle());
+            SoundEffects.setOnClickListener(title, v -> toggle());
             page.addView(title, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         content = new LinearLayout(context);

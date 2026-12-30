@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.SoundEffects;
 
 /**
  * Shows cards side by side in a single row, like a hand of cards. When there are too many cards for the width,
@@ -217,6 +218,7 @@ public class CardRowView extends HorizontalScrollView {
                 row.addView(card);
                 card.setOnLongClickListener(card); // for screen readers, see CardHold
                 if (listener != null) {
+                    SoundEffects.noPhoneSound(card);
                     card.setOnClickListener(new OnClickListener() {
                         @Override public void onClick(View v) { listener.onCardClick(card, cards, row.indexOfChild(card)); }
                     });

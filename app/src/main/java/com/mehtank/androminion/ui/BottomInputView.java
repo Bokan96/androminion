@@ -13,6 +13,7 @@ import android.widget.TextView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
+import com.mehtank.androminion.util.SoundEffects;
 
 /**
  * This class gives the frame and header for the choosing windows at the bottom. A tap on the header folds the window.
@@ -45,6 +46,7 @@ public abstract class BottomInputView extends RelativeLayout implements OnClickL
 		TextView title = (TextView) findViewById(R.id.title);
 		title.setText(header);
 		title.setOnClickListener(this);
+		SoundEffects.setGoesBack(title, true); // the first tap folds the panel
 		arrow = (ImageView) findViewById(R.id.arrow);
 		content = makeContentView(top);
 		RelativeLayout.LayoutParams lp = new RelativeLayout.LayoutParams(LayoutParams.FILL_PARENT, LayoutParams.WRAP_CONTENT);
@@ -88,6 +90,7 @@ public abstract class BottomInputView extends RelativeLayout implements OnClickL
 
 	public void toggle() {
 		hidden = !hidden;
+		SoundEffects.setGoesBack(findViewById(R.id.title), !hidden);
 		content.setVisibility(hidden ? GONE : VISIBLE);
 		arrow.animate().rotation(hidden ? 180 : 0).setDuration(TURN_MS).start();
 	}

@@ -440,6 +440,8 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         eventPileGV.setAdapter(eventPile);
         eventPileGV.setOnItemClickListener(this);
         eventPileGV.setOnItemLongClickListener(this);
+        for (GridView piles : new GridView[] { moneyPileGV, vpPileGV, supplyPileGV, nonSupplyPileGV, prizePileGV, eventPileGV })
+            SoundEffects.noPhoneSound(piles); // see onCardClick()
 
         applyCardStyle();
     }
@@ -619,7 +621,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
             new PileDialog(top, sections).show();
         });
         for (int id : new int[] { R.id.turnActions, R.id.turnBuys, R.id.turnCoins, R.id.turnPotions })
-            turnBar.findViewById(id).setOnClickListener(this::showCounterTip);
+            SoundEffects.setOnClickListener(turnBar.findViewById(id), this::showCounterTip);
         initHand();
         initTurnPanel();
         gameOver = (LinearLayout) findViewById(R.id.gameOver);
@@ -855,6 +857,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         flights.stop();
         gameLog.setVisibility(open ? VISIBLE : GONE);
         logButton.setActivated(open);
+        SoundEffects.setGoesBack(logButton, open);
         if (open) {
             guide.hide();
             gameLog.showLatest();
@@ -903,6 +906,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         shown.setElevation(6 * getResources().getDisplayMetrics().density);
         shown.setOnDismissListener(() -> tipClosedAt = SystemClock.uptimeMillis());
         view.setOnClickListener(v -> shown.dismiss()); // a tap on the text closes it
+        SoundEffects.setGoesBack(view, true);
         shown.showAsDropDown(counter, 0, (int) (4 * getResources().getDisplayMetrics().density));
         view.postDelayed(shown::dismiss, 3500);
         tip = shown;
@@ -1809,9 +1813,12 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         if (!usualStep)
             HapticFeedback.vibrate(getContext(),AlertType.SELECT);
         select.setVisibility(VISIBLE);
+        SoundEffects.noPhoneSound(select); // see playChoiceSound()
         if (sco.isPassable()) {
             pass.setVisibility(VISIBLE);
-            if ((sco.isBuyPhase && !hasNightCards) || sco.isNightPhase) {
+            boolean endsTurn = (sco.isBuyPhase && !hasNightCards) || sco.isNightPhase;
+            SoundEffects.setGoesBack(pass, !endsTurn);
+            if (endsTurn) {
                 pass.setText(Strings.getString(R.string.end_turn));
             } else {
                 pass.setText(Strings.getString(usualStep ? R.string.skip_button : R.string.none));
@@ -2636,13 +2643,13 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
      * like any button, and each of them is heard quietly when it lands on the table.
      */
     private void playChoiceSound() {
-        playedSound = null;
+        playedSound = SoundEffects.Sound.SELECT;
         if (sco.isBuyPhase)
             playedSound = SoundEffects.Sound.BUY;
-        else if (sco.isActionPhase || sco.isTreasurePhase || sco.isNightPhase)
-            playedSound = (openedCards.isEmpty() ? sco.isTreasurePhase : openedCards.get(0).cs.c.isTreasure) ? SoundEffects.Sound.SELECT : SoundEffects.Sound.PLAY;
-        if (playedSound != null)
-            SoundEffects.play(top, playedSound);
+        else if ((sco.isActionPhase || sco.isTreasurePhase || sco.isNightPhase)
+                && !(openedCards.isEmpty() ? sco.isTreasurePhase : openedCards.get(0).cs.c.isTreasure))
+            playedSound = SoundEffects.Sound.PLAY;
+        SoundEffects.play(top, playedSound);
     }
 
     /** @param sound of the answer to a choice, unless the button has played it, see playChoiceSound() */

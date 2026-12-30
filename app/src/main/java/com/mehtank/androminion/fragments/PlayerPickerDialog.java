@@ -139,7 +139,8 @@ class PlayerPickerDialog {
         style.setVisibility(View.VISIBLE);
         final AlertDialog panel = new AlertDialog.Builder(context).setView(panelView).setOnCancelListener(d -> SoundEffects.back(context)).create();
         panel.setCanceledOnTouchOutside(true);
-        panelView.setOnClickListener(v -> panel.dismiss());
+        SoundEffects.noPhoneSound(panelView);
+        panelView.setOnClickListener(v -> panel.cancel());
         panel.show();
     }
 

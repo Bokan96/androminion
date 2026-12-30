@@ -46,6 +46,8 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 12.9b</h3>
+		* Svako dugme u partiji ima zvuk: „Preskoči“, „Kraj poteza“, odgovori na pitanja, meni ⋮ i druga <br>
 		<h3>Verzija 12.8b</h3>
 		* Muzika je otprilike upola tiša <br>
 		* Obaveštenja uz igrače koja se ponavljaju, npr. otkrivena ruka, broje se (×2, ×3) umesto da se nižu <br>

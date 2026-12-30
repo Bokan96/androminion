@@ -27,6 +27,7 @@ import androidx.core.content.ContextCompat;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.comms.MyCard;
 
 /**
@@ -138,6 +139,7 @@ public class CardAnimator {
 		if (hand != null)
 			shown.hands.add(0, hand);
 		if (!again) {
+			SoundEffects.noPhoneSound(label);
 			label.setOnClickListener(onTap);
 			label.setOnLongClickListener(v -> player.performLongClick());
 		} else if (shown.old) { // it belongs to this turn now

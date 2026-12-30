@@ -14,6 +14,7 @@ import android.widget.Space;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.activities.GameActivity;
+import com.mehtank.androminion.util.ButtonSounds;
 import com.mehtank.androminion.util.CardGroup;
 import com.vdom.api.Card;
 import com.vdom.comms.Event;
@@ -89,7 +90,7 @@ public class SelectStringView extends BottomInputView {
         boolean across = options.length == 2;
         for (int i = 0; i < options.length; i++) {
             final int position = i;
-            Button button = buttons[i] = new Button(top);
+            Button button = buttons[i] = ButtonSounds.newButton(top);
             button.setText(options[i]);
             button.setOnClickListener(v -> {
                 if (answered || SystemClock.uptimeMillis() - shown < IGNORE_MS)

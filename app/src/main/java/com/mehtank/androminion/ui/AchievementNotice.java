@@ -73,7 +73,8 @@ public class AchievementNotice extends FrameLayout {
         boolean darkText = ColorUtils.calculateLuminance(CardView.getThemeColor(context, R.attr.tableTextColor)) < 0.5;
         shadowAlpha = darkText ? SHADOW_ALPHA_LIGHT : SHADOW_ALPHA;
         setWillNotDraw(false);
-        setOnClickListener(v -> leave());
+        SoundEffects.setGoesBack(this, true);
+        SoundEffects.setOnClickListener(this, v -> leave());
     }
 
     @Override

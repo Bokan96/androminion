@@ -8,6 +8,7 @@ import android.widget.LinearLayout;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
 import com.mehtank.androminion.util.CardImages;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.Cards;
@@ -95,6 +96,7 @@ public class MatTiles extends LinearLayout {
         tile.getState().onTable = true; // shows the number like on a pile
         tile.setCountLeft(cards[mat.ordinal()].length);
         tile.hideCost();
+        SoundEffects.noPhoneSound(tile);
         tile.setOnClickListener(v -> showCards(mat));
         if (mat.card != null) {
             tile.setOnLongClickListener(tile);

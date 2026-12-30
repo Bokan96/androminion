@@ -3,6 +3,7 @@ package com.mehtank.androminion.util;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,9 +20,19 @@ import androidx.appcompat.widget.SwitchCompat;
 /**
  * Makes the buttons of all layouts and windows, so that they have the sound of the app instead of the phone's, see
  * SoundEffects.click(View). The themes in styles.xml name this class as their viewInflaterClass. Buttons that are made in
- * code have to do the same on their own.
+ * code come from newButton(), or have to do the same on their own.
  */
 public class ButtonSounds extends AppCompatViewInflater {
+
+    public static Button newButton(Context context) {
+        return new Button(context) {
+            @Override
+            public void playSoundEffect(int effect) {
+                if (!SoundEffects.click(this))
+                    super.playSoundEffect(effect);
+            }
+        };
+    }
 
     @NonNull
     @Override

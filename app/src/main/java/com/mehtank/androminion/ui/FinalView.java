@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardImages;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.RemotePlayer;
@@ -96,7 +97,7 @@ public class FinalView extends LinearLayout {
 			addPoints(pointsView, p, pictures);
 		setOpen(false);
 		setChosen(false);
-		setOnClickListener(v -> gt.selectFinal(this));
+		SoundEffects.setOnClickListener(this, v -> gt.selectFinal(this));
 		if (winner) {
 			// The winner's name and points are gold; the gold edge is for the selected player, see setChosen()
 			TypedValue accent = new TypedValue();

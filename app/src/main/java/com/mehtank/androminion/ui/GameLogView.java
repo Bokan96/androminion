@@ -255,6 +255,7 @@ public class GameLogView extends ListView {
                     CardName tapped = name;
                     press(lines, null);
                     if (tapped != null) {
+                        SoundEffects.noPhoneSound(lines); // the details have their own
                         lines.playSoundEffect(SoundEffectConstants.CLICK);
                         tapped.onClick(lines);
                     }

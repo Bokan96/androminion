@@ -1,5 +1,11 @@
 # Changelog
 
+## 12.9b (not released yet)
+
+### Changed
+- **Buttons in a game** all have the sound of the buttons in the menus. Until now, many of them were silent: Skip, End turn, the answers to questions, Accept, the entries of the ⋮ menu and its windows, the counters in the top bar, All cards, the tips of the first game, and Replay and Main Menu after a game. Skip, Cancel and others that go back or decline have the lower sound (`SoundEffects.click(View)`, `setGoesBack()`). Buttons with a sound of their own, such as Buy with its coins, keep only that one.
+- **The phone's own click** no longer plays on top of the app's sound when you tap a card, a pile or a label on the table.
+
 ## 12.8b (2026-12-30)
 
 ### Changed

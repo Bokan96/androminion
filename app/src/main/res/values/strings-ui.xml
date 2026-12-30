@@ -46,6 +46,8 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 12.9b</h3>
+		* Every button in a game has a sound: Skip, End turn, answers to questions, the ⋮ menu and others <br>
 		<h3>Version 12.8b</h3>
 		* The music is about half as loud <br>
 		* Players\' notices that repeat, such as a revealed hand, are counted (×2, ×3) instead of shown again <br>

@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.util.CardGroup;
+import com.mehtank.androminion.util.SoundEffects;
 import com.vdom.api.Card;
 import com.vdom.comms.MyCard;
 import com.vdom.core.RemotePlayer;
@@ -61,7 +62,8 @@ public class CardNotice extends LinearLayout {
 
     public CardNotice(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setOnClickListener(v -> clear());
+        SoundEffects.setGoesBack(this, true);
+        SoundEffects.setOnClickListener(this, v -> clear());
     }
 
     public void setPlayerNames(PlayerNames playerNames) {

@@ -186,6 +186,7 @@
 
         <Button
             android:id="@+id/mainMenuButton"
+            android:tag="back"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -207,6 +208,7 @@
 
         <Button
             android:id="@+id/closeLogButton"
+            android:tag="back"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/close_log" />
