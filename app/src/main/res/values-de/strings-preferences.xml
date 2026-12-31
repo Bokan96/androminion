@@ -144,4 +144,6 @@
 	<string name="pan_pictures_pref_summary">Das Bild des gewählten Stapels schwenkt langsam</string>
 	<string name="hand_icons_pref_title">Symbole auf deinen Karten</string>
 	<string name="hand_icons_pref_summary">Was eine Karte bringt, auf den Karten in der Hand und im Spiel</string>
+	<string name="basic_icons_pref_title">Symbole auf den Basiskarten</string>
+	<string name="basic_icons_pref_summary">Münzen auf den Geld- und Punkte auf den Punktekarten des Vorrats, außer wenn dort Marker liegen können</string>
 </resources>

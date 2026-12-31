@@ -89,6 +89,11 @@
                 android:title="@string/hand_icons_pref_title"
                 android:summary="@string/hand_icons_pref_summary"
                 android:defaultValue="true" />
+            <SwitchPreferenceCompat
+                android:key="basic_icons"
+                android:title="@string/basic_icons_pref_title"
+                android:summary="@string/basic_icons_pref_summary"
+                android:defaultValue="true" />
         </PreferenceCategory>
         <PreferenceCategory
             android:key="section_cards"

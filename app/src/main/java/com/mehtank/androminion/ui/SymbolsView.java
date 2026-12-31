@@ -28,8 +28,7 @@ public class SymbolsView extends View {
     private static final int[] SYMBOLS = { R.drawable.symbol_card, R.drawable.symbol_action, R.drawable.symbol_buy,
             R.drawable.coin, R.drawable.coinpotion, R.drawable.symbol_vp, R.drawable.victorytokens };
     /** The tokens for points are only in texts, see AmountSpan */
-    static final int CARDS = 0, ACTIONS = 1, BUYS = 2, COINS = 3, TOKENS = 6;
-    private static final int POINTS = 5;
+    static final int CARDS = 0, ACTIONS = 1, BUYS = 2, COINS = 3, POTION = 4, POINTS = 5, TOKENS = 6;
     /** The symbol for the points is larger than the others: its width and height in relation to them */
     private static final float POINTS_WIDTH = 1.08f, POINTS_HEIGHT = 1.3f;
     /** Where the number is on it from top to bottom, see symbol_vp */
@@ -114,7 +113,7 @@ public class SymbolsView extends View {
         amounts[1] = card == null ? 0 : card.getAddActions();
         amounts[2] = card == null ? 0 : card.getAddBuys();
         amounts[COINS] = card == null ? 0 : card.getAddGold();
-        amounts[4] = card != null && card.providePotion() ? 1 : 0;
+        amounts[POTION] = card != null && card.providePotion() ? 1 : 0;
         coinsChange = card != null && coins >= 0;
         if (coinsChange)
             amounts[COINS] = coins;

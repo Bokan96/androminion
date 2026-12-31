@@ -997,6 +997,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         for (MyCard c : cards)
             addCardToTable(c);
         kingdom = getKingdom(cards);
+        showValues();
         GameTableViews.setDruidBoons(druidBoons);
         GameTableViews.setWayOfTheMouseCard(wayOfTheMouseCard);
         for (String s : players)
@@ -1345,6 +1346,20 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
         for (MyCard c : events)
             names.add(c.originalSafeName);
         return names;
+    }
+
+    /**
+     * The basic piles show what their cards are worth, but not in games where tokens come to the same place: those of
+     * Trade Route on the Victory cards, those of Aqueduct on Silver and Gold, and those of Embargo and Tax on any pile.
+     */
+    private void showValues() {
+        boolean anywhere = isInKingdom(Cards.embargo) || isInKingdom(Cards.tax);
+        moneyPile.setShowsValues(!anywhere && !isInKingdom(Cards.aqueduct));
+        vpPile.setShowsValues(!anywhere && !isInKingdom(Cards.tradeRoute));
+    }
+
+    private boolean isInKingdom(Card card) {
+        return kingdom.contains(card.getSafeName());
     }
 
     public void addCardToTable(MyCard c) {

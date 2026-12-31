@@ -144,4 +144,6 @@
 	<string name="pan_pictures_pref_summary">La imagen del montón elegido se desplaza despacio</string>
 	<string name="hand_icons_pref_title">Iconos en tus cartas</string>
 	<string name="hand_icons_pref_summary">Lo que da una carta, en las cartas de tu mano y en juego</string>
+	<string name="basic_icons_pref_title">Iconos en las cartas básicas</string>
+	<string name="basic_icons_pref_summary">Monedas en los Tesoros y puntos en las cartas de Victoria del tablero, salvo si puede haber marcadores ahí</string>
 </resources>

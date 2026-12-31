@@ -94,4 +94,6 @@
     <string name="pan_pictures_pref_summary">Изображение выбранной стопки медленно движется</string>
     <string name="hand_icons_pref_title">Значки на ваших картах</string>
     <string name="hand_icons_pref_summary">Что даёт карта, на картах в руке и в игре</string>
+    <string name="basic_icons_pref_title">Значки на базовых картах</string>
+    <string name="basic_icons_pref_summary">Монеты на Сокровищах и очки на картах Победы на столе, если там не бывает жетонов</string>
 </resources>

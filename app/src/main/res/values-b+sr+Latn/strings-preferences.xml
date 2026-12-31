@@ -144,4 +144,6 @@
 	<string name="pan_pictures_pref_summary">Slika izabrane gomile se polako pomera</string>
 	<string name="hand_icons_pref_title">Ikonice na vašim kartama</string>
 	<string name="hand_icons_pref_summary">Šta karta daje, na kartama u ruci i u igri</string>
+	<string name="basic_icons_pref_title">Ikonice na osnovnim kartama</string>
+	<string name="basic_icons_pref_summary">Novčići na Blagu i bodovi na Pobedonosnim kartama na tabli, osim ako tu mogu doći žetoni</string>
 </resources>

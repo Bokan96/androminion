@@ -144,4 +144,6 @@
 	<string name="pan_pictures_pref_summary">L\'image de la pile choisie se déplace lentement</string>
 	<string name="hand_icons_pref_title">Icônes sur vos cartes</string>
 	<string name="hand_icons_pref_summary">Ce que donne une carte, sur les cartes en main et en jeu</string>
+	<string name="basic_icons_pref_title">Icônes sur les cartes de base</string>
+	<string name="basic_icons_pref_summary">Pièces sur les Trésors et points sur les cartes Victoire du plateau, sauf si des jetons peuvent y être posés</string>
 </resources>

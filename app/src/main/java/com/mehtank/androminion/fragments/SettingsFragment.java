@@ -254,6 +254,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         findPreference("scroll_names").setVisible((minimal || images) && oneLine);
         findPreference("pan_pictures").setVisible(images);
         findPreference("hand_icons").setVisible(images);
+        findPreference("basic_icons").setVisible(images);
     }
 
     /** The examples of the styles show an option once it is saved, after its change listener */

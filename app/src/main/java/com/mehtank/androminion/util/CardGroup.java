@@ -145,6 +145,34 @@ public class CardGroup extends BaseAdapter {
                 : Editions.get(top, Editions.getFirst(known.getExpansion()));
     }
 
+    /** See setShowsValues() */
+    private boolean showsValues;
+
+    /** @param shows whether the piles have what their cards are worth in the middle, as long as none of them has a token */
+    public void setShowsValues(boolean shows) {
+        if (showsValues == shows)
+            return;
+        showsValues = shows;
+        notifyDataSetChanged();
+    }
+
+    /** @return whether there is a token on one of the piles */
+    private boolean hasTokens() {
+        for (CardState cs : cards) {
+            for (int[] numbers : new int[][] { embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens }) {
+                if (numbers != null && cs.c.id < numbers.length && numbers[cs.c.id] != 0)
+                    return true;
+            }
+            if (tokens == null || cs.c.id >= tokens.length)
+                continue;
+            for (int[] ofPlayer : tokens[cs.c.id]) {
+                if (ofPlayer.length > 0)
+                    return true;
+            }
+        }
+        return false;
+    }
+
     private float squeeze;
 
     /**
@@ -290,6 +318,7 @@ public class CardGroup extends BaseAdapter {
         cv.setState(cs);
         cv.setExpansion(getExpansion(cs.c));
         cv.setSqueeze(squeeze);
+        cv.setShowsValue(showsValues && !hasTokens());
         cv.setGained(gains != null && cs.c.id < gains.length && gains[cs.c.id] > 0);
         try {
             if (supplySizes != null) {

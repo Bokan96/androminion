@@ -62,6 +62,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     private TextView cost, debtCost, countLeft, embargos, pileVpTokens, pileDebtTokens, pileTradeRouteTokens;
     /** The same token in the middle of the picture, or null on a tile without one, see setPileTradeRouteTokens() */
     private View tradeRouteInMiddle;
+    /** What a basic card is worth, at the same place, or null on other tiles, see setShowsValue() */
+    private CardValueView valueInMiddle;
     private int numEmbargos;
     private int numPileVpTokens;
     private int numPileDebtTokens;
@@ -96,8 +98,11 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     /** A selected pile's picture pans slowly back and forth, see updatePan() */
     private ValueAnimator panAnimator, zoomAnimator;
     private static final long PAN_MS = 6000, ZOOM_MS = 700;
-    /** Options of the Images style: the selected pile's picture pans, and the cards in hand show what they give */
-    private boolean panPictures = true, handIcons = true;
+    /**
+     * Options of the Images style: the selected pile's picture pans, the cards in hand show what they give, and the
+     * basic piles what they are worth
+     */
+    private boolean panPictures = true, handIcons = true, basicIcons = true;
     /** A Minimal tile, or the space above a picture, is lower with the name on one line, by about one line, see setUpName() */
     private static final float ONE_LINE_SAVED = 1.3f;
     /** See makeRoomForStripe() */
@@ -195,6 +200,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         pileDebtTokens = (TextView) findViewById(R.id.pileDebtTokens);
         pileTradeRouteTokens = (TextView) findViewById(R.id.pileTradeRouteTokens);
         tradeRouteInMiddle = findViewById(R.id.tradeRouteInMiddle);
+        valueInMiddle = findViewById(R.id.valueInMiddle);
         tokens = (LinearLayout) findViewById(R.id.tokens);
         checked = (TextView) findViewById(R.id.checked);
         cardDesc = (TextView) findViewById(R.id.cardDesc);
@@ -204,6 +210,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         panPictures = prefs.getBoolean("pan_pictures", true);
         handIcons = prefs.getBoolean("hand_icons", true);
+        basicIcons = prefs.getBoolean("basic_icons", true);
         boolean oneLine = setUpName(context, prefs);
         tileUnits = layout.height - (oneLine && layout == CardGroup.Layout.MINI ? ONE_LINE_SAVED : 0);
         cardBox.getLayoutParams().height = getTileHeight(getResources(), tileUnits);
@@ -358,7 +365,8 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
     public static String getStyleWithOptions(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         return getStyle(context) + prefs.getBoolean("one_line_names", false) + prefs.getBoolean("scroll_names", true)
-                + prefs.getBoolean("pan_pictures", true) + prefs.getBoolean("hand_icons", true) + prefs.getBoolean("type_strip", true);
+                + prefs.getBoolean("pan_pictures", true) + prefs.getBoolean("hand_icons", true)
+                + prefs.getBoolean("basic_icons", true) + prefs.getBoolean("type_strip", true);
     }
 
     /** @return whether the piles are small squares, with symbols or with pictures, and not wide tiles with the rules */
@@ -807,6 +815,13 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         if (tradeRouteInMiddle != null)
             tradeRouteInMiddle.setVisibility(inMiddle ? VISIBLE : GONE);
         pileTradeRouteTokens.setVisibility(val == 0 || inMiddle ? GONE : shown == 0 ? INVISIBLE : VISIBLE); // the first one needs its place
+    }
+
+    /** @param shows whether a basic pile has the coins or the points of its card in the middle, if it has a picture */
+    public void setShowsValue(boolean shows) {
+        if (valueInMiddle != null)
+            valueInMiddle.setVisibility(shows && basicIcons && pictureShown
+                    && valueInMiddle.setCard(Cards.cardNameToCard.get(state.c.originalSafeName)) ? VISIBLE : GONE);
     }
 
     static boolean isTradeRoute(MyCard card) {

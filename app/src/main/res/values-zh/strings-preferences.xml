@@ -144,4 +144,6 @@
 	<string name="pan_pictures_pref_summary">所选牌堆的图片缓慢移动</string>
 	<string name="hand_icons_pref_title">手牌图标</string>
 	<string name="hand_icons_pref_summary">在手牌和已打出的卡上显示效果</string>
+	<string name="basic_icons_pref_title">基本卡图标</string>
+	<string name="basic_icons_pref_summary">在桌面的宝藏卡上显示钱币，在分数卡上显示分数，可能放置指示物的游戏除外</string>
 </resources>

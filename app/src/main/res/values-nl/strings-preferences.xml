@@ -94,4 +94,6 @@
     <string name="pan_pictures_pref_summary">De afbeelding van de gekozen stapel beweegt langzaam</string>
     <string name="hand_icons_pref_title">Pictogrammen op je kaarten</string>
     <string name="hand_icons_pref_summary">Wat een kaart geeft, op de kaarten in je hand en in het spel</string>
+    <string name="basic_icons_pref_title">Pictogrammen op de basiskaarten</string>
+    <string name="basic_icons_pref_summary">Munten op de Geldkaarten en punten op de Overwinningskaarten op tafel, behalve als daar fiches kunnen komen</string>
 </resources>

@@ -144,4 +144,6 @@
 	<string name="pan_pictures_pref_summary">The picture of the selected pile pans slowly</string>
 	<string name="hand_icons_pref_title">Icons on your cards</string>
 	<string name="hand_icons_pref_summary">What a card gives, on the cards in hand and in play</string>
+	<string name="basic_icons_pref_title">Icons on the basic cards</string>
+	<string name="basic_icons_pref_summary">Coins on the Treasures and points on the Victory cards of the board, unless tokens can come there</string>
 </resources>

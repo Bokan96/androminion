@@ -123,4 +123,6 @@
     <string name="pan_pictures_pref_summary">選択した山の画像がゆっくり動く</string>
     <string name="hand_icons_pref_title">手札のアイコン</string>
     <string name="hand_icons_pref_summary">手札と場のカードに効果を表示</string>
+    <string name="basic_icons_pref_title">基本カードのアイコン</string>
+    <string name="basic_icons_pref_summary">場の財宝カードにコイン、勝利点カードに点数を表示（トークンが置かれるゲームを除く）</string>
 </resources>
