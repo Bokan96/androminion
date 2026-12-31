@@ -58,6 +58,12 @@
     <color name="coin">#E8BE45</color>
     <color name="coinEdge">#9C7519</color>
     <color name="coinText">#201607</color>
+    <!-- The rim of the coin on the basic Treasures, from its light side to the dark one, see CardValueView -->
+    <color name="coinLight">#FFE58A</color>
+    <color name="coinDark">#DDA92C</color>
+    <color name="potionCoinLight">#BDEBFB</color>
+    <color name="potionCoinDark">#3FA9CC</color>
+    <color name="potionCoinEdge">#1D6F8C</color>
     <color name="symbolCard">#F1E6D0</color>
     <color name="symbolCardEdge">#8C7654</color>
     <color name="symbolAction">#8CC6EA</color>
