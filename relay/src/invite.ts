@@ -19,57 +19,57 @@ interface Texts {
 
 const TEXTS: Record<string, Texts> = {
   en: {
-    title: "You're invited to a game of Androminion",
+    title: "You're invited to a game of Cherry Realms",
     code: "The code of the game",
-    open: "Open Androminion",
+    open: "Open Cherry Realms",
     without: "Nothing happens? Then the app isn't on this phone. It is for Android; ask the person who has invited you for it. In the app, you can also type the code under Join a game.",
   },
   sr: {
-    title: "Pozvani ste na partiju Androminiona",
+    title: "Pozvani ste na partiju igre Cherry Realms",
     code: "Kod igre",
-    open: "Otvori Androminion",
+    open: "Otvori Cherry Realms",
     without: "Ništa se ne dešava? Onda aplikacija nije na ovom telefonu. Radi na Androidu; zatražite je od osobe koja vas je pozvala. U aplikaciji možete i da ukucate kod pod Pridruži se igri.",
   },
   de: {
-    title: "Du bist zu einem Spiel Androminion eingeladen",
+    title: "Du bist zu einem Spiel Cherry Realms eingeladen",
     code: "Der Code des Spiels",
-    open: "Androminion öffnen",
+    open: "Cherry Realms öffnen",
     without: "Nichts passiert? Dann ist die App nicht auf diesem Telefon. Sie läuft auf Android; frag die Person danach, die dich eingeladen hat. In der App kannst du den Code auch unter Spiel beitreten eingeben.",
   },
   es: {
-    title: "Te han invitado a una partida de Androminion",
+    title: "Te han invitado a una partida de Cherry Realms",
     code: "El código de la partida",
-    open: "Abrir Androminion",
+    open: "Abrir Cherry Realms",
     without: "¿No pasa nada? Entonces la aplicación no está en este teléfono. Es para Android; pídesela a quien te ha invitado. En la aplicación también puedes escribir el código en Unirse a una partida.",
   },
   fr: {
-    title: "Vous êtes invité à une partie d'Androminion",
+    title: "Vous êtes invité à une partie de Cherry Realms",
     code: "Le code de la partie",
-    open: "Ouvrir Androminion",
+    open: "Ouvrir Cherry Realms",
     without: "Rien ne se passe ? Alors l'application n'est pas sur ce téléphone. Elle est faite pour Android ; demandez-la à la personne qui vous a invité. Dans l'application, vous pouvez aussi saisir le code sous Rejoindre une partie.",
   },
   ja: {
-    title: "Androminion のゲームに招待されました",
+    title: "Cherry Realms のゲームに招待されました",
     code: "ゲームのコード",
-    open: "Androminion を開く",
+    open: "Cherry Realms を開く",
     without: "何も起こらない場合、この端末にはアプリがありません。Android 用のアプリなので、招待した人に頼んでください。アプリの「ゲームに参加」でコードを入力することもできます。",
   },
   nl: {
-    title: "Je bent uitgenodigd voor een spel Androminion",
+    title: "Je bent uitgenodigd voor een spel Cherry Realms",
     code: "De code van het spel",
-    open: "Androminion openen",
+    open: "Cherry Realms openen",
     without: "Gebeurt er niets? Dan staat de app niet op deze telefoon. Hij is voor Android; vraag erom bij degene die je heeft uitgenodigd. In de app kun je de code ook intypen onder Meedoen met een spel.",
   },
   ru: {
-    title: "Вас приглашают в игру Androminion",
+    title: "Вас приглашают в игру Cherry Realms",
     code: "Код игры",
-    open: "Открыть Androminion",
+    open: "Открыть Cherry Realms",
     without: "Ничего не происходит? Значит, приложения нет на этом телефоне. Оно для Android; попросите его у того, кто вас пригласил. В приложении можно также ввести код в разделе «Присоединиться к игре».",
   },
   zh: {
-    title: "你被邀请参加 Androminion 游戏",
+    title: "你被邀请参加 Cherry Realms 游戏",
     code: "游戏代码",
-    open: "打开 Androminion",
+    open: "打开 Cherry Realms",
     without: "没有反应？说明这部手机上没有该应用。它适用于 Android，请向邀请你的人索取。你也可以在应用的“加入游戏”中输入代码。",
   },
 };
@@ -103,7 +103,7 @@ export function invitePage(request: Request, typed: string): Response | null {
 <meta name="theme-color" content="#1d222b">
 <meta property="og:title" content="${t.title}">
 <meta property="og:description" content="${t.code}: ${code}">
-<title>Androminion: ${code}</title>
+<title>Cherry Realms: ${code}</title>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1d222b; color: #ece6d8; font: 17px/1.5 system-ui, sans-serif; }
   main { box-sizing: border-box; width: 100%; max-width: 26rem; padding: 24px; text-align: center; }

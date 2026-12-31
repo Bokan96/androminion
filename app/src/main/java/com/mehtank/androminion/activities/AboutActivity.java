@@ -10,6 +10,7 @@ import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.mehtank.androminion.R;
 import com.mehtank.androminion.fragments.AboutFragment;
+import com.mehtank.androminion.fragments.AiFragment;
 import com.mehtank.androminion.fragments.CreditsFragment;
 import com.mehtank.androminion.fragments.WhatsnewFragment;
 import com.mehtank.androminion.util.SoundEffects;
@@ -20,7 +21,7 @@ import com.mehtank.androminion.util.compat.ViewPagerAdapter;
 import java.util.ArrayList;
 
 /**
- * This activity just shows three tabs: about, what's new and credits.
+ * This activity just shows four tabs: about, what's new, how AI was used, and credits.
  * 
  * Rewrite to support actionbar, tabs and swipe gestures (backwards compatible
  * to API7).
@@ -36,6 +37,7 @@ public class AboutActivity extends AppActivity {
 		ArrayList<TabInfo> list = new ArrayList<>();
 		list.add(new TabInfo(AboutFragment.class, R.string.about_menu));
 		list.add(new TabInfo(WhatsnewFragment.class, R.string.whatsnew_menu));
+		list.add(new TabInfo(AiFragment.class, R.string.ai_menu));
 		list.add(new TabInfo(CreditsFragment.class, R.string.contrib_menu));
 
 		ViewPager2 mViewPager = findViewById(R.id.viewpager);

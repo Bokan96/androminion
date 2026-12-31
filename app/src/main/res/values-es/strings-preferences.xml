@@ -98,7 +98,7 @@
 		<item>Imagen traducida</item>
 	</string-array>
 	<string name="wikilink_pref_title">Enlace de más información</string>
-	<string name="wikilink_pref_summary">En detalles. Va al wiki de DominionStrategy (no afiliado con Androminion). Puede terminar el juego si memoria RAM está baja.</string>
+	<string name="wikilink_pref_summary">En detalles. Va al wiki de DominionStrategy (no afiliado con Cherry Realms). Puede terminar el juego si memoria RAM está baja.</string>
 	<string name="showenglishnames_pref_title">Mostrar nombres en inglés también</string>
 	<string name="showenglishnames_pref_summary">Después del nombre de la carta</string>
 	<string name="next_game_pref_title">Para los juegos subsiguientes</string>

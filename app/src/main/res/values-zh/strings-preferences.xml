@@ -98,7 +98,7 @@
 		<item>翻译后的图片</item>
 	</string-array>
 	<string name="wikilink_pref_title">更多信息链接</string>
-	<string name="wikilink_pref_summary">这里有详尽的卡片信息。将会重定向到~DominionStrategy wiki~（这是一个不属于~Androminion~的外部网站）。如果手机内存较低可能会导致游戏退出。</string>
+	<string name="wikilink_pref_summary">这里有详尽的卡片信息。将会重定向到~DominionStrategy wiki~（这是一个不属于Cherry Realms的外部网站）。如果手机内存较低可能会导致游戏退出。</string>
 	<string name="showenglishnames_pref_title">同时显示英语原名</string>
 	<string name="showenglishnames_pref_summary">在中文译名后加上英文原名（推荐！）</string>
 	<string name="next_game_pref_title">游戏内选项（在之后的游戏中生效）</string>

@@ -67,7 +67,7 @@ public final class NetGames {
         if (manager == null)
             return null;
         NsdServiceInfo info = new NsdServiceInfo();
-        info.setServiceName("Androminion " + hostName);
+        info.setServiceName("Cherry Realms " + hostName);
         info.setServiceType(SERVICE_TYPE);
         info.setPort(port);
         info.setAttribute("host", hostName);

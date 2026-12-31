@@ -1,4 +1,6 @@
-# Androminon: Unofficial Dominion for Android
+# Cherry Realms: Unofficial Dominion for Android
+
+Based on [Androminion](https://github.com/mehtank/androminion) by Ankur Mehta and the contributors.
 
 [All releases](https://github.com/mehtank/androminion/releases)
 

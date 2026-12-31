@@ -1,5 +1,5 @@
 <#
-Androminion developer launcher (Windows, command line only).
+Cherry Realms (Androminion) developer launcher (Windows, command line only).
 
   .\dev.ps1 build                        Build the debug APK
   .\dev.ps1 release <version>            Build the signed release APK, e.g. .\dev.ps1 release 11.0b
@@ -33,7 +33,7 @@ $Package = 'com.mehtank.androminion'
 $Activity = "$Package/.activities.MenuActivity"
 $AvdName = 'androminion'
 $AvdImage = 'system-images;android-36;google_apis;x86_64'
-$Apk = Join-Path $PSScriptRoot 'app\build\outputs\apk\debug\Androminion_develop.apk'
+$Apk = Join-Path $PSScriptRoot 'app\build\outputs\apk\debug\CherryRealms_develop.apk'
 
 if ($Command -eq 'help') {
     (Get-Content $PSCommandPath -Raw) -replace '(?s)^<#\r?\n(.*?)#>.*$', '$1'
@@ -83,7 +83,7 @@ try {
             $version = $Rest[0]
             $env:VERSION_NAME = $version # see app\build.gradle
             Invoke-Gradle @('assembleRelease')
-            $release = Join-Path $PSScriptRoot "app\build\outputs\apk\release\Androminion_$version.apk"
+            $release = Join-Path $PSScriptRoot "app\build\outputs\apk\release\CherryRealms_$version.apk"
             $buildTools = Get-ChildItem "$sdk\build-tools" -Directory | Sort-Object Name | Select-Object -Last 1
             & "$($buildTools.FullName)\apksigner.bat" verify --verbose --print-certs $release
             Assert-Success 'Checking the signature'

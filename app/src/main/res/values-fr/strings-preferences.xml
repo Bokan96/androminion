@@ -98,7 +98,7 @@
 		<item>Image traduite</item>
 	</string-array>
 	<string name="wikilink_pref_title">Lien vers plus d\'info</string>
-	<string name="wikilink_pref_summary">Dirige vers le wiki DominionStrategy (non-affilié à Androminion) pour plus de détails. Peut provoquer l\'arrêt du jeu si la RAM est faible.</string>
+	<string name="wikilink_pref_summary">Dirige vers le wiki DominionStrategy (non-affilié à Cherry Realms) pour plus de détails. Peut provoquer l\'arrêt du jeu si la RAM est faible.</string>
 	<string name="showenglishnames_pref_title">Ajouter les noms anglais</string>
 	<string name="showenglishnames_pref_summary">Affiche aussi le nom de la carte en anglais entre parenthèses lorsque la langue de l\'appli n\'est pas l\'anglais</string>
 	<string name="next_game_pref_title">Pour les parties ultérieures</string>

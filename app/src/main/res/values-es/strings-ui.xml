@@ -2,7 +2,7 @@
 <resources>
 
     <!-- AndroidManifest -->
-    <string name="app_name">Androminion</string>
+    <string name="app_name">Cherry Realms</string>
 
     <!-- Menu Activity -->
     <string name="start_game_menu">Iniciar Juego</string>
@@ -117,7 +117,16 @@
     </string>
     <string name="contrib_menu">Creditos </string>
     <string name="contrib_title">Colaboradores: </string>
-    <string name="cocreator">Cocreador: Bojan Bozovic (2026). Corrección de errores y mejoras del aspecto y la interfaz.</string>
+    <string name="cocreator">Adaptación para Android moderno: Bojan Bozovic (2026).</string>
+    <string name="ai_menu">Aviso sobre IA</string>
+    <string name="ai_code_title">Código</string>
+    <string name="ai_code">El juego original fue escrito por personas: Ankur Mehta y los colaboradores que aparecen en los créditos. Desde 2026 se usa IA para corregir errores y añadir funciones.</string>
+    <string name="ai_design_title">Diseño y pruebas</string>
+    <string name="ai_design">Se usó IA para diseñar la interfaz y probar la aplicación.</string>
+    <string name="ai_art_title">Ilustraciones</string>
+    <string name="ai_art">Las imágenes de las cartas son las ilustraciones originales de Dominion. Las ilustraciones y la marca Dominion pertenecen a Rio Grande Games.</string>
+    <string name="ai_translations_title">Traducciones</string>
+    <string name="ai_translations">Se usó IA en partes de algunas traducciones. En futuras actualizaciones se sustituirán por traducciones hechas por personas.</string>
     <string name="store_note">A petición de Rio Grande Games, no publiques esta aplicación en ninguna tienda de aplicaciones pública.</string>
     
     <!-- StartGame Activity -->
@@ -441,7 +450,7 @@
     <string name="restart_confirm">¿Empezar de nuevo esta partida con las mismas cartas y jugadores? La partida actual termina.</string>
     <string name="undo_menu">Deshacer</string>
     <string name="history_rematch">Revancha</string>
-    <string name="error_report_title">Un error cerró Androminion</string>
+    <string name="error_report_title">Un error cerró Cherry Realms</string>
     <string name="error_report_text">Puedes compartir un informe sobre lo que falló. Contiene el error, la versión de la aplicación y el modelo del teléfono; nada se envía por sí solo.</string>
     <string name="error_report_share">Compartir informe</string>
     <string name="error_report_dismiss">Descartar</string>
@@ -464,7 +473,7 @@
     <string name="network_one_per_phone">En una partida en red, cada persona juega en su propio móvil. Elige personas en este móvil o personas en otros móviles.</string>
     <string name="network_hosting_channel">Partida en red</string>
     <string name="network_hosting_title">Partida en red en curso</string>
-    <string name="network_hosting_text">Otros móviles juegan a través de este. Mantén Androminion abierto hasta que termine la partida.</string>
+    <string name="network_hosting_text">Otros móviles juegan a través de este. Mantén Cherry Realms abierto hasta que termine la partida.</string>
     <string name="network_guest_text">Te mantiene conectado con los demás jugadores hasta que termine la partida.</string>
     <string name="waiting_channel">Tu turno</string>
     <string name="waiting_turn">Es tu turno</string>
@@ -480,7 +489,7 @@
     <string name="lobby_code_making">Obteniendo un código para internet…</string>
     <string name="lobby_code_failed">Sin código de internet: no se puede conectar con el servidor de enlace.</string>
     <string name="lobby_share">Enviar una invitación</string>
-    <string name="lobby_share_text">Únete a mi partida de Androminion: %2$s\nO en la aplicación: Unirse a una partida › código %1$s</string>
+    <string name="lobby_share_text">Únete a mi partida de Cherry Realms: %2$s\nO en la aplicación: Unirse a una partida › código %1$s</string>
     <string name="lobby_players">Jugadores</string>
     <string name="lobby_seat">Jugador %1$d: %2$s</string>
     <string name="lobby_waiting">esperando…</string>
@@ -500,7 +509,7 @@
     <string name="join_connecting">Conectando…</string>
     <string name="join_waiting">Te has unido a la partida de %1$s. Esperando el inicio…</string>
     <string name="join_failed">No se pudo unir: %1$s</string>
-    <string name="join_refused_version">El anfitrión tiene otra versión de Androminion. Ambos móviles necesitan la misma versión.</string>
+    <string name="join_refused_version">El anfitrión tiene otra versión de Cherry Realms. Ambos móviles necesitan la misma versión.</string>
     <string name="join_refused_full">Esta partida no tiene sitios libres.</string>
     <string name="join_refused_name">Este nombre ya está en uso en la partida. Elige otro.</string>
     <string name="join_refused_started">Esta partida ya ha empezado.</string>
@@ -522,12 +531,12 @@
     <string name="update_none">Tienes la versión más reciente.</string>
     <string name="update_failed">No se pudo buscar actualizaciones: %1$s</string>
     <string name="update_downloading">Descargando la versión %1$s…</string>
-    <string name="update_installing">Instalando la versión %1$s… Androminion se cierra al terminar. Después, solo tienes que volver a abrirlo.</string>
+    <string name="update_installing">Instalando la versión %1$s… Cherry Realms se cierra al terminar. Después, solo tienes que volver a abrirlo.</string>
     <string name="update_channel">Actualizaciones</string>
-    <string name="update_done">Androminion %1$s está instalado</string>
+    <string name="update_done">Cherry Realms %1$s está instalado</string>
     <string name="update_done_text">Toca para abrirlo.</string>
     <string name="update_download_failed">La descarga falló: %1$s</string>
     <string name="update_damaged">El archivo descargado está dañado. Inténtalo de nuevo.</string>
-    <string name="update_allow">Para actualizar, permite que Androminion instale aplicaciones en la siguiente pantalla y vuelve. La descarga empezará sola.</string>
-    <string name="update_not_allowed">Androminion solo puede actualizarse con el permiso para instalar aplicaciones.</string>
+    <string name="update_allow">Para actualizar, permite que Cherry Realms instale aplicaciones en la siguiente pantalla y vuelve. La descarga empezará sola.</string>
+    <string name="update_not_allowed">Cherry Realms solo puede actualizarse con el permiso para instalar aplicaciones.</string>
 </resources>

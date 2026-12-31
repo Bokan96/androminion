@@ -1,6 +1,6 @@
 """Puts a signed release of the app where its update check finds it: in the relay's KV store (see relay/README.md).
 
-usage: python tools/upload_release.py [path/to/Androminion_X.apk]
+usage: python tools/upload_release.py [path/to/CherryRealms_X.apk]
 
 Without a path, it takes the release build in app/build/outputs/apk/release. The version comes from the build's
 output-metadata.json next to the APK. The APK goes into KV in parts of 20 MiB (a value can't be larger than 25 MiB),

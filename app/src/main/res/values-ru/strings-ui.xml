@@ -3,7 +3,7 @@
 
        
         <!-- About -->
-		<string name="app_name">Андроминион</string>
+		<string name="app_name">Cherry Realms</string>
         <string name="splash">Используйте меню, чтоб начать игру или, если игра уже запущена, чтоб получить помощь по игре.</string>
         <string name="version">Версия %1$s</string>
        
@@ -184,7 +184,16 @@
         ]]>     </string>
         <string name="contrib_menu">Создатели </string>
         <string name="contrib_title">Вкладчики: </string>
-        <string name="cocreator">Соавтор: Bojan Bozovic (2026). Исправление ошибок и улучшение внешнего вида и интерфейса.</string>
+        <string name="cocreator">Адаптация для современного Android: Bojan Bozovic (2026).</string>
+        <string name="ai_menu">Об ИИ</string>
+        <string name="ai_code_title">Код</string>
+        <string name="ai_code">Исходную игру написали люди: Ankur Mehta и участники, перечисленные в разделе «Создатели». С 2026 года ИИ используется для исправления ошибок и новых функций.</string>
+        <string name="ai_design_title">Дизайн и тестирование</string>
+        <string name="ai_design">ИИ использовался для дизайна интерфейса и тестирования приложения.</string>
+        <string name="ai_art_title">Иллюстрации</string>
+        <string name="ai_art">Изображения на картах — оригинальные иллюстрации игры Dominion. Иллюстрации и товарный знак Dominion принадлежат Rio Grande Games.</string>
+        <string name="ai_translations_title">Переводы</string>
+        <string name="ai_translations">ИИ использовался для частей некоторых переводов. В будущих обновлениях их заменят переводы, сделанные людьми.</string>
         <string name="store_note">По просьбе Rio Grande Games не публикуйте это приложение в общедоступных магазинах приложений.</string>
         <string name="logging_pref_title">Логи игры</string>
         <string name="game_type_random">Свой набор</string>
@@ -291,7 +300,7 @@
     <string name="restart_confirm">Начать эту партию заново с теми же картами и игроками? Текущая партия закончится.</string>
     <string name="undo_menu">Отменить ход</string>
     <string name="history_rematch">Реванш</string>
-    <string name="error_report_title">Androminion закрылся из-за ошибки</string>
+    <string name="error_report_title">Cherry Realms закрылся из-за ошибки</string>
     <string name="error_report_text">Вы можете поделиться отчётом о том, что пошло не так. В нём ошибка, версия приложения и модель телефона; само ничего не отправляется.</string>
     <string name="error_report_share">Поделиться отчётом</string>
     <string name="error_report_dismiss">Закрыть</string>
@@ -314,7 +323,7 @@
     <string name="network_one_per_phone">В сетевой игре каждый играет на своём телефоне. Выберите либо людей на этом телефоне, либо людей на других телефонах.</string>
     <string name="network_hosting_channel">Сетевая игра</string>
     <string name="network_hosting_title">Идёт сетевая игра</string>
-    <string name="network_hosting_text">Другие телефоны играют через этот. Не закрывайте Androminion до конца игры.</string>
+    <string name="network_hosting_text">Другие телефоны играют через этот. Не закрывайте Cherry Realms до конца игры.</string>
     <string name="network_guest_text">Поддерживает связь с другими игроками до конца игры.</string>
     <string name="waiting_channel">Ваш ход</string>
     <string name="waiting_turn">Ваш ход</string>
@@ -330,7 +339,7 @@
     <string name="lobby_code_making">Получение кода для интернета…</string>
     <string name="lobby_code_failed">Нет кода для интернета: сервер-ретранслятор недоступен.</string>
     <string name="lobby_share">Отправить приглашение</string>
-    <string name="lobby_share_text">Присоединяйтесь к моей игре в Androminion: %2$s\nИли в приложении: Присоединиться к игре › код %1$s</string>
+    <string name="lobby_share_text">Присоединяйтесь к моей игре в Cherry Realms: %2$s\nИли в приложении: Присоединиться к игре › код %1$s</string>
     <string name="lobby_players">Игроки</string>
     <string name="lobby_seat">Игрок %1$d: %2$s</string>
     <string name="lobby_waiting">ожидание…</string>
@@ -350,7 +359,7 @@
     <string name="join_connecting">Подключение…</string>
     <string name="join_waiting">Вы присоединились к игре: %1$s. Ожидание начала…</string>
     <string name="join_failed">Не удалось присоединиться: %1$s</string>
-    <string name="join_refused_version">У хоста другая версия Androminion. На обоих телефонах нужна одна и та же версия.</string>
+    <string name="join_refused_version">У хоста другая версия Cherry Realms. На обоих телефонах нужна одна и та же версия.</string>
     <string name="join_refused_full">В этой игре нет свободных мест.</string>
     <string name="join_refused_name">Это имя уже занято в игре. Выберите другое.</string>
     <string name="join_refused_started">Эта игра уже началась.</string>
@@ -372,13 +381,13 @@
     <string name="update_none">У Вас последняя версия.</string>
     <string name="update_failed">Не удалось проверить обновления: %1$s</string>
     <string name="update_downloading">Загрузка версии %1$s…</string>
-    <string name="update_installing">Установка версии %1$s… По окончании Androminion закроется. Просто откройте его снова.</string>
+    <string name="update_installing">Установка версии %1$s… По окончании Cherry Realms закроется. Просто откройте его снова.</string>
     <string name="update_channel">Обновления</string>
-    <string name="update_done">Androminion %1$s установлен</string>
+    <string name="update_done">Cherry Realms %1$s установлен</string>
     <string name="update_done_text">Нажмите, чтобы открыть.</string>
     <string name="update_download_failed">Загрузка не удалась: %1$s</string>
     <string name="update_damaged">Загруженный файл повреждён. Попробуйте ещё раз.</string>
-    <string name="update_allow">Чтобы обновить, разрешите Androminion устанавливать приложения на следующем экране и вернитесь. Загрузка начнётся сама.</string>
-    <string name="update_not_allowed">Androminion может обновиться только с разрешением на установку приложений.</string>
+    <string name="update_allow">Чтобы обновить, разрешите Cherry Realms устанавливать приложения на следующем экране и вернитесь. Загрузка начнётся сама.</string>
+    <string name="update_not_allowed">Cherry Realms может обновиться только с разрешением на установку приложений.</string>
 </resources>
 

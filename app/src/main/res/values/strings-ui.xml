@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     
 	<!-- AndroidManifest -->
-	<string name="app_name">Androminion</string>
+	<string name="app_name">Cherry Realms</string>
 
     <!-- Menu Activity -->
     <string name="start_game_menu">Start Game</string>
@@ -46,6 +46,9 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 13.1b</h3>
+		* Androminion is now called Cherry Realms. Your games, statistics and settings stay <br>
+		* New in About: what AI was used for <br>
 		<h3>Version 13.0b</h3>
 		* The volume of sounds and music changes in steps of 5% <br>
 		* Fixed: after a change of the language, some cards closed the game with an error <br>
@@ -271,7 +274,16 @@
     </string>
     <string name="contrib_menu">Credits </string>
     <string name="contrib_title">Contributors: </string>
-    <string name="cocreator">Co-creator: Bojan Bozovic (2026). Bug fixes and the improved look and interface.</string>
+    <string name="cocreator">Adapted for modern Android by Bojan Bozovic (2026).</string>
+    <string name="ai_menu">AI disclaimer</string>
+    <string name="ai_code_title">Code</string>
+    <string name="ai_code">The original game was written by people: Ankur Mehta and the contributors listed in Credits. Since 2026, AI has been used for bug fixes and new features.</string>
+    <string name="ai_design_title">Design and testing</string>
+    <string name="ai_design">AI was used to design the interface and to test the app.</string>
+    <string name="ai_art_title">Art</string>
+    <string name="ai_art">The pictures on the cards are the original art of Dominion. The art and the Dominion trademark belong to Rio Grande Games.</string>
+    <string name="ai_translations_title">Translations</string>
+    <string name="ai_translations">AI was used for parts of some translations. People will replace them in future updates.</string>
     <string name="store_note">At the request of Rio Grande Games, please don\'t publish this app in any public app store.</string>
 
     <!-- StartGame Activity -->
@@ -597,7 +609,7 @@
     <string name="restart_confirm">Start this game again with the same cards and players? The current game ends.</string>
     <string name="undo_menu">Undo</string>
     <string name="history_rematch">Rematch</string>
-    <string name="error_report_title">Androminion was closed by an error</string>
+    <string name="error_report_title">Cherry Realms was closed by an error</string>
     <string name="error_report_text">You can share a report about what went wrong. It has the error, the version of the app and the model of your phone, and nothing is sent by itself.</string>
     <string name="error_report_share">Share report</string>
     <string name="error_report_dismiss">Dismiss</string>
@@ -620,7 +632,7 @@
     <string name="network_one_per_phone">In a network game each person plays on their own phone. Choose either people on this phone or people on other phones.</string>
     <string name="network_hosting_channel">Network game</string>
     <string name="network_hosting_title">Network game in progress</string>
-    <string name="network_hosting_text">Other phones play on this one. Keep Androminion open until the game is over.</string>
+    <string name="network_hosting_text">Other phones play on this one. Keep Cherry Realms open until the game is over.</string>
     <string name="network_guest_text">Keeps you connected to the other players until the game is over.</string>
     <string name="waiting_channel">Your turn</string>
     <string name="waiting_turn">It\'s your turn</string>
@@ -636,7 +648,7 @@
     <string name="lobby_code_making">Getting a code for the internet…</string>
     <string name="lobby_code_failed">No internet code: the relay can\'t be reached.</string>
     <string name="lobby_share">Send an invitation</string>
-    <string name="lobby_share_text">Join my game of Androminion: %2$s\nOr in the app: Join a game › code %1$s</string>
+    <string name="lobby_share_text">Join my game of Cherry Realms: %2$s\nOr in the app: Join a game › code %1$s</string>
     <string name="lobby_players">Players</string>
     <string name="lobby_seat">Player %1$d: %2$s</string>
     <string name="lobby_waiting">waiting…</string>
@@ -656,7 +668,7 @@
     <string name="join_connecting">Connecting…</string>
     <string name="join_waiting">You\'ve joined %1$s\'s game. Waiting for the start…</string>
     <string name="join_failed">Couldn\'t join: %1$s</string>
-    <string name="join_refused_version">The host has a different version of Androminion. Both phones need the same version.</string>
+    <string name="join_refused_version">The host has a different version of Cherry Realms. Both phones need the same version.</string>
     <string name="join_refused_full">This game has no free seat.</string>
     <string name="join_refused_name">This name is already taken in the game. Choose another one.</string>
     <string name="join_refused_started">This game has already started.</string>
@@ -678,12 +690,12 @@
     <string name="update_none">You have the newest version.</string>
     <string name="update_failed">Couldn\'t check for updates: %1$s</string>
     <string name="update_downloading">Downloading version %1$s…</string>
-    <string name="update_installing">Installing version %1$s… Androminion closes when it\'s done. Then just open it again.</string>
+    <string name="update_installing">Installing version %1$s… Cherry Realms closes when it\'s done. Then just open it again.</string>
     <string name="update_channel">Updates</string>
-    <string name="update_done">Androminion %1$s is installed</string>
+    <string name="update_done">Cherry Realms %1$s is installed</string>
     <string name="update_done_text">Tap to open it.</string>
     <string name="update_download_failed">The download failed: %1$s</string>
     <string name="update_damaged">The downloaded file is damaged. Please try again.</string>
-    <string name="update_allow">To update, allow Androminion to install apps on the next screen and come back. The download then starts by itself.</string>
-    <string name="update_not_allowed">Androminion can only update itself with the permission to install apps.</string>
+    <string name="update_allow">To update, allow Cherry Realms to install apps on the next screen and come back. The download then starts by itself.</string>
+    <string name="update_not_allowed">Cherry Realms can only update itself with the permission to install apps.</string>
 </resources>

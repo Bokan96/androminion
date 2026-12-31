@@ -56,7 +56,7 @@ public class ErrorReport {
     }
 
     private static String write(Context context, Date date, String error) {
-        String report = "Androminion " + getVersion(context) + ", Android " + Build.VERSION.RELEASE + " (" + Build.VERSION.SDK_INT + "), "
+        String report = "Cherry Realms " + getVersion(context) + ", Android " + Build.VERSION.RELEASE + " (" + Build.VERSION.SDK_INT + "), "
                 + Build.MANUFACTURER + " " + Build.MODEL + "\n"
                 + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(date) + "\n\n" + error;
         return report.length() > MAX_LENGTH ? report.substring(0, MAX_LENGTH) : report;
@@ -143,7 +143,7 @@ public class ErrorReport {
                 .setTitle(R.string.error_report_title)
                 .setMessage(R.string.error_report_text)
                 .setPositiveButton(R.string.error_report_share, (dialog, which) -> activity.startActivity(Intent.createChooser(
-                        new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Androminion")
+                        new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Cherry Realms")
                                 .putExtra(Intent.EXTRA_TEXT, report), activity.getString(R.string.error_report_share))))
                 .setNegativeButton(R.string.error_report_dismiss, null)
                 .setOnCancelListener(dialog -> SoundEffects.back(activity))

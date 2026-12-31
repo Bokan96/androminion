@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     
 	<!-- AndroidManifest -->
-	<string name="app_name">Androminion</string>
+	<string name="app_name">Cherry Realms</string>
 
     <!-- Menu Activity -->
     <string name="start_game_menu">ゲーム開始</string>
@@ -112,7 +112,16 @@
 	]]>	</string>
     <string name="contrib_menu">クレジット </string>
     <string name="contrib_title">貢献者: </string>
-    <string name="cocreator">共同制作者：Bojan Bozovic（2026年）。バグ修正と見た目・操作性の改善。</string>
+    <string name="cocreator">最新のAndroidへの対応：Bojan Bozovic（2026年）</string>
+    <string name="ai_menu">AIについて</string>
+    <string name="ai_code_title">コード</string>
+    <string name="ai_code">元のゲームは、Ankur Mehtaとクレジットに記載の貢献者によって、人の手で書かれました。2026年からは、バグ修正と新機能にAIを使用しています。</string>
+    <string name="ai_design_title">デザインとテスト</string>
+    <string name="ai_design">画面のデザインとアプリのテストにAIを使用しました。</string>
+    <string name="ai_art_title">イラスト</string>
+    <string name="ai_art">カードの絵はドミニオンのオリジナルイラストです。イラストと商標「Dominion」はRio Grande Gamesに帰属します。</string>
+    <string name="ai_translations_title">翻訳</string>
+    <string name="ai_translations">一部の翻訳にAIを使用しました。今後のアップデートで人による翻訳に置き換えます。</string>
     <string name="store_note">Rio Grande Gamesの要請により、このアプリを公開のアプリストアで配布しないでください。</string>
 
     <!-- StartGame Activity -->
@@ -309,7 +318,7 @@
     <string name="restart_confirm">同じカードとプレイヤーでこのゲームをやり直しますか？現在のゲームは終了します。</string>
     <string name="undo_menu">元に戻す</string>
     <string name="history_rematch">再戦</string>
-    <string name="error_report_title">エラーでAndrominionが終了しました</string>
+    <string name="error_report_title">エラーで Cherry Realms が終了しました</string>
     <string name="error_report_text">問題のレポートを共有できます。内容はエラー、アプリのバージョン、端末の機種です。自動では何も送信されません。</string>
     <string name="error_report_share">レポートを共有</string>
     <string name="error_report_dismiss">閉じる</string>
@@ -332,7 +341,7 @@
     <string name="network_one_per_phone">ネットワーク対戦では、各自が自分のスマホでプレイします。このスマホの人か、別のスマホの人のどちらかを選んでください。</string>
     <string name="network_hosting_channel">ネットワーク対戦</string>
     <string name="network_hosting_title">ネットワーク対戦中</string>
-    <string name="network_hosting_text">他のスマホがこのスマホを通じてプレイしています。ゲームが終わるまで Androminion を開いたままにしてください。</string>
+    <string name="network_hosting_text">他のスマホがこのスマホを通じてプレイしています。ゲームが終わるまで Cherry Realms を開いたままにしてください。</string>
     <string name="network_guest_text">ゲームが終わるまで他のプレイヤーとの接続を保ちます。</string>
     <string name="waiting_channel">あなたの番</string>
     <string name="waiting_turn">あなたの番です</string>
@@ -348,7 +357,7 @@
     <string name="lobby_code_making">インターネット用のコードを取得中…</string>
     <string name="lobby_code_failed">インターネット用のコードがありません：中継サーバーに接続できません。</string>
     <string name="lobby_share">招待を送る</string>
-    <string name="lobby_share_text">Androminion で一緒に遊ぼう：%2$s\nアプリからは：ゲームに参加 › コード %1$s</string>
+    <string name="lobby_share_text">Cherry Realms で一緒に遊ぼう：%2$s\nアプリからは：ゲームに参加 › コード %1$s</string>
     <string name="lobby_players">プレイヤー</string>
     <string name="lobby_seat">プレイヤー %1$d：%2$s</string>
     <string name="lobby_waiting">待機中…</string>
@@ -368,7 +377,7 @@
     <string name="join_connecting">接続中…</string>
     <string name="join_waiting">%1$s のゲームに参加しました。開始を待っています…</string>
     <string name="join_failed">参加できませんでした：%1$s</string>
-    <string name="join_refused_version">ホストの Androminion のバージョンが違います。両方のスマホで同じバージョンが必要です。</string>
+    <string name="join_refused_version">ホストの Cherry Realms のバージョンが違います。両方のスマホで同じバージョンが必要です。</string>
     <string name="join_refused_full">このゲームには空き席がありません。</string>
     <string name="join_refused_name">この名前はゲーム内ですでに使われています。別の名前を選んでください。</string>
     <string name="join_refused_started">このゲームはすでに始まっています。</string>
@@ -390,12 +399,12 @@
     <string name="update_none">最新バージョンです。</string>
     <string name="update_failed">アップデートを確認できませんでした：%1$s</string>
     <string name="update_downloading">バージョン %1$s をダウンロード中…</string>
-    <string name="update_installing">バージョン %1$s をインストール中… 完了すると Androminion は閉じます。もう一度開いてください。</string>
+    <string name="update_installing">バージョン %1$s をインストール中… 完了すると Cherry Realms は閉じます。もう一度開いてください。</string>
     <string name="update_channel">アップデート</string>
-    <string name="update_done">Androminion %1$s をインストールしました</string>
+    <string name="update_done">Cherry Realms %1$s をインストールしました</string>
     <string name="update_done_text">タップして開きます。</string>
     <string name="update_download_failed">ダウンロードに失敗しました：%1$s</string>
     <string name="update_damaged">ダウンロードしたファイルが破損しています。もう一度お試しください。</string>
-    <string name="update_allow">更新するには、次の画面で Androminion にアプリのインストールを許可して戻ってください。ダウンロードが自動的に始まります。</string>
-    <string name="update_not_allowed">アプリのインストールを許可しないと、Androminion は自動で更新できません。</string>
+    <string name="update_allow">更新するには、次の画面で Cherry Realms にアプリのインストールを許可して戻ってください。ダウンロードが自動的に始まります。</string>
+    <string name="update_not_allowed">アプリのインストールを許可しないと、Cherry Realms は自動で更新できません。</string>
 </resources>

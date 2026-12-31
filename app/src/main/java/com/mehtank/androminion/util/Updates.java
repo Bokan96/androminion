@@ -233,7 +233,7 @@ public final class Updates {
 
     /** Downloads the release while a bar shows how far it is, then installs it */
     public static void download(final Activity activity, final Release release) {
-        final File file = new File(new File(activity.getCacheDir(), "updates"), "Androminion_" + release.code + ".apk");
+        final File file = new File(new File(activity.getCacheDir(), "updates"), "CherryRealms_" + release.code + ".apk");
         if (file.isFile() && file.length() == release.size && sha256(file).equalsIgnoreCase(release.sha256)) {
             install(activity, file, release);
             return;

@@ -1,5 +1,5 @@
 /**
- * The relay for Androminion's network games over the internet.
+ * The relay for Cherry Realms' network games over the internet.
  *
  * The engine runs on the host's phone. The host makes a room (POST /rooms) and gets a code, a short English word such
  * as SUN, and a secret token, then keeps a WebSocket to /rooms/<code>/host?token=<token>. Guests type the code and
@@ -105,7 +105,7 @@ function sendApk(release: Release, env: Env, ctx: ExecutionContext): Response {
 function apkHeaders(release: Release): Record<string, string> {
   return {
     "Content-Type": "application/vnd.android.package-archive",
-    "Content-Disposition": `attachment; filename="Androminion_${release.versionName}.apk"`,
+    "Content-Disposition": `attachment; filename="CherryRealms_${release.versionName}.apk"`,
     "Cache-Control": "no-store",
     "X-Robots-Tag": "noindex, nofollow",
   };
@@ -182,7 +182,7 @@ export default {
       return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(request);
     }
 
-    return new Response("Androminion relay", { status: 404 });
+    return new Response("Cherry Realms relay", { status: 404 });
   },
 };
 
