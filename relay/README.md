@@ -70,6 +70,18 @@ relay.url=https://androminion-relay.<your subdomain>.workers.dev
 
 Without `relay.url` the app has no internet option, only games on the same network.
 
+### A second address
+
+`cherry-realms.toml` is a second Worker with the same code under another name. It has no rooms of its own: it uses those of the relay above, and the same releases. That way, the address in new versions of the app can change while older versions go on with the old one, get their updates there and still meet the new ones in a room. After the relay itself:
+
+```
+npx wrangler deploy --config cherry-realms.toml
+npx wrangler secret put UPDATE_KEY --config cherry-realms.toml
+npx wrangler secret put DOWNLOAD_KEY --config cherry-realms.toml
+```
+
+Then its address goes into `relay.url`. Changes to `src/` have to be deployed to both.
+
 ## Testing on this PC
 
 ```

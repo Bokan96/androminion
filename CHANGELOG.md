@@ -3,13 +3,20 @@
 ## 13.2b (not released yet)
 
 ### Added
+- **The nine new cards of the second edition of Hinterlands can be played:** Guard Dog, Nomads, Trail, Weaver, Berserker, Cauldron, Souk, Wheelwright and Witch's Hut, with texts in all nine languages. Computer players buy and use them. Settings > Editions has a choice for Hinterlands: the first edition, the second, or the cards of both, which is the default.
+- **23 presets with these cards**, from the current Dominion Companion: newer versions of 22 presets, such as Bargains, Wine Country and Big Blue, and Runners, which is new. They are listed under Hinterlands 2E. Six more need cards that the app doesn't have.
+- **Designer's changes**, a switch in Settings > Editions that is off at first: Cache, Duchess, Harvest, Ill-Gotten Gains, Mandarin, Margrave, Noble Brigand and Oracle with the rules that the game's designer suggested later. Games use the changed card, which has a * in its name, wherever the original would be, also in presets and rematches. In online games, the host's switch counts. The Glossary shows both versions (`Cards.getChangedCard()`).
 - **How to Play** says what the coin and the number at the bottom of a pile are: the cost, and how many cards are left. The buying tip of the first game says it too, and points at both.
 - **AI disclaimer:** a section about music and sound effects, which were all made by people.
 
 ### Changed
+- **New art for 113 cards:** those of Cornucopia, Guilds, Hinterlands and Dark Ages. Until now, their pictures were enlarged from small ones. As always, the pictures are not in this repository.
+- **Seven cards follow their newest texts.** Hermit becomes a Madman if you gained nothing in your Buy phase, instead of bought nothing in the turn. Hovel and Farmland work when you gain a card, not only when you buy it, and Farmland can't gain another Farmland. Haggler, Highway and Princess work for the rest of the turn, also when they leave play. Counterfeit doesn't play Durations. A game that was saved before goes on with the old rules (`Game.savedBefore132`).
+- **The coins in the middle of the basic Treasures** have a rim of small dots, so that they look different from the cost (`CardValueView`).
 - **Piles in the Images card style:** the cost and the number of cards are closer to the corners, so that more of the picture can be seen.
 - **Credits:** Bojan Bozovic is listed below Ankur Mehta. The AI disclaimer refers to Credits instead of giving names.
-- The app's old name is gone from the app's texts and from the documentation. The package name, the scheme of the invitation links, the network service and the relay's address still have it: without them, the app couldn't be updated, and older versions couldn't join a game.
+- **The relay has a second address** with the app's name (`relay/cherry-realms.toml`), which this version uses for online games, updates and invitation links. The old one goes on for older versions, and both share the rooms and the releases, so links that were shared before stay valid.
+- The app's old name is gone from the app's texts and from the documentation. The package name, the scheme of the invitation links, the network service and the relay's first address still have it: without them, the app couldn't be updated, and older versions couldn't join a game.
 
 ## 13.1b (2026-12-31)
 

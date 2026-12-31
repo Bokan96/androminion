@@ -1,0 +1,16 @@
+# A second address for the relay in wrangler.toml, with the app's current name. It runs the same code and uses the same
+# rooms and the same releases, so phones can meet in a room whichever address their version of the app has.
+# Deploy: npx wrangler deploy --config cherry-realms.toml
+name = "cherry-realms"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# The rooms are those of the first relay, which has to be deployed before this one
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+script_name = "androminion-relay"
+
+[[kv_namespaces]]
+binding = "UPDATES"
+id = "bf4c2d1d1daa43e09aa9195ebda59dd6"
