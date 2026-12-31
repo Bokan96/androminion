@@ -1,6 +1,6 @@
 # Changelog
 
-## 13.1b (not released yet)
+## 13.1b (2026-12-31)
 
 ### Added
 - **What the basic cards are worth** is in the middle of their piles in the Images card style: a coin with its number on the Treasures, and the shield with the points on the Victory cards and Curse (`CardValueView`). A row doesn't have it in games whose tokens come to the same place: Trade Route on the Victory cards, Aqueduct on the Treasures, Embargo and Tax on all of them. The switch "Icons on the basic cards" in Settings, Appearance turns it off.
