@@ -65,6 +65,22 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:text="@string/ai_sound_title"
+            android:textColor="?attr/accentColor"
+            android:textSize="17sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/ai_sound"
+            android:textColor="?attr/tableTextColor"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
             android:text="@string/ai_translations_title"
             android:textColor="?attr/accentColor"
             android:textSize="17sp" />

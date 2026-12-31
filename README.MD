@@ -1,8 +1,6 @@
 # Cherry Realms: Unofficial Dominion for Android
 
-Based on [Androminion](https://github.com/mehtank/androminion) by Ankur Mehta and the contributors.
-
-[All releases](https://github.com/mehtank/androminion/releases)
+Based on [an open-source app](https://github.com/mehtank/androminion) by Ankur Mehta and the contributors.
 
 This is neither supported nor endorsed by Rio Grande Games.
 

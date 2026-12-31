@@ -65,7 +65,7 @@ jobs:
       with:
         draft: true
         tag: ${{ github.ref }}
-        name: Androminion ${{ github.ref_name }}
+        name: Cherry Realms ${{ github.ref_name }}
         body: Todo
         artifactErrorsFailBuild: true
-        artifacts: Androminion*.apk
+        artifacts: CherryRealms*.apk

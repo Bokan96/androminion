@@ -100,7 +100,7 @@
 	    * Android 4.xでのクラッシュを修正しました。 <br>
 	    * 堀の挙動をより直感的にしました。 <br>
 		* ほかにも多くのバグ修正および強化。 <br> <br>
-		自由に王国カードを選びたい? <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a> から直接 Androminion を起動できます!
+		自由に王国カードを選びたい? <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a> から直接このアプリを起動できます!
 	    <h3>Version 2.0</h3>
 		 長い時間が掛かりましたが、我々は今回のアップデートが待った価値があるものであることを願います! 多くの変更全てをここに書くことはできませんが、主要なものは以下になります。:<br/><br/>
 		<b><font color="lime">* もっと多くの拡張!</font></b>  錬金術、繁栄、収穫祭、異郷のカードの大部分が使用可能です。<br/>
@@ -108,18 +108,20 @@
 		<b><font color="lime">* もっと多くのAIオプション!</font></b>  新しいAI、Chuck、Mary、Sarahが登場します。<br/>
 		<b><font color="lime">* もっと多くのバグ修正!</font></b>  多分もっと多くのバグも。<br/>
 		* 同じおいしさ!<br/>
-		<br/><font color="lime">Androminionは現在オープンソースです!</font>  今回のアップデートは、多くの貢献者の助けを借りずには不可能だったでしょう; ぜひクレジットタブを見てください。  あなたも参加できます!  バグレポートの投稿、機能のリクエスト、翻訳などなど <br/><a href="http://androminion.googlecode.com">http://androminion.googlecode.com</a><br/><br/> 
+		<br/><font color="lime">このアプリは現在オープンソースです!</font>  今回のアップデートは、多くの貢献者の助けを借りずには不可能だったでしょう; ぜひクレジットタブを見てください。<br/><br/> 
 	]]>	</string>
     <string name="contrib_menu">クレジット </string>
     <string name="contrib_title">貢献者: </string>
     <string name="cocreator">最新のAndroidへの対応：Bojan Bozovic（2026年）</string>
     <string name="ai_menu">AIについて</string>
     <string name="ai_code_title">コード</string>
-    <string name="ai_code">元のゲームは、Ankur Mehtaとクレジットに記載の貢献者によって、人の手で書かれました。2026年からは、バグ修正と新機能にAIを使用しています。</string>
+    <string name="ai_code">元のゲームは人の手で書かれました。貢献者はクレジットに記載されています。2026年からは、バグ修正と新機能にAIを使用しています。</string>
     <string name="ai_design_title">デザインとテスト</string>
     <string name="ai_design">画面のデザインとアプリのテストにAIを使用しました。</string>
     <string name="ai_art_title">イラスト</string>
     <string name="ai_art">カードの絵はドミニオンのオリジナルイラストです。イラストと商標「Dominion」はRio Grande Gamesに帰属します。</string>
+    <string name="ai_sound_title">音楽と効果音</string>
+    <string name="ai_sound">音楽と効果音はすべて人の手で作られました。出典はクレジットに記載されています。</string>
     <string name="ai_translations_title">翻訳</string>
     <string name="ai_translations">一部の翻訳にAIを使用しました。今後のアップデートで人による翻訳に置き換えます。</string>
     <string name="store_note">Rio Grande Gamesの要請により、このアプリを公開のアプリストアで配布しないでください。</string>
@@ -183,7 +185,7 @@
     <string name="guide_turn">1ターンに、アクション\u00A0{action}を1枚使い、その後カードを1枚買えます\u00A0{buy}。上の2つのアイコンは残りの回数です。</string>
     <string name="guide_treasures">銅貨などの財宝はあなたのお金です。このボタンですべて使います。</string>
     <string name="guide_hold">この10枚のカードはゲームごとに変わります。カードを長押しすると、大きく表示して効果を読めます。</string>
-    <string name="guide_buy">カードのコインは値段です。買えるカードをタップし、次に「購入」ボタンを押します。最初は銀貨がおすすめです。</string>
+    <string name="guide_buy">カードのコインは値段、右の数字は山札に残っている枚数です。買えるカードをタップし、次に「購入」ボタンを押します。最初は銀貨がおすすめです。</string>
     <string name="guide_discard">買ったカードや使ったカードは捨て札になります。山札がなくなると、捨て札を混ぜて新しい山札にします。新しいカードもすぐに引けます。\nここで自分の全カードを見られます。</string>
     <string name="guide_players">プレイヤーごとに1行：直前の行動、得点、カードの枚数です。行をタップすると、そのプレイヤーの全カードを見られます。</string>
     <string name="guide_actions">アクションカードが手札にあります。タップしてから「プレイ」ボタンを押します。1ターンに1枚使えますが、追加で使えるようになるカードもあります。</string>

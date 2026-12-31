@@ -1,5 +1,5 @@
 <#
-Cherry Realms (Androminion) developer launcher (Windows, command line only).
+Cherry Realms developer launcher (Windows, command line only).
 
   .\dev.ps1 build                        Build the debug APK
   .\dev.ps1 release <version>            Build the signed release APK, e.g. .\dev.ps1 release 11.0b

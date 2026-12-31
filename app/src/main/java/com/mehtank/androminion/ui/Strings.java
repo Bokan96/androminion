@@ -74,7 +74,7 @@ import com.vdom.core.Type;
 
 public class Strings {
 
-    private static final String TAG = "Androminion.Strings";
+    private static final String TAG = "Strings";
 
     static HashMap<Card, String> nameCache = new HashMap<Card, String>();
     static HashMap<Card, String> descriptionCache = new HashMap<Card, String>();
@@ -382,7 +382,7 @@ public class Strings {
      * Given an Event object, return the string that should be shown in the game log.  We look into
      * the GameEvent stored inside the Event object to decide what that string should be (GameEvent
      * is how the Game talks to RemotePlayer, while Event is how RemotePlayer talks to
-     * Androminion).
+     * the app).
      *
      * @param event The event object that we're generating status text from.
      * @param extras Some extra objects that contain things we need to render the status text.

@@ -1,5 +1,5 @@
 /**
- * The invitation to a network game: https://<relay>/join/SUN. On a phone with Androminion, the link opens the app, which
+ * The invitation to a network game: https://<relay>/join/SUN. On a phone with Cherry Realms, the link opens the app, which
  * joins the game with the code (InviteActivity). For that, Android asks for /.well-known/assetlinks.json, which says that
  * the app may open this address's links. Everywhere else, and in browsers inside other apps, the link shows this page.
  *

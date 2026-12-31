@@ -2,9 +2,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- International strings, no translation needed -->
-    <string name="copyright" translatable="false">Androminion ©2010–2013 by Ankur Mehta and the contributors\nhttps://github.com/mehtank/androminion</string>
+    <string name="copyright" translatable="false"><a href="https://github.com/mehtank/androminion">Original code</a> ©2010–2013 by Ankur Mehta and the contributors</string>
     <string name="dom_copyright" translatable="false">\nDominion card game ©2008–2020 by Rio Grande Games.</string>
     <string name="contributors" translatable="false">\nAnkur Mehta
+        \nBojan Bozovic
         \nTodd Barlow
         \nMartin Binder
 		\nDrew Chamberlain

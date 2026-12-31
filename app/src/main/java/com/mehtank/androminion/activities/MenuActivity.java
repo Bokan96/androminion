@@ -69,14 +69,14 @@ OnStartGameListener {
         PreferenceManager.setDefaultValues(this, R.xml.settings, false);
         appearance = ThemeSetter.getAppearance(this);
 
-        // Fix so Androminion doesn't crash when updating
+        // Fix so the app doesn't crash when updating
         SharedPreferences pref = PreferenceManager
                 .getDefaultSharedPreferences(this);
         Log.d(TAG,
               "Theme is set to "
               + pref.getString("theme", "androminion-dark"));
         if (pref.getString("theme", getString(R.string.pref_theme_default)).equals("androminion")) {
-            // Settings from previous Androminion version exist
+            // Settings from a previous version exist
             Log.d(TAG, "Resetting theme setting to default value");
             Editor editor = pref.edit();
             editor.remove("theme");

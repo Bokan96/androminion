@@ -46,8 +46,11 @@
     <string name="whatsnew_title">Šta je novo: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Verzija 13.2b</h3>
+		* Cena i broj karata su bliže uglovima gomile i manje zaklanjaju sliku <br>
+		* „Kako se igra“ objašnjava broj dole desno na gomili <br>
 		<h3>Verzija 13.1b</h3>
-		* Androminion se sada zove Cherry Realms i ima novu ikonicu. Vaše partije, statistika i podešavanja ostaju <br>
+		* Novi logo i ikonica <br>
 		* Osnovna Blaga i Pobedonosne karte na tabli prikazuju svoje novčiće i bodove. Možete to isključiti pod Podešavanja, Izgled <br>
 		* Na stranici „Karte“ sve karte su sada na srpskom <br>
 		* Novo pod „O aplikaciji“: za šta je korišćen AI <br>
@@ -85,7 +88,7 @@
 		* Igrači pre igre: prevucite ih u redosled koji želite, a nasumični igrači se lakše podešavaju <br>
 		* Igre po izboru: na kartama je simbol njihove ekspanzije <br>
 		* Podešavanja, Izgled, Detalji karte: karta za probu i slike karata sa prevedenim tekstom <br>
-		* Od Androida 12 ažuriranja se instaliraju bez pitanja kada Androminion ima dozvolu za instaliranje <br>
+		* Od Androida 12 ažuriranja se instaliraju bez pitanja kada aplikacija ima dozvolu za instaliranje <br>
 		<h3>Verzija 12.3b</h3>
 		* Muzika se menja kada igra počne i kada se posle nje vratite u glavni meni, a tiša je dok se prikazuju rezultati <br>
 		<h3>Verzija 12.2b</h3>
@@ -210,11 +213,13 @@
     <string name="cocreator">Adaptacija za savremeni Android: Bojan Bozovic (2026).</string>
     <string name="ai_menu">Napomena o AI</string>
     <string name="ai_code_title">Kod</string>
-    <string name="ai_code">Originalnu igru su napisali ljudi: Ankur Mehta i saradnici navedeni u Zaslugama. Od 2026. godine AI se koristi za ispravke grešaka i nove funkcije.</string>
+    <string name="ai_code">Originalnu igru su napisali ljudi. Saradnici su navedeni u Zaslugama. Od 2026. godine AI se koristi za ispravke grešaka i nove funkcije.</string>
     <string name="ai_design_title">Dizajn i testiranje</string>
     <string name="ai_design">AI je korišćen za dizajn interfejsa i testiranje aplikacije.</string>
     <string name="ai_art_title">Ilustracije</string>
     <string name="ai_art">Slike na kartama su originalne ilustracije igre Dominion. Ilustracije i zaštitni znak Dominion pripadaju izdavaču Rio Grande Games.</string>
+    <string name="ai_sound_title">Muzika i zvuci</string>
+    <string name="ai_sound">Svu muziku i sve zvučne efekte napravili su ljudi. Izvori su navedeni u Zaslugama.</string>
     <string name="ai_translations_title">Prevodi</string>
     <string name="ai_translations">AI je korišćen za delove nekih prevoda. U budućim ažuriranjima zameniće ih prevodi koje rade ljudi.</string>
     <string name="store_note">Na zahtev izdavača Rio Grande Games, ne objavljujte ovu aplikaciju ni u jednoj javnoj prodavnici aplikacija.</string>
@@ -288,7 +293,7 @@
     <string name="guide_turn">U potezu možete da odigrate jednu Akciju\u00A0{action}, a zatim da kupite\u00A0{buy} jednu kartu. Dve ikonice na vrhu pokazuju koliko vam je još ostalo.</string>
     <string name="guide_treasures">Blaga, kao što je Bakrenjak, vaš su novac. Ovo dugme ih sva odigra.</string>
     <string name="guide_hold">Ovih deset karata je drugačije u svakoj igri. Zadržite prst na karti da je vidite uvećanu i pročitate šta radi.</string>
-    <string name="guide_buy">Novčić na karti je njena cena. Dodirnite kartu za koju imate dovoljno, pa dugme Kupi. Srebrnjak je dobar početak.</string>
+    <string name="guide_buy">Novčić na karti je njena cena, a broj desno pokazuje koliko je karata ostalo na gomili. Dodirnite kartu za koju imate dovoljno, pa dugme Kupi. Srebrnjak je dobar početak.</string>
     <string name="guide_discard">Karte koje kupite i odigrate idu među odbačene. Kad se špil potroši, one se promešaju i postaju vaš špil, pa ćete nove karte uskoro izvući.\nOvde vidite sve svoje karte.</string>
     <string name="guide_players">Po jedan red za svakog igrača: šta je upravo uradio, njegovi bodovi i broj karata. Dodirnite red da vidite sve karte tog igrača.</string>
     <string name="guide_actions">Sada imate akcijsku kartu. Dodirnite je, pa dugme Odigraj. U potezu možete da odigrate jednu, ali neke Akcije dozvoljavaju još.</string>
@@ -414,7 +419,7 @@
 	<![CDATA[
 		<h3>Ukratko</h3>
 <p>Dominion je igra gradnje špila. Igrači počinju sa špilom jednostavnih karata i takmiče se ko će na kraju imati najviše pobedonosnih bodova. Do njih se obično stiže kupovinom boljih karata i izbacivanjem nepotrebnih.</p>
-<p>Svaka partija ima <b>ponudu</b>: najmanje po 3 gomile osnovnih karata Blaga i Pobedonosnih karata i Kletve. Tu je i 10 gomila karata Kraljevstva, koje su u svakoj partiji drugačije i imaju posebna dejstva. U svakom potezu možete da kupujete ili na drugi način uzimate karte iz ponude.</p>
+<p>Svaka partija ima <b>ponudu</b>: najmanje po 3 gomile osnovnih karata Blaga i Pobedonosnih karata i Kletve. Tu je i 10 gomila karata Kraljevstva, koje su u svakoj partiji drugačije i imaju posebna dejstva. U svakom potezu možete da kupujete ili na drugi način uzimate karte iz ponude. Novčić dole levo na gomili je cena njene karte, a broj dole desno pokazuje koliko je karata ostalo na gomili.</p>
 <p>Uzete karte idu na vašu gomilu odbačenih karata. Kada se špil isprazni, a treba vam karta iz njega, odbačene karte se mešaju i postaju novi špil. Tako nove karte stižu u vaš špil.</p>
 <h3>Tok igre</h3>
 <p>Svaki igrač obično počinje sa 7 Bakrenjaka i 3 Imanja, meša ih i vuče 5 karata u ruku. Ko igra prvi, određuje se nasumično.</p>

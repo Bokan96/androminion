@@ -22,7 +22,7 @@
 	<string name="guide_turn">In een beurt kun je één Actie\u00A0{action} spelen en daarna één kaart kopen\u00A0{buy}. De twee iconen bovenaan tonen hoeveel je er nog hebt.</string>
 	<string name="guide_treasures">Geldkaarten zoals Koper zijn je geld. Deze knop speelt ze allemaal.</string>
 	<string name="guide_hold">Deze tien kaarten zijn in elk spel anders. Houd een kaart ingedrukt om hem groot te zien en te lezen wat hij doet.</string>
-	<string name="guide_buy">De munt op een kaart is de prijs. Tik op een kaart die je kunt betalen en dan op de knop Koop. Zilver is een goed begin.</string>
+	<string name="guide_buy">De munt op een kaart is de prijs, en het getal rechts laat zien hoeveel kaarten er nog in de stapel zitten. Tik op een kaart die je kunt betalen en dan op de knop Koop. Zilver is een goed begin.</string>
 	<string name="guide_discard">Wat je koopt en speelt, gaat naar je aflegstapel. Als je trekstapel op is, wordt die geschud en is dat je nieuwe trekstapel. Zo trek je je nieuwe kaarten snel.\nHier zie je al je kaarten.</string>
 	<string name="guide_players">Eén rij per speler: wat die net deed, de punten en het aantal kaarten. Tik op een rij om alle kaarten van die speler te zien.</string>
 	<string name="guide_actions">Je hebt nu een Actiekaart. Tik erop en dan op de knop Speel. Je mag er één per beurt spelen, maar met sommige Acties mag je er meer spelen.</string>
@@ -175,7 +175,7 @@
 	    * Fix crashes op Android 4.x <br>
 	    * Meer intuïtief Slotgracht gedrag <br>
 		* Vele andere bugfixes en verbeteringen <br> <br>
-		Wil je een gemakkelijkere manier om je koninkrijkkaarten te kiezen?  Je kan nu Androminion direct vanuit <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a> starten!
+		Wil je een gemakkelijkere manier om je koninkrijkkaarten te kiezen?  Je kan de app nu direct vanuit <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a> starten!
 	    <h3>Versie 2.0</h3>
 		Het heeft een tijd geduurd, maar we hopen dat deze update het wachten waard was!  Er zijn zoveel veranderingen dat we ze niet allemaal hier kunnen opsommen, maar hieronder wat highlights:<br/><br/>
 		<b><font color="lime">* Meer uitbreidingen!</font></b>  De meesten van de Alchemistenkaarten, Welvaart, Overvloed, en Het Achterland zijn nu beschikbaar.<br/>
@@ -183,18 +183,20 @@
 		<b><font color="lime">* Meer AI opties!</font></b>  Introduceert AI Chuck, Mary, en Sarah.<br/>
 		<b><font color="lime">* Meer bugfixes!</font></b>  Waarschijnlijk ook meer bugs.<br/>
 		* Hetzelfde goede gevoel!<br/>
-		<br/><font color="lime">Androminion is nu open source!</font>  Deze update was niet mogelijk geweest zonder de inbreng van de bijdragers; Bekijk alsjeblieft de credits tab. Jij kan ook helpen!  Registreer bug reports, feature requests, vertalingen, en meer op <br/><a href="http://androminion.googlecode.com">http://androminion.googlecode.com</a><br/><br/> 
+		<br/><font color="lime">De app is nu open source!</font>  Deze update was niet mogelijk geweest zonder de inbreng van de bijdragers; Bekijk alsjeblieft de credits tab.<br/><br/> 
 	]]>	</string>
 	<string name="contrib_menu">Credits </string>
 	<string name="contrib_title">Bijgedragen door: </string>
 	<string name="cocreator">Aangepast voor modern Android door Bojan Bozovic (2026).</string>
 	<string name="ai_menu">AI-melding</string>
 	<string name="ai_code_title">Code</string>
-	<string name="ai_code">Het oorspronkelijke spel is geschreven door mensen: Ankur Mehta en de bijdragers die in de credits staan. Sinds 2026 wordt AI gebruikt voor bugfixes en nieuwe functies.</string>
+	<string name="ai_code">Het oorspronkelijke spel is geschreven door mensen. De bijdragers staan in de credits. Sinds 2026 wordt AI gebruikt voor bugfixes en nieuwe functies.</string>
 	<string name="ai_design_title">Ontwerp en tests</string>
 	<string name="ai_design">AI is gebruikt om de interface te ontwerpen en de app te testen.</string>
 	<string name="ai_art_title">Illustraties</string>
 	<string name="ai_art">De afbeeldingen op de kaarten zijn de originele illustraties van Dominion. De illustraties en het merk Dominion zijn van Rio Grande Games.</string>
+	<string name="ai_sound_title">Muziek en geluiden</string>
+	<string name="ai_sound">Alle muziek en geluidseffecten zijn door mensen gemaakt. De bronnen staan in de credits.</string>
 	<string name="ai_translations_title">Vertalingen</string>
 	<string name="ai_translations">AI is gebruikt voor delen van sommige vertalingen. In toekomstige updates worden die vervangen door vertalingen van mensen.</string>
 	<string name="store_note">Op verzoek van Rio Grande Games: publiceer deze app niet in een openbare app-store.</string>

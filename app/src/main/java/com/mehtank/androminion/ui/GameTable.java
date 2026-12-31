@@ -805,6 +805,7 @@ public class GameTable extends LinearLayout implements OnItemClickListener, OnIt
                         continue;
                     boolean isSilver = tile.getCard().originalSafeName.equals(Cards.silver.getSafeName()); // the tip recommends it
                     first.add(isSilver ? 0 : first.size(), tile.getCostView());
+                    second.add(isSilver ? 0 : second.size(), tile.getCountView());
                 }
             }
             break;

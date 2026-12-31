@@ -100,7 +100,7 @@
 		* Crash auf Android 4.x behoben <br>
 		* Intuitiveres Verhalten des Burggrabens <br>
 		* Viele weitere Korrekturen und Erweiterung <br>
-		Du möchtest mehr Möglichkeiten Karten auszuwählen? Du kannst nun Androminion direkt aus <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a> starten!
+		Du möchtest mehr Möglichkeiten Karten auszuwählen? Du kannst die App nun direkt aus <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a> starten!
 		<h3>Version 2.0</h3>
 		Es hat eine längere Weile gedauert aber wir hoffen diese Aktualiserung war das Warten wert!  Es gab so viele Änderungen, dass wir sie hier nicht alle auflisten können. Trotzdem sind hier die bedeutendsten:<br/><br/>
 		* Mehr Erweiterungen! Fast alle Karten aus Alchemie, Blütezeit, Reiche Ernte und Hinterland sind jetzt verfügbar.<br/>
@@ -108,7 +108,7 @@
 		* Mehr KI-Optionen! Neue KIs Chuck, Mary, und Sarah.<br/>
 		* Mehr Bugfixes! Und neue Fehler - eventuell.<br/>
 		* Same great taste!<br/>
-		<br/>Androminion ist nun Open Source! Diese Update wäre ohne die Hilfe einiger Mitwirkender nicht möglich gewesen; siehe Credits-Tab. Auch du kannst helfen! Schreibe Bugreports, Featurerequests, Übersetzungen und mehr unter<br/><a href="http://androminion.googlecode.com">http://androminion.googlecode.com</a><br/><br/> 
+		<br/>Die App ist nun Open Source! Diese Update wäre ohne die Hilfe einiger Mitwirkender nicht möglich gewesen; siehe Credits-Tab.<br/><br/> 
 		]]>
 	</string>
 	<string name="contrib_menu">Credits </string>
@@ -116,11 +116,13 @@
 	<string name="cocreator">Anpassung an modernes Android: Bojan Bozovic (2026).</string>
 	<string name="ai_menu">KI-Hinweis</string>
 	<string name="ai_code_title">Code</string>
-	<string name="ai_code">Das ursprüngliche Spiel wurde von Menschen geschrieben: Ankur Mehta und den in den Credits genannten Mitwirkenden. Seit 2026 wird KI für Fehlerbehebungen und neue Funktionen eingesetzt.</string>
+	<string name="ai_code">Das ursprüngliche Spiel wurde von Menschen geschrieben. Die Mitwirkenden stehen in den Credits. Seit 2026 wird KI für Fehlerbehebungen und neue Funktionen eingesetzt.</string>
 	<string name="ai_design_title">Design und Tests</string>
 	<string name="ai_design">KI wurde für die Gestaltung der Oberfläche und zum Testen der App eingesetzt.</string>
 	<string name="ai_art_title">Bilder</string>
 	<string name="ai_art">Die Bilder auf den Karten sind die Originalillustrationen von Dominion. Die Bilder und die Marke Dominion gehören Rio Grande Games.</string>
+	<string name="ai_sound_title">Musik und Töne</string>
+	<string name="ai_sound">Alle Musikstücke und Soundeffekte wurden von Menschen gemacht. Die Quellen stehen in den Credits.</string>
 	<string name="ai_translations_title">Übersetzungen</string>
 	<string name="ai_translations">Teile einiger Übersetzungen wurden mit KI erstellt. Sie werden in künftigen Updates durch Übersetzungen von Menschen ersetzt.</string>
 	<string name="store_note">Auf Wunsch von Rio Grande Games bitte diese App in keinem öffentlichen App-Store veröffentlichen.</string>
@@ -192,7 +194,7 @@
 	<string name="guide_turn">In einem Zug kannst du eine Aktion\u00A0{action} spielen und dann eine Karte kaufen\u00A0{buy}. Die beiden Symbole oben zeigen, wie viele du noch hast.</string>
 	<string name="guide_treasures">Geldkarten wie Kupfer sind dein Geld. Diese Taste spielt alle aus.</string>
 	<string name="guide_hold">Diese zehn Karten sind in jedem Spiel andere. Halte eine Karte gedrückt, um sie groß zu sehen und ihren Text zu lesen.</string>
-	<string name="guide_buy">Die Münze auf einer Karte ist ihr Preis. Tippe auf eine Karte, die du dir leisten kannst, und dann auf Kaufen. Silber ist ein guter Anfang.</string>
+	<string name="guide_buy">Die Münze auf einer Karte ist ihr Preis, und die Zahl rechts zeigt, wie viele Karten noch im Stapel sind. Tippe auf eine Karte, die du dir leisten kannst, und dann auf Kaufen. Silber ist ein guter Anfang.</string>
 	<string name="guide_discard">Was du kaufst und spielst, kommt auf deinen Ablagestapel. Ist dein Nachziehstapel leer, wird er gemischt und zum neuen Nachziehstapel. So ziehst du deine neuen Karten bald.\nHier siehst du alle deine Karten.</string>
 	<string name="guide_players">Eine Zeile für jeden Spieler: was gerade passiert ist, die Punkte und die Anzahl der Karten. Tippe auf eine Zeile, um alle Karten dieses Spielers zu sehen.</string>
 	<string name="guide_actions">Du hast jetzt eine Aktionskarte. Tippe sie an und dann auf Spielen. Pro Zug darfst du eine spielen, aber manche Aktionen erlauben dir weitere.</string>

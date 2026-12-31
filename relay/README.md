@@ -1,4 +1,4 @@
-# Androminion relay
+# Cherry Realms relay
 
 Network games between phones on different networks go through this relay. The game runs on the host's phone; the relay only passes each game's frames on between the host and its guests, without reading them. On the same Wi-Fi, phones connect directly and don't use the relay.
 

@@ -104,7 +104,7 @@
 	    * Arreglar fallos en Android 4.x <br>
 	    * Funcionamiento más intuitivo de Foso <br>
 		* Mucho más arreglos y mejorías <br> <br>
-		¿Quieres más habilidad de eligir tus propias cartas de reino? ¡Ahora puedes iniciar Androminion directamente de <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a>!
+		¿Quieres más habilidad de eligir tus propias cartas de reino? ¡Ahora puedes iniciar la aplicación directamente de <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a>!
 	    <h3>Versión 2.0</h3>
 		Ha side mucho tiempo en llegar, pero ¡esperamos que esta actualización valdrá la pena esperar!  Hay tantos cambios que no podemos nombrarlos todos aquí, pero abajo hay alguos de los importantes:<br/><br/>
 		<b><font color="lime">* ¡Más expansiones!</font></b>  La mayoría de las cartas de Alquimia, Prosperidad, Cornucopia y Comarcas ya están disponibles.<br/>
@@ -112,7 +112,7 @@
 		<b><font color="lime">* ¡Más jugadores de IA!</font></b>  Presentando nuevos IAs Chuck, Mary y Sarah.<br/>
 		<b><font color="lime">* ¡Más arreglos!</font></b>  También, más errores (probablemente).<br/>
 		* ¡El mismo gran sabor!<br/>
-		<br/><font color="lime">¡Androminion ya es código abierto!</font>  Esta actualización no habría sido posible sin la ayuda de ciertos colaboradores; que los mires en la pestaña de créditos.  ¡Tú también puedes aydar! Envia informes de errores, solicitudes de función, traducciones y más a <br/><a href="http://github.com/mehtank/androminion">http://github.com/mehtank/androminion</a><br/><br/>
+		<br/><font color="lime">¡La aplicación ya es código abierto!</font>  Esta actualización no habría sido posible sin la ayuda de ciertos colaboradores; que los mires en la pestaña de créditos.<br/><br/>
 	]]>
     </string>
     <string name="contrib_menu">Creditos </string>
@@ -120,11 +120,13 @@
     <string name="cocreator">Adaptación para Android moderno: Bojan Bozovic (2026).</string>
     <string name="ai_menu">Aviso sobre IA</string>
     <string name="ai_code_title">Código</string>
-    <string name="ai_code">El juego original fue escrito por personas: Ankur Mehta y los colaboradores que aparecen en los créditos. Desde 2026 se usa IA para corregir errores y añadir funciones.</string>
+    <string name="ai_code">El juego original fue escrito por personas. Los colaboradores aparecen en los créditos. Desde 2026 se usa IA para corregir errores y añadir funciones.</string>
     <string name="ai_design_title">Diseño y pruebas</string>
     <string name="ai_design">Se usó IA para diseñar la interfaz y probar la aplicación.</string>
     <string name="ai_art_title">Ilustraciones</string>
     <string name="ai_art">Las imágenes de las cartas son las ilustraciones originales de Dominion. Las ilustraciones y la marca Dominion pertenecen a Rio Grande Games.</string>
+    <string name="ai_sound_title">Música y sonidos</string>
+    <string name="ai_sound">Toda la música y todos los efectos de sonido fueron creados por personas. Las fuentes aparecen en los créditos.</string>
     <string name="ai_translations_title">Traducciones</string>
     <string name="ai_translations">Se usó IA en partes de algunas traducciones. En futuras actualizaciones se sustituirán por traducciones hechas por personas.</string>
     <string name="store_note">A petición de Rio Grande Games, no publiques esta aplicación en ninguna tienda de aplicaciones pública.</string>
@@ -198,7 +200,7 @@
     <string name="guide_turn">En un turno puedes jugar una Acción\u00A0{action} y luego comprar\u00A0{buy} una carta. Los dos iconos de arriba muestran cuántas te quedan.</string>
     <string name="guide_treasures">Los Tesoros, como el Cobre, son tu dinero. Este botón los juega todos.</string>
     <string name="guide_hold">Estas diez cartas son distintas en cada partida. Mantén pulsada una carta para verla en grande y leer lo que hace.</string>
-    <string name="guide_buy">La moneda de una carta es su precio. Toca una carta que puedas pagar y luego el botón Comprar. La Plata es un buen comienzo.</string>
+    <string name="guide_buy">La moneda de una carta es su precio, y el número de la derecha indica cuántas cartas quedan en el montón. Toca una carta que puedas pagar y luego el botón Comprar. La Plata es un buen comienzo.</string>
     <string name="guide_discard">Lo que compras y juegas va a tu pila de descartes. Cuando se acaba tu mazo, esa pila se baraja y pasa a ser tu mazo. Así robarás pronto tus cartas nuevas.\nAquí ves todas tus cartas.</string>
     <string name="guide_players">Una fila por jugador: lo que acaba de hacer, sus puntos y cuántas cartas tiene. Toca una fila para ver todas las cartas de ese jugador.</string>
     <string name="guide_actions">Ahora tienes una carta de Acción. Tócala y luego el botón Jugar. Puedes jugar una por turno, pero algunas Acciones te permiten jugar más.</string>
@@ -323,7 +325,7 @@
 <![CDATA[
 		<h3>Objectivo</h3>
 <p>Dominion es un juego de construcción de mazos donde los jugadores comienzan con un mazo de cartas simples y compiten para tener la mayor cantidad de PV (puntos de victoria) cuando termina el juego, generalmente comprando mejores cartas y eliminando cartas innecesarias de su mazo.</p>
-<p>Cada juego tiene un <b>Suministro</b> que consta de al menos las 3 montones de las cartas de Tesoro y de Victoria básicas y las de Maldicion. También hay 10 montones de cartas del Reino diferentes en el Suministro; estos son diferentes en cada juego. Cada uno tiene habilidades únicas que cambian el juego. Puedes comprar o ganar cartas del Suministro cada turno usando las cartas que juegas.</p>
+<p>Cada juego tiene un <b>Suministro</b> que consta de al menos las 3 montones de las cartas de Tesoro y de Victoria básicas y las de Maldicion. También hay 10 montones de cartas del Reino diferentes en el Suministro; estos son diferentes en cada juego. Cada uno tiene habilidades únicas que cambian el juego. Puedes comprar o ganar cartas del Suministro cada turno usando las cartas que juegas. La moneda de abajo a la izquierda de un montón es lo que cuesta su carta, y el número de abajo a la derecha indica cuántas cartas quedan en el montón.</p>
 <p>Las cartas ganadas se agregan a tu pila de descartes. Tu pila de descartes se baraja en tu mazo (pila de robo) cuando está gastado y necesitas cartas de ella. Esto alterna tus nuevas cartas en tu mazo para expandirla.</p>
 <h3>Jugando</h3>
 <p>Cada jugador generalmente comienza con 7 cartas de Cobre y 3 de Finca y las baraja en su mazo y roba 5 cartas de él a su mano para comenzar. Un jugador aleatorio toma el primer turno.</p>

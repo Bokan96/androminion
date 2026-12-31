@@ -289,7 +289,7 @@ public class Comms {
 
         private void debug(String s) {
             s = host + ":" + port + " -- " + s;
-            // System.err.println (":: Androminion :: " + s);
+            // System.err.println (":: Comms :: " + s);
             if (DEBUGGING)
                 parent.debug(s);
         }

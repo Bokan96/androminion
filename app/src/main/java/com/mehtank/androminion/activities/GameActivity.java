@@ -823,7 +823,7 @@ public class GameActivity extends AppActivity implements EventHandler {
 	@Override
 	public void debug(String s) {
 		if (DEBUGGING)
-			Log.d("Androminion", s);
+			Log.d("CherryRealms", s);
 	}
 
 	/** Something the player has done, from the table. It goes to the person who has the device. */

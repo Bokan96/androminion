@@ -1,5 +1,16 @@
 # Changelog
 
+## 13.2b (not released yet)
+
+### Added
+- **How to Play** says what the coin and the number at the bottom of a pile are: the cost, and how many cards are left. The buying tip of the first game says it too, and points at both.
+- **AI disclaimer:** a section about music and sound effects, which were all made by people.
+
+### Changed
+- **Piles in the Images card style:** the cost and the number of cards are closer to the corners, so that more of the picture can be seen.
+- **Credits:** Bojan Bozovic is listed below Ankur Mehta. The AI disclaimer refers to Credits instead of giving names.
+- The app's old name is gone from the app's texts and from the documentation. The package name, the scheme of the invitation links, the network service and the relay's address still have it: without them, the app couldn't be updated, and older versions couldn't join a game.
+
 ## 13.1b (2026-12-31)
 
 ### Added
@@ -7,10 +18,9 @@
 - **AI disclaimer**, a new tab in About: which parts of the app were made by people and which with AI (`AiFragment`).
 
 ### Changed
-- **New name:** the app is called Cherry Realms, in all languages, in invitations and in the names of the APK files. The package name, the address of invitation links and the saved data stay the same, so that it installs as an update of Androminion.
 - **Glossary in other languages than English:** the cards have their name, rules and types in that language, in the list and when you open one. Until now, that was only one of the choices for the card details, and the list had English cards with the translated name below. Making a card for the list takes about a third of the time that it took before (`TranslatedCard.getSmall()`).
 - **New logo and icon:** the shield has two cherries with a gold edge instead of the D. The launcher icon is made from the same drawing (`logo_shield.xml`), on a dark background.
-- **Credits** begin with Ankur Mehta. The copyright notice of the original Androminion moved there from the About page.
+- **Credits** begin with Ankur Mehta. The copyright notice of the original app moved there from the About page.
 
 ### Fixed
 - **Astrolabe** didn't say that it also gives a coin and a Buy at the start of your next turn. The rules text only had that for Actions (`Strings.getRules()`).
@@ -96,7 +106,7 @@ Sounds are heard at once and there are more of them, a table on the whole screen
 - **Undo** is the first entry of the ⋮ menu instead of a button in the top bar.
 - **Players:** "Choose players" and "Random players" are two buttons at the top. For random players you choose the numbers of players that are allowed, instead of a probability for each number. "Person (local)" and "Person (online)" are "Local" and "Online", without a second line below the name, and new persons are called "Player 2" and so on until you rename them.
 - **Custom games:** Events, Landmarks and the like are wide tiles in the middle below the ten kingdom cards. The note that the chosen expansions have none is gone.
-- **Updates** install without a question from Android 12 on, once Androminion may install apps (`Updates.installQuietly()`). A notification tells you when the new version is ready. The update to this version still asks, because the old version installs it.
+- **Updates** install without a question from Android 12 on, once the app may install them (`Updates.installQuietly()`). A notification tells you when the new version is ready. The update to this version still asks, because the old version installs it.
 - **Lists of cards:** with "All cards", the cards of a group land on their pile and only then disappear, in 0.3 seconds. They flew to the pile's old place before.
 - **Shuffling** isn't heard when the game starts and during your first turn.
 - **Settings, Appearance:** "Images" is the first card style, and the table "Random for each game" is called "Random".
@@ -231,7 +241,7 @@ Buttons with the frame of a card, presets for the second editions of Seaside and
 - **Undo** is also a button on the table, left of the deck icon. It shows only when there is something to take back, and not in online games. If the bar is too narrow, Undo stays in the menu.
 - **Play again** in an opened game of the History starts a new game with the same kingdom cards.
 - **"It's your turn":** when an online game waits for you and another app is in front, a notification says so, and a tap on it opens the table. Guests now have a small permanent notification during an online game, as the host already had, because Android soon stops apps in the background (`server/GameNotifications.java`, `server/GuestService.java`).
-- **A link for the invitation:** Share in the lobby sends a link with the code in it. A tap opens Androminion and joins the game, or shows the code if the app isn't installed. The relay has a small page for it (`relay/src/invite.ts`), and its address stays out of the repository.
+- **A link for the invitation:** Share in the lobby sends a link with the code in it. A tap opens the app and joins the game, or shows the code if it isn't installed. The relay has a small page for it (`relay/src/invite.ts`), and its address stays out of the repository.
 - **Tips during the first game:** a new installation asks "Do you know Dominion?", and if not, eight short tips come during the game, each once and next to the place it is about. The table stays usable while a tip shows (`ui/GuideTips.java`, `ui/TipView.java`).
 - **How to Play** is a page with sections instead of one long window. It opens from the "?" in the main menu and from the menu of a game, and has a switch for the tips.
 - **Error reports:** after a crash, the next start offers to share a report with the error, the version of the app and the model of the phone. Nothing is sent by itself (`util/ErrorReport.java`).

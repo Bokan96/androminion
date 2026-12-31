@@ -13,9 +13,9 @@ import com.vdom.comms.Event.EType;
 import com.vdom.comms.Event.EventObject;
 import com.vdom.comms.EventHandler;
 
-// TODO(matt): On second thought, it looks like this might be fine staying in the androminion code.
+// TODO(matt): On second thought, it looks like this might be fine staying in the app's code.
 // It looks like you don't need this to have a RemotePlayer talk to the Game; the point of this is
-// to hook together the Androminion client to the Game code.
+// to hook together the app to the Game code.
 
 public class VDomServer implements EventHandler {
     private static final String TAG = "VDomServer";

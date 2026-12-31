@@ -46,8 +46,11 @@
     <string name="whatsnew_title">What\'s new: </string>
     <string name="whatsnew_fork">
 <![CDATA[
+		<h3>Version 13.2b</h3>
+		* The cost and the number of cards of a pile are closer to its corners and cover less of the picture <br>
+		* How to Play explains the number at the bottom right of a pile <br>
 		<h3>Version 13.1b</h3>
-		* Androminion is now called Cherry Realms and has a new icon. Your games, statistics and settings stay <br>
+		* New logo and icon <br>
 		* The basic Treasures and Victory cards on the board show their coins and points. You can turn it off in Settings, Appearance <br>
 		* If the app isn\'t in English, the Glossary shows the cards in your language <br>
 		* New in About: what AI was used for <br>
@@ -85,7 +88,7 @@
 		* Players before a game: drag them into the order you want, and random players are easier to set up <br>
 		* Custom games: the cards show the symbol of their expansion <br>
 		* Settings, Appearance, Card details: a card to try them with; in other languages than English, also card images with translated texts <br>
-		* From Android 12 on, updates install without a question once Androminion may install apps <br>
+		* From Android 12 on, updates install without a question once the app may install them <br>
 		<h3>Version 12.3b</h3>
 		* The music changes when a game starts and when you go back to the main menu after it, and is quieter while the scores are shown <br>
 		<h3>Version 12.2b</h3>
@@ -263,7 +266,7 @@
 	    * Fix crashes on Android 4.x <br>
 	    * More intuitive Moat behavior <br>
 		* Many other bugfixes and enhancements <br> <br>
-		Want greater ability to choose your own kingdom cards?  You can now launch Androminion directly from <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a>!
+		Want greater ability to choose your own kingdom cards?  You can now launch the app directly from <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a>!
 	    <h3>Version 2.0</h3>
 		It has been a long while in coming, but we hope this update will have been worth the wait!  There are so many changes that we can\'t list them all here, but below are some highlights:<br/><br/>
 		<b><font color="lime">* More expansions!</font></b>  Most of the cards from Alchemy, Prosperity, Cornucopia, and Hinterlands are now available.<br/>
@@ -271,7 +274,7 @@
 		<b><font color="lime">* More AI options!</font></b>  Introducing new AIs Chuck, Mary, and Sarah.<br/>
 		<b><font color="lime">* More bugfixes!</font></b>  Also more bugs, probably.<br/>
 		* Same great taste!<br/>
-		<br/><font color="lime">Androminion is now open source!</font>  This update would not have been possible without the help of a number of contributors; please view the credits tab.  You too can help!  Submit bug reports, feature requests, translations, and more on <br/><a href="https://github.com/mehtank/androminion">https://github.com/mehtank/androminion</a><br/><br/>
+		<br/><font color="lime">The app is now open source!</font>  This update would not have been possible without the help of a number of contributors; please view the credits tab.<br/><br/>
 	]]>
     </string>
     <string name="contrib_menu">Credits </string>
@@ -279,11 +282,13 @@
     <string name="cocreator">Adapted for modern Android by Bojan Bozovic (2026).</string>
     <string name="ai_menu">AI disclaimer</string>
     <string name="ai_code_title">Code</string>
-    <string name="ai_code">The original game was written by people: Ankur Mehta and the contributors listed in Credits. Since 2026, AI has been used for bug fixes and new features.</string>
+    <string name="ai_code">The original game was written by people. The contributors are listed in Credits. Since 2026, AI has been used for bug fixes and new features.</string>
     <string name="ai_design_title">Design and testing</string>
     <string name="ai_design">AI was used to design the interface and to test the app.</string>
     <string name="ai_art_title">Art</string>
     <string name="ai_art">The pictures on the cards are the original art of Dominion. The art and the Dominion trademark belong to Rio Grande Games.</string>
+    <string name="ai_sound_title">Music and sounds</string>
+    <string name="ai_sound">All music and sound effects were made by people. The sources are listed in Credits.</string>
     <string name="ai_translations_title">Translations</string>
     <string name="ai_translations">AI was used for parts of some translations. People will replace them in future updates.</string>
     <string name="store_note">At the request of Rio Grande Games, please don\'t publish this app in any public app store.</string>
@@ -357,7 +362,7 @@
     <string name="guide_turn">In a turn, you can play one Action\u00A0{action} and then buy\u00A0{buy} one card. The two icons at the top show how many you have left.</string>
     <string name="guide_treasures">Treasures such as Copper are your money. This button plays them all.</string>
     <string name="guide_hold">These ten cards are different in every game. Hold any card to see it large and read what it does.</string>
-    <string name="guide_buy">The coin on a card is its price. Tap a card you can afford, then the Buy button. Silver is a good start.</string>
+    <string name="guide_buy">The coin on a card is its price, and the number on the right is how many cards are left in the pile. Tap a card you can afford, then the Buy button. Silver is a good start.</string>
     <string name="guide_discard">What you buy and play goes to your discard pile. When your deck runs out, that pile is shuffled and becomes your deck. So you draw your new cards soon.\nHere you see all your cards.</string>
     <string name="guide_players">One row for each player: what they just did, their points, and how many cards they have. Tap a row to see all of that player’s cards.</string>
     <string name="guide_actions">You have an Action card now. Tap it, then the Play button. You can play one in a turn, but some Actions let you play more.</string>
@@ -483,7 +488,7 @@
 <![CDATA[
 		<h3>Overview</h3>
 <p>Dominion is a deck-building game where players start with a deck of simple cards and compete to have the most VP (Victory Points) when the game ends, usually by buying better cards and removing unneeded cards from their deck.</p>
-<p>Each game has a <b>Supply</b> consisting of at least the 3 basic Treasure and Victory cards piles and Curses. There are 10 different Kingdom card piles in the Supply as well; these are different each game. Each has unique abilities that change up the game. You can buy or otherwise gain cards from the Supply each turn using the cards you play.</p>
+<p>Each game has a <b>Supply</b> consisting of at least the 3 basic Treasure and Victory cards piles and Curses. There are 10 different Kingdom card piles in the Supply as well; these are different each game. Each has unique abilities that change up the game. You can buy or otherwise gain cards from the Supply each turn using the cards you play. The coin at the bottom left of a pile is what its card costs, and the number at the bottom right is how many cards are left in the pile.</p>
 <p>Gained cards are added to your discard pile. Your discard pile is shuffled into your deck (draw pile) when it\'s empty and you need cards from it. This cycles your new cards into your expanding deck.</p>
 <h3>Gameplay</h3>
 <p>Each player usually starts with 7 Copper and 3 Estate cards shuffled into their deck and draws 5 cards from it to their hand to start. A random player takes the first turn.</p>

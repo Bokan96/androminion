@@ -1,4 +1,4 @@
-# The relay for Androminion's games over the internet: a Cloudflare Worker with one Durable Object per room, on the
+# The relay for the games of Cherry Realms over the internet: a Cloudflare Worker with one Durable Object per room, on the
 # free plan. See README.md.
 name = "androminion-relay"
 main = "src/index.ts"

@@ -46,18 +46,20 @@
     <string name="whatsnew">
     <![CDATA[<h3>Version 10.0</h3>
 		* Menagerie Expansion! <br>
-        <h3>版本9.03</h3> * Renaissance Previews! <br><h3>版本 8.10</h3> * 午夜狂曲！<br> * 推广卡片：拆除<h3>版本 7.06</h3> * 帝国崛起！<br> * 皇輿争霸和暗潮汹涌第二版！<br> * 推广卡片：桑拿&冬泳<h3>版本 6.07</h3> * 冒险时刻！<br> * 推广卡片：藏匿，召唤<h3>版本 6.00</h3> * 冒险时刻（测试版）！<h3>版本 5.01</h3> * 推广卡片：黑市！<br> * 推广卡片：王子！<br> * 更多语言加入<br> * 成堆的Bug修复与其他修改<h3>版本 5.00</h3> * 同业公会！<br> * 更多语言加入<br> * Bug修复<br> <h3>版本 4.02</h3> * 神奇海盗团实现<br> * 许多Bug修复<h3>版本 4.00</h3> * 黑暗时代！*更早的更新懒得翻译了，请有兴趣的读者改成英文版看吧:)<font color="lime">~Androminion~现已开源！</font>这些更新如果没有许多成员的帮助将不可能实现，请移步致谢查看他（她）们的名字。你也可以加入！前往Github页面来提交Bug，请求，翻译或是任何其它你感兴趣的想法：<br/><a href="https://github.com/mehtank/androminion">https://github.com/mehtank/androminion</a><br/><br/>]]>
+        <h3>版本9.03</h3> * Renaissance Previews! <br><h3>版本 8.10</h3> * 午夜狂曲！<br> * 推广卡片：拆除<h3>版本 7.06</h3> * 帝国崛起！<br> * 皇輿争霸和暗潮汹涌第二版！<br> * 推广卡片：桑拿&冬泳<h3>版本 6.07</h3> * 冒险时刻！<br> * 推广卡片：藏匿，召唤<h3>版本 6.00</h3> * 冒险时刻（测试版）！<h3>版本 5.01</h3> * 推广卡片：黑市！<br> * 推广卡片：王子！<br> * 更多语言加入<br> * 成堆的Bug修复与其他修改<h3>版本 5.00</h3> * 同业公会！<br> * 更多语言加入<br> * Bug修复<br> <h3>版本 4.02</h3> * 神奇海盗团实现<br> * 许多Bug修复<h3>版本 4.00</h3> * 黑暗时代！*更早的更新懒得翻译了，请有兴趣的读者改成英文版看吧:)<font color="lime">本应用现已开源！</font>这些更新如果没有许多成员的帮助将不可能实现，请移步致谢查看他（她）们的名字。<br/><br/>]]>
     </string>
     <string name="contrib_menu">致谢</string>
     <string name="contrib_title">贡献者：</string>
     <string name="cocreator">适配新版 Android：Bojan Bozovic（2026年）</string>
     <string name="ai_menu">AI 说明</string>
     <string name="ai_code_title">代码</string>
-    <string name="ai_code">原版游戏由人编写：Ankur Mehta 以及致谢中列出的贡献者。自2026年起，使用 AI 修复错误和开发新功能。</string>
+    <string name="ai_code">原版游戏由人编写，贡献者列于致谢中。自2026年起，使用 AI 修复错误和开发新功能。</string>
     <string name="ai_design_title">设计与测试</string>
     <string name="ai_design">使用 AI 设计界面并测试应用。</string>
     <string name="ai_art_title">插图</string>
     <string name="ai_art">卡牌上的图片是 Dominion 的原版插图。插图和 Dominion 商标归 Rio Grande Games 所有。</string>
+    <string name="ai_sound_title">音乐与音效</string>
+    <string name="ai_sound">所有音乐和音效均由人创作，来源列于致谢中。</string>
     <string name="ai_translations_title">翻译</string>
     <string name="ai_translations">部分翻译使用了 AI，今后的更新会以人工翻译替换。</string>
     <string name="store_note">应 Rio Grande Games 的要求，请勿在任何公开的应用商店发布此应用。</string>
@@ -130,7 +132,7 @@
     <string name="guide_turn">每回合可以打出一张行动卡\u00A0{action}，然后购买\u00A0{buy}一张卡牌。顶部的两个图标显示还剩几次。</string>
     <string name="guide_treasures">铜币等宝藏就是您的钱。此按钮会打出全部宝藏。</string>
     <string name="guide_hold">这十张卡牌每局都不同。长按任意卡牌可放大查看并阅读其效果。</string>
-    <string name="guide_buy">卡牌上的硬币是它的价格。点按您买得起的卡牌，再点按“购买”。银币是不错的开始。</string>
+    <string name="guide_buy">卡牌上的硬币是它的价格，右侧的数字是牌堆中剩余的张数。点按您买得起的卡牌，再点按“购买”。银币是不错的开始。</string>
     <string name="guide_discard">您购买和打出的卡牌会进入弃牌堆。牌库抽完后，弃牌堆会洗牌并成为新的牌库，所以很快就能抽到新卡。\n在这里可以查看您的全部卡牌。</string>
     <string name="guide_players">每位玩家一行：刚做了什么、分数以及卡牌数量。点按某一行可查看该玩家的全部卡牌。</string>
     <string name="guide_actions">您现在有一张行动卡。点按它，再点按“打出”。每回合可以打出一张，但有些行动卡可让您打出更多。</string>

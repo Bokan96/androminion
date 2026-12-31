@@ -103,7 +103,7 @@
 	    * Correction pour crashes sur Android 4.x <br>
 	    * Comportement plus intuitif pour les plateaux et zones <br>
 		* De nombreuses corrections et améliorations <br> <br>
-		Vous voulez une plus grande capacité à choisir vos cartes Royaume?  Vous pouvez maintenant lancer Androminion directement depuis <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a>!
+		Vous voulez une plus grande capacité à choisir vos cartes Royaume?  Vous pouvez maintenant lancer l\'application directement depuis <a href="https://market.android.com/details?id=nl.spellenclubeindhoven.dominionshuffle">DominionShuffle</a>!
 	    <h3>Version 2.0</h3>
 		Cela a mis un long moment à venir mais nous espérons que cela a valu l\'attente!  Il y a tellement de changements que nous ne pouvons tous les lister ici, mais ci-dessous se trouvent les grandes lignes:<br/><br/>
 		<b><font color="lime">* Plus d\'extensions!</font></b>  La plupart des cartes d\'Alchimie, Prosperité, Abondance, et Arrière-Pays sont maintenant disponibles.<br/>
@@ -111,7 +111,7 @@
 		<b><font color="lime">* Plus d\'IA!</font></b>  Voici venir les IAs Chuck, Mary, et Sarah.<br/>
 		<b><font color="lime">* Plus de corrections!</font></b> mais aussi, plus de bugs probablement.<br/>
 		* Toujours la même saveur!<br/>
-		<br/><font color="lime">Androminion est maintenant open source!</font>  Cette évolution n\'aurait pu être possible sans l\'aide de nombreux contributeurs; veuillez lire l\'onglet Crédits.  Vous aussi pouvez aider!  Soumettez vos rapports de bugs, demandes de fonctionnalités, de traductions, et plus sur <br/><a href="http://androminion.googlecode.com">http://androminion.googlecode.com</a><br/><br/>
+		<br/><font color="lime">L\'application est maintenant open source!</font>  Cette évolution n\'aurait pu être possible sans l\'aide de nombreux contributeurs; veuillez lire l\'onglet Crédits.<br/><br/>
 	]]>
     </string>
     <string name="contrib_menu">Crédits </string>
@@ -119,11 +119,13 @@
     <string name="cocreator">Adaptation pour Android moderne : Bojan Bozovic (2026).</string>
     <string name="ai_menu">Mention IA</string>
     <string name="ai_code_title">Code</string>
-    <string name="ai_code">Le jeu d\'origine a été écrit par des personnes : Ankur Mehta et les contributeurs cités dans les crédits. Depuis 2026, l\'IA est utilisée pour corriger des bugs et ajouter des fonctions.</string>
+    <string name="ai_code">Le jeu d\'origine a été écrit par des personnes. Les contributeurs sont cités dans les crédits. Depuis 2026, l\'IA est utilisée pour corriger des bugs et ajouter des fonctions.</string>
     <string name="ai_design_title">Design et tests</string>
     <string name="ai_design">L\'IA a été utilisée pour concevoir l\'interface et tester l\'application.</string>
     <string name="ai_art_title">Illustrations</string>
     <string name="ai_art">Les images des cartes sont les illustrations originales de Dominion. Les illustrations et la marque Dominion appartiennent à Rio Grande Games.</string>
+    <string name="ai_sound_title">Musique et sons</string>
+    <string name="ai_sound">Toute la musique et tous les effets sonores ont été créés par des personnes. Les sources sont citées dans les crédits.</string>
     <string name="ai_translations_title">Traductions</string>
     <string name="ai_translations">L\'IA a été utilisée pour des parties de certaines traductions. Elles seront remplacées par des traductions humaines dans de futures mises à jour.</string>
     <string name="store_note">À la demande de Rio Grande Games, merci de ne publier cette application dans aucun magasin d\'applications public.</string>
@@ -197,7 +199,7 @@
     <string name="guide_turn">Pendant un tour, vous pouvez jouer une Action\u00A0{action}, puis acheter\u00A0{buy} une carte. Les deux icônes en haut indiquent combien il vous en reste.</string>
     <string name="guide_treasures">Les Trésors, comme le Cuivre, sont votre argent. Ce bouton les joue tous.</string>
     <string name="guide_hold">Ces dix cartes changent à chaque partie. Appuyez longuement sur une carte pour la voir en grand et lire son effet.</string>
-    <string name="guide_buy">La pièce sur une carte est son prix. Touchez une carte à votre portée, puis le bouton Achat. L’Argent est un bon début.</string>
+    <string name="guide_buy">La pièce sur une carte est son prix, et le nombre à droite indique combien de cartes il reste dans la pile. Touchez une carte à votre portée, puis le bouton Achat. L’Argent est un bon début.</string>
     <string name="guide_discard">Ce que vous achetez et jouez va dans votre défausse. Quand votre pioche est vide, la défausse est mélangée et devient votre pioche. Vous piocherez donc bientôt vos nouvelles cartes.\nIci, vous voyez toutes vos cartes.</string>
     <string name="guide_players">Une ligne par joueur : ce qu’il vient de faire, ses points et son nombre de cartes. Touchez une ligne pour voir toutes les cartes de ce joueur.</string>
     <string name="guide_actions">Vous avez maintenant une carte Action. Touchez-la, puis le bouton Jouer. Vous pouvez en jouer une par tour, mais certaines Actions en permettent d’autres.</string>
@@ -320,7 +322,7 @@
 <![CDATA[
 <h3>Aperçu</h3>
 <p>Dominion est un jeu de deck-building dans lequel les joueurs commencent avec un jeu de cartes simples et s\'affrontent pour obtenir le plus de PV (points Victoire) à la fin du jeu, généralement en achetant de meilleures cartes et en supprimant les cartes inutiles de leur jeu.</ p>
-<p>Chaque jeu a une <b>Réserve</b> composée d\'au moins les 3 piles de cartes Trésor et Victoire de base et les Malédictions. Il y a également 10 piles de cartes Royaume différentes dans la réserve ; celle-ci sont différentes à chaque partie. Chacune a des capacités uniques qui changent le jeu. Vous pouvez acheter ou recevoir des cartes de la réserve à chaque tour en utilisant les cartes que vous jouez.</p>
+<p>Chaque jeu a une <b>Réserve</b> composée d\'au moins les 3 piles de cartes Trésor et Victoire de base et les Malédictions. Il y a également 10 piles de cartes Royaume différentes dans la réserve ; celle-ci sont différentes à chaque partie. Chacune a des capacités uniques qui changent le jeu. Vous pouvez acheter ou recevoir des cartes de la réserve à chaque tour en utilisant les cartes que vous jouez. La pièce en bas à gauche d\'une pile est le coût de sa carte, et le nombre en bas à droite indique combien de cartes il reste dans la pile.</p>
 <p>Les cartes reçues sont ajoutées à votre pile de défausse. Votre pile de défausse est mélangée dans votre deck (pioche) lorsqu\'elle est vide et que vous en avez besoin de cartes. Cela fait passer vos nouvelles cartes dans votre deck en expansion.</p>
 <h3>Jeu</h3>
 <p>Chaque joueur commence généralement avec 7 cartes Cuivre et 3 cartes Domaine mélangées dans son deck et en pioche 5 dans sa main pour commencer. Un joueur au hasard prend le premier tour.</p>
