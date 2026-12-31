@@ -80,6 +80,14 @@
 		<item>Seconde édition (2022)</item>
 		<item>Utiliser les cartes des deux</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">Édition de L\'Arrière-Pays</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>Première édition (2011)</item>
+		<item>Seconde édition (2022)</item>
+		<item>Utiliser les cartes des deux</item>
+	</string-array>
+	<string name="designer_changes_pref_title">Changements de l\'auteur</string>
+	<string name="designer_changes_pref_summary">Huit cartes avec les règles que l\'auteur a proposées plus tard. Leur nom porte un *.</string>
 
 	<string name="pref_viewstyle_title">Style de carte</string>
 	<string-array name="viewstyle_names">

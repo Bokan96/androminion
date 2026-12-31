@@ -14,7 +14,8 @@ public enum CardEdition {
     /** New in the second edition */
     SECOND;
 
-    public static CardEdition of(Card card) {
+    public static CardEdition of(Card version) {
+        Card card = Cards.getOriginalCard(version); // a changed card is listed next to it
         if (CardStatus.isRemoved(card))
             return FIRST;
         if (Cards.secondEditionCards.contains(card) || isNew(card, Expansion.Base, Expansion.Base2E)

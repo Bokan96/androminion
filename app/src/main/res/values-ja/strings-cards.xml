@@ -287,13 +287,13 @@
     <string name="Embassy_name">大使館</string>
     <string name="Embassy_desc">カード3枚を捨て札にする。 \n---\nこのカードを獲得するとき、他のプレイヤーは全員、銀貨1枚を獲得する。</string>
     <string name="Farmland_name">農地</string>
-    <string name="Farmland_desc">---\nあなたがこのカードを購入するとき、あなたの手札のカード1枚を廃棄する。廃棄したカードよりもコストがちょうど(2) コイン多いカード1枚を獲得する。</string>
+    <string name="Farmland_desc">---\nあなたがこのカードを獲得するとき、あなたの手札のカード1枚を廃棄し、それよりもコストがちょうど(2) コイン多い、農地以外のカード1枚を獲得する。</string>
     <string name="FoolsGold_name">愚者の黄金</string>
     <string name="FoolsGold_desc">このターン最初にプレイする愚者の黄金は(1) コイン、2枚目以降は(4) コインの価値がある。 \n---\n他のプレイヤーが属州1枚を獲得するとき、あなたはこのカード1枚を手札から廃棄してもよい。そうした場合、金貨1枚を獲得し、あなたのデッキの上に置く。</string>
     <string name="Haggler_name">値切り屋</string>
-    <string name="Haggler_desc">---\nこのカードが場に出ているかぎり、カード1枚を購入するとき、購入したカードよりもコストが少ない勝利点以外のカード1枚を獲得する。</string>
+    <string name="Haggler_desc">---\nこのターン、あなたが購入したカード1枚を獲得するとき、それよりもコストが少ない勝利点以外のカード1枚を獲得する。</string>
     <string name="Highway_name">街道</string>
-    <string name="Highway_desc">---\nこのカードが場に出ているかぎり、カードのコストは(1) コイン少なくなる(ただし、(0) コイン未満にはならない)。</string>
+    <string name="Highway_desc">---\nこのターン、カードのコストは(1) コイン少なくなる(ただし、(0) コイン未満にはならない)。</string>
     <string name="IllGottenGains_name">不正利得</string>
     <string name="IllGottenGains_desc">このカードを使用するとき、あなたは銅貨1枚を獲得して手札に加えてもよい。\n---\nこのカードを獲得するとき、他のプレイヤーは全員、呪い1枚を獲得する。</string>
     <string name="Inn_name">宿屋</string>
@@ -325,7 +325,7 @@
     <string name="Tunnel_name">坑道</string>
     <string name="Tunnel_desc">---\nあなたがクリーンアップフェイズ以外の機会にこのカードを捨て札にするとき、あなたはこのカードを公開してもよい。そうした場合、金貨1枚を獲得する。</string>
     <string name="Princess_name">王女</string>
-    <string name="Princess_desc">---\nこのカードが場に出ているかぎり、カードのコストは(2) コイン少なくなる。ただし(0) コイン未満にはならない。\n(このカードはサプライに置かない。)</string>
+    <string name="Princess_desc">---\nこのターン、カードのコストは(2) コイン少なくなる。ただし(0) コイン未満にはならない。\n(このカードはサプライに置かない。)</string>
     <string name="BagofGold_name">金貨袋</string>
     <string name="BagofGold_desc">金貨1枚を獲得し、自分の山札の一番上に置く。\n(このカードはサプライに置かない。)</string>
     <string name="Diadem_name">王冠</string>
@@ -389,7 +389,7 @@
     <string name="Rogue_name">盗賊</string>
     <string name="Rogue_desc">廃棄置き場にコストが(3) コイン～(6) コインのカードがある場合、その中の1枚を獲得する。ない場合、他のプレイヤーは全員自分のデッキの上から2枚のカードを公開し、その中のコストが(3) コイン～(6) コインのカード1枚を廃棄し、残りを捨て札にする。</string>
     <string name="Counterfeit_name">偽造通貨</string>
-    <string name="Counterfeit_desc">あなたはこのカードを使うとき、あなたは手札の財宝カードを2度使用できる。\nそうした場合、その財宝カードを廃棄する。</string>
+    <string name="Counterfeit_desc">あなたの手札の、持続以外の財宝カード1枚を2度使用してもよい。\nそうした場合、その財宝カードを廃棄する。</string>
     <string name="Pillage_name">略奪</string>
     <string name="Pillage_desc">このカードを廃棄する。手札が5枚以上の他のプレイヤーは全員自分の手札を公開し、その中からあなたが選んだカード1枚を捨て札にする。略奪品の山札から略奪品2枚を獲得する。</string>
     <string name="Spoils_name">略奪品</string>
@@ -407,7 +407,7 @@
     <string name="VirtualRuins_name">廃墟</string>
     <string name="VirtualRuins_desc"/>
     <string name="Hovel_name">納屋</string>
-    <string name="Hovel_desc">あなたが勝利点カード1枚を購入するとき、あなたは手札からこのカードを廃棄してもよい。</string>
+    <string name="Hovel_desc">あなたが勝利点カード1枚を獲得するとき、あなたは手札からこのカードを廃棄してもよい。</string>
     <string name="OvergrownEstate_name">草茂る屋敷</string>
     <string name="OvergrownEstate_desc">---\nあなたはこのカードを廃棄するとき、+1 カードを引く。</string>
     <string name="Necropolis_name">共同墓地</string>
@@ -421,7 +421,7 @@
     <string name="Marauder_name">襲撃者</string>
     <string name="Marauder_desc">略奪品の山札から略奪品1枚を獲得する。他のプレイヤーは全員、廃墟1枚を獲得する。</string>
     <string name="Hermit_name">隠遁者</string>
-    <string name="Hermit_desc">あなたの捨て札のカードすべてを見る。\nあなたの捨て札または手札の、財宝以外のカード1枚を廃棄してもよい。\nコスト(3) コイン以下のカード1枚を獲得する。\n---\nあなたがこのカードを場から捨て札に置いたとき、あなたがこのターンにカードを購入していない場合、このカードを廃棄し、狂人の山札から狂人1枚を獲得する。</string>
+    <string name="Hermit_desc">あなたの捨て札のカードすべてを見る。\nあなたの捨て札または手札の、財宝以外のカード1枚を廃棄してもよい。\nコスト(3) コイン以下のカード1枚を獲得する。\n---\nあなたの購入フェイズの終わりに、そのフェイズ中にカードを獲得していない場合、このカードを狂人1枚と交換する。</string>
     <string name="Madman_name">狂人</string>
     <string name="Madman_desc">このカードを狂人の山札に戻す。\nそうした場合、あなたの手札1枚につき+1 カードを引く。\n(このカードはサプライには置かない。)</string>
     <string name="Vagrant_name">浮浪者</string>
@@ -456,4 +456,41 @@
     <string name="Church_desc">手札から3枚以下を脇に伏せて置く。あなたの次のターンの開始時にそれらを手札に加え、その後、手札1枚を廃棄してもよい。</string>
     <string name="Captain_name">船長</string>
     <string name="Captain_desc">現在とあなたの次のターンの開始時に、サプライにあるコスト(4)コイン以下の、持続カード以外のアクションカード1枚を、場に出さずに使用する。</string>
+
+    <!-- Hinterlands, second edition -->
+    <string name="GuardDog_name">番犬</string>
+    <string name="GuardDog_desc">手札が5枚以下の場合、+2 カードを引く。\n---\n他のプレイヤーがアタックカードを使用するとき、その前にこのカードを手札から使用してもよい。</string>
+    <string name="Nomads_name">遊牧民</string>
+    <string name="Nomads_desc">---\nこのカードを獲得または廃棄するとき、+(2) コイン。</string>
+    <string name="Trail_name">山道</string>
+    <string name="Trail_desc">---\nクリーンアップフェイズ以外でこのカードを獲得、廃棄、または捨て札にするとき、このカードを使用してもよい。</string>
+    <string name="Weaver_name">織工</string>
+    <string name="Weaver_desc">銀貨2枚、またはコスト(4) コイン以下のカード1枚を獲得する。\n---\nクリーンアップフェイズ以外でこのカードを捨て札にするとき、このカードを使用してもよい。</string>
+    <string name="Berserker_name">狂戦士</string>
+    <string name="Berserker_desc">このカードよりもコストが少ないカード1枚を獲得する。他のプレイヤーは全員、自分の手札が3枚になるまで捨て札をする。\n---\nこのカードを獲得するとき、あなたの場にアクションカードが出ている場合、このカードを使用する。</string>
+    <string name="Cauldron_name">大釜</string>
+    <string name="Cauldron_desc">このターンにあなたがアクションカードを獲得する3回目に、他のプレイヤーは全員、呪い1枚を獲得する。</string>
+    <string name="Souk_name">スーク</string>
+    <string name="Souk_desc">あなたの手札1枚につき-(1) コイン。((0) コイン未満にはならない。)\n---\nこのカードを獲得するとき、あなたの手札のカードを2枚まで廃棄する。</string>
+    <string name="Wheelwright_name">車大工</string>
+    <string name="Wheelwright_desc">カード1枚を捨て札にして、それ以下のコストのアクションカード1枚を獲得してもよい。</string>
+    <string name="WitchsHut_name">魔女の小屋</string>
+    <string name="WitchsHut_desc">カード2枚を公開して捨て札にする。両方ともアクションカードの場合、他のプレイヤーは全員、呪い1枚を獲得する。</string>
+    <!-- The changes that the game's designer suggested -->
+    <string name="CacheChanged_name">埋蔵金*</string>
+    <string name="CacheChanged_desc">---\nあなたがこのカードを獲得するとき、銅貨2枚を獲得する。</string>
+    <string name="DuchessChanged_name">公爵夫人*</string>
+    <string name="DuchessChanged_desc">あなたのデッキの一番上のカードを見る。それを捨て札にしてもよい。\n---\nこのカードを使用しているゲームで公領を獲得したとき、公爵夫人1枚を獲得してもよい。</string>
+    <string name="HarvestChanged_name">収穫*</string>
+    <string name="HarvestChanged_desc">あなたの山札の上から4枚のカードを公開する。そのうち1枚を手札に加え、残りを捨て札に置く。公開した異なるカード名1つにつき+(1) コイン。</string>
+    <string name="IllGottenGainsChanged_name">不正利得*</string>
+    <string name="IllGottenGainsChanged_desc">---\nこのカードを獲得するとき、他のプレイヤーは全員、呪い1枚を獲得する。</string>
+    <string name="MandarinChanged_name">官吏*</string>
+    <string name="MandarinChanged_desc">あなたの手札のカード1枚をあなたのデッキの一番上に置く。\n---\nあなたはこのカードを獲得するとき、あなたの場に出ているすべての財宝カードをあなたのデッキの上に好きな順番で置く。</string>
+    <string name="MargraveChanged_name">辺境伯*</string>
+    <string name="MargraveChanged_desc">他のプレイヤーは全員カード1枚を引き、その後手札が3枚になるまで捨て札をする。</string>
+    <string name="NobleBrigandChanged_name">義賊*</string>
+    <string name="NobleBrigandChanged_desc">他のプレイヤーは全員、自分のデッキの上から2枚のカードを公開し、公開した銅貨以外の財宝1枚を廃棄し、残りを捨て札に置く。財宝を1枚も公開しなかったプレイヤーは、銅貨1枚を獲得する。あなたは廃棄されたカードを獲得してもよい。\n---\nこのカードを獲得するとき、このアタックを行う。</string>
+    <string name="OracleChanged_name">神託*</string>
+    <string name="OracleChanged_desc">あなたの手札のカード1枚を廃棄する。そのコスト(1) コインにつき+1 カードを引く。</string>
 </resources>

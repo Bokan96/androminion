@@ -71,10 +71,12 @@ public class ExpansionIcons {
             expansion = Expansion.Base2E;
         else if (expansion == Expansion.IntrigueAll)
             expansion = Expansion.Intrigue2E;
-        else if (expansion == Expansion.Seaside2E || expansion == Expansion.SeasideAll) // these two have only one
+        else if (expansion == Expansion.Seaside2E || expansion == Expansion.SeasideAll) // these have only one
             expansion = Expansion.Seaside;
         else if (expansion == Expansion.Prosperity2E || expansion == Expansion.ProsperityAll)
             expansion = Expansion.Prosperity;
+        else if (expansion == Expansion.Hinterlands2E || expansion == Expansion.HinterlandsAll)
+            expansion = Expansion.Hinterlands;
         return expansion.name().toLowerCase(Locale.US) + ".png";
     }
 

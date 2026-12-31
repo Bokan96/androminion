@@ -147,7 +147,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     /** The symbol of the expansion in front of its editions, of the edition that is chosen, and of the one with the Black Market */
     private void addExpansionIcons() {
-        for (String key : new String[] { "base_set_edition", "intrigue_edition", "seaside_edition", "prosperity_edition" }) {
+        for (String key : new String[] { "base_set_edition", "intrigue_edition", "seaside_edition", "prosperity_edition", "hinterlands_edition" }) {
             ListPreference editions = findPreference(key);
             if (editions == null)
                 return; // another page
@@ -158,8 +158,9 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             });
         }
         showExpansionIcon(findPreference("black_market_count"), Expansion.Promo);
-        // This one is on the same panel, so its text is in line with theirs
-        findPreference("old_rules").setIconSpaceReserved(findPreference("base_set_edition").getIcon() != null);
+        // These are on the same panel, so their texts are in line with the others
+        for (String key : new String[] { "designer_changes", "old_rules" })
+            findPreference(key).setIconSpaceReserved(findPreference("base_set_edition").getIcon() != null);
     }
 
     private void showExpansionIcon(Preference preference, Expansion expansion) {

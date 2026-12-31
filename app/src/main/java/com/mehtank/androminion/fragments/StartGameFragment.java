@@ -324,7 +324,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		completeSets.put(Expansion.Alchemy, (ToggleButton) mView.findViewById(R.id.toggleButtonAlchemy));
 		completeSets.put(Editions.get(getActivity(), Expansion.Prosperity), (ToggleButton) mView.findViewById(R.id.toggleButtonProsperity));
 		completeSets.put(Expansion.Cornucopia, (ToggleButton) mView.findViewById(R.id.toggleButtonCornucopia));
-		completeSets.put(Expansion.Hinterlands, (ToggleButton) mView.findViewById(R.id.toggleButtonHinterlands));
+		completeSets.put(Editions.get(getActivity(), Expansion.Hinterlands), (ToggleButton) mView.findViewById(R.id.toggleButtonHinterlands));
 		completeSets.put(Expansion.DarkAges, (ToggleButton) mView.findViewById(R.id.toggleButtonDarkAges));
 		completeSets.put(Expansion.Guilds, (ToggleButton) mView.findViewById(R.id.toggleButtonGuilds));
 		completeSets.put(Expansion.Adventures, (ToggleButton) mView.findViewById(R.id.toggleButtonAdventures));
@@ -450,9 +450,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 
 	/** @return something that changes when this page has to be built again, because other cards can be chosen */
 	private String getBasis() {
-		StringBuilder basis = new StringBuilder();
-		for (Expansion expansion : new Expansion[] { Expansion.Base, Expansion.Intrigue, Expansion.Seaside, Expansion.Prosperity })
-			basis.append(Editions.get(getActivity(), expansion));
+		StringBuilder basis = new StringBuilder(Editions.getChoices(getActivity()));
 		for (int i = 0; i < mPrefs.getInt("LastCardCount", 0); i++)
 			basis.append(mPrefs.getString("LastCard" + i, ""));
 		return basis.toString();
@@ -524,7 +522,7 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 				if (mGameType == TypeOptions.RANDOM && mRandomKingdom != null) {
 					// A custom game: the card is swapped for another one
 					SoundEffects.click(requireContext());
-					mRandomKingdom.swap(Cards.cardNameToCard.get(((CardView.CardState) cards.getItem(position)).c.originalSafeName));
+					mRandomKingdom.swap(Cards.getOriginalCard(Cards.cardNameToCard.get(((CardView.CardState) cards.getItem(position)).c.originalSafeName)));
 					showRandomPreview();
 				} else {
 					((CardView) view).onLongClick(view); // shows the details
@@ -827,7 +825,8 @@ public class StartGameFragment extends Fragment implements OnClickListener, OnIt
 		extras.setLayoutParams(lp);
 	}
 
-	private static MyCard makePreviewCard(Card card, boolean isBane) {
+	private MyCard makePreviewCard(Card original, boolean isBane) {
+		Card card = Editions.getPlayed(requireContext(), original);
 		// The ID is the position in a running game. This one is never in use, so that the cost isn't taken from the last game.
 		MyCard c = RemotePlayer.makeMyCard(card, Integer.MAX_VALUE, isBane, false, false, false, true);
 		Strings.localizeMyCard(c);

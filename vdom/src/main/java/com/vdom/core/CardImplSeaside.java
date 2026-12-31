@@ -649,9 +649,7 @@ public class CardImplSeaside extends CardImpl {
     
     private void tactician(MoveContext context, Player currentPlayer, boolean isThronedEffect) {
         if (currentPlayer.hand.size() > 0) {
-            while (!currentPlayer.hand.isEmpty()) {
-                currentPlayer.discard(currentPlayer.hand.remove(0), this, context);
-            }
+            discardHand(context, currentPlayer);
             currentPlayer.addStartTurnDurationEffect(this, 1, isThronedEffect);
         }
     }

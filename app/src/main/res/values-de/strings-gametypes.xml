@@ -92,6 +92,7 @@
 	<string name="TheDukesBall_gametype">Am Hof des Herzogs</string>
 
 	<string name="Travelers_gametype">Reisende</string> 
+	<string name="Runners_gametype">Läufer</string>
 	<string name="Diplomacy_gametype">Diplomatie</string>
 
 	<string name="SchemesAndDreams_gametype">Träume sind Schäume</string> 

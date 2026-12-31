@@ -92,6 +92,7 @@
   <string name="TheDukesBall_gametype">Le bal du Duc</string>
     
   <string name="Travelers_gametype">Voyageurs</string> 
+  <string name="Runners_gametype">Coureurs</string>
   <string name="Diplomacy_gametype">Diplomatie</string>
     
   <string name="SchemesAndDreams_gametype">Rêves et machinations</string> 

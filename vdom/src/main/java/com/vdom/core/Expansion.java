@@ -21,6 +21,8 @@ public enum Expansion {
 	ProsperityAll(true),
 	Cornucopia,
 	Hinterlands,
+	Hinterlands2E,
+	HinterlandsAll(true),
 	DarkAges,
 	Guilds,
 	Adventures,
@@ -104,11 +106,14 @@ public enum Expansion {
 
 	/**
 	 * @return whether this game can draw cards from the expansion if it isn't limited to some of them. Games that were
-	 * saved before the second editions of Seaside and Prosperity came must go on without them, see Game.savedBefore116.
+	 * saved before the second editions of Seaside, Prosperity and Hinterlands came must go on without them, see
+	 * Game.savedBefore116 and Game.savedBefore132.
 	 */
 	public boolean isInThisGame() {
 		if (this == Seaside2E || this == SeasideAll || this == Prosperity2E || this == ProsperityAll)
 			return !Game.savedBefore116;
+		if (this == Hinterlands2E || this == HinterlandsAll)
+			return !Game.savedBefore132;
 		return isPlayable;
 	}
 

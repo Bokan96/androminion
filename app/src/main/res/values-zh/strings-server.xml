@@ -541,4 +541,7 @@
   <string name="boon_name_and_desc">%1$s（%2$s）</string>
 
   <string name="card_played_as_card">%1$s（作为%2$s被打出）</string>
+  <string name="weaver_gain_silvers">获取两张&lt;银币&gt;</string>
+  <string name="weaver_gain_card">获取一张价值不超过(4)的卡</string>
+  <string name="harvest_to_hand">选择一张放入手牌的卡 [%1$s]</string>
 </resources>

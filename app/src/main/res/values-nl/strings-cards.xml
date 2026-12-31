@@ -287,13 +287,13 @@
     <string name="Embassy_name">Ambassade</string>
     <string name="Embassy_desc">Leg 3 kaarten af - Wanneer je deze pakt, krijgt iedere andere speler een Zilver.</string>
     <string name="Farmland_name">Akkerland</string>
-    <string name="Farmland_desc">Wanneer je deze koopt vernietig je een kaart uit je hand. Pak een kaart die precies 2 Geld meer kost dan de vernietigde kaart.</string>
+    <string name="Farmland_desc">Wanneer je deze pakt, vernietig je een kaart uit je hand. Pak een kaart die precies 2 Geld meer kost en geen Akkerland is.</string>
     <string name="FoolsGold_name">Goud van de dommen</string>
     <string name="FoolsGold_desc">Als dit de eerste keer is dat je deze kaart speelt deze beurt, is deze kaart 1 Geld waard, anders is hij 4 Geld waard. Wanneer een andere speler een Provincie koopt, mag je deze kaart vernietigen uit je hand. Als je dit doet, pak een Goud en leg deze op je trekstapel.</string>
     <string name="Haggler_name">Vrek</string>
-    <string name="Haggler_desc">Zolang deze in het spel is, wanneer je een kaart koopt, pak een kaart die minder dan die kaart kost en geen Overwinningskaart is.</string>
+    <string name="Haggler_desc">Wanneer je deze beurt een kaart pakt die je hebt gekocht, pak ook een kaart die minder kost en geen Overwinningskaart is.</string>
     <string name="Highway_name">Snelweg</string>
-    <string name="Highway_desc">Zolang deze in het spel is, kosten kaarten 1 Geld minder, maar nooit minder dan 0.</string>
+    <string name="Highway_desc">Deze beurt kosten kaarten 1 Geld minder, maar nooit minder dan 0.</string>
     <string name="IllGottenGains_name">Buit op</string>
     <string name="IllGottenGains_desc">Wanneer je deze speelt, mag je een Koper pakken en deze in je hand stoppen. Wanneer je deze kaart pakt, pakt iedere andere speler een Vloek.</string>
     <string name="Inn_name">Herberg</string>
@@ -325,7 +325,7 @@
     <string name="Tunnel_name">Tunnel</string>
     <string name="Tunnel_desc">Wanneer je deze voor je opschoonfase aflegt mag je hem tonen. Als je dit doet, pak een Goud.</string>
     <string name="Princess_name">Princes</string>
-    <string name="Princess_desc">Zolang deze in het spel is kosten kaarten 2 minder, maar nooit minder dan 0. (Deze is niet in de voorraad)</string>
+    <string name="Princess_desc">Deze beurt kosten kaarten 2 Geld minder, maar nooit minder dan 0. (Deze is niet in de voorraad)</string>
     <string name="BagofGold_name">Zak met Goud</string>
     <string name="BagofGold_desc">Pak een Goud en leg deze op je trekstapel. (Deze is niet in de voorraad)</string>
     <string name="Diadem_name">Diadeem</string>
@@ -336,4 +336,41 @@
     <string name="TrustySteed_desc">Kies 2 verschillende van de volgende opties: +2 Kaarten; +2 Acties; +2 Geld; pak 4 Zilver en leg je trekstapel op je aflegstapel. (Deze is niet in de voorraad)</string>
     <string name="Stash_name">Geldbuidel</string>
     <string name="Stash_desc">Als je je aflegstapel schudt om een nieuwe trekstapel van te maken, mag je direct daarna de Geldbuidel naar een positie naar keuze in je trekstapel verplaatsen.</string>
+
+    <!-- Hinterlands, second edition -->
+    <string name="GuardDog_name">Waakhond</string>
+    <string name="GuardDog_desc">Als je 5 of minder kaarten in je hand hebt, +2 Kaarten.\n—\nWanneer een andere speler een Aanvalskaart speelt, mag je eerst deze kaart uit je hand spelen.</string>
+    <string name="Nomads_name">Nomaden</string>
+    <string name="Nomads_desc">—\nWanneer je deze pakt of vernietigt, +2 Geld.</string>
+    <string name="Trail_name">Pad</string>
+    <string name="Trail_desc">—\nWanneer je deze buiten je opschoonfase pakt, vernietigt of aflegt, mag je hem spelen.</string>
+    <string name="Weaver_name">Wever</string>
+    <string name="Weaver_desc">Pak twee Zilver of een kaart die maximaal 4 Geld kost.\n—\nWanneer je deze buiten je opschoonfase aflegt, mag je hem spelen.</string>
+    <string name="Berserker_name">Berserker</string>
+    <string name="Berserker_desc">Pak een kaart die minder kost dan deze. Elke andere speler legt kaarten af totdat hij er nog maar 3 in zijn hand heeft.\n—\nWanneer je deze pakt en een Actiekaart in het spel hebt, speel deze kaart.</string>
+    <string name="Cauldron_name">Ketel</string>
+    <string name="Cauldron_desc">De derde keer dat je deze beurt een Actiekaart pakt, pakt iedere andere speler een Vloek.</string>
+    <string name="Souk_name">Soek</string>
+    <string name="Souk_desc">-1 Geld per kaart in je hand (nooit minder dan 0).\n—\nWanneer je deze pakt, vernietig maximaal 2 kaarten uit je hand.</string>
+    <string name="Wheelwright_name">Wagenmaker</string>
+    <string name="Wheelwright_desc">Je mag een kaart afleggen om een Actiekaart te pakken die evenveel of minder kost.</string>
+    <string name="WitchsHut_name">Heksenhut</string>
+    <string name="WitchsHut_desc">Leg 2 kaarten open af. Als het allebei Actiekaarten zijn, pakt iedere andere speler een Vloek.</string>
+    <!-- The changes that the game's designer suggested -->
+    <string name="CacheChanged_name">Noodvoorraad*</string>
+    <string name="CacheChanged_desc">Wanneer je deze verkrijgt. Pak 2 Koper</string>
+    <string name="DuchessChanged_name">Hertogin*</string>
+    <string name="DuchessChanged_desc">Bekijk de bovenste kaart van je trekstapel. Je mag deze afleggen.\n—\nIn spellen waarin deze wordt gebruikt, mag je een Hertogin pakken wanneer je een Hertogdom pakt.</string>
+    <string name="HarvestChanged_name">Oogst*</string>
+    <string name="HarvestChanged_desc">Toon de bovenste 4 kaarten van je trekstapel. Neem er een in je hand en leg de rest af. +1 Geld per uniek genaamde kaart.</string>
+    <string name="IllGottenGainsChanged_name">Buit op*</string>
+    <string name="IllGottenGainsChanged_desc">—\nWanneer je deze kaart pakt, pakt iedere andere speler een Vloek.</string>
+    <string name="MandarinChanged_name">Mandarijn*</string>
+    <string name="MandarinChanged_desc">Leg een kaart uit je hand bovenop je trekstapel.\n—\nWanneer je deze pakt, leg al je Geldkaarten die je in het spel hebt in een gekozen volgorde op je trekstapel.</string>
+    <string name="MargraveChanged_name">Markgraaf*</string>
+    <string name="MargraveChanged_desc">Iedere andere speler trekt een kaart en legt daarna tot 3 kaarten af.</string>
+    <string name="NobleBrigandChanged_name">Nobele bandiet*</string>
+    <string name="NobleBrigandChanged_desc">Iedere andere speler toont de bovenste 2 kaarten van zijn trekstapel, vernietigt een getoonde Geldkaart behalve Koper en legt de rest af. Wie geen Geldkaart toonde, pakt een Koper. Jij mag de vernietigde kaarten pakken.\n—\nWanneer je deze pakt, voer de aanval uit.</string>
+    <string name="OracleChanged_name">Orakel*</string>
+    <string name="OracleChanged_desc">Vernietig een kaart uit je hand. +1 Kaart per 1 Geld die deze kost.</string>
 </resources>

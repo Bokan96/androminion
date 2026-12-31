@@ -25,7 +25,9 @@ public class GameRecord {
     /** Starts the saved game instead of a new one, when it is the only argument of a new game. */
     public static final String CONTINUE = "-continue";
 
-    private static final String VERSION = "androminion game 4";
+    private static final String VERSION = "androminion game 5";
+    /** Saved before version 13.2b, see Game.savedBefore132 */
+    private static final String VERSION_BEFORE_132 = "androminion game 4";
     /** Version 11.6b: presets with Platinum and Colony or Shelters only by chance, and Seaside's second edition without Cutpurse */
     private static final String VERSION_BEFORE_117 = "androminion game 3";
     /** Before version 11.6b: games without the second editions of Seaside and Prosperity, and with the old computer players */
@@ -49,6 +51,7 @@ public class GameRecord {
     private boolean mintOnBuy = false;
     private boolean before116 = false;
     private boolean before117 = false;
+    private boolean before132 = false;
     /** How many choices the record has, see canUndo() */
     private int choices = 0;
 
@@ -122,7 +125,7 @@ public class GameRecord {
     }
 
     private static GameRecord parse(String[] lines) {
-        if (!Arrays.asList(VERSION, VERSION_BEFORE_117, VERSION_BEFORE_116, VERSION_MINT_ON_BUY).contains(lines[0]))
+        if (!Arrays.asList(VERSION, VERSION_BEFORE_132, VERSION_BEFORE_117, VERSION_BEFORE_116, VERSION_MINT_ON_BUY).contains(lines[0]))
             return null;
         long seed = Long.parseLong(lines[1].split("\t")[1]);
         ArrayList<String> args = new ArrayList<String>();
@@ -132,7 +135,8 @@ public class GameRecord {
 
         GameRecord record = new GameRecord(seed, args.toArray(new String[0]));
         record.mintOnBuy = lines[0].equals(VERSION_MINT_ON_BUY);
-        record.before117 = !lines[0].equals(VERSION);
+        record.before132 = !lines[0].equals(VERSION);
+        record.before117 = record.before132 && !lines[0].equals(VERSION_BEFORE_132);
         record.before116 = record.before117 && !lines[0].equals(VERSION_BEFORE_117);
         for (i++; i < lines.length; i++) {
             String[] step = lines[i].split("\t", -1);
@@ -170,6 +174,11 @@ public class GameRecord {
     /** @return whether the game was started before version 11.6b, see Game.savedBefore116 */
     boolean isBefore116() {
         return before116;
+    }
+
+    /** @return whether the game was started before version 13.2b, see Game.savedBefore132 */
+    public boolean isBefore132() {
+        return before132;
     }
 
     /** @return whether the game was started before version 11.7b, see Game.savedBefore117 */

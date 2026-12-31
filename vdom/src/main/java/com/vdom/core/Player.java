@@ -697,7 +697,7 @@ public abstract class Player {
                     }
 
                     Card card = playedCards.remove(index);
-                    if (card.equals(Cards.hermit) &&
+                    if (Game.savedBefore132 && card.equals(Cards.hermit) &&
                         (context != null) && 
                         (context.totalCardsBoughtThisTurn == 0)) {
                         controlPlayer.gainNewCard(Cards.madman, card, context);
@@ -1706,7 +1706,7 @@ public abstract class Player {
         boolean willDiscard = false;
         Card exchange = null;
         
-        if (card.equals(Cards.hermit)) {
+        if (Game.savedBefore132 && card.equals(Cards.hermit)) {
             if (!commandedDiscard && 
                 (context != null) && 
                 (context.totalCardsBoughtThisTurn == 0))
@@ -1785,7 +1785,7 @@ public abstract class Player {
         			MoveContext villageGreenContext = (context.player != this) ? new MoveContext(game, this) : context;
                     if(controlPlayer.villageGreen_shouldPlay(villageGreenContext)) {
                     	discard.remove(card);
-                    	card.play(game, context, false, false, false);
+                    	card.play(game, Game.savedBefore132 ? context : villageGreenContext, false, false, false);
                     }
         		}
             }
@@ -1806,6 +1806,50 @@ public abstract class Player {
             
             event.setPlayer(this);
             context.game.broadcastEvent(event);
+        }
+
+        if (willDiscard && commandedDiscard && (card.equals(Cards.trail) || card.equals(Cards.weaver)))
+            playMovedCard(card, context);
+    }
+
+    /** Trail and Weaver, which was just gained, trashed or discarded: the player may play it, if it's still there. */
+    void playMovedCard(Card card, MoveContext context) {
+        MoveContext ownContext = context != null && context.player == this ? context : new MoveContext(game, this);
+        if (!isWhereCardsGo(card))
+            return;
+        if (card.equals(Cards.trail) ? controlPlayer.trail_shouldPlay(ownContext) : controlPlayer.weaver_shouldPlay(ownContext))
+            playFromWhereItIs(card, ownContext);
+    }
+
+    private boolean isWhereCardsGo(Card card) {
+        return discard.indexOf(card.getId()) != -1 || hand.indexOf(card.getId()) != -1 || deck.indexOf(card.getId()) != -1
+                || indexInTrash(card) != -1;
+    }
+
+    private int indexInTrash(Card card) {
+        List<Card> trash = isPossessed() ? game.possessedTrashPile : game.trashPile;
+        for (int i = trash.size() - 1; i >= 0; i--) {
+            if (trash.get(i) == card)
+                return i;
+        }
+        return -1;
+    }
+
+    /** Plays a card that was just gained, trashed or discarded from the place to which it went. */
+    void playFromWhereItIs(Card card, MoveContext context) {
+        int inTrash = indexInTrash(card);
+        if (inTrash != -1) {
+            (isPossessed() ? game.possessedTrashPile : game.trashPile).remove(inTrash);
+            card.play(game, context, false);
+            return;
+        }
+        for (CardList cards : new CardList[] {discard, hand, deck}) {
+            int index = cards.indexOf(card.getId());
+            if (index != -1) {
+                cards.remove(index);
+                card.play(game, context, false);
+                return;
+            }
         }
     }
 
@@ -1951,6 +1995,10 @@ public abstract class Player {
 
         // Execute special card logic when the trashing occurs
         card.isTrashed(context);
+        if (card.equals(Cards.nomads) && context.player == this)
+            context.addCoins(2);
+        if (card.equals(Cards.trail))
+            playMovedCard(card, context);
 
         // Market Square trashing reaction
         boolean hasMarketSquare = context.getPlayer().hand.contains(Cards.marketSquare);
@@ -3161,4 +3209,42 @@ public abstract class Player {
     public abstract Card warChest_cardToName(MoveContext context);
 
     public abstract Card warChest_cardToObtain(MoveContext context);
+
+    // Hinterlands, second edition
+
+    public enum WeaverOption {
+        GainSilvers,
+        GainCard
+    }
+
+    /** @return whether to play Trail, which was just gained, trashed or discarded */
+    public abstract boolean trail_shouldPlay(MoveContext context);
+
+    /** @return whether to play Weaver, which was just discarded */
+    public abstract boolean weaver_shouldPlay(MoveContext context);
+
+    public abstract WeaverOption weaver_chooseOption(MoveContext context);
+
+    public abstract Card weaver_cardToObtain(MoveContext context);
+
+    public abstract Card berserker_cardToObtain(MoveContext context, int maxCost);
+
+    public abstract Card[] berserker_attack_cardsToKeep(MoveContext context);
+
+    /** @return up to 2 cards */
+    public abstract Card[] souk_cardsToTrash(MoveContext context);
+
+    public abstract Card wheelwright_cardToDiscard(MoveContext context);
+
+    public abstract Card wheelwright_cardToObtain(MoveContext context, int maxCost, int maxDebt, boolean potion);
+
+    // The changes that the game's designer suggested
+
+    public abstract Card harvestChanged_cardToKeep(MoveContext context, Card[] cards);
+
+    public abstract Card nobleBrigandChanged_treasureToTrash(MoveContext context, Card[] treasures);
+
+    public abstract boolean nobleBrigandChanged_shouldGain(MoveContext context, Card card);
+
+    public abstract Card oracleChanged_cardToTrash(MoveContext context);
 }

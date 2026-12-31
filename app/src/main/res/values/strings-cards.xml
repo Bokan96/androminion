@@ -315,13 +315,13 @@
     <string name="Embassy_name">Embassy</string>
     <string name="Embassy_desc">Discard 3 cards - When you gain this, each other player gains a Silver.</string>
     <string name="Farmland_name">Farmland</string>
-    <string name="Farmland_desc">When you buy this, trash a card from your hand. Gain a card costing exactly $2 more than the trashed card.</string>
+    <string name="Farmland_desc">When you gain this, trash a card from your hand and gain a non-Farmland card costing exactly $2 more.</string>
     <string name="FoolsGold_name">Fool\'s Gold</string>
     <string name="FoolsGold_desc">If this is the first time you played a Fool\'s Gold this turn, +$1, otherwise +$4.\n—\nWhen another player gains a Province, you may trash this from your hand to gain a Gold onto your deck.</string>
     <string name="Haggler_name">Haggler</string>
-    <string name="Haggler_desc">—\nWhile you have this in play, when you buy a card, gain a cheaper non-Victory card.</string>
+    <string name="Haggler_desc">This turn, when you gain a card that you bought, also gain a cheaper non-Victory card.</string>
     <string name="Highway_name">Highway</string>
-    <string name="Highway_desc">—\nWhile this is in play, cards cost $1 less.</string>
+    <string name="Highway_desc">This turn, cards cost $1 less.</string>
     <string name="IllGottenGains_name">Ill-Gotten Gains</string>
     <string name="IllGottenGains_desc">You may gain a Copper to your hand.\n—\nWhen you gain this, each other player gains a Curse.</string>
     <string name="Inn_name">Inn</string>
@@ -353,7 +353,7 @@
     <string name="Tunnel_name">Tunnel</string>
     <string name="Tunnel_desc">When you discard this other than during a Clean-up phase, you may reveal it. If you do, gain a Gold.</string>
     <string name="Princess_name">Princess</string>
-    <string name="Princess_desc">While this is in play, cards cost $2 less.\n(This is not in the Supply.)</string>
+    <string name="Princess_desc">This turn, cards cost $2 less.\n(This is not in the Supply.)</string>
     <string name="BagofGold_name">Bag of Gold</string>
     <string name="BagofGold_desc">Gain a Gold, putting it on top of your deck.\n(This is not in the Supply.)</string>
     <string name="Diadem_name">Diadem</string>
@@ -417,7 +417,7 @@
     <string name="Rogue_name">Rogue</string>
     <string name="Rogue_desc">If there are any cards in the trash costing from $3 to $6, gain one of them. Otherwise, each other player reveals the top 2 cards of his deck, trashes one of them costing from $3 to $6, and discards the rest.</string>
     <string name="Counterfeit_name">Counterfeit</string>
-    <string name="Counterfeit_desc">When you play this, you may play a Treasure from your hand twice. If you do, trash that Treasure.</string>
+    <string name="Counterfeit_desc">You may play a non-Duration Treasure from your hand twice. If you do, trash that Treasure.</string>
     <string name="Pillage_name">Pillage</string>
     <string name="Pillage_desc">Trash this. If you did, gain 2 Spoils, and each other player with 5 or more cards in hand reveals their hand and discards a card that you choose.</string>
     <string name="Spoils_name">Spoils</string>
@@ -435,7 +435,7 @@
     <string name="VirtualRuins_name">Ruins</string>
     <string name="VirtualRuins_desc"/>
     <string name="Hovel_name">Hovel</string>
-    <string name="Hovel_desc">When you buy a Victory card, you may trash this from your hand</string>
+    <string name="Hovel_desc">When you gain a Victory card, you may trash this from your hand.</string>
     <string name="OvergrownEstate_name">Overgrown Estate</string>
     <string name="OvergrownEstate_desc">When you trash this, +1 Card</string>
     <string name="Necropolis_name">Necropolis</string>
@@ -449,7 +449,7 @@
     <string name="Marauder_name">Marauder</string>
     <string name="Marauder_desc">Gain a Spoils from the Spoils pile. Each other player gains a Ruins.</string>
     <string name="Hermit_name">Hermit</string>
-    <string name="Hermit_desc">Look through your discard pile. You may trash a card from your discard pile or hand that is not a Treasure. Gain a card costing up to $3. When you discard this from play, if you did not buy any cards this turn, trash this and gain a Madman from the Madman pile.</string>
+    <string name="Hermit_desc">Look through your discard pile. You may trash a card from your discard pile or hand that is not a Treasure. Gain a card costing up to $3.\n—\nAt the end of your Buy phase, if you didn\'t gain any cards in it, exchange this for a Madman.</string>
     <string name="Madman_name">Madman</string>
     <string name="Madman_desc">Return this to the Madman pile. If you do, +1 Card per card in your hand. (This is not in the Supply.)</string>
     <string name="Vagrant_name">Vagrant</string>
@@ -1462,4 +1462,41 @@
     <string name="TrappersLodge_desc">When you gain a card, you may spend a Favor to put it onto your deck.</string>
     <string name="WoodworkersGuild_name">Woodworkers\' Guild</string>
     <string name="WoodworkersGuild_desc">At the start of your Buy phase, you may spend a Favor to trash an Action card from your hand. If you did, gain an Action card.</string>
+
+    <!-- Hinterlands, second edition -->
+    <string name="GuardDog_name">Guard Dog</string>
+    <string name="GuardDog_desc">If you have 5 or fewer cards in hand, +2 Cards.\n—\nWhen another player plays an Attack, you may first play this from your hand.</string>
+    <string name="Nomads_name">Nomads</string>
+    <string name="Nomads_desc">—\nWhen you gain or trash this, +$2.</string>
+    <string name="Trail_name">Trail</string>
+    <string name="Trail_desc">—\nWhen you gain, trash, or discard this other than in Clean-up, you may play it.</string>
+    <string name="Weaver_name">Weaver</string>
+    <string name="Weaver_desc">Gain two Silvers or a card costing up to $4.\n—\nWhen you discard this other than in Clean-up, you may play it.</string>
+    <string name="Berserker_name">Berserker</string>
+    <string name="Berserker_desc">Gain a card costing less than this. Each other player discards down to 3 cards in hand.\n—\nWhen you gain this, if you have an Action in play, play this.</string>
+    <string name="Cauldron_name">Cauldron</string>
+    <string name="Cauldron_desc">The third time you gain an Action this turn, each other player gains a Curse.</string>
+    <string name="Souk_name">Souk</string>
+    <string name="Souk_desc">-$1 per card in your hand. (You can\'t go below $0.)\n—\nWhen you gain this, trash up to 2 cards from your hand.</string>
+    <string name="Wheelwright_name">Wheelwright</string>
+    <string name="Wheelwright_desc">You may discard a card to gain an Action card costing as much as it or less.</string>
+    <string name="WitchsHut_name">Witch\'s Hut</string>
+    <string name="WitchsHut_desc">Discard 2 cards, revealed. If they\'re both Actions, each other player gains a Curse.</string>
+    <!-- The changes that the game's designer suggested -->
+    <string name="CacheChanged_name">Cache*</string>
+    <string name="CacheChanged_desc">When you gain this, gain two Coppers.</string>
+    <string name="DuchessChanged_name">Duchess*</string>
+    <string name="DuchessChanged_desc">Look at the top card of your deck. You may discard it.\n—\nIn games using this, when you gain a Duchy, you may gain a Duchess.</string>
+    <string name="HarvestChanged_name">Harvest*</string>
+    <string name="HarvestChanged_desc">Reveal the top 4 cards of your deck. Put one into your hand and discard the rest. +$1 per differently named card revealed.</string>
+    <string name="IllGottenGainsChanged_name">Ill-Gotten Gains*</string>
+    <string name="IllGottenGainsChanged_desc">—\nWhen you gain this, each other player gains a Curse.</string>
+    <string name="MandarinChanged_name">Mandarin*</string>
+    <string name="MandarinChanged_desc">Put a card from your hand onto your deck.\n—\nWhen you gain this, put all Treasures you have in play onto your deck in any order.</string>
+    <string name="MargraveChanged_name">Margrave*</string>
+    <string name="MargraveChanged_desc">Each other player draws a card, then discards down to 3 cards in hand.</string>
+    <string name="NobleBrigandChanged_name">Noble Brigand*</string>
+    <string name="NobleBrigandChanged_desc">Each other player reveals the top 2 cards of their deck, trashes a revealed Treasure other than Copper, and discards the rest. If they didn\'t reveal a Treasure, they gain a Copper. You may gain the trashed cards.\n—\nWhen you gain this, do its attack.</string>
+    <string name="OracleChanged_name">Oracle*</string>
+    <string name="OracleChanged_desc">Trash a card from your hand. +1 Card per $1 it costs.</string>
 </resources>

@@ -425,9 +425,7 @@ public class CardImplRenaissance extends CardImpl {
 	
 	private void scholar(Game game, MoveContext context, Player player, PlayContext playContext) {
 		if (player.getHand().size() > 0) {
-            while (!player.getHand().isEmpty()) {
-                player.discard(player.getHand().remove(0), this, context);
-            }
+            discardHand(context, player);
         }
 		for (int i = 0; i < 7; ++i) {
 			game.drawToHand(context, this, 7 - i, playContext);

@@ -298,6 +298,7 @@
   <string name="cultist_play_next">手札から他の狂信者を使う</string>
   <string name="urchin_trash_for_mercenary">傭兵のために浮浪児を廃棄する</string>
   <string name="madman_option">狂人を戻す</string>
-
-
+  <string name="weaver_gain_silvers">銀貨2枚を獲得する</string>
+  <string name="weaver_gain_card">コスト(4) コイン以下のカード1枚を獲得する</string>
+  <string name="harvest_to_hand">手札に加えるカードを選ぶ [%1$s]</string>
 </resources>

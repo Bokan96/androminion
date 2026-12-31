@@ -74,6 +74,8 @@ public class CardImplDarkAges extends CardImpl {
             break;
         case Hermit:
             hermit(context, game, currentPlayer);
+            if (!Game.savedBefore132)
+                context.hermitsPlayed.add(this);
             break;
         case Ironmonger:
             ironmonger(game, currentPlayer, context, playContext);

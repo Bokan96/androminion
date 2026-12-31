@@ -480,7 +480,8 @@ public class GlossaryList {
     }
 
     /** @return whether it is one of the piles that a game is played with, also if it can't be played here yet */
-    private static boolean isKingdomCard(Card card, Expansion expansion) {
+    private static boolean isKingdomCard(Card version, Expansion expansion) {
+        Card card = Cards.getOriginalCard(version);
         return expansion != null && !isWide(card) && (Cards.actionCards.contains(card)
                 || Cards.alliesCards.contains(card) && !Cards.alliesPileCards.contains(card));
     }

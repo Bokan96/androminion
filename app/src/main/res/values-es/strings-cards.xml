@@ -315,13 +315,13 @@
     <string name="Embassy_name">Embajada</string>
     <string name="Embassy_desc">Descarta 3 cartas. - Cuando ganes esta carta, cada jugador (menos tú) gana una carta de Plata.</string>
     <string name="Farmland_name">Tierra de Labranza</string>
-    <string name="Farmland_desc">Cuando compres esta carta, elimina una carta de tu mano y gana una carta que cueste exactamente $2 más que la carta eliminada.</string>
+    <string name="Farmland_desc">Cuando ganes esta carta, elimina una carta de tu mano y gana una carta que cueste exactamente $2 más y que no sea una Tierra de Labranza.</string>
     <string name="FoolsGold_name">Oro Falso</string>
     <string name="FoolsGold_desc">Si se trata de la primera vez en este turno que juegas un Oro Falso, +$1. En cualquier otro caso, +$4.\n—\nCuando otro jugador gane una Provincia, puedes eliminar esta carta de tu mano para ganar una carta de Oro encima de tu mazo.</string>
     <string name="Haggler_name">Regateador</string>
-    <string name="Haggler_desc">—\nMientras que tengas esta carta en juego, cada vez que compres una carta, ganas otra carta que no sea de Victoria con un coste inferior.</string>
+    <string name="Haggler_desc">Este turno, cuando ganes una carta que hayas comprado, gana también una carta más barata que no sea de Victoria.</string>
     <string name="Highway_name">Carretera</string>
-    <string name="Highway_desc">—\nMientras esta carta esté en juego, todas las cartas cuestan $1 menos.</string>
+    <string name="Highway_desc">Este turno, las cartas cuestan $1 menos.</string>
     <string name="IllGottenGains_name">Dinero Sucio</string>
     <string name="IllGottenGains_desc">Puedes ganar una carta de Cobre a tu mano.\n—\nCuando ganes esta carta, cada jugador (menos tú) gana una Maldición.</string>
     <string name="Inn_name">Posada</string>
@@ -353,7 +353,7 @@
     <string name="Tunnel_name">Túnel</string>
     <string name="Tunnel_desc">Al descartar esta carta por cualquier motivo que no sea en la Fase de Mantenimiento, puedes enseñarla. Si lo haces, ganas una carta de Oro.</string>
     <string name="Princess_name">Princesa</string>
-    <string name="Princess_desc">Mientras esta carta esté en juego, las cartas cuestas (2) menos, pero nunca menos de (0)</string>
+    <string name="Princess_desc">Este turno, las cartas cuestan $2 menos.</string>
     <string name="BagofGold_name">Bolsa de Oro</string>
     <string name="BagofGold_desc">Gana una carta de Oro y colócala encima de tu mazo.</string>
     <string name="Diadem_name">Diadema</string>
@@ -417,7 +417,7 @@
     <string name="Rogue_name">Granuja</string>
     <string name="Rogue_desc">Si hay alguna carta eliminada que cueste entre $3 y $6, gana una de ellas. Si no, cada jugador (menos tú) revela las 2 cartas superiores de su mazo, elimina una que cueste entre $3 y $6 y descarta el resto.</string>
     <string name="Counterfeit_name">Falsificación</string>
-    <string name="Counterfeit_desc">Cuando juegues esta carta, puedes jugar una carta de Tesoro de tu mano dos veces. Si lo haces, elimina esa carta de Tesoro.</string>
+    <string name="Counterfeit_desc">Puedes jugar dos veces una carta de Tesoro de tu mano que no sea de Duración. Si lo haces, elimina esa carta de Tesoro.</string>
     <string name="Pillage_name">Pillaje</string>
     <string name="Pillage_desc">Elimina esta carta. Si lo haces, gana 2 cartas de Botín, y cada jugador (menos tú) que tenga 5 o más cartas en su mano revela su mano y se descarta de la carta que tú elijas.</string>
     <string name="Spoils_name">Botín</string>
@@ -435,7 +435,7 @@
     <string name="VirtualRuins_name">Ruinas</string>
     <string name="VirtualRuins_desc"/>
     <string name="Hovel_name">Casucha</string>
-    <string name="Hovel_desc">Cuando compres una carta de Victoria, puedes eliminar esta carta de tu mano.</string>
+    <string name="Hovel_desc">Cuando ganes una carta de Victoria, puedes eliminar esta carta de tu mano.</string>
     <string name="OvergrownEstate_name">Finca Abandonada</string>
     <string name="OvergrownEstate_desc">Cuando elimines esta carta, +1 Carta.</string>
     <string name="Necropolis_name">Necrópolis</string>
@@ -449,7 +449,7 @@
     <string name="Marauder_name">Salteador</string>
     <string name="Marauder_desc">Gana una carta de Botín del montón de Botines. Cada jugador (menos tú) gana una carta de Ruinas.</string>
     <string name="Hermit_name">Ermitaño</string>
-    <string name="Hermit_desc">Mira tu pila de descartes. Puedes eliminar una carta de tu pila de descartes o de tu mano que no sea una carta de Tesoro. Gana una carta con un coste máximo de $3.\nCuando descartes esta carta de tu zona de juego, si no compraste ninguna carta en este turno, elimina esta carta y gana un Loco del montón de Locos.</string>
+    <string name="Hermit_desc">Mira tu pila de descartes. Puedes eliminar una carta de tu pila de descartes o de tu mano que no sea una carta de Tesoro. Gana una carta con un coste máximo de $3.\n—\nAl final de tu Fase de Compra, si no ganaste ninguna carta en ella, intercambia esta carta por un Loco.</string>
     <string name="Madman_name">Loco</string>
     <string name="Madman_desc">Devuelve esta carta al montón de Locos. Si lo haces, +1 Carta por cada carta que tengas en la mano. (Este montón no está en el Suministro).</string>
     <string name="Vagrant_name">Vagabundo</string>
@@ -1263,4 +1263,41 @@
     
     <string name="Summon_name">Convocar</string>
     <string name="Summon_desc">Ganas una carta de Acción con un coste máximo de $4. Apártala. Si lo haces, al comienzo de tu próximo turno, juégala.</string>
+
+    <!-- Hinterlands, second edition -->
+    <string name="GuardDog_name">Perro Guardián</string>
+    <string name="GuardDog_desc">Si tienes 5 cartas o menos en la mano, +2 Cartas.\n—\nCuando otro jugador juegue una carta de Ataque, puedes jugar antes esta carta de tu mano.</string>
+    <string name="Nomads_name">Nómadas</string>
+    <string name="Nomads_desc">—\nCuando ganes o elimines esta carta, +$2.</string>
+    <string name="Trail_name">Sendero</string>
+    <string name="Trail_desc">—\nCuando ganes, elimines o descartes esta carta fuera de la Fase de Mantenimiento, puedes jugarla.</string>
+    <string name="Weaver_name">Tejedora</string>
+    <string name="Weaver_desc">Gana dos cartas de Plata o una carta con un coste máximo de $4.\n—\nAl descartar esta carta fuera de la Fase de Mantenimiento, puedes jugarla.</string>
+    <string name="Berserker_name">Berserker</string>
+    <string name="Berserker_desc">Gana una carta que cueste menos que esta. Los demás jugadores se descartan hasta quedarse con 3 cartas en la mano.\n—\nCuando ganes esta carta, si tienes una carta de Acción en juego, juega esta carta.</string>
+    <string name="Cauldron_name">Caldero</string>
+    <string name="Cauldron_desc">La tercera vez que ganes una carta de Acción en este turno, cada jugador (menos tú) gana una Maldición.</string>
+    <string name="Souk_name">Zoco</string>
+    <string name="Souk_desc">-$1 por cada carta en tu mano. (No puedes bajar de $0.)\n—\nCuando ganes esta carta, elimina hasta 2 cartas de tu mano.</string>
+    <string name="Wheelwright_name">Carretero</string>
+    <string name="Wheelwright_desc">Puedes descartar una carta para ganar una carta de Acción que cueste lo mismo o menos.</string>
+    <string name="WitchsHut_name">Choza de la Bruja</string>
+    <string name="WitchsHut_desc">Descarta 2 cartas mostrándolas. Si ambas son de Acción, cada jugador (menos tú) gana una Maldición.</string>
+    <!-- The changes that the game's designer suggested -->
+    <string name="CacheChanged_name">Hallazgo*</string>
+    <string name="CacheChanged_desc">Cuando ganes esta carta, gana además 2 cartas de Cobre.</string>
+    <string name="DuchessChanged_name">Duquesa*</string>
+    <string name="DuchessChanged_desc">Mira la carta superior de tu mazo. Puedes descartarla.\n—\nSi esta carta forma parte del Suministro, cada vez que ganes un Ducado, puedes ganar además una Duquesa.</string>
+    <string name="HarvestChanged_name">Cosecha*</string>
+    <string name="HarvestChanged_desc">Revela las 4 cartas superiores de tu mazo. Pon una en tu mano y descarta el resto. +$1 por cada carta revelada con nombre diferente.</string>
+    <string name="IllGottenGainsChanged_name">Dinero Sucio*</string>
+    <string name="IllGottenGainsChanged_desc">—\nCuando ganes esta carta, cada jugador (menos tú) gana una Maldición.</string>
+    <string name="MandarinChanged_name">Mandarín*</string>
+    <string name="MandarinChanged_desc">Pon una carta de tu mano encima de tu mazo.\n—\nCuando ganes esta carta, coloca todos los Tesoros que tengas en juego encima de tu mazo, en el orden que quieras.</string>
+    <string name="MargraveChanged_name">Margrave*</string>
+    <string name="MargraveChanged_desc">Cada jugador (menos tú) roba una carta y luego se descarta hasta quedarse con 3 cartas en la mano.</string>
+    <string name="NobleBrigandChanged_name">Bandido Honrado*</string>
+    <string name="NobleBrigandChanged_desc">Cada jugador (menos tú) revela las 2 cartas superiores de su mazo, elimina un Tesoro revelado que no sea Cobre y descarta el resto. Si no reveló ningún Tesoro, gana un Cobre. Puedes ganar las cartas eliminadas.\n—\nCuando ganes esta carta, haz su ataque.</string>
+    <string name="OracleChanged_name">Oráculo*</string>
+    <string name="OracleChanged_desc">Elimina una carta de tu mano. +1 Carta por cada $1 que cueste.</string>
 </resources>

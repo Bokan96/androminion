@@ -61,6 +61,7 @@ import com.vdom.core.Player.TorturerOption;
 import com.vdom.core.Player.TournamentOption;
 import com.vdom.core.Player.CrystalBallOption;
 import com.vdom.core.Player.InvestmentOption;
+import com.vdom.core.Player.WeaverOption;
 import com.vdom.core.Player.TransportOption;
 import com.vdom.core.Player.TreasurerOption;
 import com.vdom.core.Player.TrustySteedOption;
@@ -1066,6 +1067,10 @@ public class Strings {
             }
         } else if (cardName.equals(getCardName(Cards.bandit))) {
             return getString(R.string.bandit_treasure_to_trash);
+        } else if (cardName.equals(getCardName(Cards.nobleBrigandChanged))) {
+            return getString(R.string.treasure_to_trash);
+        } else if (cardName.equals(getCardName(Cards.harvestChanged))) {
+            return format(R.string.harvest_to_hand, cardName);
         } else if (cardName.equals(getCardName(Cards.watchTower))) {
             return format(R.string.watch_tower_query, getCardName((Card)extras[0]));
         } else if (cardName.equals(getCardName(Cards.wineMerchant))) {
@@ -1411,6 +1416,8 @@ public class Strings {
             } else if (option == InvestmentOption.TrashForVictoryTokens) {
                 return getString(R.string.investment_option_trash);
             }
+        } else if (option instanceof WeaverOption) {
+            return getString(option == WeaverOption.GainSilvers ? R.string.weaver_gain_silvers : R.string.weaver_gain_card);
         } else if (option instanceof CrystalBallOption) {
             if (option == CrystalBallOption.Trash) {
                 return getString(R.string.trash);
@@ -1496,7 +1503,7 @@ public class Strings {
         } else if (cardName.equals(getCardName(Cards.cultist))) {
             strings[1] = getString(R.string.cultist_play_next);
             strings[2] = getString(R.string.pass);
-        } else if (cardName.equals(getCardName(Cards.duchess))) {
+        } else if (cardName.equals(getCardName(Cards.duchess)) || cardName.equals(getCardName(Cards.duchessChanged))) {
             if (extras == null) {
                 // This is asking if you want to _gain_ a duchess (upon purchase of a duchy).
                 strings[0] = getString(R.string.duchess_query);
@@ -1578,6 +1585,9 @@ public class Strings {
             strings[0] = Strings.format(R.string.noble_brigand_query, extras[0]);
             strings[1] = getCardName((Card) extras[1]);
             strings[2] = getCardName((Card) extras[2]);
+        } else if (cardName.equals(getCardName(Cards.nobleBrigandChanged))) {
+            strings[1] = format(R.string.trader_gain, getCardName((Card) extras[0]));
+            strings[2] = getString(R.string.pass);
         } else if (cardName.equals(getCardName(Cards.oracle))) {
             String cardNames = combineCardNames(extras, 1);
             strings[0] = format(R.string.card_revealed, extras[0], cardNames);
@@ -1726,6 +1736,10 @@ public class Strings {
         } else if (cardName.equals(getCardName(Cards.sailor))) {
             strings[0] = format(R.string.gained_card, getCardName((Card)extras[0])) + " [" + cardName + "]";
             strings[1] = format(R.string.vassal_option_play, getCardName((Card)extras[0]));
+            strings[2] = getString(R.string.pass);
+        } else if (cardName.equals(getCardName(Cards.trail)) || cardName.equals(getCardName(Cards.weaver))) {
+            strings[0] = format(R.string.vassal_option_play, cardName); // another one can be in play already
+            strings[1] = getString(R.string.reaction_play);
             strings[2] = getString(R.string.pass);
         } else if (cardName.equals(getCardName(Cards.pirate)) || cardName.equals(getCardName(Cards.clerk)) ||
         		cardName.equals(getCardName(Cards.blackCat)) || 
@@ -2258,6 +2272,11 @@ public class Strings {
             Cards.seaWitch,
             Cards.anvil,
             Cards.investment,
+            /*Hinterlands, second edition, and the designer's changes*/
+            Cards.weaver,
+            Cards.souk,
+            Cards.wheelwright,
+            Cards.oracleChanged,
             /*Adventures*/
             Cards.amulet,
             Cards.artificer,
@@ -2425,7 +2444,7 @@ public class Strings {
             return getActionString(sco);
         }
 
-        Integer actionText = ACTION_TEXTS.get(sco.cardResponsible.getSafeName());
+        Integer actionText = ACTION_TEXTS.get(Cards.getOriginalCard(sco.cardResponsible).getSafeName());
         if (actionText != null) {
             return format(actionText, cardName);
         }
@@ -2504,6 +2523,8 @@ public class Strings {
             } else {
                 return getString(R.string.throne_room_part);
             }
+        } else if (cardName.equals(getCardName(Cards.berserker))) {
+            return sco.actionType == ActionType.GAIN ? getActionString(sco) : format(R.string.cards_to_keep, cardName);
         } else if (cardName.equals(getCardName(Cards.mercenary))) {
             if (sco.actionType == ActionType.TRASH) {
                 return getActionString(sco);

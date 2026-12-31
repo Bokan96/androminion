@@ -26,6 +26,11 @@ public class MoveContext {
     public int coppersmithsPlayed = 0;
     public int schemesPlayed = 0;
     public int crossroadsPlayed = 0;
+    public int hagglersPlayed = 0;
+    /** For each Cauldron played in this turn the players it affects */
+    public ArrayList<ArrayList<Player>> cauldronAttacks = new ArrayList<ArrayList<Player>>();
+    /** Hermits that are exchanged at the end of the Buy phase if no card is gained in it */
+    public ArrayList<Card> hermitsPlayed = new ArrayList<Card>();
     
     public int foolsGoldPlayed = 0;
     public ArrayList<DurationEffect> cargoShipsEffectsPending = new ArrayList<Player.DurationEffect>();

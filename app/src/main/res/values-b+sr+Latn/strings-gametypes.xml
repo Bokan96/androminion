@@ -92,6 +92,7 @@
   <string name="TheDukesBall_gametype">Vojvodin bal</string>
     
   <string name="Travelers_gametype">Putnici</string> 
+  <string name="Runners_gametype">Trkači</string>
   <string name="Diplomacy_gametype">Diplomatija</string>
     
   <string name="SchemesAndDreams_gametype">Spletke i snovi</string> 

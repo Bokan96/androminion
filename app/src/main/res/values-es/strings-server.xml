@@ -620,4 +620,7 @@
   <string name="innovation_set_aside_to_play">Apartar %1$s y jugar ahora</string>
 
   <string name="card_played_as_card">%1$s (jugado como %2$s)</string>
+  <string name="weaver_gain_silvers">Ganar dos cartas de Plata</string>
+  <string name="weaver_gain_card">Ganar una carta que cueste hasta $4</string>
+  <string name="harvest_to_hand">Elige una carta para poner en tu mano [%1$s]</string>
 </resources>

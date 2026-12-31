@@ -51,6 +51,7 @@ import com.mehtank.androminion.ui.NumberView;
 import com.mehtank.androminion.ui.Strings;
 import com.mehtank.androminion.util.CardImages;
 import com.mehtank.androminion.util.CardStatus;
+import com.mehtank.androminion.util.Editions;
 import com.mehtank.androminion.util.ExpansionIcons;
 import com.mehtank.androminion.util.SoundEffects;
 import com.mehtank.androminion.util.ThemeSetter;
@@ -108,9 +109,7 @@ public class GlossaryActivity extends AppActivity {
         expansions.add(null);
         for (Expansion expansion : Expansion.values()) {
             // The cards of all editions belong to the first one
-            boolean isEdition = expansion == Expansion.Base2E || expansion == Expansion.Intrigue2E
-                    || expansion == Expansion.Seaside2E || expansion == Expansion.Prosperity2E;
-            if (!expansion.isAggregate() && !isEdition)
+            if (!expansion.isAggregate() && Editions.getFirst(expansion) == expansion)
                 expansions.add(expansion);
         }
 

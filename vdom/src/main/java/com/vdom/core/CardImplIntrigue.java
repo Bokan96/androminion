@@ -392,9 +392,7 @@ public class CardImplIntrigue extends CardImpl {
                 if (player == currentPlayer || player.hand.size() >= 5) {
                     MoveContext targetContext = new MoveContext(game, player);
                     targetContext.attackedPlayer = player;
-                    while (!player.hand.isEmpty()) {
-                        player.discard(player.hand.remove(0), this, targetContext);
-                    }
+                    discardHand(targetContext, player);
                     // Uses "draw" instead of "+Card" for other players
                     PlayContext drawContext = player == currentPlayer ? playContext : new PlayContext();
                     game.drawToHand(targetContext, this, 4, drawContext);

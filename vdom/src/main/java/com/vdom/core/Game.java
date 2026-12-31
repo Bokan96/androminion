@@ -135,6 +135,13 @@ public class Game {
     public static boolean savedBefore116 = false;
     /** The game was saved before version 11.7b. Platinum and Colony, and Shelters, were a matter of chance in presets, too. */
     public static boolean savedBefore117 = false;
+    /**
+     * The game was saved before version 13.2b, so it goes on with the older rules of Hermit, Hovel, Farmland, Haggler,
+     * Highway, Princess and Counterfeit, and without the second edition of Hinterlands.
+     */
+    public static boolean savedBefore132 = false;
+    /** Eight older cards are used with the changes that the game's designer suggested, see Cards.inUse() */
+    public static boolean designerChanges = false;
     public static boolean startGuildsCoinTokens = false; //only for testing
     public static boolean lessProvinces = false; //only for testing
     public static boolean noCards = false; //only for testing
@@ -1163,6 +1170,12 @@ public class Game {
         if (merchantGuildCoffers > 0) {
             player.gainGuildsCoinTokens(merchantGuildCoffers, context, Cards.merchantGuild);
         }
+
+        if (context.totalCardsGainedInMostRecentBuyPhase == 0) {
+            for (Card hermit : context.hermitsPlayed)
+                exchangeForMadman(player, hermit, context);
+        }
+        context.hermitsPlayed.clear();
 
         //Discard Wine Merchants from Tavern
         if(context.getCoinAvailableForBuy() >= 2) {
@@ -2248,6 +2261,7 @@ public class Game {
         errataPossession = PossessionPossessorTokens.DEBT;
         errataThroneRoomForced = false;
         errataShuffleDeckEmptyOnly = false;
+        designerChanges = false;
         startGuildsCoinTokens = false; //only for testing
         lessProvinces = false; //only for testing
         noCards = false;
@@ -2275,6 +2289,7 @@ public class Game {
         String errataMoneylenderForcedArg = "-erratamoneylenderforced";
         String errataPossessionArg = "-erratapossessortakestokens-";
         String errataShuffleDeckEmptyOnlyArg = "-erratashuffledeckemptyonly";
+        String designerChangesArg = "-designerchanges";
         String startGuildsCoinTokensArg = "-startguildscointokens"; //only for testing
         String lessProvincesArg = "-lessprovinces"; //only for testing
         String noCardsArg = "-nocards";
@@ -2344,6 +2359,8 @@ public class Game {
                 	errataThroneRoomForced = true;
                 } else if (arg.toLowerCase().equals(errataShuffleDeckEmptyOnlyArg)) {
                 	errataShuffleDeckEmptyOnly = true;
+                } else if (arg.toLowerCase().equals(designerChangesArg)) {
+                	designerChanges = true;
                 }
             }
         }
@@ -2653,7 +2670,8 @@ public class Game {
 
         // Other on-buy effects from triggers
         if(!(buy.is(Type.Event) || buy.is(Type.Project))) {
-        	haggler(context, buy);
+        	if (savedBefore132)
+        	    haggler(context, buy);
         	charmWhenBuy(context, buy);
         	basilicaWhenBuy(context);
         	colonnadeWhenBuy(context, buy);
@@ -2677,9 +2695,25 @@ public class Game {
             gainEvent.responsible = (card != null && card != buy) ? Cards.trader : null;
             gainEvent.newCard = true;
             context.game.broadcastEvent(gainEvent);
+            if (!savedBefore132 && (card == null || card.equals(buy)))
+                haggler(context, buy);
         }
         
         return card;
+    }
+
+    private void exchangeForMadman(Player player, Card hermit, MoveContext context) {
+        int index = player.playedCards.indexOf(hermit.getId());
+        if (index == -1 || isPileEmpty(Cards.madman))
+            return;
+        player.playedCards.remove(index);
+        getPile(hermit).addCard(hermit);
+        player.discard.add(takeFromPile(Cards.madman));
+        GameEvent event = new GameEvent(GameEvent.EventType.TravellerExchanged, context);
+        event.card = Cards.madman;
+        event.responsible = hermit;
+        event.setPlayer(player);
+        broadcastEvent(event);
     }
 
     public boolean canPayAnimalFairByTrashing(MoveContext context) {
@@ -2691,9 +2725,9 @@ public class Game {
 	}
 
 	private void haggler(MoveContext context, Card cardBought) {
-        if(!context.game.piles.containsKey(Cards.haggler.getName()))
-            return;
-        int hagglers = context.countCardsInPlay(Cards.haggler);
+        int hagglers = context.hagglersPlayed;
+        if (savedBefore132)
+            hagglers = piles.containsKey(Cards.haggler.getName()) ? context.countCardsInPlay(Cards.haggler) : 0;
 
         int cost = cardBought.getCost(context);
         int debt = cardBought.getDebtCost(context);
@@ -3566,6 +3600,15 @@ public class Game {
                 if (card != null && Cards.variablePileCardToRandomizer.containsKey(card)) {
                 	card = Cards.variablePileCardToRandomizer.get(card);
                 }
+                if (card == null) {
+                    // e.g. a game from the history that was played with the changes of the game's designer
+                    for (Card c : Cards.getCardsWithChanges()) {
+                        if (Cards.getChangedCard(c).getSafeName().equalsIgnoreCase(s))
+                            card = c;
+                    }
+                }
+                if (card != null && !((bane || wayOfTheMouse) && !CardSet.isValidBane(card)))
+                    card = Cards.inUse(card);
                 
                 if(card != null && bane) {
                     baneCard = card;
@@ -3645,6 +3688,7 @@ public class Game {
                     }
                 }
 
+                c = Cards.inUse(c);
                 Util.debug("Adding replacement for " + s + ": " + c);
                 addPile(c);
                 added += 1;
@@ -3664,16 +3708,18 @@ public class Game {
             }
 
             for(Card card : cardSet.getCards()) {
-                this.addPile(card);
+                this.addPile(Cards.inUse(card));
             }
 
             if(cardSet.getBaneCard() != null) {
                 this.baneCard = cardSet.getBaneCard();
+                if (CardSet.isValidBane(baneCard))
+                    baneCard = Cards.inUse(baneCard);
                 //Adding the bane card could probably be done in the CardSet class, but it seems better to call it out explicitly.
                 this.addPile(this.baneCard);
             }
             if (cardSet.getObeliskCard() != null) {
-            	this.obeliskCard = cardSet.getObeliskCard();
+            	this.obeliskCard = Cards.inUse(cardSet.getObeliskCard());
             }
             if (!savedBefore117) {
                 chanceForPlatColony = getChance(cardSet.getUsePlatColony(), chanceForPlatColony);
@@ -3684,6 +3730,8 @@ public class Game {
             }
             if (cardSet.getWayOfTheMouseCard() != null) {
             	this.wayOfTheMouseCard = cardSet.getWayOfTheMouseCard();
+            	if (CardSet.isValidWayOfTheMouseCard(wayOfTheMouseCard))
+            	    wayOfTheMouseCard = Cards.inUse(wayOfTheMouseCard);
             	addPile(wayOfTheMouseCard, 1, false, false, false);
             }
         }
@@ -3718,6 +3766,11 @@ public class Game {
                 		false).getCards();
             } else {
                 allCards = CardSet.getCardSet(GameType.Random, count+10).getCards();
+            }
+            if (designerChanges) {
+                allCards = new ArrayList<Card>(allCards);
+                for (int i = 0; i < allCards.size(); i++)
+                    allCards.set(i, Cards.inUse(allCards.get(i)));
             }
 
             List<Card> remainingCards = new ArrayList<Card>();
@@ -4468,19 +4521,26 @@ public class Game {
                     }
                     
                     Card gainedCardAbility = event.card;
+                    // The player chose to put it onto the deck, so it can't be played from where it was gained
+                    boolean movedToDeck = false;
 
                     if(!handled) {
                     	//handle gaining to particular locations
                     	if (context.isRoyalSealInPlay() && context.player.controlPlayer.royalSealTravellingFairTracker_shouldPutCardOnDeck((MoveContext) context, Cards.royalSeal, event.card)) {
                             player.putOnTopOfDeck(event.card, context, true);
+                            movedToDeck = true;
                     	} else if (context.travellingFairBought && context.player.controlPlayer.royalSealTravellingFairTracker_shouldPutCardOnDeck((MoveContext) context, Cards.travellingFair, event.card)) {
                     		player.putOnTopOfDeck(event.card, context, true);
+                    		movedToDeck = true;
                         } else if (context.wayOfTheSealPlayed && context.player.controlPlayer.royalSealTravellingFairTracker_shouldPutCardOnDeck((MoveContext) context, Cards.wayOfTheSeal, event.card)) {
                     		player.putOnTopOfDeck(event.card, context, true);
+                    		movedToDeck = true;
                         } else if ((context.countCardsInPlay(Cards.tracker) > 0) && context.player.controlPlayer.royalSealTravellingFairTracker_shouldPutCardOnDeck((MoveContext) context, Cards.tracker, event.card)) {
                     		player.putOnTopOfDeck(event.card, context, true);
+                    		movedToDeck = true;
                         } else if (context.tiarasPlayed > 0 && context.player.controlPlayer.royalSealTravellingFairTracker_shouldPutCardOnDeck(context, Cards.tiara, event.card)) {
                             player.putOnTopOfDeck(event.card, context, true);
+                            movedToDeck = true;
                         } else if (blockadeSetsAside) {
                             player.blockade.add(new Player.BlockadeEffect(event.card));
                             GameEvent setAsideEvent = new GameEvent(GameEvent.EventType.CardSetAside, context);
@@ -4562,6 +4622,12 @@ public class Game {
                     if (context.collectionsPlayed > 0 && event.card.is(Type.Action, player)) {
                         player.addVictoryTokens(context, context.collectionsPlayed, Cards.collection);
                     }
+                    if (player == getCurrentPlayer() && event.card.is(Type.Action, player) && getActionCardsObtainedByPlayer().size() == 3) {
+                        for (ArrayList<Player> attacked : context.cauldronAttacks) {
+                            for (Player targetPlayer : attacked)
+                                targetPlayer.gainNewCard(Cards.curse, Cards.cauldron, new MoveContext(Game.this, targetPlayer));
+                        }
+                    }
                     gainedDuringBlockade(player, event.card, context);
                     for (Player otherPlayer : getPlayersInTurnOrder()) {
                         int monkeys = otherPlayer.getDurationEffectsOnOtherPlayer(player, Cards.Kind.Monkey);
@@ -4621,6 +4687,8 @@ public class Game {
                     	}
                     }
                     if(event.card.is(Type.Victory, player)) {
+                    	if (!savedBefore132)
+                    		trashHovelsInHandOption(player, context, event.card);
                     	if (cardInGame(Cards.battlefield)) {
                     		int tokensLeft = getPileVpTokens(Cards.battlefield);
                     		if (tokensLeft > 0) {
@@ -4656,7 +4724,7 @@ public class Game {
                     
                     // handle other when-gain abilities
                     
-                    if (gainedCardAbility.equals(Cards.illGottenGains)) {
+                    if (gainedCardAbility.equals(Cards.illGottenGains) || gainedCardAbility.equals(Cards.illGottenGainsChanged)) {
                         for(Player targetPlayer : getPlayersInTurnOrder()) {
                             if(targetPlayer != player) {
                                 MoveContext targetContext = new MoveContext(Game.this, targetPlayer);
@@ -4687,9 +4755,10 @@ public class Game {
                             }
                         }
                     } else if(event.card.equals(Cards.duchy)) {
-                        if (Cards.isSupplyCard(Cards.duchess) && isCardOnTop(Cards.duchess)) {
+                        Card duchess = Cards.inUse(Cards.duchess);
+                        if (Cards.isSupplyCard(duchess) && isCardOnTop(duchess)) {
                             if(player.controlPlayer.duchess_shouldGainBecauseOfDuchy((MoveContext) context)) {
-                                player.gainNewCard(Cards.duchess, Cards.duchess, context);
+                                player.gainNewCard(duchess, duchess, context);
                             }
                         }
                     } else if(gainedCardAbility.equals(Cards.embassy)) {
@@ -4699,7 +4768,24 @@ public class Game {
                                 targetPlayer.gainNewCard(Cards.silver, event.card, targetContext);
                             }
                         }
-                    } else if(gainedCardAbility.equals(Cards.cache)) {
+                    } else if (gainedCardAbility.equals(Cards.farmland)) {
+                        if (!savedBefore132)
+                            ((CardImplHinterlands) gainedCardAbility).farmland(context);
+                    } else if (gainedCardAbility.equals(Cards.nomads)) {
+                        context.addCoins(2);
+                    } else if (gainedCardAbility.equals(Cards.trail)) {
+                        if (!handled && !movedToDeck)
+                            player.playMovedCard(event.card, context);
+                    } else if (gainedCardAbility.equals(Cards.berserker)) {
+                        if (!handled && !movedToDeck && context.countActionCardsInPlay() > 0)
+                            player.playFromWhereItIs(event.card, context);
+                    } else if (gainedCardAbility.equals(Cards.souk)) {
+                        ((CardImplHinterlands) gainedCardAbility).soukGained(context);
+                    } else if (gainedCardAbility.equals(Cards.nobleBrigandChanged)) {
+                        ArrayList<Player> otherPlayers = new ArrayList<Player>(Arrays.asList(getPlayersInTurnOrder()));
+                        otherPlayers.remove(player);
+                        ((CardImplHinterlands) gainedCardAbility).nobleBrigandChangedAttack(context, otherPlayers);
+                    } else if(gainedCardAbility.equals(Cards.cache) || gainedCardAbility.equals(Cards.cacheChanged)) {
                         for(int i=0; i < 2; i++) {
                             player.gainNewCard(Cards.copper, event.card, context);
                         }
@@ -4748,7 +4834,7 @@ public class Game {
                     } else if (gainedCardAbility.equals(Cards.mint)) {
                         if (!errataMintOnBuy)
                             player.trashTreasuresInPlay(event.card, context);
-                    } else if (gainedCardAbility.equals(Cards.mandarin)) {
+                    } else if (gainedCardAbility.equals(Cards.mandarin) || gainedCardAbility.equals(Cards.mandarinChanged)) {
                         CardList playedCards = context.getPlayedCards();
                         ArrayList<Card> treasureCardsInPlay = new ArrayList<Card>();
 
@@ -5601,6 +5687,7 @@ public class Game {
                     card.equals(Cards.collection) ||
                     card.equals(Cards.crystalBall) ||
                     card.equals(Cards.warChest) ||
+                    card.equals(Cards.cauldron) ||
                     (card.equals(Cards.copper) && grandMarket != null && grandMarket.getCount() > 0)
                )
             {

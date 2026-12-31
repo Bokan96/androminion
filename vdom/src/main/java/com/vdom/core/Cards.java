@@ -3,7 +3,9 @@ package com.vdom.core;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.HashSet;
 
 import com.vdom.api.Card;
@@ -35,13 +37,17 @@ public class Cards {
     public static ArrayList<Card> eventCardsMenagerie = new ArrayList<Card>();
     public static ArrayList<Card> wayCardsMenagerie = new ArrayList<Card>();
     public static ArrayList<Card> actionCardsPromo = new ArrayList<Card>();
-    /** Seaside and Prosperity: the lists without a suffix are the first editions, as for Base and Intrigue */
+    /** Seaside, Prosperity and Hinterlands: the lists without a suffix are the first editions, as for Base and Intrigue */
     public static ArrayList<Card> actionCardsSeaside2E = new ArrayList<Card>();
     public static ArrayList<Card> actionCardsSeasideAll = new ArrayList<Card>();
     public static ArrayList<Card> actionCardsProsperity2E = new ArrayList<Card>();
     public static ArrayList<Card> actionCardsProsperityAll = new ArrayList<Card>();
-    /** The new cards of the second editions of Seaside and Prosperity. Games that were saved before they came must not draw them, see getKingdomCards(). */
+    public static ArrayList<Card> actionCardsHinterlands2E = new ArrayList<Card>();
+    public static ArrayList<Card> actionCardsHinterlandsAll = new ArrayList<Card>();
+    /** The new cards of the second editions of Seaside, Prosperity and Hinterlands. Games that were saved before they came must not draw them, see getKingdomCards(). */
     public static ArrayList<Card> secondEditionCards = new ArrayList<Card>();
+    /** Older cards and what they become with the changes that the game's designer suggested, see inUse(). The changed cards are in no list that games draw from. */
+    private static final LinkedHashMap<Card, Card> changedCards = new LinkedHashMap<Card, Card>();
     /** The cards of Allies, only for the glossary: their rules aren't implemented, so they are in no other list */
     public static ArrayList<Card> alliesCards = new ArrayList<Card>();
     /** The cards in the split piles of Allies, such as Town Crier in Townsfolk; also in alliesCards */
@@ -183,6 +189,13 @@ public class Cards {
 
         // Prosperity, second edition
         Anvil, Clerk, Investment, Tiara, Charlatan, Collection, CrystalBall, Magnate, WarChest,
+
+        // Hinterlands, second edition
+        GuardDog, Nomads, Trail, Weaver, Berserker, Cauldron, Souk, Wheelwright, WitchsHut,
+
+        // Older cards with the changes that the game's designer suggested, see changedCards
+        CacheChanged, DuchessChanged, HarvestChanged, IllGottenGainsChanged, MandarinChanged, MargraveChanged,
+        NobleBrigandChanged, OracleChanged,
 
         // Allies Expansion (only in the glossary: the rules of these cards are not implemented)
         Bauble, Sycophant, TownCrier, Townsfolk, Augurs, BattlePlan, Blacksmith, Clashes, Forts, HerbGatherer, Importer,
@@ -382,6 +395,27 @@ public class Cards {
     public static final Card crystalBall;
     public static final Card magnate;
     public static final Card warChest;
+
+    // Hinterlands, second edition
+    public static final Card guardDog;
+    public static final Card nomads;
+    public static final Card trail;
+    public static final Card weaver;
+    public static final Card berserker;
+    public static final Card cauldron;
+    public static final Card souk;
+    public static final Card wheelwright;
+    public static final Card witchsHut;
+
+    // Older cards with the changes that the game's designer suggested, see changedCards
+    public static final Card cacheChanged;
+    public static final Card duchessChanged;
+    public static final Card harvestChanged;
+    public static final Card illGottenGainsChanged;
+    public static final Card mandarinChanged;
+    public static final Card margraveChanged;
+    public static final Card nobleBrigandChanged;
+    public static final Card oracleChanged;
 
     // Cornucopia expansion
     public static final Card hornOfPlenty;
@@ -1586,6 +1620,27 @@ public class Cards {
         secondEditionCards.add(magnate = new CardImpl.Builder(Cards.Kind.Magnate, 5, Type.Action).description("Reveal your hand. +1 Card per Treasure in it.").expansion(Expansion.Prosperity).build());
         secondEditionCards.add(warChest = new CardImpl.Builder(Cards.Kind.WarChest, 5, Type.Treasure).description("The player to your left names a card. Gain a card costing up to $5 that hasn't been named for War Chests this turn.").expansion(Expansion.Prosperity).build());
 
+        // Hinterlands, second edition
+        secondEditionCards.add(guardDog = new CardImpl.Builder(Cards.Kind.GuardDog, 3, Type.Action, Type.Reaction).addCards(2).description("If you have 5 or fewer cards in hand, +2 Cards.\n\u2014\nWhen another player plays an Attack, you may first play this from your hand.").expansion(Expansion.Hinterlands).build());
+        secondEditionCards.add(nomads = new CardImpl.Builder(Cards.Kind.Nomads, 4, Type.Action).addBuys(1).addGold(2).description("When you gain or trash this, +$2.").expansion(Expansion.Hinterlands).build());
+        secondEditionCards.add(trail = new CardImpl.Builder(Cards.Kind.Trail, 4, Type.Action, Type.Reaction).addCards(1).addActions(1).description("When you gain, trash, or discard this other than in Clean-up, you may play it.").expansion(Expansion.Hinterlands).build());
+        secondEditionCards.add(weaver = new CardImpl.Builder(Cards.Kind.Weaver, 4, Type.Action, Type.Reaction).description("Gain two Silvers or a card costing up to $4.\n\u2014\nWhen you discard this other than in Clean-up, you may play it.").expansion(Expansion.Hinterlands).build());
+        secondEditionCards.add(berserker = new CardImpl.Builder(Cards.Kind.Berserker, 5, Type.Action, Type.Attack).description("Gain a card costing less than this. Each other player discards down to 3 cards in hand.\n\u2014\nWhen you gain this, if you have an Action in play, play this.").expansion(Expansion.Hinterlands).build());
+        secondEditionCards.add(cauldron = new CardImpl.Builder(Cards.Kind.Cauldron, 5, Type.Treasure, Type.Attack).addGold(2).addBuys(1).description("The third time you gain an Action this turn, each other player gains a Curse.").expansion(Expansion.Hinterlands).build());
+        secondEditionCards.add(souk = new CardImpl.Builder(Cards.Kind.Souk, 5, Type.Action).addBuys(1).addGold(7).description("-$1 per card in your hand. (You can't go below $0.)\n\u2014\nWhen you gain this, trash up to 2 cards from your hand.").expansion(Expansion.Hinterlands).build());
+        secondEditionCards.add(wheelwright = new CardImpl.Builder(Cards.Kind.Wheelwright, 5, Type.Action).addCards(1).addActions(1).description("You may discard a card to gain an Action card costing as much as it or less.").expansion(Expansion.Hinterlands).build());
+        secondEditionCards.add(witchsHut = new CardImpl.Builder(Cards.Kind.WitchsHut, 5, Type.Action, Type.Attack).addCards(4).description("Discard 2 cards, revealed. If they're both Actions, each other player gains a Curse.").expansion(Expansion.Hinterlands).build());
+
+        // Older cards with the changes that the game's designer suggested
+        changedCards.put(cache, cacheChanged = new CardImpl.Builder(Cards.Kind.CacheChanged, 5, Type.Treasure).addGold(3).addBuys(1).description("When you gain this, gain 2 Coppers.").expansion(Expansion.Hinterlands).build());
+        changedCards.put(duchess, duchessChanged = new CardImpl.Builder(Cards.Kind.DuchessChanged, 2, Type.Action).addGold(2).description("Look at the top card of your deck; you may discard it.\n\u2014\nIn games using this, when you gain a Duchy, you may gain a Duchess.").expansion(Expansion.Hinterlands).build());
+        changedCards.put(harvest, harvestChanged = new CardImpl.Builder(Cards.Kind.HarvestChanged, 5, Type.Action).hasPlusCoin().description("Reveal the top 4 cards of your deck, put one into your hand and discard the rest. +$1 per differently named card revealed.").expansion(Expansion.Cornucopia).build());
+        changedCards.put(illGottenGains, illGottenGainsChanged = new CardImpl.Builder(Cards.Kind.IllGottenGainsChanged, 6, Type.Treasure).addGold(2).description("When you gain this, each other player gains a Curse.").expansion(Expansion.Hinterlands).build());
+        changedCards.put(mandarin, mandarinChanged = new CardImpl.Builder(Cards.Kind.MandarinChanged, 2, Type.Action).addGold(3).description("Put a card from your hand onto your deck.\n\u2014\nWhen you gain this, put all Treasures you have in play onto your deck in any order.").expansion(Expansion.Hinterlands).build());
+        changedCards.put(margrave, margraveChanged = new CardImpl.Builder(Cards.Kind.MargraveChanged, 5, Type.Action, Type.Attack).addCards(3).description("Each other player draws a card, then discards down to 3 cards in hand.").expansion(Expansion.Hinterlands).build());
+        changedCards.put(nobleBrigand, nobleBrigandChanged = new CardImpl.Builder(Cards.Kind.NobleBrigandChanged, 4, Type.Action, Type.Attack).addGold(2).description("Each other player reveals the top 2 cards of their deck, trashes a revealed non-Copper Treasure, and discards the rest. If they didn't reveal a Treasure, they gain a Copper. You may gain the cards trashed.\n\u2014\nWhen you gain this, do its attack.").expansion(Expansion.Hinterlands).build());
+        changedCards.put(oracle, oracleChanged = new CardImpl.Builder(Cards.Kind.OracleChanged, 5, Type.Action).addActions(1).trashForced().description("Trash a card from your hand. +1 Card per $1 it costs.").expansion(Expansion.Hinterlands).build());
+
         // Allies: only the texts, for the glossary (the rules of these cards are not implemented)
         alliesCards.add(new CardImpl.Builder(Cards.Kind.Bauble, 2, Type.Treasure, Type.Liaison).description("Choose two different options: +1 Buy; +$1; +1 Favor; this turn, when you gain a card, you may put it onto your deck.").expansion(Expansion.Allies).build());
         alliesCards.add(new CardImpl.Builder(Cards.Kind.Sycophant, 2, Type.Action, Type.Liaison).addActions(1).description("Discard 3 cards. If you discarded at least one, +$3.\n\u2014\nWhen you gain or trash this, +2 Favors.").expansion(Expansion.Allies).build());
@@ -1687,6 +1742,8 @@ public class Cards {
                 ambassador, embargo, explorer, ghostShip, navigator, pearlDiver, pirateShip, seaHag);
         addSecondEdition(Expansion.Prosperity, actionCardsProsperity, actionCardsProsperity2E, actionCardsProsperityAll,
                 contraband, countingHouse, goons, loan, mountebank, royalSeal, talisman, tradeRoute, venture);
+        addSecondEdition(Expansion.Hinterlands, actionCardsHinterlands, actionCardsHinterlands2E, actionCardsHinterlandsAll,
+                cache, duchess, embassy, illGottenGains, mandarin, nobleBrigand, nomadCamp, oracle, silkRoad);
 
         // Set up Expansion enum
         Expansion.Base.setKingdomCards(actionCardsBaseGame);
@@ -1704,6 +1761,8 @@ public class Cards {
         Expansion.ProsperityAll.setKingdomCards(actionCardsProsperityAll);
         Expansion.Cornucopia.setKingdomCards(actionCardsCornucopia);
         Expansion.Hinterlands.setKingdomCards(actionCardsHinterlands);
+        Expansion.Hinterlands2E.setKingdomCards(actionCardsHinterlands2E);
+        Expansion.HinterlandsAll.setKingdomCards(actionCardsHinterlandsAll);
         Expansion.DarkAges.setKingdomCards(actionCardsDarkAges);
         Expansion.Guilds.setKingdomCards(actionCardsGuilds);
         Expansion.Adventures.setKingdomCards(actionCardsAdventures);
@@ -1775,6 +1834,7 @@ public class Cards {
         for (Card card : projectCards)      { cardNameToCard.put(card.getName(), card); }
         for (Card card : wayCards)          { cardNameToCard.put(card.getName(), card); }
         for (Card card : alliesCards)       { cardNameToCard.put(card.getName(), card); }
+        for (Card card : changedCards.values()) { cardNameToCard.put(card.getName(), card); }
         
         blackMarketCards.clear(); // Cards in Black Market deck are not in supply
     }
@@ -1793,11 +1853,39 @@ public class Cards {
 
     /** @return all kingdom cards this game knows */
     public static List<Card> getKingdomCards() {
-        if (!Game.savedBefore116)
+        if (!Game.savedBefore132)
             return actionCards;
         List<Card> cards = new ArrayList<Card>(actionCards);
-        cards.removeAll(secondEditionCards);
+        for (Card card : secondEditionCards) {
+            if (Game.savedBefore116 || card.getExpansion() == Expansion.Hinterlands)
+                cards.remove(card);
+        }
         return cards;
+    }
+
+    /** @return the older cards for which the game's designer suggested changes */
+    public static List<Card> getCardsWithChanges() {
+        return new ArrayList<Card>(changedCards.keySet());
+    }
+
+    /** @return the card with the changes that the game's designer suggested, null if there are none */
+    public static Card getChangedCard(Card card) {
+        return changedCards.get(card);
+    }
+
+    /** @return the card as it was printed first, for a card with the changes of the game's designer. Any other card as it is. */
+    public static Card getOriginalCard(Card card) {
+        for (Map.Entry<Card, Card> entry : changedCards.entrySet()) {
+            if (entry.getValue().equals(card))
+                return entry.getKey();
+        }
+        return card;
+    }
+
+    /** @return which version of the card this game uses, see Game.designerChanges */
+    public static Card inUse(Card card) {
+        Card original = getOriginalCard(card);
+        return Game.designerChanges && changedCards.containsKey(original) ? changedCards.get(original) : original;
     }
 
     /** In games using Charlatan, Curse is also a Treasure worth 1 Coin. Set when a game starts. */

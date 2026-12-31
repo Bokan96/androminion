@@ -253,6 +253,7 @@
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
     <string name="card_removed">Verwijderd in de tweede editie, maar hier nog in het spel</string>
     <string name="card_removed_edition">Verwijderd in de tweede editie. Wijzig %1$s in de instellingen om ermee te spelen.</string>
+    <string name="card_changed">De wijziging van de auteur voor %1$s. In het spel als \"%2$s\" aan staat in de instellingen.</string>
     <string name="card_not_playable">Nog niet speelbaar</string>
     <string name="picture_new">Afbeelding: nieuw (%1$s)</string>
     <string name="picture_old">Afbeelding: oud</string>

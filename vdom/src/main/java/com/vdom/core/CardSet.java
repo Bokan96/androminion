@@ -423,6 +423,7 @@ public class CardSet {
 			if (e.isAggregate()) continue;
 			if (e == Expansion.Base || e == Expansion.Intrigue || !e.isInThisGame()) continue;
 			if (!Game.savedBefore116 && (e == Expansion.Seaside || e == Expansion.Prosperity)) continue;
+			if (!Game.savedBefore132 && e == Expansion.Hinterlands) continue;
 			numKingdomCards += e.getKingdomCards().size();
 		}
 		int numSidewaysCards = Cards.eventsCards.size() + Cards.projectCards.size() + Cards.landmarkCards.size() + Cards.wayCards.size();
@@ -647,6 +648,7 @@ public class CardSet {
 	}
 	
 	static boolean isValidBane(Card c) {
+		c = Cards.inUse(c);
 		int cost = c.getCost(null);
 		return !c.costPotion() && (cost == 2 || cost == 3) && !c.is(Type.Event) && !c.is(Type.Project) && !c.is(Type.Landmark) && !c.is(Type.Way);
 	}
@@ -674,6 +676,7 @@ public class CardSet {
 	}
 	
 	static boolean isValidWayOfTheMouseCard(Card c) {
+		c = Cards.inUse(c);
 		int cost = c.getCost(null);
 		return c.is(Type.Action) && !c.costPotion() && (cost == 2 || cost == 3) && !c.is(Type.Event) && !c.is(Type.Project) && !c.is(Type.Landmark) && !c.is(Type.Way);
 	}
@@ -715,7 +718,11 @@ public class CardSet {
 			if (!isPreset(type))
 				continue;
 			CardSet set = CardSetMap.get(type);
-			Set<String> others = new HashSet<String>(names);
+			Set<String> others = new HashSet<String>();
+			for (String name : names) { // a preset is the same one with the designer's changes
+				Card card = Cards.cardNameToCard.get(name);
+				others.add(card == null ? name : Cards.getOriginalCard(card).getSafeName());
+			}
 			others.remove(Cards.virtualRuins.getSafeName()); // they come with other cards, as the Potion does
 			boolean hasAll = true;
 			for (Card card : set.cards)
@@ -1231,6 +1238,42 @@ public class CardSet {
 		// Menagerie and Renaissance
 		CardSetMap.put(GameType.BidingTime, new CardSet(new Card[] { Cards.cavalry, Cards.coven, Cards.displace, Cards.fisherman, Cards.goatherd, Cards.ducat, Cards.priest, Cards.recruiter, Cards.scepter, Cards.swashbuckler, Cards.wayOfTheTurtle, Cards.sinisterPlot}));
 		CardSetMap.put(GameType.VillagerMadness, new CardSet(new Card[] { Cards.cardinal, Cards.groom, Cards.kiln, Cards.livery, Cards.wayfarer, Cards.borderGuard, Cards.flagBearer, Cards.patron, Cards.silkMerchant, Cards.spices, Cards.demand, Cards.academy}));
+		// Hinterlands 2E
+		CardSetMap.put(GameType.HinterlandsIntro2, new CardSet(new Card[]{Cards.cartographer, Cards.crossroads, Cards.develop, Cards.jackOfAllTrades, Cards.margrave, Cards.nomads, Cards.oasis, Cards.spiceMerchant, Cards.stables, Cards.weaver}));
+		CardSetMap.put(GameType.Bargains2, new CardSet(new Card[]{Cards.borderVillage, Cards.cauldron, Cards.foolsGold, Cards.haggler, Cards.highway, Cards.scheme, Cards.souk, Cards.trader, Cards.trail, Cards.wheelwright}));
+		// Hinterlands 2E and Base 2E
+		CardSetMap.put(GameType.HighwayRobbery3, new CardSet(new Card[]{Cards.berserker, Cards.cellar, Cards.highway, Cards.library, Cards.moneyLender, Cards.nomads, Cards.oasis, Cards.throneRoom, Cards.trail, Cards.workshop}));
+		CardSetMap.put(GameType.AdventuresAbroad3, new CardSet(new Card[]{Cards.crossroads, Cards.festival, Cards.foolsGold, Cards.guardDog, Cards.laboratory, Cards.remodel, Cards.sentry, Cards.souk, Cards.vassal, Cards.witchsHut}));
+		// Hinterlands 2E and Intrigue 2E
+		CardSetMap.put(GameType.MoneyForNothing3, new CardSet(new Card[]{Cards.cartographer, Cards.jackOfAllTrades, Cards.patrol, Cards.pawn, Cards.replace, Cards.shantyTown, Cards.torturer, Cards.tunnel, Cards.weaver, Cards.wheelwright}));
+		CardSetMap.put(GameType.TheDukesBall3, new CardSet(new Card[]{Cards.conspirator, Cards.duke, Cards.guardDog, Cards.haggler, Cards.harem, Cards.inn, Cards.masquerade, Cards.scheme, Cards.trail, Cards.upgrade}));
+		// Hinterlands 2E and Seaside 2E
+		CardSetMap.put(GameType.Travelers2, new CardSet(new Card[]{Cards.cartographer, Cards.crossroads, Cards.cutpurse, Cards.farmland, Cards.island, Cards.lookout, Cards.merchantShip, Cards.souk, Cards.stables, Cards.warehouse}));
+		CardSetMap.put(GameType.Runners, new CardSet(new Card[]{Cards.bazaar, Cards.berserker, Cards.blockade, Cards.caravan, Cards.cauldron, Cards.guardDog, Cards.nomads, Cards.smugglers, Cards.sailor, Cards.wheelwright}));
+		// Hinterlands 2E and Alchemy
+		CardSetMap.put(GameType.WineCountry2, new CardSet(new Card[]{Cards.apprentice, Cards.familiar, Cards.farmland, Cards.golem, Cards.guardDog, Cards.highway, Cards.margrave, Cards.nomads, Cards.university, Cards.vineyard}));
+		// Hinterlands 2E and Prosperity 2E
+		CardSetMap.put(GameType.InstantGratification2, new CardSet(new Card[]{Cards.berserker, Cards.bishop, Cards.cauldron, Cards.expand, Cards.haggler, Cards.hoard, Cards.mint, Cards.oasis, Cards.trail, Cards.watchTower}, null, UseOptionalCards.Use));
+		CardSetMap.put(GameType.TreasureTrove2, new CardSet(new Card[]{Cards.bank, Cards.cauldron, Cards.clerk, Cards.crystalBall, Cards.develop, Cards.foolsGold, Cards.guardDog, Cards.inn, Cards.monument, Cards.tiara}, null, UseOptionalCards.Use));
+		// Dark Ages and Hinterlands 2E
+		CardSetMap.put(GameType.FarFromHome2, new CardSet(new Card[]{Cards.beggar, Cards.cartographer, Cards.count, Cards.develop, Cards.feodum, Cards.foolsGold, Cards.marauder, Cards.wanderingMinstrel, Cards.weaver, Cards.witchsHut}, null, UseOptionalCards.DontUse, UseOptionalCards.Use));
+		CardSetMap.put(GameType.Expeditions2, new CardSet(new Card[]{Cards.altar, Cards.catacombs, Cards.ironmonger, Cards.nomads, Cards.oasis, Cards.poorHouse, Cards.scheme, Cards.spiceMerchant, Cards.storeroom, Cards.tunnel}, null, UseOptionalCards.DontUse, UseOptionalCards.Use));
+		// Guilds, Cornucopia and Hinterlands 2E
+		CardSetMap.put(GameType.Exchanges2, new CardSet(new Card[]{Cards.borderVillage, Cards.butcher, Cards.cauldron, Cards.develop, Cards.herald, Cards.soothsayer, Cards.stables, Cards.stonemason, Cards.trader, Cards.youngWitch}, Cards.oasis));
+		// Adventures and Hinterlands 2E
+		CardSetMap.put(GameType.TradersAndRaiders2, new CardSet(new Card[]{Cards.berserker, Cards.guardDog, Cards.haggler, Cards.hauntedWoods, Cards.lostCity, Cards.page, Cards.port, Cards.spiceMerchant, Cards.trader, Cards.wineMerchant, Cards.raid}));
+		CardSetMap.put(GameType.Journeys2, new CardSet(new Card[]{Cards.bridgeTroll, Cards.cartographer, Cards.crossroads, Cards.distantLands, Cards.giant, Cards.guide, Cards.highway, Cards.inn, Cards.ranger, Cards.trail, Cards.expedition, Cards.inheritance}));
+		// Empires and Hinterlands 2E
+		CardSetMap.put(GameType.SimplePlans2, new CardSet(new Card[]{Cards.borderVillage, Cards.virtualCatapultRocks, Cards.cauldron, Cards.forum, Cards.haggler, Cards.virtualPatricianEmporium, Cards.stables, Cards.temple, Cards.villa, Cards.wheelwright, Cards.donate, Cards.labyrinth}));
+		// Nocturne and Hinterlands 2E
+		CardSetMap.put(GameType.SearchParty2, new CardSet(new Card[]{Cards.cartographer, Cards.cobbler, Cards.conclave, Cards.druid, Cards.faithfulHound, Cards.inn, Cards.oasis, Cards.scheme, Cards.souk, Cards.werewolf}, null, UseOptionalCards.DontUse, UseOptionalCards.DontUse, new Card[]{Cards.theMountainsGift, Cards.theSkysGift, Cards.theSunsGift}));
+		CardSetMap.put(GameType.CountingSheep2, new CardSet(new Card[]{Cards.bard, Cards.crossroads, Cards.crypt, Cards.farmland, Cards.leprechaun, Cards.oasis, Cards.pooka, Cards.shepherd, Cards.tunnel, Cards.wheelwright}));
+		// Renaissance and Hinterlands 2E
+		CardSetMap.put(GameType.SweetenedDeals2, new CardSet(new Card[]{Cards.develop, Cards.flagBearer, Cards.guardDog, Cards.haggler, Cards.lackeys, Cards.mountainVillage, Cards.silkMerchant, Cards.spiceMerchant, Cards.spices, Cards.witchsHut, Cards.silos}));
+		CardSetMap.put(GameType.APennySaved2, new CardSet(new Card[]{Cards.berserker, Cards.borderVillage, Cards.ducat, Cards.oasis, Cards.patron, Cards.scepter, Cards.seer, Cards.souk, Cards.swashbuckler, Cards.trader, Cards.barracks, Cards.guildhall}));
+		// Menagerie and Hinterlands 2E
+		CardSetMap.put(GameType.BigBlue2, new CardSet(new Card[]{Cards.blackCat, Cards.falconer, Cards.sheepdog, Cards.sleigh, Cards.trader, Cards.trail, Cards.tunnel, Cards.villageGreen, Cards.weaver, Cards.wheelwright, Cards.banish, Cards.wayOfTheTurtle}));
+		CardSetMap.put(GameType.Intersection2, new CardSet(new Card[]{Cards.cardinal, Cards.develop, Cards.farmland, Cards.hostelry, Cards.livery, Cards.mastermind, Cards.nomads, Cards.stables, Cards.supplies, Cards.wheelwright, Cards.gamble, Cards.wayOfTheMouse}, null, UseOptionalCards.DontUse, UseOptionalCards.DontUse, null, Cards.crossroads));
 		
 		//CardSetMap.put(GameType.Test, new CardSet(new Card[] {Cards.church, Cards.fool, Cards.ghostTown, Cards.gear, Cards.captain, Cards.village, Cards.workshop, Cards.necromancer, Cards.harbinger, Cards.militia, Cards.werewolf, Cards.smithy, Cards.raider, Cards.overlord, Cards.ferry, Cards.cityGate, Cards.inheritance, Cards.bonfire, Cards.highway}));
 	}

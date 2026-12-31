@@ -316,13 +316,13 @@
     <string name="Embassy_name">大使馆</string>
     <string name="Embassy_desc">丢弃三张手牌。— 当你获取这张卡时，其他玩家获取一张&lt;银币&gt;。</string>
     <string name="Farmland_name">耕地</string>
-    <string name="Farmland_desc">购买这张卡时，废弃一张手牌。获取一张价值恰好比被废弃的卡高(2)的卡。</string>
+    <string name="Farmland_desc">获取这张卡时，废弃一张手牌，并获取一张价值恰好比它高(2)的非&lt;耕地&gt;的卡。</string>
     <string name="FoolsGold_name">愚人金</string>
     <string name="FoolsGold_desc">如果这是你本回合第一次打出&lt;愚人金&gt;，+(1) 现金；否则，+(4) 现金。— 当其他玩家获得一张&lt;行省&gt;，你可以从手牌中废弃这张卡。若你如此做，获取一张&lt;黄金&gt;到你牌库顶。</string>
     <string name="Haggler_name">小贩子</string>
-    <string name="Haggler_desc">当这张卡在你场上，你每购买一张卡，获取一张价值低于被购买的卡的非【分数】卡。</string>
+    <string name="Haggler_desc">这回合，当你获取一张你购买的卡时，再获取一张价值更低的非【分数】卡。</string>
     <string name="Highway_name">公路</string>
-    <string name="Highway_desc">当这张卡在你场上，卡的价值减少(1)， 但不能少于(0)。</string>
+    <string name="Highway_desc">这回合，卡的价值减少(1)， 但不能少于(0)。</string>
     <string name="IllGottenGains_name">不义之财</string>
     <string name="IllGottenGains_desc">打出这张卡时，你可以获取一张&lt;铜币&gt;到手中。— 获取这张卡时，其他玩家获取一张&lt;诅咒&gt;。</string>
     <string name="Inn_name">客栈</string>
@@ -354,7 +354,7 @@
     <string name="Tunnel_name">隧道</string>
     <string name="Tunnel_desc">当你在清理阶段之外丢弃这张卡时，你可以展示这张卡。若你如此做，获取一张&lt;黄金&gt;。</string>
     <string name="Princess_name">公主</string>
-    <string name="Princess_desc">当这张卡在你场上，卡的价值减少(2)， 但不能少于(0)。（这张卡不在补给中）</string>
+    <string name="Princess_desc">这回合，卡的价值减少(2)， 但不能少于(0)。（这张卡不在补给中）</string>
     <string name="BagofGold_name">一袋金子</string>
     <string name="BagofGold_desc">获取一张&lt;黄金&gt;到你牌库顶。（这张卡不在补给中）</string>
     <string name="Diadem_name">王冠</string>
@@ -418,7 +418,7 @@
     <string name="Rogue_name">侠盗</string>
     <string name="Rogue_desc">如果废弃牌堆中有价值(3)到(6)的卡，获取其中的一张。否则，其他玩家须展示各自牌库顶的两张卡，废弃其中一张价值(3)到(6)的卡，丢弃其它卡。</string>
     <string name="Counterfeit_name">赝品</string>
-    <string name="Counterfeit_desc">打出这张卡时， 你可以选择手牌中的一张【宝藏】打出两次。若你如此做，废弃那张【宝藏】。</string>
+    <string name="Counterfeit_desc">你可以将手牌中的一张非【持续】的【宝藏】打出两次。若你如此做，废弃那张【宝藏】。</string>
     <string name="Pillage_name">抢劫</string>
     <string name="Pillage_desc">废弃这张卡。其他有至少五张手牌的玩家须展示手牌并由你选择一张丢弃。获取两张&lt;赃物&gt;。</string>
     <string name="Spoils_name">赃物</string>
@@ -436,7 +436,7 @@
     <string name="VirtualRuins_name">废墟</string>
     <string name="VirtualRuins_desc"/>
     <string name="Hovel_name">茅舍</string>
-    <string name="Hovel_desc">当你购买【分数】时，你可以将手牌中的这张卡废弃。</string>
+    <string name="Hovel_desc">当你获取【分数】时，你可以将手牌中的这张卡废弃。</string>
     <string name="OvergrownEstate_name">芜乱家产</string>
     <string name="OvergrownEstate_desc">废弃这张卡时，+1 手牌。</string>
     <string name="Necropolis_name">墓园</string>
@@ -450,7 +450,7 @@
     <string name="Marauder_name">掠夺者</string>
     <string name="Marauder_desc">获取一张&lt;赃物&gt;。其他玩家获取一张【废墟】。</string>
     <string name="Hermit_name">隐士</string>
-    <string name="Hermit_desc">查看你的弃牌堆，你可以从你的弃牌堆或者手牌中废弃一张非【宝藏】的卡。获取一张价值不超过(3)的卡。当你把这张卡从场上丢弃时，如果你这回合没有购买任何卡，废弃 这张卡并获取一张&lt;狂人&gt;。</string>
+    <string name="Hermit_desc">查看你的弃牌堆，你可以从你的弃牌堆或者手牌中废弃一张非【宝藏】的卡。获取一张价值不超过(3)的卡。\n—\n在你的购买阶段结束时，如果你在该阶段没有获取任何卡，将这张卡与一张&lt;狂人&gt;交换。</string>
     <string name="Madman_name">狂人</string>
     <string name="Madman_desc">将这张卡返回&lt;狂人&gt;堆顶。若你如此做，你每有一张手牌，+1 手牌。（这张卡不在补给中）</string>
     <string name="Vagrant_name">流浪汉</string>
@@ -981,5 +981,41 @@
     
     <string name="Summon_name">召唤</string>
     <string name="Summon_desc">获取一张价值不超过(4)的【动作】。你可以将它置于一边。若你如此做，在你的下个回合开始时，打出它。</string>
-    
+
+    <!-- Hinterlands, second edition -->
+    <string name="GuardDog_name">看门狗</string>
+    <string name="GuardDog_desc">如果你的手牌不超过五张，+2 手牌。\n—\n当其他玩家打出【攻击】时，你可以先从手牌中打出这张卡。</string>
+    <string name="Nomads_name">游牧民</string>
+    <string name="Nomads_desc">—\n当你获取或废弃这张卡时，+(2) 现金。</string>
+    <string name="Trail_name">小径</string>
+    <string name="Trail_desc">—\n当你在清理阶段之外获取、废弃或丢弃这张卡时，你可以打出它。</string>
+    <string name="Weaver_name">织工</string>
+    <string name="Weaver_desc">获取两张&lt;银币&gt;，或一张价值不超过(4)的卡。\n—\n当你在清理阶段之外丢弃这张卡时，你可以打出它。</string>
+    <string name="Berserker_name">狂战士</string>
+    <string name="Berserker_desc">获取一张价值低于这张卡的卡。其他玩家丢弃手牌直至手牌剩下三张。\n—\n获取这张卡时，如果你场上有【行动】，打出这张卡。</string>
+    <string name="Cauldron_name">大锅</string>
+    <string name="Cauldron_desc">当你在这回合第三次获取【行动】时，其他玩家获取一张&lt;诅咒&gt;。</string>
+    <string name="Souk_name">露天市场</string>
+    <string name="Souk_desc">你每有一张手牌，-(1) 现金（不能少于(0)）。\n—\n获取这张卡时，废弃至多两张手牌。</string>
+    <string name="Wheelwright_name">车匠</string>
+    <string name="Wheelwright_desc">你可以丢弃一张卡，以获取一张价值不高于它的【行动】。</string>
+    <string name="WitchsHut_name">女巫小屋</string>
+    <string name="WitchsHut_desc">展示并丢弃两张手牌。如果两张都是【行动】，其他玩家获取一张&lt;诅咒&gt;。</string>
+    <!-- The changes that the game's designer suggested -->
+    <string name="CacheChanged_name">密藏*</string>
+    <string name="CacheChanged_desc">获取这张卡时，获取两张&lt;铜币&gt;。</string>
+    <string name="DuchessChanged_name">女公爵*</string>
+    <string name="DuchessChanged_desc">查看你牌库顶的卡，你可以丢弃它。\n—\n使用这张卡的游戏中，每当你获取一张&lt;公国&gt;，你可以获取一张&lt;女公爵&gt;。</string>
+    <string name="HarvestChanged_name">丰收*</string>
+    <string name="HarvestChanged_desc">展示你牌库顶的四张卡。将其中一张放入手牌，丢弃其余的卡。每张不同名的被展示的卡为你 +(1) 现金。</string>
+    <string name="IllGottenGainsChanged_name">不义之财*</string>
+    <string name="IllGottenGainsChanged_desc">—\n获取这张卡时，其他玩家获取一张&lt;诅咒&gt;。</string>
+    <string name="MandarinChanged_name">内务官*</string>
+    <string name="MandarinChanged_desc">将一张手牌放到你牌库顶。\n—\n获取这张卡时，将你场上的所有【宝藏】以任意顺序放回你牌库顶。</string>
+    <string name="MargraveChanged_name">侯爵*</string>
+    <string name="MargraveChanged_desc">其他玩家抽一张卡，然后丢弃手牌直至手牌剩下三张。</string>
+    <string name="NobleBrigandChanged_name">贵族强盗*</string>
+    <string name="NobleBrigandChanged_desc">其他玩家展示各自牌库顶的两张卡，废弃其中一张非&lt;铜币&gt;的【宝藏】，丢弃其它卡。若展示的牌均不是【宝藏】，他获取一张&lt;铜币&gt;。你可以获取被废弃的卡。\n—\n获取这张卡时，执行它的攻击。</string>
+    <string name="OracleChanged_name">神谕*</string>
+    <string name="OracleChanged_desc">废弃一张手牌。它每有(1)点价值，+1 手牌。</string>
 </resources>

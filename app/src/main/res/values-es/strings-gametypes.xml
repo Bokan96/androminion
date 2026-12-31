@@ -92,6 +92,7 @@
   <string name="TheDukesBall_gametype">El baile del duque</string>
     
   <string name="Travelers_gametype">Viajeros</string> 
+  <string name="Runners_gametype">Corredores</string>
   <string name="Diplomacy_gametype">Diplomacia</string>
     
   <string name="SchemesAndDreams_gametype">Sueños y conspiraciones</string> 

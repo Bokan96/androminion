@@ -46,6 +46,14 @@
 		<item>Второе издание (2022)</item>
 		<item>Использовать карты из обоих</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">Издание «Внутренние земли»</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>Первое издание (2011)</item>
+		<item>Второе издание (2022)</item>
+		<item>Использовать карты из обоих</item>
+	</string-array>
+	<string name="designer_changes_pref_title">Изменения автора</string>
+	<string name="designer_changes_pref_summary">Восемь карт с правилами, которые автор игры предложил позже. В их названии есть *.</string>
 	<string name="settings_folder">Папка</string>
 	<string name="settings_folder_summary">Выберите папку для логов и своих изображений карт</string>
 	<string name="settings_test_summary">Только для проверки. Они меняют ваши игры.</string>

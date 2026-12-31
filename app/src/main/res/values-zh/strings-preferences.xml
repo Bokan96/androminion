@@ -80,6 +80,14 @@
 		<item>第二版(2022)</item>
 		<item>保留两个版本</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">内陆迷情</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>第一版(2011)</item>
+		<item>第二版(2022)</item>
+		<item>保留两个版本</item>
+	</string-array>
+	<string name="designer_changes_pref_title">设计师的改动</string>
+	<string name="designer_changes_pref_summary">八张卡牌使用设计师后来建议的规则，名称带有*。</string>
 
 	<string name="pref_viewstyle_title">卡片样式</string>
 	<string-array name="viewstyle_names">

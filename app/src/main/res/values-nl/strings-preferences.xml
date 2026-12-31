@@ -46,6 +46,14 @@
 		<item>Tweede editie (2022)</item>
 		<item>Kaarten van beide gebruiken</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">Editie van Het achterland</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>Eerste editie (2011)</item>
+		<item>Tweede editie (2022)</item>
+		<item>Kaarten van beide gebruiken</item>
+	</string-array>
+	<string name="designer_changes_pref_title">Wijzigingen van de auteur</string>
+	<string name="designer_changes_pref_summary">Acht kaarten met regels die de auteur later voorstelde. Hun naam heeft een *.</string>
 	<string name="settings_folder">Map</string>
 	<string name="settings_folder_summary">Kies een map voor logbestanden en je eigen kaartafbeeldingen</string>
 	<string name="settings_test_summary">Alleen om dingen uit te proberen. Ze veranderen je spellen.</string>

@@ -252,5 +252,7 @@
 
   <string name="Cartographer_query">Выберите карту чтоб сбросить [%1$s]</string>
   <string name="take_normal">Возьмите обычно:</string>
-
+  <string name="weaver_gain_silvers">Набрать два Серебра</string>
+  <string name="weaver_gain_card">Набрать карту стоимостью до 4 монет</string>
+  <string name="harvest_to_hand">Выберите карту, которую возьмёте на руку [%1$s]</string>
 </resources>

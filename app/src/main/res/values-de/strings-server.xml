@@ -534,4 +534,7 @@
 	<string name="boon_name_and_desc">%1$s (%2$s)</string>
 
 	<string name="card_played_as_card">%1$s (gespielt als %2$s)</string>
+  <string name="weaver_gain_silvers">Zwei Silber nehmen</string>
+  <string name="weaver_gain_card">Eine Karte nehmen, die bis zu 4 Geld kostet</string>
+  <string name="harvest_to_hand">Wähle eine Karte, die du auf die Hand nimmst [%1$s]</string>
 </resources>

@@ -80,6 +80,14 @@
 		<item>Zweite Edition (2022)</item>
 		<item>Beide Editionen verwenden</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">Hinterland</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>Erste Edition (2011)</item>
+		<item>Zweite Edition (2022)</item>
+		<item>Beide Editionen verwenden</item>
+	</string-array>
+	<string name="designer_changes_pref_title">Änderungen des Autors</string>
+	<string name="designer_changes_pref_summary">Acht Karten mit Regeln, die der Spieleautor später vorgeschlagen hat. Ihr Name hat ein *.</string>
 
 	<string name="pref_viewstyle_title">Darstellung der Karten</string>
 	<string-array name="viewstyle_names">

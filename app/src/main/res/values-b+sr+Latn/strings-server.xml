@@ -620,4 +620,7 @@
   <string name="innovation_set_aside_to_play">Izdvojte kartu %1$s i odigrajte je sada</string>
 
   <string name="card_played_as_card">%1$s (igra se kao %2$s)</string>
+  <string name="weaver_gain_silvers">Uzmi dva Srebrnjaka</string>
+  <string name="weaver_gain_card">Uzmi kartu koja košta do $4</string>
+  <string name="harvest_to_hand">Izaberite kartu koju stavljate u ruku [%1$s]</string>
 </resources>

@@ -80,6 +80,14 @@
 		<item>Drugo izdanje (2022)</item>
 		<item>Koristi karte iz oba</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">Izdanje Zaleđa</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>Prvo izdanje (2011)</item>
+		<item>Drugo izdanje (2022)</item>
+		<item>Koristi karte iz oba</item>
+	</string-array>
+	<string name="designer_changes_pref_title">Izmene autora igre</string>
+	<string name="designer_changes_pref_summary">Osam karata sa pravilima koja je autor igre kasnije predložio. Uz naziv imaju *.</string>
 
 	<string name="pref_viewstyle_title">Prikaz karata</string>
 	<string-array name="viewstyle_names">

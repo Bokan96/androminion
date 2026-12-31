@@ -20,6 +20,11 @@
         <item>Prosperity2E</item>
         <item>ProsperityAll</item>
     </string-array>
+    <string-array name="pref_hinterlands_edition_keys" tools:ignore="MissingTranslation">
+        <item>Hinterlands</item>
+        <item>Hinterlands2E</item>
+        <item>HinterlandsAll</item>
+    </string-array>
     <string-array name="showimages_keys" tools:ignore="MissingTranslation">
         <item>Desc</item>
         <item>Image</item>

@@ -80,6 +80,14 @@
 		<item>Segunda edición (2022)</item>
 		<item>Utilizar cartas de ambas</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">Edición de Comarcas</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>Primera edición (2011)</item>
+		<item>Segunda edición (2022)</item>
+		<item>Utilizar cartas de ambas</item>
+	</string-array>
+	<string name="designer_changes_pref_title">Cambios del autor</string>
+	<string name="designer_changes_pref_summary">Ocho cartas con las reglas que el autor propuso más tarde. Su nombre lleva un *.</string>
 
 	<string name="pref_viewstyle_title">Estilo de cartas</string>
 	<string-array name="viewstyle_names">

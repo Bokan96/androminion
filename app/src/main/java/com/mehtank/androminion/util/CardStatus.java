@@ -6,7 +6,9 @@ import java.util.Set;
 import android.content.Context;
 
 import com.mehtank.androminion.R;
+import com.mehtank.androminion.ui.Strings;
 import com.vdom.api.Card;
+import com.vdom.core.Cards;
 import com.vdom.core.Cards.Kind;
 import com.vdom.core.Expansion;
 
@@ -47,6 +49,9 @@ public enum CardStatus {
 
     /** @return a line of text about the card's status, or null if it has none */
     public static String describe(Context context, Card card) {
+        Card original = Cards.getOriginalCard(card);
+        if (original != card)
+            return context.getString(R.string.card_changed, Strings.getCardName(original), context.getString(R.string.designer_changes_pref_title));
         CardStatus status = of(card);
         if (status == null)
             return null;

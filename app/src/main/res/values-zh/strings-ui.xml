@@ -265,6 +265,7 @@
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
     <string name="card_removed">第二版中已移除，但在此仍会出现在游戏中</string>
     <string name="card_removed_edition">第二版中已移除。如需使用，请在设置中更改“%1$s”。</string>
+    <string name="card_changed">设计师对“%1$s”的改动。在设置中开启“%2$s”后，游戏会使用它。</string>
     <string name="card_not_playable">暂时无法使用</string>
     <string name="picture_new">图片：新（%1$s）</string>
     <string name="picture_old">图片：旧</string>

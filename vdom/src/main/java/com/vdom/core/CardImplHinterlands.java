@@ -19,8 +19,14 @@ public class CardImplHinterlands extends CardImpl {
     public void followInstructions(Game game, MoveContext context, Card responsible, Player currentPlayer, boolean isThronedEffect, PlayContext playContext) {
         super.followInstructions(game, context, responsible, currentPlayer, isThronedEffect, playContext);
 		switch(getKind()) {
+		case Berserker:
+            berserker(game, context, currentPlayer);
+            break;
 		case Cartographer:
             cartographer(game, context, currentPlayer);
+            break;
+		case Cauldron:
+            context.cauldronAttacks.add(attackedPlayers(game, context, currentPlayer));
             break;
 		case Crossroads:
             crossroads(game, context, currentPlayer, playContext);
@@ -31,12 +37,28 @@ public class CardImplHinterlands extends CardImpl {
 		case Duchess:
             duchess(game, context);
             break;
+		case DuchessChanged:
+            duchessLook(game, currentPlayer, context);
+            break;
 		case Embassy:
             embassy(context, currentPlayer);
             break;
 		case FoolsGold:
 			foolsGold(context);
 			break;
+		case GuardDog:
+            if (currentPlayer.hand.size() <= 5) {
+                game.drawToHand(context, this, 2, playContext);
+                game.drawToHand(context, this, 1, playContext);
+            }
+            break;
+		case Haggler:
+            context.hagglersPlayed++;
+            break;
+		case Highway:
+            if (!Game.savedBefore132)
+                context.cardCostModifier -= 1;
+            break;
 		case IllGottenGains:
 			illGottenGains(context, currentPlayer);
 			break;
@@ -47,13 +69,18 @@ public class CardImplHinterlands extends CardImpl {
             jackOfAllTrades(game, context, currentPlayer);
             break;
 		case Mandarin:
+		case MandarinChanged:
             mandarin(context, currentPlayer);
             break;
         case Margrave:
+        case MargraveChanged:
             margrave(game, context, currentPlayer);
             break;
         case NobleBrigand:
             nobleBrigandAttack(context, true);
+            break;
+        case NobleBrigandChanged:
+            nobleBrigandChangedAttack(context, attackedPlayers(context.game, context, currentPlayer));
             break;
         case Oasis:
         	oasis(context, currentPlayer);
@@ -61,8 +88,15 @@ public class CardImplHinterlands extends CardImpl {
         case Oracle:
             oracle(game, context, currentPlayer, playContext);
             break;
+        case OracleChanged:
+            oracleChanged(game, context, currentPlayer, playContext);
+            break;
 		case Scheme:
             context.schemesPlayed++;
+            break;
+		case Souk:
+            for (int i = currentPlayer.hand.size(); i > 0; i--)
+                context.addCoins(-1);
             break;
 		case SpiceMerchant:
             spiceMerchant(game, context, currentPlayer, playContext);
@@ -72,6 +106,15 @@ public class CardImplHinterlands extends CardImpl {
             break;
         case Trader:
             trader(context, currentPlayer);
+            break;
+        case Weaver:
+            weaver(context, currentPlayer);
+            break;
+        case Wheelwright:
+            wheelwright(context, currentPlayer);
+            break;
+        case WitchsHut:
+            witchsHut(game, context, currentPlayer);
             break;
 		default:
 			break;
@@ -86,66 +129,74 @@ public class CardImplHinterlands extends CardImpl {
                 nobleBrigandAttack(context, false);
                 break;
             case Farmland:
-            	Player player = context.getPlayer();
-                if(player.getHand().size() > 0) {
-                    Card cardToTrash = player.controlPlayer.farmland_cardToTrash((MoveContext) context);
-
-                    if (cardToTrash == null) {
-                        Util.playerError(player, "Farmland did not return a card to trash, trashing random card.");
-                        cardToTrash = Util.randomCard(player.hand);
-                    }
-
-                    int cost = -1;
-                    int debt = 0;
-                    boolean potion = false;
-                    for (int i = 0; i < player.hand.size(); i++) {
-                        Card playersCard = player.hand.get(i);
-                        if (playersCard.equals(cardToTrash)) {
-                            cost = playersCard.getCost(context);
-                            debt = playersCard.getDebtCost(context);
-                            potion = playersCard.costPotion();
-                            playersCard = player.hand.get(i);
-
-                            player.trashFromHand(playersCard, this, (MoveContext) context);
-                            break;
-                        }
-                    }
-
-                    if (cost == -1) {
-                        Util.playerError(player, "Farmland returned invalid card, ignoring.");
-                    } else {
-                        cost += 2;
-
-                        boolean validCard = false;
-                        
-                        for(Card c : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true)) {
-                            if(Cards.isSupplyCard(c) && c.getCost(context) == cost && c.costPotion() == potion && context.isCardOnTop(c)) {
-                                validCard = true;
-                                break;
-                            }
-                        }
-
-                        if(validCard) {
-                            Card card = player.controlPlayer.farmland_cardToObtain((MoveContext) context, cost, debt, potion);
-                            if (card != null) {
-                                // check cost
-                                if (card.getCost(context) != cost || card.getDebtCost(context) != debt || card.costPotion() != potion) {
-                                    Util.playerError(player, "Farmland card to obtain returned an invalid card, ignoring.");
-                                } else {
-                                    if(player.gainNewCard(card, this, (MoveContext) context) == null) {
-                                        Util.playerError(player, "Farmland new card is invalid, ignoring.");
-                                    }
-                                }
-                            }
-                            else {
-                                //TODO: handle...
-                            }
-                        }
-                    }
-                }
-            	break;
+                if (Game.savedBefore132)
+                    farmland(context);
+                break;
             default:
                 break;
+        }
+    }
+
+    /** When you gain this, trash a card from your hand and gain a non-Farmland card costing exactly 2 more. In games saved before version 13.2b, it's done when buying, and may gain a Farmland. */
+    void farmland(MoveContext context) {
+        Player player = context.getPlayer();
+        if(player.getHand().size() > 0) {
+            Card cardToTrash = player.controlPlayer.farmland_cardToTrash(context);
+
+            if (cardToTrash == null) {
+                Util.playerError(player, "Farmland did not return a card to trash, trashing random card.");
+                cardToTrash = Util.randomCard(player.hand);
+            }
+
+            int cost = -1;
+            int debt = 0;
+            boolean potion = false;
+            for (int i = 0; i < player.hand.size(); i++) {
+                Card playersCard = player.hand.get(i);
+                if (playersCard.equals(cardToTrash)) {
+                    cost = playersCard.getCost(context);
+                    debt = playersCard.getDebtCost(context);
+                    potion = playersCard.costPotion();
+                    playersCard = player.hand.get(i);
+
+                    player.trashFromHand(playersCard, this, context);
+                    break;
+                }
+            }
+
+            if (cost == -1) {
+                Util.playerError(player, "Farmland returned invalid card, ignoring.");
+            } else {
+                cost += 2;
+
+                boolean validCard = false;
+                
+                for(Card c : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true)) {
+                    if(Cards.isSupplyCard(c) && c.getCost(context) == cost && c.costPotion() == potion && context.isCardOnTop(c)
+                            && (Game.savedBefore132 || !c.equals(Cards.farmland) && c.getDebtCost(context) == debt)) {
+                        validCard = true;
+                        break;
+                    }
+                }
+
+                if(validCard) {
+                    Card card = player.controlPlayer.farmland_cardToObtain(context, cost, debt, potion);
+                    if (card != null) {
+                        // check cost
+                        if (card.getCost(context) != cost || card.getDebtCost(context) != debt || card.costPotion() != potion
+                                || !Game.savedBefore132 && card.equals(Cards.farmland)) {
+                            Util.playerError(player, "Farmland card to obtain returned an invalid card, ignoring.");
+                        } else {
+                            if(player.gainNewCard(card, this, context) == null) {
+                                Util.playerError(player, "Farmland new card is invalid, ignoring.");
+                            }
+                        }
+                    }
+                    else {
+                        //TODO: handle...
+                    }
+                }
+            }
         }
     }
 	
@@ -345,15 +396,18 @@ public class CardImplHinterlands extends CardImpl {
 	
 	private void duchess(Game game, MoveContext context) {
         for (Player targetPlayer : game.getPlayersInTurnOrder()) {
-        	MoveContext targetPlayerContext = new MoveContext(context, game, targetPlayer);
-            Card c = game.draw(targetPlayerContext, Cards.duchess, 1);
-            if(c != null) {
-                boolean discard = (targetPlayer).controlPlayer.duchess_shouldDiscardCardFromTopOfDeck(targetPlayerContext, c);
-                if(discard) {
-                    targetPlayer.discard(c, this, targetPlayerContext);
-                } else {
-                    targetPlayer.putOnTopOfDeck(c);
-                }
+        	duchessLook(game, targetPlayer, new MoveContext(context, game, targetPlayer));
+        }
+    }
+
+	private void duchessLook(Game game, Player player, MoveContext context) {
+        Card c = game.draw(context, Cards.duchess, 1);
+        if(c != null) {
+            boolean discard = player.controlPlayer.duchess_shouldDiscardCardFromTopOfDeck(context, c);
+            if(discard) {
+                player.discard(c, this, context);
+            } else {
+                player.putOnTopOfDeck(c);
             }
         }
     }
@@ -754,5 +808,209 @@ public class CardImplHinterlands extends CardImpl {
                 }
             }
         }
+    }
+
+    // Second edition
+
+    /** The other players who don't defend themselves. They may react before the attack does anything. */
+    private ArrayList<Player> attackedPlayers(Game game, MoveContext context, Player currentPlayer) {
+        ArrayList<Player> attacked = new ArrayList<Player>();
+        for (Player player : game.getPlayersInTurnOrder()) {
+            if (player != currentPlayer && !Util.isDefendedFromAttack(game, player, this)) {
+                player.attacked(this, context);
+                attacked.add(player);
+            }
+        }
+        context.attackedPlayer = null; // the next choices are the current player's
+        return attacked;
+    }
+
+    private void berserker(Game game, MoveContext context, Player currentPlayer) {
+        ArrayList<Player> attacked = attackedPlayers(game, context, currentPlayer);
+
+        int maxCost = getCost(context) - 1;
+        Card toGain = null;
+        if (canGainCardCosting(context, maxCost, 0, false, false))
+            toGain = currentPlayer.controlPlayer.berserker_cardToObtain(context, maxCost);
+        if (toGain != null) {
+            if (isInSupply(context, toGain) && costsAtMost(context, toGain, maxCost, 0, false))
+                currentPlayer.gainNewCard(toGain, this, context);
+            else
+                Util.playerError(currentPlayer, "Berserker card to gain invalid, ignoring.");
+        }
+
+        for (Player player : attacked) {
+            if (player.hand.size() > 3) {
+                MoveContext playerContext = new MoveContext(game, player);
+                playerContext.attackedPlayer = player;
+                Card[] cardsToKeep = player.controlPlayer.berserker_attack_cardsToKeep(playerContext);
+                player.discardRemainingCardsFromHand(playerContext, cardsToKeep, this, 3);
+            }
+        }
+    }
+
+    /** When you gain Souk, trash up to 2 cards from your hand. */
+    void soukGained(MoveContext context) {
+        Player player = context.getPlayer();
+        if (player.hand.isEmpty())
+            return;
+        Card[] cards = player.controlPlayer.souk_cardsToTrash(context);
+        if (cards == null || cards.length == 0)
+            return;
+        if (cards.length > 2 || !Util.areCardsInHand(cards, context)) {
+            Util.playerError(player, "Souk cards to trash invalid, ignoring.");
+            return;
+        }
+        for (Card card : cards)
+            player.trashFromHand(card, this, context);
+    }
+
+    private void weaver(MoveContext context, Player currentPlayer) {
+        boolean canGainCard = canGainCardCosting(context, 4, 0, false, false);
+        if (!canGainCard || currentPlayer.controlPlayer.weaver_chooseOption(context) == Player.WeaverOption.GainSilvers) {
+            currentPlayer.gainNewCard(Cards.silver, this, context);
+            currentPlayer.gainNewCard(Cards.silver, this, context);
+            return;
+        }
+        Card toGain = currentPlayer.controlPlayer.weaver_cardToObtain(context);
+        if (toGain != null && isInSupply(context, toGain) && costsAtMost(context, toGain, 4, 0, false))
+            currentPlayer.gainNewCard(toGain, this, context);
+        else
+            Util.playerError(currentPlayer, "Weaver card to gain invalid, ignoring.");
+    }
+
+    private void wheelwright(MoveContext context, Player currentPlayer) {
+        if (currentPlayer.hand.isEmpty())
+            return;
+        Card toDiscard = currentPlayer.controlPlayer.wheelwright_cardToDiscard(context);
+        if (toDiscard == null)
+            return;
+        if (!currentPlayer.hand.contains(toDiscard)) {
+            Util.playerError(currentPlayer, "Wheelwright card to discard invalid, ignoring.");
+            return;
+        }
+        toDiscard = currentPlayer.hand.take(toDiscard);
+        int cost = toDiscard.getCost(context);
+        int debt = toDiscard.getDebtCost(context);
+        boolean potion = toDiscard.costPotion();
+        currentPlayer.discard(toDiscard, this, context);
+
+        if (!canGainCardCosting(context, cost, debt, potion, true))
+            return;
+        Card toGain = currentPlayer.controlPlayer.wheelwright_cardToObtain(context, cost, debt, potion);
+        if (toGain != null && isInSupply(context, toGain) && toGain.is(Type.Action) && costsAtMost(context, toGain, cost, debt, potion))
+            currentPlayer.gainNewCard(toGain, this, context);
+        else
+            Util.playerError(currentPlayer, "Wheelwright card to gain invalid, ignoring.");
+    }
+
+    private void witchsHut(Game game, MoveContext context, Player currentPlayer) {
+        ArrayList<Player> attacked = attackedPlayers(game, context, currentPlayer);
+
+        CardList hand = currentPlayer.hand;
+        Card[] toDiscard = hand.toArray();
+        if (toDiscard.length > 2) {
+            toDiscard = currentPlayer.controlPlayer.discardMultiple_cardsToDiscard(context, this, 2);
+            if (toDiscard == null || toDiscard.length != 2 || !Util.areCardsInHand(toDiscard, context)) {
+                Util.playerError(currentPlayer, "Witch's Hut discard error, just discarding the first 2.");
+                toDiscard = new Card[] {hand.get(0), hand.get(1)};
+            }
+        }
+        int actions = 0;
+        for (int i = 0; i < toDiscard.length; i++) {
+            toDiscard[i] = hand.take(toDiscard[i]);
+            currentPlayer.reveal(toDiscard[i], this, context);
+            if (toDiscard[i].is(Type.Action, currentPlayer))
+                actions++;
+        }
+        for (Card card : toDiscard)
+            currentPlayer.discard(card, this, context);
+
+        if (actions == 2) {
+            for (Player player : attacked)
+                player.gainNewCard(Cards.curse, this, new MoveContext(game, player));
+        }
+    }
+
+    private static boolean isInSupply(MoveContext context, Card card) {
+        return Cards.isSupplyCard(card) && context.isCardOnTop(card);
+    }
+
+    private static boolean costsAtMost(MoveContext context, Card card, int cost, int debt, boolean potion) {
+        return card.getCost(context) <= cost && card.getDebtCost(context) <= debt && (potion || !card.costPotion());
+    }
+
+    private static boolean canGainCardCosting(MoveContext context, int maxCost, int maxDebt, boolean potion, boolean onlyActions) {
+        for (Card card : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true)) {
+            if (isInSupply(context, card) && costsAtMost(context, card, maxCost, maxDebt, potion) && (!onlyActions || card.is(Type.Action)))
+                return true;
+        }
+        return false;
+    }
+
+    // The changes that the game's designer suggested
+
+    void nobleBrigandChangedAttack(MoveContext context, List<Player> attacked) {
+        Player currentPlayer = context.getPlayer();
+        ArrayList<Card> trashed = new ArrayList<Card>();
+        ArrayList<Player> withoutTreasure = new ArrayList<Player>();
+        for (Player player : attacked) {
+            MoveContext playerContext = new MoveContext(context.game, player);
+            playerContext.attackedPlayer = player;
+            ArrayList<Card> revealed = new ArrayList<Card>();
+            ArrayList<Card> canTrash = new ArrayList<Card>();
+            boolean hasTreasure = false;
+            for (int i = 0; i < 2; i++) {
+                Card card = context.game.draw(playerContext, this, 2 - i);
+                if (card == null)
+                    break;
+                player.reveal(card, this, playerContext);
+                revealed.add(card);
+                if (card.is(Type.Treasure, player, playerContext)) {
+                    hasTreasure = true;
+                    if (!card.equals(Cards.copper))
+                        canTrash.add(card);
+                }
+            }
+            if (!hasTreasure)
+                withoutTreasure.add(player);
+
+            if (!canTrash.isEmpty()) {
+                Card toTrash = canTrash.get(0);
+                if (canTrash.size() == 2 && !toTrash.equals(canTrash.get(1))) {
+                    toTrash = player.controlPlayer.nobleBrigandChanged_treasureToTrash(playerContext, canTrash.toArray(new Card[0]));
+                    if (toTrash == null || !canTrash.contains(toTrash)) {
+                        Util.playerError(player, "Noble Brigand card to trash invalid, picking the first one.");
+                        toTrash = canTrash.get(0);
+                    }
+                }
+                toTrash = Util.takeCard(revealed, toTrash);
+                player.trash(toTrash, this, playerContext);
+                trashed.add(toTrash);
+            }
+            for (Card card : revealed)
+                player.discard(card, this, playerContext);
+        }
+        for (Player player : withoutTreasure)
+            player.gainNewCard(Cards.copper, this, new MoveContext(context.game, player));
+
+        for (Card card : trashed) {
+            if (context.game.trashPile.contains(card) && currentPlayer.controlPlayer.nobleBrigandChanged_shouldGain(context, card))
+                currentPlayer.controlPlayer.gainCardAlreadyInPlay(Util.takeCard(context.game.trashPile, card), this, context);
+        }
+    }
+
+    private void oracleChanged(Game game, MoveContext context, Player currentPlayer, PlayContext playContext) {
+        if (currentPlayer.hand.isEmpty())
+            return;
+        Card toTrash = currentPlayer.controlPlayer.oracleChanged_cardToTrash(context);
+        if (toTrash == null || !currentPlayer.hand.contains(toTrash)) {
+            Util.playerError(currentPlayer, "Oracle card to trash invalid, picking the first one.");
+            toTrash = currentPlayer.hand.get(0);
+        }
+        int cards = toTrash.getCost(context);
+        currentPlayer.trashFromHand(toTrash, this, context);
+        for (int i = 0; i < cards; i++)
+            game.drawToHand(context, this, cards - i, playContext);
     }
 }

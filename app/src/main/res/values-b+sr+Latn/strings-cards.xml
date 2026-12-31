@@ -315,13 +315,13 @@
     <string name="Embassy_name">Ambasada</string>
     <string name="Embassy_desc">Odbacite 3 karte. - Kada uzmete ovu kartu, svi drugi igrači uzimaju Srebrnjak.</string>
     <string name="Farmland_name">Obradivo zemljište</string>
-    <string name="Farmland_desc">Kada kupite ovu kartu, eliminišite kartu iz ruke. Uzmite kartu koja košta tačno $2 više od nje.</string>
+    <string name="Farmland_desc">Kada uzmete ovu kartu, eliminišite kartu iz ruke i uzmite kartu koja košta tačno $2 više od nje, ali ne Obradivo zemljište.</string>
     <string name="FoolsGold_name">Budalino zlato</string>
     <string name="FoolsGold_desc">Ako u ovom potezu prvi put igrate Budalino zlato, +$1, inače +$4.\n—\nKada drugi igrač uzme Provinciju, možete da eliminišete ovu kartu iz ruke i uzmete Zlatnik na vrh svog špila.</string>
     <string name="Haggler_name">Ćifta</string>
-    <string name="Haggler_desc">—\nDok je ova karta u igri, kada kupite kartu, uzmite jeftiniju kartu koja nije Pobedonosna.</string>
+    <string name="Haggler_desc">U ovom potezu, kada uzmete kartu koju ste kupili, uzmite i jeftiniju kartu koja nije Pobedonosna.</string>
     <string name="Highway_name">Glavni put</string>
-    <string name="Highway_desc">—\nDok je ova karta u igri, karte koštaju $1 manje.</string>
+    <string name="Highway_desc">U ovom potezu karte koštaju $1 manje.</string>
     <string name="IllGottenGains_name">Nečasna dobit</string>
     <string name="IllGottenGains_desc">Možete da uzmete Bakrenjak u ruku.\n—\nKada uzmete ovu kartu, svi drugi igrači uzimaju Kletvu.</string>
     <string name="Inn_name">Krčma</string>
@@ -353,7 +353,7 @@
     <string name="Tunnel_name">Tunel</string>
     <string name="Tunnel_desc">Kada odbacite ovu kartu van faze Odbacivanja, možete da je otkrijete. Ako to uradite, uzmite Zlatnik.</string>
     <string name="Princess_name">Princeza</string>
-    <string name="Princess_desc">Dok je ova karta u igri, karte koštaju $2 manje.\n(Ova karta nije u ponudi.)</string>
+    <string name="Princess_desc">U ovom potezu karte koštaju $2 manje.\n(Ova karta nije u ponudi.)</string>
     <string name="BagofGold_name">Vreća zlata</string>
     <string name="BagofGold_desc">Uzmite Zlatnik na vrh svog špila.\n(Ova karta nije u ponudi.)</string>
     <string name="Diadem_name">Dijadema</string>
@@ -417,7 +417,7 @@
     <string name="Rogue_name">Razbojnik</string>
     <string name="Rogue_desc">Ako među eliminisanim kartama ima onih koje koštaju od $3 do $6, uzmite jednu. Inače svi drugi igrači otkrivaju gornje 2 karte svog špila, eliminišu jednu koja košta od $3 do $6 i odbacuju ostalo.</string>
     <string name="Counterfeit_name">Falsifikat</string>
-    <string name="Counterfeit_desc">Kada odigrate ovu kartu, možete dvaput da odigrate Blago iz ruke. Ako to uradite, eliminišite to Blago.</string>
+    <string name="Counterfeit_desc">Možete dvaput da odigrate Blago iz ruke, ako nije karta Trajanja. Ako to uradite, eliminišite to Blago.</string>
     <string name="Pillage_name">Pljačka</string>
     <string name="Pillage_desc">Eliminišite ovu kartu. Ako ste to uradili, uzmite 2 Plena, a svi drugi igrači sa 5 ili više karata u ruci pokazuju ruku i odbacuju kartu koju vi izaberete.</string>
     <string name="Spoils_name">Plen</string>
@@ -435,7 +435,7 @@
     <string name="VirtualRuins_name">Ruševine</string>
     <string name="VirtualRuins_desc"/>
     <string name="Hovel_name">Ćumez</string>
-    <string name="Hovel_desc">Kada kupite Pobedonosnu kartu, možete da eliminišete ovu iz ruke.</string>
+    <string name="Hovel_desc">Kada uzmete Pobedonosnu kartu, možete da eliminišete ovu iz ruke.</string>
     <string name="OvergrownEstate_name">Zaraslo imanje</string>
     <string name="OvergrownEstate_desc">Kada eliminišete ovu kartu, +1 Karta</string>
     <string name="Necropolis_name">Nekropola</string>
@@ -449,7 +449,7 @@
     <string name="Marauder_name">Pljačkaš</string>
     <string name="Marauder_desc">Uzmite Plen sa gomile Plena. Svi drugi igrači uzimaju Ruševine.</string>
     <string name="Hermit_name">Pustinjak</string>
-    <string name="Hermit_desc">Pregledajte svoju gomilu odbačenih karata. Možete da eliminišete kartu iz nje ili iz ruke, ali ne Blago. Uzmite kartu koja košta do $3. Kada odbacite ovu kartu iz igre, ako u ovom potezu niste kupili nijednu kartu, eliminišite ovu i uzmite Ludaka sa gomile Ludaka.</string>
+    <string name="Hermit_desc">Pregledajte svoju gomilu odbačenih karata. Možete da eliminišete kartu iz nje ili iz ruke, ali ne Blago. Uzmite kartu koja košta do $3.\n—\nNa kraju svoje faze Kupovine, ako u njoj niste uzeli nijednu kartu, zamenite ovu za Ludaka.</string>
     <string name="Madman_name">Ludak</string>
     <string name="Madman_desc">Vratite ovu kartu na gomilu Ludaka. Ako to uradite, +1 Karta za svaku kartu u vašoj ruci. (Ova karta nije u ponudi.)</string>
     <string name="Vagrant_name">Beskućnik</string>
@@ -1462,4 +1462,41 @@
     <string name="TrappersLodge_desc">Kada uzmete kartu, možete da potrošite Naklonost da biste je stavili na svoj špil.</string>
     <string name="WoodworkersGuild_name">Esnaf drvodelja</string>
     <string name="WoodworkersGuild_desc">Na početku faze Kupovine možete da potrošite Naklonost da biste eliminisali kartu Akcije iz ruke. Ako ste to uradili, uzmite kartu Akcije.</string>
+
+    <!-- Hinterlands, second edition -->
+    <string name="GuardDog_name">Pas čuvar</string>
+    <string name="GuardDog_desc">Ako u ruci imate 5 ili manje karata, +2 Karte.\n—\nKada drugi igrač odigra kartu Napada, možete prvo da odigrate ovu kartu iz ruke.</string>
+    <string name="Nomads_name">Nomadi</string>
+    <string name="Nomads_desc">—\nKada uzmete ili eliminišete ovu kartu, +$2.</string>
+    <string name="Trail_name">Staza</string>
+    <string name="Trail_desc">—\nKada uzmete, eliminišete ili van faze Odbacivanja odbacite ovu kartu, možete da je odigrate.</string>
+    <string name="Weaver_name">Tkač</string>
+    <string name="Weaver_desc">Uzmite dva Srebrnjaka ili kartu koja košta do $4.\n—\nKada odbacite ovu kartu van faze Odbacivanja, možete da je odigrate.</string>
+    <string name="Berserker_name">Berserker</string>
+    <string name="Berserker_desc">Uzmite kartu koja košta manje od ove. Svi drugi igrači odbacuju karte dok im u ruci ne ostanu 3.\n—\nAko imate Akciju u igri kada uzmete ovu kartu, odigrajte je.</string>
+    <string name="Cauldron_name">Kazan</string>
+    <string name="Cauldron_desc">Kada u ovom potezu treći put uzmete Akciju, svi drugi igrači uzimaju Kletvu.</string>
+    <string name="Souk_name">Suk</string>
+    <string name="Souk_desc">-$1 za svaku kartu u vašoj ruci. (Ne možete imati manje od $0.)\n—\nKada uzmete ovu kartu, eliminišite do 2 karte iz ruke.</string>
+    <string name="Wheelwright_name">Kolar</string>
+    <string name="Wheelwright_desc">Možete da odbacite kartu da biste uzeli Akciju koja košta isto koliko i ona ili manje.</string>
+    <string name="WitchsHut_name">Veštičina koliba</string>
+    <string name="WitchsHut_desc">Otkrijte i odbacite 2 karte iz ruke. Ako su obe Akcije, svi drugi igrači uzimaju Kletvu.</string>
+    <!-- The changes that the game's designer suggested -->
+    <string name="CacheChanged_name">Skriveno blago*</string>
+    <string name="CacheChanged_desc">Kada uzmete ovu kartu, uzmite i dva Bakrenjaka.</string>
+    <string name="DuchessChanged_name">Vojvotkinja*</string>
+    <string name="DuchessChanged_desc">Pogledajte gornju kartu svog špila. Možete da je odbacite.\n—\nU igrama sa ovom kartom, kada uzmete Vojvodstvo, možete da uzmete i Vojvotkinju.</string>
+    <string name="HarvestChanged_name">Žetva*</string>
+    <string name="HarvestChanged_desc">Otkrijte gornje 4 karte svog špila. Stavite jednu od njih u ruku i odbacite ostale. +$1 za svaku otkrivenu kartu različitog imena.</string>
+    <string name="IllGottenGainsChanged_name">Nečasna dobit*</string>
+    <string name="IllGottenGainsChanged_desc">—\nKada uzmete ovu kartu, svi drugi igrači uzimaju Kletvu.</string>
+    <string name="MandarinChanged_name">Mandarin*</string>
+    <string name="MandarinChanged_desc">Stavite kartu iz ruke na vrh svog špila.\n—\nKada uzmete ovu kartu, stavite sva Blaga koja imate u igri na vrh svog špila bilo kojim redom.</string>
+    <string name="MargraveChanged_name">Markgrof*</string>
+    <string name="MargraveChanged_desc">Svi drugi igrači vuku kartu, pa odbacuju karte dok im u ruci ne ostanu 3.</string>
+    <string name="NobleBrigandChanged_name">Odmetnik*</string>
+    <string name="NobleBrigandChanged_desc">Svi drugi igrači otkrivaju gornje 2 karte svog špila, eliminišu otkriveno Blago koje nije Bakrenjak i odbacuju ostalo. Ko nije otkrio Blago, uzima Bakrenjak. Eliminisane karte možete da uzmete vi.\n—\nKada uzmete ovu kartu, izvedite njen Napad.</string>
+    <string name="OracleChanged_name">Proročište*</string>
+    <string name="OracleChanged_desc">Eliminišite kartu iz ruke. +1 Karta za svaki $1 njene cene.</string>
 </resources>

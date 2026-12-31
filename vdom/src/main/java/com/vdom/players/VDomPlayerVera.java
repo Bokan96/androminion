@@ -15,7 +15,7 @@ import com.vdom.core.Type;
 public class VDomPlayerVera extends VDomPlayerBill {
     /** Attacks, those that hurt most first: Curses, then smaller hands, then the rest */
     private static final Card[] ATTACKS = { Cards.witch, Cards.mountebank, Cards.seaHag, Cards.youngWitch, Cards.familiar, Cards.swampHag,
-            Cards.soothsayer, Cards.torturer, Cards.jester, Cards.cultist, Cards.goons, Cards.margrave, Cards.ghostShip, Cards.militia,
+            Cards.soothsayer, Cards.witchsHut, Cards.torturer, Cards.jester, Cards.cultist, Cards.goons, Cards.margrave, Cards.margraveChanged, Cards.berserker, Cards.ghostShip, Cards.militia,
             Cards.rabble, Cards.minion, Cards.legionary, Cards.villain, Cards.urchin, Cards.cutpurse, Cards.bandit, Cards.pirateShip,
             Cards.swindler, Cards.saboteur, Cards.fortuneTeller, Cards.bureaucrat, Cards.oracle, Cards.spy, Cards.thief };
     private static final int MAX_ATTACKS = 2;

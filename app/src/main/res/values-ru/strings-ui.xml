@@ -250,6 +250,7 @@
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
     <string name="card_removed">Удалена во втором издании, но здесь остаётся в игре</string>
     <string name="card_removed_edition">Удалена во втором издании. Чтобы играть с ней, измените «%1$s» в настройках.</string>
+    <string name="card_changed">Изменение автора для карты «%1$s». Используется, если в настройках включено «%2$s».</string>
     <string name="card_not_playable">Пока недоступна в игре</string>
     <string name="picture_new">Изображение: новое (%1$s)</string>
     <string name="picture_old">Изображение: старое</string>

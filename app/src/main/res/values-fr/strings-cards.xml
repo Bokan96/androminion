@@ -315,13 +315,13 @@
     <string name="Embassy_name">Ambassade</string>
     <string name="Embassy_desc">Défaussez 3 cartes.\n------------\nLorsque vous recevez cette carte, tous vos adversaires reçoivent une carte Argent.</string>
     <string name="Farmland_name">Terre Agricole</string>
-    <string name="Farmland_desc">Lorsque vous achetez cette carte, écartez une carte de votre main. Recevez une carte coûtant exactement $2 de plus que la carte écartée.</string>
+    <string name="Farmland_desc">Lorsque vous recevez cette carte, écartez une carte de votre main et recevez une carte coûtant exactement $2 de plus, autre qu\'une Terre Agricole.</string>
     <string name="FoolsGold_name">Or des Fous</string>
     <string name="FoolsGold_desc">Si c\'est la première carte Or des Fous que vous jouez ce tour-ci, elle vaut $1 sinon elle vaut $4.\n------------\nLorsqu\'un autre joueur reçoit une carte Province, vous pouvez écarter cette carte de votre main. Dans ce cas, recevez une carte Or que vous placez sur votre deck.</string>
     <string name="Haggler_name">Marchandeur</string>
-    <string name="Haggler_desc">------------\nLorsque cette carte est en jeu et que vous achetez une carte, vous recevez une carte coûtant moins que la carte achetée. La carte reçue ne peut être une carte Victoire.</string>
+    <string name="Haggler_desc">Ce tour-ci, lorsque vous recevez une carte que vous avez achetée, recevez aussi une carte moins chère qui n\'est pas une carte Victoire.</string>
     <string name="Highway_name">Route</string>
-    <string name="Highway_desc">------------\nLorsque cette carte est en jeu, les cartes coûtent $1 de moins, au minimum 0.</string>
+    <string name="Highway_desc">Ce tour-ci, les cartes coûtent $1 de moins, au minimum 0.</string>
     <string name="IllGottenGains_name">Argent Noir</string>
     <string name="IllGottenGains_desc">Lorsque vous jouez cette carte, vous pouvez recevoir une carte Cuivre que vous ajoutez à votre main.\n------------\nLorsque vous recevez cette carte, tous vos adversaires reçoivent une Malédiction.</string>
     <string name="Inn_name">Auberge</string>
@@ -353,7 +353,7 @@
     <string name="Tunnel_name">Tunnel</string>
     <string name="Tunnel_desc">Lorsque vous défaussez cette carte à un autre moment que votre phase Ajustement, vous pouvez la dévoiler. Dans ce cas, recevez une carte Or.</string>
     <string name="Princess_name">Princesse</string>
-    <string name="Princess_desc">Lorsque cette carte est en jeu, les cartes coûtent $2 de moins, au minimum 0.\n(Ne pas mettre dans la réserve.)</string>
+    <string name="Princess_desc">Ce tour-ci, les cartes coûtent $2 de moins, au minimum 0.\n(Ne pas mettre dans la réserve.)</string>
     <string name="BagofGold_name">Sac d\'Or</string>
     <string name="BagofGold_desc">Recevez une carte Or que vous placez sur le dessus de votre deck.\n(Ne pas mettre dans la réserve.)</string>
     <string name="Diadem_name">Diadème</string>
@@ -417,7 +417,7 @@
     <string name="Rogue_name">Bandit</string>
     <string name="Rogue_desc">S\'il y a une ou des cartes dans le Rebut coûtant de $3 à $6, recevez une de ces cartes. Sinon, chacun de vos adversaires dévoile les 2 premières cartes de son deck, écarte une carte coûtant de $3 à $6 et défausse le reste.</string>
     <string name="Counterfeit_name">Contrefaçon</string>
-    <string name="Counterfeit_desc">Lorsque vous jouez cette carte-ci, vous pouvez jouer une carte Trésor de votre main deux fois. Dans ce cas, écartez cette dernière.</string>
+    <string name="Counterfeit_desc">Vous pouvez jouer deux fois une carte Trésor non-Durée de votre main. Dans ce cas, écartez cette dernière.</string>
     <string name="Pillage_name">Pillage</string>
     <string name="Pillage_desc">Écartez cette carte. Tous vos adversaires qui ont 5 cartes ou plus en main dévoilent leur main et défaussent une carte de votre choix. Recevez 2 cartes Butin de la pile.</string>
     <string name="Spoils_name">Butin</string>
@@ -435,7 +435,7 @@
     <string name="VirtualRuins_name">Ruines</string>
     <string name="VirtualRuins_desc" />
     <string name="Hovel_name">Cabane</string>
-    <string name="Hovel_desc">Lorsque vous achetez une carte Victoire, vous pouvez écarter cette carte Cabane de votre main.</string>
+    <string name="Hovel_desc">Lorsque vous recevez une carte Victoire, vous pouvez écarter cette carte Cabane de votre main.</string>
     <string name="OvergrownEstate_name">Domaine Luxuriant</string>
     <string name="OvergrownEstate_desc">Lorsque vous écartez cette carte, +1 Carte.</string>
     <string name="Necropolis_name">Nécropole</string>
@@ -449,7 +449,7 @@
     <string name="Marauder_name">Maraudeur</string>
     <string name="Marauder_desc">Recevez une carte Butin de la pile. Tous vos adversaires reçoivent une carte Ruines.</string>
     <string name="Hermit_name">Ermite</string>
-    <string name="Hermit_desc">Consultez votre défausse. Vous pouvez écarter une carte non-Trésor de votre défausse ou de votre main. Recevez une carte coûtant jusqu\'à $3.\n------------\nLorsque vous défaussez cette carte de votre zone de jeu, si vous n\'avez pas acheté de carte ce tour-ci, écartez cette carte et recevez un Fou de la pile.</string>
+    <string name="Hermit_desc">Consultez votre défausse. Vous pouvez écarter une carte non-Trésor de votre défausse ou de votre main. Recevez une carte coûtant jusqu\'à $3.\n------------\nÀ la fin de votre phase Achat, si vous n\'y avez reçu aucune carte, échangez cette carte contre un Fou.</string>
     <string name="Madman_name">Fou</string>
     <string name="Madman_desc">Replacez cette carte sur la pile Fou. Dans ce cas, +1 Carte par carte dans votre main. (La pile Fou ne fait pas partie de la réserve.)</string>
     <string name="Vagrant_name">Vagabond</string>
@@ -1263,5 +1263,41 @@
     
     <string name="Summon_name">Convocation</string>
     <string name="Summon_desc">Recevez une carte Action coûtant au maximum $4 et placez-la de côté. Si elle y est toujours au début de votre prochain tour, jouez-la.</string>
-    
+
+    <!-- Hinterlands, second edition -->
+    <string name="GuardDog_name">Chien de Garde</string>
+    <string name="GuardDog_desc">Si vous avez 5 cartes ou moins en main, +2 Cartes.\n------------\nLorsqu\'un adversaire joue une carte Attaque, vous pouvez d\'abord jouer cette carte de votre main.</string>
+    <string name="Nomads_name">Nomades</string>
+    <string name="Nomads_desc">------------\nLorsque vous recevez ou écartez cette carte, +$2.</string>
+    <string name="Trail_name">Sentier</string>
+    <string name="Trail_desc">------------\nLorsque vous recevez, écartez ou défaussez cette carte en dehors de la phase Ajustement, vous pouvez la jouer.</string>
+    <string name="Weaver_name">Tisserande</string>
+    <string name="Weaver_desc">Recevez deux cartes Argent ou une carte coûtant jusqu\'à $4.\n------------\nLorsque vous défaussez cette carte en dehors de la phase Ajustement, vous pouvez la jouer.</string>
+    <string name="Berserker_name">Berserker</string>
+    <string name="Berserker_desc">Recevez une carte coûtant moins que celle-ci. Tous vos adversaires défaussent leurs cartes de façon à n\'avoir que 3 cartes en main.\n------------\nLorsque vous recevez cette carte, si vous avez une carte Action en jeu, jouez cette carte.</string>
+    <string name="Cauldron_name">Chaudron</string>
+    <string name="Cauldron_desc">La troisième fois que vous recevez une carte Action ce tour-ci, tous vos adversaires reçoivent une Malédiction.</string>
+    <string name="Souk_name">Souk</string>
+    <string name="Souk_desc">-$1 par carte dans votre main. (Au minimum $0.)\n------------\nLorsque vous recevez cette carte, écartez jusqu\'à 2 cartes de votre main.</string>
+    <string name="Wheelwright_name">Charron</string>
+    <string name="Wheelwright_desc">Vous pouvez défausser une carte pour recevoir une carte Action coûtant autant ou moins.</string>
+    <string name="WitchsHut_name">Hutte de la Sorcière</string>
+    <string name="WitchsHut_desc">Défaussez 2 cartes en les dévoilant. Si les deux sont des cartes Action, tous vos adversaires reçoivent une Malédiction.</string>
+    <!-- The changes that the game's designer suggested -->
+    <string name="CacheChanged_name">Cache*</string>
+    <string name="CacheChanged_desc">Lorsque vous recevez cette carte, recevez 2 cartes Cuivre.</string>
+    <string name="DuchessChanged_name">Duchesse*</string>
+    <string name="DuchessChanged_desc">Consultez la première carte de votre deck. Vous pouvez la défausser.\n------------\nDans une partie avec cette carte, vous pouvez recevoir une Duchesse lorsque vous recevez un Duché.</string>
+    <string name="HarvestChanged_name">Récolte*</string>
+    <string name="HarvestChanged_desc">Dévoilez les 4 premières cartes de votre deck. Ajoutez-en une à votre main et défaussez les autres. +$1 pour chaque carte dévoilée ayant un nom différent.</string>
+    <string name="IllGottenGainsChanged_name">Argent Noir*</string>
+    <string name="IllGottenGainsChanged_desc">------------\nLorsque vous recevez cette carte, tous vos adversaires reçoivent une Malédiction.</string>
+    <string name="MandarinChanged_name">Mandarin*</string>
+    <string name="MandarinChanged_desc">Placez une carte de votre main sur le dessus de votre deck.\n------------\nLorsque vous recevez cette carte, placez toutes vos cartes Trésor en jeu sur le dessus de votre deck, dans l\'ordre de votre choix.</string>
+    <string name="MargraveChanged_name">Margrave*</string>
+    <string name="MargraveChanged_desc">Tous vos adversaires piochent une carte. Ensuite, ils défaussent pour n\'avoir que 3 cartes en main.</string>
+    <string name="NobleBrigandChanged_name">Noble Brigand*</string>
+    <string name="NobleBrigandChanged_desc">Tous vos adversaires dévoilent les 2 premières cartes de leur deck, écartent une carte Trésor dévoilée autre que Cuivre et défaussent le reste. Ceux qui n\'ont pas dévoilé de Trésor reçoivent une carte Cuivre. Vous pouvez recevoir les cartes écartées.\n------------\nLorsque vous recevez cette carte, effectuez son attaque.</string>
+    <string name="OracleChanged_name">Oracle*</string>
+    <string name="OracleChanged_desc">Écartez une carte de votre main. +1 Carte par $1 de son coût.</string>
 </resources>

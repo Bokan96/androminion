@@ -39,7 +39,7 @@ public class VDomPlayerEarl extends BasePlayer
    static HashSet<Card> DEFENDABLE_ATTACK_CARDS = new HashSet<Card>();
  
    static { Card[] attackCards = { Cards.cutpurse, Cards.ghostShip, Cards.militia, Cards.pirateShip/*, Cards.saboteur */, Cards.seaHag, Cards.thief, Cards.torturer, 
-       Cards.witch, Cards.mountebank, Cards.rabble, Cards.goons, Cards.youngWitch, Cards.margrave, Cards.cultist, Cards.marauder, Cards.pillage, Cards.soothsayer };
+       Cards.witch, Cards.mountebank, Cards.rabble, Cards.goons, Cards.youngWitch, Cards.margrave, Cards.margraveChanged, Cards.witchsHut, Cards.berserker, Cards.cultist, Cards.marauder, Cards.pillage, Cards.soothsayer };
      for (Card card : attackCards)
        DEFENDABLE_ATTACK_CARDS.add(card);
    }

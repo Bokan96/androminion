@@ -1911,7 +1911,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(context.isQuickPlay() && shouldAutoPlay_duchess_shouldGainBecauseOfDuchy(context)) {
             return super.duchess_shouldGainBecauseOfDuchy(context);
         }
-        return selectBoolean(context, Cards.duchess);
+        return selectBoolean(context, Cards.inUse(Cards.duchess));
     }
 
     @Override
@@ -1920,9 +1920,9 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return super.duchess_shouldDiscardCardFromTopOfDeck(context, card);
         }
         Object[] extras = new Object[2];
-        extras[0] = Cards.duchess;
+        extras[0] = Cards.inUse(Cards.duchess);
         extras[1] = card;
-        return !selectBoolean(context, Cards.duchess, extras);
+        return !selectBoolean(context, Cards.inUse(Cards.duchess), extras);
     }
 
 	@Override
@@ -2240,6 +2240,8 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         SelectCardOptions sco = new SelectCardOptions().exactCost(exactCost, debt, potion ? 1 : 0)
         		.setActionType(ActionType.GAIN)
                 .setCardResponsible(Cards.farmland);
+        if (!Game.savedBefore132)
+            sco.not(Cards.farmland);
         return getFromTable(context, sco);
     }
 
@@ -2262,7 +2264,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         if(context.isQuickPlay() && shouldAutoPlay_mandarin_cardToReplace(context)) {
             return super.mandarin_cardToReplace(context);
         }
-        SelectCardOptions sco = new SelectCardOptions().setCardResponsible(Cards.mandarin);
+        SelectCardOptions sco = new SelectCardOptions().setCardResponsible(Cards.inUse(Cards.mandarin));
         return getCardFromHand(context, sco);
     }
 
@@ -2284,7 +2286,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
             return super.margrave_attack_cardsToKeep(context);
         }
         SelectCardOptions sco = new SelectCardOptions().setCount(3).exactCount()
-                .setPickType(PickType.KEEP).setCardResponsible(Cards.margrave);
+                .setPickType(PickType.KEEP).setCardResponsible(Cards.inUse(Cards.margrave));
         return getFromHand(context, sco);
     }
 
@@ -2304,6 +2306,7 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
                         || a.equals(Cards.horseTraders)
                         || a.equals(Cards.beggar)
                         || a.equals(Cards.caravanGuard)
+                        || a.equals(Cards.guardDog)
                         || a.equals(Cards.diplomat)
                         ) {
                     cards.add(c);
@@ -2671,6 +2674,8 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
         SelectCardOptions sco = new SelectCardOptions().isTreasure()
                 .setPassable().setPickType(PickType.TRASH)
                 .setActionType(ActionType.TRASH).setCardResponsible(Cards.counterfeit);
+        if (!Game.savedBefore132)
+            sco.isNonDuration();
         return getCardFromHand(context, sco);
     }
 
@@ -5067,5 +5072,88 @@ public abstract class IndirectPlayer extends QuickPlayPlayer {
     @Override
     public Card warChest_cardToObtain(MoveContext context) {
         return getCardToGain(context, Cards.warChest, new SelectCardOptions().maxCost(5).not(context.warChestNamed));
+    }
+
+    // Hinterlands, second edition
+
+    @Override
+    public boolean trail_shouldPlay(MoveContext context) {
+        return selectBoolean(context, Cards.trail);
+    }
+
+    @Override
+    public boolean weaver_shouldPlay(MoveContext context) {
+        return selectBoolean(context, Cards.weaver);
+    }
+
+    @Override
+    public WeaverOption weaver_chooseOption(MoveContext context) {
+        WeaverOption[] options = WeaverOption.values();
+        return options[selectOption(context, Cards.weaver, options)];
+    }
+
+    @Override
+    public Card weaver_cardToObtain(MoveContext context) {
+        return getCardToGain(context, Cards.weaver, new SelectCardOptions().maxCost(4));
+    }
+
+    @Override
+    public Card berserker_cardToObtain(MoveContext context, int maxCost) {
+        return getCardToGain(context, Cards.berserker, new SelectCardOptions().maxCost(maxCost));
+    }
+
+    @Override
+    public Card[] berserker_attack_cardsToKeep(MoveContext context) {
+        SelectCardOptions sco = new SelectCardOptions().setCount(3).exactCount()
+                .setPickType(PickType.KEEP).setCardResponsible(Cards.berserker);
+        return getFromHand(context, sco);
+    }
+
+    @Override
+    public Card[] souk_cardsToTrash(MoveContext context) {
+        SelectCardOptions sco = new SelectCardOptions().setCount(2).setPassable()
+                .setPickType(PickType.TRASH).setActionType(ActionType.TRASH)
+                .setCardResponsible(Cards.souk);
+        return getFromHand(context, sco);
+    }
+
+    @Override
+    public Card wheelwright_cardToDiscard(MoveContext context) {
+        SelectCardOptions sco = new SelectCardOptions().setPassable()
+                .setPickType(PickType.DISCARD).setActionType(ActionType.DISCARD)
+                .setCardResponsible(Cards.wheelwright);
+        return getCardFromHand(context, sco);
+    }
+
+    @Override
+    public Card wheelwright_cardToObtain(MoveContext context, int maxCost, int maxDebt, boolean potion) {
+        SelectCardOptions sco = new SelectCardOptions().isAction().maxCost(maxCost).maxDebtCost(maxDebt).maxPotionCost(potion ? 1 : 0)
+                .setActionType(ActionType.GAIN).setCardResponsible(Cards.wheelwright);
+        return getFromTable(context, sco);
+    }
+
+    // The changes that the game's designer suggested
+
+    @Override
+    public Card harvestChanged_cardToKeep(MoveContext context, Card[] cards) {
+        return cards[selectOption(context, Cards.harvestChanged, cards)];
+    }
+
+    @Override
+    public Card nobleBrigandChanged_treasureToTrash(MoveContext context, Card[] treasures) {
+        return treasures[selectOption(context, Cards.nobleBrigandChanged, treasures)];
+    }
+
+    @Override
+    public boolean nobleBrigandChanged_shouldGain(MoveContext context, Card card) {
+        return selectBoolean(context, Cards.nobleBrigandChanged, new Object[] {card});
+    }
+
+    @Override
+    public Card oracleChanged_cardToTrash(MoveContext context) {
+        SelectCardOptions sco = new SelectCardOptions()
+                .setPickType(PickType.TRASH).setActionType(ActionType.TRASH)
+                .setCardResponsible(Cards.oracleChanged);
+        return getCardFromHand(context, sco);
     }
 }

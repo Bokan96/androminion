@@ -336,6 +336,7 @@
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
     <string name="card_removed">In der zweiten Edition entfernt, hier aber weiterhin im Spiel</string>
     <string name="card_removed_edition">In der zweiten Edition entfernt. Um mit ihr zu spielen, ändere %1$s in den Einstellungen.</string>
+    <string name="card_changed">Vom Spieleautor geänderte Version von %1$s. Im Spiel, wenn „%2$s“ in den Einstellungen an ist.</string>
     <string name="card_not_playable">Noch nicht spielbar</string>
     <string name="picture_new">Bild: neu (%1$s)</string>
     <string name="picture_old">Bild: alt</string>

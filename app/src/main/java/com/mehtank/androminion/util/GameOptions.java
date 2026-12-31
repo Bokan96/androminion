@@ -41,6 +41,8 @@ public class GameOptions {
         options.add("-sortcards"); // the hand: by type
         if (prefs.getBoolean("equal_start_hands", false))
             options.add("-equalstarthands");
+        if (prefs.getBoolean(Editions.DESIGNER_CHANGES_PREF, false))
+            options.add("-designerchanges");
         if (prefs.getBoolean("old_rules", false)) {
             for (String rule : OLD_RULES)
                 options.add(rule);

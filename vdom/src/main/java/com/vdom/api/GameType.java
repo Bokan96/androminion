@@ -319,6 +319,33 @@ public enum GameType {
     // Menagerie and Renaissance
     BidingTime("Biding Time", Expansion.Menagerie, Expansion.Renaissance), VillagerMadness("Villager Madness", Expansion.Menagerie, Expansion.Renaissance),
     
+    // Hinterlands 2E
+    HinterlandsIntro2("Hinterlands Intro", Expansion.Hinterlands2E), Bargains2("Bargains", Expansion.Hinterlands2E),
+    // Hinterlands 2E and Base 2E
+    HighwayRobbery3("Highway Robbery", Expansion.Hinterlands2E, Expansion.Base2E), AdventuresAbroad3("Adventures Abroad", Expansion.Hinterlands2E, Expansion.Base2E),
+    // Hinterlands 2E and Intrigue 2E
+    MoneyForNothing3("Money for Nothing", Expansion.Hinterlands2E, Expansion.Intrigue2E), TheDukesBall3("The Duke's Ball", Expansion.Hinterlands2E, Expansion.Intrigue2E),
+    // Hinterlands 2E and Seaside 2E
+    Travelers2("Travelers", Expansion.Hinterlands2E, Expansion.Seaside2E), Runners("Runners", Expansion.Hinterlands2E, Expansion.Seaside2E),
+    // Hinterlands 2E and Alchemy
+    WineCountry2("Wine Country", Expansion.Hinterlands2E, Expansion.Alchemy),
+    // Hinterlands 2E and Prosperity 2E
+    InstantGratification2("Instant Gratification", Expansion.Hinterlands2E, Expansion.Prosperity2E), TreasureTrove2("Treasure Trove", Expansion.Hinterlands2E, Expansion.Prosperity2E),
+    // Dark Ages and Hinterlands 2E
+    FarFromHome2("Far From Home", Expansion.DarkAges, Expansion.Hinterlands2E), Expeditions2("Expeditions", Expansion.DarkAges, Expansion.Hinterlands2E),
+    // Guilds, Cornucopia and Hinterlands 2E
+    Exchanges2("Exchanges", Expansion.Guilds, Expansion.Cornucopia, Expansion.Hinterlands2E),
+    // Adventures and Hinterlands 2E
+    TradersAndRaiders2("Traders and Raiders", Expansion.Adventures, Expansion.Hinterlands2E), Journeys2("Journeys", Expansion.Adventures, Expansion.Hinterlands2E),
+    // Empires and Hinterlands 2E
+    SimplePlans2("Simple Plans", Expansion.Empires, Expansion.Hinterlands2E),
+    // Nocturne and Hinterlands 2E
+    SearchParty2("Search Party", Expansion.Nocturne, Expansion.Hinterlands2E), CountingSheep2("Counting Sheep", Expansion.Nocturne, Expansion.Hinterlands2E),
+    // Renaissance and Hinterlands 2E
+    SweetenedDeals2("Sweetened Deals", Expansion.Renaissance, Expansion.Hinterlands2E), APennySaved2("A Penny Saved", Expansion.Renaissance, Expansion.Hinterlands2E),
+    // Menagerie and Hinterlands 2E
+    BigBlue2("Big Blue", Expansion.Menagerie, Expansion.Hinterlands2E), Intersection2("Intersection", Expansion.Menagerie, Expansion.Hinterlands2E),
+
     // Card set is specified from Dominion Shuffle
     Specified("Specified");
 

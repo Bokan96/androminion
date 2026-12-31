@@ -577,9 +577,9 @@ public class CardImpl implements Card, Comparable<Card>{
         int costModifier = 0;
         //TODO: BUG this isAction call for Quarry should be player-specific sometimes 
         costModifier -= this.is(Type.Action, null) ? (2 * context.countCardsInPlay(Cards.quarry)) : 0;
-        costModifier -= context.countCardsInPlay(Cards.highway);
+        if (Game.savedBefore132) // since then they lower context.cardCostModifier when they are played
+            costModifier -= context.countCardsInPlay(Cards.highway) + 2 * context.countCardsInPlay(Cards.princess);
         costModifier -= currentPlayerContext.countCardsInPlay(Cards.bridgeTroll);
-        costModifier -= 2 * context.countCardsInPlay(Cards.princess);
         //TODO: BUG if an inherited peddler is yours, its cost should lower during your buy phase 
         costModifier -= (buyPhase && this.equals(Cards.peddler)) ? (2 * context.countActionCardsInPlay()) : 0;
         costModifier -= (context.game.isPlayerSupplyTokenOnPile(this,
@@ -1141,7 +1141,7 @@ public class CardImpl implements Card, Comparable<Card>{
     
 	@Override
     public void isBuying(MoveContext context) {
-		if (is(Type.Victory, context.getPlayer())) {
+		if (Game.savedBefore132 && is(Type.Victory, context.getPlayer())) {
 			context.game.trashHovelsInHandOption(context.player, context, this);
 		}
 		if (is(Type.Event)) {
@@ -1345,6 +1345,8 @@ public class CardImpl implements Card, Comparable<Card>{
     	switch (this.kind) {
         case Counterfeit:
             treasure = currentPlayer.controlPlayer.counterfeit_cardToPlay(context);
+            if (treasure != null && !Game.savedBefore132 && treasure.is(Type.Duration, currentPlayer))
+                treasure = null;
             break;
         case Crown:
             treasure = currentPlayer.controlPlayer.crown_treasureToPlay(context);
@@ -1370,6 +1372,20 @@ public class CardImpl implements Card, Comparable<Card>{
     	}
     }
     
+    /** Discards the player's hand. If a card is played because of that and draws cards, those stay in the hand. */
+    protected void discardHand(MoveContext context, Player player) {
+        if (Game.savedBefore132) {
+            while (!player.hand.isEmpty())
+                player.discard(player.hand.remove(0), this, context);
+            return;
+        }
+        for (Card card : player.hand.toArray()) {
+            int index = player.hand.indexOf(card.getId());
+            if (index != -1)
+                player.discard(player.hand.remove(index), this, context);
+        }
+    }
+
     protected void discardMultiple(MoveContext context, Player currentPlayer, int numToDiscard) {
     	CardList hand = currentPlayer.getHand();
     	if (hand.size() == 0)

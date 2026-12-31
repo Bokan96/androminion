@@ -293,7 +293,7 @@ public class Util {
                 doHorseTraders(context, game, player, responsible, reactionCard);
         	else if (reactionCardAbility.equals(Cards.beggar))
                 doBeggar(context, game, player, responsible, reactionCard);
-            else if (reactionCardAbility.equals(Cards.caravanGuard))
+            else if (reactionCardAbility.equals(Cards.caravanGuard) || reactionCardAbility.equals(Cards.guardDog))
                 doCaravanGuard(context, game, player, responsible, reactionCard);
             else if (reactionCardAbility.equals(Cards.diplomat))
                 doDiplomat(context, game, player, responsible, reactionCard);

@@ -80,6 +80,14 @@
 		<item>Second edition (2022)</item>
 		<item>Use cards from both</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">Hinterlands edition</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>First edition (2011)</item>
+		<item>Second edition (2022)</item>
+		<item>Use cards from both</item>
+	</string-array>
+	<string name="designer_changes_pref_title">Designer\'s changes</string>
+	<string name="designer_changes_pref_summary">Eight cards with the rules that the designer suggested later. Their names have a *.</string>
 
 	<string name="pref_viewstyle_title">Card style</string>
 	<string-array name="viewstyle_names">

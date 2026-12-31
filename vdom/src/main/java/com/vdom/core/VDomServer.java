@@ -295,6 +295,7 @@ public class VDomServer implements EventHandler {
         Game.errataMintOnBuy = false;
         Game.savedBefore116 = false;
         Game.savedBefore117 = false;
+        Game.savedBefore132 = false;
         if (continued) {
             GameRecord record = GameRecord.resume();
             args = record.getArgs();
@@ -302,6 +303,7 @@ public class VDomServer implements EventHandler {
             Game.errataMintOnBuy = record.isMintOnBuy();
             Game.savedBefore116 = record.isBefore116();
             Game.savedBefore117 = record.isBefore117();
+            Game.savedBefore132 = record.isBefore132();
         }
 
         ArrayList<String> gameArgs = new ArrayList<String>();

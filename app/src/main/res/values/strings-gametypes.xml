@@ -92,6 +92,7 @@
   <string name="TheDukesBall_gametype">The Duke\'s Ball</string>
     
   <string name="Travelers_gametype">Travelers</string> 
+  <string name="Runners_gametype">Runners</string>
   <string name="Diplomacy_gametype">Diplomacy</string>
     
   <string name="SchemesAndDreams_gametype">Schemes and Dreams</string> 

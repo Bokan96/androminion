@@ -252,5 +252,7 @@
 
   <string name="Cartographer_query">Kies af te leggen kaart [%1$s]</string>
   <string name="take_normal">Pak normaal</string>
-
+  <string name="weaver_gain_silvers">Pak twee Zilver</string>
+  <string name="weaver_gain_card">Pak een kaart die maximaal 4 Geld kost</string>
+  <string name="harvest_to_hand">Kies een kaart om in je hand te nemen [%1$s]</string>
 </resources>

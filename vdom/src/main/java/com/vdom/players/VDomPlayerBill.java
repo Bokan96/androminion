@@ -20,7 +20,8 @@ import com.vdom.core.Util;
 public class VDomPlayerBill extends VDomPlayerSarah {
     /** Cards that draw well in a deck of Treasures, best first. The first one in the game becomes Bill's. */
     private static final Card[] DRAWERS = { Cards.wharf, Cards.masquerade, Cards.courtyard, Cards.smithy, Cards.jackOfAllTrades,
-            Cards.envoy, Cards.library, Cards.councilRoom, Cards.scholar, Cards.embassy, Cards.oracle, Cards.moat };
+            Cards.envoy, Cards.library, Cards.witchsHut, Cards.councilRoom, Cards.scholar, Cards.embassy, Cards.margraveChanged,
+            Cards.guardDog, Cards.oracle, Cards.moat };
 
     /** Bill's card that draws, null if there is none in the game */
     protected Card drawer;

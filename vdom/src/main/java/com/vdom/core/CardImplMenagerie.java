@@ -508,9 +508,7 @@ public class CardImplMenagerie extends CardImpl {
 		if (!player.controlPlayer.huntingLodge_shouldDiscardHand(context)) {
 			return;
 		}
-        while (!player.getHand().isEmpty()) {
-            player.discard(player.getHand().remove(0), this, context);
-        }
+        discardHand(context, player);
 		for (int i = 0; i < 5; ++i) {
 			game.drawToHand(context, this, 5 - i, playContext);
 		}
@@ -985,9 +983,7 @@ public class CardImplMenagerie extends CardImpl {
 	
 	private void wayOfTheMole(Game game, MoveContext context, Player player) {
 		if (player.getHand().size() > 0) {
-            while (!player.getHand().isEmpty()) {
-                player.discard(player.getHand().remove(0), this, context);
-            }
+            discardHand(context, player);
         }
 		PlayContext playContext = new PlayContext();
 		for (int i = 0; i < 3; ++i) {

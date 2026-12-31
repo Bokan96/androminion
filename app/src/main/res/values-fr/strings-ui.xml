@@ -397,6 +397,7 @@ Les <p><b>refuges</b> remplacent les domaines de départ lorsque vous le souhait
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
     <string name="card_removed">Retirée de la deuxième édition, mais toujours en jeu ici</string>
     <string name="card_removed_edition">Retirée de la deuxième édition. Pour jouer avec elle, changez %1$s dans les paramètres.</string>
+    <string name="card_changed">Le changement de l\'auteur pour %1$s. Utilisé quand « %2$s » est activé dans les paramètres.</string>
     <string name="card_not_playable">Pas encore jouable</string>
     <string name="picture_new">Image : nouvelle (%1$s)</string>
     <string name="picture_old">Image : ancienne</string>

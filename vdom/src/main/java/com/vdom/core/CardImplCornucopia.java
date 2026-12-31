@@ -44,6 +44,7 @@ public class CardImplCornucopia extends CardImpl {
             hamlet(context, currentPlayer);
             break;
         case Harvest:
+        case HarvestChanged:
             harvest(game, context, currentPlayer, playContext);
             break;
         case HornofPlenty:
@@ -66,6 +67,10 @@ public class CardImplCornucopia extends CardImpl {
             break;
         case Tournament:
             tournament(game, context, currentPlayer, playContext);
+            break;
+        case Princess:
+            if (!Game.savedBefore132)
+                context.cardCostModifier -= 2;
             break;
         case TrustySteed:
             trustySteed(game, context, currentPlayer, playContext);
@@ -181,6 +186,16 @@ public class CardImplCornucopia extends CardImpl {
             cardNames.add(draw.getName());
             currentPlayer.reveal(draw, this, context);
             cardToDiscard.add(draw);
+        }
+        if (getKind() == Cards.Kind.HarvestChanged && !cardToDiscard.isEmpty()) {
+            Card toKeep = cardToDiscard.get(0);
+            if (cardToDiscard.size() > 1)
+                toKeep = currentPlayer.controlPlayer.harvestChanged_cardToKeep(context, cardToDiscard.toArray(new Card[0]));
+            if (toKeep == null || !cardToDiscard.contains(toKeep)) {
+                Util.playerError(currentPlayer, "Harvest card to put into hand invalid, picking the first one.");
+                toKeep = cardToDiscard.get(0);
+            }
+            currentPlayer.hand.add(Util.takeCard(cardToDiscard, toKeep), true);
         }
         for (Card c: cardToDiscard) {
             currentPlayer.discard(c, this, context);

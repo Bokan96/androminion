@@ -620,4 +620,7 @@
   <string name="innovation_set_aside_to_play">Mettre de côté %1$s et jouer maintnant</string>
 
   <string name="card_played_as_card">%1$s (carte jouée comme %2$s)</string>
+  <string name="weaver_gain_silvers">Recevoir deux cartes Argent</string>
+  <string name="weaver_gain_card">Recevoir une carte coûtant jusqu\'à $4</string>
+  <string name="harvest_to_hand">Choisissez une carte à ajouter à votre main [%1$s]</string>
 </resources>

@@ -450,9 +450,7 @@ public class CardImplAdventures extends CardImpl {
 
 	private void guide(MoveContext context, Game game, Player currentPlayer) {
 		if (currentPlayer.getHand().size() > 0) {
-			while (!currentPlayer.getHand().isEmpty()) {
-				currentPlayer.discard(currentPlayer.getHand().remove(0), this, context);
-			}
+			discardHand(context, currentPlayer);
 		}
 		for (int i = 0; i < 5; ++i) {
 			game.drawToHand(context, this, 5 - i, new PlayContext());
@@ -955,9 +953,7 @@ public class CardImplAdventures extends CardImpl {
 		} else if (option == QuestOption.DiscardSixCards) {
 			if (hand.size() <= 6) {
 				int numCards = hand.size();
-				while (!hand.isEmpty()) {
-					player.discard(hand.remove(0), this, context);
-				}
+				discardHand(context, player);
 				if (numCards < 6)
 					return;
 			} else {

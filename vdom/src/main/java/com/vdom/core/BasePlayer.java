@@ -631,6 +631,7 @@ public abstract class BasePlayer extends Player implements GameEventListener {
             } else if (   a.equals(Cards.horseTraders)
             		   || a.equals(Cards.beggar)
             		   || a.equals(Cards.caravanGuard)
+            		   || a.equals(Cards.guardDog)
                        || a.equals(Cards.diplomat) && getHand().size() >= 5
             		  ) {
                 reactionCards.add(c);
@@ -645,7 +646,8 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 			|| c.equals(Cards.secretChamber)
 			|| c.equals(Cards.horseTraders)
 			|| c.equals(Cards.beggar)
-			|| c.equals(Cards.caravanGuard));
+			|| c.equals(Cards.caravanGuard)
+			|| c.equals(Cards.guardDog));
 	}
 
 	protected boolean containsCardCostingAtLeast(MoveContext context, Iterable<Card> toSearch, Card[] toLookFor, int cost) {
@@ -2606,7 +2608,16 @@ public abstract class BasePlayer extends Player implements GameEventListener {
 
     @Override
     public Card farmland_cardToObtain(MoveContext context, int exactCost, int debt, boolean potion) {
-        return bestCardInPlay(context, exactCost, true, debt, potion, true);
+        Card card = bestCardInPlay(context, exactCost, true, debt, potion, true);
+        if (Game.savedBefore132 || card == null || !card.equals(Cards.farmland))
+            return card;
+        ArrayList<Card> cards = new ArrayList<Card>();
+        for (Card c : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true)) {
+            if (Cards.isSupplyCard(c) && context.isCardOnTop(c) && !c.equals(Cards.farmland)
+                    && c.getCost(context) == exactCost && c.getDebtCost(context) == debt && c.costPotion() == potion)
+                cards.add(c);
+        }
+        return cards.isEmpty() ? null : pickRandomBestCardFromList(cards, 1);
     }
 
     @Override
@@ -6158,5 +6169,112 @@ public abstract class BasePlayer extends Player implements GameEventListener {
     @Override
     public Card warChest_cardToObtain(MoveContext context) {
         return bestCardExcept(context, 5, context.warChestNamed);
+    }
+
+    // Hinterlands, second edition
+
+    @Override
+    public boolean trail_shouldPlay(MoveContext context) {
+        // In the Buy phase, the card it draws would only be discarded
+        return context.phase != MoveContext.TurnPhase.Buy || context.game.getCurrentPlayer() != context.getPlayer();
+    }
+
+    @Override
+    public boolean weaver_shouldPlay(MoveContext context) {
+        return true;
+    }
+
+    @Override
+    public WeaverOption weaver_chooseOption(MoveContext context) {
+        // Measured: two Silvers are better than any card for 4 in the decks that computer players build
+        return context.getCardsLeftInPile(Cards.silver) < 2 ? WeaverOption.GainCard : WeaverOption.GainSilvers;
+    }
+
+    @Override
+    public Card weaver_cardToObtain(MoveContext context) {
+        return bestCardExcept(context, 4, Collections.<Card>emptyList());
+    }
+
+    @Override
+    public Card berserker_cardToObtain(MoveContext context, int maxCost) {
+        return bestCardExcept(context, maxCost, Collections.<Card>emptyList());
+    }
+
+    @Override
+    public Card[] berserker_attack_cardsToKeep(MoveContext context) {
+        return controlPlayer.militia_attack_cardsToKeep(context);
+    }
+
+    @Override
+    public Card[] souk_cardsToTrash(MoveContext context) {
+        return pickOutCards(context.getPlayer().getHand(), 2, getTrashCards());
+    }
+
+    @Override
+    public Card wheelwright_cardToDiscard(MoveContext context) {
+        // A Victory card is of no use this turn, and one that costs enough brings a good Action
+        Player player = context.getPlayer();
+        Card best = null;
+        for (Card card : player.getHand()) {
+            boolean useless = isOnlyVictory(card, player) || card.equals(Cards.curse) || card.equals(Cards.trail) || card.equals(Cards.weaver)
+                    || card.equals(Cards.tunnel) || card.is(Type.Action, player) && context.getActionsLeft() == 0;
+            if (useless && (best == null || card.getCost(context) > best.getCost(context)))
+                best = card;
+        }
+        if (best == null)
+            return null;
+        Card gain = wheelwright_cardToObtain(context, best.getCost(context), best.getDebtCost(context), best.costPotion());
+        return gain == null || isTrashCard(gain) || gain.getCost(context) < 2 ? null : best;
+    }
+
+    @Override
+    public Card wheelwright_cardToObtain(MoveContext context, int maxCost, int maxDebt, boolean potion) {
+        ArrayList<Card> good = new ArrayList<Card>();
+        ArrayList<Card> bad = new ArrayList<Card>();
+        for (Card card : context.getCardsInGame(GetCardsInGameOptions.TopOfPiles, true)) {
+            if (Cards.isSupplyCard(card) && context.isCardOnTop(card) && card.is(Type.Action) && card.getCost(context) <= maxCost
+                    && card.getDebtCost(context) <= maxDebt && (potion || !card.costPotion()))
+                (isTrashCard(card) || card.is(Type.Ruins) ? bad : good).add(card);
+        }
+        ArrayList<Card> cards = good.isEmpty() ? bad : good;
+        return cards.isEmpty() ? null : pickRandomBestCardFromList(cards, 1);
+    }
+
+    // The changes that the game's designer suggested
+
+    @Override
+    public Card harvestChanged_cardToKeep(MoveContext context, Card[] cards) {
+        Player player = context.getPlayer();
+        Card best = null;
+        int bestValue = Integer.MIN_VALUE;
+        for (Card card : cards) {
+            int value = card.getCost(null);
+            if (card.is(Type.Treasure, player, context))
+                value = 10 * card.getAddGold() + value;
+            else if (card.is(Type.Action, player) && !isTrashCard(card))
+                value += context.getActionsLeft() > 0 ? 15 : 0;
+            else
+                value -= 20;
+            if (value > bestValue) {
+                best = card;
+                bestValue = value;
+            }
+        }
+        return best;
+    }
+
+    @Override
+    public Card nobleBrigandChanged_treasureToTrash(MoveContext context, Card[] treasures) {
+        return getWostTreasureCard(context, treasures);
+    }
+
+    @Override
+    public boolean nobleBrigandChanged_shouldGain(MoveContext context, Card card) {
+        return !isTrashCard(card);
+    }
+
+    @Override
+    public Card oracleChanged_cardToTrash(MoveContext context) {
+        return apprentice_cardToTrash(context);
     }
 }

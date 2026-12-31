@@ -47,6 +47,14 @@
 		<item>第2版 (2022)</item>
 		<item>両方のカードを使う</item>
 	</string-array>
+	<string name="pref_hinterlands_edition_title">異郷の版</string>
+	<string-array name="pref_hinterlands_editions">
+		<item>第1版 (2011)</item>
+		<item>第2版 (2022)</item>
+		<item>両方のカードを使う</item>
+	</string-array>
+	<string name="designer_changes_pref_title">デザイナーによる変更</string>
+	<string name="designer_changes_pref_summary">デザイナーが後に提案したルールの8枚のカード。名前に*が付きます。</string>
 	<string name="settings_folder">カード画像のフォルダ</string>
 	<string name="settings_folder_summary">アプリに画像がないカード用</string>
 	<string name="settings_test_summary">これらのゲームは統計に含まれません</string>

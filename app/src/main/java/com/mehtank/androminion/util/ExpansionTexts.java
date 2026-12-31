@@ -42,6 +42,9 @@ public class ExpansionTexts {
             case Prosperity2E:
             case ProsperityAll:
                 return Expansion.Prosperity.name();
+            case Hinterlands2E:
+            case HinterlandsAll:
+                return Expansion.Hinterlands.name();
             default:
                 return expansion.name();
         }

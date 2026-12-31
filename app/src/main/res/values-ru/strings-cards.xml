@@ -287,13 +287,13 @@
     <string name="Embassy_name">Посольство</string>
     <string name="Embassy_desc">Сбросьте три карты. Когда Вы набираете эту карту, остальные набирают по Серебру.</string>
     <string name="Farmland_name">Угодья</string>
-    <string name="Farmland_desc">Покупая эту карту, выбросьте на свалку карту с руки. Наберите карту стоимостью ровно на 2 монеты больше выброшенной.</string>
+    <string name="Farmland_desc">Набирая эту карту, выбросьте на свалку карту с руки и наберите карту стоимостью ровно на 2 монеты больше, но не Угодья.</string>
     <string name="FoolsGold_name">Ложное золото</string>
     <string name="FoolsGold_desc">Если Вы играете эту карту впервые за этот ход, +1 монета; иначе +4 монеты. Когда другой игрок набирает Провинцию, вы можете выкинуть эту карту и набрать Золото, ложа его на верх колоды.</string>
     <string name="Haggler_name">Торгаш</string>
-    <string name="Haggler_desc">Пока карта в игре, когда вы покупаете карту, наберите карту стоимостью меньше покупаемой (но не карту ПО).</string>
+    <string name="Haggler_desc">В этот ход, набирая купленную карту, наберите ещё и карту меньшей стоимости (но не карту ПО).</string>
     <string name="Highway_name">Тракт</string>
-    <string name="Highway_desc">Пока эта карта в игре, карты стоят на 1 монету меньше, но не меньше 0.</string>
+    <string name="Highway_desc">В этот ход карты стоят на 1 монету меньше, но не меньше 0.</string>
     <string name="IllGottenGains_name">Грязные деньги</string>
     <string name="IllGottenGains_desc">Играя эту карту, можете набрать в руку Медь. Когда набираете эту карту, остальные получают по проклятью.</string>
     <string name="Inn_name">Корчма</string>
@@ -325,7 +325,7 @@
     <string name="Tunnel_name">Туннель</string>
     <string name="Tunnel_desc">Если вы кладёте эту карту в отбой не в конце хода, вы можете вскрыть её и получить за это золото.</string>
     <string name="Princess_name">Принцесса</string>
-    <string name="Princess_desc">Пока эта карта в игре, карты стоят на 2 дешевле, но не менее 0. (Это не в запасе)</string>
+    <string name="Princess_desc">В этот ход карты стоят на 2 монеты меньше, но не менее 0. (Это не в запасе)</string>
     <string name="BagofGold_name">Мешок золота</string>
     <string name="BagofGold_desc">Наберите Золото, положив на верх колоды. (Это не в запасе)</string>
     <string name="Diadem_name">Диадема</string>
@@ -338,4 +338,41 @@
     <string name="Church_desc">Отложите в сторону до трёх карт из руки. В начале вашего следующего хода, положите их в руку, затем можете выкинуть карту из руки.</string>
     <string name="Captain_name">Капитан</string>
     <string name="Captain_desc">Сейчас и в начале вашего следующего хода:\nСыграйте карту Действия из Резерва (не Длительность) не дороже максимум в 4 монетах, оставляя её на месте.</string>
+
+    <!-- Hinterlands, second edition -->
+    <string name="GuardDog_name">Сторожевой пёс</string>
+    <string name="GuardDog_desc">Если у вас на руке 5 карт или меньше, +2 карты.\n—\nКогда другой игрок играет карту атаки, вы можете сначала сыграть эту карту с руки.</string>
+    <string name="Nomads_name">Кочевники</string>
+    <string name="Nomads_desc">—\nНабирая эту карту или выбрасывая её на свалку, +2 монеты.</string>
+    <string name="Trail_name">Тропа</string>
+    <string name="Trail_desc">—\nКогда вы набираете эту карту, выбрасываете её на свалку или сбрасываете не в конце хода, вы можете её сыграть.</string>
+    <string name="Weaver_name">Ткач</string>
+    <string name="Weaver_desc">Наберите два Серебра или карту стоимостью до 4 монет.\n—\nСбрасывая эту карту не в конце хода, вы можете её сыграть.</string>
+    <string name="Berserker_name">Берсерк</string>
+    <string name="Berserker_desc">Наберите карту стоимостью меньше этой. Остальные игроки сбрасывают с руки карты, пока не останется 3.\n—\nНабирая эту карту, сыграйте её, если у вас в игре есть карта действия.</string>
+    <string name="Cauldron_name">Котёл</string>
+    <string name="Cauldron_desc">Когда вы в третий раз за ход набираете карту действия, остальные игроки получают по Проклятию.</string>
+    <string name="Souk_name">Сук</string>
+    <string name="Souk_desc">-1 монета за каждую карту на руке (не меньше 0).\n—\nНабирая эту карту, выбросьте на свалку до 2 карт с руки.</string>
+    <string name="Wheelwright_name">Колёсный мастер</string>
+    <string name="Wheelwright_desc">Вы можете сбросить карту, чтобы набрать карту действия той же или меньшей стоимости.</string>
+    <string name="WitchsHut_name">Хижина ведьмы</string>
+    <string name="WitchsHut_desc">Откройте и сбросьте 2 карты. Если обе — карты действия, остальные игроки получают по Проклятию.</string>
+    <!-- The changes that the game's designer suggested -->
+    <string name="CacheChanged_name">Тайник*</string>
+    <string name="CacheChanged_desc">Получая эту карту, наберите 2 Меди.</string>
+    <string name="DuchessChanged_name">Герцогиня*</string>
+    <string name="DuchessChanged_desc">Посмотрите верхнюю карту своей колоды. Вы можете её сбросить.\n—\nВ игре с этой картой, набирая Герцогство, вы можете взять и Герцогиню.</string>
+    <string name="HarvestChanged_name">Урожай*</string>
+    <string name="HarvestChanged_desc">Откройте 4 верхние карты своей колоды. Возьмите одну из них на руку, остальные сбросьте. +1 монета за каждую открытую карту с другим названием.</string>
+    <string name="IllGottenGainsChanged_name">Грязные деньги*</string>
+    <string name="IllGottenGainsChanged_desc">—\nКогда набираете эту карту, остальные игроки получают по Проклятию.</string>
+    <string name="MandarinChanged_name">Мандарин*</string>
+    <string name="MandarinChanged_desc">Положите карту с руки на верх колоды.\n—\nНабирая эту карту, положите все карты Казны, что в игре, на колоду в любом порядке.</string>
+    <string name="MargraveChanged_name">Маркграф*</string>
+    <string name="MargraveChanged_desc">Остальные игроки добирают карту, а затем сбрасывают карты до 3 в руке.</string>
+    <string name="NobleBrigandChanged_name">Благородный разбойник*</string>
+    <string name="NobleBrigandChanged_desc">Остальные игроки открывают 2 верхние карты колод, выбрасывают на свалку открытую карту Казны, кроме Меди, и сбрасывают остальное. Кто не открыл карту Казны, получает Медь. Вы можете набрать выброшенные карты.\n—\nНабирая эту карту, выполните её атаку.</string>
+    <string name="OracleChanged_name">Оракул*</string>
+    <string name="OracleChanged_desc">Выбросьте на свалку карту с руки. +1 карта за каждую монету её стоимости.</string>
 </resources>

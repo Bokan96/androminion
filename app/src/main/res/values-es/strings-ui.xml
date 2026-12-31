@@ -400,6 +400,7 @@
     <!-- under a card in the glossary; %1$s is the sheet that the picture is from -->
     <string name="card_removed">Retirada en la segunda edición, pero aquí sigue en juego</string>
     <string name="card_removed_edition">Retirada en la segunda edición. Para jugar con ella, cambia %1$s en los ajustes.</string>
+    <string name="card_changed">El cambio del autor para %1$s. Se usa cuando «%2$s» está activado en los ajustes.</string>
     <string name="card_not_playable">Aún no se puede jugar</string>
     <string name="picture_new">Imagen: nueva (%1$s)</string>
     <string name="picture_old">Imagen: antigua</string>
