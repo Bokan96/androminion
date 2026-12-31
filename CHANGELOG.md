@@ -8,6 +8,7 @@
 
 ### Changed
 - **New name:** the app is called Cherry Realms, in all languages, in invitations and in the names of the APK files. The package name, the address of invitation links and the saved data stay the same, so that it installs as an update of Androminion.
+- **Glossary in other languages than English:** the cards have their name, rules and types in that language, in the list and when you open one. Until now, that was only one of the choices for the card details, and the list had English cards with the translated name below. Making a card for the list takes about a third of the time that it took before (`TranslatedCard.getSmall()`).
 - **New logo and icon:** the shield has two cherries with a gold edge instead of the D. The launcher icon is made from the same drawing (`logo_shield.xml`), on a dark background.
 - **Credits** begin with Ankur Mehta. The copyright notice of the original Androminion moved there from the About page.
 

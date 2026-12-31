@@ -38,8 +38,8 @@ import com.vdom.core.Type;
  * letters are erased, so the paper behind them stays as it is. The numbers for the cost and the like stay, too.
  */
 final class TranslatedCard {
-    /** The result is this much larger than the image, so that the letters are sharp */
-    private static final int SCALE = 2;
+    /** The shorter side of a card for the whole screen, so that its letters are sharp */
+    private static final int LARGE = 832;
     /** What differs this much from the paper around it is a letter (0 to 255) */
     private static final int LETTER_CONTRAST = 24;
     /** The letters have a blurred edge this wide, for an image 416 pixels wide */
@@ -64,47 +64,103 @@ final class TranslatedCard {
     private static final Pattern RULE = Pattern.compile("\\s*[-\u2013\u2014_]+\\s*"), INLINE_RULE = Pattern.compile("(?<=[.)]) [-\u2013\u2014] ");
 
     private static final LruCache<String, Bitmap> made = new LruCache<String, Bitmap>(3);
+    private static final LruCache<String, Bitmap> madeSmall = new LruCache<String, Bitmap>(
+            (int) Math.min(40 << 20, Runtime.getRuntime().maxMemory() / 8)) {
+        @Override
+        protected int sizeOf(String key, Bitmap card) {
+            return card.getByteCount();
+        }
+    };
+
+    /** What is written on a card. It has to be put together on the main thread, the card can be drawn on any. */
+    static class Texts {
+        private final Card card;
+        private final String key, name, types, rules, heirloom;
+
+        /** @param types the card's types as one line */
+        Texts(Context context, Card card, String types) {
+            this.card = card;
+            this.types = types;
+            key = getKey(context, card);
+            name = Strings.getCardName(card);
+            rules = Strings.getRules(card);
+            Card heirloom = card.getHeirloom();
+            this.heirloom = heirloom == null ? null : context.getString(R.string.type_heirloom) + ": " + Strings.getCardName(heirloom);
+        }
+    }
 
     private final Context context;
     private final Card card;
-    private final Bitmap image;
+    private final Texts texts;
+    /** The card with its English texts: as large as the result will be if that is smaller, and as it is in the app */
+    private final Bitmap image, original;
     private final float width, height;
     private final Canvas canvas;
     private final Bitmap result;
+    private final int step;
     private final Paint copy = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
     private final Typeface titleFont, textFont, boldFont;
 
-    /**
-     * @param types the card's types as one line
-     * @param image the whole card
-     */
-    static Bitmap get(Context context, Card card, String types, Bitmap image) {
-        String key = context.getResources().getConfiguration().locale + card.getSafeName();
+    private static String getKey(Context context, Card card) {
+        return context.getResources().getConfiguration().locale + card.getSafeName();
+    }
+
+    /** @param image the whole card */
+    static Bitmap get(Context context, Texts texts, Bitmap image) {
+        return get(made, texts.key, context, texts, image, 0, 0);
+    }
+
+    /** @return the card for a place of this size in the glossary's list. It can be made on any thread. */
+    static Bitmap getSmall(Context context, Texts texts, Bitmap image, int width, int height) {
+        return get(madeSmall, texts.key + width, context, texts, image, width, height);
+    }
+
+    /** @return the same if it has been made before, otherwise null */
+    static Bitmap getMadeSmall(Context context, Card card, int width) {
+        return madeSmall.get(getKey(context, card) + width);
+    }
+
+    private static Bitmap get(LruCache<String, Bitmap> made, String key, Context context, Texts texts, Bitmap image, int width, int height) {
         Bitmap translated = made.get(key);
         if (translated == null) {
-            translated = new TranslatedCard(context, card, image).draw(types);
+            boolean small = width > 0;
+            float scale = small ? Math.min((float) width / image.getWidth(), (float) height / image.getHeight())
+                    : Math.max(1, (float) LARGE / Math.min(image.getWidth(), image.getHeight()));
+            if (small) { // there is less to do on a small image
+                Bitmap scaled = Bitmap.createScaledBitmap(image, Math.round(image.getWidth() * scale), Math.round(image.getHeight() * scale), true);
+                translated = new TranslatedCard(context, texts, scaled, image, 1, 2).draw();
+            } else {
+                translated = new TranslatedCard(context, texts, image, image, scale, 1).draw();
+            }
             made.put(key, translated);
         }
         return translated;
     }
 
-    private TranslatedCard(Context context, Card card, Bitmap image) {
+    /**
+     * @param scale how much larger than the image the result is
+     * @param step see findPaper()
+     */
+    private TranslatedCard(Context context, Texts texts, Bitmap image, Bitmap original, float scale, int step) {
         this.context = context;
-        this.card = card;
+        this.texts = texts;
+        this.card = texts.card;
         this.image = image;
+        this.original = original;
+        this.step = step;
         width = image.getWidth();
         height = image.getHeight();
-        result = Bitmap.createBitmap(image.getWidth() * SCALE, image.getHeight() * SCALE, Bitmap.Config.ARGB_8888);
+        result = Bitmap.createBitmap(Math.round(width * scale), Math.round(height * scale), Bitmap.Config.ARGB_8888);
         canvas = new Canvas(result);
-        canvas.scale(SCALE, SCALE);
+        canvas.scale(scale, scale);
         canvas.drawBitmap(image, 0, 0, copy);
         titleFont = ResourcesCompat.getFont(context, R.font.card_title);
         textFont = ResourcesCompat.getFont(context, R.font.card_text);
         boldFont = ResourcesCompat.getFont(context, R.font.card_text_bold);
     }
 
-    private Bitmap draw(String types) {
-        String name = Strings.getCardName(card);
+    private Bitmap draw() {
+        String name = texts.name, types = texts.types;
         if (width > height) {
             float[] rows = findBanner(0.41f, 0.59f, 0, 0.16f, 0.035f, 0.09f);
             boolean found = rows != null && rows[1] - rows[0] > 0.05f && rows[1] - rows[0] < 0.085f;
@@ -139,10 +195,9 @@ final class TranslatedCard {
 
         if (!picture) {
             float bottom = bannerTop + 0.001f;
-            Card heirloom = card.getHeirloom();
-            if (heirloom != null) { // it has its own strip below the rules
+            if (texts.heirloom != null) { // it has its own strip below the rules
                 RectF strip = area(0.08f, 0.846f, 0.92f, 0.887f);
-                drawLine(context.getString(R.string.type_heirloom) + ": " + Strings.getCardName(heirloom), strip, erase(strip));
+                drawLine(texts.heirloom, strip, erase(strip));
                 bottom = 0.843f;
             }
             RectF box = area(0.065f, 0.538f, 0.935f, bottom);
@@ -167,10 +222,12 @@ final class TranslatedCard {
      * @return its top and bottom, or null
      */
     private float[] findBanner(float left, float right, float top, float bottom, float innerTop, float innerBottom) {
-        RectF search = area(left, top, right, bottom);
-        int w = (int) search.width(), h = (int) search.height();
+        // The original is exact enough: on a small image, a row more or less can leave a part of the letters
+        float height = original.getHeight();
+        int x = Math.round(left * original.getWidth()), y = Math.round(top * height);
+        int w = Math.round(right * original.getWidth()) - x, h = Math.round(bottom * height) - y;
         int[] pixels = new int[w * h];
-        image.getPixels(pixels, 0, w, (int) search.left, (int) search.top, w, h);
+        original.getPixels(pixels, 0, w, x, y, w, h);
 
         // The most frequent colour there is the paper
         int from = Math.round((innerTop - top) * height), to = Math.round((innerBottom - top) * height), most = 0;
@@ -229,29 +286,30 @@ final class TranslatedCard {
         for (RectF kept : keep)
             kept.offset(-area.left, -area.top);
         int[] ink = new int[1];
-        canvas.drawBitmap(makePaper(part, ink, keep), area.left, area.top, copy);
+        canvas.drawBitmap(makePaper(part, step, ink, keep), area.left, area.top, copy);
         return ink[0];
     }
 
     /**
      * @param part a part of the card with text on paper
+     * @param step see findPaper()
      * @param ink gets the colour for a new text there
      * @param keep what isn't text there
      * @return the paper in the places of the letters, transparent everywhere else
      */
-    private static Bitmap makePaper(Bitmap part, int[] ink, RectF... keep) {
+    private static Bitmap makePaper(Bitmap part, int step, int[] ink, RectF... keep) {
         int w = part.getWidth(), h = part.getHeight();
         int[] pixels = new int[w * h];
         part.getPixels(pixels, 0, w, 0, 0, w, h);
 
         // First with a guess, then again without what are letters by this guess
-        int[] behind = findPaper(pixels, w, h, 0.5f, 1);
+        int[] behind = findPaper(pixels, w, h, 0.5f, 1, step);
         int darker = 0;
         for (int i = 0; i < pixels.length; i++) {
             if (difference(pixels[i], behind[i]) > LETTER_CONTRAST)
                 darker += brightness(pixels[i]) < brightness(behind[i]) ? 1 : -1;
         }
-        behind = findPaper(pixels, w, h, darker >= 0 ? 0.75f : 0.25f, 2);
+        behind = findPaper(pixels, w, h, darker >= 0 ? 0.75f : 0.25f, 2, step);
 
         // The letters, with their blurred edges
         int[] letters = new int[(w + 1) * (h + 1)]; // how many are above and left of a pixel
@@ -314,25 +372,36 @@ final class TranslatedCard {
      * @param part which one of the sorted pixels of a row or a column is taken for paper. With dark letters it is a
      *             light one: the letters can fill more than half of a column.
      * @param rounds more are more exact
+     * @param step 1 to look at all pixels of a row and of a column, 2 for every second one, which is faster
      * @return the colour of the paper for each pixel
      */
-    private static int[] findPaper(int[] pixels, int w, int h, float part, int rounds) {
+    private static int[] findPaper(int[] pixels, int w, int h, float part, int rounds, int step) {
         int[] paper = new int[w * h], histogram = new int[1024];
         for (int shift = 0; shift <= 16; shift += 8) {
             int[] rows = new int[h], columns = new int[w];
             for (int round = 0; round < rounds; round++) {
                 for (int y = 0; y < h; y++) {
-                    Arrays.fill(histogram, 0);
-                    for (int x = 0, i = y * w; x < w; x++, i++)
-                        histogram[(pixels[i] >> shift & 255) - columns[x] + 512]++;
-                    rows[y] = getValue(histogram, w * part) - 512;
+                    int low = histogram.length, high = 0;
+                    for (int x = 0, i = y * w; x < w; x += step, i += step) {
+                        int value = (pixels[i] >> shift & 255) - columns[x] + 512;
+                        histogram[value]++;
+                        low = Math.min(low, value);
+                        high = Math.max(high, value);
+                    }
+                    rows[y] = getValue(histogram, low, (float) w / step * part) - 512;
+                    Arrays.fill(histogram, low, high + 1, 0);
                 }
                 smooth(removeLines(rows, h / 14), rows, Math.max(1, h / 30));
                 for (int x = 0; x < w; x++) {
-                    Arrays.fill(histogram, 0);
-                    for (int y = 0, i = x; y < h; y++, i += w)
-                        histogram[(pixels[i] >> shift & 255) - rows[y] + 512]++;
-                    columns[x] = getValue(histogram, h * part) - 512;
+                    int low = histogram.length, high = 0;
+                    for (int y = 0, i = x; y < h; y += step, i += w * step) {
+                        int value = (pixels[i] >> shift & 255) - rows[y] + 512;
+                        histogram[value]++;
+                        low = Math.min(low, value);
+                        high = Math.max(high, value);
+                    }
+                    columns[x] = getValue(histogram, low, (float) h / step * part) - 512;
+                    Arrays.fill(histogram, low, high + 1, 0);
                 }
                 smooth(removeLines(columns, w / 28), columns, Math.max(2, w / 40));
             }
@@ -346,11 +415,23 @@ final class TranslatedCard {
 
     /** @return the values without those that only a few neighbours have: they aren't paper, but a line or the stroke of a letter */
     private static int[] removeLines(int[] values, int radius) {
-        int[] result = new int[values.length];
-        for (int i = 0; i < values.length; i++) {
-            int[] near = Arrays.copyOfRange(values, Math.max(0, i - radius), Math.min(values.length, i + radius + 1));
-            Arrays.sort(near);
-            result[i] = near[near.length / 2];
+        int[] result = new int[values.length], near = new int[2 * radius + 1]; // near stays sorted while it moves along
+        int n = 0;
+        for (int i = -radius; i < values.length; i++) {
+            if (i - radius - 1 >= 0) {
+                int at = Arrays.binarySearch(near, 0, n, values[i - radius - 1]);
+                n--;
+                System.arraycopy(near, at + 1, near, at, n - at);
+            }
+            if (i + radius < values.length) {
+                int at = Arrays.binarySearch(near, 0, n, values[i + radius]);
+                at = at < 0 ? -at - 1 : at;
+                System.arraycopy(near, at, near, at + 1, n - at);
+                near[at] = values[i + radius];
+                n++;
+            }
+            if (i >= 0)
+                result[i] = near[n / 2];
         }
         return result;
     }
@@ -383,8 +464,13 @@ final class TranslatedCard {
 
     /** @return the value that this many are not above */
     private static int getValue(int[] histogram, float count) {
+        return getValue(histogram, 0, count);
+    }
+
+    /** @param lowest there are none below it */
+    private static int getValue(int[] histogram, int lowest, float count) {
         int seen = 0;
-        for (int value = 0; value < histogram.length; value++) {
+        for (int value = lowest; value < histogram.length; value++) {
             seen += histogram[value];
             if (seen > count)
                 return value;
@@ -461,7 +547,7 @@ final class TranslatedCard {
             bottom = Math.round(h / 2f + width * 0.018f);
         }
         int[] ink = new int[1];
-        Bitmap paper = makePaper(Bitmap.createBitmap(corner, 0, top, w, bottom - top), ink);
+        Bitmap paper = makePaper(Bitmap.createBitmap(corner, 0, top, w, bottom - top), step, ink);
 
         canvas.save();
         canvas.translate(x, y);
@@ -479,7 +565,7 @@ final class TranslatedCard {
     private void drawRules(RectF box, int color, float largest, float smallest) {
         List<CharSequence> parts = new ArrayList<CharSequence>(); // null for a line between them
         Pattern bold = getBoldPattern();
-        String rules = INLINE_RULE.matcher(Strings.getRules(card)).replaceAll("\n-\n");
+        String rules = INLINE_RULE.matcher(texts.rules).replaceAll("\n-\n");
         for (String line : rules.split("\n")) {
             line = line.trim();
             if (RULE.matcher(line).matches()) {

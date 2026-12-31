@@ -53,8 +53,46 @@ public class GlossaryList {
     private static final int HEADING = 0, IMAGE = 1, WIDE_IMAGE = 2, TILE = 3;
     private static final int TILE_COLUMNS = 5;
 
-    private static final ExecutorService loader = Executors.newFixedThreadPool(2);
+    /** Cards in other languages than English take a moment, see TranslatedCard */
+    private static final ExecutorService loader = Executors.newFixedThreadPool(Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() - 1)));
     private static final Handler mainThread = new Handler(Looper.getMainLooper());
+    /** The pictures that wait for the loader */
+    private static final List<Waiting> waiting = new ArrayList<Waiting>();
+    /** The expansion of the tab that the player looks at, null for the basic cards */
+    private static volatile Expansion current;
+
+    private static class Waiting {
+        final Expansion expansion;
+        final Runnable load;
+
+        Waiting(Expansion expansion, Runnable load) {
+            this.expansion = expansion;
+            this.load = load;
+        }
+    }
+
+    /** The pictures of this tab are loaded before those of the tabs that are only passed on the way to it. */
+    public static void loadFirst(Expansion expansion) {
+        current = expansion;
+    }
+
+    private static void load(Expansion expansion, Runnable load) {
+        synchronized (waiting) {
+            waiting.add(new Waiting(expansion, load));
+        }
+        loader.execute(() -> {
+            Waiting next = null;
+            synchronized (waiting) {
+                for (int i = 0; i < waiting.size() && next == null; i++) {
+                    if (waiting.get(i).expansion == current)
+                        next = waiting.remove(i);
+                }
+                if (next == null)
+                    next = waiting.remove(0);
+            }
+            next.load.run();
+        });
+    }
 
     public static class Item {
         int kind;
@@ -462,7 +500,14 @@ public class GlossaryList {
         int width = list.getResources().getConfiguration().screenWidthDp;
         final int columns = Math.max(3, width / 150);
         final int wideColumns = Math.max(2, width / 230);
-        GridLayoutManager layout = new GridLayoutManager(list.getContext(), columns * wideColumns * TILE_COLUMNS);
+        GridLayoutManager layout = new GridLayoutManager(list.getContext(), columns * wideColumns * TILE_COLUMNS) {
+            /** The next rows are made before they can be seen, because the texts of a translated card take a moment */
+            @Override
+            protected void calculateExtraLayoutSpace(@NonNull RecyclerView.State state, @NonNull int[] extraSpace) {
+                super.calculateExtraLayoutSpace(state, extraSpace);
+                extraSpace[1] = Math.max(extraSpace[1], getHeight() / 2);
+            }
+        };
         layout.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
@@ -496,7 +541,10 @@ public class GlossaryList {
         }
 
         static class Holder extends RecyclerView.ViewHolder {
-            Item item;
+            /** The loader looks at it from other threads */
+            volatile Item item;
+            /** The size of the image, which is known before the view has it */
+            int width, height;
 
             Holder(View view) {
                 super(view);
@@ -518,6 +566,7 @@ public class GlossaryList {
         public Holder onCreateViewHolder(@NonNull ViewGroup parent, int kind) {
             Context context = parent.getContext();
             View view;
+            int width = 0, height = 0;
             if (kind == HEADING) {
                 view = LayoutInflater.from(context).inflate(R.layout.view_glossary_heading, parent, false);
             } else if (kind == TILE) {
@@ -530,11 +579,14 @@ public class GlossaryList {
             } else {
                 view = LayoutInflater.from(context).inflate(R.layout.view_glossary_image, parent, false);
                 // The height is known before the image has been loaded, so that nothing moves later
-                int width = (parent.getWidth() - parent.getPaddingLeft() - parent.getPaddingRight()) / (kind == IMAGE ? columns : wideColumns)
+                width = (parent.getWidth() - parent.getPaddingLeft() - parent.getPaddingRight()) / (kind == IMAGE ? columns : wideColumns)
                         - view.getPaddingLeft() - view.getPaddingRight();
-                view.findViewById(R.id.cardImage).getLayoutParams().height = Math.round(width * (kind == IMAGE ? RATIO : WIDE_RATIO));
+                height = Math.round(width * (kind == IMAGE ? RATIO : WIDE_RATIO));
+                view.findViewById(R.id.cardImage).getLayoutParams().height = height;
             }
             final Holder holder = new Holder(view);
+            holder.width = width;
+            holder.height = height;
             if (kind != HEADING) {
                 SoundEffects.noPhoneSound(view);
                 view.setOnClickListener(v -> {
@@ -568,19 +620,21 @@ public class GlossaryList {
             final ImageView view = holder.itemView.findViewById(R.id.cardImage);
             final Item item = holder.item;
             view.setContentDescription(item.card.name);
-            // The images are in English
-            boolean isEnglish = ThemeSetter.isEnglish(view.getContext());
-            TextView name = holder.itemView.findViewById(R.id.cardName);
-            name.setVisibility(isEnglish ? View.GONE : View.VISIBLE);
-            name.setText(item.card.name);
-            Bitmap image = CardImages.getLoaded(item.image);
+            // The images are in English, so in other languages the cards get their texts in that language
+            final Context context = view.getContext();
+            final Card shown = Cards.cardNameToCard.get(item.card.originalSafeName);
+            Card card = ThemeSetter.isEnglish(context) ? null : shown;
+            Bitmap image = card == null ? CardImages.getLoaded(item.image) : TranslatedCard.getMadeSmall(context, card, holder.width);
             view.setImageBitmap(image);
             showPlaceholder(view, image == null);
             if (image != null)
                 return;
-            final Context context = view.getContext().getApplicationContext();
-            loader.execute(() -> {
-                final Bitmap loaded = CardImages.load(context, item.image);
+            final TranslatedCard.Texts texts = card == null ? null : new TranslatedCard.Texts(context, card, CardView.getTypes(context, item.card));
+            load(shown == null ? null : shown.getExpansion(), () -> {
+                if (holder.item != item) // scrolled past already
+                    return;
+                Bitmap original = CardImages.load(context.getApplicationContext(), item.image);
+                final Bitmap loaded = texts == null || original == null ? original : TranslatedCard.getSmall(context, texts, original, holder.width, holder.height);
                 if (loaded == null)
                     return;
                 mainThread.post(() -> { // not view.post(), that can get lost while the view is added to the screen

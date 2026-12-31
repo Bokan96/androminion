@@ -996,7 +996,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return true;
     }
 
-    /** @return what CardPreview shows of this card, as it is set: its text, its image, or its image with the text in the app's language */
+    /**
+     * @return what CardPreview shows of this card, as it is set: its text, its image, or its image with the text in the
+     * app's language, which the glossary always has instead of the English image
+     */
     CardPreview.Details getDetails(boolean inGlossary) {
         MyCard card = getCard();
         boolean isEnglish = ThemeSetter.isEnglish(getContext());
@@ -1013,9 +1016,10 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         Drawable image = "Desc".equals(details) ? null : loadCardImage(card);
         Card engineCard = Cards.cardNameToCard.get(card.originalSafeName);
         boolean translated = false;
-        if (CardDetailsPreference.TRANSLATED.equals(details) && !isEnglish && engineCard != null && image instanceof BitmapDrawable
+        if ((inGlossary || CardDetailsPreference.TRANSLATED.equals(details)) && !isEnglish && engineCard != null && image instanceof BitmapDrawable
                 && CardImages.find(getContext(), card) != null) { // other images can look different
-            image = new BitmapDrawable(getResources(), TranslatedCard.get(getContext(), engineCard, GetCardTypeString(card), ((BitmapDrawable) image).getBitmap()));
+            image = new BitmapDrawable(getResources(), TranslatedCard.get(getContext(),
+                    new TranslatedCard.Texts(getContext(), engineCard, getTypes(getContext(), card)), ((BitmapDrawable) image).getBitmap()));
             translated = true;
         }
         // The name and the text are on the image, but mostly in English
@@ -1024,7 +1028,7 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
 
         String type = null, text = "";
         if (image == null || !isEnglish && !translated) {
-            type = GetCardTypeString(card);
+            type = getTypes(getContext(), card);
             if (card.expansion != null && card.expansion.length() != 0)
                 type += " (" + Strings.getCardExpansion(Cards.cardNameToCard.get(card.originalSafeName)) + ")";
             text = card.desc == null ? "" : card.desc.trim();
@@ -1186,9 +1190,9 @@ public class CardView extends FrameLayout implements OnLongClickListener, Checka
         return text;
     }
 
-    public String GetCardTypeString(MyCard c) {
+    /** @return the card's types as one line */
+    static String getTypes(Context context, MyCard c) {
         String cardType = "";
-        Context context = getContext();
 
         if (c.isAction) {
             cardType += context.getString(R.string.type_action);

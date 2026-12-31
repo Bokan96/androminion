@@ -127,6 +127,12 @@ public class GlossaryActivity extends AppActivity {
                 return expansions.size();
             }
         });
+        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                GlossaryList.loadFirst(expansions.get(position));
+            }
+        });
         TabLayout tabLayout = findViewById(R.id.tablayout);
         tabLayout.setTabIconTint(tabLayout.getTabTextColors()); // the symbols in the colours of the names
         new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
