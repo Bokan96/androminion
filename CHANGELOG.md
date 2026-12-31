@@ -7,6 +7,7 @@
 
 ### Changed
 - **New name:** the app is called Cherry Realms, in all languages, in invitations and in the names of the APK files. The package name, the address of invitation links and the saved data stay the same, so that it installs as an update of Androminion.
+- **New logo and icon:** the shield has two cherries with a gold edge instead of the D. The launcher icon is made from the same drawing (`logo_shield.xml`), on a dark background.
 - **Credits** begin with Ankur Mehta. The copyright notice of the original Androminion moved there from the About page.
 
 ## 13.0b (2026-12-30)
