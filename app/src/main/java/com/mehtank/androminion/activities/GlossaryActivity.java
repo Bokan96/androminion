@@ -134,7 +134,8 @@ public class GlossaryActivity extends AppActivity {
         });
         TabLayout tabLayout = findViewById(R.id.tablayout);
         tabLayout.setTabIconTint(tabLayout.getTabTextColors()); // the symbols in the colours of the names
-        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
+        // A tapped tab shows its page at once: scrolling to one far away could end on the first page while cards were loading
+        new TabLayoutMediator(tabLayout, viewPager, true, false, (tab, position) -> {
             tab.setText(getTitle(expansions.get(position)));
             SoundEffects.setOnClickListener(tab.view, null);
             Drawable icon = getIcon(expansions.get(position), 18);

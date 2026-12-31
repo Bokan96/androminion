@@ -18,6 +18,10 @@
 - **The relay has a second address** with the app's name (`relay/cherry-realms.toml`), which this version uses for online games, updates and invitation links. The old one goes on for older versions, and both share the rooms and the releases, so links that were shared before stay valid.
 - The app's old name is gone from the app's texts and from the documentation. The package name, the scheme of the invitation links, the network service and the relay's first address still have it: without them, the app couldn't be updated, and older versions couldn't join a game.
 
+### Fixed
+- **Glossary:** a tap on a tab far away could leave the basic cards on the screen while the tab was already the new one. A tapped tab now shows its cards at once.
+- **Village Green** discarded in another player's turn, e.g. by an attack, was played by that player, who drew its card. Now its owner plays it.
+
 ## 13.1b (2026-12-31)
 
 ### Added
