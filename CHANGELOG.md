@@ -1,6 +1,6 @@
 # Changelog
 
-## 13.2b (not released yet)
+## 13.2b (2026-12-31)
 
 ### Added
 - **The nine new cards of the second edition of Hinterlands can be played:** Guard Dog, Nomads, Trail, Weaver, Berserker, Cauldron, Souk, Wheelwright and Witch's Hut, with texts in all nine languages. Computer players buy and use them. Settings > Editions has a choice for Hinterlands: the first edition, the second, or the cards of both, which is the default.
