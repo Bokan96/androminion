@@ -12,6 +12,9 @@
 - **New logo and icon:** the shield has two cherries with a gold edge instead of the D. The launcher icon is made from the same drawing (`logo_shield.xml`), on a dark background.
 - **Credits** begin with Ankur Mehta. The copyright notice of the original Androminion moved there from the About page.
 
+### Fixed
+- **Astrolabe** didn't say that it also gives a coin and a Buy at the start of your next turn. The rules text only had that for Actions (`Strings.getRules()`).
+
 ## 13.0b (2026-12-30)
 
 ### Changed
